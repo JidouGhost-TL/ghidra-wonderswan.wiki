@@ -6,9 +6,9 @@
 
 **Front Mission** (Japanese: FRONT MISSION) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Tom Create and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`).
 
-**What's documented here:** developer debug menu (scene select) that you can open with a patch from this page; debug quick-start code (Y4+X1+A) that work on the unmodified game; how its code entry works; screenshots and technical notes.
+**What's documented here:** developer debug menu (scene select) that you can open with a patch from this page; debug quick-start code (Y4+X1+A) that work on the unmodified game; how its code entry works; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -90,6 +90,28 @@ No fixed codes are listed for this screen; we reached it in an emulator.
 <tr><td valign="top"><a href="images/front-mission/passwords/fm-pw-town.png"><img src="images/front-mission/passwords/fm-pw-town.png" width="224" alt="The town menu in Barinden, reached after the first mission and the shop"></a><br><sub>The town menu in Barinden, reached after the first mission and the shop</sub></td><td valign="top"><a href="images/front-mission/passwords/fm-pw-colosseum.png"><img src="images/front-mission/passwords/fm-pw-colosseum.png" width="224" alt="The COLOSSEUM menu with the cursor on VS Play (対戦プレー)"></a><br><sub>The COLOSSEUM menu with the cursor on VS Play (対戦プレー)</sub></td><td valign="top"><a href="images/front-mission/passwords/fm-pw-gamemenu.png"><img src="images/front-mission/passwords/fm-pw-gamemenu.png" width="224" alt="The VS Play GAME MENU: InPut (機体データの登録) opens the password screen"></a><br><sub>The VS Play GAME MENU: InPut (機体データの登録) opens the password screen</sub></td></tr>
 <tr><td valign="top"><a href="images/front-mission/passwords/fm-pw-entry.png"><img src="images/front-mission/passwords/fm-pw-entry.png" width="224" alt="The INPUT PASS WORD screen (PW:) with its keyboard"></a><br><sub>The INPUT PASS WORD screen (PW:) with its keyboard</sub></td><td valign="top"><a href="images/front-mission/passwords/fm-pw-status.png"><img src="images/front-mission/passwords/fm-pw-status.png" width="224" alt="The town Status screen shows your own PASSWORD (bottom, three lines)"></a><br><sub>The town Status screen shows your own PASSWORD (bottom, three lines)</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4cea-0x58a9 (3,008 bytes) <-> RAM 0x0a00
+
+**Checksum:** A 16-bit sum of 0x39f little-endian words over record+2 through record+0x73f is stored at record+0, written by code at f000:ad61 and checked at f000:acc9 and f000:b069. Verified by recomputing it over real saves made by playing. The suspend-only battle block at 0x4cea-0x58f1 and the header at 0x7d32 have no checksum.
+
+**What the save holds:** 34 fields are mapped, including work memory, suspend: battle units, suspend: turn number, suspend: extra table copy, LOAD GAME slots 1-, record checksum, money, hero name, mission number, mech records, mech names, pilot records, parts inventory (variable length), format signature and more.
+
+**How to save and load:**
+
+- Front Mission (WonderSwan Color) keeps its saves in the cartridge's battery-backed memory.
+- During a battle, press START on the map to open the SYSTEM menu, choose "Interruption" and answer "Yes": the battle is suspended and the game returns to the title screen.
+- At the next start, GAME MENU shows CONTINUE (already selected); choose it to resume the battle at the player phase. A suspended battle can be continued once; continuing it uses it up.
+- The game also has four normal save slots (written outside battles); load them with LOAD GAME from the same menu.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/front-mission/front-mission.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Front Mission save map](Front-Mission-Save-map)**
 
 ## Controls
 

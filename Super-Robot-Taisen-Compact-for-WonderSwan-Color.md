@@ -6,17 +6,39 @@
 
 **Super Robot Taisen Compact for WonderSwan Color** (Japanese: スーパーロボット大戦COMPACT for WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 13 December 2001. It was probably developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bf212cecbbc51ee32ee2655a072f55e7bf70b9ec`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000182.png"><img src="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact for WonderSwan Color screenshot"></a> <a href="images/super-robot-taisen-compact-for-wonderswan-color/opening/f000656.png"><img src="images/super-robot-taisen-compact-for-wonderswan-color/opening/f000656.png" width="224" alt="Super Robot Taisen Compact for WonderSwan Color screenshot"></a> <a href="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000362.png"><img src="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000362.png" width="224" alt="Super Robot Taisen Compact for WonderSwan Color screenshot"></a> <a href="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000750.png"><img src="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000750.png" width="224" alt="Super Robot Taisen Compact for WonderSwan Color screenshot"></a> <a href="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000974.png"><img src="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f000974.png" width="224" alt="Super Robot Taisen Compact for WonderSwan Color screenshot"></a> <a href="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f001126.png"><img src="images/super-robot-taisen-compact-for-wonderswan-color/title-menus/f001126.png" width="224" alt="Super Robot Taisen Compact for WonderSwan Color screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-for-WonderSwan-Color-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x33eb-0x33ee (4 bytes) <-> RAM 0x0244
+
+**Checksum:** A 16-bit sum of little-endian words, computed by a custom 16-byte do-while loop at d000:b3c2, covers the whole area from 0x33EB-0x741A and is stored at 0x33E9, mirrored at 0x742C, with an additional sum per slot: slot 0 (0x33EB-0x53BA) at 0x53C2, slot 1 (0x53C4-0x63A3) at 0x63A7, and slot 2 (0x63A9-0x7388) at 0x738C. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `d000:a7aa`, `d000:aa24`; reads `d000:ad15`, `d000:afa0`.
+
+**What the save holds:** 42 fields are mapped, including live work area, magic, global checksum, funds, cursor x, valid, checksum, data, magic copy, global checksum copy, not used.
+
+**How to save and load:**
+
+- During a map: put the cursor on an empty square, press A, choose セーブ from the map menu and answer はい. This is the mid-battle save; there is one such slot and a new one overwrites it.
+- To resume, choose コンティニュー on the title menu; it returns you to the map where you saved.
+- The game also keeps two separate save slots for progress between maps (seen in the game code; not yet tried in play).
+- If the save memory is damaged, the game wipes all saves at power-on and starts fresh.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-for-wonderswan-color/super-robot-taisen-compact-for-wonderswan-color.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Super Robot Taisen Compact for WonderSwan Color save map](Super-Robot-Taisen-Compact-for-WonderSwan-Color-Save-map)**
 
 ## Controls
 

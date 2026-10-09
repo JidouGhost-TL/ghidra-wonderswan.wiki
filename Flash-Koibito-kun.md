@@ -6,17 +6,38 @@
 
 **Flash Koibito-kun** (Japanese: FLASH 恋人クン) is a WonderSwan Color game. **Release:** Japan: 28 December 2000. It was developed by Koto Laboratory and published by Kobunsha. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/flash-koibito-kun/opening/f000082.png"><img src="images/flash-koibito-kun/opening/f000082.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f001806.png"><img src="images/flash-koibito-kun/opening/f001806.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f002916.png"><img src="images/flash-koibito-kun/opening/f002916.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f003636.png"><img src="images/flash-koibito-kun/opening/f003636.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f006442.png"><img src="images/flash-koibito-kun/opening/f006442.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f007342.png"><img src="images/flash-koibito-kun/opening/f007342.png" width="224" alt="Flash Koibito-kun screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Flash-Koibito-kun-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x1f (32 bytes) <-> RAM 0x0ad
+
+**Checksum:** A 16-bit sum of the 256 words at 0000-01FF is stored little-endian at 0200; it is checked by code at 4000:cceb, adjusted on each write at 4000:cc65, and fully recomputed at 4000:ccbf. A mismatch at boot erases the whole save, at 4000:ca1e. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 19 fields are mapped, including stages reached (boy), stages reached (girl), last chosen character, checksum, console settings.
+
+**How to save and load:**
+
+- The game saves automatically; there is no save menu.
+- It records which hero you picked on the title screen (boy or girl), each stage you reach, and your best result per stage.
+- The boy and the girl keep separate progress in the same cartridge.
+- To continue, turn the game on: it skips the opening story and goes to the DATA screen for the last hero you picked.
+- A new game (or the opening story) only plays when the cartridge has no saved data.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/flash-koibito-kun/flash-koibito-kun.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Flash Koibito-kun save map](Flash-Koibito-kun-Save-map)**
 
 ## Controls
 

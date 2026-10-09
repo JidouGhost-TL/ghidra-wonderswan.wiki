@@ -25,9 +25,24 @@ Developer leftovers found in the game code. None of them can be reached in the g
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 247 fields are mapped; their meanings are not named yet.
+- SRAM 0x3550-0x3a87 (1,336 bytes) <-> RAM 0x121b8
+
+**Checksum:** The checksum is a 16-bit sum of the bytes at offsets 0x10-0x537 of the block (0x528 bytes), stored little-endian at offset 0x0e; it is written by code at f000:85f2-860b and checked at f000:80ec-8105. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 16 fields are mapped, including signature, checksum, backup copy.
+
+**How to save and load:**
+
+- The game saves to the cartridge only when you ask it to.
+- To save: during play press START to pause, choose EXIT, then answer YES (A button) to SAVE DATA?.
+- If a save already exists, the game shows one more confirmation (A = yes) before overwriting it.
+- The save keeps the best-score tables, puzzle progress, the unlocked starting level and one menu setting; a game in progress is not saved.
+- To load: at the title screen press START; when LOAD DATA? appears, press A for YES (LOAD FINISHED is shown).
+- A second copy of the save is kept automatically and is used if the first one is damaged.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/xi-sai-little/xi-sai-little.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [XI [sai] Little save map](XI-sai-Little-Save-map)**
 

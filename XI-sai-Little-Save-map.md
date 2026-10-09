@@ -4,259 +4,294 @@ Part of [XI [sai] Little](XI-sai-Little#save-data); all games: [Home](Home), [Sa
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Saved fields (247)
+## Save layout (16 fields, 3 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge SRAM | 0x3550 | 0xe | signature | Game title text "WonderSwan Xi " marking a saved file; if missing, the game starts with no save | ASCII | confirmed |
+| cartridge SRAM | 0x355e | 0x2 | checksum | 16-bit sum of all bytes from offset 0x10 to the end of the copy (0x528 bytes) | u16le | confirmed |
+| cartridge SRAM | 0x3560 | 0x60 | endless ranking | Endless mode best-score table, 8 entries of 12 bytes, best first: score (4 bytes), player initials (4 letters), three result grades 0-4 (1 byte each) and a spare byte | 8 x {u32le score; 4 x letter code (1=A..26=Z, 0=blank); 3 x u8 grade; u8 pad} | likely |
+| cartridge SRAM | 0x35c0 | 0x40 | second mode ranking | Best-score table for the other scored trial mode (likely Time Limited), 8 entries of 8 bytes: score (4 bytes) and initials (4 letters) | 8 x {u32le score; 4 x letter code} | likely |
+| cartridge SRAM | 0x3600 | 0x18 | stat ranking 1 | Top 3 for a result statistic shared by both scored modes (value stored minus 1); 3 entries of value (4 bytes) and initials | 3 x {u32le value (low word used); 4 x letter code} | likely |
+| cartridge SRAM | 0x3618 | 0x18 | stat ranking 2 | Top 3 for a second result statistic (4-byte value); 3 entries of value and initials | 3 x {u32le value; 4 x letter code} | likely |
+| cartridge SRAM | 0x3630 | 0x8 | stat record 3 | Single best value for a third result statistic (Endless only) with initials | u16le value; 2 spare; 4 x letter code | likely |
+| cartridge SRAM | 0x3638 | 0x64 | puzzle status a | Status byte for each of 100 puzzles: 0xFF = never played, bit 7 set = cleared | 100 x u8 bitflags | likely |
+| cartridge SRAM | 0x369c | 0x3e8 | puzzle status b | Status byte for each of 1000 further puzzles: 0xFF = never played, bits 7 and 6 each count toward completion | 1000 x u8 bitflags | likely |
+| cartridge SRAM | 0x3a84 | 0x1 | start level | Starting level chosen on the level-select screen (kept between 0 and the highest unlocked level) | u8 | likely |
+| cartridge SRAM | 0x3a85 | 0x1 | unlocked level | Highest starting level unlocked; starts at 2 and rises to 3, 4 or 5 when all three Endless grades reach 2, 3 or 4 | u8 | likely |
+| cartridge SRAM | 0x3a86 | 0x1 | option setting | A setting chosen on a menu screen (exact option not identified) | u8 | guessed |
+| cartridge SRAM | 0x3a87 | 0x1 | unknown pad | Covered by the checksum but never written or read by the save code | u8 (0) | likely |
+| cartridge SRAM | 0x3a88 | 0x538 | backup copy | Second identical copy of the whole save (header, records, settings). Written right after the main copy; used only when the main copy has a bad title text or checksum. | same layout as 0x3550-0x3a87 | confirmed |
+| cartridge SRAM | 0x0000 | 0x3550 | work memory low | Game working memory that happens to live in the battery-backed chip; reset by the game at power-on, not part of the save | - | likely |
+| cartridge SRAM | 0x3fc0 | 0x4040 | work memory high | Game working memory, not part of the save | - | likely |
+
+## Saved fields (259)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x10000 | 1 | sram_0000 | - | 2 |
-| 0x10001 | 1 | sram_0001 | - | 6 |
-| 0x10002 | 1 | sram_0002 | - | 4 |
-| 0x10003 | 1 | sram_0003 | - | 5 |
-| 0x10010-10011 | 2 | sram_0010 | - | 8 |
-| 0x10012-10013 | 2 | sram_0012 | - | 30 |
-| 0x10014-10015 | 2 | sram_0014 | - | 4 |
-| 0x10016-10017 | 2 | sram_0016 | - | 4 |
-| 0x10018-1001b | 4 | sram_0018 | - | 2 |
-| 0x10020-10021 | 2 | sram_0020 | - | 69 |
-| 0x10022-10023 | 2 | sram_0022 | - | 1 |
-| 0x10024-10025 | 2 | sram_0024 | - | 3 |
-| 0x10026-10027 | 2 | sram_0026 | - | 1 |
-| 0x10028-1003f | 24 | sram_0028 | - | 5 |
-| 0x10040-10041 | 2 | sram_0040 | - | 5 |
-| 0x10042 | 1 | sram_0042 | - | 13 |
-| 0x10043 | 1 | sram_0043 | - | 13 |
-| 0x10044-10045 | 2 | sram_0044 | - | 6 |
-| 0x10046-10047 | 2 | sram_0046 | - | 5 |
-| 0x10048-1004f | 8 | sram_0048 | - | 7 |
-| 0x10050-10051 | 2 | sram_0050 | - | 8 |
-| 0x10052 | 1 | sram_0052 | - | 4 |
-| 0x10053 | 1 | sram_0053 | - | 3 |
-| 0x10054-10055 | 2 | sram_0054 | - | 4 |
-| 0x10056-1005b | 6 | sram_0056 | - | 6 |
-| 0x1005c-1005d | 2 | sram_005c | - | 16 |
-| 0x1005e-1005f | 2 | sram_005e | - | 8 |
-| 0x10060-1007d | 30 | sram_0060 | - | 7 |
-| 0x1007e-1007f | 2 | sram_007e | - | 3 |
-| 0x10080-100a7 | 40 | sram_0080 | - | 8 |
-| 0x100a8-100a9 | 2 | sram_00a8 | - | 3 |
-| 0x100aa | 1 | sram_00aa | - | 6 |
-| 0x100ab | 1 | sram_00ab | - | 2 |
-| 0x100ac-100ad | 2 | sram_00ac | - | 1 |
-| 0x100ae-100af | 2 | sram_00ae | - | 1 |
-| 0x100b0 | 1 | sram_00b0 | - | 4 |
-| 0x100b1 | 1 | sram_00b1 | - | 0 |
-| 0x100b2-100b3 | 2 | sram_00b2 | - | 4 |
-| 0x100b4-100b5 | 2 | sram_00b4 | - | 3 |
-| 0x100b6-100b7 | 2 | sram_00b6 | - | 1 |
-| 0x100bc-100bd | 2 | sram_00bc | - | 3 |
-| 0x100be-100bf | 2 | sram_00be | - | 1 |
-| 0x100c4-100c5 | 2 | sram_00c4 | - | 4 |
-| 0x100c6-100cb | 6 | sram_00c6 | - | 2 |
-| 0x100d0-100d1 | 2 | sram_00d0 | - | 7 |
-| 0x100d2-100d3 | 2 | sram_00d2 | - | 3 |
-| 0x100d4-100fb | 40 | sram_00d4 | - | 32 |
-| 0x100fc-100fd | 2 | sram_00fc | - | 4 |
-| 0x100fe-10125 | 40 | sram_00fe | - | 19 |
-| 0x10126-10127 | 2 | sram_0126 | - | 2 |
-| 0x10128-10bff | 2776 | sram_0128 | - | 134 |
-| 0x10c00-10c01 | 2 | sram_0c00 | - | 3 |
-| 0x10c02 | 1 | sram_0c02 | - | 1 |
-| 0x10c03-10c04 | 2 | sram_0c03 | - | 2 |
-| 0x10c05 | 1 | sram_0c05 | - | 1 |
-| 0x10c06 | 1 | sram_0c06 | - | 4 |
-| 0x10c07 | 1 | sram_0c07 | - | 2 |
-| 0x10c08 | 1 | sram_0c08 | - | 2 |
-| 0x10c09 | 1 | sram_0c09 | - | 1 |
-| 0x10c0a | 1 | sram_0c0a | - | 3 |
-| 0x10c0b | 1 | sram_0c0b | - | 2 |
-| 0x10c0c | 1 | sram_0c0c | - | 2 |
-| 0x10c0d | 1 | sram_0c0d | - | 2 |
-| 0x10c0e-10c11 | 4 | sram_0c0e | - | 1 |
-| 0x10c12 | 1 | sram_0c12 | - | 2 |
-| 0x10c13-10c14 | 2 | sram_0c13 | - | 1 |
-| 0x10c15-10c16 | 2 | sram_0c15 | - | 2 |
-| 0x10c17-10c24 | 14 | sram_0c17 | - | 1 |
-| 0x10c25 | 1 | sram_0c25 | - | 2 |
-| 0x10c26 | 1 | sram_0c26 | - | 3 |
-| 0x10c27-10c29 | 3 | sram_0c27 | - | 1 |
-| 0x10c2a-10c2b | 2 | sram_0c2a | - | 2 |
-| 0x10c2c-10d4f | 292 | sram_0c2c | - | 1 |
-| 0x10d50 | 1 | sram_0d50 | - | 3 |
-| 0x10d51 | 1 | sram_0d51 | - | 7 |
-| 0x10d52 | 1 | sram_0d52 | - | 2 |
-| 0x10d53 | 1 | sram_0d53 | - | 2 |
-| 0x10d54 | 1 | sram_0d54 | - | 2 |
-| 0x10d55 | 1 | sram_0d55 | - | 3 |
-| 0x10d56-10d57 | 2 | sram_0d56 | - | 1 |
-| 0x10d58 | 1 | sram_0d58 | - | 3 |
-| 0x10d59 | 1 | sram_0d59 | - | 2 |
-| 0x10d5a | 1 | sram_0d5a | - | 5 |
-| 0x10d5b | 1 | sram_0d5b | - | 4 |
-| 0x10d5c | 1 | sram_0d5c | - | 1 |
-| 0x10d5d | 1 | sram_0d5d | - | 3 |
-| 0x10d5e | 1 | sram_0d5e | - | 4 |
-| 0x10d5f-10d60 | 2 | sram_0d5f | - | 5 |
-| 0x10d61-10d62 | 2 | sram_0d61 | - | 5 |
-| 0x10d63-10d64 | 2 | sram_0d63 | - | 5 |
-| 0x10d65-10d66 | 2 | sram_0d65 | - | 5 |
-| 0x10d67 | 1 | sram_0d67 | - | 3 |
-| 0x10d68 | 1 | sram_0d68 | - | 1 |
-| 0x10d69 | 1 | sram_0d69 | - | 3 |
-| 0x10d6a-10d6c | 3 | sram_0d6a | - | 1 |
-| 0x10d6d | 1 | sram_0d6d | - | 3 |
-| 0x10d6e | 1 | sram_0d6e | - | 1 |
-| 0x10d6f-118d5 | 2919 | sram_0d6f | - | 4 |
-| 0x118d6-118d7 | 2 | sram_18d6 | - | 3 |
-| 0x118d8-120f1 | 2074 | sram_18d8 | - | 26 |
-| 0x120f2-120f3 | 2 | sram_20f2 | - | 2 |
-| 0x120f4-120f5 | 2 | sram_20f4 | - | 2 |
-| 0x120f6-120f7 | 2 | sram_20f6 | - | 2 |
-| 0x120f8-120f9 | 2 | sram_20f8 | - | 2 |
-| 0x12140-12141 | 2 | sram_2140 | - | 7 |
-| 0x12180 | 1 | sram_2180 | - | 23 |
-| 0x12181 | 1 | sram_2181 | - | 15 |
-| 0x12182 | 1 | sram_2182 | - | 1 |
-| 0x12183 | 1 | sram_2183 | - | 0 |
-| 0x12184 | 1 | sram_2184 | - | 10 |
-| 0x12185 | 1 | sram_2185 | - | 29 |
-| 0x12186 | 1 | sram_2186 | - | 6 |
-| 0x12187 | 1 | sram_2187 | - | 5 |
-| 0x12191-12192 | 2 | sram_2191 | - | 11 |
-| 0x12193 | 1 | sram_2193 | - | 14 |
-| 0x1219c | 1 | sram_219c | - | 7 |
-| 0x1219d | 1 | sram_219d | - | 7 |
-| 0x1219e | 1 | sram_219e | - | 7 |
-| 0x1219f | 1 | sram_219f | - | 7 |
-| 0x121a0-121a1 | 2 | sram_21a0 | - | 3 |
-| 0x121a2-121a3 | 2 | sram_21a2 | - | 1 |
-| 0x121a4-121a5 | 2 | sram_21a4 | - | 1 |
-| 0x121a6-121a7 | 2 | sram_21a6 | - | 1 |
-| 0x121a8-121a9 | 2 | sram_21a8 | - | 1 |
-| 0x121aa-121ab | 2 | sram_21aa | - | 1 |
-| 0x121ac-121ad | 2 | sram_21ac | - | 1 |
-| 0x121ae-121af | 2 | sram_21ae | - | 1 |
-| 0x121b0-121b1 | 2 | sram_21b0 | - | 1 |
-| 0x121b2-121b3 | 2 | sram_21b2 | - | 1 |
-| 0x121b4-121b5 | 2 | sram_21b4 | - | 1 |
-| 0x121b6-121b7 | 2 | sram_21b6 | - | 1 |
-| 0x121b8-121b9 | 2 | sram_21b8 | - | 1 |
-| 0x121ba-121bb | 2 | sram_21ba | - | 1 |
-| 0x121bc-12217 | 92 | sram_21bc | - | 1 |
-| 0x12218-12219 | 2 | sram_2218 | - | 1 |
-| 0x1221a-1221b | 2 | sram_221a | - | 1 |
-| 0x1221c-12287 | 108 | sram_221c | - | 1 |
-| 0x12288-12289 | 2 | sram_2288 | - | 1 |
-| 0x1228a-1228b | 2 | sram_228a | - | 0 |
-| 0x1228c | 1 | sram_228c | - | 1 |
-| 0x1228d | 1 | sram_228d | - | 1 |
-| 0x1228e | 1 | sram_228e | - | 1 |
-| 0x1228f | 1 | sram_228f | - | 1 |
-| 0x12290 | 1 | sram_2290 | - | 4 |
-| 0x12291-122f3 | 99 | sram_2291 | - | 0 |
-| 0x122f4 | 1 | sram_22f4 | - | 0 |
-| 0x122f5-126db | 999 | sram_22f5 | - | 0 |
-| 0x126dc | 1 | sram_26dc | - | 4 |
-| 0x126dd | 1 | sram_26dd | - | 2 |
-| 0x126de-126df | 2 | sram_26de | - | 0 |
-| 0x126e0 | 1 | sram_26e0 | - | 32 |
-| 0x126e1 | 1 | sram_26e1 | - | 7 |
-| 0x126e2 | 1 | sram_26e2 | - | 7 |
-| 0x126e3-126e9 | 7 | sram_26e3 | - | 1 |
-| 0x126ea | 1 | sram_26ea | - | 3 |
-| 0x126eb | 1 | sram_26eb | - | 1 |
-| 0x126ec | 1 | sram_26ec | - | 5 |
-| 0x126ed-126ef | 3 | sram_26ed | - | 3 |
-| 0x126f0-126f1 | 2 | sram_26f0 | - | 3 |
-| 0x126f2-12d8b | 1690 | sram_26f2 | - | 44 |
-| 0x12d8c-12d8d | 2 | sram_2d8c | - | 11 |
-| 0x12d8e | 1 | sram_2d8e | - | 4 |
-| 0x12d8f | 1 | sram_2d8f | - | 4 |
-| 0x12d90 | 1 | sram_2d90 | - | 4 |
-| 0x12d96 | 1 | sram_2d96 | - | 4 |
-| 0x12d97-12d9c | 6 | sram_2d97 | - | 6 |
-| 0x12da2-12da8 | 7 | sram_2da2 | - | 8 |
-| 0x12dae-12db4 | 7 | sram_2dae | - | 8 |
-| 0x12dba-12dbd | 4 | sram_2dba | - | 2 |
-| 0x12dbe-12dbf | 2 | sram_2dbe | - | 6 |
-| 0x12dc0-12dc1 | 2 | sram_2dc0 | - | 7 |
-| 0x12dc2-12ebf | 254 | sram_2dc2 | - | 3 |
-| 0x12ec0-12ec1 | 2 | sram_2ec0 | - | 4 |
-| 0x12ec2-12f13 | 82 | sram_2ec2 | - | 2 |
-| 0x12fc0-12fc1 | 2 | sram_2fc0 | - | 8 |
-| 0x12fc2-13013 | 82 | sram_2fc2 | - | 4 |
-| 0x130c0-130c1 | 2 | sram_30c0 | - | 11 |
-| 0x130c2-130c3 | 2 | sram_30c2 | - | 10 |
-| 0x130c4-1311b | 88 | sram_30c4 | - | 2 |
-| 0x1311c-1311d | 2 | sram_311c | - | 9 |
-| 0x1311e-1311f | 2 | sram_311e | - | 9 |
-| 0x13120-13177 | 88 | sram_3120 | - | 1 |
-| 0x13178-13179 | 2 | sram_3178 | - | 11 |
-| 0x1317a-1317b | 2 | sram_317a | - | 10 |
-| 0x1317c-1319f | 36 | sram_317c | - | 2 |
-| 0x131a0-131a1 | 2 | sram_31a0 | - | 5 |
-| 0x131a2-13205 | 100 | sram_31a2 | - | 12 |
-| 0x13216-1324d | 56 | sram_3216 | - | 3 |
-| 0x13286-13287 | 2 | sram_3286 | - | 4 |
-| 0x13288-13289 | 2 | sram_3288 | - | 22 |
-| 0x1328a-1328b | 2 | sram_328a | - | 13 |
-| 0x1328c-1328d | 2 | sram_328c | - | 8 |
-| 0x1328e-1328f | 2 | sram_328e | - | 3 |
-| 0x13290-13291 | 2 | sram_3290 | - | 4 |
-| 0x13292-13293 | 2 | sram_3292 | - | 4 |
-| 0x13294-13295 | 2 | sram_3294 | - | 3 |
-| 0x13296-13297 | 2 | sram_3296 | - | 3 |
-| 0x13298-13299 | 2 | sram_3298 | - | 3 |
-| 0x1329a-1329b | 2 | sram_329a | - | 2 |
-| 0x1329c-1329d | 2 | sram_329c | - | 2 |
-| 0x1329e-1329f | 2 | sram_329e | - | 1 |
-| 0x132a0-132a1 | 2 | sram_32a0 | - | 2 |
-| 0x132a2-132a3 | 2 | sram_32a2 | - | 2 |
-| 0x132a4-132a5 | 2 | sram_32a4 | - | 1 |
-| 0x132a6-132a7 | 2 | sram_32a6 | - | 2 |
-| 0x132a8 | 1 | sram_32a8 | - | 9 |
-| 0x132a9 | 1 | sram_32a9 | - | 4 |
-| 0x132aa-132ab | 2 | sram_32aa | - | 8 |
-| 0x132ac-132ad | 2 | sram_32ac | - | 13 |
-| 0x132ae-132af | 2 | sram_32ae | - | 13 |
-| 0x132d0-132d1 | 2 | sram_32d0 | - | 5 |
-| 0x132e4 | 1 | sram_32e4 | - | 5 |
-| 0x132e5 | 1 | sram_32e5 | - | 7 |
-| 0x132f0-132f1 | 2 | sram_32f0 | - | 7 |
-| 0x132f2-132f3 | 2 | sram_32f2 | - | 9 |
-| 0x132f4-132f5 | 2 | sram_32f4 | - | 9 |
-| 0x132f6-132f7 | 2 | sram_32f6 | - | 12 |
-| 0x132f8-132f9 | 2 | sram_32f8 | - | 12 |
-| 0x132fa-132fb | 2 | sram_32fa | - | 7 |
-| 0x132fc-132fd | 2 | sram_32fc | - | 5 |
-| 0x13310-13311 | 2 | sram_3310 | - | 1 |
-| 0x13312-13313 | 2 | sram_3312 | - | 3 |
-| 0x13314-13315 | 2 | sram_3314 | - | 9 |
-| 0x13316-13317 | 2 | sram_3316 | - | 3 |
-| 0x13318-13319 | 2 | sram_3318 | - | 9 |
-| 0x1331a-1331b | 2 | sram_331a | - | 3 |
-| 0x1331c-1331d | 2 | sram_331c | - | 6 |
-| 0x1331e-1331f | 2 | sram_331e | - | 3 |
-| 0x13320-13321 | 2 | sram_3320 | - | 1 |
-| 0x13322-13323 | 2 | sram_3322 | - | 3 |
-| 0x13324-13325 | 2 | sram_3324 | - | 1 |
-| 0x13326-13327 | 2 | sram_3326 | - | 3 |
-| 0x13328-13329 | 2 | sram_3328 | - | 1 |
-| 0x1332a-1332b | 2 | sram_332a | - | 3 |
-| 0x1332c-13351 | 38 | sram_332c | - | 12 |
-| 0x13368-133cf | 104 | sram_3368 | - | 3 |
-| 0x134c8 | 1 | sram_34c8 | - | 2 |
-| 0x134c9-134f8 | 48 | sram_34c9 | - | 2 |
-| 0x1353d | 1 | sram_353d | - | 7 |
+| 0x10000 | 1 | sram_0000 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10001 | 1 | sram_0001 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x10002 | 1 | sram_0002 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10003 | 1 | sram_0003 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10010-10011 | 2 | sram_0010 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x10012-10013 | 2 | sram_0012 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 30 |
+| 0x10014-10015 | 2 | sram_0014 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10016-10017 | 2 | sram_0016 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10018-1001b | 4 | sram_0018 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10020-10021 | 2 | sram_0020 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 69 |
+| 0x10022-10023 | 2 | sram_0022 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10024-10025 | 2 | sram_0024 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10026-10027 | 2 | sram_0026 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10028-1003f | 24 | sram_0028 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10040-10041 | 2 | sram_0040 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10042 | 1 | sram_0042 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 13 |
+| 0x10043 | 1 | sram_0043 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 13 |
+| 0x10044-10045 | 2 | sram_0044 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x10046-10047 | 2 | sram_0046 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10048-1004f | 8 | sram_0048 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x10050-10051 | 2 | sram_0050 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x10052 | 1 | sram_0052 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10053 | 1 | sram_0053 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10054-10055 | 2 | sram_0054 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10056-1005b | 6 | sram_0056 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x1005c-1005d | 2 | sram_005c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 16 |
+| 0x1005e-1005f | 2 | sram_005e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x10060-1007d | 30 | sram_0060 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x1007e-1007f | 2 | sram_007e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10080-100a7 | 40 | sram_0080 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x100a8-100a9 | 2 | sram_00a8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x100aa | 1 | sram_00aa | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x100ab | 1 | sram_00ab | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x100ac-100ad | 2 | sram_00ac | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x100ae-100af | 2 | sram_00ae | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x100b0 | 1 | sram_00b0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x100b1 | 1 | sram_00b1 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 0 |
+| 0x100b2-100b3 | 2 | sram_00b2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x100b4-100b5 | 2 | sram_00b4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x100b6-100b7 | 2 | sram_00b6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x100bc-100bd | 2 | sram_00bc | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x100be-100bf | 2 | sram_00be | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x100c4-100c5 | 2 | sram_00c4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x100c6-100cb | 6 | sram_00c6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x100d0-100d1 | 2 | sram_00d0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x100d2-100d3 | 2 | sram_00d2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x100d4-100fb | 40 | sram_00d4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 32 |
+| 0x100fc-100fd | 2 | sram_00fc | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x100fe-10125 | 40 | sram_00fe | save/load code f000:8307/7fa0 copies only 3550-3fbf | 19 |
+| 0x10126-10127 | 2 | sram_0126 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10128-10bff | 2776 | sram_0128 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 134 |
+| 0x10c00-10c01 | 2 | sram_0c00 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10c02 | 1 | sram_0c02 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10c03-10c04 | 2 | sram_0c03 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c05 | 1 | sram_0c05 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10c06 | 1 | sram_0c06 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10c07 | 1 | sram_0c07 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c08 | 1 | sram_0c08 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c09 | 1 | sram_0c09 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10c0a | 1 | sram_0c0a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10c0b | 1 | sram_0c0b | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c0c | 1 | sram_0c0c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c0d | 1 | sram_0c0d | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c0e-10c11 | 4 | sram_0c0e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10c12 | 1 | sram_0c12 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c13-10c14 | 2 | sram_0c13 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10c15-10c16 | 2 | sram_0c15 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c17-10c24 | 14 | sram_0c17 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10c25 | 1 | sram_0c25 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c26 | 1 | sram_0c26 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10c27-10c29 | 3 | sram_0c27 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10c2a-10c2b | 2 | sram_0c2a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10c2c-10d4f | 292 | sram_0c2c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10d50 | 1 | sram_0d50 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10d51 | 1 | sram_0d51 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x10d52 | 1 | sram_0d52 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10d53 | 1 | sram_0d53 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10d54 | 1 | sram_0d54 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10d55 | 1 | sram_0d55 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10d56-10d57 | 2 | sram_0d56 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10d58 | 1 | sram_0d58 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10d59 | 1 | sram_0d59 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x10d5a | 1 | sram_0d5a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10d5b | 1 | sram_0d5b | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10d5c | 1 | sram_0d5c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10d5d | 1 | sram_0d5d | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10d5e | 1 | sram_0d5e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x10d5f-10d60 | 2 | sram_0d5f | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10d61-10d62 | 2 | sram_0d61 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10d63-10d64 | 2 | sram_0d63 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10d65-10d66 | 2 | sram_0d65 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x10d67 | 1 | sram_0d67 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10d68 | 1 | sram_0d68 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10d69 | 1 | sram_0d69 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10d6a-10d6c | 3 | sram_0d6a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10d6d | 1 | sram_0d6d | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x10d6e | 1 | sram_0d6e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x10d6f-118d5 | 2919 | sram_0d6f | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x118d6-118d7 | 2 | sram_18d6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x118d8-120f1 | 2074 | sram_18d8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 26 |
+| 0x120f2-120f3 | 2 | sram_20f2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x120f4-120f5 | 2 | sram_20f4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x120f6-120f7 | 2 | sram_20f6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x120f8-120f9 | 2 | sram_20f8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x12140-12141 | 2 | sram_2140 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x12180 | 1 | sram_2180 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 23 |
+| 0x12181 | 1 | sram_2181 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 15 |
+| 0x12182 | 1 | sram_2182 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x12183 | 1 | sram_2183 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 0 |
+| 0x12184 | 1 | sram_2184 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 10 |
+| 0x12185 | 1 | sram_2185 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 29 |
+| 0x12186 | 1 | sram_2186 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x12187 | 1 | sram_2187 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x12191-12192 | 2 | sram_2191 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 11 |
+| 0x12193 | 1 | sram_2193 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 14 |
+| 0x1219c | 1 | sram_219c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x1219d | 1 | sram_219d | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x1219e | 1 | sram_219e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x1219f | 1 | sram_219f | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x121a0-121a1 | 2 | sram_21a0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x121a2-121a3 | 2 | sram_21a2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121a4-121a5 | 2 | sram_21a4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121a6-121a7 | 2 | sram_21a6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121a8-121a9 | 2 | sram_21a8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121aa-121ab | 2 | sram_21aa | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121ac-121ad | 2 | sram_21ac | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121ae-121af | 2 | sram_21ae | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121b0-121b1 | 2 | sram_21b0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121b2-121b3 | 2 | sram_21b2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121b4-121b5 | 2 | sram_21b4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121b6-121b7 | 2 | sram_21b6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121b8-121b9 | 2 | sram_21b8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121ba-121bb | 2 | sram_21ba | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x121bc-12217 | 92 | sram_21bc | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x12218-12219 | 2 | sram_2218 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x1221a-1221b | 2 | sram_221a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x1221c-12287 | 108 | sram_221c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x12288-12289 | 2 | sram_2288 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x1228a-1228b | 2 | sram_228a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 0 |
+| 0x1228c | 1 | sram_228c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x1228d | 1 | sram_228d | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x1228e | 1 | sram_228e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x1228f | 1 | sram_228f | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x12290 | 1 | sram_2290 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x12291-122f3 | 99 | sram_2291 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 0 |
+| 0x122f4 | 1 | sram_22f4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 0 |
+| 0x122f5-126db | 999 | sram_22f5 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 0 |
+| 0x126dc | 1 | sram_26dc | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x126dd | 1 | sram_26dd | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x126de-126df | 2 | sram_26de | save/load code f000:8307/7fa0 copies only 3550-3fbf | 0 |
+| 0x126e0 | 1 | sram_26e0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 32 |
+| 0x126e1 | 1 | sram_26e1 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x126e2 | 1 | sram_26e2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x126e3-126e9 | 7 | sram_26e3 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x126ea | 1 | sram_26ea | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x126eb | 1 | sram_26eb | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x126ec | 1 | sram_26ec | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x126ed-126ef | 3 | sram_26ed | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x126f0-126f1 | 2 | sram_26f0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x126f2-12d8b | 1690 | sram_26f2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 44 |
+| 0x12d8c-12d8d | 2 | sram_2d8c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 11 |
+| 0x12d8e | 1 | sram_2d8e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x12d8f | 1 | sram_2d8f | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x12d90 | 1 | sram_2d90 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x12d96 | 1 | sram_2d96 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x12d97-12d9c | 6 | sram_2d97 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x12da2-12da8 | 7 | sram_2da2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x12dae-12db4 | 7 | sram_2dae | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x12dba-12dbd | 4 | sram_2dba | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x12dbe-12dbf | 2 | sram_2dbe | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x12dc0-12dc1 | 2 | sram_2dc0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x12dc2-12ebf | 254 | sram_2dc2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x12ec0-12ec1 | 2 | sram_2ec0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x12ec2-12f13 | 82 | sram_2ec2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x12fc0-12fc1 | 2 | sram_2fc0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x12fc2-13013 | 82 | sram_2fc2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x130c0-130c1 | 2 | sram_30c0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 11 |
+| 0x130c2-130c3 | 2 | sram_30c2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 10 |
+| 0x130c4-1311b | 88 | sram_30c4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x1311c-1311d | 2 | sram_311c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 9 |
+| 0x1311e-1311f | 2 | sram_311e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 9 |
+| 0x13120-13177 | 88 | sram_3120 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x13178-13179 | 2 | sram_3178 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 11 |
+| 0x1317a-1317b | 2 | sram_317a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 10 |
+| 0x1317c-1319f | 36 | sram_317c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x131a0-131a1 | 2 | sram_31a0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x131a2-13205 | 100 | sram_31a2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 12 |
+| 0x13216-1324d | 56 | sram_3216 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13286-13287 | 2 | sram_3286 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x13288-13289 | 2 | sram_3288 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 22 |
+| 0x1328a-1328b | 2 | sram_328a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 13 |
+| 0x1328c-1328d | 2 | sram_328c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x1328e-1328f | 2 | sram_328e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13290-13291 | 2 | sram_3290 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x13292-13293 | 2 | sram_3292 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x13294-13295 | 2 | sram_3294 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13296-13297 | 2 | sram_3296 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13298-13299 | 2 | sram_3298 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x1329a-1329b | 2 | sram_329a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x1329c-1329d | 2 | sram_329c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x1329e-1329f | 2 | sram_329e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x132a0-132a1 | 2 | sram_32a0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x132a2-132a3 | 2 | sram_32a2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x132a4-132a5 | 2 | sram_32a4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x132a6-132a7 | 2 | sram_32a6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x132a8 | 1 | sram_32a8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 9 |
+| 0x132a9 | 1 | sram_32a9 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 4 |
+| 0x132aa-132ab | 2 | sram_32aa | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x132ac-132ad | 2 | sram_32ac | save/load code f000:8307/7fa0 copies only 3550-3fbf | 13 |
+| 0x132ae-132af | 2 | sram_32ae | save/load code f000:8307/7fa0 copies only 3550-3fbf | 13 |
+| 0x132d0-132d1 | 2 | sram_32d0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x132e4 | 1 | sram_32e4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x132e5 | 1 | sram_32e5 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x132f0-132f1 | 2 | sram_32f0 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x132f2-132f3 | 2 | sram_32f2 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 9 |
+| 0x132f4-132f5 | 2 | sram_32f4 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 9 |
+| 0x132f6-132f7 | 2 | sram_32f6 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 12 |
+| 0x132f8-132f9 | 2 | sram_32f8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 12 |
+| 0x132fa-132fb | 2 | sram_32fa | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
+| 0x132fc-132fd | 2 | sram_32fc | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x13310-13311 | 2 | sram_3310 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x13312-13313 | 2 | sram_3312 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13314-13315 | 2 | sram_3314 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 9 |
+| 0x13316-13317 | 2 | sram_3316 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13318-13319 | 2 | sram_3318 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 9 |
+| 0x1331a-1331b | 2 | sram_331a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x1331c-1331d | 2 | sram_331c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x1331e-1331f | 2 | sram_331e | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13320-13321 | 2 | sram_3320 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x13322-13323 | 2 | sram_3322 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13324-13325 | 2 | sram_3324 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x13326-13327 | 2 | sram_3326 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x13328-13329 | 2 | sram_3328 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 1 |
+| 0x1332a-1332b | 2 | sram_332a | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x1332c-13351 | 38 | sram_332c | save/load code f000:8307/7fa0 copies only 3550-3fbf | 12 |
+| 0x13368-133cf | 104 | sram_3368 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 3 |
+| 0x134c8 | 1 | sram_34c8 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x134c9-134f8 | 48 | sram_34c9 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 2 |
+| 0x1353d | 1 | sram_353d | save/load code f000:8307/7fa0 copies only 3550-3fbf | 7 |
 | 0x13550 | 1 | sram_3550 | - | 2 |
 | 0x13551-1355d | 13 | sram_3551 | - | 2 |
 | 0x1355e-1355f | 2 | sram_355e | - | 3 |
 | 0x13560-13fbf | 2656 | sram_3560 | - | 7 |
-| 0x14060-14061 | 2 | sram_4060 | - | 8 |
-| 0x14070 | 1 | sram_4070 | - | 11 |
-| 0x14071 | 1 | sram_4071 | - | 5 |
-| 0x14072 | 1 | sram_4072 | - | 6 |
+| 0x14060-14061 | 2 | sram_4060 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 8 |
+| 0x14070 | 1 | sram_4070 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 11 |
+| 0x14071 | 1 | sram_4071 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
+| 0x14072 | 1 | sram_4072 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
+| 0x13550-1355d | 14 | save_signature | code f000:845b writes from ROM f000:9154; f000:7fb2 checks | f000:845b |
+| 0x1355e-1355f | 2 | save_checksum | code f000:85f2-860b; recomputed 0x5705 over s25 | f000:860b |
+| 0x13560-135bf | 96 | save_endless_ranking | code f000:8483 copy from 121b8 | f000:8483 |
+| 0x135c0-135ff | 64 | save_mode2_ranking | code f000:84ab copy from 12218 | f000:84ab |
+| 0x13600-13617 | 24 | save_stat1_top3 | code f000:84d3 copy from 12258 | f000:84d3 |
+| 0x13618-1362f | 24 | save_stat2_top3 | code f000:84fc copy from 12270 | f000:84fc |
+| 0x13630-13637 | 8 | save_stat3_best | code f000:8525 copy from 12288 | f000:8525 |
+| 0x13638-13a83 | 1100 | save_puzzle_status | code f000:854e copy from 12290 | f000:854e |
+| 0x13a84 | 1 | save_start_level | code f000:8577 copy from 12191 | f000:8577 |
+| 0x13a85 | 1 | save_unlocked_level | code f000:85a0 copy from 126dc | f000:85a0 |
+| 0x13a86 | 1 | save_option | code f000:85c9 copy from 126dd | f000:85c9 |
+| 0x13a88-13fbf | 1336 | save_backup_copy | code f000:860e copy; restore f000:7fc6,f000:810c | f000:8632 |
 
-## Game code that changes saved values (108)
+## Game code that changes saved values (115)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -368,3 +403,10 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | f000:c06f | add_sub_sram_0020_etc *(guessed)* | sram_0020, sram_00d4, sram_2184, sram_2186, sram_4060 |
 | f000:c429 | set_sram_0020_etc_const *(guessed)* | sram_0020, sram_4060 |
 | f000:c4bf | set_sram_0020_const *(guessed)* | sram_0020 |
+| f000:8307 | save_data_prompt_and_write | 13550-13a87, 13a88-13fbf |
+| f000:7fa0 | load_data_at_boot | 12191, 121b8-126db, 126dc, 126dd (and 13550 from backup on error) |
+| f000:8b51 | menu_save_load_pair | 13550-13fbf / work copies |
+| f000:79ed | endless_results_records | 121b8-12217, 12258-12287, 12288, 126dc |
+| f000:7489 | mode2_results_records | 12218-12257, 12258-12287 |
+| f000:7856 | result_grades | 1219c-1219e |
+| f000:9dd8 | level_select | 12191 |

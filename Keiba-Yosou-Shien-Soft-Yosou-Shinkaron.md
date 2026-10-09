@@ -22,16 +22,22 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x40-0xe7 (168 bytes) <-> RAM 0x1a00
-- SRAM 0xe8-0x18f (168 bytes) <-> RAM 0x1a00
-- SRAM 0x2998-0x2d00 (873 bytes) <-> RAM 0x1a00
-- SRAM 0x2d01-0x3069 (873 bytes) <-> RAM 0x1a00
+- SRAM 0x4-0x4 (1 bytes) <-> RAM 0x012d
 
-Each block is protected by a [checksum](Glossary#checksum-in-a-save): a 16-bit sum of 0x5ffe bytes, stored right after them.
+**Checksum:** A 16-bit sum of bytes 0x0000-0x5FFD is stored little-endian at 0x5FFE, written by code at 8000:02b3 and checked at boot by 8000:0265. Verified by recomputing it over real saves made by playing.
 
-Save code (segment:offset): writes `8000:6f79`, `8000:730b`, `8000:853c`; reads `8000:0184`, `8000:0231`, `8000:6f99`, `8000:73dc`, `8000:850b`, `8000:85d3`, `8000:95d0`, `8000:bb03`.
+Save code (segment:offset): writes `8000:02b3`, `8000:853c`, `8000:6f79`, `8000:ae05`, `8000:8c41`, `8000:8c74`; reads `8000:0231`, `8000:0184`, `8000:850b`, `8000:6f99`, `8000:87c1`.
 
-**What the save holds:** 35 fields are mapped, including rec_1a, rec_gap1a, rec_1a0c, rec_gap1a0f, rec_1b, rec_1b5a, rec_1b5b, rec_1b5c, rec_1b5d, rec_1b5e, rec_1b5f, rec_gap1b.
+**What the save holds:** 34 fields are mapped, including magic, active logic slot, logic1 name, logic1 used, logic1 rules, race number, race day, race month, distance, venue, runners, checksum, work area, not used.
+
+**How to save and load:**
+
+- This program saves by itself: race cards and prediction logic are written to the cartridge memory as soon as you change them; there is no save menu.
+- At the very first start (or if the saved data is damaged) it shows a welcome message and fills the memory with 9 sample races and the sample logic "SAMPLE-1".
+- Up to 14 race cards and 3 prediction-logic slots are kept; the logic menu chooses which slot is active, and that choice is saved too.
+- Loading is automatic: switch the system on and the stored race list appears.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/keiba-yosou-shien-soft-yosou-shinkaron/keiba-yosou-shien-soft-yosou-shinkaron.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Keiba Yosou Shien Soft: Yosou Shinkaron save map](Keiba-Yosou-Shien-Soft-Yosou-Shinkaron-Save-map)**
 

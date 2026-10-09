@@ -6,17 +6,42 @@
 
 **Blue Wing Blitz** (Japanese: ブルーウィングブリッツ) is a WonderSwan Color game. **Release:** Japan: 5 July 2001. It was developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `02103fc5fc97c3a38834ced32a3cfe6523832535`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/blue-wing-blitz/opening/f000182.png"><img src="images/blue-wing-blitz/opening/f000182.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000238.png"><img src="images/blue-wing-blitz/title-menus/f000238.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000412.png"><img src="images/blue-wing-blitz/title-menus/f000412.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000744.png"><img src="images/blue-wing-blitz/title-menus/f000744.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000998.png"><img src="images/blue-wing-blitz/title-menus/f000998.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f001076.png"><img src="images/blue-wing-blitz/title-menus/f001076.png" width="224" alt="Blue Wing Blitz screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Blue-Wing-Blitz-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x6000-0x65ff (1,536 bytes) <-> RAM 0x10200
+- SRAM 0x6600-0x69ff (1,024 bytes) <-> RAM 0x10800
+- SRAM 0x6a00-0x6bff (512 bytes) <-> RAM 0x10f00
+- SRAM 0x7600-0x79ff (1,024 bytes) <-> RAM 0x10800
+
+**Checksum:** An 8-bit sum: byte 0x6C00 holds marker 0x49, and byte 0x6C01 holds the 8-bit sum of bytes 0x6000-0x6C00 (0xC01 bytes, marker included), written by code at f000:7f50-7f6b and checked at load by f000:801f-8044. A short save uses the same rule over 0x7600-0x7A00, stored into 0x7A01, though that path only exists in code and has never been filled. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `f000:7df2`; reads `f000:7f83`.
+
+**What the save holds:** 35 fields are mapped, including work area (not save data), last save kind, turn number, player name, save marker, checksum, short save marker, not used.
+
+**How to save and load:**
+
+- The game saves on the cartridge's battery memory.
+- At the start of every turn on the map a banner shows "TURN nn/99" and "SAVE -> PUSH START": press START there to save the mission as it stands.
+- There is one mission save; a new save replaces the old one. (The game also has a second, smaller save kind that was not seen in play.)
+- To load, choose CONTINUE on the title screen (the cursor starts on it when a save exists). The map comes back at the saved turn.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/blue-wing-blitz/blue-wing-blitz.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Blue Wing Blitz save map](Blue-Wing-Blitz-Save-map)**
 
 ## Controls
 

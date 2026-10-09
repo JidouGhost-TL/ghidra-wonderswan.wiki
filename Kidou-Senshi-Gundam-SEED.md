@@ -6,17 +6,47 @@
 
 **Kidou Senshi Gundam SEED** (Japanese: 機動戦士ガンダムSEED) is a WonderSwan Color game. **Release:** Japan: 15 March 2003. It was developed by Arowana and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kidou-senshi-gundam-seed/opening/f000294.png"><img src="images/kidou-senshi-gundam-seed/opening/f000294.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f001374.png"><img src="images/kidou-senshi-gundam-seed/opening/f001374.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f001554.png"><img src="images/kidou-senshi-gundam-seed/opening/f001554.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f002612.png"><img src="images/kidou-senshi-gundam-seed/opening/f002612.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f003014.png"><img src="images/kidou-senshi-gundam-seed/opening/f003014.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f003112.png"><img src="images/kidou-senshi-gundam-seed/opening/f003112.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Kidou-Senshi-Gundam-SEED-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x0-0xa (11 bytes) <-> RAM 0xc5cc
+- SRAM 0xb-0x14 (10 bytes) <-> RAM 0xc652
+- SRAM 0x19-0x43d (1,061 bytes) <-> RAM 0xc5d1
+- SRAM 0x43e-0x4f2 (181 bytes) <-> RAM 0xdaf0
+- SRAM 0x4f3-0x6f2 (512 bytes) <-> RAM 0xfe00
+- SRAM 0x6f3-0x36f2 (12,288 bytes) <-> RAM 0x4000
+- SRAM 0x36f3-0x46f2 (4,096 bytes) <-> RAM 0x0800
+- SRAM 0x46f3-0x48aa (440 bytes) <-> RAM 0xc412
+- SRAM 0x48ab-0x48af (5 bytes) <-> RAM 0xefe4
+- SRAM 0x48b0-0x48b0 (1 bytes) <-> RAM 0xda93
+- SRAM 0x48b1-0x48b1 (1 bytes) <-> RAM 0xdaa1
+- SRAM 0x48b2-0x48b5 (4 bytes) <-> RAM 0xf008
+
+**Checksum:** None. The power-on check at 5000:eace compares only "SEED" and the 16-bit value 0x0870; the loaders at 5000:ea7c and 5000:ec5d are plain copy loops that read no other bytes.
+
+**What the save holds:** 24 fields are mapped, including signature, format version, story save present, suspended game present, story: total score, suspend: scene number, suspend: game work memory, suspend: work memory, suspend: colour palettes, suspend: tile graphics, suspend: object list, suspend: settings and milestones, suspend: total score.
+
+**How to save and load:**
+
+- Suspend: during a mission press START to pause; the game asks whether to suspend (ゲームを中断しますか?). Answer yes (はい) and it saves the mission as it is and switches itself off.
+- Resume: at the title choose CONTINUE. A suspended mission can be resumed only once; after resuming, the suspend save is used up.
+- Story progress (mission reached, total score) is a separate small record that the game writes after missions and at the ending; choose LOAD at the title to carry on from it.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-seed/kidou-senshi-gundam-seed.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kidou Senshi Gundam SEED save map](Kidou-Senshi-Gundam-SEED-Save-map)**
 
 ## Controls
 

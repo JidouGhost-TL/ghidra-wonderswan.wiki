@@ -96,9 +96,19 @@ Status labels are explained on the [Passwords](Passwords) page.
 ## Save data
 
 
-No checksum over the save blocks was found.
+**Checksum:** None. The loader only compares the "MAKAIMURA" signature at 4000:093b and range-checks the area, weapon and lives values at 4000:053f and 4000:0653; no routine sums over SRAM.
 
-**What the save holds:** 92 fields are mapped; their meanings are not named yet.
+**What the save holds:** 73 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint lives, demon book seen, item book seen, deaths and more.
+
+**How to save and load:**
+
+- There is no save command: the game saves by itself to the cartridge's battery memory as you play.
+- Your place (area, score, lives, weapon) is saved at each stage start, at checkpoints partway through a stage, and when a stage is cleared.
+- To resume, turn the system on, press START at the title, and choose CONTINUE (the cursor starts on it). You restart at the last checkpoint.
+- If no game was ever started on the cartridge, CONTINUE simply starts a new game.
+- OPTION settings (level, number of players, button layout) and the LIBRARY books and records are kept on the cartridge too.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makaimura-for-wonderswan/makaimura-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Makaimura for WonderSwan save map](Makaimura-for-WonderSwan-Save-map)**
 

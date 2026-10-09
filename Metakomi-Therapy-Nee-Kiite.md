@@ -6,9 +6,9 @@
 
 **Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
 
-**What's documented here:** animation test, secret information viewer that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** animation test, secret information viewer that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -63,6 +63,30 @@ A hidden read-only screen that lists the saved records as columns of numbers, wi
 <table>
 <tr><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png" width="224" alt="The secret information viewer: a grid of stored values."></a><br><sub>The secret information viewer: a grid of stored values.</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png" width="224" alt="The secret information viewer page headed 秘密情報."></a><br><sub>The secret information viewer page headed 秘密情報.</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png" width="224" alt="X3 moves the field cursor; the rows scroll to 1-16"></a><br><sub>X3 moves the field cursor; the rows scroll to 1-16</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x8-0x8 (1 bytes) <-> RAM 0xd
+- SRAM 0x6f81-0x7fff (4,223 bytes) <-> RAM 0x02e1
+
+**Checksum:** None. The only validity check at boot is the "YOUYOU00" signature at e000:3b14; if it does not match, the whole SRAM is formatted at e000:3b77, and no SRAM routine computes a sum.
+
+**What the save holds:** 23 fields are mapped, including signature, person count, story flags, flag 3: introduction finished, people list (names as shown), person records, record: called name, record: sex and blood type, record: birthday, not used.
+
+**How to save and load:**
+
+- The game saves automatically; there is no save menu.
+- Everything you tell Youyou (people's names, blood types, birthdays, relationships and so on) is written to the cartridge as soon as you answer.
+- The game knows up to 40 people, including yourself.
+- To continue, turn the game on and press START on the title screen: Youyou greets you as a returning visitor.
+- If the cartridge has no saved data, Youyou introduces itself as on a first meeting and the save is created from scratch.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Metakomi Therapy: Nee Kiite! save map](Metakomi-Therapy-Nee-Kiite-Save-map)**
 
 ## Controls
 

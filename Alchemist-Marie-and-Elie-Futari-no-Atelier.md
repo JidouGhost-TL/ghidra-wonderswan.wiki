@@ -19,9 +19,23 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 1 fields are mapped; their meanings are not named yet.
+- SRAM 0x57e8-0x57e9 (2 bytes) <-> RAM 0x038e
+- SRAM 0x5b00-0x5f05 (1,030 bytes) <-> RAM 0xca00
+
+**Checksum:** An 8-bit sum of record bytes 0x000-0x9A5 is stored at 0x9A6, followed by a constant byte 0x63 that the reader never checks. It is written by code at c000:992d and checked at c000:9960, and the global record uses the same scheme over 0x000-0x403. Verified by recomputing it over real saves made by playing, matching in all 3 copies.
+
+**What the save holds:** 49 fields are mapped, including slots copy A, slots copy B, slots copy C, slot magic, char mp, char carried items, slot money, slot accepted requests, slot event flags, slot days left, slot request count, slot checksum, slot end marker, slot2 copy A and more.
+
+**How to save and load:**
+
+- Save from the workshop: open the command menu (アイテム / 調合 / 装備 / ステータス / スケジュール / システム), choose システム, then セーブ.
+- Pick one of three slots (データ1-3); a used slot asks for confirmation. The slot shows year, month, day, money and the number of accepted requests.
+- There is no automatic save of your game progress; only the extras/item album record is updated by itself during play.
+- To load: at power-on press A on the title picture; the menu gains a continue item with the cursor on it; choose the slot. You can also load from システム → ロード.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/alchemist-marie-and-elie-futari-no-atelier/alchemist-marie-and-elie-futari-no-atelier.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Alchemist Marie & Elie: Futari no Atelier save map](Alchemist-Marie-and-Elie-Futari-no-Atelier-Save-map)**
 

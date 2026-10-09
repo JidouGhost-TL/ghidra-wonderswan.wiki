@@ -6,9 +6,9 @@
 
 **Uzumaki: Noroi Simulation** (Japanese: うずまき 〜呪いシミュレーション〜) is a WonderSwan game. **Release:** Japan: 4 March 2000. It was developed and published by Omega Micott. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`).
 
-**What's documented here:** save memory error screen that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** save memory error screen that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -48,6 +48,31 @@ Found in the game code, but not reachable in the game and without a patch:
 
 - **Save memory read error message**: An "EEPROM Read Error" message the game prints if reading the save memory fails. Found in the code; we could not trigger it in the emulator: saves filled with garbage are quietly reformatted instead, and the message appears only if the game itself passes the save routines an invalid chip type or address. (found in the code; we could not trigger it in the emulator)
 - **Save memory write error message**: An "EEPROM Write Error" message the game prints if writing to the save memory fails. Found in the code; we could not trigger it in the emulator: saves filled with garbage are quietly reformatted instead, and the message appears only if the game itself passes the save routines an invalid chip type or address. (found in the code; we could not trigger it in the emulator)
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x4-0x31 (46 bytes) <-> RAM 0x0000
+- cartridge EEPROM 0x200-0x2d9 (218 bytes) <-> RAM 0x0000
+- cartridge EEPROM 0x400-0x4d9 (218 bytes) <-> RAM 0x0000
+- cartridge EEPROM 0x600-0x6d9 (218 bytes) <-> RAM 0x0000
+
+**Checksum:** A 16-bit sum is computed over each 0xDA-byte slot (109 little-endian words, with the checksum word at slot+2 treated as zero during the sum), marked "UZ" at slot+0; it is written by code at 4000:bc5b and checked at 4000:bce3. Verified by recomputing it over real saves made by playing. The snail-mode "MY" record at 0x004 uses the same sum, at 4000:bd3f, but that one is known only from the code, since no such save exists to check it against.
+
+**What the save holds:** 37 fields are mapped, including format mark, snail-raising record: mark, save slot n (n=1  3), slot mark, slot checksum, scenario, current location, lives, item table at scenario start, script base, not used.
+
+**How to save and load:**
+
+- Saving is manual. On the town map press A to open the command menu, scroll down to システム (System), choose 保存 (Save), pick one of the three slots and confirm with 保存.
+- A saved slot is labelled with its scenario number (for example "2.シナリオ 1"); empty slots read データ無し.
+- To load, choose 続きから (Continue) on the title screen and pick a slot. 続きから only appears once a valid save exists.
+- The snail-raising mode (マイマイ育成) keeps its own separate record, saved when you leave that mode.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-noroi-simulation/uzumaki-noroi-simulation.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Uzumaki: Noroi Simulation save map](Uzumaki-Noroi-Simulation-Save-map)**
 
 ## Controls
 

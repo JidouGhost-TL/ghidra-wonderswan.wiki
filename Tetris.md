@@ -19,11 +19,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes not found; reads `4000:7a61`.
+- cartridge EEPROM 0x0-0x71 (114 bytes) <-> RAM 0x054e
 
-**What the save holds:** 6 fields are mapped; their meanings are not named yet.
+**Checksum:** A 16-bit XOR of the 57 data words (bytes 0x00-0x71) is also XORed with the 8 words of the ROM key "Vanguard" (UTF-16LE text at 5000:0d62, net value 0x003c) and stored at word 0x3a (byte 0x74); word 0x39 is skipped. Code at 4000:7b0c writes it and 4000:7ad7 checks it. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 54 fields are mapped, including ghost piece, next piece, option cursor, marathon score, marathon time, marathon lines, 40lines score, 40lines time, 3min score, 3min lines, checksum.
+
+**How to save and load:**
+
+- Tetris saves automatically to the cartridge's built-in memory; there is no save menu.
+- Options (NEXT PIECE, GHOST PIECE, HOLD, BGM, SE) are saved when you leave the OPTION screen with EXIT.
+- The Marathon, 40 lines and 3 minutes rankings (top 3 each) are saved after you enter your initials for a new ranking.
+- Everything is loaded automatically when the game is switched on. If the saved data is damaged, the game quietly goes back to the default options and rankings.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tetris/tetris.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Tetris save map](Tetris-Save-map)**
 

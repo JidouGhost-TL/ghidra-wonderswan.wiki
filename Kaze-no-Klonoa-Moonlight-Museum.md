@@ -6,17 +6,42 @@
 
 **Kaze no Klonoa: Moonlight Museum** (Japanese: 風のクロノア ムーンライトミュージアム) is a WonderSwan game. **Release:** Japan: 20 May 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000126.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000126.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000386.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000386.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000478.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000478.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Kaze-no-Klonoa-Moonlight-Museum-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x42-0x61 (32 bytes) <-> RAM 0x13e0
+- SRAM 0x82-0xbd (60 bytes) <-> RAM 0x1480
+- SRAM 0xc2-0xfd (60 bytes) <-> RAM 0x1480
+- SRAM 0x102-0x13d (60 bytes) <-> RAM 0x1480
+- SRAM 0x142-0x17d (60 bytes) <-> RAM 0x1480
+- built-in EEPROM 0xc-0x17 (12 bytes) <-> RAM 0x12ca
+
+**Checksum:** None. The loader at 4000:F302 copies the blocks without checking them; the only checks are the "KLONOA " signature at 4000:F2BE, which wipes 0008-01FF on a mismatch, and the FEFE block markers.
+
+**What the save holds:** 48 fields are mapped, including signature, mid-vision marker, lives, lives copy, vision number, file slot, current-game marker, file number, progress, lives carried, game key.
+
+**How to save and load:**
+
+- There is no save command during play: entering a vision and losing a life save automatically, so you can resume that vision later.
+- At the title screen, "ビジョンのとちゅうから" (continue from the middle of the vision) appears when a vision is in progress and restarts it with the lives you had left. A game over removes that choice.
+- Progress between visions (dream stones, unlocked visions, lives, best times) is kept on one of three game files, written from the game's file-save screen and picked again from the file screen.
+- On a blank cartridge only "はじめから" (new game) is offered.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kaze no Klonoa: Moonlight Museum save map](Kaze-no-Klonoa-Moonlight-Museum-Save-map)**
 
 ## Controls
 

@@ -6,17 +6,34 @@
 
 **Digimon Adventure: Anode Tamer** (Japanese: デジモンアドベンチャー アノードテイマー) is a WonderSwan game. **Release:** Japan: 16 December 1999 (date not certain). It was developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9db54826c2887dea07aac774bd15e092596e37af`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digimon-adventure-anode-tamer/opening/f000114.png"><img src="images/digimon-adventure-anode-tamer/opening/f000114.png" width="224" alt="Digimon Adventure: Anode Tamer screenshot"></a> <a href="images/digimon-adventure-anode-tamer/title-menus/f000544.png"><img src="images/digimon-adventure-anode-tamer/title-menus/f000544.png" width="224" alt="Digimon Adventure: Anode Tamer screenshot"></a> <a href="images/digimon-adventure-anode-tamer/title-menus/f000624.png"><img src="images/digimon-adventure-anode-tamer/title-menus/f000624.png" width="224" alt="Digimon Adventure: Anode Tamer screenshot"></a> <a href="images/digimon-adventure-anode-tamer/title-menus/f001216.png"><img src="images/digimon-adventure-anode-tamer/title-menus/f001216.png" width="224" alt="Digimon Adventure: Anode Tamer screenshot"></a> <a href="images/digimon-adventure-anode-tamer/title-menus/f001280.png"><img src="images/digimon-adventure-anode-tamer/title-menus/f001280.png" width="224" alt="Digimon Adventure: Anode Tamer screenshot"></a> <a href="images/digimon-adventure-anode-tamer/title-menus/f003710.png"><img src="images/digimon-adventure-anode-tamer/title-menus/f003710.png" width="224" alt="Digimon Adventure: Anode Tamer screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Digimon-Adventure-Anode-Tamer-Screenshots).
+
+## Save data
+
+
+**Checksum:** A CRC-16/KERMIT checksum (polynomial 0x1021 reflected, initial value 0, table at d000:05c0/06c0) is computed over copy bytes 1 through 0xB22 (the length, data, and end marker) and stored low byte first. Verified by recomputing it over real saves made by playing, matching in both copies.
+
+**What the save holds:** 50 fields are mapped, including game work memory, slot0 start marker, slot0 length, game tag, Digimon list, record: in use, record: species, Digimon count, slot0 end marker, slot0 checksum, slot1 (backup copy).
+
+**How to save and load:**
+
+- Saving is done from the field menu at the desk on the island map: stand at the desk, press A, choose セーブ (Save); the game answers セーブしたよ.
+- The game keeps two identical copies of the save on the cartridge; if the first is damaged it uses the second.
+- To load, choose つづきから (Continue) on the title screen; it only appears when a save exists.
+- Continue puts you back on the map at the spot where you saved.
+- はじめから (New Game) starts over with name entry.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-anode-tamer/digimon-adventure-anode-tamer.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Digimon Adventure: Anode Tamer save map](Digimon-Adventure-Anode-Tamer-Save-map)**
 
 ## Controls
 

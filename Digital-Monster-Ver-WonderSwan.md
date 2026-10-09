@@ -6,17 +6,38 @@
 
 **Digital Monster Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 March 1999. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digital-monster-ver-wonderswan/opening/f000542.png"><img src="images/digital-monster-ver-wonderswan/opening/f000542.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot"></a> <a href="images/digital-monster-ver-wonderswan/opening/f000614.png"><img src="images/digital-monster-ver-wonderswan/opening/f000614.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot"></a> <a href="images/digital-monster-ver-wonderswan/opening/f000794.png"><img src="images/digital-monster-ver-wonderswan/opening/f000794.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot"></a> <a href="images/digital-monster-ver-wonderswan/title-menus/f000182.png"><img src="images/digital-monster-ver-wonderswan/title-menus/f000182.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot"></a> <a href="images/digital-monster-ver-wonderswan/title-menus/f000602.png"><img src="images/digital-monster-ver-wonderswan/title-menus/f000602.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot"></a> <a href="images/digital-monster-ver-wonderswan/title-menus/f000782.png"><img src="images/digital-monster-ver-wonderswan/title-menus/f000782.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Digital-Monster-Ver-WonderSwan-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7000-0x735f (864 bytes) <-> RAM 0x10b52
+
+**Checksum:** A CRC-16/KERMIT checksum (polynomial 0x1021 reflected, initial value 0, table routine at d000:051e) is computed over bytes 7001-735d (the length, data, and end marker) and stored low byte first at 735e-735f. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 50 fields are mapped, including work memory, start marker, data length, clock ticks, clock seconds, clock minutes, clock hours, hours played, creature record +1c birth hour, creature record +1d birth minute, end marker, checksum, hourly backup copy.
+
+**How to save and load:**
+
+- The game saves your pet on its own while you play on the pet screen, and once more every in-game hour.
+- To save and stop, open the system menu and pick SAVE & EXIT; the game returns to the title screen.
+- To load, press START at the title screen (then A): a saved game skips the opening and goes straight back to the pet screen with the saved clock time.
+- A new game (no save) shows the opening and starts the clock at 12:00.
+- The save is one block with a check value; if it is damaged the game starts over as a new game.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Digital Monster Ver. WonderSwan save map](Digital-Monster-Ver-WonderSwan-Save-map)**
 
 ## Controls
 

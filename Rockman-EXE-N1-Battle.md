@@ -19,11 +19,26 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `205c:005b`; reads not found.
+- SRAM 0x200c-0x2471 (1,126 bytes) <-> RAM 0xf37c
+- SRAM 0x100c-0x1471 (1,126 bytes) <-> RAM 0xf37c
+- SRAM 0x580c-0x66fb (3,824 bytes) <-> RAM 0x0842
+- SRAM 0x480c-0x56fb (3,824 bytes) <-> RAM 0x0842
 
-**What the save holds:** 1 fields are mapped; their meanings are not named yet.
+**Checksum:** A 16-bit sum of the payload bytes is stored at header offset +4, following the "INTI" signature and preceding the length field, with the check code at 2000:0cf3. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 58 fields are mapped, including game save, copy B, game save: signature, game save: checksum, game save: payload length, game save: format byte, game save: block number, game save: valid flag, program deck slots, chip folder, chip collection, money, play time ticks, system data, copy B, system data: header and more.
+
+**How to save and load:**
+
+- The game saves to the cartridge when you choose to: open the PET menu and pick セーブ (Save), then confirm with A.
+- The save screen shows your Data Library count, number of battle chips and money before you confirm.
+- The game keeps two copies of the save, so a failed write does not lose the older copy.
+- To continue, start the game and press START at the title, then A; a saved game resumes at the PET menu.
+- Some system data is also written by itself the first time the game is switched on.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/rockman-exe-n1-battle/rockman-exe-n1-battle.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Rockman EXE N1 Battle save map](Rockman-EXE-N1-Battle-Save-map)**
 

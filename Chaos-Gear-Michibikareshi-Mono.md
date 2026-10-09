@@ -6,9 +6,9 @@
 
 **Chaos Gear: Michibikareshi Mono** (Japanese: カオスギア 〜導かれし者〜) is a WonderSwan game. **Release:** Japan: 10 June 1999. It was developed by Lay-Up and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e212bba4fac51bbfcf440966da0e67b1686dcfc5`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -21,6 +21,30 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
 
 - **Debug staff credit (not a debug feature)**: Not a debug feature: the ending staff roll has a section headed "＜デバッグ＞" that credits a staff member (松田　直紀), next to sections such as "＜音楽＞" (music) and "＜スペシャルサンクス＞". (works on the unmodified game)
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x27a5-0x27cc (40 bytes) <-> RAM 0x0444
+
+**Checksum:** A custom 16-bit sum of the little-endian words at 0x0000-0x2FFB is rotated right by the sum's own low byte (mod 16) and stored as a little-endian 16-bit value at 0x2FFE; it is written by code at 5000:316e and checked at boot by 5000:3136. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `5000:32fb`; reads `5000:3373`.
+
+**What the save holds:** 41 fields are mapped, including magic, save present, army count, army records, army x, army y, table a, player money, opponent money, map tiles, chapter, phase, map width, map height and more.
+
+**How to save and load:**
+
+- Saving is manual. On the campaign field map, press Y3 to bring up the save prompt ("保存しますか？"), choose はい, and wait for "保存しました".
+- There is one save slot; a new save overwrites it.
+- To load, choose 続きから遊ぶ (Continue) on the title menu; it only appears once a save exists, and returns you to the field map where you saved.
+- If the save is damaged, the game quietly wipes it at power-on and only 最初から遊ぶ (New game) is offered.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/chaos-gear-michibikareshi-mono/chaos-gear-michibikareshi-mono.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Chaos Gear: Michibikareshi Mono save map](Chaos-Gear-Michibikareshi-Mono-Save-map)**
 
 ## Controls
 

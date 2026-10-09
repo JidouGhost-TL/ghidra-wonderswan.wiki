@@ -108,9 +108,23 @@ A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Specia
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 231 fields are mapped; their meanings are not named yet.
+- SRAM 0x1e00-0x1f5d (350 bytes) <-> RAM 0x11e00
+
+**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template.
+
+**What the save holds:** 72 fields are mapped, including work memory, signature, signature version, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP, file ENG, file TP and more.
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge memory; there is no save menu.
+- Story mode: on the unit screen pick a unit and NEW GAME; this makes a save file (up to 8, SAVE FILE1-8), one per unit type.
+- After every stage the file keeps your best mark for that stage and the points (TP) earned; beating stages also opens new unit types.
+- To continue, start the game, choose story mode and pick the unit; the unit screen shows its SAVE FILE number and stage.
+- Music and sound effect settings are kept too.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/armored-unit/armored-unit.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Armored Unit save map](Armored-Unit-Save-map)**
 

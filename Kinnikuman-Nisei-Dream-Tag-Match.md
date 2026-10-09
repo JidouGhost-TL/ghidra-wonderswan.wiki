@@ -6,17 +6,38 @@
 
 **Kinnikuman Nisei: Dream Tag Match** (Japanese: キン肉マンII世 ドリームタッグマッチ) is a WonderSwan Color game. **Release:** Japan: 2 March 2002. It was developed by TOSE and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000152.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000152.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000332.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000332.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000452.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000452.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png"><img src="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f002350.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f002350.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f004900.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f004900.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Kinnikuman-Nisei-Dream-Tag-Match-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x4-0x4b (72 bytes) <-> RAM 0x0514
+
+**Checksum:** A 16-bit sum of the 19 little-endian words at EEPROM addresses 0024-0049 is stored little-endian at 004a, with code at F000:1d10, F000:1def and F000:1ed8. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge; there is no save menu.
+- Story mode and the tag match course are saved after every match, won or lost, while OPTION > AUTO SAVE is ON (the default).
+- To go on, pick STORY or TAG MATCH on the title menu and choose CONTINUE; you restart at the saved match.
+- Story clear, tag match clear marks, the auto save setting and the link battle win/loss record are saved too.
+- OPTION > 初期化する (initialize) resets the save to a fresh start.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kinnikuman-nisei-dream-tag-match/kinnikuman-nisei-dream-tag-match.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kinnikuman Nisei: Dream Tag Match save map](Kinnikuman-Nisei-Dream-Tag-Match-Save-map)**
 
 ## Controls
 

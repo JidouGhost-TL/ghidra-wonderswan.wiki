@@ -6,9 +6,9 @@
 
 **Robot Works** (Japanese: ロボットワークス) is a WonderSwan game. **Release:** Japan: 2000 (date not certain). It was probably developed and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4d4d4a3fde6b1dbbc8f008fbd035fb59624dfba7`).
 
-**What's documented here:** how its code entry works; screenshots and technical notes.
+**What's documented here:** how its code entry works; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -31,6 +31,29 @@ No working codes are known yet; the entry screen was found in the game code.
 **Keyboard:** not recorded
 
 **Confirming:** not recorded
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x20-0x10f (240 bytes) <-> RAM 0x10010
+
+**Checksum:** None. The only checks are a 16-byte signature, "ROBOTWORKS_R01.1", at 7fe0, which erases 0010-7fef at boot on a mismatch, and an 8-byte "SAVE2YOU" marker per file; the save and load routines at f000:67d2, f000:681e and f000:67a2 contain no sum or XOR.
+
+**What the save holds:** 31 fields are mapped, including current program name (work), name entry buffer (work), file name, file in-use marker, file entry, program in editor (work), file program, signature, console owner data (not used by the game).
+
+**How to save and load:**
+
+- The game keeps robot programs in the cartridge memory; you save by hand.
+- In the program editor press START, pick SAVE and choose one of 15 files (FILE 01-15).
+- Type a name of up to 8 characters, confirm it and answer yes to "is this OK?"; the screen says the program was saved.
+- To load, press START in the editor, pick LOAD and choose a file; unused files show "empty".
+- Time-trial course best times (and the program used for them) are kept separately from the 15 files.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/robot-works/robot-works.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Robot Works save map](Robot-Works-Save-map)**
 
 ## Controls
 

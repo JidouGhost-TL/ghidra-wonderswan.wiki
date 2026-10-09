@@ -169,20 +169,29 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
-The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an EEPROM on the cartridge, the console's built-in EEPROM.
+The game's save code uses an EEPROM on the cartridge, the console's built-in EEPROM.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0x2b (44 bytes) <-> RAM 0x0512
-- cartridge EEPROM 0x2c-0x33 (8 bytes) <-> RAM 0x05dc
-- cartridge EEPROM 0x34-0xc9 (150 bytes) <-> RAM 0x0546
-- cartridge EEPROM 0xca-0x131 (104 bytes) <-> RAM 0x0800
+- cartridge EEPROM 0x0-0xc9 (202 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0xca-0x193 (202 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0x194-0x25d (202 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0x25e-0x327 (202 bytes) <-> RAM 0x0512
+- built-in EEPROM 0xc-0x15 (10 bytes) <-> RAM 0x0800
 
-No checksum over the save blocks was found.
+**Checksum:** None. A slot counts as valid only if byte 0 equals slot+1 and the word at offset +0xC8 is 0xAA55, checked by code at 5000:70bc; the copy routines at 4000:2060 and 4000:2120 move plain words and keep no running total.
 
-Save code (segment:offset): writes `4000:279b`, `4000:28eb`; reads `4000:2762`, `4000:2845`.
+**What the save holds:** 43 fields are mapped, including slot (AUTO SAVE), slot (FILE I), slot (FILE II), slot marker, game state, previous game state, route, chapter per route, level per route, HP per route, story script segment, story script position, node argument, text record and more.
 
-**What the save holds:** 30 fields are mapped, including slot marker, game state, previous state, route, chapter, nen level, hp, stat c, scene kind, area index, area visited bits, event seg, event node, event arg and more.
+**How to save and load:**
+
+- The game saves to the cartridge by itself: the AUTO SAVE file is updated as the story advances and whenever you reach the area map.
+- To save by hand, press START on the area map ("START TO SAVE"), pick FILE I, II or III and press A; "セーブしました!" confirms it.
+- To load, press START on the title screen, choose AUTO SAVE or a file with the D-pad, press A, then A again at "ロードしますか?".
+- Each file shows its chapter, character pair, level and HP; an empty file shows NO FILE.
+- Cleared routes and levels are also kept in the console's own memory, where another Hunter x Hunter game can read them.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Hunter × Hunter: Sorezore no Ketsui save map](Hunter-x-Hunter-Sorezore-no-Ketsui-Save-map)**
 

@@ -4,17 +4,67 @@ Part of [Hunter × Hunter: Sorezore no Ketsui](Hunter-x-Hunter-Sorezore-no-Ketsu
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+## Save layout (43 fields, 27 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge EEPROM 16Kbit | 0x000 | 0xCA | slot 0 (AUTO SAVE) | auto-save file, rewritten without a message at each story step and on the area map; the 202-byte block layout below (offsets relative to the slot start) | block | confirmed |
+| cartridge EEPROM 16Kbit | 0x0CA | 0xCA | slot 1 (FILE I) | manual save file 1; same layout | block | confirmed |
+| cartridge EEPROM 16Kbit | 0x194 | 0xCA | slot 2 (FILE II) | manual save file 2; same layout | block | confirmed |
+| cartridge EEPROM 16Kbit | 0x25E | 0xCA | slot 3 (FILE III) | manual save file 3; same layout | block | likely |
+| cartridge EEPROM 16Kbit | 0x328 | 0x4D8 | unused | never written by the game | zero | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x00 | 1 | slot marker | slot number + 1 (1 auto, 2-4 files); 0 = empty/deleted. A slot is valid only if this matches its position and the magic is AA55. In memory it also tells the story engine to redraw the saved scene after loading | u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x01 | 1 | game state | main game mode at save time (4 = story scene, 5 = area map, 0x0C = save menu) | u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x02 | 1 | previous game state | game mode before the current one; the story engine only auto-saves when it is 4 or 5 | u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x03 | 1 | route | current character pair 0-3 (0 = Gon & Killua) | u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x04 | 4 | chapter per route | chapter reached on each route, 0-based (0 = chapter 1) | 4 x u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x08 | 4 | level per route | Nen level of each route's character (new game 1,1,1,15); also mirrored into the console's shared record | 4 x u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x0C | 8 | HP per route | hit points of each route's character (new game 20,20,20,300) | 4 x u16le | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x14 | 8 | third stat per route | unnamed per-route stat stored x100, max 9999 (new game 0,0,0,10000); tested by story condition kind 4 | 4 x u16le | likely |
+| cartridge EEPROM 16Kbit | slot+0x1C | 1 | scene kind | kind of the current scene from the chapter table (0-6) | u8 | likely |
+| cartridge EEPROM 16Kbit | slot+0x1D | 1 | area index | current area entry in the chapter's area table | u8 | likely |
+| cartridge EEPROM 16Kbit | slot+0x1E | 1 | visited areas | one bit per area entry of the current area map | bitflags | likely |
+| cartridge EEPROM 16Kbit | slot+0x1F | 1 | unknown | only copied by save/load/new game; no other reader or writer found | u8 | guessed |
+| cartridge EEPROM 16Kbit | slot+0x20 | 2 | story script segment | segment of the story script being run; FFFF on the area map | u16le | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x22 | 2 | story script position | pointer to the current story script node; FFFF on the area map | u16le | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x24 | 2 | node argument | first word of the current script node (FFFF/FFFE = end markers) | u16le | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x26 | 2 | text record | pointer to the node's text, handed to the text printer | u16le | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x28 | 1 | condition result | result of the last choice/condition opcode | u8 | likely |
+| cartridge EEPROM 16Kbit | slot+0x29 | 1 | condition value | compare value of the last condition opcode | u8 | likely |
+| cartridge EEPROM 16Kbit | slot+0x2A | 2 | unknown | written only together with the condition value; no reader found | u16le | guessed |
+| cartridge EEPROM 16Kbit | slot+0x2C | 2 | strip picture | id of the picture strip shown in the scene (FFFF = none); used to redraw the scene after loading | u16le | likely |
+| cartridge EEPROM 16Kbit | slot+0x2E | 2 | background picture | id of the full-screen background picture (FFFF = none) | u16le | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x30 | 2 | left portrait | character portrait on the left (FFFF = none) | u16le | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x32 | 2 | right portrait | character portrait on the right (FFFF = none) | u16le | likely |
+| cartridge EEPROM 16Kbit | slot+0x34 | 1 | music | id of the music playing, restarted after loading (FF = none) | u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x35 | 1 | last sound effect | id of the last sound effect requested | u8 | likely |
+| cartridge EEPROM 16Kbit | slot+0x36 | 16 | story flags B | 128 story flags (glossary entries etc.), tested by story condition kind 1 | bitflags | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x46 | 128 | story flags A | 1024 story flags, 256 per route (route r uses bytes 0x46+0x20*r..), tested by story condition kind 0 | bitflags | confirmed |
+| cartridge EEPROM 16Kbit | slot+0xC6 | 1 | cleared routes | bit (1<<route) per finished route; also kept in the console's shared record | bitflags | likely |
+| cartridge EEPROM 16Kbit | slot+0xC7 | 1 | option toggle | option menu switch (XOR 1) | u8 | likely |
+| cartridge EEPROM 16Kbit | slot+0xC8 | 2 | magic | AA55 when the slot holds a save (bytes 55 AA); 0 after delete | u16le | confirmed |
+| console built-in EEPROM | 0x00 | 7 | shared-record rank table | recency rank per record slot 1-7 of the console-wide game registry (shared with other games on the console) | 7 x u8 | likely |
+| console built-in EEPROM | 0x07 | 5 | unknown | not written by this game | - | guessed |
+| console built-in EEPROM | 0x0C | 2 | registry key | record key 0x8001 = this game's record | u16le | confirmed |
+| console built-in EEPROM | 0x0E | 1 | registry game id | 0x0F identifies this game's record | u8 | confirmed |
+| console built-in EEPROM | 0x0F | 1 | registry cleared routes | copy of the cleared-routes bits; read back into the game at power-on, and read by the sequel to unlock bonuses | bitflags | confirmed |
+| console built-in EEPROM | 0x10 | 4 | registry levels | copy of the four route levels (slot+0x08); restored into the game at power-on | 4 x u8 | confirmed |
+| console built-in EEPROM | 0x14 | 4 | registry spare | always zero | 4 x u8 | confirmed |
+| console built-in EEPROM | 0x60 | 0x10 | console owner data | owner name/birthday set on the console; read, not written by this game | - | confirmed |
+
 ## Saved fields (30)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x0512 | 1 | slotMarker | slot+1 written by the save routine 5000:672f/5000:7117 (layout marker); 4000:4102/5000:2be9 test it | 11 |
+| 0x0512 | 1 | slotMarker | slot+1 written by the save routine 5000:672f/5000:7117 (layout marker); 4000:4102/5000:2be9 test it \| saveformat 2026-10-08: confirmed by natural saves s161 (slot0=01) and s182 (slot2=03); 5000:70bc rejects slot unless marker-1==slot | 11 |
 | 0x0513 | 1 | gameState | main state machine: 5000:0000 switches on 0..8 (W 5000:0000, many state routines) | 35 |
 | 0x0514 | 1 | previousState | copied from 0513 by 5000:0262/1599/2223/224d/2be9/2c46/4e17; 5000:3c45 restores it | 12 |
 | 0x0515 | 1 | route | current route 0-3 (route-clear writer 5000:860F; index for the per-route arrays in 4000:43df, 5000:224d) | 5 |
-| 0x0516-0519 | 4 | chapter[route] | chapter per route: 5000:224d increments [0516+route]; 5000:24e5 indexes the chapter table with it; reset by 5000:8351 | 15 |
-| 0x051a-051d | 4 | nenLevel[route] | Nen level per route character (event COND 2 reads [051a+route]); new game 1,1,1,15 (5000:8351) | 14 |
-| 0x051e-0525 | 8 | hp[route] | HP per route character, words (COND 3); new game 20,20,20,300 (5000:8351) | 14 |
+| 0x0516-0519 | 4 | chapter[route] | chapter per route: 5000:224d increments [0516+route]; 5000:24e5 indexes the chapter table with it; reset by 5000:8351 \| saveformat 2026-10-08: load screen 5000:6d66 draws chapter card from [buf+4+route], 0 shown as chapter 1 (s161) | 15 |
+| 0x051a-051d | 4 | nenLevel[route] | Nen level per route character (event COND 2 reads [051a+route]); new game 1,1,1,15 (5000:8351) \| saveformat 2026-10-08: load screen LV from [buf+8+route] (s161 LV 1); synced with console registry record 8001 by 5000:8592 | 14 |
+| 0x051e-0525 | 8 | hp[route] | HP per route character, words (COND 3); new game 20,20,20,300 (5000:8351) \| saveformat 2026-10-08: load screen HP from word [buf+0xC+2*route] (s161 HP 20) | 14 |
 | 0x0526-052d | 8 | statC[route] | unnamed stat x100, <= 9999, words (COND 4); new game 0,0,0,10000 (5000:8351) | 12 |
 | 0x052e | 1 | sceneKind | scene kind from the chapter table byte +2 (5000:24e5); 5000:2c46 switches on 0..6 | 6 |
 | 0x052f | 1 | areaIndex | area index from the chapter table byte +3 (5000:24e5); indexes the table at CS:00DC (5000:2da1, 355b) | 2 |
@@ -27,19 +77,19 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x053a | 1 | condResult | condition result byte (4000:43df: bRam053a = value < [053b]) | 13 |
 | 0x053b | 1 | condValue | condition compare value (4000:43df) | 1 |
 | 0x053c-053d | 2 | unused053c | only block copies | 3 |
-| 0x053e-053f | 2 | scenePortraitL | scene layer state copied from 05dc by the VM ops (4000:4102/451a/7e0d/9661); redraw 4000:b226 (FFFF = none) | 7 |
-| 0x0540-0541 | 2 | scenePortraitR | copied from 05de; redraw 4000:b226 | 7 |
-| 0x0542-0543 | 2 | sceneBackground | copied from 05e0; redraw 4000:b226 | 7 |
-| 0x0544-0545 | 2 | sceneSprite | copied from 05e2; 4000:b226 calls 4000:ba27 with it | 7 |
+| 0x053e-053f | 2 | scenePortraitL | scene layer state copied from 05dc by the VM ops (4000:4102/451a/7e0d/9661); redraw 4000:b226 (FFFF = none) \| saveformat 2026-10-08: the name is misleading: holds the copy of 05dc = picture strip id (layer 1 gfx_scene_strip_id) | 7 |
+| 0x0540-0541 | 2 | scenePortraitR | copied from 05de; redraw 4000:b226 \| saveformat 2026-10-08: copy of 05de = full-screen background picture id; s161=000A town street | 7 |
+| 0x0542-0543 | 2 | sceneBackground | copied from 05e0; redraw 4000:b226 \| saveformat 2026-10-08: copy of 05e0 = left portrait; 0006 while Gon is shown (s148/s161), FFFF hidden | 7 |
+| 0x0544-0545 | 2 | sceneSprite | copied from 05e2; 4000:b226 calls 4000:ba27 with it \| saveformat 2026-10-08: copy of 05e2 = right portrait | 7 |
 | 0x0546 | 1 | sceneMusic | copied from 043a (current music id); 4000:b226 replays it when != FF | 7 |
-| 0x0547 | 1 | sceneMusic2 | copied from 043b; set FF by 5000:77c1 | 5 |
+| 0x0547 | 1 | sceneMusic2 | copied from 043b; set FF by 5000:77c1 \| saveformat 2026-10-08: copy of 043b = last sound effect id, not a second music id | 5 |
 | 0x0548-0557 | 16 | flagsB | event flag bank B, 128 bits (COND 1; bit ops via 4000:0636 with base 0548; events use indices <= 127) | 4 |
 | 0x0558-05d7 | 128 | flagsA[route] | event flag bank A, 4 x 256 bits = one 1024-bit field (COND 0, base 0558; events use indices <= 1011); route r = bits r*256.. (5000:8351 clears 0x20 bytes at 0558+0x20*r on a new route) | 5 |
 | 0x05d8 | 1 | routesCleared | bit 1<<route (5000:8623); sent to the console registry; 5000:26a1/7276/7f5d test == 0F (all four) | 8 |
 | 0x05d9 | 1 | optionToggle | toggled by the options menu 5000:7503 (XOR 1); tested by 4000:836d and 5000:7f1d | 2 |
-| 0x05da-05db | 2 | magic | AA55 written by the save routine 5000:7117 (layout magic) | 5 |
+| 0x05da-05db | 2 | magic | AA55 written by the save routine 5000:7117 (layout magic) \| saveformat 2026-10-08: checked by 5000:70bc (== AA55); zeroed by delete 5000:683e; only validity check, no checksum | 5 |
 
-## Game code that changes saved values (197)
+## Game code that changes saved values (199)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -216,7 +266,7 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 5000:6444 | evt_run_omake | eventNode, eventSeg, gameState |
 | 5000:6469 | sys_state_save_prompt | gameState, previousState |
 | 5000:672f | save_file_menu | areaVisitedBits, chapter[route], condResult, eventArg, eventNode, eventSeg, flagsA[route], flagsB, gameState, hp[route], magic, menu_cursor, nenLevel[route], previousState, res_param_count, res_param_dest, res_param_ |
-| 5000:68cc | writes_6_vars_gameState_etc *(guessed)* | gameState, menu_cursor, res_param_count, res_param_dest, res_param_src_off, scratch_046e |
+| 5000:68cc | save_menu_save | gameState, menu_cursor, res_param_count, res_param_dest, res_param_src_off, scratch_046e |
 | 5000:697b | save_menu_draw | res_param_count, res_param_dest, res_param_src_off, scratch_046e |
 | 5000:6a06 | save_slot_select | menu_cursor |
 | 5000:6ad7 | save_file_screen_header | res_param_count, res_param_dest, res_param_src_off, scratch_046e |
@@ -240,3 +290,5 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 5000:8565 | sys_scene_state_reset | areaIndex, areaVisitedBits, gfx_portrait_slot0, gfx_portrait_slot1, gfx_scene_bg_id, gfx_scene_strip_id, sceneKind, slotMarker |
 | 5000:8592 | save_ieep_sync_route_record | -, nenLevel[route], nenLevelroute_work, routesCleared, save_preview_buf |
 | 5000:8623 | save_route_clear_write | -, block_06a0(contains menu_glossary_button), nenLevelroute_work, routesCleared, save_preview_buf |
+| 5000:70bc | save_slot_check | save_preview_buf, 0708 |
+| 5000:2c46 (site 2c66-2c7c) | sys_scene_kind_dispatch (auto-save on area map) | eventNode, eventSeg, slotMarker |

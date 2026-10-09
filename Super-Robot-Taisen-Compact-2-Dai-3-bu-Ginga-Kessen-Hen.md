@@ -6,17 +6,36 @@
 
 **Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen** (Japanese: スーパーロボット大戦COMPACT2 第3部:銀河決戦編) is a WonderSwan game. **Release:** Japan: 18 January 2001. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `d24d8cea57c5c487e877eaa523eefb0dd184556d`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/opening/f000182.png"><img src="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/opening/f000182.png" width="224" alt="Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/opening/f022588.png"><img src="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/opening/f022588.png" width="224" alt="Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000362.png"><img src="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000362.png" width="224" alt="Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000750.png"><img src="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000750.png" width="224" alt="Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000930.png"><img src="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000930.png" width="224" alt="Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f001064.png"><img src="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f001064.png" width="224" alt="Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 15 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-2-Dai-3-bu-Ginga-Kessen-Hen-Screenshots).
+
+## Save data
+
+
+**Checksum:** A 16-bit sum of little-endian words is used both per slot and for the whole save: the Data 1 slot sum at 0x63a3 covers 0x53c2-0x6391 next to its 0x007b marker at 0x63a1, and a whole-area sum over 0x33eb-0x741a is stored twice, at 0x33e9 and 0x7426, beside the 0x007b signature at 0x33e7 and 0x7424. The algorithm is at d000:af88 and is checked at power-on by d000:ae1e. Verified by recomputing it over real saves made by playing.
+
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:a608`; reads `d000:ab76`.
+
+**What the save holds:** 70 fields are mapped, including work memory, signature, area checksum, suspend: marker, Data 1: money, Data 1: total turns, Data 1: owner name, Data 1: owner birth year, Data 1: owner birth month, Data 1: owner birth day, Data 1: owner sex, Data 1: owner blood type, Data 1: marker, Data 1: checksum and more.
+
+**How to save and load:**
+
+- Save between battles: on the intermission screen choose データセーブ (Data Save), pick Data 1 or Data 2 and answer はい (Yes).
+- There are two save slots; the list shows scene, stages cleared, total turns and money.
+- To load: on the title screen press START, choose ロード (Load), pick the slot and answer はい.
+- コンティニュー (Continue) resumes a battle that was suspended; it can only be chosen when such a suspend save exists.
+- The save is protected by a checksum; if the save memory is damaged the game clears all slots at power-on.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen save map](Super-Robot-Taisen-Compact-2-Dai-3-bu-Ginga-Kessen-Hen-Save-map)**
 
 ## Controls
 

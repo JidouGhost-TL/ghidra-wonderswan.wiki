@@ -6,9 +6,9 @@
 
 **One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
 
-**What's documented here:** event script self-test that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** event script self-test that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -45,6 +45,28 @@ A block of developer test messages for the game's event script system, left unus
 <tr><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-set.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-set.png" width="224" alt="Self-test message: フラグをセットします (setting the flag)."></a><br><sub>Self-test message: フラグをセットします (setting the flag).</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-on.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-on.png" width="224" alt="Self-test message: フラグはオンでした (the flag was on)."></a><br><sub>Self-test message: フラグはオンでした (the flag was on).</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-work-string.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-work-string.png" width="224" alt="Page 2: a text-display test (ワークさんしょうによる もじれつひょうじのテストです)"></a><br><sub>Page 2: a text-display test (ワークさんしょうによる もじれつひょうじのテストです)</sub></td></tr>
 <tr><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-jump.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-jump.png" width="224" alt="Page 4: フラグジャンプのテストです (flag jump test)"></a><br><sub>Page 4: フラグジャンプのテストです (flag jump test)</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-off.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-off.png" width="224" alt="Page 5: フラグはオフでした (the flag was off)"></a><br><sub>Page 5: フラグはオフでした (the flag was off)</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-reset.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-reset.png" width="224" alt="Page 9: フラグをリセットします (resetting the flag); the test keeps looping"></a><br><sub>Page 9: フラグをリセットします (resetting the flag); the test keeps looping</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x32-0x4f (30 bytes) <-> RAM 0x0aaa
+
+**Checksum:** Each block's check word is the bitwise NOT of the 16-bit sum of all bytes that follow it, written by code at 4000:00bc and verified at 4000:008e; block lengths are 0x20 or 0x9C for the header, 0xABF for type A slots, and 0xA89 for type B slots. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 47 fields are mapped, including magic, header check, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 resume state, slotA1 progress copy, slotB.
+
+**How to save and load:**
+
+- The game saves to the battery memory in the cartridge; there are no named save files.
+- In Story mode the game keeps one game in progress: it saves by itself during play (the turn menu also shows a SAVE icon).
+- A copy is also kept from the moment the current stage started.
+- To load: on the main menu choose STORY; if a game is in progress the game asks whether to continue it, choose CONTINUE (START begins a new game).
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [One Piece: Treasure Wars 2: Buggy Land e Youkoso save map](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso-Save-map)**
 
 ## Controls
 

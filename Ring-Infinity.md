@@ -6,17 +6,40 @@
 
 **Ring Infinity** (Japanese: リング∞) is a WonderSwan game. **Release:** Japan: 10 August 2000. It was developed and published by Kadokawa Shoten. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9896d93c97381dc06b6f044de6c9bd112ca0c94b`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/ring-infinity/opening/f000002.png"><img src="images/ring-infinity/opening/f000002.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/opening/f000112.png"><img src="images/ring-infinity/opening/f000112.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f000316.png"><img src="images/ring-infinity/title-menus/f000316.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f000466.png"><img src="images/ring-infinity/title-menus/f000466.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f001172.png"><img src="images/ring-infinity/title-menus/f001172.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f002736.png"><img src="images/ring-infinity/title-menus/f002736.png" width="224" alt="Ring Infinity screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Ring-Infinity-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x19f (416 bytes) <-> RAM 0x0b97
+- cartridge EEPROM 0x1a0-0x33f (416 bytes) <-> RAM 0x0b97
+
+**Checksum:** For each group of 8 words, the 8th word holds the 16-bit sum of the 7 words before it, giving 26 such groups per copy; the code is at 4000:7F8A (write) and 4000:8052 (check). Verified by recomputing it over real saves made by playing, including a case where changing the in-game text speed changed byte 0A and its checksum word exactly as the rule predicts.
+
+**What the save holds:** 53 fields are mapped, including magic, bookmark flag, text speed, one-hand mode, checksum, save present flag, section history, section history length, checksum (all groups), backup copy, console owner data.
+
+**How to save and load:**
+
+- Press START while reading to open the menu, then pick しおりをはさむ (insert bookmark) at the top. The game saves and asks you to switch the power off.
+- Text speed and one-hand mode on the same menu are stored with the bookmark.
+- To load, pick つづきから読む (continue reading) on the title screen; it only appears once a bookmark exists.
+- The bookmark takes you back to the start of the section you were reading, not the exact page.
+- Reaching an ending saves the play record automatically and clears the bookmark.
+- データを消す (delete data) on the title screen wipes the save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ring-infinity/ring-infinity.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Ring Infinity save map](Ring-Infinity-Save-map)**
 
 ## Online features
 

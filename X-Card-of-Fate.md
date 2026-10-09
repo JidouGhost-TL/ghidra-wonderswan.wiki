@@ -59,11 +59,25 @@ Status labels are explained on the [Passwords](Passwords) page.
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:3cd2`; reads not found.
+- cartridge EEPROM 0x0-0x7ff (2,048 bytes) <-> RAM 0x2000
 
-**What the save holds:** 35 fields are mapped; their meanings are not named yet.
+**Checksum:** None. Validity is only the "C of F X" signature at 0x7f6 and the word 0x55AA at 0x7fe, checked by code at 5000:1e9c and 5000:8c84; the writer at 5000:8cc5 computes no sum.
+
+Save code (segment:offset): writes `5000:7ebc`; reads not found.
+
+**What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, player character, card list of current character, deck, card slot: card number, card slot: in-use bit, signature, valid marker, console owner profile (not save data).
+
+**How to save and load:**
+
+- Save on the Tokyo ward map: press START ("START TO SAVE"), then A to answer yes to "セーブしますか?".
+- There is one save. It keeps the chosen character, which wards are finished, the map cursor, life points and all 14 character decks.
+- To continue, pick LOAD on the title menu (the cursor starts on LOAD when a save exists), check the character and card count shown, and press A.
+- The game continues on the Tokyo ward map.
+- Character decks are kept even when you start a new game.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/x-card-of-fate/x-card-of-fate.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [X: Card of Fate save map](X-Card-of-Fate-Save-map)**
 

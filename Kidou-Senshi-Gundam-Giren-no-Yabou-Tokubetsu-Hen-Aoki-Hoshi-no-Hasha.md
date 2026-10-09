@@ -6,17 +6,38 @@
 
 **Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha** (Japanese: 機動戦士ガンダム ギレンの野望 特別編 蒼き星の覇者) is a WonderSwan Color game. **Release:** Japan: 2 May 2003. It was developed by Vanguard Works and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `20b671bc14a8ab6373deecc641479d09658ac21f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f000262.png"><img src="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f000262.png" width="224" alt="Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha screenshot"></a> <a href="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f000690.png"><img src="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f000690.png" width="224" alt="Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha screenshot"></a> <a href="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f001296.png"><img src="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f001296.png" width="224" alt="Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha screenshot"></a> <a href="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f001626.png"><img src="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f001626.png" width="224" alt="Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha screenshot"></a> <a href="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f002436.png"><img src="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f002436.png" width="224" alt="Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha screenshot"></a> <a href="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f003166.png"><img src="images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/opening/f003166.png" width="224" alt="Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 15 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x1000-0x1003 (4 bytes) <-> RAM 0x16d6
+
+**Checksum:** A CRC-16/X-25 checksum (reflected polynomial 0x8408, initial value 0xFFFF, final value inverted) is computed over slot+0000 through slot+1bf1 and stored little-endian at slot+1bf2, using the routine at 9000:11d4. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 47 fields are mapped, including live game tables (not the save itself), settings signature, slot signature, slot version, play time, AP, turn, commander, copy of live game tables, checksum, file.
+
+**How to save and load:**
+
+- The game saves to the cartridge memory: three save files plus one suspend save.
+- At the start of each turn the strategy phase screen offers "フェイズ開始" (start phase) and "セーブ" (save); pick セーブ, choose file 1-3 and answer YES.
+- To load, press START on the title screen and choose LOAD GAME; the file list shows the commander, play time, AP and turn.
+- Inside a battle you can suspend from the START menu; CONTINUE on the title screen resumes it.
+- Game settings from the options menu are kept separately in the same memory.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha save map](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha-Save-map)**
 
 ## Technical notes
 

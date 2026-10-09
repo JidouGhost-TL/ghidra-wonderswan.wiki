@@ -6,9 +6,9 @@
 
 **Gransta Chronicle** (Japanese: グランスタ クロニクル) is a WonderSwan Color game. **Release:** Japan: 13 June 2002. It was developed and published by Megatron. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`).
 
-**What's documented here:** save-reset prompt at power-on that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** save-reset prompt at power-on that work on the unmodified game; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -52,6 +52,30 @@ Holding all eight direction buttons (X1-X4 and Y1-Y4) while switching on makes t
 Found in the game code, but not reachable in the game and without a patch:
 
 - **Leftover developer file names (not a feature)**: The game contains a few file names from the developers' tools (character, item and skill data files and a camel character script). They are not used and do nothing. (removed; only traces are left)
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4e22-0x6c35 (7,700 bytes) <-> RAM 0x0000
+- SRAM 0x6c38-0x70e7 (1,200 bytes) <-> RAM 0x1df0
+- SRAM 0x70ea-0x7ef9 (3,600 bytes) <-> RAM 0x3e80
+
+**Checksum:** Three 16-bit little-endian checksums sit one after each block, at 6C36, 70E8 and 7EFA, each equal to the block's byte sum plus 0xFF, masked to 16 bits; they are written by code at e000:1117, e000:2ad7 and e000:f99f, and checked at e000:113c, e000:2afc and e000:f9c4. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 59 fields are mapped, including live game memory (not save data), save marker, field snapshot: overlap with event block, field snapshot checksum, event: script data segment, event block checksum, party size, party member 1: name, party member 1: HP, party member 1: max HP, money, party block checksum.
+
+**How to save and load:**
+
+- Save from the field: press START, choose セーブ (Save), then answer yes; "セーブしました。" confirms it.
+- There is one save. Saving again replaces it.
+- To load, choose CONTINUE on the title screen. CONTINUE can only be chosen when a valid save exists; otherwise the game starts with name entry.
+- The party data (characters, money, items) is also saved by itself at some money changes (probably buying and selling) and after a link-cable exchange, but your place on the map is only kept by the menu save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gransta-chronicle/gransta-chronicle.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Gransta Chronicle save map](Gransta-Chronicle-Save-map)**
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **SD Gundam Eiyuuden: Kishi Densetsu** (Japanese: SDガンダム英雄伝 騎士伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was probably developed by Bec and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ebd4b37ade6df717f7b637747a4d3c45a6cca037`).
 
-**What's documented here:** how its code entry works; screenshots and technical notes.
+**What's documented here:** how its code entry works; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -31,6 +31,31 @@ No working codes are known yet; the entry screen was found in the game code.
 **Keyboard:** Four symbols chosen from the marks printed at the bottom centre of the Carddass cards (for example ラクロア, ハロ, 風, 天宮, 火, 水)
 
 **Confirming:** not recorded
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0xcf9-0x111c (1,060 bytes) <-> RAM 0x3980
+- SRAM 0x111e-0x1775 (1,624 bytes) <-> RAM 0x06a0
+- SRAM 0x177a-0x1b9d (1,060 bytes) <-> RAM 0x3980
+- SRAM 0x1b9f-0x21f6 (1,624 bytes) <-> RAM 0x06a0
+
+**Checksum:** Each copy stores a 16-bit little-endian sum of its 0x424 and 0x658 data bytes (the 'B', 'E' and 'C' markers are not included) at copy+0xA7F, written by code at d000:90c9 and checked at d000:916b. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 71 fields are mapped, including work memory low, copy0 marker B, script result, script pc, script stack, script stack index, copy0 marker E, team count, money, char rec 0a, char rec 0c, char rec, char rec 1a, item count and more.
+
+**How to save and load:**
+
+- Saving is done from the field menu: press B to open the menu, pick the save command and confirm with A; the game reports that the adventure record was written.
+- Each save writes the same game twice on the cartridge (a main copy and a spare copy), so the game appears to keep one saved game; saving again replaces it.
+- To load, choose つづきから (Continue) on the title screen; the cursor starts there when a save exists.
+- Do not switch off the power while the save message is on screen.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-eiyuuden-kishi-densetsu/sd-gundam-eiyuuden-kishi-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [SD Gundam Eiyuuden: Kishi Densetsu save map](SD-Gundam-Eiyuuden-Kishi-Densetsu-Save-map)**
 
 ## Controls
 

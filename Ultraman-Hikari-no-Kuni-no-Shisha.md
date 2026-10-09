@@ -6,9 +6,9 @@
 
 **Ultraman: Hikari no Kuni no Shisha** (Japanese: ウルトラマン 光の国の使者) is a WonderSwan Color game. **Release:** Japan: 21 June 2001. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -46,6 +46,31 @@ The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04
 <tr><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png" width="224" alt="ULTRAMAN DEBUG MENU: SCENE, BGM and SE numbers with the build date."></a><br><sub>ULTRAMAN DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-param-editor.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-param-editor.png" width="224" alt="Scene 12: the battle parameter editor (mode, stage, characters, levels, HP)."></a><br><sub>Scene 12: the battle parameter editor (mode, stage, characters, levels, HP).</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-running.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-running.png" width="224" alt="Starting the battle from the editor: Ultraman against Ultraman."></a><br><sub>Starting the battle from the editor: Ultraman against Ultraman.</sub></td></tr>
 <tr><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/scene14-demo-player-no-demo.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/scene14-demo-player-no-demo.png" width="224" alt="Scene 14, the demo player: 指定されたデモは存在しません (the chosen demo does not exist)."></a><br><sub>Scene 14, the demo player: 指定されたデモは存在しません (the chosen demo does not exist).</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/um-scene8-normal-game.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/um-scene8-normal-game.png" width="224" alt="SCENE 8 + A leaves the debug menu for the normal game opening."></a><br><sub>SCENE 8 + A leaves the debug menu for the normal game opening.</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/um-bgm-play.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/um-bgm-play.png" width="224" alt="BGM 1 set with X2 and played with A."></a><br><sub>BGM 1 set with X2 and played with A.</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4062-0x4075 (20 bytes) <-> RAM 0x14027
+- SRAM 0x407e-0x40b4 (55 bytes) <-> RAM 0x14031
+- SRAM 0x40c8-0x40e7 (32 bytes) <-> RAM 0x14052
+
+**Checksum:** Each block stores a 16-bit little-endian value at offset +0, after a 4-byte header with a "UM" marker at +2: the low byte is the 8-bit sum and the high byte is the 8-bit XOR of the data bytes that follow. The code writes this at e000:0f00 and checks it at e000:0f6d. Verified by recomputing it over real saves made by playing, including story, settings and training blocks at offsets such as 0x0006, 0x012D and 0x1519.
+
+**What the save holds:** 26 fields are mapped, including settings block checksum, settings block marker, settings block copy, story block checksum, story block marker, story continue stage, story block copy, training slot checksum, training slot marker, training slot copy, training slot.
+
+**How to save and load:**
+
+- Story Mode: when you lose a battle the game asks Continue (yes/no) and then Save (yes/no); choose Save "yes" to record the stage you reached.
+- To load: Main Menu > Story Mode > Continue (つづきから). This option only appears once a story save exists; Delete Data (データ消去) clears it.
+- Training Mode (育成モード > キャラクター育成): after a battle pick Save (セーブ) from the menu, choose one of three slots and confirm with YES. Load it from the same menu with Load (ロード).
+- The Play Level and button setup chosen under Option are also kept in the save.
+- Everything is kept on the cartridge's battery-backed memory, each record stored twice so a damaged copy can be recovered.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ultraman-hikari-no-kuni-no-shisha/ultraman-hikari-no-kuni-no-shisha.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Ultraman: Hikari no Kuni no Shisha save map](Ultraman-Hikari-no-Kuni-no-Shisha-Save-map)**
 
 ## Technical notes
 

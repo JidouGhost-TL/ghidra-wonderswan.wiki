@@ -6,17 +6,37 @@
 
 **SD Gundam G Generation: Gather Beat 2** (Japanese: SDガンダム Gジェネレーション ギャザービート2) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed by Vanguard Works and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `016ff46509cbfe57a7440a1755d3a41ef49c048f`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/sd-gundam-g-generation-gather-beat-2/opening/f000210.png"><img src="images/sd-gundam-g-generation-gather-beat-2/opening/f000210.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000032.png"><img src="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000032.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png"><img src="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000742.png"><img src="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000742.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000968.png"><img src="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000968.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat-2/title-menus/f001148.png"><img src="images/sd-gundam-g-generation-gather-beat-2/title-menus/f001148.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](SD-Gundam-G-Generation-Gather-Beat-2-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x3000-0x45fd (5,630 bytes) <-> RAM 0x1000
+
+**Checksum:** A CRC-16/X-25 checksum (reflected polynomial 0x8408, initial value 0xFFFF, result inverted) is computed over file bytes 0x0000-0x15FD and stored little-endian at +0x15FE, using the routine at 8000:0114 with its table at ROM offset 0x78015A. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 34 fields are mapped, including work area, magic, format version, turn, stage, play time, supply points, battle unit count, check value, file (DATA2), file (DATA3), not used.
+
+**How to save and load:**
+
+- During a battle, press START to open the battle menu and choose Save (セーブ), then pick one of three files (DATA1-DATA3). Saves made between stages use the same three files (seen in the game code, not yet tried in play).
+- Each file shows the stage name, difficulty, turn, supply points and play time.
+- To load, choose Continue (コンティニュー) on the title screen, pick the file and answer Yes.
+- A file whose check value does not match is shown as NO DATA.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-gather-beat-2/sd-gundam-g-generation-gather-beat-2.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [SD Gundam G Generation: Gather Beat 2 save map](SD-Gundam-G-Generation-Gather-Beat-2-Save-map)**
 
 ## Online features
 

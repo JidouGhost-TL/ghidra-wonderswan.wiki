@@ -6,17 +6,37 @@
 
 **Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo** (Japanese: ボカン伝説 ブタもおだてりゃドロンボー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by Alpha Unit and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ad77d2e8429d5ed926d514d926050086f4edbeee`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/opening/f000078.png"><img src="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/opening/f000078.png" width="224" alt="Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo screenshot"></a> <a href="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/opening/f000258.png"><img src="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/opening/f000258.png" width="224" alt="Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo screenshot"></a> <a href="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/opening/f000370.png"><img src="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/opening/f000370.png" width="224" alt="Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo screenshot"></a> <a href="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000200.png"><img src="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000200.png" width="224" alt="Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo screenshot"></a> <a href="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000282.png"><img src="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000282.png" width="224" alt="Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo screenshot"></a> <a href="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000702.png"><img src="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000702.png" width="224" alt="Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Time-Bokan-Series-Bokan-Densetsu-Buta-mo-Odaterya-Doronboo-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7400-0x79ad (1,454 bytes) <-> RAM 0x01c00
+
+**Checksum:** A 16-bit sum is stored per section, three sections per copy: 0x00-0x4A stored little-endian at 0x4B, 0x4D-0x82 at 0x83, and 0x85-0x5AB at 0x5AC, with each section ending in the text "99/12/21" just before its sum. The code writes these at 2000:de46, 2000:df24 and 2000:df59, and checks them at 2000:e0de. Verified by recomputing it over real saves made by playing, matching in both copies.
+
+**What the save holds:** 47 fields are mapped, including work memory, section signature, header checksum, section checksum, parts count, selected mecha, selected mecha record pointer, start point copy, not used.
+
+**How to save and load:**
+
+- Save from the field menu: press START, choose セーブ, then はい. The game says セーブしました.
+- The save always brings you back to the start point of the current episode, not to where you stood when saving.
+- The game also keeps a copy of the start point, written automatically when an episode begins.
+- To load, choose コンティニュー on the title menu; it shows the episode number (for example 1話) and is greyed out when there is no save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo save map](Time-Bokan-Series-Bokan-Densetsu-Buta-mo-Odaterya-Doronboo-Save-map)**
 
 ## Controls
 

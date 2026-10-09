@@ -6,9 +6,9 @@
 
 **Shougi Touryuumon** (Japanese: 将棋登龍門) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`).
 
-**What's documented here:** scene select menu, system, pad and sound check that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** scene select menu, system, pad and sound check that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -74,6 +74,24 @@ Found in the game code, but not reachable in the game and without a patch:
 - **IP_MES test program**: Text naming an "IP_MES test program" is in the game data, but no code that uses it has been found nearby. What it tested is not known. (left in the code; no way in without a patch)
 - **Memory test program**: A leftover memory test that reports memory size and free bytes, probably meant to be started from the "Sys->memory()" entry of the developer scene list. That entry is not in the list this game shows, so it has not been reached. (left in the code; no way in without a patch)
 - **Error screen (SYSTEM HALT!!)**: The game's built-in crash screen: "SYSTEM HALT!! push A+B and START button for RESET System", shown when the game detects an internal memory error; A+B+START is the game's normal soft-reset combination. Found in the code; we could not trigger it in the emulator: it appeared only once, as a side effect of one of our test patches, and no way to cause it in normal play is known. (found in the code; we could not trigger it in the emulator)
+
+## Save data
+
+
+**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at 7E00, compared against the ROM by code at 8000:0EDF; a mismatch wipes the signature and the slot flags.
+
+**What the save holds:** 26 fields are mapped, including working memory, signature, standard shogi vs computer: game saved, standard shogi: computer level, standard shogi: player moves first/second, standard shogi: board, standard shogi: bottom side controller, standard shogi: top side controller, standard shogi: move count.
+
+**How to save and load:**
+
+- There is no save command: a game against the computer is saved automatically.
+- The board is stored as soon as the game starts and again after every move, whenever it is your turn.
+- To continue, pick the same mode on the main menu and choose "COM対戦 続きから" (continue against the computer); it is greyed out when nothing is saved.
+- Choosing "COM対戦 初めから" (start from the beginning) or finishing the game deletes the saved game. Link-cable games are not saved.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shougi-touryuumon/shougi-touryuumon.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Shougi Touryuumon save map](Shougi-Touryuumon-Save-map)**
 
 ## Controls
 

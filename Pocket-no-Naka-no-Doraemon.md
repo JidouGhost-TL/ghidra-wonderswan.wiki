@@ -6,17 +6,40 @@
 
 **Pocket no Naka no Doraemon** (Japanese: ポケットの中のDoraemon) is a WonderSwan Color game. **Release:** Japan: 24 May 2001. It was developed and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `57338999b949589c36ce116a30f433e9618685e4`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/pocket-no-naka-no-doraemon/opening/f000572.png"><img src="images/pocket-no-naka-no-doraemon/opening/f000572.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f000668.png"><img src="images/pocket-no-naka-no-doraemon/opening/f000668.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f000848.png"><img src="images/pocket-no-naka-no-doraemon/opening/f000848.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f001214.png"><img src="images/pocket-no-naka-no-doraemon/opening/f001214.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f001566.png"><img src="images/pocket-no-naka-no-doraemon/opening/f001566.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f002286.png"><img src="images/pocket-no-naka-no-doraemon/opening/f002286.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Pocket-no-Naka-no-Doraemon-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x2bf (704 bytes) <-> RAM 0x0ce6
+- cartridge EEPROM 0x400-0x6bf (704 bytes) <-> RAM 0x0ce6
+
+**Checksum:** A 16-bit sum of all 352 little-endian words of the 0x2C0-byte copy, with the checksum word at +4 zeroed during the sum, follows a magic value 01 02 03 04 at offset +0; it is written by code at d000:9e1d-9e36 and checked at d000:6938. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `d000:9dfb`; reads `d000:68ef`.
+
+**What the save holds:** 51 fields are mapped, including copy A checkpoint, copy B resume, magic, checksum, birthday, checkpoint, script position, meter, mood, checkpoint script position.
+
+**How to save and load:**
+
+- The game saves by itself: the cartridge memory is updated automatically each time the story reaches a checkpoint. There is no save menu to use.
+- To load, choose つづきから (Continue) on the title screen; the story resumes from the last checkpoint.
+- はじめから (New game) starts over and the first checkpoint replaces the old save.
+- The cartridge keeps a second, older copy; if the latest one is damaged, Continue falls back to it.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pocket-no-naka-no-doraemon/pocket-no-naka-no-doraemon.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Pocket no Naka no Doraemon save map](Pocket-no-Naka-no-Doraemon-Save-map)**
 
 ## Online features
 

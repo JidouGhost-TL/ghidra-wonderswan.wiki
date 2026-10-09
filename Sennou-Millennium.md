@@ -6,9 +6,9 @@
 
 **Sennou Millennium** (Japanese: 線脳 MILLENNIUM) is a WonderSwan game. **Release:** Japan: 16 March 2000. It was probably developed by Kouyousha and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `708288e70b3186f6c0ef07acaef1b50fe6b7ab22`).
 
-**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -21,6 +21,25 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
 
 - **Not a debug feature (online ranking upload text)**: The text that looked like developer output is part of the internet message the game builds when it uploads scores to the online ranking through the WonderGate (mobile phone link). It is normal game code, not a hidden feature. (removed; only traces are left)
+
+## Save data
+
+
+**Checksum:** Word 0x3f, at bytes 0x7e-0x7f, holds the bitwise NOT of the XOR of the unscrambled words 0x00-0x3e, written by code at c000:144f and verified at c000:137c. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 24 fields are mapped, including word scrambling, endless mode best score, endless mode record time, endless mode record level, endless mode result portrait, checksum.
+
+**How to save and load:**
+
+- This game keeps records only; there is no save slot or save menu.
+- Your best result is saved automatically on the results screen after a game ends.
+- In endless mode a new result replaces the stored one when its score is equal or higher.
+- Records load automatically at power-on and can be viewed from the records menu.
+- If the saved data is damaged, the game clears all records at power-on.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sennou-millennium/sennou-millennium.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Sennou Millennium save map](Sennou-Millennium-Save-map)**
 
 ## Online features
 

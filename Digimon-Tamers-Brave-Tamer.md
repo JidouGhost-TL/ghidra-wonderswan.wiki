@@ -6,17 +6,38 @@
 
 **Digimon Tamers: Brave Tamer** (Japanese: デジモンテイマーズ ブレイブテイマー) is a WonderSwan Color game. **Release:** Japan: 29 December 2001. It was developed by SIMS and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digimon-tamers-brave-tamer/opening/f000068.png"><img src="images/digimon-tamers-brave-tamer/opening/f000068.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000352.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000352.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000248.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000248.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000782.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000782.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000942.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000942.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000976.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000976.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Digimon-Tamers-Brave-Tamer-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x6b1 (1,714 bytes) <-> RAM 0x03000
+
+**Checksum:** A CRC-16/KERMIT checksum (reflected polynomial 0x1021, initial value 0, no final XOR) is computed over bytes 0x001-0x6AF and stored little-endian at 0x6B0, using a table-based routine at b000:1f28 with tables at b000:1f68/2068. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 44 fields are mapped, including start marker, body length, magic, id list count, timer seconds, timer minutes, end marker, checksum, cleared area, console owner data.
+
+**How to save and load:**
+
+- Saving: on the field, open the menu, choose セーブ (Save), answer OK to "ここまでの しんこうを セーブしますか?". The game shows "セーブしました!".
+- Some story events also save the game on their own.
+- There is one save slot; a new save replaces the old one.
+- Loading: on the title screen choose つづきから (Continue). It only appears when a valid save is present.
+- The save lives in the cartridge's own memory chip, not in the console.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-tamers-brave-tamer/digimon-tamers-brave-tamer.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Digimon Tamers: Brave Tamer save map](Digimon-Tamers-Brave-Tamer-Save-map)**
 
 ## Online features
 

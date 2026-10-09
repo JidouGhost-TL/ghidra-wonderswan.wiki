@@ -6,9 +6,9 @@
 
 **Gomoku Narabe & Reversi Touryuumon** (Japanese: 五目並べ&リバーシ 登龍門) is a WonderSwan game. **Release:** Japan: 13 January 2000. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`).
 
-**What's documented here:** message system test, system check screen, developer console list that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** message system test, system check screen, developer console list that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -95,6 +95,24 @@ A developer list headed "Alpha->SampleMasterMode" from the game's software frame
 Found in the game code, but not reachable in the game and without a patch:
 
 - **Framework memory test text (no way in)**: Text left by the software framework for memory and message tests (memory sizes, entry and free counts). It is only copied in bulk with other data; nothing in the game prints it. (removed; only traces are left)
+
+## Save data
+
+
+**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at 7D00, compared against the ROM by code at 8000:0802; on a mismatch the save area is wiped at 8000:07E3.
+
+**What the save holds:** 30 fields are mapped, including working memory, signature, background music, sound effects, cursor style, options saved, gomoku free match: game saved, gomoku free match: level, gomoku free match: side to move, gomoku free match: player colour, gomoku free match: rule set, gomoku free match: board, reversi free match: game saved, gomoku tournament: in progress and more.
+
+**How to save and load:**
+
+- There is no save command: the game saves an unfinished match against the computer automatically.
+- Every time the computer has answered your move and it is your turn again, the board is stored (gomoku and reversi, free match and tournament each have their own slot).
+- To continue, pick the same mode from the main menu: a "start over / continue" choice appears; choose continue to get the board back.
+- When a free match ends, its saved board is cleared. Option screen settings (music, sound effects, cursor) are kept too.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gomoku-narabe-and-reversi-touryuumon/gomoku-narabe-and-reversi-touryuumon.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Gomoku Narabe & Reversi Touryuumon save map](Gomoku-Narabe-and-Reversi-Touryuumon-Save-map)**
 
 ## Controls
 
