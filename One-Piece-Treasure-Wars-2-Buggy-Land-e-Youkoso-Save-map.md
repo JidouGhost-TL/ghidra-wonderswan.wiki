@@ -67,8 +67,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0xSRAM 0032-004f | 30 | sram_hdr_shuffle | code 4000:00fa/4000:0144 | 4000:00fa |
 | 0xSRAM 0050-00af | 96 | sram_hdr_progress | code 4000:00fa/4000:0144 | 4000:00fa |
 | 0xSRAM 00b0-00bb | 12 | sram_hdr_system | code 4000:00fa/4000:0144 | 4000:00fa |
-| 0xSRAM 00bc-0b7a | 2751 | sram_slotA0 | code 4000:0182 AX=0 via 5000:2f38 from 5000:07d4; diff s34 | 4000:0182 |
-| 0xSRAM 0b7b-1639 | 2751 | sram_slotA1 | code 4000:0182 AX=1 via 5000:2f38 from 5000:09af/5000:0edf; diff s47..s88 | 4000:0182 |
+| 0xSRAM 00bc-0b7a | 2751 | sram_slotA0 | code 4000:0182 AX=0 via 5000:2f38 from 5000:07d4; diff a test save | 4000:0182 |
+| 0xSRAM 0b7b-1639 | 2751 | sram_slotA1 | code 4000:0182 AX=1 via 5000:2f38 from 5000:09af/5000:0edf; diff test saves | 4000:0182 |
 | 0xSRAM 163a-20c2 | 2697 | sram_slotB0 | code 4000:031a/4000:03bc; empty in runs | 4000:031a |
 | 0xSRAM 20c3-2b4b | 2697 | sram_slotB1 | code 4000:031a/4000:03bc; empty in runs | 4000:031a |
 

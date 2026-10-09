@@ -1,0 +1,96 @@
+# Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori: save map
+
+Part of [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori#save-data); all games: [Home](Home), [Save data](Save-Data).
+
+Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+
+## Save layout (41 fields, 22 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge SRAM | 0000 | 15 | live magic | Same 15-byte marker as the saved copy, written into the live area just before every save (taken from ROM 9000:16a8) | ascii+bytes | confirmed |
+| cartridge SRAM | 0000 | 9984 | live game area (not the save itself) | Battery memory 0000-26FF is the game's working memory for the whole adventure (flags, money, items, characters, map). It is NOT the save: the game copies it to 5900 when you save and copies it back on Continue. Field meanings for this area are given below at their saved-copy offsets (live offset = saved offset - 5900) | - | confirmed |
+| cartridge SRAM | 2700 | 12800 | work memory (not saved) | Scratch memory used during play (screen and window state, sound, input); changes every frame, never copied into the save. Cleared together with everything else at power-on when there is no valid save | - | confirmed |
+| cartridge SRAM | 2E10 | 4 | name-check counter | Small record (AC, counter, flag, XOR check) that the game updates at power-on after comparing the console owner's name with a list of 8 names in ROM; lives in work memory, so it only survives while a valid save keeps the memory from being cleared | u8 x4 | likely |
+| cartridge SRAM | 5900 | 15 | save magic | Fixed marker "000925190422" + 00 FF 00 (looks like a build date 2000-09-25 19:04:22). A save counts only if this matches and the checksum matches; otherwise all 32 KB are cleared at power-on | ascii+bytes | confirmed |
+| cartridge SRAM | 590F | 1 | unknown | Always zero | - | guessed |
+| cartridge SRAM | 5910 | 32 | unknown block | Cleared to zero when a new game starts; zero in both natural saves | - | guessed |
+| cartridge SRAM | 5930 | 4096 | story flags | Event/story flags, one bit each: flag n is bit (n AND 7) of byte 5930 + n/8 (32768 flags). Set, cleared and tested by the event script. In the first save flags 10, 20, 100 and 102 are set | bitflags | confirmed |
+| cartridge SRAM | 6930 | 3 | money | Money (文) shown in the field menu; reduced by price x quantity when buying | u24le | likely |
+| cartridge SRAM | 6933 | 3 | reward total | 24-bit total that grows after battles/events by an amount the battle code leaves at internal RAM 079E, capped at 300000; 500 in the natural save (set during the opening events) | u24le | guessed |
+| cartridge SRAM | 6936 | 48 | inventory item ids | Item numbers of the normal inventory (ids below 5B), 0 = empty slot; all empty in the natural save | u8 x48 | confirmed |
+| cartridge SRAM | 6966 | 48 | inventory counts | How many of each item in the slot above | u8 x48 | confirmed |
+| cartridge SRAM | 6996 | 24 | key item ids | Item numbers of important items (ids 5B and up), 0 = empty | u8 x24 | confirmed |
+| cartridge SRAM | 69AE | 24 | key item counts | Count for each important item slot | u8 x24 | confirmed |
+| cartridge SRAM | 69C6 | 1342 | character records | 22 records of 61 bytes, one per character id 1-22 (record = 69C6 + (id-1) x 61). Filled from a ROM table at new game, then updated by play | struct x22 | confirmed |
+| cartridge SRAM | 69C6+r | 1 | record: id | Character number (1-22) | u8 | confirmed |
+| cartridge SRAM | 69C7+r | 2 | record: unknown | Not set by the init routine; record 3 (the hero) holds 02 00 | - | guessed |
+| cartridge SRAM | 69C9+r | 1 | record: two nibbles | High and low nibble from two table values (likely class/element and type) | nibbles | guessed |
+| cartridge SRAM | 69CA+r | 1 | record: level | Level (the hero's record holds 1, shown as LV: 1 in the field menu) | u8 | likely |
+| cartridge SRAM | 69CB+r | 1 | record: unknown | - | - | guessed |
+| cartridge SRAM | 69CC+r | 2 | record: experience? | 16-bit value (500 for the hero, 0 for others) | u16le | guessed |
+| cartridge SRAM | 69CE+r | 4 | record: HP, EP | Current HP and current EP (hero: 430, 38) | u16le x2 | confirmed |
+| cartridge SRAM | 69D2+r | 4 | record: max HP, max EP | Maximum HP and maximum EP | u16le x2 | confirmed |
+| cartridge SRAM | 69D6+r | 7 | record: stats | Seven one-byte values from the character table (+10..+16), most likely the battle stats shown under 能力 | u8 x7 | likely |
+| cartridge SRAM | 69DD+r | 1 | record: unknown | Cleared at init | u8 | guessed |
+| cartridge SRAM | 69DE+r | 1 | record: skill count | Number of skills in the list below | u8 | confirmed |
+| cartridge SRAM | 69DF+r | 36 | record: skills | 9 entries of 4 bytes: 16-bit skill number + 2 more bytes | u16le+2 x9 | likely |
+| cartridge SRAM | 6F04 | 128 | unknown | Zero in both natural saves | - | guessed |
+| cartridge SRAM | 6F84 | 1 | set to 4 at new game | Purpose not known | u8 | guessed |
+| cartridge SRAM | 6F86 | 12 | field position | Map and position block: bytes 6F88/6F89 change when walking left-right / up-down, 6F8A/6F8B move with them (screen scroll), 6F8E/6F8F change on every step | u8 bytes | likely |
+| cartridge SRAM | 6F92 | 12 | misc field values | Includes 6F96 (=0) and 6F98 (16-bit, =100) set together by one routine | - | guessed |
+| cartridge SRAM | 6F9E | 2802 | current map data | Data of the map you are standing on (attribute bytes from 6FA4, then 16-bit tile entries from 7180); rebuilt whenever the map changes and restored as is on Continue | u8 / u16le | likely |
+| cartridge SRAM | 7A90 | 1231 | internal RAM image | Copy of console internal RAM 00D0-059E (the running game's own variables: party, menu state, play counters...) taken at the moment of saving and copied back on Continue | bytes | confirmed |
+| cartridge SRAM | 7F5F | 2 | ROM bank numbers | The two ROM bank registers in use when saving (E4 and EF), restored on Continue | u8 x2 | confirmed |
+| cartridge SRAM | 7F61 | 157 | unknown | Zero in both natural saves | - | guessed |
+| cartridge SRAM | 7FFE | 2 | checksum | Checksum over 5900-7FFD: start with two zero bytes A (low) and B (high); for each byte: B = 2xB, A = A + byte, B = B + A (all 8-bit). Stored as A, B. Recomputed: 0x7E82 for the first save, 0xAC54 for the second; both match | u16le | confirmed |
+| built-in EEPROM | 0000 | 7 | shared-record order | Recency list for the 7 shared records the console's internal memory holds for linked games (0 = most recently written). After saving, record 1 is 0 and the others 6 | u8 x7 | confirmed |
+| built-in EEPROM | 000C | 2 | shared record 1: game key | Key 6 = this game's link record | u16le | confirmed |
+| built-in EEPROM | 000E | 8 | shared record 1: progress bits | Bit list written on every save for other games to read: bits 0-21 = story flags 9001-9022, byte 4 bits 0-3 = owning items 70, 72, 6F, 71, bits 4-6 = story flags 8050-8052, bit 7 = story flag 8000. All zero in the early natural save | bitflags | confirmed |
+| built-in EEPROM | 0016 | 1 | shared record 1: version | Always 8 | u8 | confirmed |
+| built-in EEPROM | 0017 | 1 | shared record 1: check | XOR of the 9 bytes before it | u8 | confirmed |
+
+## Saved fields (12)
+
+| RAM | Size | Name | Meaning | Written by (routines) |
+|---|---|---|---|---|
+| 0x15900-1590e | 15 | save_magic | code 6000:41cb; boot-time reads a test save 6000:41eb | 6000:4175 (copy of live 10000) |
+| 0x15930-1692f | 4096 | save_flags | code 6000:4175 copy; diff test saves | 6000:4175 |
+| 0x16930-16932 | 3 | save_money | code copy | 6000:4175 |
+| 0x16933-16935 | 3 | save_reward_total | code copy | 6000:4175 |
+| 0x16936-169c5 | 144 | save_items | code copy | 6000:4175 |
+| 0x169c6-16f03 | 1342 | save_char_records | code copy | 6000:4175 |
+| 0x16f86-1708f | 266+ | save_field_map | code copy; diff test saves | 6000:4175 |
+| 0x17a90-17f5e | 1231 | save_iram_image | code 6000:4333 then copy | 6000:4175 |
+| 0x17f5f-17f60 | 2 | save_rom_banks | code 6000:434d | 6000:434f |
+| 0x17ffe-17fff | 2 | save_checksum | code; recomputed a test save a test save | 6000:4189 |
+| 0xi0000-i0006 | 7 | ieep_link_order | code F000:01d9; diff test saves | F000:01d9 |
+| 0xi000c-i0017 | 12 | ieep_link_record_1 | code F000:02fc; diff test saves | F000:02fc (via 3000:587e fn 0x0b) |
+
+## Game code that changes saved values (21)
+
+| Address | Name | Updates |
+|---|---|---|
+| 6000:4145 | save_game | live_magic,  sram 2190-2660,  save image 15900-17ffd,  save_checksum,  internal EEPROM link record |
+| 6000:4333 | stash_iram_to_sram | sram 12190-1265e,  1265f-12660 |
+| 6000:4354 | restore_iram_from_sram | iram 000d0-0059e,  ports c2/c3 |
+| 6000:419e | load_game | live SRAM 10000-126ff,  iram via 6000:4354 |
+| 6000:41cb | check_save (ZF=valid) | - |
+| 6000:0e2c | power_on_init | clears all 32 KB SRAM if check_save fails |
+| 5000:074e | title_screen | menu with 歴史を続ける when save valid,  else straight to new game |
+| 5000:28bd/5000:2926 | menu_record_handler | calls save_game (directly when no save,  after overwrite prompt when a save exists) |
+| 6000:52b1 | scripted_save | loads save,  sets flags 2, 4/5, 6 and key item 70,  saves again |
+| 6000:4110 | new_game_format | clears 32 KB,  6000:7280,  6000:1906,  writes live_magic |
+| 6000:7280 | new_game_reset | clears 0010-002f,  flags 0030-102f,  items; copies 22 character records from ROM ds:16d0; 1684=4 |
+| 6000:1906 | init_char_records | char_records fields,  money=0,  reward_total=0 |
+| 6000:71c4 | char_record_ptr(id) | - |
+| 6000:71f6/720e/721c/723a | flag_test/set/clear/addr | story_flags |
+| 5000:afea/5000:b01c | item_count/find_free | - |
+| 5000:c3bb | buy_items | money -= price*qty,  inventory |
+| 6000:1723 | after_battle_writeback | inventory from iram 08b2,  reward_total += iram 079e (cap 300000) |
+| 3000:02ae (bank EF) | build_link_record | iram 1fc0-1fc9 |
+| 3000:587e (bank EF) | write_link_record | record byte8=8,  byte9=xor; internal EEPROM key 6 if changed |
+| F000:0020 | ieep_shared_lib | internal EEPROM words 0-0x3f (fn 0x0a read record,  0x0b write record,  LRU of 7 keyed records) |
+| 3000:58d0 (bank EF) | owner_name_check | sram 12e10-12e13 |

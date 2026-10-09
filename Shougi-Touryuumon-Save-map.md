@@ -41,10 +41,10 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x17e00 | 4 | save_signature | code 8000:0E44 write, 8000:0EDF check; diff boot->s1; load trace | 8000:0E44 |
+| 0x17e00 | 4 | save_signature | code 8000:0E44 write, 8000:0EDF check; diff boot->a test save; load trace | 8000:0E44 |
 | 0x17e04 | 1 | save_reserved_flag | code 8000:0E76 only | 8000:0E76 |
-| 0x17e05 | 1 | slot0_saved | code; diff s6->s7; verify s105 | 8000:365F,8000:0E8A,8000:510C |
-| 0x17e06 | 115 | slot0_block | code 8000:362E/375A; diff s7..s109 | 8000:362E |
+| 0x17e05 | 1 | slot0_saved | code; diff test saves; verify a test save | 8000:365F,8000:0E8A,8000:510C |
+| 0x17e06 | 115 | slot0_block | code 8000:362E/375A; diff test saves | 8000:362E |
 | 0x17e79 | 1 | slot1_saved | code | 8000:366A,8000:0E9E,8000:5113 |
 | 0x17e7a | 115 | slot1_block | code | 8000:362E |
 | 0x17eed | 1 | slot2_state | code | 8000:3675,8000:BD0C,8000:0EB2 |

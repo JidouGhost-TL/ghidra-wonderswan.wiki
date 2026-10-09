@@ -1,0 +1,97 @@
+# SD Gundam: Emotional Jam: save map
+
+Part of [SD Gundam: Emotional Jam](SD-Gundam-Emotional-Jam#save-data); all games: [Home](Home), [Save data](Save-Data).
+
+Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+
+## Save layout (47 fields, 17 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge SRAM | 0x0000 | 0x1000 | live battle state | Live battle state while a map is being played (turn counter, sides, unit table). Not itself the save: the save routine copies this whole block to 0x6200 and loading copies it back. | mixed | confirmed |
+| cartridge SRAM | 0x1000 | 0x0800 | unknown | Unknown; zero in every state seen. | - | guessed |
+| cartridge SRAM | 0x1800 | 0x0900 | live battle state 2 | Second live battle work block, copied to 0x7200 by the save routine and back on load. Empty before the first enemy phase, filled after it. | mixed | confirmed |
+| cartridge SRAM | 0x2100 | 0x1700 | unknown | Unknown; zero in every state seen. | - | guessed |
+| cartridge SRAM | 0x3800 | 0x18a6 | map work data | Map working data written when a scenario map is set up; not copied by the save routine (rebuilt when the battle is resumed). | bytes | likely |
+| cartridge SRAM | 0x50a6 | 0x0dba | unknown | Unknown; zero in every state seen. | - | guessed |
+| cartridge SRAM | 0x5e60 | 0x000a | resume magic | Resume-save marker, the text 'ｺﾝﾃｨﾆｭｰ･OK' (Continue OK). Written last by the save routine, so a save interrupted part-way is not offered. The title-screen Continue option checks these 10 bytes; if they do not match, Continue does nothing. | half-width katakana + ASCII (JIS X 0201) | confirmed |
+| cartridge SRAM | 0x5e6a | 0x0006 | unused | Not written by the save routine. | - | confirmed |
+| cartridge SRAM | 0x5e70 | 0x0002 | resume screen | Game-state number to jump to after loading (which screen/phase to resume into). Copied from the 'return-to' state when saving from the map menu; put back as the current game state on load. Value 2 in both natural saves. | u16le | confirmed |
+| cartridge SRAM | 0x5e72 | 0x000e | unused | Not written by the save routine. | - | confirmed |
+| cartridge SRAM | 0x5e80 | 0x0002 | campaign misc 6c2 | Copy of work RAM 0x06C2-0x06C3; meaning unknown (zero in both saves). | u16le | guessed |
+| cartridge SRAM | 0x5e82 | 0x0001 | game mode | Copy of work RAM 0x06C4: play mode selector (0 = story scenario start path in the scenario start handler). | u8 | likely |
+| cartridge SRAM | 0x5e83 | 0x0001 | game submode | Copy of work RAM 0x06C5: sub-mode used when mode is not 0. | u8 | guessed |
+| cartridge SRAM | 0x5e84 | 0x0001 | scenario number | Copy of work RAM 0x06C6: current scenario number (0 = first scenario, 'Red Comet'). Picks the turn limit from a ROM table at scenario start. | u8 | confirmed |
+| cartridge SRAM | 0x5e85 | 0x0001 | scenario phase | Copy of work RAM 0x06C7: scenario progress step (1 = before map, 2 = map in progress). | u8 | likely |
+| cartridge SRAM | 0x5e86 | 0x0008 | campaign misc 6c8 | Copy of work RAM 0x06C8-0x06CF: small campaign counters (0x06CE is the index of the 17-entry record list at 0x7DB8); all zero here. | bytes | guessed |
+| cartridge SRAM | 0x5e8e | 0x0002 | campaign misc 6d0 | Copy of work RAM 0x06D0-0x06D1; cleared at stage start, meaning unknown. | bytes | guessed |
+| cartridge SRAM | 0x5e90 | 0x0002 | war funds | War funds (軍資金) divided by 100: 20 = 2000, 30 = 3000. | u16le (x100) | confirmed |
+| cartridge SRAM | 0x5e92 | 0x0002 | points 6d4 | Copy of work RAM 0x06D4: a counter that went 50 -> 60 over one turn, alongside the funds increase; possibly unit points. | u16le | guessed |
+| cartridge SRAM | 0x5e94 | 0x0002 | unknown 6d6 | Copy of work RAM 0x06D6; zero in both saves. | u16le | guessed |
+| cartridge SRAM | 0x5e96 | 0x0008 | unknown 6d8 | Copy of work RAM 0x06D8-0x06DF; changes between saves (values look like screen/camera positions). | u16le x4 | guessed |
+| cartridge SRAM | 0x5e9e | 0x0010 | unknown 6e0 | Copy of work RAM 0x06E0-0x06EF; zero in both saves. | bytes | guessed |
+| cartridge SRAM | 0x5eae | 0x0052 | unused | Not written by the save routine. | - | confirmed |
+| cartridge SRAM | 0x5f00 | 0x007e | table 700 | Copy of work RAM 0x0700-0x077D: an 8-entry table of 16-byte records searched by an id word at +8; zero in both saves. | 8 x 16-byte records | guessed |
+| cartridge SRAM | 0x5f7e | 0x0082 | unused | Not written by the save routine. | - | confirmed |
+| cartridge SRAM | 0x6000 | 0x0200 | screen objects | Copy of work RAM 0x0C00-0x0DFF: on-screen object table (sprite positions; the map cursor position lives at +0x22). | 16-byte records | likely |
+| cartridge SRAM | 0x6200 | 0x01fb | battle state head | Start of the copy of live battle block 0x0000-0x0FFF (offset 0x6200+x holds live byte x). Bytes before 0x63FB unknown. | bytes | guessed |
+| cartridge SRAM | 0x63fb | 0x0001 | current side | Index of the side (army) whose turn it is. | u8 | likely |
+| cartridge SRAM | 0x63fc | 0x0001 | side count | Number of sides taking turns on this map. | u8 | likely |
+| cartridge SRAM | 0x63fd | 0x0004 | unknown | Unknown. | - | guessed |
+| cartridge SRAM | 0x6401 | 0x0001 | turns left | Turns remaining on this map (shown as ターン): 40 at the start of the first map, 39 after one round. | u8 | confirmed |
+| cartridge SRAM | 0x6402 | 0x0013 | unknown | Unknown. | - | guessed |
+| cartridge SRAM | 0x6415 | 0x00eb | side unit ranges | Unit-number boundary list: side n owns unit records from byte n up to byte n+1 (0x00,0x10,0x20 here), followed by unknown data. | u8 list | likely |
+| cartridge SRAM | 0x6500 | 0x0100 | unknown | Unknown. | - | guessed |
+| cartridge SRAM | 0x6600 | 0x0200 | deploy list | Live 0x0400-0x05FF: list of 4-byte entries (unit type word + position bytes) filled from ROM data when the map is set up. | 4-byte records | guessed |
+| cartridge SRAM | 0x6800 | 0x0a00 | unit records | Live 0x0600-0x0FFF: unit records, 16 bytes each (160 slots). Byte +2 bit 7 is kept and the low bits (has-acted flags) are cleared for a side at its turn start; word +5 holds a value like 3000 or 2000 (likely hit points). | 16-byte records | likely |
+| cartridge SRAM | 0x7200 | 0x0900 | battle state 2 | Copy of live block 0x1800-0x20FF (see above). Filled after an enemy phase. | bytes | confirmed |
+| cartridge SRAM | 0x7b00 | 0x00ff | unused | Not written by either save routine; zero. | - | confirmed |
+| cartridge SRAM | 0x7bff | 0x0001 | best scenario | Highest scenario number recorded in the between-scenario save. Read at power-on. | u8 | likely |
+| cartridge SRAM | 0x7c00 | 0x0100 | campaign table | Between-scenario save: copy of work RAM 0x0300-0x03FF (cleared at new game). Zero here (no scenario finished yet). | bytes | likely |
+| cartridge SRAM | 0x7d00 | 0x0001 | load scenario | Between-scenario save: scenario number to continue from; nonzero means a scenario save exists (used by Load Game). | u8 | likely |
+| cartridge SRAM | 0x7d01 | 0x00b4 | campaign words | Between-scenario save: 90 words copied from every 4th byte pair of work RAM 0x0405 onward. | u16le x90 | guessed |
+| cartridge SRAM | 0x7db5 | 0x0003 | unlock flags | 17 on/off flags (bit n of byte n/8) gating the entries of a 17-item list menu. Set to 0x03 (first two on) when the memory is first formatted. | bitfield | confirmed |
+| cartridge SRAM | 0x7db8 | 0x01c8 | entry records | 17 variable-length records (offsets from a ROM table, 0x00..0x1C8), one per list entry; filled from work RAM 0x0405 words after a stage in non-story modes. Zero here. | u16le | likely |
+| cartridge SRAM | 0x7f80 | 0x006c | unused | Not written; zero. | - | confirmed |
+| cartridge SRAM | 0x7fec | 0x0014 | format signature | Format marker 'SDｶﾞﾝﾀﾞﾑ･ｴﾓｰｼｮﾅﾙｼﾞｬﾑ' (SD Gundam Emotional Jam). Checked at power-on; if it does not match, the whole 32 KB is cleared, the marker is written and the unlock flags reset to 0x03. | ASCII + half-width katakana (JIS X 0201) | confirmed |
+| built-in EEPROM | 0x0000 | 0x0080 | not used | Not used by this game; identical in the blank and saved states (only the console's own owner data). | - | confirmed |
+
+## Saved fields (14)
+
+| RAM | Size | Name | Meaning | Written by (routines) |
+|---|---|---|---|---|
+| 0x15e60 | 0xa | sram_resume_magic | code e000:cb8d; boot-time reads a test save e000:cb02 | e000:cb17 |
+| 0x15e70 | 2 | sram_resume_state | code e000:cb25/e000:cbb9 | e000:cb17 |
+| 0x15e80 | 0x2e | sram_campaign_vars | code e000:cb2b/e000:cbc2 | e000:cb17 |
+| 0x15f00 | 0x7e | sram_table700 | code e000:cb3e | e000:cb17 |
+| 0x16000 | 0x200 | sram_screen_objects | code e000:cb51 | e000:cb17 |
+| 0x16200 | 0x1000 | sram_battle_copy | code e000:cb65; recomputed equality a test save | e000:cb17 |
+| 0x17200 | 0x900 | sram_battle_copy2 | code e000:cb78; diff test saves | e000:cb17 |
+| 0x17bff | 1 | sram_best_scenario | code e000:ca68; boot-time reads 4000:c1f1 | e000:ca68 |
+| 0x17c00 | 0x100 | sram_campaign_table | code e000:ca68/e000:cabf | e000:ca68 |
+| 0x17d00 | 1 | sram_load_scenario | code e000:ca68, f000:4a86 | e000:ca68 |
+| 0x17d01 | 0xb4 | sram_campaign_words | code e000:caa4 | e000:caa4 |
+| 0x17db5 | 3 | sram_unlock_flags | code e000:c990, f000:2ffb from 4000:caa0 | e000:c960 |
+| 0x17db8 | 0x1c8 | sram_entry_records | code e000:c9c9/e000:c99b | e000:c9c9,e000:c99b |
+| 0x17fec | 0x14 | sram_format_signature | code e000:c920/e000:c960; diff boot->a test save | e000:c960 |
+
+## Game code that changes saved values (14)
+
+| Address | Name | Updates |
+|---|---|---|
+| e000:cb17 | save_battle_resume | sram_resume_state, sram_campaign_vars, sram_table700, sram_screen_objects, sram_battle_copy, sram_battle_copy2, sram_resume_magic |
+| e000:cbab | load_battle_resume | ram 0602, 06c2-06ef, 0700-077d, 0c00-0dff, SRAM 0000-0fff, 1800-20ff |
+| e000:caed | check_resume_magic | CF |
+| f000:eb9c | map_menu_save_prompt | calls save_battle_resume on yes; ram 0602<-06f2 |
+| f000:4a13 | scenario_start_or_resume | ram 0684 flag -> load_battle_resume; 06c7, 0602, 0600 |
+| e000:c920 | check_format_signature | - |
+| e000:c960 | format_sram | SRAM 0000-7fff zero,  7fec signature,  7db5=3 |
+| e000:ca68 | save_between_scenarios | sram 7bff, 7c00-7cff, 7d00, 7d01-7db4 |
+| e000:cabf | load_between_scenarios | ram 06c6, 0300-03ff |
+| e000:c9c9 | save_entry_record | sram 7db8+table[n] |
+| e000:c99b | clear_entry_record | sram 7db8+table[n] |
+| f000:7468 | init_turn_limit | SRAM 0201 (turns_left) |
+| f000:83f7 | end_of_side_turn | SRAM 01fb current_side,  0201 turns_left (dec),  unit record +2 flags |
+| f000:2ffb | test_bit | CF |

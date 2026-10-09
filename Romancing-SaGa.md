@@ -24,20 +24,24 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
-The game's save code uses battery-backed SRAM on the cartridge.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x7c6a-0x7c7d (20 bytes) <-> RAM 0x3aac
-- SRAM 0x7c7e-0x7c9d (32 bytes) <-> RAM 0x3a80
-- SRAM 0x7c9e-0x7cb1 (20 bytes) <-> RAM 0x3aec
-- SRAM 0x7cb2-0x7cd1 (32 bytes) <-> RAM 0x3ac0
+- SRAM 0x40-0xeeb (3,756 bytes) <-> RAM 0xc60e
 
-No checksum over the save blocks was found.
+**Checksum:** Each slot has a 16-bit sum of its 0xEAC bytes added one by one into a cumulative total, stored little-endian at 0x22+4n, written at c000:02d2 and checked at c000:12e7/c000:036f. Verified by recomputing it over real saves made by playing.
 
-Save code (segment:offset): writes `8000:02f7`, `8000:29ec`, `8000:2c3e`, `8000:2d4b`, `8000:2e90`, `9000:1dd7`, `e000:7431`, `e000:f02e`; reads `c000:0417`, `c000:1257`, `e000:02bb`, `e000:5cc6`, `e000:5d3f`, `e000:6a3c`, `e000:c388`, `e000:cc28`.
+**What the save holds:** 64 fields are mapped, including signature, last slot, slot1 checksum, slot1 used, slot2 checksum, slot2 used, slot3 checksum, slot3 used, slot4 checksum, slot4 used, slots, party, m1 name, m1 hp and more.
 
-**What the save holds:** 5 fields are mapped, including party_gap3a, dyn_148c, dyn_.
+**How to save and load:**
+
+- Save from the field menu: press START, switch to the command menu, pick セーブ, choose one of 4 slots and answer はい to セーブしますか?; the game shows セーブしました.
+- Each slot shows the lead character (portrait, name, HP), play time, gold (きんか), jewels (ジュエル) and the current place; empty slots read セーブデータがありません.
+- There is no automatic save.
+- To load: at the title screen choose LOAD (only selectable when a save exists), pick a slot and answer ロードしますか? with yes.
+- If a slot's data is damaged the game quietly empties that slot at power-on.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/romancing-saga/romancing-saga.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Romancing SaGa save map](Romancing-SaGa-Save-map)**
 

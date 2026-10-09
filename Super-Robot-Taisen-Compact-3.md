@@ -6,17 +6,61 @@
 
 **Super Robot Taisen Compact 3** (Japanese: スーパーロボット大戦COMPACT3) is a WonderSwan Color game. **Release:** Japan: 17 July 2003. It was probably developed and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 6 ([retail ROM](Glossary#retail-rom) SHA-1 `dd6fe0f278cdec2670d3be8552dbb0cf6a3a2841`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/super-robot-taisen-compact-3/opening/f021600.png"><img src="images/super-robot-taisen-compact-3/opening/f021600.png" width="224" alt="Super Robot Taisen Compact 3 screenshot"></a> <a href="images/super-robot-taisen-compact-3/title-menus/f000182.png"><img src="images/super-robot-taisen-compact-3/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact 3 screenshot"></a> <a href="images/super-robot-taisen-compact-3/title-menus/f000362.png"><img src="images/super-robot-taisen-compact-3/title-menus/f000362.png" width="224" alt="Super Robot Taisen Compact 3 screenshot"></a> <a href="images/super-robot-taisen-compact-3/title-menus/f000772.png"><img src="images/super-robot-taisen-compact-3/title-menus/f000772.png" width="224" alt="Super Robot Taisen Compact 3 screenshot"></a> <a href="images/super-robot-taisen-compact-3/title-menus/f001088.png"><img src="images/super-robot-taisen-compact-3/title-menus/f001088.png" width="224" alt="Super Robot Taisen Compact 3 screenshot"></a> <a href="images/super-robot-taisen-compact-3/title-menus/f004714.png"><img src="images/super-robot-taisen-compact-3/title-menus/f004714.png" width="224" alt="Super Robot Taisen Compact 3 screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-3-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4-0x7 (4 bytes) <-> RAM 0x0244
+- SRAM 0x8-0xb (4 bytes) <-> RAM 0x096e
+- SRAM 0xc-0xf (4 bytes) <-> RAM 0x0972
+- SRAM 0x10-0x15 (6 bytes) <-> RAM 0x0248
+- SRAM 0x16-0x35 (32 bytes) <-> RAM 0x08f2
+- SRAM 0x36-0x37 (2 bytes) <-> RAM 0x02fc
+- SRAM 0x38-0x43 (12 bytes) <-> RAM 0x08af
+- SRAM 0x44-0x47 (4 bytes) <-> RAM 0x0268
+- SRAM 0x48-0x49 (2 bytes) <-> RAM 0x0300
+- SRAM 0x4a-0x5f (22 bytes) <-> RAM 0x013c
+- SRAM 0x60-0x6b (12 bytes) <-> RAM 0x015f
+- SRAM 0x6c-0x6d (2 bytes) <-> RAM 0x0240
+- SRAM 0x6e-0x8d (32 bytes) <-> RAM 0x0912
+- SRAM 0x8e-0x8f (2 bytes) <-> RAM 0x29be
+- SRAM 0x90-0xabb (2,604 bytes) <-> RAM 0xe000
+- SRAM 0xabc-0x1403 (2,376 bytes) <-> RAM 0xea2c
+- SRAM 0x1404-0x197b (1,400 bytes) <-> RAM 0x2a2e
+- SRAM 0x197c-0x230d (2,450 bytes) <-> RAM 0x2fa6
+- SRAM 0x230e-0x253a (557 bytes) <-> RAM 0xf374
+- SRAM 0x253b-0x2556 (28 bytes) <-> RAM 0xf5a1
+- SRAM 0x2599-0x259b (3 bytes) <-> RAM 0x0963
+- SRAM 0x259c-0x2633 (152 bytes) <-> RAM 0x2371
+- SRAM 0x2634-0x264e (27 bytes) <-> RAM 0x394c
+- SRAM 0x5546-0x5555 (16 bytes) <-> RAM 0x39b1
+- SRAM 0x5556-0x5560 (11 bytes) <-> RAM 0x08bb
+
+**Checksum:** It is a 16-bit little-endian word sum computed at d000:d10a, with the length padded up to whole 16-byte blocks: the in-battle file covers 0x0004-0x2643 and is stored at 0x2651 with a marker 0x7B at 0x264f; normal files 1-3 cover their first 0xFA0 bytes and are stored at +0xFA3; and the global sum covers 0x0004-0x5533, stored at both 0x0002 and 0x5544, with a marker 0x7B at 0x0000 and 0x5542. Files 1-3 were never seen filled, so their sum is known from code only. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 88 fields are mapped, including global magic, global checksum, b cursor y, b cursor x, unit position, b mech name, b hero name, b hero nickname, b magic, b checksum, global magic copy, global checksum copy, live names, console eeprom.
+
+**How to save and load:**
+
+- This game saves to battery-backed memory in the cartridge.
+- During a battle: press START on the map; the game asks セーブしますか? (Save?). Choose はい to save. There is one battle save, and saving again overwrites it.
+- To resume a battle save: at the title choose コンティニュー; play goes back to the battle map where you saved.
+- Between maps the game also has three normal save files; load them with ロード on the title menu. Empty files show データがありません.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-3/super-robot-taisen-compact-3.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Super Robot Taisen Compact 3 save map](Super-Robot-Taisen-Compact-3-Save-map)**
 
 ## Controls
 

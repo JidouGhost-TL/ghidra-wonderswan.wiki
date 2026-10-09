@@ -6,17 +6,33 @@
 
 **Kosodate Quiz: Dokodemo My Angel** (Japanese: 子育てクイズ どこでもマイエンジェル) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Kosodate-Quiz-Dokodemo-My-Angel-Screenshots).
+
+## Save data
+
+
+**Checksum:** It is a 16-bit sum of the 142 little-endian words at slot+0x10 through slot+0x12B, stored at slot+0x0E, computed at f000:c704 and verified at f000:c812. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 44 fields are mapped, including slots main, magic, checksum, file id, age, family name, daughter name, birth day, personality type, money, missed count, console history order, console history entry, owner info.
+
+**How to save and load:**
+
+- Between seasons, and once after the family is created, the game asks セーブしますか?: choose はい, then pick one of three slots (1-3). A used slot asks before overwriting.
+- Each slot shows the family name, the daughter's name and her age.
+- To load: at the mode menu choose アットホーム, then CONTINUE; at データをロードしますか? choose ロードする and pick the slot. データを消す on the same menu deletes a slot.
+- Empty slots show ----- and say データがありません. A slot whose data does not add up is not loaded (an error message is shown instead).
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kosodate-quiz-dokodemo-my-angel/kosodate-quiz-dokodemo-my-angel.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kosodate Quiz: Dokodemo My Angel save map](Kosodate-Quiz-Dokodemo-My-Angel-Save-map)**
 
 ## Controls
 

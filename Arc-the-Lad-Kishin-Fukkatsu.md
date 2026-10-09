@@ -6,9 +6,9 @@
 
 **Arc the Lad: Kishin Fukkatsu** (Japanese: アークザラッド 機神復活) is a WonderSwan Color game. **Release:** Japan: 4 July 2002. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`).
 
-**What's documented here:** developer debug menu (DEBUG MODE SELECT), battle setup (BATTLE DEBUG MODE), effect viewer (EFFECT DEBUG MODE), map and character warp (MAP & CHARA DEBUG MODE) and more that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** developer debug menu (DEBUG MODE SELECT), battle setup (BATTLE DEBUG MODE), effect viewer (EFFECT DEBUG MODE), map and character warp (MAP & CHARA DEBUG MODE) and more that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -157,6 +157,28 @@ A screen that selects a story demo by number (DEMO NO.) and plays it.
 Found in the game code, but not reachable in the game and without a patch:
 
 - **Unused battle data block**: A block of battle data that is thought to belong to the battle debug mode. It has no menu or trigger of its own. (partly left in the code; no way in)
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x28-0x595 (1,390 bytes) <-> RAM 0x0800
+
+**Checksum:** It is a plain 16-bit sum of the bytes from the slot start (including the 8-byte marker) through end-1, stored as a little-endian 16-bit value at the slot end (for file 1, the sum of 0020-0595 is stored at 0596), computed at f000:32fa, written at f000:3255 and checked at f000:31f9. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 56 fields are mapped, including signature, file marker, location, window colour, party, play time: hours, play time: minutes, play time: seconds, play time: 1/76 s, character records, character: level, character: HP, character: MP, file checksum and more.
+
+**How to save and load:**
+
+- Arc the Lad: Kishin Fukkatsu keeps its saves in the cartridge's battery-backed memory, in three files plus one suspend slot.
+- The game offers to save at story points: a "where do you want to save?" list (どこにセーブしますか?) appears with files 1-3; pick a file to save there.
+- The save list shows the place name, play time (hours:minutes) and the level, HP and MP of the party.
+- To load, choose Load on the title screen (it is already selected when a save exists) and pick a file. Continue appears instead when only a suspended game exists.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/arc-the-lad-kishin-fukkatsu/arc-the-lad-kishin-fukkatsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Arc the Lad: Kishin Fukkatsu save map](Arc-the-Lad-Kishin-Fukkatsu-Save-map)**
 
 ## Controls
 

@@ -45,7 +45,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x14070-1407d | 14 | sav_settings_b | code e000:0f93 second call; e000:0f1b repair copy | e000:0fa9 via e000:112a; e000:0f1b repair |
 | 0x1407e-140a2 | 37 | sav_story_a | code e000:10d3 -> 0f93(0x21, 4031 -> 407e) | e000:0fa9 via e000:10d3 |
 | 0x140a3-140c7 | 37 | sav_story_b | code e000:0f93 | e000:0fa9 via e000:10d3; e000:0f1b repair |
-| 0x140c8-14117 | 80 | sav_train_slot1_2 | code e000:1185 slot table; diff s125->s126 slot 2 | e000:0fa9 via e000:1185 |
+| 0x140c8-14117 | 80 | sav_train_slot1_2 | code e000:1185 slot table; diff test saves slot 2 | e000:0fa9 via e000:1185 |
 | 0x14118-1413f | 40 | sav_train_slot3 | code e000:1185 slot table | e000:0fa9 via e000:1185 |
 
 ## Game code that changes saved values (26)

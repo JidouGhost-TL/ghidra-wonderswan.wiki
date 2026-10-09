@@ -6,17 +6,33 @@
 
 **SD Gundam G Generation: Mono-Eye Gundams** (Japanese: SDガンダム Gジェネレーション モノアイガンダムズ) is a WonderSwan Color game. **Release:** Japan: 26 September 2002. It was developed by Vanguard Works and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `1f7c28d9d575b260d973f8526ecadda834032149`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/sd-gundam-g-generation-mono-eye-gundams/opening/f000182.png"><img src="images/sd-gundam-g-generation-mono-eye-gundams/opening/f000182.png" width="224" alt="SD Gundam G Generation: Mono-Eye Gundams screenshot"></a> <a href="images/sd-gundam-g-generation-mono-eye-gundams/opening/f003626.png"><img src="images/sd-gundam-g-generation-mono-eye-gundams/opening/f003626.png" width="224" alt="SD Gundam G Generation: Mono-Eye Gundams screenshot"></a> <a href="images/sd-gundam-g-generation-mono-eye-gundams/opening/f003806.png"><img src="images/sd-gundam-g-generation-mono-eye-gundams/opening/f003806.png" width="224" alt="SD Gundam G Generation: Mono-Eye Gundams screenshot"></a> <a href="images/sd-gundam-g-generation-mono-eye-gundams/opening/f005000.png"><img src="images/sd-gundam-g-generation-mono-eye-gundams/opening/f005000.png" width="224" alt="SD Gundam G Generation: Mono-Eye Gundams screenshot"></a> <a href="images/sd-gundam-g-generation-mono-eye-gundams/opening/f006336.png"><img src="images/sd-gundam-g-generation-mono-eye-gundams/opening/f006336.png" width="224" alt="SD Gundam G Generation: Mono-Eye Gundams screenshot"></a> <a href="images/sd-gundam-g-generation-mono-eye-gundams/opening/f006516.png"><img src="images/sd-gundam-g-generation-mono-eye-gundams/opening/f006516.png" width="224" alt="SD Gundam G Generation: Mono-Eye Gundams screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](SD-Gundam-G-Generation-Mono-Eye-Gundams-Screenshots).
+
+## Save data
+
+
+**Checksum:** It uses CRC-16/X-25 (reflected polynomial 0x8408, initial value 0xFFFF, xorout 0xFFFF) computed over slot bytes 0x0000-0x1AA1, stored little-endian at slot+0x1AA2, via the routine at 8000:79b4 with its table at 8000:79fa. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 62 fields are mapped, including working area, slots, magic, valid flag, turn, area, play time, supply points, units, table, checksum.
+
+**How to save and load:**
+
+- The game saves to the cartridge battery memory, which holds three save files.
+- To save: during a battle, press START on the map to open the menu, choose セーブ, then pick one of the three files (a used file asks before it is overwritten). The game shows セーブしました。
+- Each file shows the area, difficulty, turn number, supply points and play time.
+- To load: on the title screen choose コンティニュー, pick a file and answer はい; the game shows ロードしました。 The map menu also has a ロード (load) entry.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-mono-eye-gundams/sd-gundam-g-generation-mono-eye-gundams.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [SD Gundam G Generation: Mono-Eye Gundams save map](SD-Gundam-G-Generation-Mono-Eye-Gundams-Save-map)**
 
 ## Technical notes
 

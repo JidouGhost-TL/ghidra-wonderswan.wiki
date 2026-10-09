@@ -51,12 +51,12 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x2000 | 1 | scene | code reset 4000:0000 scene loop; 5000:7d31; diff s48/s100 (prior name key_held disproven) | 5000:7d31,5000:7ebc,scene routines |
+| 0x2000 | 1 | scene | code reset 4000:0000 scene loop; 5000:7d31; diff test saves (prior name key_held disproven) | 5000:7d31,5000:7ebc,scene routines |
 | 0x2001 | 1 | return_scene | code 5000:3e4e,5000:7137,5000:7d31,5000:7ebc (prior name key_held disproven) | 5000:3e4e,5000:7137,5000:7d31,5000:7ebc |
 | 0x2002 | 1 | map_page_west | code 5000:3e8e,5000:4da8 | 5000:3e8e,5000:4da8,5000:4ee2,5000:c0fe |
-| 0x2003 | 1 | ward_list_row | diff s100/s107; code 5000:43a2,5000:4c14 | 5000:43a2,5000:4c14,5000:c0fe |
+| 0x2003 | 1 | ward_list_row | diff test saves; code 5000:43a2,5000:4c14 | 5000:43a2,5000:4c14,5000:c0fe |
 | 0x2004 | 1 | round_finished | code 5000:3e8e,5000:7d31 | 5000:3e8e,5000:7d31,5000:c0fe |
-| 0x2005 | 1 | selected_ward | diff s100/s107; code 5000:3e8e,5000:43a2,5000:4c14 | 5000:3e8e,5000:43a2,5000:4c14,5000:c0fe |
+| 0x2005 | 1 | selected_ward | diff test saves; code 5000:3e8e,5000:43a2,5000:4c14 | 5000:3e8e,5000:43a2,5000:4c14,5000:c0fe |
 | 0x2006-201c | 23 | ward_occupant[23] | code 5000:3d8a,5000:56f3,5000:56dd,5000:5702 | 5000:3d8a,5000:56f3,5000:c0fe |
 | 0x201d | 1 | player_character | code 5000:a440,b000:23bd; LOAD screen | 5000:7137 (from 0528),5000:21c4 (from 0507),5000:c0fe |
 | 0x201e-201f | 2 | life_points | code b000:23bd (from 05ea),b000:0410 | b000:23bd,b000:0410 |
@@ -64,7 +64,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x2022-2023 | 2 | characters_completed_bits | code 5000:3e1d/3df9 via 4000:0705, 5000:3e3a | 5000:3e1d,5000:1e9c |
 | 0x2024-2029 | 6 | unknown_2024 | zero-filled by 5000:1e9c | 5000:1e9c |
 | 0x202a-202b | 2 | events_seen_bits | code b000:00dd-00e4 | b000:0000 |
-| 0x202c-204b | 32 | card_flags | code 4000:dd78; recomputed s100 | 4000:dd78 |
+| 0x202c-204b | 32 | card_flags | code 4000:dd78; recomputed a test save | 4000:dd78 |
 | 0x204c-27f3 | 1960 | decks[14][70] | code b000:2160,5000:a440,b000:4e4f | b000:2160,5000:a440,b000:4e4f |
 | 0x27f6-27fd | 8 | signature | code 5000:8cc5,5000:1e9c | 5000:8cc5,5000:8e4d |
 | 0x27fe-27ff | 2 | valid_marker | code 5000:8cc5,5000:8c84 | 5000:8cc5,5000:8e4d |

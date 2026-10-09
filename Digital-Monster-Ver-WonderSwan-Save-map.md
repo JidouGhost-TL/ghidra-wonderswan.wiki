@@ -71,7 +71,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x17145-1735c | 536 | save_records | code d000:6713 copy from 10c94; diff | 1 |
 | 0x1735d-1735d | 1 | save_etx | code d000:6713 / d000:6854 | 1 |
 | 0x1735e-1735f | 2 | save_crc | code d000:051e; recomputed | 1 |
-| 0x1735a-176b9 | 864 | save_backup | code f000:1c0c; diff s56->s57 | 1 |
+| 0x1735a-176b9 | 864 | save_backup | code f000:1c0c; diff test saves | 1 |
 
 ## Game code that changes saved values (13)
 

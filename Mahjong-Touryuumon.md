@@ -75,11 +75,28 @@ Found in the game code, but not reachable in the game and without a patch:
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `48b9:06b4`, `5093:012b`, `5477:0514`, `5477:0556`, `5477:05bf`, `5477:062e`; reads not found.
+- SRAM 0x7e00-0x7e05 (6 bytes) <-> RAM 0xd
+- SRAM 0x7e06-0x7ead (168 bytes) <-> RAM 0xd
+- SRAM 0x7eae-0x7f55 (168 bytes) <-> RAM 0xd
+- SRAM 0x7f56-0x7ffd (168 bytes) <-> RAM 0xd
 
-**What the save holds:** 36 fields are mapped; their meanings are not named yet.
+**Checksum:** None. The only integrity test is the "MS" marker at 7e00, checked by code at 4000:102c; if the marker is missing, the game formats the area, and nothing else in the save data is used as a checksum.
+
+Save code (segment:offset): writes `4000:102c`, `4000:0ff1`, `4000:f5e9`, `4000:587c`, `4000:f2db`, `4000:ee0a`; reads `4000:102c`, `4000:f938`, `4000:e53d`.
+
+**What the save holds:** 46 fields are mapped, including magic, opt bgm, opt se, opt match bgm, p1 name, p1 money, p1 games total, p1 in use, p1 rules free kuitan, p1 rules free sanrenkou, p1 rules free tsumo pinfu, p1 rules free ippatsu, p1 rules free south noten, p1 rules free dobon and more.
+
+**How to save and load:**
+
+- This game saves by itself: there is no save command. Everything is kept on the cartridge as soon as it changes.
+- A player file is created when you enter a name on the file screen after power-on (A on an empty "NO DATA" slot).
+- Match records, money, rule settings, unlocked opponents and the Option settings are updated during and after each game.
+- To load, choose your player file on the file screen at power-on and press A; B deletes a file.
+- The cartridge holds three player files; the Option settings (music, sound effects, match music) are shared by all three.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mahjong-touryuumon/mahjong-touryuumon.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Mahjong Touryuumon save map](Mahjong-Touryuumon-Save-map)**
 

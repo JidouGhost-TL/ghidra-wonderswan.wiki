@@ -19,11 +19,23 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes not found; reads `d000:0f35`.
+- SRAM 0x7003-0x7068 (102 bytes) <-> RAM 0x1000
+- SRAM 0x7153-0x7166 (20 bytes) <-> RAM 0x1000
 
-**What the save holds:** 440 fields are mapped; their meanings are not named yet.
+**Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0, via the table routine at d000:0530) computed over the record from byte 1 through the end tag (length, payload, 03), with the result stored low byte first. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 38 fields are mapped, including working memory, diary record tag, diary payload length, money, derived value A, derived value B, captured cards, month, day, weekday, week counter, diary end tag, diary checksum, diary record and more.
+
+**How to save and load:**
+
+- The game saves only when you choose to: on the daily screen ("今日はなにをするんや?") pick the diary icon, choose 日記1, 日記2 or 日記3 and answer はい.
+- There are three diary slots; each shows the saved date and how many Clow Cards you had.
+- Saving also updates a shared card album and settings, kept separately from the three diaries.
+- To load, pick 日記 on the title screen (it appears after your first save and the cursor starts on it), then choose a diary.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Cardcaptor Sakura: Sakura to Fushigi na Clow Card save map](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card-Save-map)**
 

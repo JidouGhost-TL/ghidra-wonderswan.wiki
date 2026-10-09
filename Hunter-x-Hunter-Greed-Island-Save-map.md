@@ -4,25 +4,103 @@ Part of [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island#save-data)
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Saved fields (262)
+## Save layout (71 fields, 14 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge SRAM 256Kbit | 0x0000 | 0x10 | unused head | not touched by the game (zero in every state) | - | likely |
+| cartridge SRAM 256Kbit | 0x0010 | 0x53D0 | work area (not save data) | scratch memory: cleared to zero at every power-on that finds a valid signature; filled with the word 1000 when the cartridge is first formatted; never read back as save data | - | confirmed |
+| cartridge SRAM 256Kbit | 0x53E0 | 1 | last-saved byte | bits 0-1 = number of the FILE (1-3) saved last; bit 7 = the AUTO file has been saved; bits 2-6 kept as they were. Copied to RAM at power-on | bitflags | confirmed |
+| cartridge SRAM 256Kbit | 0x53E1 | 1 | new-game flag byte | OR-ed into the first event-flag byte when a new game starts; nothing writes it except the format fill (so a formatted cartridge holds 0x10 here and every new game starts with event flag 4 set) | bitflags | likely |
+| cartridge SRAM 256Kbit | 0x53E2 | 0x364 | slot 0 main copy (AUTO) | save file AUTO: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | likely |
+| cartridge SRAM 256Kbit | 0x5746 | 0x364 | slot 1 main copy (FILE 01) | save file FILE 01: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | confirmed |
+| cartridge SRAM 256Kbit | 0x5AAA | 0x364 | slot 2 main copy (FILE 02) | save file FILE 02: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | likely |
+| cartridge SRAM 256Kbit | 0x5E0E | 0x364 | slot 3 main copy (FILE 03) | save file FILE 03: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | likely |
+| cartridge SRAM 256Kbit | 0x6172 | 0x364 | slot 0 backup copy (AUTO) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | likely |
+| cartridge SRAM 256Kbit | 0x64D6 | 0x364 | slot 1 backup copy (FILE 01) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | confirmed |
+| cartridge SRAM 256Kbit | 0x683A | 0x364 | slot 2 backup copy (FILE 02) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | likely |
+| cartridge SRAM 256Kbit | 0x6B9E | 0x364 | slot 3 backup copy (FILE 03) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | likely |
+| cartridge SRAM 256Kbit | 0x6F02 | 0xDE | unused tail | between the last backup copy and the signature; fill pattern only | - | likely |
+| cartridge SRAM 256Kbit | 0x6FE0 | 0x10 | signature | "text ""HUNTERxHUNTER IV""; if it does not match the game formats the cartridge (all save files lost)" | ascii | confirmed |
+| cartridge SRAM 256Kbit | 0x6FF0 | 8 | program version | "text ""rom0329-"", rewritten from ROM at every power-on" | ascii | confirmed |
+| cartridge SRAM 256Kbit | 0x6FF8 | 8 | save layout version | "text ""ram0307-""; a mismatch also formats the cartridge (old text kept at 0x7008)" | ascii | confirmed |
+| cartridge SRAM 256Kbit | 0x7000 | 0x1000 | unused | never written in any state (0x7008-0x700F only after a layout-version mismatch) | - | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x000 | 1 | fieldMode | field/scene mode 0/1/2 | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x001 | 1 | menuOpen | current menu/window id, FF = none | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x002 | 1 | month | calendar month | u8 | confirmed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x003 | 1 | day | calendar day | u8 | confirmed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x004 | 4 | flags2 | flag field 2, 32 bits; bits 0-24 are the world-map places unlocked (map screen c000:4960 skips places whose bit is clear) | bitflags | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x008 | 1 | location | current location | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x009 | 1 | unused0509 | high byte of the location word | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x00A | 2 | areaBank | current place on the world map (0-24, chosen on the map screen c000:4960 from places unlocked in the flag field at +0x04); the load screen shows its name. Earlier map name areaBank: it also selects the map data bank | u16le | confirmed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x00C | 2 | areaEntry | sub-location / entry id | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x00E | 2 | playerX | player position X | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x010 | 2 | playerY | player position Y | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x012 | 1 | facing | facing / entry nibble | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x013 | 3 | party[3] | party members | u8 x3 (FF = empty) | confirmed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x016 | 52 | flags | event flags | bitflags | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x04A | 4 | money | money, 32-bit, in units of 10,000 Jenny (load screen shows 100万J for 100), capped at 999,999 | u32le | confirmed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x04E | 1 | char0 level | character record 0, LV, 1-99 | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x04F | 1 | char0 r01 | character record 0, copied by d000:1d44 from the template | u8 | guessed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x050 | 1 | char0 r02 | character record 0, template byte | u8 | guessed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x051 | 1 | char0 r03 | character record 0, template byte | u8 | guessed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x052 | 1 | char0 growth | character record 0, experience curve id: c000:7208 passes +04 with the level to d000:1fa8 | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x053 | 1 | char0 r05 | character record 0, template byte | u8 | guessed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x054 | 2 | char0 hp | character record 0, HP | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x056 | 2 | char0 hpMax | character record 0, max HP | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x058 | 2 | char0 ap | character record 0, AP | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x05A | 2 | char0 apMax | character record 0, max AP | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x05C | 2 | char0 power | character record 0, Power | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x05E | 2 | char0 speed | character record 0, Speed | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x060 | 2 | char0 skill | character record 0, Skill | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x062 | 2 | char0 luck | character record 0, Luck | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x064 | 4 | char0 r16 | character record 0, four template bytes | u32le | guessed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x068 | 2 | char0 exp | character record 0, experience | u16le | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x06A | 1 | char0 face | character record 0, portrait/sprite id passed to d000:161c by the status screen | u8 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x06B | 1 | char0 title | character record 0, index into the text table 7000:a600 shown on the status screen | u8 | confirmed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x06C | 0x1E | character record 1 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x08A | 0x1E | character record 2 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0A8 | 0x1E | character record 3 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0C6 | 0x1E | character record 4 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0E4 | 0x1E | character record 5 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x102 | 0x1E | character record 6 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x120 | 0x1E | character record 7 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x13E | 0x1E | character record 8 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x15C | 0x1E | character record 9 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x17A | 0x1E | character record 10 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x198 | 0x1E | character record 11 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x1B6 | 0x1E | character record 12 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x1D4 | 13 | binder0 designated | designated pocket, one bit per card 000-100 | bitflags | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x1E1 | 45 | binder0 free | free pocket: 45 card ids | u8 card ids x45 | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x20E | 0x3A | card binder 1 | same layout as binder 0: 13-byte designated-pocket bitmap + 45 free-pocket card ids | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x248 | 0x3A | card binder 2 | same layout as binder 0: 13-byte designated-pocket bitmap + 45 free-pocket card ids | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x282 | 0x3A | card binder 3 | same layout as binder 0: 13-byte designated-pocket bitmap + 45 free-pocket card ids | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x2BC | 0x3A | card binder 4 | same layout as binder 0: 13-byte designated-pocket bitmap + 45 free-pocket card ids | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x2F6 | 0x3A | card binder 5 | same layout as binder 0: 13-byte designated-pocket bitmap + 45 free-pocket card ids | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x330 | 50 | locationState | 50-byte table taken as a DS pointer by c000:12ce and c000:1790 | bytes | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x362 | 2 | checksum | 16-bit sum of the 0x362 bytes before it (+0x000..+0x361), little endian; a file whose bytes are all zero counts as empty | u16le | confirmed |
+
+## Saved fields (263)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
 | 0x0500 | 1 | fieldMode | field/scene mode 0/1/2 (c000:0000 main loop, c000:1790; c000:12ce tests ==2) | 11 |
 | 0x0501 | 1 | menuOpen | current menu/window id, FF = none (c000:3aa8 sets, 3ab2/4960/0000 clear; c000:1bc2 tests) | 7 |
-| 0x0502 | 1 | month | calendar month (c000:4532 writes, file screen D000:26EA and c000:0f88/55de read; a new game starts 9/11) | 6 |
+| 0x0502 | 1 | month | calendar month (c000:4532 writes, file screen D000:26EA and c000:0f88/55de read; a new game starts 9/11) \| saveformat 2026-10-09: load screen of verified save a test save shows 9月11日 (value 9/11); d000:26ea reads slot+0x02/+0x03 | 6 |
 | 0x0503 | 1 | day | calendar day (c000:4532) | 2 |
-| 0x0504-0507 | 4 | flags2 | flag field 2, 32 bits (COND kind 1 reads [0504 + i>>3]; field text code af) | 7 |
+| 0x0504-0507 | 4 | flags2 | flag field 2, 32 bits (COND kind 1 reads [0504 + i>>3]; field text code af) \| saveformat 2026-10-09: bits 0-24 = world-map places unlocked (c000:4960 skips clear bits) | 7 |
 | 0x0508 | 1 | location | current location (event op MOVE writes it; c000:0000 switch, c000:12ce indexes the location table 0508*4) | 6 |
 | 0x0509 | 1 | unused0509 | high byte of the location word (written with it by d000:1cb0, read by c000:12ce) | 2 |
-| 0x050a-050b | 2 | areaBank | map/area bank: c000:4960 sets it, c000:4ea0 maps bank 2000 with it (f000:0348) | 5 |
+| 0x050a-050b | 2 | areaBank | map/area bank: c000:4960 sets it, c000:4ea0 maps bank 2000 with it (f000:0348) \| saveformat 2026-10-09: also the place index on the world map (0-24; c000:4960 walks 22c6 over unlocked bits in 0504); d000:26ea reads slot+0x0A for the place name on the load screen (0 = シソの木 in a test save) | 5 |
 | 0x050c-050d | 2 | areaEntry | sub-location / entry id (c000:12ce/4ea0 load it from the location record; c000:35ae/3732 compare) | 6 |
 | 0x050e-050f | 2 | playerX | player position X (copied from 2612 by c000:0000/1790; c000:12ce restores 2612) | 9 |
 | 0x0510-0511 | 2 | playerY | player position Y (copied from 2614) | 9 |
 | 0x0512 | 1 | facing | facing / entry nibble (copied from 2611; event op MOVE sets the high nibble) | 11 |
-| 0x0513-0515 | 3 | party[3] | party members (character ids, FF = empty); COND 12 walks [0513+i] (c000:26fa), c000:3c20/3d26 write | 12 |
-| 0x0516-0549 | 52 | flags | event flags (COND kind 0: bit [0516 + i>>3], i = arg (+0x100); bounded by money at 054a: 416 bits) | 23 |
-| 0x054a-054d | 4 | money | money, 32-bit, capped at 999,999 (c000:44ce set/add/sub; COND kind 9; the byte search found two more writers in b000:3765 and e000:4fba) | 22 |
+| 0x0513-0515 | 3 | party[3] | party members (character ids, FF = empty); COND 12 walks [0513+i] (c000:26fa), c000:3c20/3d26 write \| saveformat 2026-10-09: load preview d000:2690 copies slot+0x13..0x15 to 28b1.. as the three portraits | 12 |
+| 0x0516-0549 | 52 | flags | event flags (COND kind 0: bit [0516 + i>>3], i = arg (+0x100); bounded by money at 054a: 416 bits) \| saveformat 2026-10-09: first byte also gets SRAM 0x53E1 OR-ed in by new-game setup d000:1d19 | 23 |
+| 0x054a-054d | 4 | money | money, 32-bit, capped at 999,999 (c000:44ce set/add/sub; COND kind 9; the byte search found two more writers in b000:3765 and e000:4fba) \| saveformat 2026-10-09: unit is 10,000 Jenny: value 100 in a test save shows 100万J on the load screen (d000:26ea reads slot+0x4A/+0x4C) | 22 |
 | 0x054e | 1 | char0.level | LV, 1-99 (status screen c000:7132 prints +00; c000:720f caps at 0x63) | 4 |
 | 0x054f | 1 | char0.r01 | copied by d000:1d44 from the template (kept in [bp-3]); meaning not decoded | 2 |
 | 0x0550 | 1 | char0.r02 | template byte (d000:1d44); not decoded | 4 |
@@ -40,7 +118,7 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x0564-0567 | 4 | char0.r16 | four template bytes (d000:1d44 movsb x4); not decoded | 7 |
 | 0x0568-0569 | 2 | char0.exp | experience (c000:721b: next-level need minus +1a) | 4 |
 | 0x056a | 1 | char0.face | portrait/sprite id passed to d000:161c by the status screen (c000:7145) | 4 |
-| 0x056b | 1 | char0.title | index into the text table 7000:a600 shown on the status screen (c000:717f) | 1 |
+| 0x056b | 1 | char0.title | index into the text table 7000:a600 shown on the status screen (c000:717f) \| saveformat 2026-10-09: d000:26ea reads slot+0x6B as the title on the load screen (0 = 初心者ハンター in a test save) | 1 |
 | 0x056c | 1 | char1.level | LV, 1-99 (status screen c000:7132 prints +00; c000:720f caps at 0x63) | 4 |
 | 0x056d | 1 | char1.r01 | copied by d000:1d44 from the template (kept in [bp-3]); meaning not decoded | 2 |
 | 0x056e | 1 | char1.r02 | template byte (d000:1d44); not decoded | 4 |
@@ -270,8 +348,9 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x07f6-0802 | 13 | binder5.designated | designated pocket, one bit per card 000-100 (d000:1e9a; COND kind 12) | 3 |
 | 0x0803-082f | 45 | binder5.free | free pocket: 45 card ids (card id = card table index + 1; 2026-10-07 save holds spell ids 0x97.. = No.1001..) | 3 |
 | 0x0830-0861 | 50 | locationState | 50-byte table taken as a DS pointer by c000:12ce and c000:1790 (location handlers); per-location state | 14 |
+| 0x0862-0863 | 2 | saveChecksum | sum16 of 0500-0861 computed by the save writer d000:20c2-20d2 and stored at [SI]=0862 before the 0x364-byte copy; checked by f000:41f3 and d000:1fdc (saveformat 2026-10-09: recomputed over test save: 3B6D) | d000:2086 |
 
-## Game code that changes saved values (135)
+## Game code that changes saved values (144)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -410,3 +489,12 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | e000:9378 | add_to_scratch_2a6c *(guessed)* | scratch_2a6c |
 | f000:0176 | sys_init_memory | -, areaBank, areaBank_work, areaEntry, binder0.designated, binder0.free, binder1.designated, binder1.free, binder2.designated, binder2.free, binder3.designated, binder3.free, binder4.designated, binder4.free, binde |
 | f000:2e08 | res_fill | -, flags, playerX_work, playerY_work |
+| d000:2086 | save_slot_write | saveChecksum, lastSavedMask, slotStatus, SRAM slot main+backup, SRAM 53E0 |
+| f000:4160 | sram_boot_check | SRAM 0010-53DF (cleared),  SRAM 6FF0 (rom version),  slots (repair/clear),  0864,  0865,  0402 |
+| d000:21f2 | save_slots_validate | slotStatus, lastSavedMask |
+| d000:2690 | save_slot_preview | slotPreview |
+| d000:26ea | save_file_data | fileData |
+| e000:381a | menu_save_screen | fileCursor |
+| e000:38b0 | auto_save | fileCursor |
+| e000:372d | menu_load_screen | fileCursor, 0500 block |
+| e000:4041 | save_slot_is_valid | - |

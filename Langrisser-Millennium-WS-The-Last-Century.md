@@ -6,17 +6,37 @@
 
 **Langrisser Millennium WS: The Last Century** (Japanese: ラングリッサーミレニアム WS 〜The Last Century〜) is a WonderSwan game. **Release:** Japan: 9 March 2000. It was developed by C.P. Brain and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/langrisser-millennium-ws-the-last-century/opening/f000042.png"><img src="images/langrisser-millennium-ws-the-last-century/opening/f000042.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot"></a> <a href="images/langrisser-millennium-ws-the-last-century/opening/f001566.png"><img src="images/langrisser-millennium-ws-the-last-century/opening/f001566.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot"></a> <a href="images/langrisser-millennium-ws-the-last-century/opening/f003466.png"><img src="images/langrisser-millennium-ws-the-last-century/opening/f003466.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot"></a> <a href="images/langrisser-millennium-ws-the-last-century/opening/f003646.png"><img src="images/langrisser-millennium-ws-the-last-century/opening/f003646.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot"></a> <a href="images/langrisser-millennium-ws-the-last-century/opening/f004686.png"><img src="images/langrisser-millennium-ws-the-last-century/opening/f004686.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot"></a> <a href="images/langrisser-millennium-ws-the-last-century/opening/f004716.png"><img src="images/langrisser-millennium-ws-the-last-century/opening/f004716.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Langrisser-Millennium-WS-The-Last-Century-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x4000-0x4cf7 (3,320 bytes) <-> RAM 0x0000
+
+**Checksum:** It is a 16-bit sum of the data bytes (the LANG signature excluded), stored little-endian right after the data: for slot 1 this is the 0xcf2 bytes from 4004-4cf5 stored at 4cf6, and for slots 2 and 3 it covers 0x6ed bytes in the same way; written at 4000:00a4 and checked at 4000:0110. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 29 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally count, sortie record: mercenary type, sortie record: mercenary count, slot checksum, backup copy.
+
+**How to save and load:**
+
+- Saving is done by hand from the preparation menu before each battle: choose セーブ, then はい; the game answers セーブしました。 No slot choice is offered there; it always uses the first save file.
+- To load, pick ロード on the title screen (or in the preparation menu) and choose the file; a saved file is listed as "シナリオN の続き", an empty one as データがありません.
+- The game keeps two copies of every save file and repairs a damaged copy from the other one when the list is opened.
+- The second and third save files hold a smaller between-scenario record; the screen that writes them was not reached in this play-through.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/langrisser-millennium-ws-the-last-century/langrisser-millennium-ws-the-last-century.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Langrisser Millennium WS: The Last Century save map](Langrisser-Millennium-WS-The-Last-Century-Save-map)**
 
 ## Controls
 

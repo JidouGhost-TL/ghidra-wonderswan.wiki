@@ -6,9 +6,9 @@
 
 **Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori** (Japanese: 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df9e831842072d9af613effbee7162229849de58`).
 
-**What's documented here:** 1 password with their effects; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** 1 password with their effects; a map of the save data; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -43,6 +43,29 @@ Status labels are explained on the [Passwords](Passwords) page.
 | # | Type this | What it does | Status |
 |---|---|---|---|
 | 1 | `SWJ-BAN022` | SWJ-BAN022 is the product code of the first Senkaiden. With it as the owner name, the 残光石 (afterglow stone) event gives the item 夢のかけ橋 (bridge of dreams) and 太上老君 (Taijou Roukun) can join the party (from a published list, not tested). | From an outside source, not verified |
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7a90-0x7f5e (1,231 bytes) <-> RAM 0x0000
+
+**Checksum:** It uses a custom shift-add algorithm over bytes 5900-7FFD (0x26FE bytes): starting with A=B=0, for each byte B is doubled, A adds the byte, then B adds A (both 8-bit), with the result stored little-endian (A low, B high) at 7FFE; written at 6000:4145 and checked at 6000:41cb. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 41 fields are mapped, including live magic, live game area (not the save itself), work memory (not saved), save magic, story flags, inventory item ids, inventory counts, key item ids, key item counts, character records, record: id, record: HP, EP, record: max HP, max EP, record: skill count and more.
+
+**How to save and load:**
+
+- Senkaiden Ni keeps one save in the cartridge's battery-backed memory.
+- To save, press START in the field to open the menu, go down to 記録 (Record) and press A, then choose はい at "今の状態を記録する？". If a save already exists the game asks "前の記録に上書きするよ？" (overwrite?); choose はい again.
+- After "記録が終了したよ" the game asks "ゲームをやめる？" (quit?); choose いいえ to keep playing.
+- To load, press START on the title screen: with a save present a menu appears with 歴史を続ける (Continue) already selected; press A to return to where you saved.
+- Without a save, START goes straight into the opening story. Saving also leaves a small progress note in the console's own memory for linked games to read.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori save map](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori-Save-map)**
 
 ## Controls
 

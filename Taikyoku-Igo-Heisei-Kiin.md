@@ -6,17 +6,37 @@
 
 **Taikyoku Igo: Heisei Kiin** (Japanese: 対局囲碁 平成棋院) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Success and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (128 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `636395a62d16f31cac845fef1927dda3890d3f0c`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/taikyoku-igo-heisei-kiin/title-menus/f000060.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f000060.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f000844.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f000844.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f001094.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001094.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f001158.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001158.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f001494.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001494.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f002170.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f002170.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Taikyoku-Igo-Heisei-Kiin-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x0-0xcad3 (51,924 bytes) <-> RAM 0xd
+
+**Checksum:** None. The only check is a compare of a 32-byte Shift-JIS key, "ワンダースワン版囲碁のキーワード", at SRAM 0x01E4 against the ROM copy at 8000:0145, performed at 8000:002b.
+
+**What the save holds:** 52 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, size record ptr, black is computer, com level, board size index, handicap index, clock side and more.
+
+**How to save and load:**
+
+- This game has one suspend save, not save slots. During a match press START to open the function menu (機能メニュー), choose 保存終了 and answer はい; the game stops and you can switch off.
+- At the next power-on the game skips the title screen and continues the suspended match with the function menu open; press A to go back to the board.
+- The suspend can be resumed only once: the game clears the marker as soon as it starts, so save again with 保存終了 before switching off if you want to continue later.
+- Settings, board, clocks and moves are all kept. Without a suspended match the game starts at the title screen as new.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Taikyoku Igo: Heisei Kiin save map](Taikyoku-Igo-Heisei-Kiin-Save-map)**
 
 ## Controls
 

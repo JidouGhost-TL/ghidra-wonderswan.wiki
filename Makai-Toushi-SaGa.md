@@ -6,17 +6,38 @@
 
 **Makai Toushi SaGa** (Japanese: 魔界塔士Sa・Ga) is a WonderSwan Color game. **Release:** Japan: 20 March 2002. It was probably developed by Aspect and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6b7a9b810c932974cbda4de7178cf0ea5a90e628`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/makai-toushi-saga/opening/f000606.png"><img src="images/makai-toushi-saga/opening/f000606.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f001096.png"><img src="images/makai-toushi-saga/opening/f001096.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f001456.png"><img src="images/makai-toushi-saga/opening/f001456.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f002782.png"><img src="images/makai-toushi-saga/opening/f002782.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f003008.png"><img src="images/makai-toushi-saga/opening/f003008.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f004088.png"><img src="images/makai-toushi-saga/opening/f004088.png" width="224" alt="Makai Toushi SaGa screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Makai-Toushi-SaGa-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x3300-0x3300 (1 bytes) <-> RAM 0xd842
+
+**Checksum:** It is a 16-bit sum over the 0x439-byte file, stored little-endian right after it, plus a marker 1b e4 at file+0x435; written at 4000:6a48 and checked at 4000:69e1. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 46 fields are mapped, including work area, last file, files, m1 name, m1 hp, m1 max hp, m1 hearts, m1 items, m, money, max floor, current floor, play time, leader and more.
+
+**How to save and load:**
+
+- Save from the field menu: press START, choose セーブ (the last entry), pick one of 3 files and answer はい to "セーブしますか？".
+- Each file shows the lead party member (picture, name, HP, hearts), the tower floor you are on and the highest floor reached, and the play time.
+- There is no automatic save of your progress.
+- To load: at the title choose つづき, pick a file and confirm; empty files show EMPTY.
+- Every file is kept twice; if the first copy is damaged the game uses the second one.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makai-toushi-saga/makai-toushi-saga.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Makai Toushi SaGa save map](Makai-Toushi-SaGa-Save-map)**
 
 ## Controls
 

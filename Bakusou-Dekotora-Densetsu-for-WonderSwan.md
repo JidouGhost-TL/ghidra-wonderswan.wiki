@@ -6,17 +6,38 @@
 
 **Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Bakusou-Dekotora-Densetsu-for-WonderSwan-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x8-0xa7 (160 bytes) <-> RAM 0x03e0
+
+**Checksum:** It is a 16-bit sum of the 80 little-endian words at 0x08-0xa7, stored little-endian at 0xa8, written at 2000:06dd and checked by the loader at 2000:0794. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 33 fields are mapped, including signature, current town, destination town, money (BP), player name, truck name, auto-save setting, checksum.
+
+**How to save and load:**
+
+- One save file on the cartridge.
+- To save: on the hub screen choose 日報 (daily report), then セーブ (Save).
+- The same screen has an auto-save switch (オートセーブ ON/OFF); the game also saves by itself right after you name your truck, and after a delivery run.
+- To load: at the title press START, pick 全国制覇へ, then つづきからはじめる (Continue).
+- If the save is missing or damaged, Continue shows セーブデーターがありません (no save data).
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/bakusou-dekotora-densetsu-for-wonderswan/bakusou-dekotora-densetsu-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Bakusou Dekotora Densetsu for WonderSwan save map](Bakusou-Dekotora-Densetsu-for-WonderSwan-Save-map)**
 
 ## Technical notes
 

@@ -19,11 +19,19 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+**Checksum:** It uses CRC-16/KERMIT (table-driven, routine at d000:0580, tables at d000:05C0/06C0) computed over copy bytes 1 through 0xB22 (length, data and end marker), stored low byte first. Verified by recomputing it over real saves made by playing.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `de66:0c88`; reads `d000:0fe7`.
+**What the save holds:** 52 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, Digimon count, player X, copy end marker, copy checksum, copy (backup).
 
-**What the save holds:** 450 fields are mapped, including key_held|changed.
+**How to save and load:**
+
+- Saving is done from the terminal box on the small island next to Gennai's house: stand next to the box, press A, choose セーブ (Save); the game answers セーブしたよ.
+- The game keeps two identical copies of the save on the cartridge; if the first one is damaged it uses the second.
+- To load, choose つづきから (Continue) on the title screen; it only appears when a save exists.
+- Continue puts you back on the map next to the box where you saved.
+- はじめから (New Game) starts over at name entry.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-campaign-limited-version/digimon-adventure-campaign-limited-version.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Digimon Adventure (Campaign Limited Version) save map](Digimon-Adventure-Campaign-Limited-Version-Save-map)**
 

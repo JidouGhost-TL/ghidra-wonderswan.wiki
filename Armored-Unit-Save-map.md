@@ -318,17 +318,17 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x11e4a | 1 | sram_1e4a | - | 7 |
 | 0x11e4b | 1 | sram_1e4b | - | 5 |
 | 0x11e4c-11f5d | 274 | sram_1e4c | - | 9 |
-| 0x11e00-11e03 | 4 | save_signature | code 9000:17b6 compare with ROM e42f:0000; recomputed equal in s202 | 9000:1783 |
+| 0x11e00-11e03 | 4 | save_signature | code 9000:17b6 compare with ROM e42f:0000; recomputed equal in a test save | 9000:1783 |
 | 0x11e04 | 1 | opt_music_on | code 8000:008f gate | 8000:a696 (8000:ab09,8000:abff) |
 | 0x11e05 | 1 | opt_se_on | code 8000:009f gate | 8000:a696 (8000:aa98,8000:ab92) |
 | 0x11e06 | 1 | ending_seen | code 9000:1657 | 9000:1657 |
-| 0x11e07 | 1 | game_mode | code 8000:a101; s202 | 8000:a101,8000:b2fc,8000:b3e5 |
+| 0x11e07 | 1 | game_mode | code 8000:a101; a test save | 8000:a101,8000:b2fc,8000:b3e5 |
 | 0x11e08 | 1 | last_battle_won | code 8000:5223,8000:d846,8000:5010 | 8000:5223,8000:d846,8000:5010,9000:01bd,9000:1636 |
-| 0x11e09 | 1 | cur_stage_or_result | code 8000:d843,8000:500b; diff s202->s203 | 8000:d843,8000:500b,9000:01b8,9000:1631 |
-| 0x11e0a | 1 | active_file | code 8000:ca2d; diff s5->s6 | 8000:ca04,8000:ca2d,8000:cc26,8000:cdfb,8000:ce3d |
+| 0x11e09 | 1 | cur_stage_or_result | code 8000:d843,8000:500b; diff test saves | 8000:d843,8000:500b,9000:01b8,9000:1631 |
+| 0x11e0a | 1 | active_file | code 8000:ca2d; diff test saves | 8000:ca04,8000:ca2d,8000:cc26,8000:cdfb,8000:ce3d |
 | 0x11e0b-11e34 | 42 | unit_unlock_flags | code 8000:bed3 base, 8000:518c set | 8000:518c,9000:162c,9000:1783 |
 | 0x11e3c-11e58 | 29 | opponent_record | code 8000:d82a | 8000:d82a,8000:cf48 |
-| 0x11e59-11f40 | 232 | file_records | code 8000:ca30; s202 | 8000:c874 (new file),8000:4a18 (stage clear),8000:b5ec (round flip) |
+| 0x11e59-11f40 | 232 | file_records | code 8000:ca30; a test save | 8000:c874 (new file),8000:4a18 (stage clear),8000:b5ec (round flip) |
 | 0x11f41-11f5d | 29 | spare_record | template only | 9000:1783 |
 
 ## Game code that changes saved values (139)

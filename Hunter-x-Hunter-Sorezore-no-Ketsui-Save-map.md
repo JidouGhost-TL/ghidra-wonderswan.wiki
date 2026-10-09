@@ -58,13 +58,13 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x0512 | 1 | slotMarker | slot+1 written by the save routine 5000:672f/5000:7117 (layout marker); 4000:4102/5000:2be9 test it \| saveformat 2026-10-08: confirmed by natural saves s161 (slot0=01) and s182 (slot2=03); 5000:70bc rejects slot unless marker-1==slot | 11 |
+| 0x0512 | 1 | slotMarker | slot+1 written by the save routine 5000:672f/5000:7117 (layout marker); 4000:4102/5000:2be9 test it \| saveformat 2026-10-08: confirmed by natural saves a test save (slot0=01) and a test save (slot2=03); 5000:70bc rejects slot unless marker-1==slot | 11 |
 | 0x0513 | 1 | gameState | main state machine: 5000:0000 switches on 0..8 (W 5000:0000, many state routines) | 35 |
 | 0x0514 | 1 | previousState | copied from 0513 by 5000:0262/1599/2223/224d/2be9/2c46/4e17; 5000:3c45 restores it | 12 |
 | 0x0515 | 1 | route | current route 0-3 (route-clear writer 5000:860F; index for the per-route arrays in 4000:43df, 5000:224d) | 5 |
-| 0x0516-0519 | 4 | chapter[route] | chapter per route: 5000:224d increments [0516+route]; 5000:24e5 indexes the chapter table with it; reset by 5000:8351 \| saveformat 2026-10-08: load screen 5000:6d66 draws chapter card from [buf+4+route], 0 shown as chapter 1 (s161) | 15 |
-| 0x051a-051d | 4 | nenLevel[route] | Nen level per route character (event COND 2 reads [051a+route]); new game 1,1,1,15 (5000:8351) \| saveformat 2026-10-08: load screen LV from [buf+8+route] (s161 LV 1); synced with console registry record 8001 by 5000:8592 | 14 |
-| 0x051e-0525 | 8 | hp[route] | HP per route character, words (COND 3); new game 20,20,20,300 (5000:8351) \| saveformat 2026-10-08: load screen HP from word [buf+0xC+2*route] (s161 HP 20) | 14 |
+| 0x0516-0519 | 4 | chapter[route] | chapter per route: 5000:224d increments [0516+route]; 5000:24e5 indexes the chapter table with it; reset by 5000:8351 \| saveformat 2026-10-08: load screen 5000:6d66 draws chapter card from [buf+4+route], 0 shown as chapter 1 | 15 |
+| 0x051a-051d | 4 | nenLevel[route] | Nen level per route character (event COND 2 reads [051a+route]); new game 1,1,1,15 (5000:8351) \| saveformat 2026-10-08: load screen LV from [buf+8+route] ; synced with console registry record 8001 by 5000:8592 | 14 |
+| 0x051e-0525 | 8 | hp[route] | HP per route character, words (COND 3); new game 20,20,20,300 (5000:8351) \| saveformat 2026-10-08: load screen HP from word [buf+0xC+2*route] | 14 |
 | 0x0526-052d | 8 | statC[route] | unnamed stat x100, <= 9999, words (COND 4); new game 0,0,0,10000 (5000:8351) | 12 |
 | 0x052e | 1 | sceneKind | scene kind from the chapter table byte +2 (5000:24e5); 5000:2c46 switches on 0..6 | 6 |
 | 0x052f | 1 | areaIndex | area index from the chapter table byte +3 (5000:24e5); indexes the table at CS:00DC (5000:2da1, 355b) | 2 |
@@ -78,8 +78,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x053b | 1 | condValue | condition compare value (4000:43df) | 1 |
 | 0x053c-053d | 2 | unused053c | only block copies | 3 |
 | 0x053e-053f | 2 | scenePortraitL | scene layer state copied from 05dc by the VM ops (4000:4102/451a/7e0d/9661); redraw 4000:b226 (FFFF = none) \| saveformat 2026-10-08: the name is misleading: holds the copy of 05dc = picture strip id (layer 1 gfx_scene_strip_id) | 7 |
-| 0x0540-0541 | 2 | scenePortraitR | copied from 05de; redraw 4000:b226 \| saveformat 2026-10-08: copy of 05de = full-screen background picture id; s161=000A town street | 7 |
-| 0x0542-0543 | 2 | sceneBackground | copied from 05e0; redraw 4000:b226 \| saveformat 2026-10-08: copy of 05e0 = left portrait; 0006 while Gon is shown (s148/s161), FFFF hidden | 7 |
+| 0x0540-0541 | 2 | scenePortraitR | copied from 05de; redraw 4000:b226 \| saveformat 2026-10-08: copy of 05de = full-screen background picture id; test save: 000A town street | 7 |
+| 0x0542-0543 | 2 | sceneBackground | copied from 05e0; redraw 4000:b226 \| saveformat 2026-10-08: copy of 05e0 = left portrait; 0006 while Gon is shown (test saves), FFFF hidden | 7 |
 | 0x0544-0545 | 2 | sceneSprite | copied from 05e2; 4000:b226 calls 4000:ba27 with it \| saveformat 2026-10-08: copy of 05e2 = right portrait | 7 |
 | 0x0546 | 1 | sceneMusic | copied from 043a (current music id); 4000:b226 replays it when != FF | 7 |
 | 0x0547 | 1 | sceneMusic2 | copied from 043b; set FF by 5000:77c1 \| saveformat 2026-10-08: copy of 043b = last sound effect id, not a second music id | 5 |

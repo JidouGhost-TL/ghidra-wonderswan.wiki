@@ -6,9 +6,9 @@
 
 **Final Fantasy IV** (Japanese: ファイナルファンタジーIV) is a WonderSwan Color game. **Release:** Japan: 29 March 2002. It was developed by Sting and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6d707e88c85d1b5ef708631e709668006a9ee244`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -58,6 +58,29 @@ The developers' start-up menu remains in the game, but normal play does not open
 <tr><td valign="top"><a href="images/final-fantasy-iv/debug/ff4-event-title.png"><img src="images/final-fantasy-iv/debug/ff4-event-title.png" width="224" alt="イベント タイトル + A runs the title screen (PUSH ANY BUTTON)"></a><br><sub>イベント タイトル + A runs the title screen (PUSH ANY BUTTON)</sub></td><td valign="top"><a href="images/final-fantasy-iv/debug/ff4-event-title-game.png"><img src="images/final-fantasy-iv/debug/ff4-event-title-game.png" width="224" alt="Any button on that title starts the normal opening (airships over the world map)"></a><br><sub>Any button on that title starts the normal opening (airships over the world map)</sub></td><td valign="top"><a href="images/final-fantasy-iv/debug/ff4-status.png"><img src="images/final-fantasy-iv/debug/ff4-status.png" width="224" alt="ステータス: the status page of the Dark Knight (あんこくきし)"></a><br><sub>ステータス: the status page of the Dark Knight (あんこくきし)</sub></td></tr>
 <tr><td valign="top"><a href="images/final-fantasy-iv/debug/ff4-status-edit.png"><img src="images/final-fantasy-iv/debug/ff4-status-edit.png" width="224" alt="A on the status page opens the value editor (LV, HP, MP, EXP, class change, ailments); START applies, B cancels"></a><br><sub>A on the status page opens the value editor (LV, HP, MP, EXP, class change, ailments); START applies, B cancels</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2250-0x2a56 (2,055 bytes) <-> RAM 0x1c8b
+
+**Checksum:** It is a 32-bit byte sum stored after each block of data: the suspend sum covers 426c-797b and is stored at 798c, while each file's sum covers 0x807 bytes starting at 2250+n*0x807 and is stored at 797c+4n; both are written at 2000:346e and checked at 2000:3540, where a bad sum is set to ffffffff, and resuming a game zeroes the suspend sum. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 57 fields are mapped, including signature, palette backup, suspend record (whole), play time minutes, play time hours, party formation, character records, character current HP, character max HP, character MP, character number, character level, character names, gil and more.
+
+**How to save and load:**
+
+- Suspend (ちゅうだん): open the field menu with START, pick ちゅうだん, answer はい. You can then turn the power off.
+- Save files (セーブ): the セーブ item in the same menu works only at save points; it writes one of the save files.
+- To continue a suspended game: at the title press a button, choose さいかい, answer はい. The suspended game is used up when you resume it.
+- To load a save file: at the title choose ロードゲーム (it appears once a save file exists).
+- If no save exists the title has no menu and a button press starts a new game.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy-iv/final-fantasy-iv.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Final Fantasy IV save map](Final-Fantasy-IV-Save-map)**
 
 ## Controls
 

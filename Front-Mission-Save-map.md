@@ -49,9 +49,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x175f2-17d31 | 1856 | sram_suspend_record | code f000:acfe/f000:b03d; recomputed checksum s87,s90,s101 | f000:acfe |
+| 0x175f2-17d31 | 1856 | sram_suspend_record | code f000:acfe/f000:b03d; recomputed checksum test saves | f000:acfe |
 | 0x175f2-175f3 | 2 | sram_record_sum | code f000:ad61; recomputed | f000:acfe |
-| 0x14cea-158a9 | 3008 | sram_suspend_units | code f000:b2f5/f000:b37e; diff s87->s101 | f000:b2f5 |
+| 0x14cea-158a9 | 3008 | sram_suspend_units | code f000:b2f5/f000:b37e; diff test saves | f000:b2f5 |
 | 0x158aa-158b1 | 8 | sram_suspend_state | code f000:b2f5/f000:b37e; diff turn 4->5 | f000:b2f5 |
 | 0x158b2-158f1 | 64 | sram_suspend_extra | code f000:b2f5 | f000:b2f5 |
 | 0x17d32-17d39 | 8 | sram_signature | code f000:ad94 | f000:ad94 |

@@ -6,17 +6,39 @@
 
 **Digital Monster: D-Project** (Japanese: デジタルモンスター ディープロジェクト) is a WonderSwan Color game. **Release:** Japan: 3 August 2002. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digital-monster-d-project/title-menus/f000100.png"><img src="images/digital-monster-d-project/title-menus/f000100.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000732.png"><img src="images/digital-monster-d-project/opening/f000732.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000780.png"><img src="images/digital-monster-d-project/opening/f000780.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f003660.png"><img src="images/digital-monster-d-project/opening/f003660.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f004362.png"><img src="images/digital-monster-d-project/opening/f004362.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f005082.png"><img src="images/digital-monster-d-project/opening/f005082.png" width="224" alt="Digital Monster: D-Project screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Digital-Monster-D-Project-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x3b20-0x3f7b (1,116 bytes) <-> RAM 0x1fa4
+- SRAM 0x7000-0x745b (1,116 bytes) <-> RAM 0x1fa4
+
+**Checksum:** It is a 32-bit byte sum of the 0x45c-byte record, stored as a little-endian 32-bit value after each copy (at 3f7c and 745c), written at 9000:7b49 and checked at 2000:0a14; a stored sum of 0 means there is no save. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 48 fields are mapped, including console settings, work memory, signature, clock hour, clock minute, clock ticks, clock speed, current area, player x, player y, player facing, partner, Digimon slot 1: kind, Digimon slot 1: name and more.
+
+**How to save and load:**
+
+- Save from the field menu (Y1 button): pick セーブ (the last item). The game shows "セーブしました" and then asks if you want to quit; answer いいえ to keep playing.
+- The game also saves on its own after a few events (for example a Digimon exchange and some results screens).
+- To load, turn the game on: with a save the title menu opens with the cursor on ロード; press A to continue where you saved.
+- With no save (or a damaged one) there is no menu and the game plays its opening story instead.
+- There is one save file. The cartridge keeps a second copy, used automatically if the first one is damaged.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-d-project/digital-monster-d-project.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Digital Monster: D-Project save map](Digital-Monster-D-Project-Save-map)**
 
 ## Controls
 

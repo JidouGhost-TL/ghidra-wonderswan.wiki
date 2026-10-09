@@ -6,17 +6,39 @@
 
 **Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi** (Japanese: トランプコレクション2 ボトムアップ的世界一周の旅) is a WonderSwan game. **Release:** Japan: 28 September 2000. It was probably developed and published by Bottom Up. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000112.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000112.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000292.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000292.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f001140.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f001140.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f002670.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f002670.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f003458.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f003458.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f004246.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f004246.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Trump-Collection-2-Bottom-Up-Teki-Sekai-Isshuu-no-Tabi-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- built-in EEPROM 0xc-0x17 (12 bytes) <-> RAM 0x00c0
+
+**Checksum:** None. Code at 8000:0ca0/0465 accepts the record when the slot key 0x0017 matches and the marker byte equals 2; no check value is ever written.
+
+**What the save holds:** 12 fields are mapped, including slot age, slot1 key, game marker, rules, exp, other slots, owner profile.
+
+**How to save and load:**
+
+- The game saves only when you choose it: on the COMMAND screen pick セーブ, answer ほんとうにセーブする? with はい (the cursor starts on いいえ, so press left first), and セーブしました。 confirms it.
+- The save goes into the WonderSwan's own built-in memory, not the cartridge; there is one save.
+- It keeps your EXP, level, current country on the world tour and the house rules from the OPTION screen.
+- To load, turn the game on: with a save the title shows はじめから / つづきから with the cursor on つづきから; choose it to continue.
+- Without a save there is no such menu and a new game starts.
+- The first Trump Collection uses the same save place, so saving in one of the two games replaces the other's save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi save map](Trump-Collection-2-Bottom-Up-Teki-Sekai-Isshuu-no-Tabi-Save-map)**
 
 ## Controls
 

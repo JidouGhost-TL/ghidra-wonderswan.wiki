@@ -19,11 +19,23 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes not found; reads `4000:91a7`.
+- cartridge EEPROM 0x0-0x1ff (512 bytes) <-> RAM 0x0b3f
 
-**What the save holds:** 22 fields are mapped; their meanings are not named yet.
+**Checksum:** For each 16-byte group, the little-endian word at +0x0E equals the 16-bit sum of the 7 words before it, with 32 groups in each copy, written at 4000:909f and checked at 4000:9173 along with the magic words 0xDCA5/0x97FC. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 39 fields are mapped, including magic word, bookmark present, bookmarked scene, text speed, hint system, checksum (group 0), checksum (group 1), checksum (group 2), checksum (group 3), checksum (group 4), checksum (group 5), checksum (group 18), checksum words, backup copy and more.
+
+**How to save and load:**
+
+- This game saves with a bookmark. While reading, press START to open the options menu.
+- Choose しおりをはさむ (insert bookmark) at the top of the menu and confirm it; the screen then says 電源を切って下さい (please turn the power off).
+- Only one bookmark exists. It remembers the scene you were in (reading resumes at the start of that scene), plus the text speed and hint settings.
+- To load, turn the game on and pick 続きから読む (continue reading) on the title menu; it appears only after a bookmark was made.
+- データを消す (erase data) on the same menu wipes the bookmark.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-alive/last-alive.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Last Alive save map](Last-Alive-Save-map)**
 

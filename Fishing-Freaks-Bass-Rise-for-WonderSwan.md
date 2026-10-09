@@ -6,9 +6,9 @@
 
 **Fishing Freaks: Bass Rise for WonderSwan** (Japanese: FISHING FREAKS Bass Rise for WonderSwan) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Media Entertainment and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f8f077da30f227f3793e97c7f1d656559f08b9d4`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -21,6 +21,25 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
 
 - **DEBUG staff credit (not a debug feature)**: The only "DEBUG" text in the game is a job title in the staff roll, listed between staff names. There is no debug mode behind it. (removed; only traces are left)
+
+## Save data
+
+
+**Checksum:** It is an 8-bit XOR over the status byte plus the following 0x24B data bytes, seeded with the status byte (the writer seeds it as 1), stored right after the data once per copy (at 0x5088 and 0x52AD). Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 33 fields are mapped, including work memory, magic, copy A status, player name, name end marker, animation state, copy A check value, copy B status, copy B data, copy B check value, not used.
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge: finishing a fishing outing (pick 釣り終了 from the in-game menu) writes the save and returns to the title screen.
+- There is one save. It holds your name, tackle box, play progress and the catch records.
+- To continue, pick データロード on the title menu; it shows ロードしました and goes to the mode menu.
+- Picking ニューゲーム while a save exists warns セーブデータが既に存在しています; going on erases the old save.
+- With no save, データロード says セーブデータがありません.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/fishing-freaks-bass-rise-for-wonderswan/fishing-freaks-bass-rise-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Fishing Freaks: Bass Rise for WonderSwan save map](Fishing-Freaks-Bass-Rise-for-WonderSwan-Save-map)**
 
 ## Technical notes
 

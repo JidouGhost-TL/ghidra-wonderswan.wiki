@@ -49,8 +49,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x13000-145ff | 5632 | save_file_1 | code d000:b6bc/b6ff; diff s78 vs blank; CRC recomputed | d000:b6bc,d000:b6ff |
-| 0x145fe | 2 | save_crc16 | recomputed s78,s81 | d000:b6bc |
+| 0x13000-145ff | 5632 | save_file_1 | code d000:b6bc/b6ff; diff a test save vs blank; CRC recomputed | d000:b6bc,d000:b6ff |
+| 0x145fe | 2 | save_crc16 | recomputed test saves | d000:b6bc |
 
 ## Game code that changes saved values (21)
 

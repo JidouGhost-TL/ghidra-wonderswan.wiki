@@ -6,9 +6,9 @@
 
 **Shanghai Pocket** (Japanese: 上海Pocket) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Sunsoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`).
 
-**What's documented here:** system check screen, scene select menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** system check screen, scene select menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -64,6 +64,28 @@ A developer list titled "SampleMasterMode" that jumps straight to any part of th
 <tr><td valign="top"><a href="images/shanghai-pocket/debug/samplemaster-scene-menu.png"><img src="images/shanghai-pocket/debug/samplemaster-scene-menu.png" width="224" alt="The scene select menu: Title, MainMenu, ShanghaiMode, KongKongMode, GoldRushMode and more."></a><br><sub>The scene select menu: Title, MainMenu, ShanghaiMode, KongKongMode, GoldRushMode and more.</sub></td><td valign="top"><a href="images/shanghai-pocket/debug/sm-kongkong-mode-launched.png"><img src="images/shanghai-pocket/debug/sm-kongkong-mode-launched.png" width="224" alt="KongKongMode launched from the scene select."></a><br><sub>KongKongMode launched from the scene select.</sub></td><td valign="top"><a href="images/shanghai-pocket/debug/sg-level-selecter.png"><img src="images/shanghai-pocket/debug/sg-level-selecter.png" width="224" alt="Sample-&gt;Level Selecter: レベル 0-9 and カタチ 1-12 pickers; START returns to the list."></a><br><sub>Sample-&gt;Level Selecter: レベル 0-9 and カタチ 1-12 pickers; START returns to the list.</sub></td></tr>
 <tr><td valign="top"><a href="images/shanghai-pocket/debug/sg-challenge-mode.png"><img src="images/shanghai-pocket/debug/sg-challenge-mode.png" width="224" alt="ChallengeMode started from the list: the CHALLENGE rank table."></a><br><sub>ChallengeMode started from the list: the CHALLENGE rank table.</sub></td><td valign="top"><a href="images/shanghai-pocket/debug/sg-challenge-stage01.png"><img src="images/shanghai-pocket/debug/sg-challenge-stage01.png" width="224" alt="A on the CHALLENGE screen starts STAGE01."></a><br><sub>A on the CHALLENGE screen starts STAGE01.</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7e00-0x7f1f (288 bytes) <-> RAM 0x17e00
+
+**Checksum:** None. Only the 4-byte signature "MS 01 03" at 0x7e00 is checked, at 9000:828c; if it does not match, the 0x120-byte block is reset from ROM defaults at linear address 0xbc264.
+
+**What the save holds:** 20 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: LEVEL, console owner data.
+
+**How to save and load:**
+
+- The game saves by itself: there is no save or load menu.
+- Options set on each game's CONFIG screen (music, time limit, level, tile designs) are kept as soon as you change them.
+- Cleared SHANGHAI zodiac boards, CHALLENGE progress with times and undos, and the KONG KONG and GOLD RUSH high scores are also kept automatically.
+- Just switch the game on to continue: the stored options and progress are used straight away.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Shanghai Pocket save map](Shanghai-Pocket-Save-map)**
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **SD Gundam: Emotional Jam** (Japanese: SDガンダム エモーショナルジャム) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`).
 
-**What's documented here:** developer debug menu, battle setup, map viewers, sound test and more that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** developer debug menu, battle setup, map viewers, sound test and more that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -133,6 +133,33 @@ The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the 
 <tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-select.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-select.png" width="224" alt="DEBUG MODE select: UP/DOWN choose a mode, A runs it."></a><br><sub>DEBUG MODE select: UP/DOWN choose a mode, A runs it.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-title.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-title.png" width="224" alt="A on TITLE: the normal title menu."></a><br><sub>A on TITLE: the normal title menu.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-start11.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-start11.png" width="224" alt="X3 steps the choice: TITLE, SCENARIO, START1-1 ..."></a><br><sub>X3 steps the choice: TITLE, SCENARIO, START1-1 ...</sub></td></tr>
 <tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-scenario.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-scenario.png" width="224" alt="SCENARIO: the opening narration over a colony picture."></a><br><sub>SCENARIO: the opening narration over a colony picture.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-start11-run.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-start11-run.png" width="224" alt="START1-1: a scrolling story text."></a><br><sub>START1-1: a scrolling story text.</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x5e70-0x5e71 (2 bytes) <-> RAM 0x06f0
+- SRAM 0x5e80-0x5ead (46 bytes) <-> RAM 0x06c2
+- SRAM 0x5f00-0x5f7d (126 bytes) <-> RAM 0x0700
+- SRAM 0x6000-0x61ff (512 bytes) <-> RAM 0x0c00
+- SRAM 0x7c00-0x7cff (256 bytes) <-> RAM 0x0300
+- SRAM 0x7d00-0x7d00 (1 bytes) <-> RAM 0x06c6
+
+**Checksum:** None. A save is treated as valid only when the 10-byte marker "コンティニュー・OK" at 0x5E60 is present, written last and checked at e000:caed. A 20-byte format signature at 0x7FEC is checked at power-on, and a mismatch wipes all 32 KB; no byte in the save range acts as a sum.
+
+**What the save holds:** 47 fields are mapped, including live battle state, resume magic, resume screen, scenario number, war funds, turns left, battle state, unlock flags, format signature, not used.
+
+**How to save and load:**
+
+- This game saves to the cartridge's battery-backed memory, one save only.
+- To save during a battle: on your turn press START to open the map menu, choose セーブ (the last item), then はい. The current battle, turn count and funds are kept.
+- To load: on the title screen move right to コンティニュー and press A; the game returns to the saved battle. With no save, コンティニュー does nothing.
+- Saving again overwrites the previous save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-emotional-jam/sd-gundam-emotional-jam.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [SD Gundam: Emotional Jam save map](SD-Gundam-Emotional-Jam-Save-map)**
 
 ## Controls
 

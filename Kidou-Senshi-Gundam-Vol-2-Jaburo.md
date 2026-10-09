@@ -6,9 +6,9 @@
 
 **Kidou Senshi Gundam Vol. 2: Jaburo** (Japanese: 機動戦士ガンダムVol.2 JABURO) is a WonderSwan Color game. **Release:** Japan: 16 August 2001. It was developed by Digitalware and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`).
 
-**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -21,6 +21,28 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
 
 - **WonderGate error message (not a debug feature)**: Not a debug feature: the message 認証に失敗しました。 (authentication failed) is one of the game's ordinary error messages for the WonderGate mobile-network adapter, next to messages such as 圏外です and 応答がありません. (works on the unmodified game)
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0xff-0x1cd (207 bytes) <-> RAM 0xc
+
+**Checksum:** None. When loading, the game only checks ranges at faad:021c (episode 13-30, furthest episode 12 or 16-31, three totals at most 9999); the main record and its backup pass these checks, while an empty second record fails them.
+
+**What the save holds:** 23 fields are mapped, including signature, record in use, current episode, furthest episode, story flags, backup record, work memory.
+
+**How to save and load:**
+
+- The game saves at the end of each episode: after the battle report it asks whether to save; choose Yes.
+- There is one save; each save also keeps a spare copy that the game uses if the main copy is damaged.
+- To continue, choose Load on the title menu (the cursor starts on Load when a save exists).
+- Finishing the last episode also stores your results in the console's shared memory so the next volume can carry them over.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kidou Senshi Gundam Vol. 2: Jaburo save map](Kidou-Senshi-Gundam-Vol-2-Jaburo-Save-map)**
 
 ## Online features
 

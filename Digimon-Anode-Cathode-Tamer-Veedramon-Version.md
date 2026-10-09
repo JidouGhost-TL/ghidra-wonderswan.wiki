@@ -6,17 +6,34 @@
 
 **Digimon Anode/Cathode Tamer: Veedramon Version** is a WonderSwan Color game. **Release:** Hong Kong: 18 September 2001 (date not certain). It was developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `7a6411cf8a4d91e8a4e0532779f11bdd25b92363`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digimon-anode-cathode-tamer-veedramon-version/opening/f022566.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/opening/f022566.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000498.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000498.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001076.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001076.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001128.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001128.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001396.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001396.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Digimon-Anode-Cathode-Tamer-Veedramon-Version-Screenshots).
+
+## Save data
+
+
+**Checksum:** It uses CRC-16/KERMIT (table routine at d000:05f7, tables at d000:0637/0737) computed over copy bytes 1 through 0xB22 (length, data and end marker), stored low byte first. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 57 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, record: name, Digimon count, map number, player X, player Y, copy end marker, copy checksum and more.
+
+**How to save and load:**
+
+- Save from the field menu: on the map press A to open the menu (Unit / Item / Save / End), move to Save and press A.
+- The game keeps two identical copies of the save on the cartridge; if the first is damaged it uses the second.
+- The cartridge holds one save, marked as either Anode Tamer or Cathode Tamer depending on which story you are playing.
+- To load, choose CONTINUE on the title screen; it only appears when a save exists and starts with the cursor on it.
+- Continue puts you back on the map at the spot where you saved; ANODE TAMER or CATHODE TAMER starts a new game with name entry.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-anode-cathode-tamer-veedramon-version/digimon-anode-cathode-tamer-veedramon-version.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Digimon Anode/Cathode Tamer: Veedramon Version save map](Digimon-Anode-Cathode-Tamer-Veedramon-Version-Save-map)**
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
 
-**What's documented here:** full option menu with developer rows, ending test, graphics test that you can open with a patch from this page; sound test that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** full option menu with developer rows, ending test, graphics test that you can open with a patch from this page; sound test that work on the unmodified game; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -109,6 +109,28 @@ A SOUND TEST screen with a BGM (music) number and an SE (sound effect) number. I
 <tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png" width="144" alt="SOUND TEST: BGM 0, SE 0"></a><br><sub>SOUND TEST: BGM 0, SE 0</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-sound-test-set.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-sound-test-set.png" width="144" alt="BGM 1 played, then SE set to 1 and played"></a><br><sub>BGM 1 played, then SE set to 1 and played</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-retail-option.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-retail-option.png" width="144" alt="Unmodified game: OPTION SELECT from the title menu has only SAVE and EXIT, DATA ALL CLEAR and SOUND TEST"></a><br><sub>Unmodified game: OPTION SELECT from the title menu has only SAVE and EXIT, DATA ALL CLEAR and SOUND TEST</sub></td></tr>
 <tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png" width="144" alt="Unmodified game: SOUND TEST opened from the option menu"></a><br><sub>Unmodified game: SOUND TEST opened from the option menu</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x7000-0x72f9 (762 bytes) <-> RAM 0x1000
+
+**Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x8408, initial value 0, no final xor) computed over 0x7001-0x72F7 (a length word, the 756-byte image and a 0x03 end marker), stored little-endian at 0x72F8, via code at d000:0543; copy B uses the same scheme. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 47 fields are mapped, including work memory, slotA start mark, slotA length, save image, money, pilots, pilot1 registered, pilot1 name, pilot1 portrait, pilot1 age, pilot1 career, pilot1 rank, pilot1 mission ability, pilot1 personality and more.
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu. It writes after you register a pilot in the Standby Room (スタンバイルーム → トウロク → name, portrait, age, career → YES) and after other events such as shopping and battles.
+- Two identical copies are kept; if one is damaged the game uses the other.
+- To load: just switch on. With a registered pilot the title menu has COMモード and VSモード enabled and Status works in the Standby Room.
+- Up to three pilots can be registered.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-suit-gundam-msvs/mobile-suit-gundam-msvs.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Mobile Suit Gundam MSVS save map](Mobile-Suit-Gundam-MSVS-Save-map)**
 
 ## Controls
 

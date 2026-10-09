@@ -6,17 +6,46 @@
 
 **O-chan no Oekaki Logic** (Japanese: おーちゃんのお絵かきロジック) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was probably developed and published by Sunsoft. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0f73d3112b1184f74e728cf1252ffbee6a146fa6`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/o-chan-no-oekaki-logic/opening/f000122.png"><img src="images/o-chan-no-oekaki-logic/opening/f000122.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/opening/f000434.png"><img src="images/o-chan-no-oekaki-logic/opening/f000434.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000302.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000302.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000618.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000618.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000982.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000982.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f001540.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f001540.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](O-chan-no-Oekaki-Logic-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0xc-0xd (2 bytes) <-> RAM 0xf
+- cartridge EEPROM 0x10-0x11 (2 bytes) <-> RAM 0x0129
+- cartridge EEPROM 0x14-0x73 (96 bytes) <-> RAM 0x0459
+- cartridge EEPROM 0x88-0x8f (8 bytes) <-> RAM 0x0133
+- cartridge EEPROM 0x90-0x163 (212 bytes) <-> RAM 0x0173
+- cartridge EEPROM 0x164-0x16b (8 bytes) <-> RAM 0x0133
+- cartridge EEPROM 0x16c-0x23f (212 bytes) <-> RAM 0x0173
+- cartridge EEPROM 0x240-0x6ef (1,200 bytes) <-> RAM 0x05cd
+- cartridge EEPROM 0x6f0-0x6ff (16 bytes) <-> RAM 0x0151
+
+**Checksum:** None. Integrity rests on the "OEKAKI" text marker at 0x000/0x004/0x008, which the save routine zeroes first and writes back last, in code at 8000:61ea/6174/990b.
+
+**What the save holds:** 24 fields are mapped, including magic, save exists flags, resume logic (bit 6), cleared puzzles, resume logic puzzle, resume logic time, resume logic grid, best times.
+
+**How to save and load:**
+
+- The game saves to the cartridge only when you choose to; there is no automatic save.
+- To keep an unfinished puzzle: press START, pick おしまいよ (quit), answer はい, then answer はい to せーぶする? (save?).
+- After solving a puzzle the game asks せーぶする? - answer はい to keep the cleared mark and your best time.
+- To load: on the start menu pick つづきから (continue); in the puzzle list pick とちゅうから (resume) to go back to the saved unfinished puzzle.
+- Logic puzzles and story mode each have their own unfinished-puzzle slot; cleared marks and best times are shared in one save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/o-chan-no-oekaki-logic/o-chan-no-oekaki-logic.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [O-chan no Oekaki Logic save map](O-chan-no-Oekaki-Logic-Save-map)**
 
 ## Controls
 

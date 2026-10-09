@@ -19,9 +19,27 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 11 fields are mapped; their meanings are not named yet.
+- SRAM 0x102c-0x105a (47 bytes) <-> RAM 0xcc4e
+- SRAM 0x105b-0x116a (272 bytes) <-> RAM 0xcc88
+- SRAM 0x116b-0x19aa (2,112 bytes) <-> RAM 0xd000
+- SRAM 0x19ab-0x1aaa (256 bytes) <-> RAM 0xd840
+
+**Checksum:** Each file has a 16-bit byte sum over its 0xA80 bytes (including the status byte), stored little-endian at 0x1021+2*file, written at 4000:c1a4 and checked at 4000:c114/c0e4. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `4000:c13a`; reads not found.
+
+**What the save holds:** 34 fields are mapped, including signature, last slot, slot checksums, slot status, year, month, player name, gold, file, backup files.
+
+**How to save and load:**
+
+- Saving is done from the main menu: on the map press Y1 to open the main menu, choose セーブ (Save), pick one of five files (セーブ1-5) and confirm with うむッ!
+- The menu entry is greyed out during the monthly council; leave the council (もーおしまい) first.
+- Each file shows the chapter, year, month, money and your name. The game keeps a hidden backup copy of every file and repairs a damaged file from it at power-on.
+- To load: at the title screen choose CONTINUE (it only appears when a file exists), pick the file and confirm.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanjuku-hero-aa-sekai-yo-hanjuku-nare/hanjuku-hero-aa-sekai-yo-hanjuku-nare.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!! save map](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare-Save-map)**
 

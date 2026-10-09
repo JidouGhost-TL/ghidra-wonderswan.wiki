@@ -6,17 +6,40 @@
 
 **SD Gundam Eiyuuden: Musha Densetsu** (Japanese: SDガンダム英雄伝 武者伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Bec and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d8097e25431f0ad5183b2479ee0837599677a300`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f000602.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f000602.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f001236.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f001236.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f002954.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f002954.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000824.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000824.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000078.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000078.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000310.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000310.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Musha-Densetsu-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0xcf9-0x111c (1,060 bytes) <-> RAM 0x3980
+- SRAM 0x111e-0x1775 (1,624 bytes) <-> RAM 0x06a0
+- SRAM 0x177a-0x1b9d (1,060 bytes) <-> RAM 0x3980
+- SRAM 0x1b9f-0x21f6 (1,624 bytes) <-> RAM 0x06a0
+
+**Checksum:** It is a 16-bit byte sum of bytes 0x0CF9-0x111C plus 0x111E-0x1775, stored little-endian at 0x1777, with the B/E/C markers left out of the sum; written at d000:90c9 and checked at d000:916b. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 47 fields are mapped, including work memory low, live party block, slot0 marker B, slot0 world block, obj facing, slot0 marker E, slot0 party block, party members, unit records, unit level, unit exp, slot0 marker C, slot0 checksum, slot1 copy and more.
+
+**How to save and load:**
+
+- Save from the field menu: press B to open MENU, choose SAVE, then press A when asked to write the travel record ("旅の書に旅の記録を、Aボタンで書きこみます"). Do not switch off while it writes.
+- The game keeps one save (stored twice in the cartridge for safety). Saving again overwrites it.
+- After saving you can press A to keep playing or switch the console off.
+- To load: on the title menu press down to つづきから (Continue) and press A; you resume where you saved. With no save, つづきから cannot be selected.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-eiyuuden-musha-densetsu/sd-gundam-eiyuuden-musha-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [SD Gundam Eiyuuden: Musha Densetsu save map](SD-Gundam-Eiyuuden-Musha-Densetsu-Save-map)**
 
 ## Controls
 

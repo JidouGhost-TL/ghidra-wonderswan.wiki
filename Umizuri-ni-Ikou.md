@@ -6,9 +6,9 @@
 
 **Umizuri ni Ikou!** (Japanese: 海釣りに行こう!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Coconuts Japan. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4f739292d11a45490851eaf40c0a7081824ad75a`).
 
-**What's documented here:** 7 passwords with their effects; screenshots and technical notes.
+**What's documented here:** 7 passwords with their effects; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -49,6 +49,29 @@ Status labels are explained on the [Passwords](Passwords) page.
 | 5 | `つほかOかしなちAつ` | Makes the special stage playable. | Tested: typed in an emulator and accepted | <a href="images/umizuri-ni-ikou/passwords/all.png"><img src="images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result"></a> |
 | 6 | `ろよるまうるめふてせ` | Continues with every monster of the special stage already caught. | Tested: typed in an emulator and accepted | <a href="images/umizuri-ni-ikou/passwords/all.png"><img src="images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result"></a> |
 | 7 | `へKKAえくすあへを` | Starts with all items. | Tested: typed in an emulator and accepted | <a href="images/umizuri-ni-ikou/passwords/all.png"><img src="images/umizuri-ni-ikou/passwords/all.png" width="448" alt="result"></a> |
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- built-in EEPROM 0xe-0x14 (7 bytes) <-> RAM 0x0e9e
+- built-in EEPROM 0x15-0x16 (2 bytes) <-> RAM 0x0ea5
+
+**Checksum:** None. An entry counts as valid when key 000A is found and byte 0x17 is the AA marker; the password shown on screen has its own 6-bit sum digit (the sum of the other 9 digits modulo 64), which is not itself stored in the save.
+
+**What the save holds:** 15 fields are mapped, including shared-table ages, table header spare byte, game key, progress record, password key, stage, catch record, current stage, items, valid marker, other shared-table entries.
+
+**How to save and load:**
+
+- This game saves its continue password in the WonderSwan's own built-in memory, not in the cartridge.
+- To save: open the menu, choose ゲーム終了, then セーブ, and answer はい to "WONDERSWANほんたいにパスワードをセーブします". The game shows the password and says it was saved.
+- To load: on the title screen choose つづきからスタート; the password screen opens already filled in with the saved password. Choose OK.
+- Only one password is kept; saving again replaces it. The password can also be written down and typed in by hand.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/umizuri-ni-ikou/umizuri-ni-ikou.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Umizuri ni Ikou! save map](Umizuri-ni-Ikou-Save-map)**
 
 ## Controls
 

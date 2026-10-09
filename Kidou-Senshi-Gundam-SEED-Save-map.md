@@ -39,9 +39,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0xsram:0000-000a | 11 | sram_header | code 5000:eb41 writes / 5000:eace reads; diff boot->s114 | 5000:eb41 |
+| 0xsram:0000-000a | 11 | sram_header | code 5000:eb41 writes / 5000:eace reads; diff boot->a test save | 5000:eb41 |
 | 0xsram:000b-0014 | 10 | sram_story_record | code 5000:ea20 writes / 5000:ea7c reads | 5000:ea20 |
-| 0xsram:0019-48b5 | 18589 | sram_suspend_snapshot | code 5000:eb8c writes / 5000:ec5d reads; bootreads s114 | 5000:eb8c |
+| 0xsram:0019-48b5 | 18589 | sram_suspend_snapshot | code 5000:eb8c writes / 5000:ec5d reads; boot-time reads a test save | 5000:eb8c |
 
 ## Game code that changes saved values (12)
 

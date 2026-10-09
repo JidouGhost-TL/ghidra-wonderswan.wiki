@@ -66,8 +66,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0xc:000-2bf | 704 | eep_copy_a | code d000:9dfb AX=0; diff s15-s17; checksum recomputed | d000:9dfb |
-| 0xc:400-6bf | 704 | eep_copy_b | code d000:9dfb AX=1; diff s13..s92; checksum recomputed | d000:9dfb |
+| 0xc:000-2bf | 704 | eep_copy_a | code d000:9dfb AX=0; diff a test save-a test save; checksum recomputed | d000:9dfb |
+| 0xc:400-6bf | 704 | eep_copy_b | code d000:9dfb AX=1; diff test saves; checksum recomputed | d000:9dfb |
 
 ## Game code that changes saved values (25)
 

@@ -6,17 +6,37 @@
 
 **One Piece: Treasure Wars** (Japanese: From TV animation ONE PIECE トレジャーウォーズ) is a WonderSwan Color game. **Release:** Japan: 3 January 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `55088795164170c24b243a1b572506f123064c0f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/one-piece-treasure-wars/opening/f000110.png"><img src="images/one-piece-treasure-wars/opening/f000110.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f000428.png"><img src="images/one-piece-treasure-wars/opening/f000428.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f002284.png"><img src="images/one-piece-treasure-wars/opening/f002284.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f004018.png"><img src="images/one-piece-treasure-wars/opening/f004018.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f004108.png"><img src="images/one-piece-treasure-wars/opening/f004108.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f004260.png"><img src="images/one-piece-treasure-wars/opening/f004260.png" width="224" alt="One Piece: Treasure Wars screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](One-Piece-Treasure-Wars-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x32-0x37 (6 bytes) <-> RAM 0x0a91
+
+**Checksum:** Each block stores the bitwise NOT of the 16-bit sum of the bytes after the check word: the header at 0x20 covers 0x22-0x95, and the slots at 0x96, 0x5A4 and 0xAB2 each cover the next 0x50C bytes; an empty slot stores check+1 instead, written at 4000:030c/033a and checked at 4000:02a4/02ce. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 46 fields are mapped, including magic, header check, slot0 check, slot0 game mode, slot1 check, slot1 game mode, slot, record id, record game, record flags, console settings.
+
+**How to save and load:**
+
+- The game saves to the battery memory in the cartridge (a small record of progress flags is also stored in the console).
+- Story mode keeps two saves: a copy made automatically when an island begins, and an in-progress save that is updated at turn changes and when you save from the in-game menu (answer "yes" to save).
+- To load: on the main menu choose つづきから (Continue), answer YES to continue Story mode.
+- The game then asks whether to restart from the beginning of the saved island: YES loads the island-start copy, NO resumes the in-progress save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [One Piece: Treasure Wars save map](One-Piece-Treasure-Wars-Save-map)**
 
 ## Controls
 

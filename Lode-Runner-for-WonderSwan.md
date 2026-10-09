@@ -6,17 +6,43 @@
 
 **Lode Runner for WonderSwan** (Japanese: ロードランナー for ワンダースワン) is a WonderSwan game. **Release:** Japan: 20 April 2000. It was probably developed by Aisystem Tokyo and published by Banpresto. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `847f51592f181aa68061900700149b86cdba651b`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/lode-runner-for-wonderswan/opening/f000092.png"><img src="images/lode-runner-for-wonderswan/opening/f000092.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f000534.png"><img src="images/lode-runner-for-wonderswan/opening/f000534.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003004.png"><img src="images/lode-runner-for-wonderswan/opening/f003004.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003350.png"><img src="images/lode-runner-for-wonderswan/opening/f003350.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003530.png"><img src="images/lode-runner-for-wonderswan/opening/f003530.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003812.png"><img src="images/lode-runner-for-wonderswan/opening/f003812.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Lode-Runner-for-WonderSwan-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0xf (16 bytes) <-> RAM 0x0300
+- cartridge EEPROM 0x40-0x53 (20 bytes) <-> RAM 0x0591
+- cartridge EEPROM 0x60-0x65 (6 bytes) <-> RAM 0x0591
+- cartridge EEPROM 0xa0-0xb5 (22 bytes) <-> RAM 0x068c
+
+**Checksum:** It uses a standard CRC-32 (polynomial 0xEDB88320, starting value 0xFFFFFFFF, with final inversion) computed over record bytes 0x000-0x1F9, stored as the low word then the high word at +0x1FA, with a marker 0x974C at +0x1FE; the routine is at 8000:7ab4. Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `8000:6b2a`, `8000:6bd7`; reads `8000:6ad3`, `8000:6baa`, `8000:6bfd`.
+
+**What the save holds:** 18 fields are mapped, including MAP checksum, MAP valid marker, console owner data.
+
+**How to save and load:**
+
+- This game keeps its saved data on the cartridge (no battery: the data survives without power).
+- Stages you build in MAP EDIT are saved by choosing to save in the editor and picking MAP 1 or MAP 2 (two save spaces).
+- Saving over a space that already holds a map asks for confirmation first.
+- To load: title screen > MAP EDIT > つづきから (continue) > pick MAP 1 or MAP 2.
+- If the chosen space is empty the game shows "no map data to load".
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/lode-runner-for-wonderswan/lode-runner-for-wonderswan.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Lode Runner for WonderSwan save map](Lode-Runner-for-WonderSwan-Save-map)**
 
 ## Online features
 

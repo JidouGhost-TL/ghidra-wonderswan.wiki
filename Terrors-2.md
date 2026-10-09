@@ -6,17 +6,35 @@
 
 **Terrors 2** (Japanese: TERRORS2) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Megas and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/terrors-2/title-menus/f000134.png"><img src="images/terrors-2/title-menus/f000134.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000314.png"><img src="images/terrors-2/title-menus/f000314.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000578.png"><img src="images/terrors-2/title-menus/f000578.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f002690.png"><img src="images/terrors-2/title-menus/f002690.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003406.png"><img src="images/terrors-2/title-menus/f003406.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003736.png"><img src="images/terrors-2/title-menus/f003736.png" width="224" alt="Terrors 2 screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Terrors-2-Screenshots).
+
+## Save data
+
+
+**Checksum:** Each 16-byte group has a word at +0x0E equal to the 16-bit sum of the 7 preceding words, present in both copies; written at 4000:8f18 and checked at 4000:8fec. Verified by recomputing it over real saves made by playing.
+
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8f18`; reads `4000:8fec`.
+
+**What the save holds:** 37 fields are mapped, including magic, bookmark present, chapter, scene, text speed, one hand mode, check group, background picture, story vars 0, story vars 7, scene history, check words in lists, history length, backup copy and more.
+
+**How to save and load:**
+
+- The game keeps one bookmark on the cartridge.
+- To save: while reading, press START to open the menu and choose しおりをはさむ (insert bookmark). The text speed and one-hand settings are saved with it.
+- To load: at the title screen choose つづきから読む (continue reading); it only appears once a bookmark exists, and the cursor starts on it.
+- Starting a new story does not erase the bookmark until you make a new one.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors-2/terrors-2.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Terrors 2 save map](Terrors-2-Save-map)**
 
 ## Online features
 

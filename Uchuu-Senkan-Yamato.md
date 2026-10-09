@@ -6,9 +6,9 @@
 
 **Uchuu Senkan Yamato** (Japanese: 宇宙戦艦ヤマト) is a WonderSwan Color game. **Release:** Japan: 8 February 2001. It was published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`).
 
-**What's documented here:** developer debug menu, combat setup editor and combat demo, event debug mode, bonus sound and demo test and more that you can open with a patch from this page; how its code entry works; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** developer debug menu, combat setup editor and combat demo, event debug mode, bonus sound and demo test and more that you can open with a patch from this page; how its code entry works; a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -164,6 +164,30 @@ No working codes are known yet; the entry screen was found in the game code.
 **Keyboard:** not recorded
 
 **Confirming:** not recorded
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x10-0x1b4 (421 bytes) <-> RAM 0x113df
+- SRAM 0x6a4-0x1393 (3,312 bytes) <-> RAM 0x113df
+
+**Checksum:** The check word has a low byte equal to an 8-bit XOR and a high byte equal to an 8-bit sum, both over the 0x1A3 bytes after the word for files, or 0xCEE bytes for the suspend record; computed by code at c000:caa2 and c000:ce47. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 48 fields are mapped, including file1 check, file1 magic, f1 stage, f1 units pct, f1 days left, f1 year, f1 month, f1 day, f1 materials, f1 crew, f1 lost, file, file1 backup, file2 backup and more.
+
+**How to save and load:**
+
+- Saving is manual from the INTERMISSION menu: pick セーブ, choose FILE1 or FILE2, and confirm with A ("うむ。無事にセーブ完了だ" means it worked).
+- The INTERMISSION menu appears between stages; during a battle you can reach it with 中断 (suspend) on the SYSTEM menu (START).
+- 中断 also stores a separate quick-resume record of the battle in progress.
+- There are two save files; each is also kept as a hidden backup copy that the game uses if the main copy is damaged.
+- To load: on the title menu pick ロード and choose the file; if a suspend record exists the title offers 再開 (resume) instead.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uchuu-senkan-yamato/uchuu-senkan-yamato.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Uchuu Senkan Yamato save map](Uchuu-Senkan-Yamato-Save-map)**
 
 ## Online features
 

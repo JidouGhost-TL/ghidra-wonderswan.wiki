@@ -6,17 +6,37 @@
 
 **Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen** (Japanese: 格闘料理伝説ビストロレシピ 〜ワンダーバトル編〜) is a WonderSwan game. **Release:** Japan: 30 September 1999. It was probably developed by Red Entertainment and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b40fbc7b72921c9ac31330831c0f77e4133ec7d6`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/opening/f000076.png"><img src="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/opening/f000076.png" width="224" alt="Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen screenshot"></a> <a href="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/opening/f000354.png"><img src="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/opening/f000354.png" width="224" alt="Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen screenshot"></a> <a href="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/opening/f001008.png"><img src="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/opening/f001008.png" width="224" alt="Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen screenshot"></a> <a href="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/title-menus/f000436.png"><img src="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/title-menus/f000436.png" width="224" alt="Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen screenshot"></a> <a href="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/title-menus/f000616.png"><img src="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/title-menus/f000616.png" width="224" alt="Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen screenshot"></a> <a href="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/title-menus/f002356.png"><img src="images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/title-menus/f002356.png" width="224" alt="Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Kakutou-Ryouri-Densetsu-Bistro-Recipe-Wonder-Battle-Hen-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x0-0x7ff (2,048 bytes) <-> RAM 0x10800
+
+**Checksum:** It is a 16-bit sum of the 1023 words from 0x0000 to 0x07FD, stored at 0x07FE, along with a format mark covering words 0 to 0x88 stored at 0x06EC; the writer is at 4000:07c6 and the check is at 4000:076f. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 42 fields are mapped, including save slot, playtime ticks, playtime seconds, playtime minutes, playtime hours, map, player x, player y, player name, blank cards, foodon count, foodon party, foodon cook, foodon name and more.
+
+**How to save and load:**
+
+- The game has one save file.
+- To save: press START on the field to open the menu, choose セーブ (the last entry), then answer はい to "セーブして よろしいですか?".
+- To load: on the title screen choose つづきから. A box shows your name, the place you saved, your Foodon count and play time; answer はい to ロードしますか?.
+- Saving again replaces the old save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen save map](Kakutou-Ryouri-Densetsu-Bistro-Recipe-Wonder-Battle-Hen-Save-map)**
 
 ## Technical notes
 

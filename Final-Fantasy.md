@@ -6,17 +6,37 @@
 
 **Final Fantasy** (Japanese: ファイナルファンタジー) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `26628eb76c16880b6faf2e706778d91a60144078`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/final-fantasy/opening/f001152.png"><img src="images/final-fantasy/opening/f001152.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f002052.png"><img src="images/final-fantasy/opening/f002052.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f002412.png"><img src="images/final-fantasy/opening/f002412.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f003454.png"><img src="images/final-fantasy/opening/f003454.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f004504.png"><img src="images/final-fantasy/opening/f004504.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f005584.png"><img src="images/final-fantasy/opening/f005584.png" width="224" alt="Final Fantasy screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Final-Fantasy-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x1830-0x1baf (896 bytes) <-> RAM 0x3800
+
+**Checksum:** Each slot has a 16-bit sum of its 0x300 bytes (little-endian words, including the "F1" marker), stored at 0x1BB2+2n; the suspend record has its own sum at 0x1BC2 (0 when the record is empty), and the header sum at 0x1BB0 is only written when the save area is formatted, with nothing ever calling code to check it. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 53 fields are mapped, including signature, cart id, slots, slot magic, key items, inventory, gil, time hours, time minutes, time seconds, time frames, characters, char hp, char4 last byte and more.
+
+**How to save and load:**
+
+- Save at an inn: talk to the innkeeper, answer yes to "ここにとまるとセーブします。いいかしら？", pay the fee, then pick one of 8 save slots.
+- Each slot shows the party (names, level, HP), the place, gil, play time and a counter marked ポ.
+- There is no automatic save of your game progress.
+- To load: at the title choose ロードゲーム (it appears only when a save exists) and pick a slot; empty slots show EMPTY.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy/final-fantasy.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Final Fantasy save map](Final-Fantasy-Save-map)**
 
 ## Controls
 

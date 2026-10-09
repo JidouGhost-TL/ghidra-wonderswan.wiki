@@ -6,9 +6,9 @@
 
 **beatmania for WonderSwan** (Japanese: beatmania for WonderSwan) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was probably developed and published by Konami. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`).
 
-**What's documented here:** save reset button combo, unlock button combos (songs / progress), A+B link-cable role setting found in the code, which we could not trigger in the emulator; screenshots and technical notes.
+**What's documented here:** save reset button combo, unlock button combos (songs / progress), A+B link-cable role setting found in the code, which we could not trigger in the emulator; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -73,6 +73,25 @@ Found in the game code, but not reachable in the game and without a patch:
 
 - **Random text in music data (not a feature)**: A run of random-looking letters inside the music chart or graphics data. It is a coincidence in the data, not a hidden message or menu. (removed; only traces are left)
 - **Unused button-reading routines**: Two small routines that read the X3 and X4 buttons but are never called by the game. No visible feature is attached to them. (left in the code; no way in without a patch)
+
+## Save data
+
+
+**Checksum:** None. Only a magic "Beat" at 0x0002 is checked, at fff0:006b; the loader at 7000:1774 limits each value to its valid range instead.
+
+**What the save holds:** 60 fields are mapped, including magic, songs unlocked, continue chosen, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal and more.
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge memory; there is no save menu.
+- After every stage the result is stored, so a game in progress survives switching off.
+- To go on with that game, press START on the title screen and pick CONTINUE (it is grey when there is no game to continue).
+- Rankings, unlocked songs and OPTION settings are also kept automatically.
+- The game reads the console owner name for ranking entries.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/beatmania-for-wonderswan/beatmania-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [beatmania for WonderSwan save map](beatmania-for-WonderSwan-Save-map)**
 
 ## Controls
 

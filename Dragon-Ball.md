@@ -6,9 +6,9 @@
 
 **Dragon Ball** (Japanese: ドラゴンボール) is a WonderSwan Color game. **Release:** Japan: 20 November 2003. It was probably developed by TOSE and published by Bandai. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`).
 
-**What's documented here:** 3 passwords with their effects; screenshots and technical notes.
+**What's documented here:** 3 passwords with their effects; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -65,6 +65,33 @@ No working codes are known yet; the entry screen was found in the game code.
 | 1 | `ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま` | Starts with a preset character status: in our test HP 24/24 and W 14 (a new game starts with HP 16/16, W 10). | Tested: typed in an emulator and accepted | <a href="images/dragon-ball/passwords/sp0.png"><img src="images/dragon-ball/passwords/sp0.png" width="896" alt="result"></a> |
 | 2 | `りかんとうさぎだんしゆうまいぎらんめたりつくむらさきれつどみいらくんあつくまんまじゆにあ` | Starts with a preset character status (the second mid-level preset in the game code); the status bar showed HP 16/16 and W 10, the same as a new game, so the difference is not visible there. | Tested: typed in an emulator and accepted | <a href="images/dragon-ball/passwords/sp1.png"><img src="images/dragon-ball/passwords/sp1.png" width="896" alt="result"></a> |
 | 3 | `むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる` | Starts with every status value at maximum: HP 255/255 and W 255 in our test (an outside list describes it as Goku at maximum level). | Tested: typed in an emulator and accepted | <a href="images/dragon-ball/passwords/sp2.png"><img src="images/dragon-ball/passwords/sp2.png" width="896" alt="result"></a> |
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- built-in EEPROM 0x24-0x2f (12 bytes) <-> RAM 0x0bd7
+- built-in EEPROM 0x30-0x3b (12 bytes) <-> RAM 0x0bd7
+- built-in EEPROM 0x3c-0x47 (12 bytes) <-> RAM 0x0bd7
+- built-in EEPROM 0x48-0x53 (12 bytes) <-> RAM 0x0bd7
+- built-in EEPROM 0x54-0x5f (12 bytes) <-> RAM 0x0bd7
+
+**Checksum:** It stores a little-endian 16-bit value at 0x2e equal to the byte sum of the 40 password bytes (slots 4-7) plus 'WSDB' plus characters 40-43, written at f000:0628 and checked at f000:054e. An 8-bit password hash is also kept inside the data (computed at d000:382e using a ROM table at 0x1ca773, stored in characters 42-43), but it is not checked when loading from console memory. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 48 fields are mapped, including slot age table, slots 1, slot3 owner, magic, password chars 40, checksum, slot4 owner, password chars 0, slot5 owner, password chars 10, slot6 owner, password chars 20, slot7 owner, password chars 30 and more.
+
+**How to save and load:**
+
+- Dragon Ball keeps your progress as a password; it can also store that password in the WonderSwan's own built-in memory (not in the cartridge).
+- To save: on the map press START, choose セーブ (the last item), then pick はい (the cursor starts on いいえ, so press left first). "セーブが終了しました" confirms it.
+- If there is already saved data, the game asks whether to overwrite it.
+- To load: switch the game on and press START at the title screen; with saved data the game goes straight back to Goku on the map.
+- Only one save is kept. Another game that uses the console's memory can overwrite it, so it is wise to also write down the password (menu item パスワード).
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dragon-ball/dragon-ball.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Dragon Ball save map](Dragon-Ball-Save-map)**
 
 ## Controls
 

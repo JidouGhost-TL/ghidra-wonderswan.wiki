@@ -6,9 +6,9 @@
 
 **Engacho! for WonderSwan** (Japanese: Engacho! for ワンダースワン) is a WonderSwan game. **Release:** Japan: 28 October 1999. It was developed and published by Nihon Application. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`).
 
-**What's documented here:** sound test (Game Option) that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** sound test (Game Option) that work on the unmodified game; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -46,6 +46,29 @@ The game's own Game Option screen has a BGM test row ("BGMテスト") that plays
 <tr><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-main-menu.png"><img src="images/engacho-for-wonderswan/debug/en-main-menu.png" width="224" alt="Main menu after START on the title; OPTION is the last-but-one row"></a><br><sub>Main menu after START on the title; OPTION is the last-but-one row</sub></td><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-game-option.png"><img src="images/engacho-for-wonderswan/debug/en-game-option.png" width="224" alt="Game Option with the cursor on the BGMテスト row (first track: タイトル)"></a><br><sub>Game Option with the cursor on the BGMテスト row (first track: タイトル)</sub></td><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-bgm-2.png"><img src="images/engacho-for-wonderswan/debug/en-bgm-2.png" width="224" alt="X2 steps to the next track name; A plays it"></a><br><sub>X2 steps to the next track name; A plays it</sub></td></tr>
 <tr><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-bgm-4.png"><img src="images/engacho-for-wonderswan/debug/en-bgm-4.png" width="224" alt="A later track after more X2 presses"></a><br><sub>A later track after more X2 presses</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x6-0x7d (120 bytes) <-> RAM 0x0b80
+
+**Checksum:** The checksum word at 0x7E covers words 3-62 (bytes 0x06-0x7D): its low byte is the sum of the low bytes modulo 256, and its high byte is the XOR of the high bytes, written at f000:0aa1 and checked by the loader at f000:0af7. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 14 fields are mapped, including magic, control style, match length, com level, sound test, checksum.
+
+**How to save and load:**
+
+- Engacho! saves automatically to the cartridge's built-in memory; there is no save menu and only one save.
+- Settings from the Game Option screen (control style, match length, computer strength, sound test) are saved when you leave the screen with B.
+- Puzzle, VS COM and hidden-mode progress and the best move count for each puzzle stage are saved after a stage; the game may ask whether to save first.
+- "SAVEデータをクリア" on the Game Option screen resets everything to the defaults, which are stored when you leave the screen.
+- The save is loaded automatically at power-on. If it is damaged, the game quietly starts with the default settings and no progress.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/engacho-for-wonderswan/engacho-for-wonderswan.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Engacho! for WonderSwan save map](Engacho-for-WonderSwan-Save-map)**
 
 ## Controls
 

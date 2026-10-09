@@ -1,0 +1,83 @@
+# Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen: save map
+
+Part of [Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen](Kakutou-Ryouri-Densetsu-Bistro-Recipe-Wonder-Battle-Hen#save-data); all games: [Home](Home), [Save data](Save-Data).
+
+Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+
+## Save layout (42 fields, 19 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge SRAM | 0x0000 | 0x800 | save slot | The one save slot (2 KB). Saving copies the whole working copy at 0x0800-0x0FFF here; loading copies 0x0000-0x06EB back. The rows below are offsets inside this slot; the same layout applies to the working copy at +0x800 | struct | confirmed |
+| cartridge SRAM | 0x0000 | 0xc0 | event flags | Story/event flags, one bit each: flag n is bit (n mod 8) of byte n/8. Set, cleared and tested by one routine; the title screen tests flag 0x1D1 (byte 0x3A) directly in the saved slot. A new game starts with the flags at 0x30-0x4A, 0x60, 0x80, 0xA0 already set | bitflags | likely |
+| cartridge SRAM | 0x00c0 | 1 | playtime ticks | Play time, fraction of a second: counts 0-75 once per screen refresh (76 per second) | u8 | confirmed |
+| cartridge SRAM | 0x00c1 | 1 | playtime seconds | Play time seconds 0-59 (6 in the save, shown 00:02:06) | u8 | confirmed |
+| cartridge SRAM | 0x00c2 | 1 | playtime minutes | Play time minutes 0-59 | u8 | confirmed |
+| cartridge SRAM | 0x00c3 | 1 | playtime hours | Play time hours, stops at 99:59:59 | u8 | confirmed |
+| cartridge SRAM | 0x00c4 | 8 | unknown | Not identified; zero in every state and in the new-game template | - | guessed |
+| cartridge SRAM | 0x00cc | 2 | map | Map the player is on (0x1B in the save). The load screen turns it into the place name shown as セーブばしょ (here ヤマトひろば) | u16le | confirmed |
+| cartridge SRAM | 0x00ce | 2 | player x | Player position across the map, in pixels | u16le | confirmed |
+| cartridge SRAM | 0x00d0 | 2 | player y | Player position down the map, in pixels | u16le | confirmed |
+| cartridge SRAM | 0x00d2 | 2 | player pose | Player facing/animation value, copied from the player sprite | u16le | likely |
+| cartridge SRAM | 0x00d4 | 0x78 | map characters | Other characters on the current map: 15 entries of 8 bytes (X, Y, facing/animation, state word), so people stand where they were when the game is loaded. 12 entries are in use in the save | struct[15] of 4 x u16le | likely |
+| cartridge SRAM | 0x014c | 8 | unknown | Not identified; zero in every state | - | guessed |
+| cartridge SRAM | 0x0154 | 6 | player name | Player name, 6 characters in the game's own character code (0x01=あ ... 0x2E=ん, 0x38=ア ... 0x65=ン, 0x66-0x6E small kana, 0x83.. voiced kana, 0xC7=ー, 0xFF=blank). Save: ゼンああきき. Shown on the load screen as なまえ | text (game code) | confirmed |
+| cartridge SRAM | 0x015a | 1 | unknown 015a | A number picked from a ROM table by two scene values when the player is placed after an event; purpose not identified (1 in the save) | u8 | guessed |
+| cartridge SRAM | 0x015b | 1 | item kinds | How many different items are held (max 40); goes up when a new kind is added, down when the last one of a kind is used | u8 | likely |
+| cartridge SRAM | 0x015c | 0x50 | items | Item list, 40 entries of 2 bytes: item number, count (up to 4). 4 kinds in the save | struct[40] of u8,u8 | likely |
+| cartridge SRAM | 0x01ac | 1 | blank cards | Blank cards held (ブランクカード, 5 in the save as shown in the field menu). An event command sets it to 5 or adds to it; one is used up when a new Foodon joins | u8 | confirmed |
+| cartridge SRAM | 0x01ad | 1 | foodon count | Number of Foodon (cooking monsters) with the player; shown as フードンすう on the load screen (2) | u8 | confirmed |
+| cartridge SRAM | 0x01ae | 2 | unknown | Not identified; zero in every state (money, shown as 0 in the field menu, may be stored in one of the zero fields) | - | guessed |
+| cartridge SRAM | 0x01b0 | 2 | id number | Number made when a new game starts and also written into every Foodon record (+0x08); 0 in the save | u16le | likely |
+| cartridge SRAM | 0x01b2 | 0x32 | collection | Sorted list of up to 50 entry numbers (1-63), one byte each, 0 = empty; adding one shows a message. What the entries stand for is not identified (1 entry, number 1, from the start) | u8[50] | guessed |
+| cartridge SRAM | 0x01e4 | 8 | unknown | Not identified; zero in every state | - | guessed |
+| cartridge SRAM | 0x01ec | 0x1e0 | foodon party | Foodon records, 15 of 0x20 bytes (record n at 0x01EC + n*0x20); a record is in use when byte +0x10 is not 0. Rows below give the record layout using record 1 | struct[15] | confirmed |
+| cartridge SRAM | 0x01ec | 8 | foodon cook | +0x00 Name of the cook who made this Foodon (料理人): the player's name, 0xFF-padded to 8 | text (game code) | confirmed |
+| cartridge SRAM | 0x01f4 | 2 | foodon id | +0x08 Copy of the new-game number at 0x01B0 | u16le | likely |
+| cartridge SRAM | 0x01f6 | 6 | foodon name | +0x0A Foodon name, 6 characters (record 1: オムレッサー, record 2: チャーマン) | text (game code) | confirmed |
+| cartridge SRAM | 0x01fc | 1 | foodon kind | +0x10 Foodon kind number (2 and 1 here); 0 = record empty | u8 | likely |
+| cartridge SRAM | 0x01fd | 1 | unknown | +0x11 not identified (0) | - | guessed |
+| cartridge SRAM | 0x01fe | 2 | foodon fp | +0x12 FP (60 in both records; status screen FP 60) | u16le | likely |
+| cartridge SRAM | 0x0200 | 3 | unknown | +0x14..+0x16 not identified (06 00 00 / 01 00 00) | - | guessed |
+| cartridge SRAM | 0x0203 | 1 | foodon evade | +0x17 回 value (43) | u8 | likely |
+| cartridge SRAM | 0x0204 | 1 | foodon luck | +0x18 運 value (51) | u8 | likely |
+| cartridge SRAM | 0x0205 | 1 | foodon defence | +0x19 防 value (22) | u8 | likely |
+| cartridge SRAM | 0x0206 | 1 | foodon level | +0x1A Level (1) | u8 | likely |
+| cartridge SRAM | 0x0207 | 5 | unknown | +0x1B..+0x1F not identified (00 00 03 00 00 / 00 01 00 00 00); experience and flavour fields are probably here | - | guessed |
+| cartridge SRAM | 0x03cc | 0x320 | foodon kept | A second list of 25 Foodon records (same layout); the load screen shows how many are in use in brackets after the Foodon count (0 in the save) | struct[25] | likely |
+| cartridge SRAM | 0x06ec | 0x112 | format mark | Format mark: 137 words counting up 0, 1, 2 ... 0x88. A save is accepted only if this pattern is present and the check word matches (blank memory passes the sum but fails the mark) | u16le[137] | confirmed |
+| cartridge SRAM | 0x07fe | 2 | check | Check word: 16-bit sum of the 1023 words at 0x0000-0x07FD | u16le sum16 | confirmed |
+| cartridge SRAM | 0x0800 | 0x800 | working copy | The game keeps its current state here (same layout as the slot) and changes it while playing; it is not the save. A new game fills it from a ROM template; loading copies the slot here | struct | confirmed |
+| cartridge SRAM | 0x1000 | 0x7000 | work memory | Scratch memory (for example list building at 0x1800); not part of the save | - | confirmed |
+| built-in EEPROM | 0x000 | 0x80 | not used | The console's own memory is not changed by saving | - | confirmed |
+
+## Saved fields (1)
+
+| RAM | Size | Name | Meaning | Written by (routines) |
+|---|---|---|---|---|
+| 0x10000-107ff | 0x800 | sram_save_slot | code 4000:07fc (copy), 4000:076f (check); recomputed sum16; diff test saves, test saves | 4000:07c6 |
+
+## Game code that changes saved values (18)
+
+| Address | Name | Updates |
+|---|---|---|
+| 4000:07c6 | save_commit | sram_save_slot, sram_live_mark, sram_live_check, clock_run (temporarily) |
+| 4000:076f | check_save | - |
+| 4000:07aa | load_copy | sram 0800-0eeb |
+| 4000:0156 | new_game_init | sram 0800-0fff |
+| 4000:be92 | pack_position | sram_map_pos, sram 08d4-094b, player_pose, player_x, player_y |
+| 4000:bf0b | unpack_map_sprites | map_sprites |
+| 4000:01ab | refresh_interrupt_playtime | sram_playtime |
+| 4000:08c4 | flag_op_live | sram_event_flags |
+| 4000:08b0 | flag_test_saved | - |
+| 4000:7a5e | field_menu_save | - |
+| 4000:0b8f | event_cmd_save | - |
+| 5000:7e82 | load_restore_position | cur_map, player_x, player_y, player_pose |
+| 5000:8040 | load_screen | - |
+| 4000:1147 | collection_add | sram_collection |
+| 4000:e6e5 | item_add | sram_items, sram_item_kinds |
+| 4000:e918 | item_use | sram_items, sram_item_kinds |
+| 4000:1380 | event_cmd_blank_cards | sram_blank_cards |
+| 4000:9762 | foodon_join | sram_foodon_party, sram_foodon_count, sram_blank_cards |

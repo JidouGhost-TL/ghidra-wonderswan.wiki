@@ -6,9 +6,9 @@
 
 **One Piece: Chopper no Daibouken** (Japanese: From TV animation ONE PIECE チョッパーの大冒険) is a WonderSwan Color game. **Release:** Japan: 16 October 2003. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -56,6 +56,25 @@ A complete developer menu titled "Debug Menu", stamped 2003/09/13, with the rows
 Found in the game code, but not reachable in the game and without a patch:
 
 - **ONEPIECE DEBUG TEAM credit (not a debug feature)**: The text "ONEPIECE DEBUG TEAM" is a staff credit for the testing team, not a hidden mode. (removed; only traces are left)
+
+## Save data
+
+
+**Checksum:** It is a 16-bit byte sum (add al / adc ah) of bytes rec+0x22 through rec+0x23C, stored at rec+0x20 by code at a000:0230. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 46 fields are mapped, including slots 0, slot suspend, slot checkpoint, backups, last slot, rec+0x000 magic, rec+0x020 checksum, rec+0x022 play time, rec+0x027 level copy, rec+0x028 hp copy, rec+0x02a max hp copy, rec+0x02c money copy, rec+0x032 level, rec+0x038 hp and more.
+
+**How to save and load:**
+
+- To stop mid-game, open the menu, choose 設定, then 中断, and answer はい. The game says セーブしました and stores a suspend file.
+- A suspend file does not keep the exact moment you stopped: it keeps the game as it was at the last automatic checkpoint, which the game records by itself at story events and area changes (HP, items and play time go back to that point).
+- The game also has three regular save files with their own save screen; where that screen is offered in play was not checked.
+- To load: on the title screen choose ちゅうだんから to see the stored place, level and HP, then answer ロードしますか? with はい.
+- With no saved data the title goes straight into a new game.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [One Piece: Chopper no Daibouken save map](One-Piece-Chopper-no-Daibouken-Save-map)**
 
 ## Controls
 

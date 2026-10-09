@@ -75,11 +75,11 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
 | 0x14e20 | 2 | sram_save_marker | code e000:0fca/0fe8 | e000:0fc3 |
-| 0x14e22-16c35 | 7700 | sram_save_field_snapshot | code e000:1106-110a; bootreads e000:1133 | e000:10f8 |
-| 0x16c36 | 2 | sram_save_field_sum | code e000:111b; recomputed s48/s75 | e000:10f8 |
-| 0x16c38-170e7 | 1200 | sram_save_event_block | code e000:2ac6-2aca; bootreads e000:2af3 | e000:2ab8 |
+| 0x14e22-16c35 | 7700 | sram_save_field_snapshot | code e000:1106-110a; boot-time reads e000:1133 | e000:10f8 |
+| 0x16c36 | 2 | sram_save_field_sum | code e000:111b; recomputed test saves | e000:10f8 |
+| 0x16c38-170e7 | 1200 | sram_save_event_block | code e000:2ac6-2aca; boot-time reads e000:2af3 | e000:2ab8 |
 | 0x170e8 | 2 | sram_save_event_sum | code e000:2adb; recomputed | e000:2ab8 |
-| 0x170ea-17ef9 | 3600 | sram_save_party_block | code e000:f98e-f992; bootreads e000:f9bb | e000:f980 |
+| 0x170ea-17ef9 | 3600 | sram_save_party_block | code e000:f98e-f992; boot-time reads e000:f9bb | e000:f980 |
 | 0x17efa | 2 | sram_save_party_sum | code e000:f9a3; recomputed | e000:f980 |
 
 ## Game code that changes saved values (20)

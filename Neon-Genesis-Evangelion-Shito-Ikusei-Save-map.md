@@ -4,7 +4,66 @@ Part of [Neon Genesis Evangelion: Shito Ikusei](Neon-Genesis-Evangelion-Shito-Ik
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Saved fields (316)
+## Save layout (52 fields, 15 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge SRAM | 0000 | 0x6000 | work area | The game keeps its running state in cart SRAM 0x0000-0x5FFF (the live copy of the save block is at 0x101E). This area is not loaded as a save; only the block below is | work memory | confirmed |
+| cartridge SRAM | 6000 | 2 | save kind | Save type. 1 = normal save (automatic save after a scheduled event, and the save-and-return-to-title choice); 4 = save made at a special scene, resumed at the scene number in the next field; 5 = save written when a raising run ends and the game resets | u16le | confirmed (values); likely (meaning of 4 and 5) |
+| cartridge SRAM | 6002 | 2 | resume scene | Scene to resume at when save type is 4 (copied from the current scene number); 0 otherwise | u16le | likely |
+| cartridge SRAM | 6004 | 2 | clock flags | Clock/status bits: bit0 clock running, bit1 a minute passed, bit2 an hour passed, bit3 it is 9:00, bit4 it is 21:00, bit5 alarm hour reached. Transient bits are cleared each frame, so the save normally holds 0 | bitflags16 | confirmed |
+| cartridge SRAM | 6006 | 2 | clock speed | Clock speed: amount added to the sub-second counter each frame (default 0x38); set from a table by a menu choice | u16le | likely |
+| cartridge SRAM | 6008 | 2 | clock subtick | Sub-second accumulator of the game clock; one clock tick each time it passes 75 | u16le | confirmed |
+| cartridge SRAM | 600a | 2 | clock ticks | Clock tick counter (bit3 blinks the clock colon) | u16le | confirmed |
+| cartridge SRAM | 600c | 2 | clock seconds | Game clock seconds 0-59 | u16le | confirmed |
+| cartridge SRAM | 600e | 2 | clock minutes | Game clock minutes 0-59 | u16le | confirmed |
+| cartridge SRAM | 6010 | 2 | clock hours | Game clock hours 0-23 (activity runs from 9:00 to 21:00) | u16le | confirmed |
+| cartridge SRAM | 6012 | 2 | clock day | Day counter, +1 each time the clock passes midnight; also selects the day's scheduled events | u16le | confirmed |
+| cartridge SRAM | 6014 | 2 | unknown 14 | Unknown; 0x2240 from new-game setup, never seen changing | u16le | guessed |
+| cartridge SRAM | 6016 | 2 | unknown 16 | Unknown; 0x2440 from new-game setup, never seen changing | u16le | guessed |
+| cartridge SRAM | 6018 | 8 | unknown 18 | Unknown; four words 0xFFFF from new-game setup, never seen changing | u16le x4 | guessed |
+| cartridge SRAM | 6020 | 2 | unknown 20 | Unknown value, compared and updated by the facility routines (4000:4795/47c4) | u16le | guessed |
+| cartridge SRAM | 6022 | 2 | growth stage | Growth stage index of the creature; selects per-stage tables for the hourly changes | u16le | likely |
+| cartridge SRAM | 6024 | 2 | condition flags | Condition bits set by the simulation (bit0 when the 180-minute counter fills, bit2 random event, bit3, bit4 between 10:00 and 20:00 under a stage condition, bit6) | bitflags16 | likely (bits), guessed (meanings) |
+| cartridge SRAM | 6026 | 2 | selected item | Index into the 48-byte table at 0x090 | u16le | likely |
+| cartridge SRAM | 6028 | 2 | modifier flags | Modifier bits for the three meters (bit0 halves one decay, bit1 freezes meter C, bits4/6 freeze or boost meter A, bits5/7 for meter B) | bitflags16 | confirmed (use), guessed (in-game meaning) |
+| cartridge SRAM | 602a | 2 | meter d | Meter 0-0xA00: lowered each hour by a per-stage amount, +0x200 by an action | u16le | likely |
+| cartridge SRAM | 602c | 2 | counter 2c | Counter 0-15: -1 each hour, +1 per stat gain | u16le | likely |
+| cartridge SRAM | 602e | 2 | random 2e | Random value 0-59 set when condition bit2 fires | u16le | likely |
+| cartridge SRAM | 6030 | 2 | action count | Counter raised by an action (+1 at 4000:384f) and lowered at 4000:3812; while nonzero the 180-minute counter runs | u16le | likely |
+| cartridge SRAM | 6032 | 2 | minute count 180 | Minutes counted (+1, or +2 when action_count > 2) up to 180, then sets condition bit0 and restarts | u16le | confirmed |
+| cartridge SRAM | 6034 | 2 | minutes meter d empty | Minutes counted while meter_d is 0; reset when it is not | u16le | confirmed |
+| cartridge SRAM | 6036 | 2 | stat 1 | Stat 0-400; gains double when growth_type is 1 | u16le | likely |
+| cartridge SRAM | 6038 | 2 | stat 2 | Stat 0-400; gains double when growth_type is 3 | u16le | likely |
+| cartridge SRAM | 603a | 2 | stat 3 | Stat 0-400; gains double when growth_type is 2 | u16le | likely |
+| cartridge SRAM | 603c | 2 | meter a | Meter 0-25600 (starts 12800), changed every game minute between 9:00 and 21:00 by a rate picked by mode_a | u16le | confirmed (mechanics), guessed (in-game name) |
+| cartridge SRAM | 603e | 2 | meter b | Meter 0-25600 (starts 12800), changed every game minute by a rate picked by mode_b; equal to meter_a in all saves seen | u16le | confirmed (mechanics), guessed (in-game name) |
+| cartridge SRAM | 6040 | 2 | meter c | Meter 0-25600 (starts 0), +42 every game minute unless frozen; +0xA00 and -0x1400 by actions | u16le | confirmed (mechanics), guessed (in-game name) |
+| cartridge SRAM | 6042 | 2 | mode a | Rate selector 0-2 for meter_a (default 2) | u16le | likely |
+| cartridge SRAM | 6044 | 2 | mode b | Rate selector 0-2 for meter_b (default 2) | u16le | likely |
+| cartridge SRAM | 6046 | 6 | hourly totals | Three running totals, each hour adding the high byte of meter_a, meter_b and meter_c | u16le x3 | confirmed |
+| cartridge SRAM | 604c | 4 | unknown 4c | Unknown; two words cleared at new game | u16le x2 | guessed |
+| cartridge SRAM | 6050 | 8 | flags 50 | Bit flags (8 bytes) set/cleared/tested by the flag helpers near 4000:7cc1 | bitflags | likely |
+| cartridge SRAM | 6058 | 56 | entry states | 56 one-byte entry states (0, 1, 2 or 0xFF) | u8 x56 | likely |
+| cartridge SRAM | 6090 | 48 | item table | 48-byte table indexed by selected_item; first byte 0x84 from new-game setup | u8 x48 | likely |
+| cartridge SRAM | 60c0 | 12 | list c0 | 12 bytes cleared/filled by the routines at 4000:3329, 33bd, 8012 | u8 x12 | guessed |
+| cartridge SRAM | 60cc | 2 | event flags cc | Start of a bit-flag area used by the flag helper at 4000:7c1a (byte-indexed from here) | bitflags | likely |
+| cartridge SRAM | 60ce | 2 | growth type | Selects which of the three stats gains double (1, 2 or 3); 3 from new-game setup | u16le | likely |
+| cartridge SRAM | 60d0 | 4 | pair d0 | Pair of words (0xFF, 0) reset together and compared at 4000:7f86-7fc8 | u16le x2 | guessed |
+| cartridge SRAM | 60d4 | 4 | seen flags | Bit flags tested and set by the scheduled-event code (4000:ee31/ee5c, 80e1) | bitflags | likely |
+| cartridge SRAM | 60d8 | 2 | unknown d8 | Unknown word, compared at 4000:80fc | u16le | guessed |
+| cartridge SRAM | 60da | 2 | ending counter | Counter +1 at a scheduled point (4000:ee37); at 23 the run ends and the game resets with a type-5 save | u16le | likely |
+| cartridge SRAM | 60dc | 2 | run count | Raising runs started: +1 at New Game, -1 before the type-5 reset save | u16le | likely |
+| cartridge SRAM | 60de | 896 | records | 32 records of 28 bytes. On loading, if any record's first word is nonzero the title screen uses a different menu state (2 instead of 1) | 28-byte records x32 | guessed (contents) |
+| cartridge SRAM | 645e | 2 | save counter | Copy of a running system counter (word at work RAM 0x042a, +1 each frame) taken at save time; grows with every save | u16le | likely |
+| cartridge SRAM | 6460 | 1 | check | Check byte = XOR of bytes 0x000-0x45F, then XOR 0x04 | u8 | confirmed |
+| cartridge SRAM | 6461 | 927 | unused a | Unused, always 0 | - | confirmed |
+| cartridge SRAM | 6800 | 0x461 | backup copy | Second copy of the whole block 0x6000-0x6460, written right after the first; loaded only if the first copy fails its check byte | same as 0x6000 | confirmed |
+| cartridge SRAM | 6c61 | 0x139f | unused b | Unused, always 0 | - | confirmed |
+
+## Saved fields (231)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
@@ -81,71 +140,6 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x11014-11015 | 2 | sram_1014 | - | 3 |
 | 0x11016-11017 | 2 | sram_1016 | - | 4 |
 | 0x11018-1101d | 6 | sram_1018 | - | 3 |
-| 0x1101e-1101f | 2 | sram_101e | - | 4 |
-| 0x11020-11021 | 2 | sram_1020 | - | 2 |
-| 0x11022-11023 | 2 | sram_1022 | - | 16 |
-| 0x11024-11025 | 2 | sram_1024 | - | 2 |
-| 0x11026-11027 | 2 | sram_1026 | - | 4 |
-| 0x11028-11029 | 2 | sram_1028 | - | 3 |
-| 0x1102a-1102b | 2 | sram_102a | - | 4 |
-| 0x1102c-1102d | 2 | sram_102c | - | 4 |
-| 0x1102e-1102f | 2 | sram_102e | - | 4 |
-| 0x11030-11031 | 2 | sram_1030 | - | 3 |
-| 0x11032-11033 | 2 | sram_1032 | - | 3 |
-| 0x11034-11035 | 2 | sram_1034 | - | 3 |
-| 0x11036-11037 | 2 | sram_1036 | - | 3 |
-| 0x11038-11039 | 2 | sram_1038 | - | 3 |
-| 0x1103a-1103b | 2 | sram_103a | - | 3 |
-| 0x1103c-1103d | 2 | sram_103c | - | 2 |
-| 0x1103e-1103f | 2 | sram_103e | - | 4 |
-| 0x11040-11041 | 2 | sram_1040 | - | 3 |
-| 0x11042-11043 | 2 | sram_1042 | - | 5 |
-| 0x11044-11045 | 2 | sram_1044 | - | 2 |
-| 0x11046-11047 | 2 | sram_1046 | - | 4 |
-| 0x11048-11049 | 2 | sram_1048 | - | 4 |
-| 0x1104a-1104b | 2 | sram_104a | - | 2 |
-| 0x1104c-1104d | 2 | sram_104c | - | 2 |
-| 0x1104e-1104f | 2 | sram_104e | - | 3 |
-| 0x11050-11051 | 2 | sram_1050 | - | 3 |
-| 0x11052-11053 | 2 | sram_1052 | - | 4 |
-| 0x11054-11055 | 2 | sram_1054 | - | 2 |
-| 0x11056-11057 | 2 | sram_1056 | - | 2 |
-| 0x11058-11059 | 2 | sram_1058 | - | 2 |
-| 0x1105a-1105b | 2 | sram_105a | - | 3 |
-| 0x1105c-1105d | 2 | sram_105c | - | 3 |
-| 0x1105e | 1 | sram_105e | - | 3 |
-| 0x1105f-11060 | 2 | sram_105f | - | 4 |
-| 0x11061-1106d | 13 | sram_1061 | - | 8 |
-| 0x1106e | 1 | sram_106e | - | 3 |
-| 0x1106f-11075 | 7 | sram_106f | - | 3 |
-| 0x11076 | 1 | sram_1076 | - | 4 |
-| 0x11077-11084 | 14 | sram_1077 | - | 2 |
-| 0x11085 | 1 | sram_1085 | - | 3 |
-| 0x11086 | 1 | sram_1086 | - | 3 |
-| 0x11087 | 1 | sram_1087 | - | 3 |
-| 0x11088 | 1 | sram_1088 | - | 3 |
-| 0x11089-11091 | 9 | sram_1089 | - | 2 |
-| 0x11092 | 1 | sram_1092 | - | 3 |
-| 0x11093 | 1 | sram_1093 | - | 3 |
-| 0x11094 | 1 | sram_1094 | - | 3 |
-| 0x11095 | 1 | sram_1095 | - | 3 |
-| 0x11096-110dd | 72 | sram_1096 | - | 4 |
-| 0x110de | 1 | sram_10de | - | 4 |
-| 0x110df-110e9 | 11 | sram_10df | - | 2 |
-| 0x110ea-110eb | 2 | sram_10ea | - | 5 |
-| 0x110ec-110ed | 2 | sram_10ec | - | 5 |
-| 0x110ee-110ef | 2 | sram_10ee | - | 4 |
-| 0x110f0-110f1 | 2 | sram_10f0 | - | 4 |
-| 0x110f2 | 1 | sram_10f2 | - | 3 |
-| 0x110f3-110f7 | 5 | sram_10f3 | - | 3 |
-| 0x110f8-110f9 | 2 | sram_10f8 | - | 3 |
-| 0x110fa-110fb | 2 | sram_10fa | - | 5 |
-| 0x110fc-110fd | 2 | sram_10fc | - | 3 |
-| 0x110fe-11117 | 26 | sram_10fe | - | 14 |
-| 0x11118-11119 | 2 | sram_1118 | - | 3 |
-| 0x1111a-1147b | 866 | sram_111a | - | 15 |
-| 0x1147c-1147d | 2 | sram_147c | - | 2 |
-| 0x1147e | 1 | sram_147e | - | 1 |
 | 0x1147f-11480 | 2 | sram_147f | - | 3 |
 | 0x11481-11488 | 8 | sram_1481 | - | 6 |
 | 0x11489-1148a | 2 | sram_1489 | - | 1 |
@@ -256,76 +250,56 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x11931-11932 | 2 | sram_1931 | - | 2 |
 | 0x11933-11934 | 2 | sram_1933 | - | 2 |
 | 0x11935-11936 | 2 | sram_1935 | - | 1 |
-| 0x16000 | 1 | sram_6000 | - | 1 |
-| 0x16001-16003 | 3 | sram_6001 | - | 1 |
-| 0x16004-16005 | 2 | sram_6004 | - | 2 |
-| 0x16006-16007 | 2 | sram_6006 | - | 2 |
-| 0x16008-16009 | 2 | sram_6008 | - | 2 |
-| 0x1600a-1600b | 2 | sram_600a | - | 2 |
-| 0x1600c-1600d | 2 | sram_600c | - | 2 |
-| 0x1600e-1600f | 2 | sram_600e | - | 2 |
-| 0x16010-16011 | 2 | sram_6010 | - | 2 |
-| 0x16012-16013 | 2 | sram_6012 | - | 2 |
-| 0x16014-16015 | 2 | sram_6014 | - | 2 |
-| 0x16016-16017 | 2 | sram_6016 | - | 2 |
-| 0x16018-16019 | 2 | sram_6018 | - | 2 |
-| 0x1601a-1601b | 2 | sram_601a | - | 2 |
-| 0x1601c-1601d | 2 | sram_601c | - | 2 |
-| 0x1601e-1601f | 2 | sram_601e | - | 2 |
-| 0x16020-16021 | 2 | sram_6020 | - | 2 |
-| 0x16022-16023 | 2 | sram_6022 | - | 2 |
-| 0x16024-16025 | 2 | sram_6024 | - | 2 |
-| 0x16026-16027 | 2 | sram_6026 | - | 2 |
-| 0x16028-16029 | 2 | sram_6028 | - | 2 |
-| 0x1602a-1602b | 2 | sram_602a | - | 2 |
-| 0x1602c-1602d | 2 | sram_602c | - | 2 |
-| 0x1602e-1602f | 2 | sram_602e | - | 2 |
-| 0x16030-16031 | 2 | sram_6030 | - | 2 |
-| 0x16032-16033 | 2 | sram_6032 | - | 2 |
-| 0x16034-16035 | 2 | sram_6034 | - | 2 |
-| 0x16036-16037 | 2 | sram_6036 | - | 2 |
-| 0x16038-16039 | 2 | sram_6038 | - | 2 |
-| 0x1603a-1603b | 2 | sram_603a | - | 2 |
-| 0x1603c-1603d | 2 | sram_603c | - | 2 |
-| 0x1603e-1603f | 2 | sram_603e | - | 2 |
-| 0x16040-1645f | 1056 | sram_6040 | - | 1 |
-| 0x16460 | 1 | sram_6460 | - | 1 |
-| 0x16800 | 1 | sram_6800 | - | 1 |
-| 0x16801-16803 | 3 | sram_6801 | - | 1 |
-| 0x16804-16805 | 2 | sram_6804 | - | 2 |
-| 0x16806-16807 | 2 | sram_6806 | - | 2 |
-| 0x16808-16809 | 2 | sram_6808 | - | 2 |
-| 0x1680a-1680b | 2 | sram_680a | - | 2 |
-| 0x1680c-1680d | 2 | sram_680c | - | 2 |
-| 0x1680e-1680f | 2 | sram_680e | - | 2 |
-| 0x16810-16811 | 2 | sram_6810 | - | 2 |
-| 0x16812-16813 | 2 | sram_6812 | - | 2 |
-| 0x16814-16815 | 2 | sram_6814 | - | 2 |
-| 0x16816-16817 | 2 | sram_6816 | - | 2 |
-| 0x16818-16819 | 2 | sram_6818 | - | 2 |
-| 0x1681a-1681b | 2 | sram_681a | - | 2 |
-| 0x1681c-1681d | 2 | sram_681c | - | 2 |
-| 0x1681e-1681f | 2 | sram_681e | - | 2 |
-| 0x16820-16821 | 2 | sram_6820 | - | 2 |
-| 0x16822-16823 | 2 | sram_6822 | - | 2 |
-| 0x16824-16825 | 2 | sram_6824 | - | 2 |
-| 0x16826-16827 | 2 | sram_6826 | - | 2 |
-| 0x16828-16829 | 2 | sram_6828 | - | 2 |
-| 0x1682a-1682b | 2 | sram_682a | - | 2 |
-| 0x1682c-1682d | 2 | sram_682c | - | 2 |
-| 0x1682e-1682f | 2 | sram_682e | - | 2 |
-| 0x16830-16831 | 2 | sram_6830 | - | 2 |
-| 0x16832-16833 | 2 | sram_6832 | - | 2 |
-| 0x16834-16835 | 2 | sram_6834 | - | 2 |
-| 0x16836-16837 | 2 | sram_6836 | - | 2 |
-| 0x16838-16839 | 2 | sram_6838 | - | 2 |
-| 0x1683a-1683b | 2 | sram_683a | - | 2 |
-| 0x1683c-1683d | 2 | sram_683c | - | 2 |
-| 0x1683e-1683f | 2 | sram_683e | - | 2 |
-| 0x16840-16c5f | 1056 | sram_6840 | - | 1 |
-| 0x16c60 | 1 | sram_6c60 | - | 0 |
+| 0x16000-16001 | 2 | save_kind | code 4000:2900/28f1/2909 store 1/4/5 before the shared copy; diff: 1 in every natural save (test saves) | 4000:2934 |
+| 0x16002-16003 | 2 | resume_scene | code 4000:28f7 (copy of live 14a7); diff: 0 in all saves | 4000:2934 |
+| 0x16004-16005 | 2 | clock_flags | code 4000:33cf-344a, 4000:3916-396e; diff: 0 in all saves | 4000:2934 |
+| 0x16006-16007 | 2 | clock_speed | code 4000:2951 (default), 4000:da7d (from table by menu index 1661), 4000:33db (use); diff: 0x38 in all saves | 4000:2934 |
+| 0x16008-16009 | 2 | clock_subtick | code 4000:33d8-33e7; diff: varies (0x49, 0x10, 0x17, 0x0b, 0x36, 0x20) | 4000:2934 |
+| 0x1600a-1600b | 2 | clock_ticks | code 4000:33ec, 4000:3468; diff: 5, 8, 0x993, 0x9b7, 0xa86, 0xc18 | 4000:2934 |
+| 0x1600c-1600d | 2 | clock_seconds | code 4000:33f0-33fc; diff | 4000:2934 |
+| 0x1600e-1600f | 2 | clock_minutes | code 4000:3407-3413, display 4000:3453; diff: 0x2c=44 in the a test save save made at 09:44 , 0x33=51 in the a test save save made at 09:51 | 4000:2934 |
+| 0x16010-16011 | 2 | clock_hours | code 4000:341e-342a, display 4000:345c, range check 4000:38f7; diff: 9 in all saves (09:xx on screen) | 4000:2934 |
+| 0x16012-16013 | 2 | clock_day | code 4000:3430 (increment), 4000:3972 (event table index); diff: 1 in all saves | 4000:2934 |
+| 0x16014-16015 | 2 | unknown_14 | code 4000:296c; diff: constant | 4000:2934 |
+| 0x16016-16017 | 2 | unknown_16 | code 4000:2971; diff: constant | 4000:2934 |
+| 0x16018-1601f | 8 | unknown_18 | code 4000:2976-2985; diff: constant | 4000:2934 |
+| 0x16020-16021 | 2 | unknown_20 | code 4000:47c4 4000:484f 4000:ee55; diff: 0 in all saves | 4000:2934 |
+| 0x16022-16023 | 2 | growth_stage | code reads at 4000:35f0/36a1/36db/3b5a/47f0 used as table index; diff: 0 in all saves | 4000:2934 |
+| 0x16024-16025 | 2 | condition_flags | code 4000:3723 3771 359d 36cf 3871 4297; diff: 0 in all saves | 4000:2934 |
+| 0x16026-16027 | 2 | selected_item | code 4000:4748 then 10ae(si) at 4000:4781/478b; diff: 0 | 4000:2934 |
+| 0x16028-16029 | 2 | modifier_flags | code 4000:34a5-3514, 4000:36e6; written 4000:3332 33c6; diff: 0 | 4000:2934 |
+| 0x1602a-1602b | 2 | meter_d | code 4000:3705 (hourly), 4000:384c (+0x200); diff: 0, 0x200, 0x400, 0x18, 0 across saves | 4000:2934 |
+| 0x1602c-1602d | 2 | counter_2c | code 4000:373f 4000:38f3 4000:3878; diff: 0 | 4000:2934 |
+| 0x1602e-1602f | 2 | random_2e | code 4000:378f 4000:387b; diff: 0 | 4000:2934 |
+| 0x16030-16031 | 2 | action_count | code; diff: 0, 1, 2, 2, 2, 2 | 4000:2934 |
+| 0x16032-16033 | 2 | minute_count_180 | code 4000:3719-372b; diff: 0x28, 0x29, 0x2c, 0x33 (followed the clock minutes in these saves) | 4000:2934 |
+| 0x16034-16035 | 2 | minutes_meter_d_empty | code 4000:368b-368f, 4000:36d5; diff: 0, 0, 0, 0, 0, 3, 0xa | 4000:2934 |
+| 0x16036-16037 | 2 | stat_1 | code 4000:387f-38a3; diff: 0 | 4000:2934 |
+| 0x16038-16039 | 2 | stat_2 | code 4000:38a6-38c6; diff: 0 | 4000:2934 |
+| 0x1603a-1603b | 2 | stat_3 | code 4000:38c9-38e9; diff: 0 | 4000:2934 |
+| 0x1603c-1603d | 2 | meter_a | code 4000:34c6-34ff; diff: 0x3200 x3, 0x2eb8, 0x2ea3, 0x2e64, 0x2dd1 | 4000:2934 |
+| 0x1603e-1603f | 2 | meter_b | code 4000:3502-353d; diff: same values as meter_a | 4000:2934 |
+| 0x16040-16041 | 2 | meter_c | code 4000:34a2-34c3, 3816, 3854; diff: 0, 0, 0, 0x690, 0x6ba, 0x738, 0x85e | 4000:2934 |
+| 0x16042-16043 | 2 | mode_a | code 4000:29c7, 4000:34c6; diff: 2 | 4000:2934 |
+| 0x16044-16045 | 2 | mode_b | code 4000:29cc, 4000:3502; diff: 2 | 4000:2934 |
+| 0x16046-1604b | 6 | hourly_totals | code 4000:3549-355e; diff: 0 (no full hour passed after 9:00 in these saves) | 4000:2934 |
+| 0x1604c-1604f | 4 | unknown_4c | code 4000:29da/29df; diff: 0 | 4000:2934 |
+| 0x16050-16057 | 8 | flags_50 | code 4000:7cc1 7cd5 7d10; diff: 0 | 4000:2934 |
+| 0x16058-1608f | 56 | entry_states | code 4000:3301-3342, 7f98-8020; diff: 0 | 4000:2934 |
+| 0x16090-160bf | 48 | item_table | code 4000:2a4c, 4000:4781-478b, 7da5-7e3f; diff: byte0 0x84, rest 0 | 4000:2934 |
+| 0x160c0-160cb | 12 | list_c0 | code; diff: 0 | 4000:2934 |
+| 0x160cc-160cd | 2 | event_flags_cc | code 4000:7c37 7c4e 7c65, 331e/3358; diff: 0 | 4000:2934 |
+| 0x160ce-160cf | 2 | growth_type | code 4000:2a61, 4000:387f, 7d2d/7d4a; diff: 3 | 4000:2934 |
+| 0x160d0-160d3 | 4 | pair_d0 | code 4000:3310/3316, 4000:7f86; diff: 0xFF, 0 | 4000:2934 |
+| 0x160d4-160d7 | 4 | seen_flags | code; diff: 0 | 4000:2934 |
+| 0x160d8-160d9 | 2 | unknown_d8 | code; diff: 0 | 4000:2934 |
+| 0x160da-160db | 2 | ending_counter | code 4000:ee37-ee60, 8117; diff: 0 | 4000:2934 |
+| 0x160dc-160dd | 2 | run_count | code 4000:2d93 2dae 2c26; diff: 1 | 4000:2934 |
+| 0x160de-1645d | 896 | records | code 4000:2871-288a, 4000:29e8-2a28 (clear); diff: all zero in every save | 4000:2934 |
+| 0x1645e-1645f | 2 | save_counter | code 4000:2918-291c; source incremented at 4000:0276; diff: 0x21b6 < 0x23d8 < ... < 0x4166 | 4000:2934 |
+| 0x16460 | 1 | check | recomputed on both copies of 6 natural saves (test saves) and test saves; code 4000:2a8c, compared at 4000:2855/2861 and 4000:28ca/28d6 | 4000:2934 |
 
-## Game code that changes saved values (151)
+## Game code that changes saved values (167)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -480,3 +454,19 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | f000:0a33 | writes_6_vars_sram_0e0e_etc *(guessed)* | sram_0e0e, sram_0e0f, sram_0e11, sram_0e13, sram_0e15, sram_0e17 |
 | f000:0a84 | load_sram_0e0f_etc_from_rom *(guessed)* | sram_0e0f, sram_0e11, sram_0e13, sram_0e15, sram_0e17 |
 | f000:0ab0 | set_sram_0e0e_etc_const *(guessed)* | sram_0e0e, sram_0e0f, sram_0e11, sram_0e13, sram_0e15 |
+| 4000:2900 | save_normal | save_kind=1 then shared copy 4000:2918 |
+| 4000:28f1 | save_scene | save_kind=4,  resume_scene=SRAM 14a7,  then 4000:2918 |
+| 4000:2909 | save_reset | save_kind=5,  re-init header fields (4000:294c),  then 4000:2918 |
+| 4000:2918 | save_commit | SRAM 147c(+0x45e)=SS:042a; check byte (4000:2a8c) to +0x460; copy SRAM 101e..147e (0x461 bytes) to 6000 and 6800 |
+| 4000:2a8c | save_check | returns XOR of 0x460 bytes at SI,  XOR 0x04 |
+| 4000:284f | save_probe_title | check copy A then B; if valid copy to live (4000:28c4) and set SRAM 147f=1/2 (Continue offered); else 147f=0 |
+| 4000:28c4 | save_load | copy first valid block (A,  else B) 0x460 bytes to SRAM 101e; if none valid re-init live block (4000:29e5) |
+| 4000:2891 | save_new_game | re-init live block and both saved copies (check byte left invalid,  so the old save is gone) |
+| 4000:294c | block_init_header | new-game defaults for header +0x04..+0x4e |
+| 4000:29e5 | block_init_full | 4000:294c plus clear records/tables,  +0x90=0x84,  growth_type=3,  pair_d0=ff/0 |
+| 4000:33cf | clock_tick | clock_subtick/ticks/seconds/minutes/hours/day,  clock_flags |
+| 4000:34a2 | meters_minute | meter_c,  meter_a,  meter_b; hourly_totals |
+| 4000:3683 | sim_minute | minutes_meter_d_empty,  meter_d,  minute_count_180,  condition_flags,  counter_2c,  random_2e |
+| 4000:387f | stats_gain | stat_1..3 (cap 400),  counter_2c |
+| 4000:44f1 | event_end_autosave | after a scheduled event: 4000:2900 |
+| 4000:459c | save_and_title | save prompt; on YES 4000:2900 then back to title |

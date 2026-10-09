@@ -50,9 +50,26 @@ A hidden menu for copying the whole save memory to or from another console over 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 5 fields are mapped; their meanings are not named yet.
+- SRAM 0x2af0-0x2b7b (140 bytes) <-> RAM 0x1920
+- SRAM 0x2000-0x2a13 (2,580 bytes) <-> RAM 0x1920
+- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
+
+**Checksum:** None. Validity is an ASCII signature "WONDERSWANCONAN3" at 0x63E0, compared at boot with the ROM copy at 2000:43B2, plus a card-status word at 0x2AF0 that must not be FFFF, checked at 2000:0485.
+
+**What the save holds:** 40 fields are mapped, including cast table, cast fields, profile slots, own status, own family name, own given name, own birth day, own birth month, own gender, own fav food, own fav colour, own fav sport, colour hw flag, case files open and more.
+
+**How to save and load:**
+
+- The game saves to the cartridge's battery-backed memory by itself; there is no save slot to pick.
+- Your own profile card (name, birthday, blood type, gender, phone, favourites) is stored when you press とうろく on the card screen; friends' cards are stored the same way.
+- Which case files are open and the best rank for each (A to F) are recorded automatically as you play.
+- Inside a case the progress can be kept as a suspend copy, which is picked up again at the next power-on.
+- To load, switch on and press START at the title: with a save the game goes straight to the menu (シナリオ, コナン手帳, 灰原の部屋), and シナリオ選択 lists your case files (FILE1 ...).
+- With empty memory the game instead starts the first-time setup and asks you to register your card.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Meitantei Conan: Yuugure no Oujo save map](Meitantei-Conan-Yuugure-no-Oujo-Save-map)**
 

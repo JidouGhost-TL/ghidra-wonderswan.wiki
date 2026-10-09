@@ -6,9 +6,9 @@
 
 **Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?** (Japanese: 名探偵コナン 西の名探偵 最大の危機!?) is a WonderSwan game. **Release:** Japan: 27 July 2000. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e5684789e81f9d739010db575022a12a448b5509`).
 
-**What's documented here:** hidden save transfer menu that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** hidden save transfer menu that work on the unmodified game; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -46,6 +46,30 @@ A hidden menu for copying the whole save memory to or from another console over 
 <tr><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png" width="224" alt="The transfer menu 全メモリ送信 / 全メモリ受信, shown instead of the opening"></a><br><sub>The transfer menu 全メモリ送信 / 全メモリ受信, shown instead of the opening</sub></td><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-send-prompt.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-send-prompt.png" width="224" alt="全メモリ送信: 受信側の準備ができたら STARTを押してください (press START when the receiver is ready)"></a><br><sub>全メモリ送信: 受信側の準備ができたら STARTを押してください (press START when the receiver is ready)</sub></td><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-receive-wait.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-receive-wait.png" width="224" alt="全メモリ受信: waiting for the sending console"></a><br><sub>全メモリ受信: waiting for the sending console</sub></td></tr>
 <tr><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-cancel-to-game.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-cancel-to-game.png" width="224" alt="B cancels the wait and the normal opening starts"></a><br><sub>B cancels the wait and the normal opening starts</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2000-0x2b7b (2,940 bytes) <-> RAM 0x02a9
+- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
+
+**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at 0x63E0 plus a profile marker 0xFFFE at 0x2AF0, checked at 2000:032b; no writer computes a sum or XOR.
+
+**What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
+
+**How to save and load:**
+
+- The game saves to the cartridge's battery-backed memory automatically; there is no save menu.
+- On the first start you register a profile (name, birthday, blood type, gender, phone) in the Conan notebook; confirming it with とうろく saves it.
+- Case ranks, story progress, unlocked pictures and friends received by data exchange are saved automatically as you play.
+- An interrupted case is kept as a suspended game and can be resumed later.
+- Everything is loaded when the game is switched on; if no profile is saved, the game starts with the first-run registration again.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? save map](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Save-map)**
 
 ## Controls
 

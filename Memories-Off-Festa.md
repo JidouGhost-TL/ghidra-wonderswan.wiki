@@ -19,11 +19,26 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `f000:286b`; reads not found.
+- SRAM 0x22-0x26 (5 bytes) <-> RAM 0x2b10
+- SRAM 0x82-0x86 (5 bytes) <-> RAM 0x2b10
+- SRAM 0x102-0x169 (104 bytes) <-> RAM 0x2b3a
+- SRAM 0x202-0x269 (104 bytes) <-> RAM 0x2b3a
 
-**What the save holds:** 1 fields are mapped; their meanings are not named yet.
+**Checksum:** Each block has a 2-byte header: an 8-bit sum followed by an 8-bit XOR of the payload, written on save at f000:2855 and checked on load at f000:2874. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 25 fields are mapped, including progress sum, progress xor, story chapter, heroine, progress backup check, progress backup, collection sum, collection xor, last heroine, collection backup check, collection backup, scratch hand check, not used.
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu.
+- Story Mode progress is saved automatically at the start of each story chapter (after you pick a heroine and at each new chapter).
+- Unlocked album pictures, finished heroine stories and the last heroine picked are saved automatically too, and are loaded when the game starts.
+- To load your story: Story Mode, then "つづきから" (Continue). "はじめから" starts a new story.
+- Two copies of each save are kept; if one is damaged the game uses the other.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/memories-off-festa/memories-off-festa.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Memories Off Festa save map](Memories-Off-Festa-Save-map)**
 

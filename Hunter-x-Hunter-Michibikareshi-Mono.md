@@ -214,18 +214,29 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
-The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an EEPROM on the cartridge, the console's built-in EEPROM.
+The game's save code uses an EEPROM on the cartridge.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0x13d (318 bytes) <-> RAM 0x08d0
-- built-in EEPROM 0x60-0x6f (16 bytes) <-> RAM 0x0000
+- cartridge EEPROM 0x0-0x13d (318 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0x13e-0x27b (318 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0x27c-0x3b9 (318 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0x3ba-0x4f7 (318 bytes) <-> RAM 0x0512
 
-No checksum over the save blocks was found.
+**Checksum:** None. A slot counts as valid when byte 0 equals slot+1 and the word at +0x13C is 0x55AA, checked at 4000:8bde; byte 1 holds game progress data, not a check value.
 
-Save code (segment:offset): writes `4000:2295`; reads `4000:1bc6`, `4000:1eb4`, `4000:21ef`.
+Save code (segment:offset): writes `4000:8c39`; reads `4000:8bde`.
 
-**What the save holds:** 40 fields are mapped, including slot marker, game state, mode, menu index, day index, hour, clock, minute, clock051a, time points, hunter points, spider points, jenny points, state051f and more.
+**What the save holds:** 44 fields are mapped, including slot AUTO SAVE, slot FILE I, slot FILE II, slot FILE III, slot marker, game state at save time, month, day, hour, minute, time points left, location, event script position, magic and more.
+
+**How to save and load:**
+
+- The game has four save files: AUTO SAVE and FILE I, II and III, kept on the cartridge.
+- AUTO SAVE is written by itself every time you come back to the city map (and at some story points), so it always holds your latest progress.
+- To save by hand: on the city map press START (the screen says START TO SAVE), choose FILE I, II or III with up/down and press A; an existing file asks before it is overwritten.
+- To load: on the title screen choose つづきから (Continue; the cursor starts there when a file exists), pick a file with up/down, press A and confirm ロードしますか? with A.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-michibikareshi-mono/hunter-x-hunter-michibikareshi-mono.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Hunter × Hunter: Michibikareshi Mono save map](Hunter-x-Hunter-Michibikareshi-Mono-Save-map)**
 

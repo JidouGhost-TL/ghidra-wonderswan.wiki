@@ -19,9 +19,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 71 fields are mapped; their meanings are not named yet.
+- SRAM 0x2120-0x2127 (8 bytes) <-> RAM 0x111c8
+
+**Checksum:** None. The header check at 9545:000e only compares an 8-byte header ("KOEI", a 16-bit value of 4, an 8-bit value of 2, an 8-bit value of 0x10); the loader at 9545:016b copies the slot back with no other check, and no stored value depends on which slot is used.
+
+**What the save holds:** 67 fields are mapped, including work area, slot, magic, maker code, game code, format code, provinces, gold, food, soldiers, land, flood control, people loyalty, population and more.
+
+**How to save and load:**
+
+- Press START on the main command screen, choose セーブ (Save), then pick slot 1, 2 or 3 and press A; the game shows "セーブがおわりました" when done.
+- The same START menu has ロード (Load) to go back to a saved game, and 速度 (Speed), which is also stored in the save.
+- To continue after switching on: go past the title screen (1 PLAY or 2 PLAY); the game lists the three slots with each used slot's in-game year and month (dashes = empty slot).
+- Saves are kept on the cartridge's battery-backed memory; there are three independent slots and no automatic save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-for-wonderswan/sangokushi-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Sangokushi for WonderSwan save map](Sangokushi-for-WonderSwan-Save-map)**
 

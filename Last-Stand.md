@@ -6,9 +6,9 @@
 
 **Last Stand** (Japanese: LAST STAND ラストスタンド) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Soft Machine and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`).
 
-**What's documented here:** developer settings menu (デバッグ設定), sound test (サウンドテスト) that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** developer settings menu (デバッグ設定), sound test (サウンドテスト) that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -67,6 +67,32 @@ The サウンドテスト item of the developer settings menu lists the game's m
 <tr><td valign="top"><a href="images/last-stand/debug/ls-sound-test-4.png"><img src="images/last-stand/debug/ls-sound-test-4.png" width="224" alt="サウンドテスト4: numbered entries 201-206"></a><br><sub>サウンドテスト4: numbered entries 201-206</sub></td><td valign="top"><a href="images/last-stand/debug/ls-sound-test-5.png"><img src="images/last-stand/debug/ls-sound-test-5.png" width="224" alt="サウンドテスト5: numbered entries 207-209"></a><br><sub>サウンドテスト5: numbered entries 207-209</sub></td><td valign="top"><a href="images/last-stand/debug/ls-se-test-1.png"><img src="images/last-stand/debug/ls-se-test-1.png" width="224" alt="The first sound-effect page (+0 to +4)"></a><br><sub>The first sound-effect page (+0 to +4)</sub></td></tr>
 <tr><td valign="top"><a href="images/last-stand/debug/ls-se-test-2.png"><img src="images/last-stand/debug/ls-se-test-2.png" width="224" alt="The next sound-effect page (+5 to +9)"></a><br><sub>The next sound-effect page (+5 to +9)</sub></td></tr>
 </table>
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2040-0x2cbf (3,200 bytes) <-> RAM 0x10980
+- SRAM 0x2cc0-0x2eff (576 bytes) <-> RAM 0x11680
+- SRAM 0x2f00-0x2f7f (128 bytes) <-> RAM 0x118c0
+- SRAM 0x2f80-0x2f87 (8 bytes) <-> RAM 0x10130
+
+**Checksum:** It is the 16-bit word sum of slot bytes 0x000-0xffd (which includes a random salt word at 0xffc) plus 0x579d, stored at 0xffe. It is written at 2000:fe3f and checked at power-on at 2000:fe6a, which wipes any file that fails. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 31 fields are mapped, including work area, slot n, year, month, player name, home kingdom, ally table, rec name, play hours, play minutes, play frames, save count, check salt, checksum and more.
+
+**How to save and load:**
+
+- Last Stand saves to battery memory in the cartridge; it has four save files.
+- To save, open the castle command menu during a month (the screen with 教育, 探索, 情報, 来月, 進軍, 保存), choose 保存 (Save) and pick a file.
+- The file list shows the ruler's name, the year and month, the kingdom, the play time and how many times the file was saved.
+- To load, choose 続きから (Continue) on the title screen and pick a file; play resumes at the start of the saved month.
+- If a file is damaged the game clears it at power-on and it then shows as Empty.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-stand/last-stand.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Last Stand save map](Last-Stand-Save-map)**
 
 ## Technical notes
 

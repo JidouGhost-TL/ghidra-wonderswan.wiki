@@ -6,17 +6,34 @@
 
 **Kiss yori...: Seaside Serenade** (Japanese: KISSより… 〜Seaside Serenade〜) is a WonderSwan game. **Release:** Japan: 2 December 1999. It was probably developed and published by KID. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `9ef89b6fe68c5a06d34344e8c783ec24114ad959`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kiss-yori-seaside-serenade/opening/f000032.png"><img src="images/kiss-yori-seaside-serenade/opening/f000032.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000302.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000302.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000404.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000404.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000666.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000666.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000924.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000924.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f001096.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f001096.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Kiss-yori-Seaside-Serenade-Screenshots).
+
+## Save data
+
+
+**Checksum:** Each 0x300-byte file has a 16-bit sum of its 384 little-endian words, stored at 1012+2*file (files 1-4, then AUTO at 101a); there are also two 8-bit byte sums, one over 1f20-1f3f stored at 101c and one over 1f40-1f63 stored at 101d. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 46 fields are mapped, including signature, slot-used bits, file checksum, AUTO file checksum, profile checksum, shared settings checksum, last file saved, file, AUTO file, file: copy of player profile, file: day number, file: player name, profile: player name.
+
+**How to save and load:**
+
+- Kiss yori... Seaside Serenade keeps its saves in the cartridge's battery-backed memory: four save files plus one AUTO file.
+- To save, open システム on the home menu and choose セーブ, pick file 1-4 and answer はい; the game answers セーブしたよ.
+- The AUTO file is written by the game itself at the start of each new day.
+- The file list shows the player's name, the date and time of day (for example 7/22 朝) and the place.
+- To load, choose CONTINUE on the title screen (it only appears when a save exists) and pick a file. The システム menu also has a ロード entry.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kiss-yori-seaside-serenade/kiss-yori-seaside-serenade.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Kiss yori...: Seaside Serenade save map](Kiss-yori-Seaside-Serenade-Save-map)**
 
 ## Controls
 

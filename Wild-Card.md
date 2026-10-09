@@ -6,17 +6,55 @@
 
 **Wild Card** (Japanese: ワイルドカード) is a WonderSwan Color game. **Release:** Japan: 29 March 2001. It was probably developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ea878a485a20abd5251065fd66e82d9d8b8a669d`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/wild-card/opening/f000104.png"><img src="images/wild-card/opening/f000104.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/opening/f000222.png"><img src="images/wild-card/opening/f000222.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/opening/f000274.png"><img src="images/wild-card/opening/f000274.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f000720.png"><img src="images/wild-card/title-menus/f000720.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f001308.png"><img src="images/wild-card/title-menus/f001308.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f003422.png"><img src="images/wild-card/title-menus/f003422.png" width="224" alt="Wild Card screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Wild-Card-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x2a60-0x2c5f (512 bytes) <-> RAM 0x0600
+- SRAM 0x2c60-0x2c73 (20 bytes) <-> RAM 0x0980
+- SRAM 0x2c74-0x2d73 (256 bytes) <-> RAM 0x0800
+- SRAM 0x2d74-0x2df3 (128 bytes) <-> RAM 0x0a00
+- SRAM 0x2df4-0x31f3 (1,024 bytes) <-> RAM 0xc000
+- SRAM 0x31f4-0x32f3 (256 bytes) <-> RAM 0xc400
+- SRAM 0x32f4-0x33f3 (256 bytes) <-> RAM 0xc500
+- SRAM 0x33f4-0x35f3 (512 bytes) <-> RAM 0xc600
+- SRAM 0x35f4-0x37f3 (512 bytes) <-> RAM 0xca00
+- SRAM 0x37f4-0x3a73 (640 bytes) <-> RAM 0xce00
+- SRAM 0x3a74-0x4473 (2,560 bytes) <-> RAM 0xd300
+- SRAM 0x4474-0x44f3 (128 bytes) <-> RAM 0xe700
+- SRAM 0x44f4-0x44fd (10 bytes) <-> RAM 0xe780
+- SRAM 0x44fe-0x4507 (10 bytes) <-> RAM 0xe78a
+- SRAM 0x4508-0x7907 (13,312 bytes) <-> RAM 0x4600
+- SRAM 0x7908-0x7d07 (1,024 bytes) <-> RAM 0xea00
+- SRAM 0x7d08-0x7f07 (512 bytes) <-> RAM 0xfc00
+- SRAM 0x20-0x21 (2 bytes) <-> RAM 0x06de
+
+**Checksum:** A "CS" marker (0x5343) is followed by a 48-bit sum of little-endian words, stored as three words (low, carry, and carry-of-carry): for a file this covers 0x6F8 words from the file base and is stored at base+0xDF8, and for the suspend block it covers 0x2A78 words from 0x2A50 and is stored at 0x7F48. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 50 fields are mapped, including signature, last file, build date, file1 tag, file1 album flags, file1 play time, file1 check magic, file1 checksum, file, suspend tag, suspend check magic, suspend checksum, album tag, album flags and more.
+
+**How to save and load:**
+
+- The game has three save files on the cartridge. When the game offers to save (the first time right after the opening), pick a file 1-3 and answer はい; each file shows the scenario, level, deck size, place, goal and play time.
+- To load a file: at the title choose Load Game and pick the file.
+- Opening the Y menu during play also takes a quick snapshot of the exact moment (even mid-battle). Choosing 中断 (Suspend) in that menu returns to the title and keeps the snapshot; choosing Resume discards it.
+- To go back to a suspended game: at the title choose Continue (it appears only while a snapshot exists).
+- The Album on the title screen keeps what you have seen across all files.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wild-card/wild-card.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Wild Card save map](Wild-Card-Save-map)**
 
 ## Controls
 

@@ -57,9 +57,19 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 ## Save data
 
 
-No checksum over the save blocks was found.
+**Checksum:** It is an 8-bit XOR of bytes 0x000-0x45F, then XORed again with 0x04, stored at +0x460 by code at 4000:2a8c. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 316 fields are mapped; their meanings are not named yet.
+**What the save holds:** 52 fields are mapped, including work area, clock flags, clock subtick, clock ticks, clock seconds, clock minutes, clock hours, clock day, minute count, minutes meter d empty, hourly totals, check, backup copy.
+
+**How to save and load:**
+
+- The game saves to the cartridge on its own after scheduled events during the day, so progress is kept as you play.
+- To save and stop: pick the save option at the facility screen; it warns that saving returns you to the title screen, answer YES.
+- To load: at the title screen press START; if a save exists the menu shows 続きから (Continue) with the cursor on it. Press A to resume at the facility screen.
+- Choosing はじめから (New Game) erases the existing save.
+- The cartridge keeps two identical copies of the save; if one is damaged the other is used.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/neon-genesis-evangelion-shito-ikusei/neon-genesis-evangelion-shito-ikusei.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Neon Genesis Evangelion: Shito Ikusei save map](Neon-Genesis-Evangelion-Shito-Ikusei-Save-map)**
 

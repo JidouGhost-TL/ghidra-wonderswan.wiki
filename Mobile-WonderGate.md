@@ -6,9 +6,9 @@
 
 **Mobile WonderGate** (Japanese: モバイルワンダーゲート) is a WonderSwan game. **Release:** Japan: 14 July 2000. It was published by SCC?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (512 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`).
 
-**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -21,6 +21,25 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
 
 - **Leftover buffer error message**: The text "DEBUG:BuffError" is still in the cartridge, next to the code that retries network data transfers, but nothing in the game points to it. It was most likely a developer error message that is no longer shown. (partly left in the code; no way in)
+
+## Save data
+
+
+**Checksum:** It is a weighted 16-bit sum (word value times offset, over the words at 0x10-0xffee) of backup bank 6, stored at 0x6fff0; the normal refresh routine at fe01:1c40 then overwrites that stored word with 0, so the power-on check always fails, and the game keeps bank 0 and refreshes the backup. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 42 fields are mapped, including live data bank, version stamp, image display, image display hi, text encoding, landscape screen size, image size, home page, dial number, server name, settings undo copy, boot vars, boot cleared, live checksum and more.
+
+**How to save and load:**
+
+- There is no save command: the settings are kept in the cartridge's battery-backed memory as soon as you change them.
+- To change settings: in BROWSER press START for the toolbar, move right to the spanner icon (設定) and press A; change options with the D-pad, then press START and choose ○ (決定) to confirm, or cancel to undo the changes.
+- Confirming also refreshes a backup copy of the cartridge memory; the game checks this copy every time it is switched on.
+- Nothing needs to be loaded: switching on returns to the main menu with your settings in place.
+- If the cartridge memory does not carry the program's version text, everything is wiped and the factory settings are restored.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (524,288 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-wondergate/mobile-wondergate.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Mobile WonderGate save map](Mobile-WonderGate-Save-map)**
 
 ## Online features
 

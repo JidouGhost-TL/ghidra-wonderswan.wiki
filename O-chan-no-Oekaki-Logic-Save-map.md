@@ -1,0 +1,62 @@
+# O-chan no Oekaki Logic: save map
+
+Part of [O-chan no Oekaki Logic](O-chan-no-Oekaki-Logic#save-data); all games: [Home](Home), [Save data](Save-Data).
+
+Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+
+## Save layout (24 fields, 11 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge EEPROM | 0x000 | 12 | magic | Format marker text OEKAKI, stored two letters per word in the words at 0x000 (OE), 0x004 (KA) and 0x008 (KI). The save routine erases it first and writes it back last, so an interrupted save leaves the data marked invalid; at load the data is used only when it matches | ascii (2 chars per word, 4-byte stride) | confirmed |
+| cartridge EEPROM | 0x002 | 2 | unused odd words | Every second 16-bit word of the chip (bytes 2-3 of each 4-byte group, e.g. 0x002, 0x006, 0x00a ...) is never written: the game passes even word numbers to the chip, so all its data sits at 4-byte steps. Applies to the whole chip | zero | confirmed |
+| cartridge EEPROM | 0x00c | 2 | save exists flags | Bit 0: a save from the logic-puzzle side exists (enables the Continue option on that menu). Bit 8: a save from story mode exists (enables Continue on the story side). Other bits unused | bitflags u16le | confirmed |
+| cartridge EEPROM | 0x010 | 2 | option a (bits 0-2) | Settings value 0-7 kept from the options menu (one value, 6, switches off a sound-related call; exact meaning not established) | bits 0-2 of u16le | guessed |
+| cartridge EEPROM | 0x010 | 2 | option b (bits 3-4) | Settings value 0-3 kept from the options menu (value 2 disables a play-screen effect; exact meaning not established) | bits 3-4 of u16le | guessed |
+| cartridge EEPROM | 0x010 | 2 | option c (bit 5) | Settings on/off value kept from the options menu (meaning not established) | bit 5 of u16le | guessed |
+| cartridge EEPROM | 0x010 | 2 | resume logic (bit 6) | An unfinished logic puzzle is stored (enables Resume in the puzzle list). Cleared when that puzzle is played to the end | bit 6 of u16le | confirmed |
+| cartridge EEPROM | 0x010 | 2 | resume story (bit 7) | An unfinished story-mode puzzle is stored | bit 7 of u16le | likely |
+| cartridge EEPROM | 0x010 | 2 | story setting (bits 8-11) | Story-mode value 1-8 (selects one of eight graphics sets; starts at 1); only updated when saving in story mode | bits 8-11 of u16le | guessed |
+| cartridge EEPROM | 0x010 | 2 | unused (bits 12-15) | Kept from earlier save, never set by the game | bits | likely |
+| cartridge EEPROM | 0x014 | 96 | cleared puzzles | One bit per puzzle: set when the puzzle has been solved. 24 words at 4-byte steps (0x014, 0x018 ... 0x070); bit n of word k = puzzle 16k+n. Puzzle numbering: 0-88 first logic category (shown as 初級, 89 puzzles), 89-178 second (90), 179-248 third (70), 249-299 fourth (51), 300-371 story mode | bitflags u16le, 4-byte stride | confirmed |
+| cartridge EEPROM | 0x074 | 20 | unused 074 | Never written (words 0x074-0x084) | zero | confirmed |
+| cartridge EEPROM | 0x088 | 2 | resume logic puzzle | Unfinished logic puzzle: low byte = category (0-3), high byte = puzzle number in that category, from 0. Written only when saving with an unfinished logic puzzle; left as is otherwise | u8 + u8 | confirmed |
+| cartridge EEPROM | 0x08c | 2 | resume logic time | Elapsed time on the unfinished logic puzzle, minutes:seconds | BCD mm:ss u16le | confirmed |
+| cartridge EEPROM | 0x090 | 212 | resume logic grid | Marks on the unfinished logic puzzle grid: 2 bits per square, row by row, 25 squares per row, 15 rows (smaller puzzles use the top-left corner); 8 squares per word, 53 words at 4-byte steps (0x090-0x160). Value 3 = filled square; the other values are the cross/dot marks (which is which not established). Words 47-52 hold leftover data, not grid | 2-bit fields in u16le, 4-byte stride | confirmed |
+| cartridge EEPROM | 0x164 | 2 | resume story puzzle | Unfinished story puzzle: low byte = mode (4 = story), high byte = story puzzle number | u8 + u8 | likely |
+| cartridge EEPROM | 0x168 | 2 | resume story time | Time left on the unfinished story puzzle (story puzzles count down from 30:00) | BCD mm:ss u16le | likely |
+| cartridge EEPROM | 0x16c | 212 | resume story grid | Marks on the unfinished story puzzle grid, same packing as 0x090 (53 words at 4-byte steps, 0x16c-0x23c) | 2-bit fields in u16le, 4-byte stride | likely |
+| cartridge EEPROM | 0x240 | 1200 | best times | Best clear time per logic puzzle, 300 words at 4-byte steps (0x240-0x6ec), same puzzle numbering as cleared_puzzles 0-299. 0xFFFF = no time yet (shown as --:--). A new time is kept only when it is lower | BCD mm:ss u16le, 4-byte stride | confirmed |
+| cartridge EEPROM | 0x6f0 | 2 | story value 1 | Story-mode progress value (cleared on new story game; meaning not established). Written only when saving in story mode | u16le | guessed |
+| cartridge EEPROM | 0x6f4 | 2 | story value 2 | Story-mode progress value (meaning not established). Written only when saving in story mode | u16le | guessed |
+| cartridge EEPROM | 0x6f8 | 2 | story value 3 | Story-mode progress value (meaning not established). Written only when saving in story mode | u16le | guessed |
+| cartridge EEPROM | 0x6fc | 2 | story play minutes | Story-mode play time counter: goes up by one about every minute of story play | u16le | likely |
+| cartridge EEPROM | 0x700 | 256 | unused 700 | Never written | zero | confirmed |
+
+## Saved fields (0)
+
+| RAM | Size | Name | Meaning | Written by (routines) |
+|---|---|---|---|---|
+
+## Game code that changes saved values (16)
+
+| Address | Name | Updates |
+|---|---|---|
+| 8000:3f3d | eeprom_write_enable | chip (EWEN command) |
+| 8000:3f9a | eeprom_read_word | dx |
+| 8000:4040 | eeprom_write_word | chip word bx |
+| 8000:3ece | ieeprom_read_word | dx |
+| 8000:61ea | save_game | chip 0x000-0x6fc |
+| 8000:6174 | save_commit_marker | chip 0x000-0x008 (OEKAKI),  0x00c flags |
+| 8000:6596 | load_game | 0459,  05cd,  0129,  012c,  012d,  014f,  00ea,  0133,  0137,  0135,  013d,  0151,  0153,  0155,  0141,  08b5 |
+| 8000:990b | check_save_marker | ax (0 = valid),  dx = chip 0x00c flags |
+| 8000:6888 | has_logic_resume | ax (0 = Resume available) |
+| 8000:67b4 | match_resume_slot | 00ea bits 8/9 |
+| 8000:682a | drop_resume_bit | chip 0x010 bits 6/7 |
+| 8000:50d0 | mark_puzzle_cleared | 0459[base+0137] |
+| 8000:5112 | update_best_time | 05cd[base+0137] |
+| 8000:589a | clock_tick | 013d,  013b,  013f,  0141 |
+| 8000:4110 | puzzle_start | 013d (0 or 0x3000),  00ea |
+| 8000:96a9 | new_game_reset | 0459,  05cd (FF),  0151,  0153,  0155,  0141 |

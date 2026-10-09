@@ -193,9 +193,23 @@ The TIME row of the developer menu changes the game's stored time value right on
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 15 fields are mapped; their meanings are not named yet.
+- SRAM 0x6010-0x6155 (326 bytes) <-> RAM 0x0100
+
+**Checksum:** It is a 16-bit sum of SRAM bytes 0x6000-0x6155 (0x156 bytes, including the magic), stored little-endian at 0x6156, written at 4000:0348 and checked at 4000:02fe-0315. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 56 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu.
+- It saves at fixed points while you play (for example when you enter a room and when the day ends) and when the in-game clock runs out at the end of the day.
+- To load, choose つづきから (Continue) on the title screen; the game resumes where it last saved.
+- If the day had ended, continuing starts a new day with the clock back at 8:00.
+- Some unlock flags are kept in a separate area and survive starting a new game.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-partner/digital-partner.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Digital Partner save map](Digital-Partner-Save-map)**
 

@@ -54,7 +54,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x1415d-1415f | 3 | save_a_settings | copy of match setup 1004:198b-198d | 8000:81cf |
 | 0x14166-14169 | 4 | save_a_rng_seed | code 8000:81fe from 0000:00ea | 8000:81cf |
 | 0x1416a-14288 | 287 | save_a_match_body | copy of 1004:1998-1ab6 | 8000:81cf |
-| 0x143ea | 1 | save_a_checksum | recomputed s25,s92,s100,s120 | 8000:81cf |
+| 0x143ea | 1 | save_a_checksum | recomputed test saves | 8000:81cf |
 | 0x14289-143e8 | 352 | save_b_hanaawase | copy of 1004:2408 + signature + seed | 8000:822d |
 | 0x143eb | 1 | save_b_checksum | code 8000:8284 | 8000:822d |
 

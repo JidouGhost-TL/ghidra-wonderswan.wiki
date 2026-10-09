@@ -4,10 +4,73 @@ Part of [Digimon Adventure (Campaign Limited Version)](Digimon-Adventure-Campaig
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Saved fields (450)
+## Save layout (52 fields, 13 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge SRAM | 0000 | 0x5fd7 | game work memory | Live game memory: the game runs out of the save chip, so everything below 5FD7 changes all the time; it is rebuilt at power-on and is not the save | - | confirmed |
+| cartridge SRAM | 5fd7 | 0x29 | work area below save | Not save data: written at every power-on even with blank memory and never read back first (most likely the top of the game stack) | - | likely |
+| cartridge SRAM | 6000 | 0x1 | copy 1 start marker | Start marker of the first save copy, always 02; a copy without it counts as empty | u8 const 0x02 | confirmed |
+| cartridge SRAM | 6001 | 0x2 | copy 1 length | Length of the saved data block that follows, always 0B1F (2847 bytes) | u16le | confirmed |
+| cartridge SRAM | 6003 | 0x10 | game tag | Fixed tag text "ﾓﾝﾓﾝﾃﾞｼﾞﾓﾝ V002" (half-width katakana and ASCII) copied from the game ROM; a copy whose tag does not match is not loaded | half-width katakana/ascii | confirmed |
+| cartridge SRAM | 6013 | 0x1 | resume mode | Where Continue resumes: 0 = on the field map (normal save from the menu); 1 = inside a card-battle chapter (restarts the chapter from chapter/stage numbers below); 2 is written by a second save path | u8 | likely |
+| cartridge SRAM | 6014 | 0x4 | unknown 0a4c | Unknown 4-byte value (zero in both natural saves; cleared at new game) | u32le? | guessed |
+| cartridge SRAM | 6018 | 0x4 | battle counter | Counter that grows by 1 or 3 in card battles and is capped at 10000 (12 in the natural save); a story event resets it to 0 | u32le | likely |
+| cartridge SRAM | 601c | 0x870 | Digimon list | 30 Digimon records of 72 bytes each (only the first is used in the natural save); bytes per record below, shown for record 1 | 30 x 72-byte records | confirmed |
+| cartridge SRAM | 601c | 0x1 | record: in use | 1 = this record holds a Digimon, 0 = empty | u8 | confirmed |
+| cartridge SRAM | 601d | 0x1 | record: species | Species number of the Digimon (2 in the natural save) | u8 | confirmed |
+| cartridge SRAM | 601e | 0x10 | record: bytes 02-11 | 16-byte block copied from a table in the game ROM when a story event gives a Digimon (likely its base data and name); byte 02 is FF in empty records | u8[16] | likely |
+| cartridge SRAM | 602e | 0x12 | record: bytes 12-23 | Unknown Digimon data (likely stats) | unknown | guessed |
+| cartridge SRAM | 6040 | 0x2 | record: walk counters | Two counters that rise together while walking on the map (1 -> 5 between the two natural saves) | u8 x2 | likely |
+| cartridge SRAM | 6042 | 0x22 | record: bytes 26-47 | Unknown Digimon data; bytes 26, 2F and 30 are cleared at new game and 2F when a Digimon is given (FF/00 pairs in the used record) | unknown | guessed |
+| cartridge SRAM | 688c | 0x20 | unknown list 2a68 | Unknown 32-byte list (02 then FF fill in the natural save; all FF at new game) | u8[32] | guessed |
+| cartridge SRAM | 68ac | 0x1 | unknown count 2a90 | Unknown count-like byte (1 in the natural save; 0 at new game), likely the number of used entries of the previous list | u8 | guessed |
+| cartridge SRAM | 68ad | 0x1 | Digimon count | Number of used records in the Digimon list (1) | u8 | confirmed |
+| cartridge SRAM | 68ae | 0x3 | unknown 0a30 | Unknown 3 bytes (FF FF FF, the new-game value) | u8[3] | guessed |
+| cartridge SRAM | 68b1 | 0x1 | unknown 0a34 | Unknown byte (0) | u8 | guessed |
+| cartridge SRAM | 68b2 | 0x1 | unknown 0a2e | Unknown byte (0) | u8 | guessed |
+| cartridge SRAM | 68b3 | 0x12 | event triggers | 18 event trigger flags; a value of 1 starts the matching story event once (the first is 1, set at new game) | u8[18] | likely |
+| cartridge SRAM | 68c5 | 0x1 | Digimon capacity | How many Digimon the player may hold; 8 at new game, story events raise it by 2, 3 or 5 | u8 | likely |
+| cartridge SRAM | 68c6 | 0x71 | species table | One byte per species (113): 2 = owned/registered. In this edition a new game already marks every species 2 (all 113 are 2 in the natural save) | u8[113] | likely |
+| cartridge SRAM | 6937 | 0x49 | unknown table 13b2 | Unknown 73-byte table; a new game sets every entry to 2 in this edition (all 2 in the natural save) | u8[73] | guessed |
+| cartridge SRAM | 6980 | 0x71 | per-species counters | One counter per species (113), raised by 1 by battle code and capped at 100 (all zero in the natural save) | u8[113] | likely |
+| cartridge SRAM | 69f1 | 0xd8 | unknown records 0950 | Unknown 216 bytes = 3 records of 72 bytes, same size as a Digimon record (all zero) | 3 x 72 bytes | guessed |
+| cartridge SRAM | 6ac9 | 0xb | unknown 0a36 | Unknown 11 bytes (zero) | u8[11] | guessed |
+| cartridge SRAM | 6ad4 | 0x1 | map number | Map the player is on (4 = the island area in the natural save) | u8 | likely |
+| cartridge SRAM | 6ad5 | 0x1 | player X | Player X position on the map (0x58 next to the terminal box) | u8 | confirmed |
+| cartridge SRAM | 6ad6 | 0x1 | player Y | Player Y position on the map (0x48) | u8 | likely |
+| cartridge SRAM | 6ad7 | 0x12 | order table 2864 | 18 bytes 00..11 (set in this order at new game); used as an index table by the field code (a slot/order permutation) | u8[18] | likely |
+| cartridge SRAM | 6ae9 | 0x1 | unknown flag 2858 | Unknown flag (0); a story event sets it to 1 | u8 | guessed |
+| cartridge SRAM | 6aea | 0xc | event done flags | 12 flags set to 1 when a story event has been played (all 0 in the natural save) | u8[12] | likely |
+| cartridge SRAM | 6af6 | 0x1 | unknown flag 2958 | Unknown flag (0); set to 1 by one routine | u8 | guessed |
+| cartridge SRAM | 6af7 | 0x14 | unknown 437c | Unknown 20 bytes (E8 E8 EA EA EA, then FF and 00 in the natural save); one routine scans it for FF | u8[20] | guessed |
+| cartridge SRAM | 6b0b | 0x1 | unknown 2a10 | Unknown byte (0) | u8 | guessed |
+| cartridge SRAM | 6b0c | 0x1 | story progress byte 29f4 | Unknown byte, 0x1E at new game; story events set it to 0x1F and 0x20 | u8 | guessed |
+| cartridge SRAM | 6b0d | 0x1 | chapter number | Card-battle chapter number (0 in the natural save; menu choices set 1-17); Continue in resume mode 1 uses it with the next byte to pick the chapter | u8 | likely |
+| cartridge SRAM | 6b0e | 0x1 | stage number | Stage within the chapter (0); checked together with the chapter number; a battle-time save stores it plus one | u8 | likely |
+| cartridge SRAM | 6b0f | 0x6 | unknown 0946-094b | Three unknown 16-bit values (zero) | u16le x3 | guessed |
+| cartridge SRAM | 6b15 | 0x6 | unknown 133a-133f | Three unknown 16-bit values (zero) | u16le x3 | guessed |
+| cartridge SRAM | 6b1b | 0x3 | unknown 42f2 | Unknown 3 bytes (FF FF FF, the new-game value) | u8[3] | guessed |
+| cartridge SRAM | 6b1e | 0x4 | unknown 287e | Unknown 32-bit value (zero; cleared at new game) | u32le? | guessed |
+| cartridge SRAM | 6b22 | 0x1 | copy 1 end marker | End marker, always 03 | u8 const 0x03 | confirmed |
+| cartridge SRAM | 6b23 | 0x2 | copy 1 checksum | CRC-16/KERMIT (polynomial 0x1021 reflected, start 0) over the length field, data and end marker (copy bytes 1..0xB22), stored low byte first | u16le | confirmed |
+| cartridge SRAM | 6b25 | 0x4 | copy 1 padding | Unused gap between the copies (zero) | - | confirmed |
+| cartridge SRAM | 6b29 | 0xb29 | copy 2 (backup) | Second identical copy with the same layout as 6000-6B28; written right after the first on every save; read only when the first copy is missing, damaged or has the wrong tag | same as copy 1 | confirmed |
+| cartridge SRAM | 7652 | 0x1ae | gap after save | Unused by the save (zero) | - | likely |
+| cartridge SRAM | 7800 | 0x10 | gift buffer | 16 bytes checked after loading: when they equal the game tag and there is room, the 72-byte Digimon record that follows at 7810 is added to the list, the game saves itself and this tag is cleared (most likely a link/download gift) | u8[16] | likely |
+| cartridge SRAM | 7810 | 0x48 | gift record | The Digimon record that goes with the gift buffer (zero in the natural save) | 72-byte record | likely |
+| cartridge SRAM | 7858 | 0x7a8 | unused tail | Unused by the save (zero) | - | likely |
+
+## Saved fields (243)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
+| 0x16000-16b28 | 2857 | save_copy1 | code d000:5327; recomputed CRC test saves | d000:5327 |
+| 0x16b29-17651 | 2857 | save_copy2 | code d000:5327 called twice by d000:5513 | d000:5327 |
+| 0x17800-1780f | 16 | gift_tag | code d000:598b..5a0a; boot reads a test save | - |
+| 0x17810-17857 | 72 | gift_record | code d000:59ca..59e6 | - |
 | 0x0415-041e | 10 | sram_023c | - | 1 |
 | 0x1d2f-1d36 | 8 | sram_023e | - | 4 |
 | 0x10000 | 1 | sram_0000 | - | 3 |
@@ -51,183 +114,21 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x10931 | 1 | sram_0931 | - | 1 |
 | 0x10932 | 1 | sram_0932 | - | 21 |
 | 0x10933 | 1 | sram_0933 | - | 1 |
-| 0x10934 | 1 | sram_0934 | - | 5 |
-| 0x10935 | 1 | sram_0935 | - | 2 |
-| 0x10936 | 1 | sram_0936 | - | 2 |
-| 0x10937 | 1 | sram_0937 | - | 2 |
-| 0x10938 | 1 | sram_0938 | - | 2 |
-| 0x10939 | 1 | sram_0939 | - | 2 |
-| 0x1093a | 1 | sram_093a | - | 2 |
-| 0x1093b | 1 | sram_093b | - | 2 |
-| 0x1093c | 1 | sram_093c | - | 2 |
-| 0x1093d | 1 | sram_093d | - | 2 |
-| 0x1093e | 1 | sram_093e | - | 2 |
-| 0x1093f | 1 | sram_093f | - | 2 |
-| 0x10940 | 1 | sram_0940 | - | 2 |
-| 0x10941 | 1 | sram_0941 | - | 2 |
-| 0x10942-10945 | 4 | sram_0942 | - | 2 |
-| 0x1094c-1094d | 2 | sram_094c | - | 10 |
-| 0x1094e-1094f | 2 | sram_094e | - | 10 |
-| 0x10950 | 1 | sram_0950 | - | 4 |
-| 0x10998 | 1 | sram_0998 | - | 3 |
-| 0x109e0 | 1 | sram_09e0 | - | 3 |
-| 0x10a2c | 1 | sram_0a2c | - | 25 |
 | 0x10a2d | 1 | sram_0a2d | - | 1 |
-| 0x10a2e | 1 | sram_0a2e | - | 3 |
 | 0x10a2f | 1 | sram_0a2f | - | 1 |
-| 0x10a30 | 1 | sram_0a30 | - | 9 |
-| 0x10a31 | 1 | sram_0a31 | - | 6 |
-| 0x10a32 | 1 | sram_0a32 | - | 7 |
 | 0x10a33 | 1 | sram_0a33 | - | 1 |
-| 0x10a34 | 1 | sram_0a34 | - | 9 |
 | 0x10a35 | 1 | sram_0a35 | - | 1 |
-| 0x10a36 | 1 | sram_0a36 | - | 2 |
-| 0x10a37-10a41 | 11 | sram_0a37 | - | 2 |
 | 0x10a42-10a43 | 2 | key_changed | button-reading code | 3 |
 | 0x10a44-10a45 | 2 | key_held | button-reading code | 2 |
 | 0x10a46-10a47 | 2 | key_held\|changed | button-reading code | 2 |
 | 0x10a48 | 1 | sram_0a48 | - | 3 |
 | 0x10a49 | 1 | sram_0a49 | - | 1 |
-| 0x10a4a | 1 | sram_0a4a | - | 7 |
 | 0x10a4b | 1 | sram_0a4b | - | 1 |
-| 0x10a4c-10a4d | 2 | sram_0a4c | - | 9 |
-| 0x10a4e-10a4f | 2 | sram_0a4e | - | 9 |
 | 0x10a50 | 1 | sram_0a50 | - | 6 |
 | 0x10a51-10a53 | 3 | sram_0a51 | - | 1 |
-| 0x10a54 | 1 | sram_0a54 | - | 9 |
 | 0x10a55 | 1 | sram_0a55 | - | 1 |
-| 0x10a56 | 1 | sram_0a56 | - | 14 |
-| 0x10a57-10ac7 | 113 | sram_0a57 | - | 2 |
 | 0x10ac8 | 1 | sram_0ac8 | - | 2 |
 | 0x10ac9 | 1 | sram_0ac9 | - | 1 |
-| 0x10aca | 1 | sram_0aca | - | 3 |
-| 0x10acb | 1 | sram_0acb | - | 3 |
-| 0x10acc | 1 | sram_0acc | - | 3 |
-| 0x10acd-10ad5 | 9 | sram_0acd | - | 2 |
-| 0x10ad6 | 1 | sram_0ad6 | - | 3 |
-| 0x10ad7-10adb | 5 | sram_0ad7 | - | 2 |
-| 0x10adc | 1 | sram_0adc | - | 2 |
-| 0x10add | 1 | sram_0add | - | 2 |
-| 0x10ade | 1 | sram_0ade | - | 2 |
-| 0x10adf-10ae0 | 2 | sram_0adf | - | 2 |
-| 0x10ae1-10ae2 | 2 | sram_0ae1 | - | 3 |
-| 0x10ae3-10ae4 | 2 | sram_0ae3 | - | 3 |
-| 0x10ae5-10ae6 | 2 | sram_0ae5 | - | 2 |
-| 0x10ae7-10ae8 | 2 | sram_0ae7 | - | 3 |
-| 0x10ae9 | 1 | sram_0ae9 | - | 2 |
-| 0x10aea | 1 | sram_0aea | - | 10 |
-| 0x10aeb | 1 | sram_0aeb | - | 6 |
-| 0x10aec | 1 | sram_0aec | - | 2 |
-| 0x10aed | 1 | sram_0aed | - | 2 |
-| 0x10aee | 1 | sram_0aee | - | 5 |
-| 0x10aef | 1 | sram_0aef | - | 5 |
-| 0x10af0 | 1 | sram_0af0 | - | 5 |
-| 0x10af1 | 1 | sram_0af1 | - | 3 |
-| 0x10af2-10af5 | 4 | sram_0af2 | - | 2 |
-| 0x10af6 | 1 | sram_0af6 | - | 3 |
-| 0x10af7 | 1 | sram_0af7 | - | 3 |
-| 0x10af8 | 1 | sram_0af8 | - | 3 |
-| 0x10af9 | 1 | sram_0af9 | - | 12 |
-| 0x10afa | 1 | sram_0afa | - | 5 |
-| 0x10afb-10afc | 2 | sram_0afb | - | 4 |
-| 0x10afd | 1 | sram_0afd | - | 5 |
-| 0x10afe | 1 | sram_0afe | - | 5 |
-| 0x10aff | 1 | sram_0aff | - | 7 |
-| 0x10b00 | 1 | sram_0b00 | - | 3 |
-| 0x10b01 | 1 | sram_0b01 | - | 3 |
-| 0x10b02-10b14 | 19 | sram_0b02 | - | 6 |
-| 0x10b38 | 1 | sram_0b38 | - | 2 |
-| 0x10b41-10b42 | 2 | sram_0b41 | - | 3 |
-| 0x10b5a-10b5c | 3 | sram_0b5a | - | 4 |
-| 0x10b80 | 1 | sram_0b80 | - | 2 |
-| 0x10b89-10b8a | 2 | sram_0b89 | - | 3 |
-| 0x10ba2-10ba4 | 3 | sram_0ba2 | - | 4 |
-| 0x10bc8 | 1 | sram_0bc8 | - | 2 |
-| 0x10bd1-10bd2 | 2 | sram_0bd1 | - | 3 |
-| 0x10bea-10bec | 3 | sram_0bea | - | 4 |
-| 0x10c10 | 1 | sram_0c10 | - | 2 |
-| 0x10c19-10c1a | 2 | sram_0c19 | - | 3 |
-| 0x10c32-10c34 | 3 | sram_0c32 | - | 4 |
-| 0x10c58 | 1 | sram_0c58 | - | 2 |
-| 0x10c61-10c62 | 2 | sram_0c61 | - | 3 |
-| 0x10c7a-10c7c | 3 | sram_0c7a | - | 4 |
-| 0x10ca0 | 1 | sram_0ca0 | - | 2 |
-| 0x10ca9-10caa | 2 | sram_0ca9 | - | 3 |
-| 0x10cc2-10cc4 | 3 | sram_0cc2 | - | 4 |
-| 0x10ce8 | 1 | sram_0ce8 | - | 2 |
-| 0x10cf1-10cf2 | 2 | sram_0cf1 | - | 3 |
-| 0x10d0a-10d0c | 3 | sram_0d0a | - | 4 |
-| 0x10d30 | 1 | sram_0d30 | - | 2 |
-| 0x10d39-10d3a | 2 | sram_0d39 | - | 3 |
-| 0x10d52-10d54 | 3 | sram_0d52 | - | 4 |
-| 0x10d78 | 1 | sram_0d78 | - | 2 |
-| 0x10d81-10d82 | 2 | sram_0d81 | - | 3 |
-| 0x10d9a-10d9c | 3 | sram_0d9a | - | 4 |
-| 0x10dc0 | 1 | sram_0dc0 | - | 2 |
-| 0x10dc9-10dca | 2 | sram_0dc9 | - | 3 |
-| 0x10de2-10de4 | 3 | sram_0de2 | - | 4 |
-| 0x10e08 | 1 | sram_0e08 | - | 2 |
-| 0x10e11-10e12 | 2 | sram_0e11 | - | 3 |
-| 0x10e2a-10e2c | 3 | sram_0e2a | - | 4 |
-| 0x10e50 | 1 | sram_0e50 | - | 2 |
-| 0x10e59-10e5a | 2 | sram_0e59 | - | 3 |
-| 0x10e72-10e74 | 3 | sram_0e72 | - | 4 |
-| 0x10e98 | 1 | sram_0e98 | - | 2 |
-| 0x10ea1-10ea2 | 2 | sram_0ea1 | - | 3 |
-| 0x10eba-10ebc | 3 | sram_0eba | - | 4 |
-| 0x10ee0 | 1 | sram_0ee0 | - | 2 |
-| 0x10ee9-10eea | 2 | sram_0ee9 | - | 3 |
-| 0x10f02-10f04 | 3 | sram_0f02 | - | 4 |
-| 0x10f28 | 1 | sram_0f28 | - | 2 |
-| 0x10f31-10f32 | 2 | sram_0f31 | - | 3 |
-| 0x10f4a-10f4c | 3 | sram_0f4a | - | 4 |
-| 0x10f70 | 1 | sram_0f70 | - | 2 |
-| 0x10f79-10f7a | 2 | sram_0f79 | - | 3 |
-| 0x10f92-10f94 | 3 | sram_0f92 | - | 4 |
-| 0x10fb8 | 1 | sram_0fb8 | - | 2 |
-| 0x10fc1-10fc2 | 2 | sram_0fc1 | - | 3 |
-| 0x10fda-10fdc | 3 | sram_0fda | - | 4 |
-| 0x11000 | 1 | sram_1000 | - | 2 |
-| 0x11009-1100a | 2 | sram_1009 | - | 3 |
-| 0x11022-11024 | 3 | sram_1022 | - | 4 |
-| 0x11048 | 1 | sram_1048 | - | 2 |
-| 0x11051-11052 | 2 | sram_1051 | - | 3 |
-| 0x1106a-1106c | 3 | sram_106a | - | 4 |
-| 0x11090 | 1 | sram_1090 | - | 2 |
-| 0x11099-1109a | 2 | sram_1099 | - | 3 |
-| 0x110b2-110b4 | 3 | sram_10b2 | - | 4 |
-| 0x110d8 | 1 | sram_10d8 | - | 2 |
-| 0x110e1-110e2 | 2 | sram_10e1 | - | 3 |
-| 0x110fa-110fc | 3 | sram_10fa | - | 4 |
-| 0x11120 | 1 | sram_1120 | - | 2 |
-| 0x11129-1112a | 2 | sram_1129 | - | 3 |
-| 0x11142-11144 | 3 | sram_1142 | - | 4 |
-| 0x11168 | 1 | sram_1168 | - | 2 |
-| 0x11171-11172 | 2 | sram_1171 | - | 3 |
-| 0x1118a-1118c | 3 | sram_118a | - | 4 |
-| 0x111b0 | 1 | sram_11b0 | - | 2 |
-| 0x111b9-111ba | 2 | sram_11b9 | - | 3 |
-| 0x111d2-111d4 | 3 | sram_11d2 | - | 4 |
-| 0x111f8 | 1 | sram_11f8 | - | 2 |
-| 0x11201-11202 | 2 | sram_1201 | - | 3 |
-| 0x1121a-1121c | 3 | sram_121a | - | 4 |
-| 0x11240 | 1 | sram_1240 | - | 2 |
-| 0x11249-1124a | 2 | sram_1249 | - | 3 |
-| 0x11262-11264 | 3 | sram_1262 | - | 4 |
-| 0x11288 | 1 | sram_1288 | - | 2 |
-| 0x11291-11292 | 2 | sram_1291 | - | 3 |
-| 0x112aa-112ac | 3 | sram_12aa | - | 4 |
-| 0x112d0 | 1 | sram_12d0 | - | 2 |
-| 0x112d9-112da | 2 | sram_12d9 | - | 3 |
-| 0x112f2 | 1 | sram_12f2 | - | 3 |
-| 0x112f3-112f4 | 2 | sram_12f3 | - | 3 |
-| 0x11318 | 1 | sram_1318 | - | 2 |
-| 0x11321-11322 | 2 | sram_1321 | - | 3 |
-| 0x11340 | 1 | sram_1340 | - | 5 |
-| 0x11341 | 1 | sram_1341 | - | 2 |
-| 0x11342-113b1 | 112 | sram_1342 | - | 3 |
-| 0x113b2 | 1 | sram_13b2 | - | 4 |
-| 0x113b3-113fb | 73 | sram_13b3 | - | 2 |
 | 0x113fc | 1 | sram_13fc | - | 3 |
 | 0x113fd | 1 | sram_13fd | - | 6 |
 | 0x113fe | 1 | sram_13fe | - | 99 |
@@ -338,19 +239,6 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x12829 | 1 | sram_2829 | - | 1 |
 | 0x1282a | 1 | sram_282a | - | 4 |
 | 0x1282b | 1 | sram_282b | - | 1 |
-| 0x1282c | 1 | sram_282c | - | 3 |
-| 0x1282d | 1 | sram_282d | - | 3 |
-| 0x1282e | 1 | sram_282e | - | 3 |
-| 0x1282f | 1 | sram_282f | - | 3 |
-| 0x12830 | 1 | sram_2830 | - | 3 |
-| 0x12831 | 1 | sram_2831 | - | 4 |
-| 0x12832 | 1 | sram_2832 | - | 4 |
-| 0x12833 | 1 | sram_2833 | - | 4 |
-| 0x12834 | 1 | sram_2834 | - | 4 |
-| 0x12835 | 1 | sram_2835 | - | 3 |
-| 0x12836 | 1 | sram_2836 | - | 4 |
-| 0x12837 | 1 | sram_2837 | - | 3 |
-| 0x12838 | 1 | sram_2838 | - | 38 |
 | 0x12839 | 1 | sram_2839 | - | 1 |
 | 0x1283a | 1 | sram_283a | - | 3 |
 | 0x1283b | 1 | sram_283b | - | 1 |
@@ -361,9 +249,7 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x12840 | 1 | sram_2840 | - | 33 |
 | 0x12846 | 1 | sram_2846 | - | 3 |
 | 0x12847 | 1 | sram_2847 | - | 1 |
-| 0x12848 | 1 | sram_2848 | - | 18 |
 | 0x12849 | 1 | sram_2849 | - | 1 |
-| 0x1284a | 1 | sram_284a | - | 18 |
 | 0x1284b | 1 | sram_284b | - | 1 |
 | 0x1284c | 1 | sram_284c | - | 7 |
 | 0x1284d | 1 | sram_284d | - | 1 |
@@ -377,34 +263,10 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x12855 | 1 | sram_2855 | - | 1 |
 | 0x12856 | 1 | sram_2856 | - | 5 |
 | 0x12857 | 1 | sram_2857 | - | 1 |
-| 0x12858 | 1 | sram_2858 | - | 5 |
-| 0x12864 | 1 | sram_2864 | - | 2 |
-| 0x12865 | 1 | sram_2865 | - | 3 |
-| 0x12866 | 1 | sram_2866 | - | 3 |
-| 0x12867 | 1 | sram_2867 | - | 3 |
-| 0x12868 | 1 | sram_2868 | - | 3 |
-| 0x12869 | 1 | sram_2869 | - | 3 |
-| 0x1286a | 1 | sram_286a | - | 3 |
-| 0x1286b | 1 | sram_286b | - | 3 |
-| 0x1286c | 1 | sram_286c | - | 3 |
-| 0x1286d | 1 | sram_286d | - | 2 |
-| 0x1286e | 1 | sram_286e | - | 2 |
-| 0x1286f | 1 | sram_286f | - | 2 |
-| 0x12870 | 1 | sram_2870 | - | 3 |
-| 0x12871 | 1 | sram_2871 | - | 2 |
-| 0x12872 | 1 | sram_2872 | - | 3 |
-| 0x12873 | 1 | sram_2873 | - | 2 |
-| 0x12874 | 1 | sram_2874 | - | 4 |
-| 0x12875 | 1 | sram_2875 | - | 2 |
-| 0x1287e-1287f | 2 | sram_287e | - | 4 |
-| 0x12880-12881 | 2 | sram_2880 | - | 4 |
-| 0x12958 | 1 | sram_2958 | - | 4 |
 | 0x129b6 | 1 | sram_29b6 | - | 3 |
 | 0x129b7 | 1 | sram_29b7 | - | 4 |
 | 0x129b8 | 1 | sram_29b8 | - | 3 |
 | 0x129b9 | 1 | sram_29b9 | - | 2 |
-| 0x129f4 | 1 | sram_29f4 | - | 5 |
-| 0x12a10 | 1 | sram_2a10 | - | 4 |
 | 0x12a11-12a12 | 2 | sram_2a11 | - | 2 |
 | 0x12a13 | 1 | sram_2a13 | - | 2 |
 | 0x12a14 | 1 | sram_2a14 | - | 2 |
@@ -415,12 +277,7 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x12a21-12a22 | 2 | sram_2a21 | - | 2 |
 | 0x12a23-12a24 | 2 | sram_2a23 | - | 2 |
 | 0x12a25-12a2c | 8 | sram_2a25 | - | 2 |
-| 0x12a68 | 1 | sram_2a68 | - | 7 |
-| 0x12a69 | 1 | sram_2a69 | - | 4 |
-| 0x12a6a-12a87 | 30 | sram_2a6a | - | 3 |
-| 0x12a90 | 1 | sram_2a90 | - | 6 |
 | 0x12a91 | 1 | sram_2a91 | - | 1 |
-| 0x12a92 | 1 | sram_2a92 | - | 17 |
 | 0x12a98-12a99 | 2 | sram_2a98 | - | 4 |
 | 0x12a9a-12acb | 50 | sram_2a9a | - | 3 |
 | 0x140f2-14100 | 15 | sram_40f2 | - | 26 |
@@ -452,17 +309,28 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x141a6-141a7 | 2 | sram_41a6 | - | 3 |
 | 0x141a8 | 1 | sram_41a8 | - | 2 |
 | 0x141f0 | 1 | sram_41f0 | - | 4 |
-| 0x142f2 | 1 | sram_42f2 | - | 4 |
-| 0x142f3 | 1 | sram_42f3 | - | 3 |
-| 0x142f4 | 1 | sram_42f4 | - | 3 |
-| 0x1437c | 1 | sram_437c | - | 3 |
-| 0x1437d-14386 | 10 | sram_437d | - | 7 |
 | 0x143c4 | 1 | sram_43c4 | - | 4 |
 
-## Game code that changes saved values (220)
+## Game code that changes saved values (236)
 
 | Address | Name | Updates |
 |---|---|---|
+| d000:5513 | save_game | save_staging, save_copy1, save_copy2, species_table |
+| d000:5327 | write_save_copy | save_copy1/2 |
+| d000:5474 | check_save_copy | - |
+| d000:5410 | read_save_copy | save_staging |
+| d000:5741 | load_game | all live save variables, digimon_list, digimon_count, gift_tag |
+| d000:0580 | crc16_kermit | - |
+| d000:05ac | crc16_step | - |
+| de66:0cb8 (d000:f318) | mark_owned_species | species_table |
+| d000:7065 | field_menu_handler | resume_mode, chapter_number, stage_number |
+| d000:a3a7 | special_save | resume_mode |
+| f000:f62a | battle_stage_save | stage_number |
+| f000:e733 | battle_mode_entry | resume_mode |
+| d000:8d30 | story_event_handler | event_done, digimon_list, digimon_count, digimon_capacity, battle_counter, map_number, story_byte_29f4, flag_2858 |
+| e000:c3d9 | battle_score | battle_counter |
+| f000:d5ff | new_game_init | all live save variables |
+| d000:5e3c | title_menu | - |
 | - | add_to_sram_0a56 *(guessed)* | -, sram_0a56 |
 | d000:0000 | load_sram_0000_etc_from_rom *(guessed)* | sram_0000, sram_0001, sram_0002, sram_0003 |
 | d000:001a reset | reset | -, key_changed, key_held, key_held\|changed, sram_0000, sram_0001, sram_0002, sram_0003, sram_0004, sram_0005, sram_00b0, sram_00b1, sram_00b3, sram_00b5, sram_00b7, sram_00b9, sram_00c1, sram_00c2, sram_00c3, sram_00c4,  |

@@ -6,9 +6,9 @@
 
 **Digimon Adventure 02: Tag Tamers** (Japanese: デジモンアドベンチャー02 タッグテイマーズ) is a WonderSwan game. **Release:** Japan: 3 August 2000. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `44a5502b70ea75926b87377e3f634c8093bc574a`).
 
-**What's documented here:** 4 passwords with their effects; screenshots and technical notes.
+**What's documented here:** 4 passwords with their effects; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -38,6 +38,25 @@ Status labels are explained on the [Passwords](Passwords) page.
 | 2 | `やぶのてんま` | According to the outside list: a battle against Dr Yabuno's unit (やぶの先生のユニットと対戦). | From an outside source, not verified |
 | 3 | `ボルケーノおおた` | According to the outside list: a battle against Volcano Ota's unit (ボルケーノ太田のユニットと対戦). | From an outside source, not verified |
 | 4 | `デジモンキー` | According to the outside list: a battle against Digimonkey's unit (デジモンキーのユニットと対戦). | From an outside source, not verified |
+
+## Save data
+
+
+**Checksum:** It uses CRC-16/KERMIT (table-driven, routine at d000:04d8, tables at d000:0518/0618) computed over the length, data and end marker (copy+1 through copy+0xFAA), with the low byte of the value stored first. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 70 fields are mapped, including game work memory, copy start marker, copy length, game tag, tamer (player) Digimon party, record: name, tamer (second tamer) Digimon party, tamer record, tamer: name, copy end marker, copy checksum, copy data.
+
+**How to save and load:**
+
+- Save from the field: press START to open the menu (じょうたい / じんけい / アイテム / セーブ / アーマー / やめる), choose セーブ (Save), then OK.
+- The game says セーブしました! and asks whether to keep playing (ゲームを つづけますか?).
+- The game keeps two identical copies of the save on the cartridge; if one is damaged at power-on it is repaired from the other.
+- To load, choose つづきから (Continue) on the title screen; you resume on the map where you saved, with your party.
+- はじめから (New Game) starts over with name entry for Ryo.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-tag-tamers/digimon-adventure-02-tag-tamers.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Digimon Adventure 02: Tag Tamers save map](Digimon-Adventure-02-Tag-Tamers-Save-map)**
 
 ## Controls
 

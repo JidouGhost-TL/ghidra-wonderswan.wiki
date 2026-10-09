@@ -6,9 +6,9 @@
 
 **Battle Spirit: Digimon Frontier** (Japanese: バトルスピリット デジモンフロンティア) is a WonderSwan Color game. **Release:** Japan: 7 December 2002. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `fffb1aea34e0a96113cd10ba9de515000d27bfe6`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -22,6 +22,30 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 - **Leftover "DEBUG FONT" / "TEST MESSAGE" labels**: Two leftover labels, "TEST MESSAGE" and "DEBUG FONT", stored among the link-play menu texts. No code that uses them has been found, and the game's slot for a developer screen holds only an empty stub, so no font test can be opened. (partly left in the code; no way in)
 - **TEST PLAY staff credit (not a debug feature)**: Not a test mode: "TEST PLAY" is a heading in the ending staff roll that credits the play testers, next to headings such as SPECIAL THANKS, ADVICE and PRESENTED. (works on the unmodified game)
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x78-0x147 (208 bytes) <-> RAM 0x0f930
+
+**Checksum:** None. The only integrity check is an 8-byte signature compare against "DIMPS Ver0.72" at 4000:f97b; if it does not match, the save resets to defaults.
+
+**What the save holds:** 24 fields are mapped, including work area low, work difficulty, work match time, magic, rank n name, rank n score, wins, match time, difficulty, work area high, console profile.
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu and no save slot to choose.
+- Changing settings on the OPTION screen (match time, difficulty) is saved when you leave it with もどる.
+- Results such as cleared characters, rankings and two-player battle results are also stored automatically.
+- Nothing needs to be loaded: the settings and records come back the next time the game is switched on.
+- OPTION > データをけす erases the stored data and restores the default settings.
+- The data lives in the cartridge's own battery-backed memory, not in the console.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/battle-spirit-digimon-frontier/battle-spirit-digimon-frontier.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Battle Spirit: Digimon Frontier save map](Battle-Spirit-Digimon-Frontier-Save-map)**
 
 ## Controls
 

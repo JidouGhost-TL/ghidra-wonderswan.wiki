@@ -6,17 +6,38 @@
 
 **SD Gundam G Generation: Gather Beat** (Japanese: SDガンダム Gジェネレーション ギャザービート) is a WonderSwan game. **Release:** Japan: 13 July 2000. It was developed by Vanguard Works and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5e5db8b066e1b41c5c12a2d4ffa97b73ed6c3f03`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/sd-gundam-g-generation-gather-beat/opening/f000096.png"><img src="images/sd-gundam-g-generation-gather-beat/opening/f000096.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f000464.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f000464.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f000744.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f000744.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f001354.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f001354.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f002488.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f002488.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](SD-Gundam-G-Generation-Gather-Beat-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x5000-0x5fff (4,096 bytes) <-> RAM 0x1000
+
+**Checksum:** It uses CRC-16/X-25 (reflected polynomial 0x8408, initial value 0xFFFF, result inverted) computed over file bytes +0x002 through +0xFFD (SRAM 0x5002-0x5FFD), stored little-endian at +0xFFE; the routine is at 7000:1b52 with its table in ROM at 0x371B98. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 33 fields are mapped, including work area, magic, stage, turn / file kind, owned unit count, supply points, group count, check value, file, not used.
+
+**How to save and load:**
+
+- During a battle, press START on the map to open the command menu and choose セーブ (Save), then pick one of three files and confirm.
+- Before a stage begins the game also offers a save; it uses the same three files.
+- Each file shows the stage name, supply points (補給ポイント) and the turn it was saved on; empty files show NO DATA.
+- To load, choose 続きから (Continue) on the title screen and pick the file; play resumes on the battle map.
+- A file whose check value does not match is shown as NO DATA.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-gather-beat/sd-gundam-g-generation-gather-beat.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [SD Gundam G Generation: Gather Beat save map](SD-Gundam-G-Generation-Gather-Beat-Save-map)**
 
 ## Online features
 

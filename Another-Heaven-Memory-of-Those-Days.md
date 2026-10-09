@@ -6,9 +6,9 @@
 
 **Another Heaven: Memory of Those Days** (Japanese: アナザヘヴン〜memory of those days〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed and published by Omega Micott. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `caf4a8de853ded732b2a72619acf2784eeceafc7`).
 
-**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -22,6 +22,30 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 - **Save memory error screen (not a debug feature)**: A plain error screen the game shows when its save memory (EEPROM) cannot be set up, read or written. The messages are "EEPROM Init Error.", "EEPROM Read Error" and "EEPROM Write Error", with "Press Button to Continue." Found in the code; we could not trigger it in the emulator: with random or blank (all 0xFF) save memory the game boots normally and sets the save up again. The save routines appear to report an error only when the chip itself fails, so bad save data cannot bring this screen up. (found in the code; we could not trigger it in the emulator)
 - **WonderGate error screen (not a debug feature)**: An error screen for the WonderGate mobile-phone adapter, headed "WONDERGATE ERROR" with an error "CODE" and "PUSH ANY KEY". (works on the unmodified game)
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x4-0x23 (32 bytes) <-> RAM 0x0200
+- cartridge EEPROM 0x200-0x21f (32 bytes) <-> RAM 0x0222
+
+**Checksum:** It uses a 16-bit sum of the record's 16 words, treating the check word itself as 0, applied to both the settings record ("SY", 0x004-0x023) and each save slot ("AH", 32 bytes at 0x200/0x400/0x600), written by code at 4200:800d/4200:7e77 and checked at 4200:8093/4200:7f0f. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 36 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
+
+**How to save and load:**
+
+- Press START during the story to open the notebook menu and choose セーブ (Save), then pick one of the three notes (捜査メモ その1-3) and answer はい (Yes).
+- Each note keeps your place in the story, the play time and the text speed.
+- To load, choose 続きから (Continue) on the title screen; it only appears once at least one note has been saved. Pick the note to resume.
+- The game also keeps, outside the three notes, which chapters and scenes you have already seen and the total play time; this is saved automatically as you play.
+- If a note is damaged it shows as empty; if the whole memory is unformatted the game clears it on start-up.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/another-heaven-memory-of-those-days/another-heaven-memory-of-those-days.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Another Heaven: Memory of Those Days save map](Another-Heaven-Memory-of-Those-Days-Save-map)**
 
 ## Online features
 

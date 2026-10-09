@@ -85,7 +85,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
 | 0x17000-17360 | 865 | save_copy_a | code d000:6b61 writer, d000:6cb4 checker; recomputed CRC 79/79 | d000:6b61 |
-| 0x17365-176c5 | 865 | save_copy_b | code f000:1ba8 -> d000:6b61 (DL=1); diff s77->s78 | d000:6b61 |
+| 0x17365-176c5 | 865 | save_copy_b | code f000:1ba8 -> d000:6b61 (DL=1); diff test saves | d000:6b61 |
 
 ## Game code that changes saved values (11)
 

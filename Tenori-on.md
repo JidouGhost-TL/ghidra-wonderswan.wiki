@@ -6,9 +6,9 @@
 
 **Tenori-on** (Japanese: TENORI-ON) is a WonderSwan game. **Release:** Japan: release date unknown. It was developed by Toshio Iwai and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, English text ([retail ROM](Glossary#retail-rom) SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -22,6 +22,24 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 - **System error messages**: Tenori-on runs on the Freya operating system, and the operating system's own error messages are in the cartridge: "Line too long", "IL cannot exec", "Internal Error: proc_exit()" and similar, "*** OVER RUN", "*** FLASH WRITE ERROR", "*** TOO LARGE" and "CLOCK LOST". They are only printed when the system itself fails; they are not a game feature. (hidden in the unmodified game)
 - **Freya monitor console**: The operating system's developer console ("Welcome to Freya Monitor") is present in part. It talks to a computer over a serial cable, and nothing in the program lets the console be opened from the buttons, so it is not a game debug menu. (partly left in the code; no way in)
+
+## Save data
+
+
+**Checksum:** None. Every byte of each 0x110 slot is accounted for (256 grid bytes, an octave byte, and 15 zero bytes); the loader at 8000:4139/8000:4820 does no sum or compare, and validity depends only on the file-system directory lookup.
+
+**What the save holds:** 17 fields are mapped, including pattern file, note grid, octave, program memory, dir name, dir info, dir length, -.
+
+**How to save and load:**
+
+- Press START to open the menu. LEFT/RIGHT picks FILE NO. 01-50; the right-hand box shows what that file holds.
+- Move the arrow to SAVE and press A: the pattern of the layer you are editing (its notes and its octave setting) is stored in that file right away.
+- To load, open the menu, pick the FILE NO., move to LOAD and press A: the file's pattern replaces the current layer.
+- Files stay on the cartridge when the power is off. There is no separate save for the other layers or the tempo.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (262,144 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tenori-on/tenori-on.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Tenori-on save map](Tenori-on-Save-map)**
 
 ## Controls
 

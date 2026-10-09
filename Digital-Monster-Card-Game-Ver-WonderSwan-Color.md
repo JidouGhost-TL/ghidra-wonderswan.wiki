@@ -6,9 +6,9 @@
 
 **Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
 
-**What's documented here:** developer debug menu (DEJIMON DEBUG MENU), memory dump screen (DUMP TEST) that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** developer debug menu (DEJIMON DEBUG MENU), memory dump screen (DUMP TEST) that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -64,6 +64,25 @@ A developer screen titled "DUMP TEST" that shows a grid of memory values in hexa
 <table>
 <tr><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date."></a><br><sub>DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date.</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png" width="144" alt="Scene 5: DUMP TEST, a page of memory values."></a><br><sub>Scene 5: DUMP TEST, a page of memory values.</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/dmc-scene-5.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dmc-scene-5.png" width="144" alt="SCENE set to 00005 in the debug menu, just before pressing A to open DUMP TEST"></a><br><sub>SCENE set to 00005 in the debug menu, just before pressing A to open DUMP TEST</sub></td></tr>
 </table>
+
+## Save data
+
+
+**Checksum:** None. The loader at c000:1c32 (and its copy at c000:1e0a) only checks two marker words, 0x1452 at 0x000 and 0x0710 at 0x340; no routine sums the save image.
+
+**What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, end marker, not used.
+
+**How to save and load:**
+
+- In Story Mode, before a battle the game offers セーブして、バトルへ (save, then battle); choosing it saves your story progress.
+- Cards you receive in the story are saved straight away; deck changes are also written to the cartridge.
+- There is one save file. There is no load option: at power-on the game reads the save by itself and goes to the main menu.
+- With no save (or a new cartridge) the game starts with the first-time introduction instead.
+- The save is kept in the cartridge's own memory chip, not in the console.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Digital Monster Card Game Ver. WonderSwan Color save map](Digital-Monster-Card-Game-Ver-WonderSwan-Color-Save-map)**
 
 ## Controls
 

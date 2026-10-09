@@ -19,9 +19,24 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 9 fields are mapped; their meanings are not named yet.
+- SRAM 0x0-0x7 (8 bytes) <-> RAM 0x0a66
+- SRAM 0x8-0x15 (14 bytes) <-> RAM 0x0a6e
+- SRAM 0x16-0x13b (294 bytes) <-> RAM 0x0a7c
+
+**Checksum:** Plain 16-bit word sums cover every block: the file header sums 3 words (stored at +6), each book header sums 6 words (stored at +0xc), and each chapter page has 7 blocks (6, 14, 8, 16, 16, 16 and 64 words), each followed by its own sum word; computed at 4000:7795 and checked at 4000:79b8, 4000:7926 and 4000:786a. One copy's sum only fails on pages holding stray sound bytes outside the intended data; with those bytes zeroed, it checks out fully. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 34 fields are mapped, including copy, magic, last chapter, header sum, book, book header sum, chapter page, times started, in progress, block1 sum, story position, block2 sum, block3 sum, story flags and more.
+
+**How to save and load:**
+
+- During a story, press START to open the menu, move right to しおりをはさむ (insert a bookmark) and confirm to save your place.
+- The game also saves by itself as the story moves on: when a scene changes and when a chapter ends.
+- The save holds three record books, each with six chapter pages; the game remembers which book and chapter you had open last.
+- To load: at the title, open the record book (どの記憶を呼び覚ましますか); it opens on the last chapter you played. A chapter with a saved place has no "この物語をはじめる" prompt and continues from the bookmark.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors/terrors.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Terrors save map](Terrors-Save-map)**
 

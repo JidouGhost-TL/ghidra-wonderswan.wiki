@@ -19,9 +19,32 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 16 fields are mapped, including st12e4_gap12e, ste000_gape, stf000_gapf.
+- cartridge EEPROM 0x10-0x17 (8 bytes) <-> RAM 0x12e4
+- cartridge EEPROM 0x30-0x37 (8 bytes) <-> RAM 0x12ec
+- cartridge EEPROM 0x50-0x57 (8 bytes) <-> RAM 0x12f4
+- cartridge EEPROM 0x70-0x77 (8 bytes) <-> RAM 0x12fa
+- cartridge EEPROM 0x90-0x97 (8 bytes) <-> RAM 0x1302
+- cartridge EEPROM 0xb0-0xb7 (8 bytes) <-> RAM 0x0ea6
+- cartridge EEPROM 0xd0-0xd1 (2 bytes) <-> RAM 0x0e6e
+- cartridge EEPROM 0xd8-0x20f (312 bytes) <-> RAM 0x1158
+- cartridge EEPROM 0x210-0x22f (32 bytes) <-> RAM 0x0e46
+- cartridge EEPROM 0x230-0x237 (8 bytes) <-> RAM 0x0e46
+
+**Checksum:** None. The writers at e000:464e, 4226, 4192 and 458a do no summing; they perform a plain one-to-one copy of RAM. Integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000, which re-creates the whole save when it does not match, and "EXIST_CONTINUE_D" at 0x260, which turns CONTINUE on.
+
+**What the save holds:** 57 fields are mapped, including magic, endless best score, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, panels erased, play counter copy, panel count and more.
+
+**How to save and load:**
+
+- GunPey EX saves to the cartridge's built-in memory; there are no save slots.
+- Best records, unlocked backgrounds and each mode's current background are saved automatically.
+- To suspend a game: press START during play, choose SAVE, then YES. The game is stored for later.
+- To resume: choose CONTINUE on the title menu (it is greyed out when no game is stored).
+- A stored game can be resumed once; resuming it clears the stored game.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gunpey-ex/gunpey-ex.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Gunpey EX save map](Gunpey-EX-Save-map)**
 

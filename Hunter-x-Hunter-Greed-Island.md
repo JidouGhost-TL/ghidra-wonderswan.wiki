@@ -270,13 +270,25 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x53e2-0x5745 (868 bytes) <-> RAM 0x0500
 - SRAM 0x5746-0x5aa9 (868 bytes) <-> RAM 0x0500
+- SRAM 0x5aaa-0x5e0d (868 bytes) <-> RAM 0x0500
+- SRAM 0x5e0e-0x6171 (868 bytes) <-> RAM 0x0500
 - SRAM 0x6172-0x64d5 (868 bytes) <-> RAM 0x0500
+- SRAM 0x64d6-0x6839 (868 bytes) <-> RAM 0x0500
+- SRAM 0x683a-0x6b9d (868 bytes) <-> RAM 0x0500
+- SRAM 0x6b9e-0x6f01 (868 bytes) <-> RAM 0x0500
 
-Each block is protected by a [checksum](Glossary#checksum-in-a-save): a 16-bit sum of 0x362 bytes, stored right after them.
+**Checksum:** It is a 16-bit sum of block bytes +0x000 through +0x361, stored little-endian at +0x362 (RAM 0862); an all-zero block counts as empty. It is written at d000:20c2, checked and repaired at power-on by f000:41de, and loaded at d000:1fdc. Verified by recomputing it over real saves made by playing.
 
-Save code (segment:offset): writes `c000:4960`, `d000:2086`; reads `d000:1cb0`, `d000:1fdc`, `d000:21f2`, `d000:2690`, `d000:26ea`, `f000:4160`.
+**What the save holds:** 71 fields are mapped, including work area (not save data), last-saved byte, slot main copy (FILE 01), slot backup copy (FILE 01), signature, program version, save layout version, month, day, areaBank, party[3], money, char0 title, checksum.
 
-**What the save holds:** 262 fields are mapped, including field mode, menu open, month, day, flags, location, area bank, area entry, player x, player y, facing, party, money, character level and more.
+**How to save and load:**
+
+- Press START during play to open the SAVE screen, pick 01 FILE, 02 FILE or 03 FILE with the D-pad, press A and answer はい to セーブしますか?; "セーブしました。" confirms it.
+- The game also keeps an AUTO file (00 AUTO) that it writes by itself, without a message, at some points of play (for example from the world map screen); it can be loaded like the other files.
+- To load, choose Load on the title screen, pick a file (its date, place, money and hunter title are shown on the right) and answer はい to ロードしますか?.
+- Every file is stored twice on the cartridge with a checksum, so a damaged copy is repaired from the other one when the game starts.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-greed-island/hunter-x-hunter-greed-island.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Hunter × Hunter: Greed Island save map](Hunter-x-Hunter-Greed-Island-Save-map)**
 

@@ -4,6 +4,57 @@ Part of [Hunter × Hunter: Michibikareshi Mono](Hunter-x-Hunter-Michibikareshi-M
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+## Save layout (44 fields, 16 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| cartridge EEPROM | 0x000 | 0x13E | slot AUTO SAVE | automatic save record; rewritten every time the game returns to the map and at event save points | record (see +rows) | confirmed |
+| cartridge EEPROM | 0x13E | 0x13E | slot FILE I | manual save file I (START on the map, pick a file) | record (see +rows) | confirmed |
+| cartridge EEPROM | 0x27C | 0x13E | slot FILE II | manual save file II | record (see +rows) | confirmed |
+| cartridge EEPROM | 0x3BA | 0x13E | slot FILE III | manual save file III | record (see +rows) | confirmed |
+| cartridge EEPROM | 0x4F8 | 0x308 | unused | never addressed by the save code; zero in every state | - | confirmed |
+| cartridge EEPROM | +0x000 | 1 | slot marker | slot number + 1 (1 = AUTO SAVE, 2-4 = FILE I-III); the file counts as present only if this matches its slot; 0 = erased | u8 | confirmed |
+| cartridge EEPROM | +0x001 | 1 | game state at save time | the running game state when the save was made (3 = map, 0x0A = save menu); overwritten on load | u8 | confirmed |
+| cartridge EEPROM | +0x002 | 1 | resume state | game state the game continues in after loading (3 = map / story loop) | u8 | likely |
+| cartridge EEPROM | +0x003 | 1 | month | in-game month (8 or 9) | u8 | confirmed |
+| cartridge EEPROM | +0x004 | 1 | day | in-game day of month (31, then 1-4) | u8 | confirmed |
+| cartridge EEPROM | +0x005 | 1 | hour | current in-game hour | u8 | confirmed |
+| cartridge EEPROM | +0x006 | 1 | event start hour | hour at the start of the last event (time is never set earlier than this) | u8 | likely |
+| cartridge EEPROM | +0x007 | 1 | minute | current in-game minute | u8 | confirmed |
+| cartridge EEPROM | +0x008 | 1 | event start minute | minute at the start of the last event | u8 | likely |
+| cartridge EEPROM | +0x009 | 1 | time points left | points left in the current day; each event subtracts its cost; the day ends at 0 | u8 | confirmed |
+| cartridge EEPROM | +0x00A | 1 | Hunter points | Hunter route points 0-100 | u8 | likely |
+| cartridge EEPROM | +0x00B | 1 | Spider points | Spider (Genei Ryodan) route points 0-100 | u8 | likely |
+| cartridge EEPROM | +0x00C | 1 | Jenny points | Jenny route points 0-100 (not shown on screen) | u8 | likely |
+| cartridge EEPROM | +0x00D | 1 | location | current map location (8 = 郊外 outskirts, 9 = 下町 downtown); shown in the load list | u8 | confirmed |
+| cartridge EEPROM | +0x00E | 1 | location menu state | state of the location / event selection menu | u8 | guessed |
+| cartridge EEPROM | +0x00F | 1 | character | current character index | u8 | likely |
+| cartridge EEPROM | +0x010 | 1 | story event | current story event index | u8 | likely |
+| cartridge EEPROM | +0x011 | 1 | event time cost | time points the current event costs (subtracted from +0x009) | u8 | likely |
+| cartridge EEPROM | +0x012 | 18 | levels | level of each of 18 characters | u8[18] | likely |
+| cartridge EEPROM | +0x024 | 36 | HP | hit points of each of 18 characters | u16le[18] | likely |
+| cartridge EEPROM | +0x048 | 72 | money | money of each of 18 characters | u32le[18] | likely |
+| cartridge EEPROM | +0x090 | 100 | items | item / auction catalogue table, one byte per item | u8[100] | likely |
+| cartridge EEPROM | +0x0F4 | 13 | flags B | event flag bank B | bitflags | likely |
+| cartridge EEPROM | +0x101 | 32 | flags A | event flag bank A | bitflags | likely |
+| cartridge EEPROM | +0x121 | 1 | unknown | no reader or writer except the block copy (0) | u8 | guessed |
+| cartridge EEPROM | +0x122 | 2 | event script segment | script bank of the running event (FFFF = none) | u16le | likely |
+| cartridge EEPROM | +0x124 | 2 | event script position | position in the running event; FFFF = saved on the map. AUTO SAVE with a position resumes inside the event | u16le | confirmed |
+| cartridge EEPROM | +0x126 | 2 | event argument | event engine argument word | u16le | likely |
+| cartridge EEPROM | +0x128 | 2 | text record | current text record | u16le | likely |
+| cartridge EEPROM | +0x12A | 1 | condition result | last story condition / choice result | u8 | likely |
+| cartridge EEPROM | +0x12B | 1 | condition value | value used by the last condition | u8 | guessed |
+| cartridge EEPROM | +0x12C | 2 | unknown | only block copies | u16le | guessed |
+| cartridge EEPROM | +0x12E | 10 | scene layers | background picture layers of the current scene (5 words) | u16le[5] | likely |
+| cartridge EEPROM | +0x138 | 1 | state 064A | 0 or 0x0F, set at new game | u8 | guessed |
+| cartridge EEPROM | +0x139 | 1 | option setting | value set in the options menu | u8 | likely |
+| cartridge EEPROM | +0x13A | 1 | linked-game bits | cleared-route bits copied from the console registry left by Hunter x Hunter: Sorezore no Ketsui | u8 | likely |
+| cartridge EEPROM | +0x13B | 1 | status flags | bit 0 = day-4 route check done; bit 7 = reset the catalogue on load (new game) | bitflags | likely |
+| cartridge EEPROM | +0x13C | 2 | magic | 0x55AA (bytes AA 55): file valid; 0 = erased. No checksum | u16le | confirmed |
+| built-in EEPROM | 0x060 | 0x10 | console owner data (not a save) | the console's owner name area; read, never written by the game | - | confirmed |
+
 ## Saved fields (40)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
@@ -11,21 +62,21 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x0512 | 1 | slotMarker | slot+1 (save routine; 4000:5381/8211/a651 write, 5000:01f2 reads) | 13 |
 | 0x0513 | 1 | gameState | main state 0..2 (4000:3000/323a) | 35 |
 | 0x0514 | 1 | mode | game mode / scene state (4000:323a/4594 write; 4000:7f26/8211 read) | 12 |
-| 0x0515 | 1 | menuIndex | written by 4000:7a71 (index i of the 6000:0494+4i table), read by 4000:5602 | 2 |
-| 0x0516 | 1 | dayIndex | written by 4000:7a71, read by 4000:5381/553a/a6e4 (value 1f at start; day-related) | 5 |
+| 0x0515 | 1 | month | in-game month; day 32 rolls to month 9 day 1 (4000:7a71); saved at slot+0x03; shown in load list | 2 |
+| 0x0516 | 1 | day | in-game day (4000:7a71 increments, 4000:a6e4 per-day start table 6000:0006); slot+0x04; load list shows it | 5 |
 | 0x0517 | 1 | hour | clock hour (COND 9; 4000:a6e4 and the text VM 5000:09b6 advance it) | 6 |
-| 0x0518 | 1 | clock0518 | clock byte between hour and minute (4000:5381/a6e4) | 6 |
+| 0x0518 | 1 | eventStartHour | hour at start of last event; 4000:5381 copies hour here after events and clamps hour to it | 6 |
 | 0x0519 | 1 | minute | clock minute (COND 9) | 6 |
-| 0x051a | 1 | clock051a | written with the clock by 4000:5381/a6e4 | 6 |
+| 0x051a | 1 | eventStartMinute | minute at start of last event; pairs with 0518 (4000:5381) | 6 |
 | 0x051b | 1 | timePoints | time points, start 100 (COND 8; each story event subtracts 10) | 8 |
 | 0x051c | 1 | hunterPoints | Hunter points 0-100 (COND 5; written by the text VM 5000:09b6) | 7 |
 | 0x051d | 1 | spiderPoints | Spider points 0-100 (COND 6) | 4 |
 | 0x051e | 1 | jennyPoints | Jenny points 0-100 (COND 7; not shown) | 7 |
-| 0x051f | 1 | state051f | written by 4000:6230/a6e4, read by 4000:555a/5602 | 6 |
+| 0x051f | 1 | location | current map location (8=outskirts,9=downtown); diff test saves; load list 4000:8772 draws from 08dd | 6 |
 | 0x0520 | 1 | state0520 | 4000:6230/6450 read-modify-write | 8 |
 | 0x0521 | 1 | character | current character index (4000:659c; read by the COND handler 5000:0683) | 2 |
 | 0x0522 | 1 | storyEvent | story event index (4000:659c: = byte [065D+n], index into 6000:00D4) | 5 |
-| 0x0523 | 1 | state0523 | 4000:5381/659c | 3 |
+| 0x0523 | 1 | eventTimeCost | time points cost of current event; 4000:5381 subtracts it from 051b | 3 |
 | 0x0524-0535 | 18 | level[18] | level per character (COND 2, base 0524; next table base 0536 bounds it to 18 entries) | 6 |
 | 0x0536-0559 | 36 | hp[18] | HP per character, words (COND 3, base 0536; next base 055a: 18 entries) | 6 |
 | 0x055a-05a1 | 72 | money[18] | money per character, 32-bit (COND 4, base 055a; next base 05a2: 18 entries) | 12 |
@@ -45,11 +96,11 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x064b | 1 | state064b | 4000:8fd7/a621; read by 4000:9a33 | 2 |
 | 0x064c | 1 | linkBits | sorezore cleared-route bits from the console registry (4000:a738; COND 10) | 5 |
 | 0x064d | 1 | flags64d | status bits; bit 7 = new-game catalogue reset (4000:5381/7b93/8211) | 3 |
-| 0x064e | 1 | saveState064e | written by 4000:8211 (new game) and the save routine 4000:8c39 | 6 |
-| 0x064f | 1 | unused064f | only block copies | 3 |
-| 0x0650 | 1 | magic | 55AA (the save routine writes the word at +13C; read by 4000:5df0/6230) | 2 |
+| 0x064e | 1 | saveMagic | low byte of the 55AA magic word: 4000:8c39 writes word [064e]=55AA, 4000:8bde checks [08d0+13c]=55AA; slot+0x13C | 6 |
+| 0x064f | 1 | saveMagicHi | high byte of the 55AA magic word (slot+0x13D) | 3 |
+| 0x0650 | 1 | magic0650 | NOT saved: the record is 0512..064F (0x9F words); earlier rows put the magic here, disproven by 4000:8c39 | 2 |
 
-## Game code that changes saved values (256)
+## Game code that changes saved values (259)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -309,3 +360,6 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 7000:880d | mini_armwrestle_tick | - |
 | 7000:8bcc | mini_armwrestle_draw_gauge | scratch_08d0 |
 | 7000:8c3a | mini_armwrestle_draw_balance_bar | scratch_08d0 |
+| 4000:8bde | save_slot_check | save_slot_invalid(0825), load_buffer(08d0) |
+| 4000:2295 | eeprom_write_word | cart EEPROM |
+| 4000:21ef | eeprom_read_word | DX/out |

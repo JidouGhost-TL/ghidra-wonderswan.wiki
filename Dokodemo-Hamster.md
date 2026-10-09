@@ -19,9 +19,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 5 fields are mapped; their meanings are not named yet.
+- SRAM 0x326-0x394 (111 bytes) <-> RAM 0x0100
+
+**Checksum:** None. The only check is a 5-byte marker (2f 40 19 1f f7, copied from ROM at 8000:7043) at SRAM 0x320, written on save at 8000:7025 and compared at the title screen at 8000:6feb; the load routine at 8000:1cc0 is a plain copy with no checksum.
+
+**What the save holds:** 37 fields are mapped, including word table, word text, word meaning, save magic, word count, fullness, happiness, room dirt, clock, day, hamster name, tricks learned, mail name, mail total and more.
+
+**How to save and load:**
+
+- The game has one save. In the cage, press A to open the action bar, choose the System icon (far right), then Save (seebu) and answer Yes (hai).
+- To load, choose Continue (tsuzukikara) on the title menu; the cursor starts there when a save exists.
+- Choosing New game (hajimekara) erases the save straight away, before you play.
+- Words you teach the hamster are kept at once, even if you do not save; everything else (clock, day, fullness, happiness, letters, tricks) is only kept when you save.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dokodemo-hamster/dokodemo-hamster.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Dokodemo Hamster save map](Dokodemo-Hamster-Save-map)**
 

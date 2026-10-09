@@ -88,22 +88,22 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x10000-10008 | 9 | signature | code 4000:093b; diff boot->s1 | 1 |
+| 0x10000-10008 | 9 | signature | code 4000:093b; diff boot->a test save | 1 |
 | 0x10009 | 1 | practice_active | code d000:112a/d000:1153 | 1 |
 | 0x1000a-1000b | 2 | practice_backup_area | code d000:112a, 4000:053f | 2 |
 | 0x1000c | 1 | practice_backup_map | code d000:112a/1153 | 1 |
 | 0x1000d | 1 | practice_backup_section | code d000:112a/1153 | 1 |
-| 0x1000e | 1 | current_map | code 4000:05be, 4000:6be3..; diff s3->s4 | 2 |
+| 0x1000e | 1 | current_map | code 4000:05be, 4000:6be3..; diff test saves | 2 |
 | 0x1000f | 1 | current_section | code 4000:6b90.. | 3 |
-| 0x10010-10011 | 2 | option_level, option_players | diff s134->s135, s133->s134; code 4000:1279, 4000:07ab | 0 |
-| 0x10012 | 1 | option_buttons | diff s136->s137; code 4000:06f6 | 0 |
+| 0x10010-10011 | 2 | option_level, option_players | diff test saves, test saves; code 4000:1279, 4000:07ab | 0 |
+| 0x10012 | 1 | option_buttons | diff test saves; code 4000:06f6 | 0 |
 | 0x10013 | 1 | sram_0013 | - | 0 |
 | 0x10014-10015 | 2 | checkpoint_weapon | code 4000:e422, 4000:053f | 1 |
-| 0x10016-10017 | 2 | checkpoint_area | code 4000:e422, d000:1194, 4000:053f, d000:11ba; verify s107 | 2 |
-| 0x10018 | 1 | score_resume_flag | diff s106->s107; code 4000:6b78, 4000:83fe, 4000:8ca5, d000:11ba | 3 |
+| 0x10016-10017 | 2 | checkpoint_area | code 4000:e422, d000:1194, 4000:053f, d000:11ba; verify a test save | 2 |
+| 0x10018 | 1 | score_resume_flag | diff test saves; code 4000:6b78, 4000:83fe, 4000:8ca5, d000:11ba | 3 |
 | 0x10019-1001a | 2 | checkpoint_score | code 4000:e422, d000:1194, d000:11ba | 2 |
-| 0x1001b | 1 | checkpoint_lives | diff s133->s134; code 4000:e422, 4000:0653 | 3 |
-| 0x1001c-1004b | 48 | demon_book (entries 0-6) | diff s11->s12; code d000:0407/0431/044c; screen s141 | 6 |
+| 0x1001b | 1 | checkpoint_lives | diff test saves; code 4000:e422, 4000:0653 | 3 |
+| 0x1001c-1004b | 48 | demon_book (entries 0-6) | diff test saves; code d000:0407/0431/044c; screen a test save | 6 |
 | 0x1004c | 1 | demon_book | layout from d000:0407 (n*7+0x1c) | 1 |
 | 0x1004d-10061 | 21 | demon_book | layout | 4 |
 | 0x10062 | 1 | demon_book | layout | 2 |
@@ -111,39 +111,39 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x10064 | 1 | demon_book | layout | 5 |
 | 0x10065 | 1 | demon_book | layout | 2 |
 | 0x10066-10149 | 228 | demon_book / unused tail | layout | 4 |
-| 0x1014a | 1 | item_book | diff s3->s4; code d000:05a4; screen s143 | 6 |
+| 0x1014a | 1 | item_book | diff test saves; code d000:05a4; screen a test save | 6 |
 | 0x1014b-1014c | 2 | item_book | code d000:054e | 4 |
 | 0x1014d-1018c | 64 | item_book | code d000:054e | 4 |
 | 0x1018d-1018e | 2 | times_hit | code 4000:84e2 | 2 |
-| 0x1018f-10190 | 2 | deaths | screen s117; diff s106->s107 | 3 |
-| 0x10191-10192 | 2 | jumps | screen s117 | 2 |
-| 0x10193-10194 | 2 | crouches | screen s117 | 2 |
-| 0x10195-10196 | 2 | ladder_climbs | screen s117 order | 2 |
-| 0x10197-10198 | 2 | walks | screen s117 | 2 |
-| 0x10199-1019a | 2 | underwear_count | screen s117 | 2 |
-| 0x1019b | 1 | underwear_time_s | screen s119; diff s111->s112 | 2 |
-| 0x1019c | 1 | underwear_time_m | screen s119 | 2 |
+| 0x1018f-10190 | 2 | deaths | screen a test save; diff test saves | 3 |
+| 0x10191-10192 | 2 | jumps | screen a test save | 2 |
+| 0x10193-10194 | 2 | crouches | screen a test save | 2 |
+| 0x10195-10196 | 2 | ladder_climbs | screen a test save order | 2 |
+| 0x10197-10198 | 2 | walks | screen a test save | 2 |
+| 0x10199-1019a | 2 | underwear_count | screen a test save | 2 |
+| 0x1019b | 1 | underwear_time_s | screen a test save; diff test saves | 2 |
+| 0x1019c | 1 | underwear_time_m | screen a test save | 2 |
 | 0x1019d | 1 | underwear_time_h | code d000:0fab | 2 |
-| 0x1019e-1019f | 2 | baby_count | screen s120 order | 1 |
+| 0x1019e-1019f | 2 | baby_count | screen a test save order | 1 |
 | 0x101a0 | 1 | baby_time_s | code d000:0fab | 2 |
 | 0x101a1 | 1 | baby_time_m | code d000:0fab | 2 |
 | 0x101a2 | 1 | baby_time_h | code d000:0fab | 2 |
-| 0x101a3-101a4 | 2 | old_man_count | screen s120 order | 1 |
+| 0x101a3-101a4 | 2 | old_man_count | screen a test save order | 1 |
 | 0x101a5 | 1 | old_man_time_s | code d000:0fab | 2 |
 | 0x101a6 | 1 | old_man_time_m | code d000:0fab | 2 |
 | 0x101a7 | 1 | old_man_time_h | code d000:0fab | 2 |
-| 0x101a8-101a9 | 2 | woman_count | screen s120 order | 1 |
+| 0x101a8-101a9 | 2 | woman_count | screen a test save order | 1 |
 | 0x101aa | 1 | woman_time_s | code 4000:b0a4 | 1 |
 | 0x101ab | 1 | woman_time_m | code 4000:b0a4 | 1 |
 | 0x101ac | 1 | woman_time_h | code 4000:b0a4 | 1 |
 | 0x101ad | 1 | tips_unlocked[0] | code d000:0fab, 4000:5283 | 3 |
 | 0x101ae-101de | 49 | tips_unlocked[1..49] | code d000:0fab | 2 |
-| 0x101df | 1 | play_time_s | screen s130; diff s111->s112 | 1 |
-| 0x101e0 | 1 | play_time_m | screen s130 | 3 |
+| 0x101df | 1 | play_time_s | screen a test save; diff test saves | 1 |
+| 0x101e0 | 1 | play_time_m | screen a test save | 3 |
 | 0x101e1-101e2 | 2 | play_time_h | code d000:0fab | 3 |
-| 0x101e3-101e4 | 2 | new_game_count | screen s130; diff s3->s4; code 4000:0f3f, 4000:0e7e | 3 |
-| 0x101e5-101e6 | 2 | high_score | code 4000:e66b, d000:0fab; screen s130 | 3 |
-| 0x101e7-101e8 | 2 | continue_count | screen s130; diff s138->s139 | 4 |
+| 0x101e3-101e4 | 2 | new_game_count | screen a test save; diff test saves; code 4000:0f3f, 4000:0e7e | 3 |
+| 0x101e5-101e6 | 2 | high_score | code 4000:e66b, d000:0fab; screen a test save | 3 |
+| 0x101e7-101e8 | 2 | continue_count | screen a test save; diff test saves | 4 |
 | 0x101e9 | 1 | stage_best_times[0].min | code 4000:40d9, 4000:b56f | 2 |
 | 0x101ea | 1 | stage_best_times[0].sec | code 4000:40d9 | 2 |
 | 0x101eb-101f8 | 14 | stage_best_times[1..7] | code 4000:40d9 items 7..13 | 0 |
@@ -155,9 +155,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x10204 | 1 | sram_0204 | - | 0 |
 | 0x10205 | 1 | unknown_flag_0205 | code 4000:05be, 4000:b7bf | 2 |
 | 0x10206-1020b | 6 | sram_0206 | - | 0 |
-| 0x1020c | 1 | game_start_counter | diff s138->s139; code 6000:cc0d | 1 |
+| 0x1020c | 1 | game_start_counter | diff test saves; code 6000:cc0d | 1 |
 | 0x1020d-10218 | 12 | form_timers (old man 020d, baby 0211, underwear 0215) | code 4000:b0a4, d000:0fab | 1 |
-| 0x10219 | 1 | play_timer_s | code 4000:b0a4; diff s111->s112 | 3 |
+| 0x10219 | 1 | play_timer_s | code 4000:b0a4; diff test saves | 3 |
 | 0x1021a | 1 | play_timer_m | code 4000:b0a4 | 2 |
 | 0x1021b | 1 | play_timer_h | code 4000:b0a4 | 1 |
 | 0x1021c-1021f | 4 | sram_021c | - | 0 |
@@ -171,7 +171,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x1022d | 1 | tips_pending_bits[3] | code 6000:cc0d | 1 |
 | 0x1022e | 1 | tips_pending_bits[4] | code 4000:b0a4 | 2 |
 | 0x1022f | 1 | tips_pending_bits[5] | code 6000:c732 | 2 |
-| 0x10230-1023c | 13 | tips_pending_bits[6] + owner_name | code 6000:c732, 4000:08f2; diff boot->s1 | 1 |
+| 0x10230-1023c | 13 | tips_pending_bits[6] + owner_name | code 6000:c732, 4000:08f2; diff boot->a test save | 1 |
 | 0x1023d-1023e | 2 | owner_profile | code 4000:08f2 | 2 |
 | 0x1023f | 1 | owner_profile | code 4000:08f2 | 2 |
 | 0x10240 | 1 | owner_profile | code 4000:08f2 | 2 |

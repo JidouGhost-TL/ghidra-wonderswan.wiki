@@ -68,13 +68,13 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x0b97-0d36 | 416 | save_block | code 4000:7F4A/4000:801E; diff s39->s40 | 4000:7F4A(to EEPROM);4000:801E(from EEPROM);4000:7E26(defaults) |
+| 0x0b97-0d36 | 416 | save_block | code 4000:7F4A/4000:801E; diff test saves | 4000:7F4A(to EEPROM);4000:801E(from EEPROM);4000:7E26(defaults) |
 | 0x0b97 | 4 | save_magic | code 4000:80D0 | 4000:801E |
-| 0x0b9b | 1 | bookmark_present | code 4000:B50C,4000:2EE9; diff s39->s40 | 4000:B50C;4000:2EE9 |
+| 0x0b9b | 1 | bookmark_present | code 4000:B50C,4000:2EE9; diff test saves | 4000:B50C;4000:2EE9 |
 | 0x0b9c | 1 | story_progress_level | code 4000:2E93 | 4000:2E93 |
 | 0x0b9d | 2 | bookmark_scene | code 4000:B4F9 | 4000:B4F9;4000:2E74;4000:C2FF;4000:C7C8 |
-| 0x0b9f | 2 | bookmark_section | code 4000:2A0E,4000:B508; diff s40=s86 | 4000:2A0E;4000:B508;4000:4455;4000:4506 |
-| 0x0ba1 | 1 | opt_text_speed | diff s40/s78; code 4000:B5FA | 4000:B62F;4000:B65B;4000:4DCE;4000:7E52 |
+| 0x0b9f | 2 | bookmark_section | code 4000:2A0E,4000:B508; diff test save: a test save | 4000:2A0E;4000:B508;4000:4455;4000:4506 |
+| 0x0ba1 | 1 | opt_text_speed | diff test saves; code 4000:B5FA | 4000:B62F;4000:B65B;4000:4DCE;4000:7E52 |
 | 0x0ba2 | 1 | opt_one_hand | code 4000:B606 | 4000:B62F;4000:B65B;4000:4DD2;4000:7E4C |
 | 0x0ba3 | 1 | title_extra_b_unlocked | code 4000:C7D8 | 4000:C7D8 |
 | 0x0ba4 | 1 | extra_item_index | code 4000:C7B2 | 4000:C7B2 |

@@ -6,9 +6,9 @@
 
 **One Piece: Niji no Shima Densetsu** (Japanese: From TV animation ONE PIECE 〜虹の島伝説〜) is a WonderSwan Color game. **Release:** Japan: 13 September 2001. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`).
 
-**What's documented here:** all-flags button code, background viewer, character picture viewer that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** all-flags button code, background viewer, character picture viewer that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -87,6 +87,24 @@ A developer browser for the game's 52 character cut-in pictures. A shows the nex
 <tr><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-portrait.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-portrait.png" width="224" alt="The character picture viewer showing a story picture."></a><br><sub>The character picture viewer showing a story picture.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/screen-2fb31bbaef.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/screen-2fb31bbaef.png" width="224" alt="The character picture viewer, a later picture (Luffy)."></a><br><sub>The character picture viewer, a later picture (Luffy).</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-first.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-first.png" width="224" alt="Holding Y3 through start-up: the character viewer opens on its first picture."></a><br><sub>Holding Y3 through start-up: the character viewer opens on its first picture.</sub></td></tr>
 <tr><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-crew.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-crew.png" width="224" alt="A: the crew group picture."></a><br><sub>A: the crew group picture.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-wave.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-wave.png" width="224" alt="The ship in the waves."></a><br><sub>The ship in the waves.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-surf.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-surf.png" width="224" alt="A later picture: the surfboard scene."></a><br><sub>A later picture: the surfboard scene.</sub></td></tr>
 </table>
+
+## Save data
+
+
+**Checksum:** It is a 32-bit sum of the 0xF3 little-endian words in each 0x1E6-byte block, computed at 2000:2e16; the game stores the bitwise NOT of the carry count at +0x1E6 and the NOT of the low 16 bits at +0x1E8, and a value of FFFF FFFF marks an empty log. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 36 fields are mapped, including slots, chapter, map id, hero name, rank, fame, stamina, attack, defense, knockback, endurance, speed, techniques, player pos and more.
+
+**How to save and load:**
+
+- Saving: press START on the field to open the menu, choose 航海日誌 (logbook), pick one of the three logs and press A. Writing over a used log asks for confirmation (はい).
+- Each log shows the hero's name, pirate rank, chapter number and place name; an unused log reads 白紙の航海日誌 (blank log).
+- Loading: on the title screen press START, choose 開く (open) in the logbook menu, then pick a log. The same menu can also delete a log.
+- The game keeps three copies of every log and repairs a damaged copy from a good one when the list is shown.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-niji-no-shima-densetsu/one-piece-niji-no-shima-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [One Piece: Niji no Shima Densetsu save map](One-Piece-Niji-no-Shima-Densetsu-Save-map)**
 
 ## Controls
 

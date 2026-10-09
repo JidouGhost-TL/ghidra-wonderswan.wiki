@@ -279,7 +279,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x14071 | 1 | sram_4071 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 5 |
 | 0x14072 | 1 | sram_4072 | save/load code f000:8307/7fa0 copies only 3550-3fbf | 6 |
 | 0x13550-1355d | 14 | save_signature | code f000:845b writes from ROM f000:9154; f000:7fb2 checks | f000:845b |
-| 0x1355e-1355f | 2 | save_checksum | code f000:85f2-860b; recomputed 0x5705 over s25 | f000:860b |
+| 0x1355e-1355f | 2 | save_checksum | code f000:85f2-860b; recomputed 0x5705 over a test save | f000:860b |
 | 0x13560-135bf | 96 | save_endless_ranking | code f000:8483 copy from 121b8 | f000:8483 |
 | 0x135c0-135ff | 64 | save_mode2_ranking | code f000:84ab copy from 12218 | f000:84ab |
 | 0x13600-13617 | 24 | save_stat1_top3 | code f000:84d3 copy from 12258 | f000:84d3 |

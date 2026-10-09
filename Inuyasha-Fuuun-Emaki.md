@@ -50,9 +50,21 @@ A complete developer test program left in the cartridge, dated 2002-06-24 on its
 ## Save data
 
 
-No checksum over the save blocks was found.
+**Checksum:** It is a 16-bit sum of the saved words plus 0x17EF, stored at 0x503A; the flags word at 0x5000 only counts bits 0x30, and the word at 0x5038 plus the map-point word at +8 are excluded from the sum. It is written at 4000:834d and checked by the loader at 4000:869c; if the check fails, the game writes new-game values back (new-game block 0x1957, story save 0x588C). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 125 fields are mapped; their meanings are not named yet.
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:834d`; reads `4000:84f8`.
+
+**What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char record +06  +0D (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
+
+**How to save and load:**
+
+- This game keeps one save in the cartridge's battery-backed memory; there are no save slots.
+- It saves at story points on the chapter map, where the game offers to save and writes it when you accept. In our play the save came while talking with the old man who appears when you press START on the chapter map.
+- Starting a new game does not erase the save until the game saves again.
+- To load: on the title screen choose 物語 (Story), then 続きから (Continue). With a save present the title menu also shows a third item, 百人抜き (Hundred-opponent mode).
+- If the save is damaged, the game quietly resets it to new-game values.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/inuyasha-fuuun-emaki/inuyasha-fuuun-emaki.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Inuyasha: Fuuun Emaki save map](Inuyasha-Fuuun-Emaki-Save-map)**
 
@@ -90,7 +102,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 - **Code analysis:** our Ghidra analysis of this ROM currently identifies 187 functions. This is work in progress; how much of the game's code that covers is not known yet.
 - **Button state in RAM:** `011a` (previous frame, 2 bytes), `011c` (held, 2 bytes), `011e` (just pressed, 2 bytes), `0120` (just released, 2 bytes), `0122` (auto-repeat, 2 bytes); bit values (hex): 1=Y2, 2=Y3, 4=Y4, 8=Y1, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **Code run from RAM:** the game copies code into RAM and runs it there ([RAM](Glossary#addresses-c0002837-0x0500-0x32078a) 0x10000-0x10005).
+- **Code run from RAM:** the game copies code into RAM and runs it there (RAM 0x10000-0x10005).
 - **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/582259-inuyasha-fuuun-emaki).
 

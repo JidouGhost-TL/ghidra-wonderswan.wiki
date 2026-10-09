@@ -46,14 +46,14 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x10020-1010f | 240 | sram_file_dir | diff s60,s72; code | f000:67d2 |
-| 0x10510-1410f | 15360 | sram_file_programs | diff s60,s72; code | f000:67d2 |
+| 0x10020-1010f | 240 | sram_file_dir | diff test saves; code | f000:67d2 |
+| 0x10510-1410f | 15360 | sram_file_programs | diff test saves; code | f000:67d2 |
 | 0x14110-17d0f | 15360 | sram_course_programs | code | e000:3c74 via f000:3298 |
 | 0x17d20-17d97 | 120 | sram_course_records | code | f000:9b37,f000:9b3f,f000:9b69,f000:d0dd,f000:d0a0 (clear) |
 | 0x17d9f | 1 | sram_course_counter | code | f000:aaeb,f000:d0b7 |
 | 0x17da8-17e1f | 120 | sram_course_markers | code | f000:3319 |
-| 0x17fd0-17fd1 | 2 | sram_title_option | code; bootreads s61 | f000:04fb |
-| 0x17fe0-17fef | 16 | sram_signature | diff boot->s1; code | f000:0184 |
+| 0x17fd0-17fd1 | 2 | sram_title_option | code; boot-time reads a test save | f000:04fb |
+| 0x17fe0-17fef | 16 | sram_signature | diff boot->a test save; code | f000:0184 |
 
 ## Game code that changes saved values (21)
 

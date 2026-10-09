@@ -6,17 +6,34 @@
 
 **Moero!! Pro Yakyuu Rookies** (Japanese: 燃えろ!!プロ野球 ルーキーズ) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was probably developed by TOSE and published by Jaleco. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e88e659cc04fc08a04b8c881f62fe086c5cdab06`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/moero-pro-yakyuu-rookies/title-menus/f000044.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000044.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f000152.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000152.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f003070.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f003070.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Moero-Pro-Yakyuu-Rookies-Screenshots).
+
+## Save data
+
+
+**Checksum:** The little-endian word at slot+0 is the 16-bit sum of the 0x281 bytes from slot+2 through slot+0x282, computed at b000:e1fa; a slot counts as valid only when the sum matches and is non-zero, checked at c000:7c40. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, pitcher: earned run average, pitcher: outs recorded, pitcher: earned runs, saved stats, opponent, slot and more.
+
+**How to save and load:**
+
+- Saving is only in the pennant race (ペナントレース) mode.
+- After each pennant-race game, the result screen leads to a "データセーブ" (data save) screen with three slots.
+- Pick a slot and press A; if the slot already holds a season, choose to overwrite it.
+- The slot then shows your team letter and the number of games played (for example "Dチーム 1戦").
+- To load: on the title menu choose つづきから (continue), then pick the slot on the "データロード" list.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/moero-pro-yakyuu-rookies/moero-pro-yakyuu-rookies.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Moero!! Pro Yakyuu Rookies save map](Moero-Pro-Yakyuu-Rookies-Save-map)**
 
 ## Controls
 

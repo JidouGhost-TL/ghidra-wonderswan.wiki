@@ -69,19 +69,19 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x054e-05bf | 114 | save_image | code 4000:77b6/7a8d/7a41; diff s126/s127/s128 | 4000:77b6,4000:7a41,4000:9f58 |
-| 0x054e | 1 | sv_ghost | code 4000:77d1; diff s127->s128 | 4000:77b6 |
+| 0x054e-05bf | 114 | save_image | code 4000:77b6/7a8d/7a41; diff test saves | 4000:77b6,4000:7a41,4000:9f58 |
+| 0x054e | 1 | sv_ghost | code 4000:77d1; diff test saves | 4000:77b6 |
 | 0x054f | 1 | sv_hold | code 4000:77d7 | 4000:77b6 |
-| 0x0550 | 1 | sv_next | code 4000:77dd; diff s126->s127 | 4000:77b6 |
+| 0x0550 | 1 | sv_next | code 4000:77dd; diff test saves | 4000:77b6 |
 | 0x0551 | 1 | sv_opt_cursor | code 4000:77e3 | 4000:77b6 |
 | 0x0552 | 1 | sv_bgm | code 4000:77e9 | 4000:77b6 |
 | 0x0553 | 1 | sv_se | code 4000:77ef | 4000:77b6 |
 | 0x0554-05bf | 108 | sv_rankings | code 4000:77f2-79e0 | 4000:77b6 |
 | 0x054e-054f | 2 | eep_000 | earlier: treated as one 2-byte field; DISPROVEN: bytes 054e/054f are two separate options (ghost, hold) | 18 |
-| 0x0550 | 1 | eep_002 |  [earlier row; superseded by row above] | 7 |
-| 0x0551 | 1 | eep_003 |  [earlier row; superseded by row above] | 2 |
-| 0x0552 | 1 | eep_004 |  [earlier row; superseded by row above] | 3 |
-| 0x0553 | 1 | eep_005 |  [earlier row; superseded by row above] | 2 |
+| 0x0550 | 1 | eep_002 | [earlier row; superseded by row above] | 7 |
+| 0x0551 | 1 | eep_003 | [earlier row; superseded by row above] | 2 |
+| 0x0552 | 1 | eep_004 | [earlier row; superseded by row above] | 3 |
+| 0x0553 | 1 | eep_005 | [earlier row; superseded by row above] | 2 |
 | 0x0554-05be | 107 | eep_006 | earlier: one 107-byte field; refined: 0554-05bf rankings (see sv_rankings) | 2 |
 
 ## Game code that changes saved values (31)

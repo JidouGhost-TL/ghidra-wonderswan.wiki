@@ -39,8 +39,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0xeeprom:14 | 4 | ee_endless_best_score | code c000:230c; diff s60/s79 | c000:230c |
-| 0xeeprom:18 | 2 | ee_endless_best_time | diff s60=243 s79=131 vs screens; code c000:2342 | c000:2348 |
+| 0xeeprom:14 | 4 | ee_endless_best_score | code c000:230c; diff test saves | c000:230c |
+| 0xeeprom:18 | 2 | ee_endless_best_time | diff test save: 243 test save: 131 vs screens; code c000:2342 | c000:2348 |
 | 0xeeprom:1a | 1 | ee_endless_best_level | code c000:2358 | c000:235e |
 | 0xeeprom:1b | 1 | ee_endless_best_portrait | code c000:234d; diff 0x41 | c000:235e |
 | 0xeeprom:00 | 8 | ee_ranking_values | code c000:e315 | c000:e315 c000:2368 c000:d8b2 |

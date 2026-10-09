@@ -6,17 +6,42 @@
 
 **Macross: True Love Song** (Japanese: 超時空要塞マクロス 〜トゥルー・ラブソング〜) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Lay-Up and published by Layup. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/macross-true-love-song/opening/f000002.png"><img src="images/macross-true-love-song/opening/f000002.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f000090.png"><img src="images/macross-true-love-song/opening/f000090.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/title-menus/f000430.png"><img src="images/macross-true-love-song/title-menus/f000430.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f001100.png"><img src="images/macross-true-love-song/opening/f001100.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f001278.png"><img src="images/macross-true-love-song/opening/f001278.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f004798.png"><img src="images/macross-true-love-song/opening/f004798.png" width="224" alt="Macross: True Love Song screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Macross-True-Love-Song-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- SRAM 0x0-0x1ff (512 bytes) <-> RAM 0x0200
+- SRAM 0x400-0x5ff (512 bytes) <-> RAM 0x0200
+- SRAM 0x800-0x9ff (512 bytes) <-> RAM 0x0200
+- SRAM 0xc00-0xdff (512 bytes) <-> RAM 0x0200
+- SRAM 0x1000-0x11ff (512 bytes) <-> RAM 0x0200
+
+**Checksum:** None. The save routine at 4000:14cc and the load routine at 4000:1493 are plain 0x100-word copies; the only integrity check is an 8-byte signature at SRAM 0x1400 (17 0B 0D 1D 19 1D 03 01), compared with the ROM copy at 4000:1364 at power-on, and SRAM 0000-17FF is wiped if it does not match.
+
+**What the save holds:** 62 fields are mapped, including slot, fighter, gerwalk, battroid, schedule, day, month, popularity, hp max, hp, week, mission count x, week start day, week start month and more.
+
+**How to save and load:**
+
+- The game saves to the cartridge's battery memory, which has 5 save slots.
+- At the end of each in-game week the story stops at a save screen: press A to save (B skips), pick a slot 1-5 with up/down, press A and answer YES.
+- Each slot is listed by the week it was saved in, for example "August 16~ August 22".
+- To load, choose CONTINUE on the title menu (it only appears once a slot is used), pick the slot, press A and answer YES.
+- There is no checksum: if the cartridge memory loses its format mark, the game clears all 5 slots at power-on.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/macross-true-love-song/macross-true-love-song.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Macross: True Love Song save map](Macross-True-Love-Song-Save-map)**
 
 ## Controls
 

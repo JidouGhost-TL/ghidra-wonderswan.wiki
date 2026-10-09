@@ -45,18 +45,18 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x17d00 | 4 | save_signature | code 8000:0743 write, 8000:0802 check; load trace s111 | 8000:0743 |
-| 0x17d04 | 1 | opt_bgm_on | code 8000:B129; shot s31 | 8000:AD3E |
-| 0x17d05 | 1 | opt_se_on | code 8000:B130; diff s31->s32 | 8000:AD3E |
-| 0x17d06 | 1 | opt_cursor_style | code 8000:B121; diff s31->s32 | 8000:AD3E |
+| 0x17d00 | 4 | save_signature | code 8000:0743 write, 8000:0802 check; load trace a test save | 8000:0743 |
+| 0x17d04 | 1 | opt_bgm_on | code 8000:B129; shot a test save | 8000:AD3E |
+| 0x17d05 | 1 | opt_se_on | code 8000:B130; diff test saves | 8000:AD3E |
+| 0x17d06 | 1 | opt_cursor_style | code 8000:B121; diff test saves | 8000:AD3E |
 | 0x17d07 | 1 | opt_saved | code 8000:B133, 8000:077B | 8000:AD3E,8000:0775 |
-| 0x17d08 | 1 | gomoku_free_saved | code 8000:609F/60F4/078F; diff s8->s9 | 8000:6005,8000:60A9,8000:0789 |
+| 0x17d08 | 1 | gomoku_free_saved | code 8000:609F/60F4/078F; diff test saves | 8000:6005,8000:60A9,8000:0789 |
 | 0x17d09 | 4 | gomoku_free_header | code 8000:606E-6082 | 8000:6005 |
-| 0x17d0d | 225 | gomoku_free_board | code 8000:6034-6068; diff s110->s111 | 8000:6005 |
+| 0x17d0d | 225 | gomoku_free_board | code 8000:6034-6068; diff test saves | 8000:6005 |
 | 0x17dee | 1 | reversi_free_saved | code 8000:7A5C/7AB1/07A3 | 8000:79C7,8000:7A66,8000:079D |
 | 0x17def | 3 | reversi_free_header | code 8000:7A31-7A3F | 8000:79C7 |
 | 0x17df2 | 64 | reversi_free_board | code 8000:79F2-7A2E | 8000:79C7 |
-| 0x17e32 | 1 | gomoku_tour_active | code 8000:B51C/6098/07BC; diff s78->s79 | 8000:B47B,8000:6005,8000:07B1 |
+| 0x17e32 | 1 | gomoku_tour_active | code 8000:B51C/6098/07BC; diff test saves | 8000:B47B,8000:6005,8000:07B1 |
 | 0x17e33 | 4 | gomoku_tour_header | code 8000:606E-6082 | 8000:6005 |
 | 0x17e37 | 225 | gomoku_tour_board | code 8000:6034-6068, 8000:B50D | 8000:6005,8000:60A9,8000:B47B |
 | 0x17f18 | 1 | gomoku_tour_wins | code 8000:7798 inc | 8000:754D,8000:B47B,8000:07B1 |

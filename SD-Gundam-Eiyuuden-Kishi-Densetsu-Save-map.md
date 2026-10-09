@@ -86,7 +86,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x10cf8-11778 | 2689 | save_copy0 | code: d000:9082-90d7 writes (base n*0xA81); recomputed checksum s26/s61/s109 | d000:905b |
+| 0x10cf8-11778 | 2689 | save_copy0 | code: d000:9082-90d7 writes (base n*0xA81); recomputed checksum test saves | d000:905b |
 | 0x11779-121f9 | 2689 | save_copy1 | diff: identical to copy 0 in all saved states; code: same writer with n=1 | d000:905b |
 
 ## Game code that changes saved values (14)

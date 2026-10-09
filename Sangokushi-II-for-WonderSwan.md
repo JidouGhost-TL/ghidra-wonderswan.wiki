@@ -6,9 +6,9 @@
 
 **Sangokushi II for WonderSwan** (Japanese: 三國志II for ワンダースワン) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed and published by Koei. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3e7492478059d142a6a41b40219eba0c688a8e3f`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -23,6 +23,24 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - **Developer error message (ASSERT)**: The text "ASSERT! NO.%d" (with a number filled in) sits among the game's message texts. It was most likely a developer error message shown when an internal check failed. The code that would print it has not been found. (left in the code; no way in without a patch)
 - **Ending debug label**: The text "ending debug" sits next to the ending and staff credit texts, along with fill-in number and name formats. It was most likely a developer label or message used while testing the ending. The code that would print it has not been found. (left in the code; no way in without a patch)
 - **Number label text**: A short "No.%d" text (a number label) next to the ASSERT and ending debug texts, probably shared by them. Nothing uses it that has been found. (left in the code; no way in without a patch)
+
+## Save data
+
+
+**Checksum:** It is a 16-bit sum of the 0x1BCA data bytes starting at slot+8, stored little-endian at slot+6; computed at a9e1:02a5, written at a9e1:0346 and checked at bbfd:00c0. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 78 fields are mapped, including work scratch, live game state, slots, hdr year, hdr month, hdr players, hdr ruler person, checksum, slot data, year, month, current ruler, officers, off int and more.
+
+**How to save and load:**
+
+- The game saves only when you choose to: on your turn open the last command (system), pick Record (きろく), answer Yes, then pick one of three slots.
+- Each slot shows the year, month and your ruler's name; an empty slot reads "record new".
+- To load, choose the top option on the title menu, "continue where you left off" (これまでのつづきをする), then pick a slot.
+- If a slot's data is damaged the game warns you and asks whether to load it anyway; if you say no, that slot is cleared.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-ii-for-wonderswan/sangokushi-ii-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Sangokushi II for WonderSwan save map](Sangokushi-II-for-WonderSwan-Save-map)**
 
 ## Controls
 

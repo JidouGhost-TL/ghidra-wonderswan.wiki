@@ -74,26 +74,26 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
 | 0x0842-1730 | 3823 | sram_580c | earlier round (static reset init; kept); = system data block payload, see sys_records_* | 5 |
-| 0x0842-08c1 | 128 | sys_records_in_use | code 3000:0c4f; s60 | 3000:0c4f |
+| 0x0842-08c1 | 128 | sys_records_in_use | code 3000:0c4f; a test save | 3000:0c4f |
 | 0x08c2-0941 | 128 | sys_record_pool | code 3000:0c15 | 3000:0c15 |
 | 0x0942 | 1 | sys_records_used | code 3000:0bf6 | 3000:0bf6 |
 | 0x0943 | 1 | sys_pool_size | code 3000:0bff,0c27 | 3000:0bff,3000:0c27 |
 | 0x0944-1643 | 3328 | sys_records | code 3000:0c66 | 3000:0c6e,3000:0c8f |
 | 0xf37c | 1 | navi_value | code 6264:07a3; default 60f8:0109 | 6264:07a6 |
-| 0xf37d | 1 | navi_id | code 6264:0819; RAMWATCH s79 writer 6264:06e8 | 6264:06e8,6264:0828 |
-| 0xf37e-f389 | 12 | deck_slots | code 6264:071a; RAMWATCH s75 writer 6264:0738 (swap) | 6264:06fa,6264:070b,6264:0713,6264:0738 |
-| 0xf38a-f3c5 | 60 | chip_folder | code 6264:07c8; RAMWATCH s75 writers 6264:0ab5/0ac6 (swap) | 6264:07ea,6264:07f9,6264:0aa0 area |
+| 0xf37d | 1 | navi_id | code 6264:0819; RAMWATCH a test save writer 6264:06e8 | 6264:06e8,6264:0828 |
+| 0xf37e-f389 | 12 | deck_slots | code 6264:071a; RAMWATCH a test save writer 6264:0738 (swap) | 6264:06fa,6264:070b,6264:0713,6264:0738 |
+| 0xf38a-f3c5 | 60 | chip_folder | code 6264:07c8; RAMWATCH a test save writers 6264:0ab5/0ac6 (swap) | 6264:07ea,6264:07f9,6264:0aa0 area |
 | 0xf3c6-f3c7 | 2 | folder_bytes | code 6264:080a/0812 | 6264:080a,6264:0812 |
 | 0xf3c8 | 1 | unk_f3c8 | code 6264:14f8 | 6264:14f8 |
-| 0xf3ca-f4c2 | 249 | chip_collection | code 6264:016a/01da; RAMWATCH s79 clear 6264:01ac | 6264:01ac,6264:0184 |
-| 0xf4c3-f5bb | 249 | pack_list | code 6264:02ab; RAMWATCH s79 fill 6264:0036 | 6264:0036,6264:00c4,6264:0128 |
-| 0xf5bc-f6b4 | 249 | pack_counts | code 6264:0267; RAMWATCH s79 clear 6264:027c | 6264:027c |
+| 0xf3ca-f4c2 | 249 | chip_collection | code 6264:016a/01da; RAMWATCH a test save clear 6264:01ac | 6264:01ac,6264:0184 |
+| 0xf4c3-f5bb | 249 | pack_list | code 6264:02ab; RAMWATCH a test save fill 6264:0036 | 6264:0036,6264:00c4,6264:0128 |
+| 0xf5bc-f6b4 | 249 | pack_counts | code 6264:0267; RAMWATCH a test save clear 6264:027c | 6264:027c |
 | 0xf6c3-f6ce | 12 | navi_record_a | code 6264:15f3-165c | 6264:1602-165c |
 | 0xf71d-f728 | 12 | lists_1_2 | code 6264:1599 | 6264:0004 via 1599 |
-| 0xf729-f732 | 10 | navi_record_b | code 60f8:00c1-0100 (pointer RAM 2802); RAMWATCH s79 | 60f8:00c1-0100 |
+| 0xf729-f732 | 10 | navi_record_b | code 60f8:00c1-0100 (pointer RAM 2802); RAMWATCH a test save | 60f8:00c1-0100 |
 | 0xf7a2-f7cd | 44 | record_counters | code 3000:0761,4b12,5a60,650f,684e; 2000:fe8a | see routines |
 | 0xf7ce | 2 | money_x100 | code 2000:960e (x100 display) | - |
-| 0xf7da | 2 | playtime_ticks | code 2000:99ba; RAMWATCH s74-s78 writer 2997:004f | 2000:99ba |
+| 0xf7da | 2 | playtime_ticks | code 2000:99ba; RAMWATCH a test save-a test save writer 2997:004f | 2000:99ba |
 | 0xf7dc | 2 | playtime_minutes | code 2000:99de | 2000:99de,2000:9a02 |
 | 0xf7de | 1 | msg_seen_flag | code 2000:cae7 | 2000:cae7 |
 

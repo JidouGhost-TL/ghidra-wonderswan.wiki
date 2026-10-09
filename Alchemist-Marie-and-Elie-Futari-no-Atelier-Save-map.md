@@ -65,10 +65,10 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
 | 0x15b00-16711 | 3090 | sram_5b00 | code c000:a069 writes (via e000:1467), c000:a0b0 reads; recomputed sum8 0x404; earlier row kept, refined | c000:a069 |
-| 0x10100-11cf7 | 0x1cf8 | sram_slots_A | code c000:9ffc; diff s141/s157; recomputed sum8 | c000:9ffc |
+| 0x10100-11cf7 | 0x1cf8 | sram_slots_A | code c000:9ffc; diff test saves; recomputed sum8 | c000:9ffc |
 | 0x11df8-139ef | 0x1cf8 | sram_slots_B | code c000:9ffc | c000:9ffc |
 | 0x13af0-156e7 | 0x1cf8 | sram_slots_C | code c000:9ffc | c000:9ffc |
-| 0x157e8 | 2 | sram_last_slot | code c000:9be3; diff s141=0 s157=1 | c000:9b22,c000:9bb0 |
+| 0x157e8 | 2 | sram_last_slot | code c000:9be3; diff test save: 0 test save: 1 | c000:9b22,c000:9bb0 |
 
 ## Game code that changes saved values (20)
 

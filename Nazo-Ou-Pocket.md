@@ -6,17 +6,38 @@
 
 **Nazo-Ou Pocket** (Japanese: 謎王pocket) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was probably developed by Avit and published by Bandai Visual. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b358c65bae818c4b3de6bf668d16c311534036c2`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/nazo-ou-pocket/opening/f000086.png"><img src="images/nazo-ou-pocket/opening/f000086.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f000342.png"><img src="images/nazo-ou-pocket/opening/f000342.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f000716.png"><img src="images/nazo-ou-pocket/opening/f000716.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f001958.png"><img src="images/nazo-ou-pocket/opening/f001958.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f002248.png"><img src="images/nazo-ou-pocket/opening/f002248.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f002352.png"><img src="images/nazo-ou-pocket/opening/f002352.png" width="224" alt="Nazo-Ou Pocket screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Nazo-Ou-Pocket-Screenshots).
+
+## Save data
+
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x54-0x55 (2 bytes) <-> RAM 0xc
+- cartridge EEPROM 0x80-0x211 (402 bytes) <-> RAM 0x0140
+
+**Checksum:** None. The loader at 4000:bff8 only checks the marker word 0x0710 at byte 0x54; the word at 0x2E, which changes between saves, is a 32-bit play-time frame counter maintained by code at 4000:9747, matching the time shown on screen.
+
+**What the save holds:** 48 fields are mapped, including hp, hp max, player x, player y, play time, quiz sports, quiz arts, quiz science, quiz society, quiz literature history, magic.
+
+**How to save and load:**
+
+- Saving is done by hand: during play press START to open the status pages, flip with left/right to the page that asks セーブしますか？ and choose セーブする.
+- There is one save only; saving again replaces it. Nothing is saved automatically.
+- To load: on the title screen press START, choose 王国侵入モード, then choose 続世界 (continue) instead of 新世界 (new world); play resumes where you saved.
+- The record of quiz questions already asked is kept even when you start a 新世界, so questions are not repeated in a new game.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/nazo-ou-pocket/nazo-ou-pocket.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Detailed map of the saved fields traced so far: [Nazo-Ou Pocket save map](Nazo-Ou-Pocket-Save-map)**
 
 ## Controls
 

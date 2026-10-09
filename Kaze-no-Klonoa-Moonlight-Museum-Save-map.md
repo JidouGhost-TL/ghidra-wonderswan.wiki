@@ -63,13 +63,13 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x10000-10007 | 8 | sram_signature | code 4000:F2BE; diff boot->s1; bootreads pc 4000:F2D7 | 4000:F2BE |
-| 0x10040-10041 | 2 | sram_midvision_marker | code 4000:F34F/F3DF/F3FC; diff s44->s53, s155->s156 | 4000:F332,4000:F3FC |
-| 0x10042-10061 | 32 | sram_midvision_record | code 4000:F332 ax=0 si=13e0 cx=10h; bootreads pc 4000:F32A (load) | 4000:F332 |
+| 0x10000-10007 | 8 | sram_signature | code 4000:F2BE; diff boot->a test save; boot-time reads pc 4000:F2D7 | 4000:F2BE |
+| 0x10040-10041 | 2 | sram_midvision_marker | code 4000:F34F/F3DF/F3FC; diff test saves, test saves | 4000:F332,4000:F3FC |
+| 0x10042-10061 | 32 | sram_midvision_record | code 4000:F332 ax=0 si=13e0 cx=10h; boot-time reads pc 4000:F32A (load) | 4000:F332 |
 | 0x10080-100bf | 64 | sram_file_slot1 | code 4000:F332/F302 ax=1 | 4000:F332 |
 | 0x100c0-100ff | 64 | sram_file_slot2 | code ax=2 | 4000:F332 |
 | 0x10100-1013f | 64 | sram_file_slot3 | code ax=3 | 4000:F332 |
-| 0x10140-1017f | 64 | sram_current_game | code ax=4 (4000:24AA save; 4000:101B, 265B, 294B load); diff s26->s27 | 4000:F332 |
+| 0x10140-1017f | 64 | sram_current_game | code ax=4 (4000:24AA save; 4000:101B, 265B, 294B load); diff test saves | 4000:F332 |
 
 ## Game code that changes saved values (17)
 

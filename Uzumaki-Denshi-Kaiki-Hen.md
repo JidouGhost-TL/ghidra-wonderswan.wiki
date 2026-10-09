@@ -52,9 +52,24 @@ Found in the game code, but not reachable in the game and without a patch:
 ## Save data
 
 
-No checksum over the save blocks was found.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**What the save holds:** 2 fields are mapped, including st0643_, st0645_.
+- cartridge EEPROM 0x4-0x15 (18 bytes) <-> RAM 0x0643
+- cartridge EEPROM 0x5e-0x5f (2 bytes) <-> RAM 0x0655
+
+**Checksum:** It is the sum, modulo 0x10000, of the ten little-endian words at 0x02-0x15, stored little-endian at 0x16; written at 4000:5c64, and the checker at 4000:5dc6 first tests the "UZ" magic, then the sum. The page-read bits at 0x60-0x7F, the bonus record at 0x5E and the format mark at 0x00 are all outside the sum. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 22 fields are mapped, including format mark, save magic, current page, read position, resume point, text speed, background brightness, checksum, pages read.
+
+**How to save and load:**
+
+- There is one save. While reading, press START to open the menu and choose the bottom item 保存して終了 (Save and quit).
+- The game saves the page you are on, your text speed and background brightness, and then asks you to switch the power off or press a button.
+- To load, choose 続きから読む (Continue) on the title menu; when a save exists the cursor starts on it, and reading resumes at the last line you were waiting on.
+- Pages you have read are remembered automatically (without saving); the menu item ページめくり (page turning) lets you jump back to any page already read.
+- Reaching an ending unlocks the ??? item on the title menu.
+
+**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-denshi-kaiki-hen/uzumaki-denshi-kaiki-hen.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Detailed map of the saved fields traced so far: [Uzumaki: Denshi Kaiki Hen save map](Uzumaki-Denshi-Kaiki-Hen-Save-map)**
 

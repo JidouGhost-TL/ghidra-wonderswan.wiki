@@ -62,8 +62,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x01c00 | 1 | cur_episode | code 2000:4937,2000:ca71; diff s78 | 2000:4937,2000:ca85,2000:caa3,2000:dfd9 (load) |
-| 0x01c01 | 1 | save_state_flags | code 2000:dee8,2000:eba9,2000:de7f; diff s74->s78 | script (generic set) |
+| 0x01c00 | 1 | cur_episode | code 2000:4937,2000:ca71; diff a test save | 2000:4937,2000:ca85,2000:caa3,2000:dfd9 (load) |
+| 0x01c01 | 1 | save_state_flags | code 2000:dee8,2000:eba9,2000:de7f; diff test saves | script (generic set) |
 | 0x01c02 | 2 | cur_map | code 2000:3495,2000:deff,2000:4a97 | 2000:3495 (warp, from script operand) |
 | 0x01c04 | 2 | player_x | code 2000:34a2,2000:43b2 | 2000:34a2 (warp tile X<<cl),2000:43b2 (from 01c26) |
 | 0x01c06 | 2 | player_y | code 2000:34ac,2000:43ac | 2000:34ac,2000:43ac (from 01c28) |
@@ -82,8 +82,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x01c83 | 2 | sum_b | code 2000:df24 | 2000:df35 |
 | 0x01c85 | 1 | parts_count | code 2000:cea6 | 2000:cea6,2000:cfc1 |
 | 0x01c86 | 1024 | parts_list | code 2000:ce98 | 2000:ce98 (from 0010:0605 new-parts buffer),2000:aca5,2000:b3fe |
-| 0x01f86 | 1 | sel_mecha | diff s78->s88; code 2000:c6ae | 2000:c6ae |
-| 0x01f88 | 2 | sel_mecha_ptr | diff s78->s88; code 2000:c6b4 | 2000:c6b4,2000:cf52,2000:e072 |
+| 0x01f86 | 1 | sel_mecha | diff test saves; code 2000:c6ae | 2000:c6ae |
+| 0x01f88 | 2 | sel_mecha_ptr | diff test saves; code 2000:c6b4 | 2000:c6b4,2000:cf52,2000:e072 |
 | 0x01f8a | 267 | mecha_records | code 2000:e072-e08a | 2000:c1fb (stat rebuild),2000:ad06 |
 | 0x021ac | 2 | sum_c | code 2000:df59 | 2000:df6a |
 

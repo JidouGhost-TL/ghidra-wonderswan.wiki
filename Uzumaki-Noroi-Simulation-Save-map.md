@@ -57,14 +57,14 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x04b5 | 1 | maimai_in_use | code 4000:a490, 4000:a8ad | 4000:bd93 (load) |
 | 0x04bb-04d3 | 26 | maimai_stats | code 4000:a490 | 4000:a490, snail mode 4000:8ce3 subroutines |
 | 0x04e1-04e2 | 2 | slot_mark | code 4000:bc5b | 4000:bc5b |
-| 0x04e3-04e4 | 2 | slot_checksum | code 4000:bc5b; recomputed s93/s178/s189 | 4000:bc5b |
-| 0x04e5 | 1 | scenario | code 4000:c065, 4000:c59e; diff s93 | 4000:bfea (=0), 4000:c065 (+1), 4000:7e90 (+-1 around retry) |
-| 0x04e6 | 1 | map_location | diff s93/s178/s189; code 4000:b055 | 4000:ae06/4000:ae17 (map cursor 4000:adfa), 4000:afe0, 4000:b007, 4000:b02e |
+| 0x04e3-04e4 | 2 | slot_checksum | code 4000:bc5b; recomputed test saves | 4000:bc5b |
+| 0x04e5 | 1 | scenario | code 4000:c065, 4000:c59e; diff a test save | 4000:bfea (=0), 4000:c065 (+1), 4000:7e90 (+-1 around retry) |
+| 0x04e6 | 1 | map_location | diff test saves; code 4000:b055 | 4000:ae06/4000:ae17 (map cursor 4000:adfa), 4000:afe0, 4000:b007, 4000:b02e |
 | 0x04e7 | 1 | scenario_step | code 4000:cefc..4000:d242 | scenario event routines 4000:cefc, 4000:cfca, 4000:d079, 4000:d0f2, 4000:d1a1, 4000:d242 |
 | 0x04e8 | 1 | unk_04e8 | code 4000:bfea | 4000:bfea |
-| 0x04e9 | 1 | lives | code 4000:86c6, 4000:7e90; screen s93 | 4000:bfea/4000:c0b2.. (=3..5 per scenario), 4000:86c6 (= event result) |
+| 0x04e9 | 1 | lives | code 4000:86c6, 4000:7e90; screen a test save | 4000:bfea/4000:c0b2.. (=3..5 per scenario), 4000:86c6 (= event result) |
 | 0x04ea-04f7 | 14 | location_gauge | code 4000:cb30, 4000:cb48 | 4000:cb48 (from 4000:86c6), 4000:c177 |
-| 0x04f8-0537 | 64 | item_table | code 4000:8552, 4000:8575; diff s93->s189 | 4000:8575 (from 4000:ce70), 4000:c1d2, 4000:c1e6, 4000:bfc1 |
+| 0x04f8-0537 | 64 | item_table | code 4000:8552, 4000:8575; diff test saves | 4000:8575 (from 4000:ce70), 4000:c1d2, 4000:c1e6, 4000:bfc1 |
 | 0x0538-0577 | 64 | item_table_checkpoint | code 4000:c1be, 4000:c1d2 | 4000:c1be |
 | 0x0578-0579 | 2 | unk_0578 | code 4000:720e | 4000:720e |
 | 0x057a-0599 | 32 | look_progress | code 4000:7349, 4000:732c | 4000:7349 (from 4000:73d7 script engine), 4000:7259 |
