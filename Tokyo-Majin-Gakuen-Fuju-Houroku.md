@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Tokyo-Majin-Gakuen-Fuju-Houroku-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Tokyo-Majin-Gakuen-Fuju-Houroku-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/slither-link/title-menus/f000046.png"><img src="images/slither-link/title-menus/f000046.png" width="144" alt="Slither Link screenshot"></a> <a href="images/slither-link/title-menus/f000312.png"><img src="images/slither-link/title-menus/f000312.png" width="144" alt="Slither Link screenshot"></a> <a href="images/slither-link/title-menus/f003000.png"><img src="images/slither-link/title-menus/f003000.png" width="144" alt="Slither Link screenshot"></a> <a href="images/slither-link/title-menus/f003088.png"><img src="images/slither-link/title-menus/f003088.png" width="144" alt="Slither Link screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 5 pictures: [screenshot gallery](Slither-Link-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Slither-Link-Screenshots).
 
 ## Controls
 

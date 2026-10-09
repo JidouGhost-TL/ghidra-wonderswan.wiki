@@ -16,6 +16,13 @@ Part of [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scen
 <tr><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f002448.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f002448.png" width="224" alt="Frame 2,448 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A"></a><br><sub>Frame 2,448 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A</sub></td><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f002724.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f002724.png" width="224" alt="Frame 2,724 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START, A"></a><br><sub>Frame 2,724 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (5)
+
+<table>
+<tr><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p001.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p001.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p002.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p002.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p003.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p003.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td></tr>
+<tr><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p004.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p004.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p005.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p005.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

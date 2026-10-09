@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/final-fantasy/opening/f001152.png"><img src="images/final-fantasy/opening/f001152.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f002052.png"><img src="images/final-fantasy/opening/f002052.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f002412.png"><img src="images/final-fantasy/opening/f002412.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f003454.png"><img src="images/final-fantasy/opening/f003454.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f004504.png"><img src="images/final-fantasy/opening/f004504.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f005584.png"><img src="images/final-fantasy/opening/f005584.png" width="224" alt="Final Fantasy screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Final-Fantasy-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 46 pictures: [screenshot gallery](Final-Fantasy-Screenshots).
 
 ## Save data
 

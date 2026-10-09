@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/final-fantasy-iv/opening/f000344.png"><img src="images/final-fantasy-iv/opening/f000344.png" width="224" alt="Final Fantasy IV screenshot"></a> <a href="images/final-fantasy-iv/opening/f000452.png"><img src="images/final-fantasy-iv/opening/f000452.png" width="224" alt="Final Fantasy IV screenshot"></a> <a href="images/final-fantasy-iv/title-menus/f000182.png"><img src="images/final-fantasy-iv/title-menus/f000182.png" width="224" alt="Final Fantasy IV screenshot"></a> <a href="images/final-fantasy-iv/title-menus/f000288.png"><img src="images/final-fantasy-iv/title-menus/f000288.png" width="224" alt="Final Fantasy IV screenshot"></a> <a href="images/final-fantasy-iv/title-menus/f001196.png"><img src="images/final-fantasy-iv/title-menus/f001196.png" width="224" alt="Final Fantasy IV screenshot"></a> <a href="images/final-fantasy-iv/title-menus/f001376.png"><img src="images/final-fantasy-iv/title-menus/f001376.png" width="224" alt="Final Fantasy IV screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Final-Fantasy-IV-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 60 pictures: [screenshot gallery](Final-Fantasy-IV-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -15,3 +15,10 @@ Part of [Robot Works](Robot-Works); all games: [Home](Home). Emulator screenshot
 <tr><td><a href="images/robot-works/title-menus/f000888.png"><img src="images/robot-works/title-menus/f000888.png" width="224" alt="Frame 888 after pressing START, A, START"></a><br><sub>Frame 888 after pressing START, A, START</sub></td><td><a href="images/robot-works/title-menus/f000962.png"><img src="images/robot-works/title-menus/f000962.png" width="224" alt="Frame 962 after pressing START, A, START"></a><br><sub>Frame 962 after pressing START, A, START</sub></td><td><a href="images/robot-works/title-menus/f001058.png"><img src="images/robot-works/title-menus/f001058.png" width="224" alt="Frame 1,058 after pressing START, A, START, A"></a><br><sub>Frame 1,058 after pressing START, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (5)
+
+<table>
+<tr><td><a href="images/robot-works/playthrough/p001.png"><img src="images/robot-works/playthrough/p001.png" width="224" alt="Robot Works"></a></td><td><a href="images/robot-works/playthrough/p002.png"><img src="images/robot-works/playthrough/p002.png" width="224" alt="Robot Works"></a></td><td><a href="images/robot-works/playthrough/p003.png"><img src="images/robot-works/playthrough/p003.png" width="224" alt="Robot Works"></a></td></tr>
+<tr><td><a href="images/robot-works/playthrough/p004.png"><img src="images/robot-works/playthrough/p004.png" width="224" alt="Robot Works"></a></td><td><a href="images/robot-works/playthrough/p005.png"><img src="images/robot-works/playthrough/p005.png" width="224" alt="Robot Works"></a></td></tr>
+</table>
+

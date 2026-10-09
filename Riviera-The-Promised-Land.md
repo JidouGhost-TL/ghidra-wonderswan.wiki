@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/riviera-the-promised-land/opening/f000556.png"><img src="images/riviera-the-promised-land/opening/f000556.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f000736.png"><img src="images/riviera-the-promised-land/opening/f000736.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f001004.png"><img src="images/riviera-the-promised-land/opening/f001004.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f002174.png"><img src="images/riviera-the-promised-land/opening/f002174.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f003746.png"><img src="images/riviera-the-promised-land/opening/f003746.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f005210.png"><img src="images/riviera-the-promised-land/opening/f005210.png" width="224" alt="Riviera: The Promised Land screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Riviera-The-Promised-Land-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 65 pictures: [screenshot gallery](Riviera-The-Promised-Land-Screenshots).
 
 ## Save data
 

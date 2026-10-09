@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/ring-infinity/opening/f000002.png"><img src="images/ring-infinity/opening/f000002.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/opening/f000112.png"><img src="images/ring-infinity/opening/f000112.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f000316.png"><img src="images/ring-infinity/title-menus/f000316.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f000466.png"><img src="images/ring-infinity/title-menus/f000466.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f001172.png"><img src="images/ring-infinity/title-menus/f001172.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f002736.png"><img src="images/ring-infinity/title-menus/f002736.png" width="224" alt="Ring Infinity screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Ring-Infinity-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Ring-Infinity-Screenshots).
 
 ## Save data
 

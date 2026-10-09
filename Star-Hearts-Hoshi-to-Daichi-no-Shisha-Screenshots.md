@@ -22,6 +22,13 @@ Part of [Star Hearts: Hoshi to Daichi no Shisha](Star-Hearts-Hoshi-to-Daichi-no-
 <tr><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/title-menus/f000416.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/title-menus/f000416.png" width="224" alt="Frame 416 after pressing START, A, A"></a><br><sub>Frame 416 after pressing START, A, A</sub></td></tr>
 </table>
 
+## Playthrough (5)
+
+<table>
+<tr><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p001.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p001.png" width="224" alt="Star Hearts: Hoshi to Daichi no Shisha"></a></td><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p002.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p002.png" width="224" alt="Star Hearts: Hoshi to Daichi no Shisha"></a></td><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p003.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p003.png" width="224" alt="Star Hearts: Hoshi to Daichi no Shisha"></a></td></tr>
+<tr><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p004.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p004.png" width="224" alt="Star Hearts: Hoshi to Daichi no Shisha"></a></td><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p005.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/playthrough/p005.png" width="224" alt="Star Hearts: Hoshi to Daichi no Shisha"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000068.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000068.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000368.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000368.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000736.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000736.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001304.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001304.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001420.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001420.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001896.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001896.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 89 pictures: [screenshot gallery](Hunter-x-Hunter-Michibikareshi-Mono-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 119 pictures: [screenshot gallery](Hunter-x-Hunter-Michibikareshi-Mono-Screenshots).
 
 ## Hidden features and debug menus
 

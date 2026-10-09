@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/morita-shougi-for-wonderswan/opening/f000088.png"><img src="images/morita-shougi-for-wonderswan/opening/f000088.png" width="224" alt="Morita Shougi for WonderSwan screenshot"></a> <a href="images/morita-shougi-for-wonderswan/title-menus/f001564.png"><img src="images/morita-shougi-for-wonderswan/title-menus/f001564.png" width="224" alt="Morita Shougi for WonderSwan screenshot"></a> <a href="images/morita-shougi-for-wonderswan/title-menus/f001672.png"><img src="images/morita-shougi-for-wonderswan/title-menus/f001672.png" width="224" alt="Morita Shougi for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Morita-Shougi-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Morita-Shougi-for-WonderSwan-Screenshots).
 
 ## Save data
 

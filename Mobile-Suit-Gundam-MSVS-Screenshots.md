@@ -18,6 +18,15 @@ Part of [Mobile Suit Gundam MSVS](Mobile-Suit-Gundam-MSVS); all games: [Home](Ho
 <tr><td><a href="images/mobile-suit-gundam-msvs/title-menus/f003044.png"><img src="images/mobile-suit-gundam-msvs/title-menus/f003044.png" width="144" alt="Frame 3,044 after pressing A, A, START, A, START, A, START, A, START, A, START, B, B, X3"></a><br><sub>Frame 3,044 after pressing A, A, START, A, START, A, START, A, START, A, START, B, B, X3</sub></td></tr>
 </table>
 
+## Playthrough (10)
+
+<table>
+<tr><td><a href="images/mobile-suit-gundam-msvs/playthrough/p001.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p001.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/playthrough/p002.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p002.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/playthrough/p003.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p003.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td></tr>
+<tr><td><a href="images/mobile-suit-gundam-msvs/playthrough/p004.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p004.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/playthrough/p005.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p005.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/playthrough/p006.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p006.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td></tr>
+<tr><td><a href="images/mobile-suit-gundam-msvs/playthrough/p007.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p007.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/playthrough/p008.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p008.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/playthrough/p009.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p009.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td></tr>
+<tr><td><a href="images/mobile-suit-gundam-msvs/playthrough/p010.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p010.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td></tr>
+</table>
+
 ## Debug and hidden features (20)
 
 <table>

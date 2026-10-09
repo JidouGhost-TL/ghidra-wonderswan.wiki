@@ -22,3 +22,9 @@ Part of [Inuyasha: Kagome no Sengoku Nikki](Inuyasha-Kagome-no-Sengoku-Nikki); a
 <tr><td><a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f001564.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f001564.png" width="224" alt="Frame 1,564 after pressing A, A, START, A, START, A"></a><br><sub>Frame 1,564 after pressing A, A, START, A, START, A</sub></td><td><a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f001596.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f001596.png" width="224" alt="Frame 1,596 after pressing A, A, START, A, START, A"></a><br><sub>Frame 1,596 after pressing A, A, START, A, START, A</sub></td><td><a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f001698.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f001698.png" width="224" alt="Frame 1,698 after pressing A, A, START, A, START, A, A"></a><br><sub>Frame 1,698 after pressing A, A, START, A, START, A, A</sub></td></tr>
 </table>
 
+## Playthrough (2)
+
+<table>
+<tr><td><a href="images/inuyasha-kagome-no-sengoku-nikki/playthrough/p001.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/playthrough/p001.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki"></a></td><td><a href="images/inuyasha-kagome-no-sengoku-nikki/playthrough/p002.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/playthrough/p002.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki"></a></td></tr>
+</table>
+

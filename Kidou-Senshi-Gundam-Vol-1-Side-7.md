@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/kidou-senshi-gundam-vol-1-side-7/opening/f000182.png"><img src="images/kidou-senshi-gundam-vol-1-side-7/opening/f000182.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot"></a> <a href="images/kidou-senshi-gundam-vol-1-side-7/opening/f000902.png"><img src="images/kidou-senshi-gundam-vol-1-side-7/opening/f000902.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot"></a> <a href="images/kidou-senshi-gundam-vol-1-side-7/opening/f001148.png"><img src="images/kidou-senshi-gundam-vol-1-side-7/opening/f001148.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot"></a> <a href="images/kidou-senshi-gundam-vol-1-side-7/opening/f001442.png"><img src="images/kidou-senshi-gundam-vol-1-side-7/opening/f001442.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot"></a> <a href="images/kidou-senshi-gundam-vol-1-side-7/opening/f001982.png"><img src="images/kidou-senshi-gundam-vol-1-side-7/opening/f001982.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot"></a> <a href="images/kidou-senshi-gundam-vol-1-side-7/opening/f003336.png"><img src="images/kidou-senshi-gundam-vol-1-side-7/opening/f003336.png" width="224" alt="Kidou Senshi Gundam Vol. 1: Side 7 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-1-Side-7-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-1-Side-7-Screenshots).
 
 ## Save data
 

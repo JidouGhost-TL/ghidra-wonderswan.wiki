@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/dragon-ball/opening/f000560.png"><img src="images/dragon-ball/opening/f000560.png" width="224" alt="Dragon Ball screenshot"></a> <a href="images/dragon-ball/opening/f001460.png"><img src="images/dragon-ball/opening/f001460.png" width="224" alt="Dragon Ball screenshot"></a> <a href="images/dragon-ball/opening/f002032.png"><img src="images/dragon-ball/opening/f002032.png" width="224" alt="Dragon Ball screenshot"></a> <a href="images/dragon-ball/opening/f002932.png"><img src="images/dragon-ball/opening/f002932.png" width="224" alt="Dragon Ball screenshot"></a> <a href="images/dragon-ball/opening/f003472.png"><img src="images/dragon-ball/opening/f003472.png" width="224" alt="Dragon Ball screenshot"></a> <a href="images/dragon-ball/opening/f004192.png"><img src="images/dragon-ball/opening/f004192.png" width="224" alt="Dragon Ball screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Dragon-Ball-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Dragon-Ball-Screenshots).
 
 ## Passwords and codes
 

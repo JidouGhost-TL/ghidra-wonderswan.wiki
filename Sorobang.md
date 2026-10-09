@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/sorobang/opening/f000092.png"><img src="images/sorobang/opening/f000092.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/opening/f000390.png"><img src="images/sorobang/opening/f000390.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f000648.png"><img src="images/sorobang/title-menus/f000648.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f000734.png"><img src="images/sorobang/title-menus/f000734.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f003442.png"><img src="images/sorobang/title-menus/f003442.png" width="144" alt="Sorobang screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Sorobang-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Sorobang-Screenshots).
 
 ## Save data
 

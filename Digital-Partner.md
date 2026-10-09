@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/digital-partner/opening/f000934.png"><img src="images/digital-partner/opening/f000934.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/opening/f002590.png"><img src="images/digital-partner/opening/f002590.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/opening/f005724.png"><img src="images/digital-partner/opening/f005724.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/title-menus/f000182.png"><img src="images/digital-partner/title-menus/f000182.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/title-menus/f000364.png"><img src="images/digital-partner/title-menus/f000364.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/title-menus/f000454.png"><img src="images/digital-partner/title-menus/f000454.png" width="224" alt="Digital Partner screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Digital-Partner-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 64 pictures: [screenshot gallery](Digital-Partner-Screenshots).
 
 ## Hidden features and debug menus
 

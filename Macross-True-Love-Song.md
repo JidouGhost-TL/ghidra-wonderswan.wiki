@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/macross-true-love-song/opening/f000002.png"><img src="images/macross-true-love-song/opening/f000002.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f000090.png"><img src="images/macross-true-love-song/opening/f000090.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/title-menus/f000430.png"><img src="images/macross-true-love-song/title-menus/f000430.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f001100.png"><img src="images/macross-true-love-song/opening/f001100.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f001278.png"><img src="images/macross-true-love-song/opening/f001278.png" width="224" alt="Macross: True Love Song screenshot"></a> <a href="images/macross-true-love-song/opening/f004798.png"><img src="images/macross-true-love-song/opening/f004798.png" width="224" alt="Macross: True Love Song screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Macross-True-Love-Song-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Macross-True-Love-Song-Screenshots).
 
 ## Save data
 

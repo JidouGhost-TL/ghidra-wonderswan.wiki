@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/dokodemo-hamster/opening/f000752.png"><img src="images/dokodemo-hamster/opening/f000752.png" width="224" alt="Dokodemo Hamster screenshot"></a> <a href="images/dokodemo-hamster/opening/f001406.png"><img src="images/dokodemo-hamster/opening/f001406.png" width="224" alt="Dokodemo Hamster screenshot"></a> <a href="images/dokodemo-hamster/opening/f001436.png"><img src="images/dokodemo-hamster/opening/f001436.png" width="224" alt="Dokodemo Hamster screenshot"></a> <a href="images/dokodemo-hamster/title-menus/f000134.png"><img src="images/dokodemo-hamster/title-menus/f000134.png" width="224" alt="Dokodemo Hamster screenshot"></a> <a href="images/dokodemo-hamster/title-menus/f000388.png"><img src="images/dokodemo-hamster/title-menus/f000388.png" width="224" alt="Dokodemo Hamster screenshot"></a> <a href="images/dokodemo-hamster/title-menus/f000670.png"><img src="images/dokodemo-hamster/title-menus/f000670.png" width="224" alt="Dokodemo Hamster screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Dokodemo-Hamster-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Dokodemo-Hamster-Screenshots).
 
 ## Save data
 

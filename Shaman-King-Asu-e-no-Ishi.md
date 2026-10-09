@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/shaman-king-asu-e-no-ishi/opening/f000082.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f000082.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001038.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001038.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001398.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001398.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001938.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001938.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f003398.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f003398.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f006212.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f006212.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Shaman-King-Asu-e-no-Ishi-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Shaman-King-Asu-e-no-Ishi-Screenshots).
 
 ## Save data
 

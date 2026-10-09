@@ -16,3 +16,9 @@ Part of [Digimon Tamers: Brave Tamer](Digimon-Tamers-Brave-Tamer); all games: [H
 <tr><td><a href="images/digimon-tamers-brave-tamer/title-menus/f001070.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f001070.png" width="224" alt="Frame 1,070 after pressing START, A, START, A, A"></a><br><sub>Frame 1,070 after pressing START, A, START, A, A</sub></td><td><a href="images/digimon-tamers-brave-tamer/title-menus/f002500.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f002500.png" width="224" alt="Frame 2,500 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,500 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A</sub></td><td><a href="images/digimon-tamers-brave-tamer/title-menus/f002562.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f002562.png" width="224" alt="Frame 2,562 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,562 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (3)
+
+<table>
+<tr><td><a href="images/digimon-tamers-brave-tamer/playthrough/p001.png"><img src="images/digimon-tamers-brave-tamer/playthrough/p001.png" width="224" alt="Digimon Tamers: Brave Tamer"></a></td><td><a href="images/digimon-tamers-brave-tamer/playthrough/p002.png"><img src="images/digimon-tamers-brave-tamer/playthrough/p002.png" width="224" alt="Digimon Tamers: Brave Tamer"></a></td><td><a href="images/digimon-tamers-brave-tamer/playthrough/p003.png"><img src="images/digimon-tamers-brave-tamer/playthrough/p003.png" width="224" alt="Digimon Tamers: Brave Tamer"></a></td></tr>
+</table>
+

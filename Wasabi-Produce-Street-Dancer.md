@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/wasabi-produce-street-dancer/opening/f000092.png"><img src="images/wasabi-produce-street-dancer/opening/f000092.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000272.png"><img src="images/wasabi-produce-street-dancer/opening/f000272.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000350.png"><img src="images/wasabi-produce-street-dancer/opening/f000350.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000438.png"><img src="images/wasabi-produce-street-dancer/opening/f000438.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000590.png"><img src="images/wasabi-produce-street-dancer/opening/f000590.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/title-menus/f000770.png"><img src="images/wasabi-produce-street-dancer/title-menus/f000770.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Wasabi-Produce-Street-Dancer-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Wasabi-Produce-Street-Dancer-Screenshots).
 
 ## Hidden features and debug menus
 

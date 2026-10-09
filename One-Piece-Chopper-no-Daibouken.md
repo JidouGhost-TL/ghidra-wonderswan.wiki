@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/one-piece-chopper-no-daibouken/opening/f000284.png"><img src="images/one-piece-chopper-no-daibouken/opening/f000284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f000354.png"><img src="images/one-piece-chopper-no-daibouken/opening/f000354.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f001284.png"><img src="images/one-piece-chopper-no-daibouken/opening/f001284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f001790.png"><img src="images/one-piece-chopper-no-daibouken/opening/f001790.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f004044.png"><img src="images/one-piece-chopper-no-daibouken/opening/f004044.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f004940.png"><img src="images/one-piece-chopper-no-daibouken/opening/f004940.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](One-Piece-Chopper-no-Daibouken-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 54 pictures: [screenshot gallery](One-Piece-Chopper-no-Daibouken-Screenshots).
 
 ## Hidden features and debug menus
 

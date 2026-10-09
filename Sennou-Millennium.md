@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sennou-millennium/opening/f000906.png"><img src="images/sennou-millennium/opening/f000906.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f001190.png"><img src="images/sennou-millennium/opening/f001190.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/title-menus/f000468.png"><img src="images/sennou-millennium/title-menus/f000468.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f001376.png"><img src="images/sennou-millennium/opening/f001376.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f011286.png"><img src="images/sennou-millennium/opening/f011286.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/title-menus/f000938.png"><img src="images/sennou-millennium/title-menus/f000938.png" width="224" alt="Sennou Millennium screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 15 pictures: [screenshot gallery](Sennou-Millennium-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Sennou-Millennium-Screenshots).
 
 ## Hidden features and debug menus
 

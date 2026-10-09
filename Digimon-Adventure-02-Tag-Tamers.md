@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/digimon-adventure-02-tag-tamers/opening/f000054.png"><img src="images/digimon-adventure-02-tag-tamers/opening/f000054.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot"></a> <a href="images/digimon-adventure-02-tag-tamers/opening/f000330.png"><img src="images/digimon-adventure-02-tag-tamers/opening/f000330.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot"></a> <a href="images/digimon-adventure-02-tag-tamers/opening/f002890.png"><img src="images/digimon-adventure-02-tag-tamers/opening/f002890.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot"></a> <a href="images/digimon-adventure-02-tag-tamers/opening/f005278.png"><img src="images/digimon-adventure-02-tag-tamers/opening/f005278.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot"></a> <a href="images/digimon-adventure-02-tag-tamers/opening/f006178.png"><img src="images/digimon-adventure-02-tag-tamers/opening/f006178.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot"></a> <a href="images/digimon-adventure-02-tag-tamers/title-menus/f000850.png"><img src="images/digimon-adventure-02-tag-tamers/title-menus/f000850.png" width="224" alt="Digimon Adventure 02: Tag Tamers screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 15 pictures: [screenshot gallery](Digimon-Adventure-02-Tag-Tamers-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Digimon-Adventure-02-Tag-Tamers-Screenshots).
 
 ## Passwords and codes
 

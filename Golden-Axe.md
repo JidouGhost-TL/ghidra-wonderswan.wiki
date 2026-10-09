@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/golden-axe/opening/f000624.png"><img src="images/golden-axe/opening/f000624.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f001344.png"><img src="images/golden-axe/opening/f001344.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f001704.png"><img src="images/golden-axe/opening/f001704.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f002244.png"><img src="images/golden-axe/opening/f002244.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f002558.png"><img src="images/golden-axe/opening/f002558.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f002854.png"><img src="images/golden-axe/opening/f002854.png" width="224" alt="Golden Axe screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 44 pictures: [screenshot gallery](Golden-Axe-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 74 pictures: [screenshot gallery](Golden-Axe-Screenshots).
 
 ## Hidden features and debug menus
 

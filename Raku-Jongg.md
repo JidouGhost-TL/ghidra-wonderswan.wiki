@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Online features](#online-features) · 
 
 <a href="images/raku-jongg/opening/f000496.png"><img src="images/raku-jongg/opening/f000496.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f005018.png"><img src="images/raku-jongg/opening/f005018.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f006612.png"><img src="images/raku-jongg/opening/f006612.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f009092.png"><img src="images/raku-jongg/opening/f009092.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f011702.png"><img src="images/raku-jongg/opening/f011702.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f012226.png"><img src="images/raku-jongg/opening/f012226.png" width="224" alt="Raku Jongg screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Raku-Jongg-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Raku-Jongg-Screenshots).
 
 ## Online features
 

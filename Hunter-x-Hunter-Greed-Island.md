@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/hunter-x-hunter-greed-island/opening/f000102.png"><img src="images/hunter-x-hunter-greed-island/opening/f000102.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f000396.png"><img src="images/hunter-x-hunter-greed-island/opening/f000396.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f000464.png"><img src="images/hunter-x-hunter-greed-island/opening/f000464.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f001008.png"><img src="images/hunter-x-hunter-greed-island/opening/f001008.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f001588.png"><img src="images/hunter-x-hunter-greed-island/opening/f001588.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f003286.png"><img src="images/hunter-x-hunter-greed-island/opening/f003286.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 164 pictures: [screenshot gallery](Hunter-x-Hunter-Greed-Island-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 190 pictures: [screenshot gallery](Hunter-x-Hunter-Greed-Island-Screenshots).
 
 ## Hidden features and debug menus
 

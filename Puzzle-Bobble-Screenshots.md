@@ -19,6 +19,17 @@ Part of [Puzzle Bobble](Puzzle-Bobble); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/puzzle-bobble/title-menus/f002158.png"><img src="images/puzzle-bobble/title-menus/f002158.png" width="144" alt="Frame 2,158 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START"></a><br><sub>Frame 2,158 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START</sub></td></tr>
 </table>
 
+## Playthrough (17)
+
+<table>
+<tr><td><a href="images/puzzle-bobble/playthrough/p001.png"><img src="images/puzzle-bobble/playthrough/p001.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p002.png"><img src="images/puzzle-bobble/playthrough/p002.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p003.png"><img src="images/puzzle-bobble/playthrough/p003.png" width="144" alt="Puzzle Bobble"></a></td></tr>
+<tr><td><a href="images/puzzle-bobble/playthrough/p004.png"><img src="images/puzzle-bobble/playthrough/p004.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p005.png"><img src="images/puzzle-bobble/playthrough/p005.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p006.png"><img src="images/puzzle-bobble/playthrough/p006.png" width="144" alt="Puzzle Bobble"></a></td></tr>
+<tr><td><a href="images/puzzle-bobble/playthrough/p007.png"><img src="images/puzzle-bobble/playthrough/p007.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p008.png"><img src="images/puzzle-bobble/playthrough/p008.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p009.png"><img src="images/puzzle-bobble/playthrough/p009.png" width="144" alt="Puzzle Bobble"></a></td></tr>
+<tr><td><a href="images/puzzle-bobble/playthrough/p010.png"><img src="images/puzzle-bobble/playthrough/p010.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p011.png"><img src="images/puzzle-bobble/playthrough/p011.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p012.png"><img src="images/puzzle-bobble/playthrough/p012.png" width="144" alt="Puzzle Bobble"></a></td></tr>
+<tr><td><a href="images/puzzle-bobble/playthrough/p013.png"><img src="images/puzzle-bobble/playthrough/p013.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p014.png"><img src="images/puzzle-bobble/playthrough/p014.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p015.png"><img src="images/puzzle-bobble/playthrough/p015.png" width="144" alt="Puzzle Bobble"></a></td></tr>
+<tr><td><a href="images/puzzle-bobble/playthrough/p016.png"><img src="images/puzzle-bobble/playthrough/p016.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p017.png"><img src="images/puzzle-bobble/playthrough/p017.png" width="144" alt="Puzzle Bobble"></a></td></tr>
+</table>
+
 ## Debug and hidden features (10)
 
 <table>

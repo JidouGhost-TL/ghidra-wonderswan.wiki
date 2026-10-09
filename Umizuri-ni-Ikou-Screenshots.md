@@ -16,6 +16,14 @@ Part of [Umizuri ni Ikou!](Umizuri-ni-Ikou); all games: [Home](Home). Emulator s
 <tr><td><a href="images/umizuri-ni-ikou/title-menus/f000774.png"><img src="images/umizuri-ni-ikou/title-menus/f000774.png" width="224" alt="Frame 774 after pressing START, A, START, A, B"></a><br><sub>Frame 774 after pressing START, A, START, A, B</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f001558.png"><img src="images/umizuri-ni-ikou/title-menus/f001558.png" width="224" alt="Frame 1,558 after pressing START, A, START, A, B, B, X3, A"></a><br><sub>Frame 1,558 after pressing START, A, START, A, B, B, X3, A</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f001590.png"><img src="images/umizuri-ni-ikou/title-menus/f001590.png" width="224" alt="Frame 1,590 after pressing START, A, START, A, B, B, X3, A, B"></a><br><sub>Frame 1,590 after pressing START, A, START, A, B, B, X3, A, B</sub></td></tr>
 </table>
 
+## Playthrough (8)
+
+<table>
+<tr><td><a href="images/umizuri-ni-ikou/playthrough/p001.png"><img src="images/umizuri-ni-ikou/playthrough/p001.png" width="224" alt="Umizuri ni Ikou!"></a></td><td><a href="images/umizuri-ni-ikou/playthrough/p002.png"><img src="images/umizuri-ni-ikou/playthrough/p002.png" width="224" alt="Umizuri ni Ikou!"></a></td><td><a href="images/umizuri-ni-ikou/playthrough/p003.png"><img src="images/umizuri-ni-ikou/playthrough/p003.png" width="224" alt="Umizuri ni Ikou!"></a></td></tr>
+<tr><td><a href="images/umizuri-ni-ikou/playthrough/p004.png"><img src="images/umizuri-ni-ikou/playthrough/p004.png" width="224" alt="Umizuri ni Ikou!"></a></td><td><a href="images/umizuri-ni-ikou/playthrough/p005.png"><img src="images/umizuri-ni-ikou/playthrough/p005.png" width="224" alt="Umizuri ni Ikou!"></a></td><td><a href="images/umizuri-ni-ikou/playthrough/p006.png"><img src="images/umizuri-ni-ikou/playthrough/p006.png" width="224" alt="Umizuri ni Ikou!"></a></td></tr>
+<tr><td><a href="images/umizuri-ni-ikou/playthrough/p007.png"><img src="images/umizuri-ni-ikou/playthrough/p007.png" width="224" alt="Umizuri ni Ikou!"></a></td><td><a href="images/umizuri-ni-ikou/playthrough/p008.png"><img src="images/umizuri-ni-ikou/playthrough/p008.png" width="224" alt="Umizuri ni Ikou!"></a></td></tr>
+</table>
+
 ## Password results (7)
 
 <table>

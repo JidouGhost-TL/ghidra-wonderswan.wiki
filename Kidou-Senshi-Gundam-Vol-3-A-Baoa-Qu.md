@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f000760.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f000760.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot"></a> <a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001336.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001336.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot"></a> <a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001650.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f001650.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot"></a> <a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002306.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002306.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot"></a> <a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002486.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002486.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot"></a> <a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002578.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/opening/f002578.png" width="224" alt="Kidou Senshi Gundam Vol. 3: A Baoa Qu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu-Screenshots).
 
 ## Hidden features and debug menus
 

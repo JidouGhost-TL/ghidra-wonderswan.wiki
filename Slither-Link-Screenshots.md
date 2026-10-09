@@ -15,3 +15,14 @@ Part of [Slither Link](Slither-Link); all games: [Home](Home). Emulator screensh
 <tr><td><a href="images/slither-link/title-menus/f003088.png"><img src="images/slither-link/title-menus/f003088.png" width="144" alt="Frame 3,088 after pressing A, START, START, A, START, A, START, A, START, A, START, A, START, A, B, B, X3"></a><br><sub>Frame 3,088 after pressing A, START, START, A, START, A, START, A, START, A, START, A, START, A, B, B, X3</sub></td></tr>
 </table>
 
+## Playthrough (16)
+
+<table>
+<tr><td><a href="images/slither-link/playthrough/p001.png"><img src="images/slither-link/playthrough/p001.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p002.png"><img src="images/slither-link/playthrough/p002.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p003.png"><img src="images/slither-link/playthrough/p003.png" width="144" alt="Slither Link"></a></td></tr>
+<tr><td><a href="images/slither-link/playthrough/p004.png"><img src="images/slither-link/playthrough/p004.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p005.png"><img src="images/slither-link/playthrough/p005.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p006.png"><img src="images/slither-link/playthrough/p006.png" width="144" alt="Slither Link"></a></td></tr>
+<tr><td><a href="images/slither-link/playthrough/p007.png"><img src="images/slither-link/playthrough/p007.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p008.png"><img src="images/slither-link/playthrough/p008.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p009.png"><img src="images/slither-link/playthrough/p009.png" width="144" alt="Slither Link"></a></td></tr>
+<tr><td><a href="images/slither-link/playthrough/p010.png"><img src="images/slither-link/playthrough/p010.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p011.png"><img src="images/slither-link/playthrough/p011.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p012.png"><img src="images/slither-link/playthrough/p012.png" width="144" alt="Slither Link"></a></td></tr>
+<tr><td><a href="images/slither-link/playthrough/p013.png"><img src="images/slither-link/playthrough/p013.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p014.png"><img src="images/slither-link/playthrough/p014.png" width="144" alt="Slither Link"></a></td><td><a href="images/slither-link/playthrough/p015.png"><img src="images/slither-link/playthrough/p015.png" width="144" alt="Slither Link"></a></td></tr>
+<tr><td><a href="images/slither-link/playthrough/p016.png"><img src="images/slither-link/playthrough/p016.png" width="144" alt="Slither Link"></a></td></tr>
+</table>
+

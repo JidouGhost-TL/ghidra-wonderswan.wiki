@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/super-robot-taisen-compact/title-menus/f000182.png"><img src="images/super-robot-taisen-compact/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/opening/f001082.png"><img src="images/super-robot-taisen-compact/opening/f001082.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f000542.png"><img src="images/super-robot-taisen-compact/title-menus/f000542.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f001262.png"><img src="images/super-robot-taisen-compact/title-menus/f001262.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f001450.png"><img src="images/super-robot-taisen-compact/title-menus/f001450.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f001604.png"><img src="images/super-robot-taisen-compact/title-menus/f001604.png" width="224" alt="Super Robot Taisen Compact screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 13 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-Screenshots).
 
 ## Save data
 

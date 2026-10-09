@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/kiss-yori-seaside-serenade/opening/f000032.png"><img src="images/kiss-yori-seaside-serenade/opening/f000032.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000302.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000302.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000404.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000404.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000666.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000666.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f000924.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f000924.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a> <a href="images/kiss-yori-seaside-serenade/title-menus/f001096.png"><img src="images/kiss-yori-seaside-serenade/title-menus/f001096.png" width="224" alt="Kiss yori...: Seaside Serenade screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Kiss-yori-Seaside-Serenade-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Kiss-yori-Seaside-Serenade-Screenshots).
 
 ## Save data
 

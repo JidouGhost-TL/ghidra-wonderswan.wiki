@@ -17,6 +17,17 @@ Part of [Romancing SaGa](Romancing-SaGa); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/romancing-saga/opening/f007422.png"><img src="images/romancing-saga/opening/f007422.png" width="224" alt="Frame 206 after pressing START"></a><br><sub>Frame 206 after pressing START</sub></td><td><a href="images/romancing-saga/title-menus/f000348.png"><img src="images/romancing-saga/title-menus/f000348.png" width="224" alt="Frame 348 after pressing START, A"></a><br><sub>Frame 348 after pressing START, A</sub></td><td><a href="images/romancing-saga/title-menus/f000730.png"><img src="images/romancing-saga/title-menus/f000730.png" width="224" alt="Frame 730 after pressing START, A, A"></a><br><sub>Frame 730 after pressing START, A, A</sub></td></tr>
 </table>
 
+## Playthrough (17)
+
+<table>
+<tr><td><a href="images/romancing-saga/playthrough/p001.png"><img src="images/romancing-saga/playthrough/p001.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p002.png"><img src="images/romancing-saga/playthrough/p002.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p003.png"><img src="images/romancing-saga/playthrough/p003.png" width="224" alt="Romancing SaGa"></a></td></tr>
+<tr><td><a href="images/romancing-saga/playthrough/p004.png"><img src="images/romancing-saga/playthrough/p004.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p005.png"><img src="images/romancing-saga/playthrough/p005.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p006.png"><img src="images/romancing-saga/playthrough/p006.png" width="224" alt="Romancing SaGa"></a></td></tr>
+<tr><td><a href="images/romancing-saga/playthrough/p007.png"><img src="images/romancing-saga/playthrough/p007.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p008.png"><img src="images/romancing-saga/playthrough/p008.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p009.png"><img src="images/romancing-saga/playthrough/p009.png" width="224" alt="Romancing SaGa"></a></td></tr>
+<tr><td><a href="images/romancing-saga/playthrough/p010.png"><img src="images/romancing-saga/playthrough/p010.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p011.png"><img src="images/romancing-saga/playthrough/p011.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p012.png"><img src="images/romancing-saga/playthrough/p012.png" width="224" alt="Romancing SaGa"></a></td></tr>
+<tr><td><a href="images/romancing-saga/playthrough/p013.png"><img src="images/romancing-saga/playthrough/p013.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p014.png"><img src="images/romancing-saga/playthrough/p014.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p015.png"><img src="images/romancing-saga/playthrough/p015.png" width="224" alt="Romancing SaGa"></a></td></tr>
+<tr><td><a href="images/romancing-saga/playthrough/p016.png"><img src="images/romancing-saga/playthrough/p016.png" width="224" alt="Romancing SaGa"></a></td><td><a href="images/romancing-saga/playthrough/p017.png"><img src="images/romancing-saga/playthrough/p017.png" width="224" alt="Romancing SaGa"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

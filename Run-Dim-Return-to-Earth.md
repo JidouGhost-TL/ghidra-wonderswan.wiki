@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · 
 
 <a href="images/run-dim-return-to-earth/opening/f000112.png"><img src="images/run-dim-return-to-earth/opening/f000112.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f000292.png"><img src="images/run-dim-return-to-earth/opening/f000292.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/title-menus/f000640.png"><img src="images/run-dim-return-to-earth/title-menus/f000640.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f000800.png"><img src="images/run-dim-return-to-earth/opening/f000800.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f001076.png"><img src="images/run-dim-return-to-earth/opening/f001076.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f001256.png"><img src="images/run-dim-return-to-earth/opening/f001256.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Run-Dim-Return-to-Earth-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Run-Dim-Return-to-Earth-Screenshots).
 
 ## Technical notes
 

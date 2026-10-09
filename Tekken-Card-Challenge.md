@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/tekken-card-challenge/opening/f001152.png"><img src="images/tekken-card-challenge/opening/f001152.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f001270.png"><img src="images/tekken-card-challenge/opening/f001270.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f001810.png"><img src="images/tekken-card-challenge/opening/f001810.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f001976.png"><img src="images/tekken-card-challenge/opening/f001976.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f003206.png"><img src="images/tekken-card-challenge/opening/f003206.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f006046.png"><img src="images/tekken-card-challenge/opening/f006046.png" width="224" alt="Tekken Card Challenge screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Tekken-Card-Challenge-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Tekken-Card-Challenge-Screenshots).
 
 ## Save data
 

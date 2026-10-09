@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · 
 
 <a href="images/tetsujin-28-gou/title-menus/f000182.png"><img src="images/tetsujin-28-gou/title-menus/f000182.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f000660.png"><img src="images/tetsujin-28-gou/opening/f000660.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f000840.png"><img src="images/tetsujin-28-gou/opening/f000840.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f001044.png"><img src="images/tetsujin-28-gou/opening/f001044.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f001124.png"><img src="images/tetsujin-28-gou/opening/f001124.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f001164.png"><img src="images/tetsujin-28-gou/opening/f001164.png" width="224" alt="Tetsujin 28-gou screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Tetsujin-28-gou-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Tetsujin-28-gou-Screenshots).
 
 ## Technical notes
 

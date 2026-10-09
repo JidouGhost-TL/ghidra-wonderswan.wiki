@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/side-pocket-for-wonderswan/opening/f022578.png"><img src="images/side-pocket-for-wonderswan/opening/f022578.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f000956.png"><img src="images/side-pocket-for-wonderswan/title-menus/f000956.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f001186.png"><img src="images/side-pocket-for-wonderswan/title-menus/f001186.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f001778.png"><img src="images/side-pocket-for-wonderswan/title-menus/f001778.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f001948.png"><img src="images/side-pocket-for-wonderswan/title-menus/f001948.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f002204.png"><img src="images/side-pocket-for-wonderswan/title-menus/f002204.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Side-Pocket-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Side-Pocket-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

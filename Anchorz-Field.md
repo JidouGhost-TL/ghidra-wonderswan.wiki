@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/anchorz-field/opening/f000072.png"><img src="images/anchorz-field/opening/f000072.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000252.png"><img src="images/anchorz-field/title-menus/f000252.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000392.png"><img src="images/anchorz-field/title-menus/f000392.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000524.png"><img src="images/anchorz-field/title-menus/f000524.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000654.png"><img src="images/anchorz-field/title-menus/f000654.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000784.png"><img src="images/anchorz-field/title-menus/f000784.png" width="224" alt="Anchorz Field screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Anchorz-Field-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Anchorz-Field-Screenshots).
 
 ## Controls
 

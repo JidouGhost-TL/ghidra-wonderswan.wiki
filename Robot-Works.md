@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/robot-works/opening/f000088.png"><img src="images/robot-works/opening/f000088.png" width="224" alt="Robot Works screenshot"></a> <a href="images/robot-works/opening/f004186.png"><img src="images/robot-works/opening/f004186.png" width="224" alt="Robot Works screenshot"></a> <a href="images/robot-works/opening/f010986.png"><img src="images/robot-works/opening/f010986.png" width="224" alt="Robot Works screenshot"></a> <a href="images/robot-works/title-menus/f000502.png"><img src="images/robot-works/title-menus/f000502.png" width="224" alt="Robot Works screenshot"></a> <a href="images/robot-works/title-menus/f000682.png"><img src="images/robot-works/title-menus/f000682.png" width="224" alt="Robot Works screenshot"></a> <a href="images/robot-works/title-menus/f000888.png"><img src="images/robot-works/title-menus/f000888.png" width="224" alt="Robot Works screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Robot-Works-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Robot-Works-Screenshots).
 
 ## Passwords and codes
 

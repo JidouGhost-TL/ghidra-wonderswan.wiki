@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/romancing-saga/opening/f001188.png"><img src="images/romancing-saga/opening/f001188.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f001728.png"><img src="images/romancing-saga/opening/f001728.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f003472.png"><img src="images/romancing-saga/opening/f003472.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f003652.png"><img src="images/romancing-saga/opening/f003652.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f004602.png"><img src="images/romancing-saga/opening/f004602.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f005322.png"><img src="images/romancing-saga/opening/f005322.png" width="224" alt="Romancing SaGa screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Romancing-SaGa-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Romancing-SaGa-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sotsugyou-for-wonderswan/opening/f000042.png"><img src="images/sotsugyou-for-wonderswan/opening/f000042.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/opening/f000192.png"><img src="images/sotsugyou-for-wonderswan/opening/f000192.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/opening/f022190.png"><img src="images/sotsugyou-for-wonderswan/opening/f022190.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/title-menus/f000412.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f000412.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/title-menus/f000526.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f000526.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/title-menus/f000694.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f000694.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Sotsugyou-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Sotsugyou-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

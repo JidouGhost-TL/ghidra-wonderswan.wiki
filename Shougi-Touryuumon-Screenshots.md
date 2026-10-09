@@ -16,6 +16,12 @@ Part of [Shougi Touryuumon](Shougi-Touryuumon); all games: [Home](Home). Emulato
 <tr><td><a href="images/shougi-touryuumon/title-menus/f001836.png"><img src="images/shougi-touryuumon/title-menus/f001836.png" width="224" alt="Frame 1,836 after pressing START, A, START, A, B, B, X3, A, B, X3, A"></a><br><sub>Frame 1,836 after pressing START, A, START, A, B, B, X3, A, B, X3, A</sub></td><td><a href="images/shougi-touryuumon/title-menus/f002014.png"><img src="images/shougi-touryuumon/title-menus/f002014.png" width="224" alt="Frame 2,014 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START"></a><br><sub>Frame 2,014 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START</sub></td></tr>
 </table>
 
+## Playthrough (2)
+
+<table>
+<tr><td><a href="images/shougi-touryuumon/playthrough/p001.png"><img src="images/shougi-touryuumon/playthrough/p001.png" width="224" alt="Shougi Touryuumon"></a></td><td><a href="images/shougi-touryuumon/playthrough/p002.png"><img src="images/shougi-touryuumon/playthrough/p002.png" width="224" alt="Shougi Touryuumon"></a></td></tr>
+</table>
+
 ## Debug and hidden features (12)
 
 <table>

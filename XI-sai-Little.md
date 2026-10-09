@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/xi-sai-little/opening/f000050.png"><img src="images/xi-sai-little/opening/f000050.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/opening/f000292.png"><img src="images/xi-sai-little/opening/f000292.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000250.png"><img src="images/xi-sai-little/title-menus/f000250.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000450.png"><img src="images/xi-sai-little/title-menus/f000450.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000572.png"><img src="images/xi-sai-little/title-menus/f000572.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000728.png"><img src="images/xi-sai-little/title-menus/f000728.png" width="224" alt="XI [sai] Little screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](XI-sai-Little-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 15 pictures: [screenshot gallery](XI-sai-Little-Screenshots).
 
 ## Hidden features and debug menus
 

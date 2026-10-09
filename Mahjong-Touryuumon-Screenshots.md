@@ -16,6 +16,17 @@ Part of [Mahjong Touryuumon](Mahjong-Touryuumon); all games: [Home](Home). Emula
 <tr><td><a href="images/mahjong-touryuumon/title-menus/f003302.png"><img src="images/mahjong-touryuumon/title-menus/f003302.png" width="224" alt="Frame 3,302 after pressing START, A, A, START, A, START, A, START, A, START, A, START, A, START, B, B, X3, A"></a><br><sub>Frame 3,302 after pressing START, A, A, START, A, START, A, START, A, START, A, START, A, START, B, B, X3, A</sub></td></tr>
 </table>
 
+## Playthrough (17)
+
+<table>
+<tr><td><a href="images/mahjong-touryuumon/playthrough/p001.png"><img src="images/mahjong-touryuumon/playthrough/p001.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p002.png"><img src="images/mahjong-touryuumon/playthrough/p002.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p003.png"><img src="images/mahjong-touryuumon/playthrough/p003.png" width="224" alt="Mahjong Touryuumon"></a></td></tr>
+<tr><td><a href="images/mahjong-touryuumon/playthrough/p004.png"><img src="images/mahjong-touryuumon/playthrough/p004.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p005.png"><img src="images/mahjong-touryuumon/playthrough/p005.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p006.png"><img src="images/mahjong-touryuumon/playthrough/p006.png" width="224" alt="Mahjong Touryuumon"></a></td></tr>
+<tr><td><a href="images/mahjong-touryuumon/playthrough/p007.png"><img src="images/mahjong-touryuumon/playthrough/p007.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p008.png"><img src="images/mahjong-touryuumon/playthrough/p008.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p009.png"><img src="images/mahjong-touryuumon/playthrough/p009.png" width="224" alt="Mahjong Touryuumon"></a></td></tr>
+<tr><td><a href="images/mahjong-touryuumon/playthrough/p010.png"><img src="images/mahjong-touryuumon/playthrough/p010.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p011.png"><img src="images/mahjong-touryuumon/playthrough/p011.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p012.png"><img src="images/mahjong-touryuumon/playthrough/p012.png" width="224" alt="Mahjong Touryuumon"></a></td></tr>
+<tr><td><a href="images/mahjong-touryuumon/playthrough/p013.png"><img src="images/mahjong-touryuumon/playthrough/p013.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p014.png"><img src="images/mahjong-touryuumon/playthrough/p014.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p015.png"><img src="images/mahjong-touryuumon/playthrough/p015.png" width="224" alt="Mahjong Touryuumon"></a></td></tr>
+<tr><td><a href="images/mahjong-touryuumon/playthrough/p016.png"><img src="images/mahjong-touryuumon/playthrough/p016.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p017.png"><img src="images/mahjong-touryuumon/playthrough/p017.png" width="224" alt="Mahjong Touryuumon"></a></td></tr>
+</table>
+
 ## Debug and hidden features (19)
 
 <table>

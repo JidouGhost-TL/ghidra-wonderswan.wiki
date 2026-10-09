@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/crazy-climber/opening/f000028.png"><img src="images/crazy-climber/opening/f000028.png" width="224" alt="Crazy Climber screenshot"></a> <a href="images/crazy-climber/opening/f000108.png"><img src="images/crazy-climber/opening/f000108.png" width="224" alt="Crazy Climber screenshot"></a> <a href="images/crazy-climber/opening/f000628.png"><img src="images/crazy-climber/opening/f000628.png" width="224" alt="Crazy Climber screenshot"></a> <a href="images/crazy-climber/opening/f000988.png"><img src="images/crazy-climber/opening/f000988.png" width="224" alt="Crazy Climber screenshot"></a> <a href="images/crazy-climber/opening/f001014.png"><img src="images/crazy-climber/opening/f001014.png" width="224" alt="Crazy Climber screenshot"></a> <a href="images/crazy-climber/opening/f001534.png"><img src="images/crazy-climber/opening/f001534.png" width="224" alt="Crazy Climber screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Crazy-Climber-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 58 pictures: [screenshot gallery](Crazy-Climber-Screenshots).
 
 ## Controls
 

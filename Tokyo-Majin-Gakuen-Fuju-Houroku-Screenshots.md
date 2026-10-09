@@ -15,6 +15,15 @@ Part of [Tokyo Majin Gakuen: Fuju Houroku](Tokyo-Majin-Gakuen-Fuju-Houroku); all
 <tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Frame 80 after power-on, no buttons pressed yet"></a><br><sub>Frame 80 after power-on, no buttons pressed yet</sub></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png" width="144" alt="Frame 2,948 after pressing A, START, A, START, A, START, A, START, A, START, A, START, A, B, B, X3"></a><br><sub>Frame 2,948 after pressing A, START, A, START, A, START, A, START, A, START, A, START, A, B, B, X3</sub></td></tr>
 </table>
 
+## Playthrough (11)
+
+<table>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p001.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p001.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p002.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p002.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p003.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p003.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td></tr>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p004.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p004.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p005.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p005.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p006.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p006.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td></tr>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p007.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p007.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p008.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p008.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p009.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p009.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td></tr>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p010.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p010.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p011.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p011.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td></tr>
+</table>
+
 ## Debug and hidden features (5)
 
 <table>

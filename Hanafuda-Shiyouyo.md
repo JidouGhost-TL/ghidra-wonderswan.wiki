@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical n
 
 <a href="images/hanafuda-shiyouyo/opening/f000106.png"><img src="images/hanafuda-shiyouyo/opening/f000106.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/opening/f000240.png"><img src="images/hanafuda-shiyouyo/opening/f000240.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000602.png"><img src="images/hanafuda-shiyouyo/title-menus/f000602.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000782.png"><img src="images/hanafuda-shiyouyo/title-menus/f000782.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000814.png"><img src="images/hanafuda-shiyouyo/title-menus/f000814.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000990.png"><img src="images/hanafuda-shiyouyo/title-menus/f000990.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Hanafuda-Shiyouyo-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Hanafuda-Shiyouyo-Screenshots).
 
 ## Save data
 

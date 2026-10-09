@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/guilty-gear-petit-2/opening/f000068.png"><img src="images/guilty-gear-petit-2/opening/f000068.png" width="224" alt="Guilty Gear Petit 2 screenshot"></a> <a href="images/guilty-gear-petit-2/opening/f000510.png"><img src="images/guilty-gear-petit-2/opening/f000510.png" width="224" alt="Guilty Gear Petit 2 screenshot"></a> <a href="images/guilty-gear-petit-2/opening/f001374.png"><img src="images/guilty-gear-petit-2/opening/f001374.png" width="224" alt="Guilty Gear Petit 2 screenshot"></a> <a href="images/guilty-gear-petit-2/opening/f001448.png"><img src="images/guilty-gear-petit-2/opening/f001448.png" width="224" alt="Guilty Gear Petit 2 screenshot"></a> <a href="images/guilty-gear-petit-2/opening/f001808.png"><img src="images/guilty-gear-petit-2/opening/f001808.png" width="224" alt="Guilty Gear Petit 2 screenshot"></a> <a href="images/guilty-gear-petit-2/opening/f002662.png"><img src="images/guilty-gear-petit-2/opening/f002662.png" width="224" alt="Guilty Gear Petit 2 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Guilty-Gear-Petit-2-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](Guilty-Gear-Petit-2-Screenshots).
 
 ## Save data
 

@@ -18,3 +18,12 @@ Part of [WonderSwan Handy Sonar](WonderSwan-Handy-Sonar); all games: [Home](Home
 <tr><td><a href="images/wonderswan-handy-sonar/title-menus/f002294.png"><img src="images/wonderswan-handy-sonar/title-menus/f002294.png" width="224" alt="Frame 2,294 after pressing START, A, START, START, A, START, A"></a><br><sub>Frame 2,294 after pressing START, A, START, START, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (11)
+
+<table>
+<tr><td><a href="images/wonderswan-handy-sonar/playthrough/p001.png"><img src="images/wonderswan-handy-sonar/playthrough/p001.png" width="224" alt="WonderSwan Handy Sonar"></a></td><td><a href="images/wonderswan-handy-sonar/playthrough/p002.png"><img src="images/wonderswan-handy-sonar/playthrough/p002.png" width="224" alt="WonderSwan Handy Sonar"></a></td><td><a href="images/wonderswan-handy-sonar/playthrough/p003.png"><img src="images/wonderswan-handy-sonar/playthrough/p003.png" width="224" alt="WonderSwan Handy Sonar"></a></td></tr>
+<tr><td><a href="images/wonderswan-handy-sonar/playthrough/p004.png"><img src="images/wonderswan-handy-sonar/playthrough/p004.png" width="224" alt="WonderSwan Handy Sonar"></a></td><td><a href="images/wonderswan-handy-sonar/playthrough/p005.png"><img src="images/wonderswan-handy-sonar/playthrough/p005.png" width="224" alt="WonderSwan Handy Sonar"></a></td><td><a href="images/wonderswan-handy-sonar/playthrough/p006.png"><img src="images/wonderswan-handy-sonar/playthrough/p006.png" width="224" alt="WonderSwan Handy Sonar"></a></td></tr>
+<tr><td><a href="images/wonderswan-handy-sonar/playthrough/p007.png"><img src="images/wonderswan-handy-sonar/playthrough/p007.png" width="224" alt="WonderSwan Handy Sonar"></a></td><td><a href="images/wonderswan-handy-sonar/playthrough/p008.png"><img src="images/wonderswan-handy-sonar/playthrough/p008.png" width="224" alt="WonderSwan Handy Sonar"></a></td><td><a href="images/wonderswan-handy-sonar/playthrough/p009.png"><img src="images/wonderswan-handy-sonar/playthrough/p009.png" width="224" alt="WonderSwan Handy Sonar"></a></td></tr>
+<tr><td><a href="images/wonderswan-handy-sonar/playthrough/p010.png"><img src="images/wonderswan-handy-sonar/playthrough/p010.png" width="224" alt="WonderSwan Handy Sonar"></a></td><td><a href="images/wonderswan-handy-sonar/playthrough/p011.png"><img src="images/wonderswan-handy-sonar/playthrough/p011.png" width="224" alt="WonderSwan Handy Sonar"></a></td></tr>
+</table>
+

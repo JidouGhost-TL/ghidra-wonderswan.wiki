@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/with-you-mitsumete-itai/opening/f000090.png"><img src="images/with-you-mitsumete-itai/opening/f000090.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/opening/f000636.png"><img src="images/with-you-mitsumete-itai/opening/f000636.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000242.png"><img src="images/with-you-mitsumete-itai/title-menus/f000242.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000516.png"><img src="images/with-you-mitsumete-itai/title-menus/f000516.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000894.png"><img src="images/with-you-mitsumete-itai/title-menus/f000894.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f001456.png"><img src="images/with-you-mitsumete-itai/title-menus/f001456.png" width="224" alt="With You: Mitsumete Itai screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](With-You-Mitsumete-Itai-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](With-You-Mitsumete-Itai-Screenshots).
 
 ## Save data
 

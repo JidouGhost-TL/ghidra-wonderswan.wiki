@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/pocket-no-naka-no-doraemon/opening/f000572.png"><img src="images/pocket-no-naka-no-doraemon/opening/f000572.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f000668.png"><img src="images/pocket-no-naka-no-doraemon/opening/f000668.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f000848.png"><img src="images/pocket-no-naka-no-doraemon/opening/f000848.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f001214.png"><img src="images/pocket-no-naka-no-doraemon/opening/f001214.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f001566.png"><img src="images/pocket-no-naka-no-doraemon/opening/f001566.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a> <a href="images/pocket-no-naka-no-doraemon/opening/f002286.png"><img src="images/pocket-no-naka-no-doraemon/opening/f002286.png" width="224" alt="Pocket no Naka no Doraemon screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Pocket-no-Naka-no-Doraemon-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Pocket-no-Naka-no-Doraemon-Screenshots).
 
 ## Save data
 

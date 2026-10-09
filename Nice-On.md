@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/nice-on/opening/f000124.png"><img src="images/nice-on/opening/f000124.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/opening/f000478.png"><img src="images/nice-on/opening/f000478.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000304.png"><img src="images/nice-on/title-menus/f000304.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000916.png"><img src="images/nice-on/title-menus/f000916.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000942.png"><img src="images/nice-on/title-menus/f000942.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f001036.png"><img src="images/nice-on/title-menus/f001036.png" width="224" alt="Nice On screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Nice-On-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Nice-On-Screenshots).
 
 ## Controls
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/digimon-ver-wonderswan/opening/f000542.png"><img src="images/digimon-ver-wonderswan/opening/f000542.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/opening/f000614.png"><img src="images/digimon-ver-wonderswan/opening/f000614.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/opening/f000794.png"><img src="images/digimon-ver-wonderswan/opening/f000794.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/title-menus/f000182.png"><img src="images/digimon-ver-wonderswan/title-menus/f000182.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/title-menus/f000602.png"><img src="images/digimon-ver-wonderswan/title-menus/f000602.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/title-menus/f000782.png"><img src="images/digimon-ver-wonderswan/title-menus/f000782.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Digimon-Ver-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Digimon-Ver-WonderSwan-Screenshots).
 
 ## Save data
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/kyousouba-ikusei-simulation-keiba/opening/f000074.png"><img src="images/kyousouba-ikusei-simulation-keiba/opening/f000074.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/opening/f000256.png"><img src="images/kyousouba-ikusei-simulation-keiba/opening/f000256.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Kyousouba-Ikusei-Simulation-Keiba-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Kyousouba-Ikusei-Simulation-Keiba-Screenshots).
 
 ## Passwords and codes
 

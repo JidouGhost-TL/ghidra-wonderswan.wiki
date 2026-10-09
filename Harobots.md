@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/harobots/opening/f000030.png"><img src="images/harobots/opening/f000030.png" width="224" alt="Harobots screenshot"></a> <a href="images/harobots/title-menus/f000390.png"><img src="images/harobots/title-menus/f000390.png" width="224" alt="Harobots screenshot"></a> <a href="images/harobots/title-menus/f000210.png"><img src="images/harobots/title-menus/f000210.png" width="224" alt="Harobots screenshot"></a> <a href="images/harobots/title-menus/f000644.png"><img src="images/harobots/title-menus/f000644.png" width="224" alt="Harobots screenshot"></a> <a href="images/harobots/title-menus/f000672.png"><img src="images/harobots/title-menus/f000672.png" width="224" alt="Harobots screenshot"></a> <a href="images/harobots/title-menus/f002128.png"><img src="images/harobots/title-menus/f002128.png" width="224" alt="Harobots screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Harobots-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Harobots-Screenshots).
 
 ## Save data
 

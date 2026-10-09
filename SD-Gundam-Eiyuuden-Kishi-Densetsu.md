@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/sd-gundam-eiyuuden-kishi-densetsu/opening/f000992.png"><img src="images/sd-gundam-eiyuuden-kishi-densetsu/opening/f000992.png" width="224" alt="SD Gundam Eiyuuden: Kishi Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-kishi-densetsu/opening/f001480.png"><img src="images/sd-gundam-eiyuuden-kishi-densetsu/opening/f001480.png" width="224" alt="SD Gundam Eiyuuden: Kishi Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-kishi-densetsu/opening/f002274.png"><img src="images/sd-gundam-eiyuuden-kishi-densetsu/opening/f002274.png" width="224" alt="SD Gundam Eiyuuden: Kishi Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000826.png"><img src="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000826.png" width="224" alt="SD Gundam Eiyuuden: Kishi Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000078.png"><img src="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000078.png" width="224" alt="SD Gundam Eiyuuden: Kishi Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000310.png"><img src="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000310.png" width="224" alt="SD Gundam Eiyuuden: Kishi Densetsu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Kishi-Densetsu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Kishi-Densetsu-Screenshots).
 
 ## Passwords and codes
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/arc-the-lad-kishin-fukkatsu/opening/f000148.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f000148.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f000950.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f000950.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001076.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001076.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001648.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001648.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001884.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001884.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f002054.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f002054.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Arc-the-Lad-Kishin-Fukkatsu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 81 pictures: [screenshot gallery](Arc-the-Lad-Kishin-Fukkatsu-Screenshots).
 
 ## Hidden features and debug menus
 

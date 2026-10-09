@@ -20,6 +20,12 @@ Part of [Engacho! for WonderSwan](Engacho-for-WonderSwan); all games: [Home](Hom
 <tr><td><a href="images/engacho-for-wonderswan/title-menus/f006336.png"><img src="images/engacho-for-wonderswan/title-menus/f006336.png" width="224" alt="Frame 6,336 after pressing START, A, START, A, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START"></a><br><sub>Frame 6,336 after pressing START, A, START, A, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START</sub></td></tr>
 </table>
 
+## Playthrough (3)
+
+<table>
+<tr><td><a href="images/engacho-for-wonderswan/playthrough/p001.png"><img src="images/engacho-for-wonderswan/playthrough/p001.png" width="224" alt="Engacho! for WonderSwan"></a></td><td><a href="images/engacho-for-wonderswan/playthrough/p002.png"><img src="images/engacho-for-wonderswan/playthrough/p002.png" width="224" alt="Engacho! for WonderSwan"></a></td><td><a href="images/engacho-for-wonderswan/playthrough/p003.png"><img src="images/engacho-for-wonderswan/playthrough/p003.png" width="224" alt="Engacho! for WonderSwan"></a></td></tr>
+</table>
+
 ## Debug and hidden features (6)
 
 <table>

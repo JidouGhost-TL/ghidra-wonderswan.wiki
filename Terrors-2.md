@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/terrors-2/title-menus/f000134.png"><img src="images/terrors-2/title-menus/f000134.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000314.png"><img src="images/terrors-2/title-menus/f000314.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000578.png"><img src="images/terrors-2/title-menus/f000578.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f002690.png"><img src="images/terrors-2/title-menus/f002690.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003406.png"><img src="images/terrors-2/title-menus/f003406.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003736.png"><img src="images/terrors-2/title-menus/f003736.png" width="224" alt="Terrors 2 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Terrors-2-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Terrors-2-Screenshots).
 
 ## Save data
 

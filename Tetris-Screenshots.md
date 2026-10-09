@@ -15,3 +15,9 @@ Part of [Tetris](Tetris); all games: [Home](Home). Emulator screenshots of the u
 <tr><td><a href="images/tetris/title-menus/f003458.png"><img src="images/tetris/title-menus/f003458.png" width="144" alt="Frame 3,458 after pressing A, START, START, START, A, START, A, START, A, B, B, X3, START, A, START, A, START, A, B, X3"></a><br><sub>Frame 3,458 after pressing A, START, START, START, A, START, A, START, A, B, B, X3, START, A, START, A, START, A, B, X3</sub></td></tr>
 </table>
 
+## Playthrough (3)
+
+<table>
+<tr><td><a href="images/tetris/playthrough/p001.png"><img src="images/tetris/playthrough/p001.png" width="144" alt="Tetris"></a></td><td><a href="images/tetris/playthrough/p002.png"><img src="images/tetris/playthrough/p002.png" width="144" alt="Tetris"></a></td><td><a href="images/tetris/playthrough/p003.png"><img src="images/tetris/playthrough/p003.png" width="144" alt="Tetris"></a></td></tr>
+</table>
+

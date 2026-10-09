@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical n
 
 <a href="images/rockman-exe-n1-battle/opening/f000074.png"><img src="images/rockman-exe-n1-battle/opening/f000074.png" width="224" alt="Rockman EXE N1 Battle screenshot"></a> <a href="images/rockman-exe-n1-battle/opening/f000252.png"><img src="images/rockman-exe-n1-battle/opening/f000252.png" width="224" alt="Rockman EXE N1 Battle screenshot"></a> <a href="images/rockman-exe-n1-battle/opening/f001332.png"><img src="images/rockman-exe-n1-battle/opening/f001332.png" width="224" alt="Rockman EXE N1 Battle screenshot"></a> <a href="images/rockman-exe-n1-battle/title-menus/f000434.png"><img src="images/rockman-exe-n1-battle/title-menus/f000434.png" width="224" alt="Rockman EXE N1 Battle screenshot"></a> <a href="images/rockman-exe-n1-battle/title-menus/f000794.png"><img src="images/rockman-exe-n1-battle/title-menus/f000794.png" width="224" alt="Rockman EXE N1 Battle screenshot"></a> <a href="images/rockman-exe-n1-battle/title-menus/f000974.png"><img src="images/rockman-exe-n1-battle/title-menus/f000974.png" width="224" alt="Rockman EXE N1 Battle screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Rockman-EXE-N1-Battle-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Rockman-EXE-N1-Battle-Screenshots).
 
 ## Save data
 

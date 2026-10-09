@@ -21,3 +21,10 @@ Part of [Flash Koibito-kun](Flash-Koibito-kun); all games: [Home](Home). Emulato
 <tr><td><a href="images/flash-koibito-kun/title-menus/f005620.png"><img src="images/flash-koibito-kun/title-menus/f005620.png" width="224" alt="Frame 5,620 after pressing START, A, START, A, A, START, A, START, B, B, X3, A, B, X3, A, START, A, START"></a><br><sub>Frame 5,620 after pressing START, A, START, A, A, START, A, START, B, B, X3, A, B, X3, A, START, A, START</sub></td></tr>
 </table>
 
+## Playthrough (6)
+
+<table>
+<tr><td><a href="images/flash-koibito-kun/playthrough/p001.png"><img src="images/flash-koibito-kun/playthrough/p001.png" width="224" alt="Flash Koibito-kun"></a></td><td><a href="images/flash-koibito-kun/playthrough/p002.png"><img src="images/flash-koibito-kun/playthrough/p002.png" width="224" alt="Flash Koibito-kun"></a></td><td><a href="images/flash-koibito-kun/playthrough/p003.png"><img src="images/flash-koibito-kun/playthrough/p003.png" width="224" alt="Flash Koibito-kun"></a></td></tr>
+<tr><td><a href="images/flash-koibito-kun/playthrough/p004.png"><img src="images/flash-koibito-kun/playthrough/p004.png" width="224" alt="Flash Koibito-kun"></a></td><td><a href="images/flash-koibito-kun/playthrough/p005.png"><img src="images/flash-koibito-kun/playthrough/p005.png" width="224" alt="Flash Koibito-kun"></a></td><td><a href="images/flash-koibito-kun/playthrough/p006.png"><img src="images/flash-koibito-kun/playthrough/p006.png" width="224" alt="Flash Koibito-kun"></a></td></tr>
+</table>
+

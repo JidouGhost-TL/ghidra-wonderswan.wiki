@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/last-stand/opening/f000066.png"><img src="images/last-stand/opening/f000066.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f001620.png"><img src="images/last-stand/opening/f001620.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f003380.png"><img src="images/last-stand/opening/f003380.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f004586.png"><img src="images/last-stand/opening/f004586.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f005830.png"><img src="images/last-stand/opening/f005830.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f006996.png"><img src="images/last-stand/opening/f006996.png" width="224" alt="Last Stand screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Last-Stand-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 58 pictures: [screenshot gallery](Last-Stand-Screenshots).
 
 ## Hidden features and debug menus
 

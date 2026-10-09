@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/final-lap-special/opening/f000120.png"><img src="images/final-lap-special/opening/f000120.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/opening/f000300.png"><img src="images/final-lap-special/opening/f000300.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/opening/f000420.png"><img src="images/final-lap-special/opening/f000420.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000674.png"><img src="images/final-lap-special/title-menus/f000674.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000796.png"><img src="images/final-lap-special/title-menus/f000796.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000972.png"><img src="images/final-lap-special/title-menus/f000972.png" width="224" alt="Final Lap Special screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Final-Lap-Special-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Final-Lap-Special-Screenshots).
 
 ## Hidden features and debug menus
 

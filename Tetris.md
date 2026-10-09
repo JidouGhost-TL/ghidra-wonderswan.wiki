@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical n
 
 <a href="images/tetris/title-menus/f000386.png"><img src="images/tetris/title-menus/f000386.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/opening/f000566.png"><img src="images/tetris/opening/f000566.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/title-menus/f000028.png"><img src="images/tetris/title-menus/f000028.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/title-menus/f003428.png"><img src="images/tetris/title-menus/f003428.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/title-menus/f003458.png"><img src="images/tetris/title-menus/f003458.png" width="144" alt="Tetris screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Tetris-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Tetris-Screenshots).
 
 ## Save data
 

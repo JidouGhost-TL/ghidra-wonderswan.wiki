@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f000706.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f000706.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f001610.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f001610.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f002330.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f002330.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f002870.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f002870.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f003652.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f003652.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f005012.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f005012.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Ultraman-Hikari-no-Kuni-no-Shisha-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 54 pictures: [screenshot gallery](Ultraman-Hikari-no-Kuni-no-Shisha-Screenshots).
 
 ## Hidden features and debug menus
 

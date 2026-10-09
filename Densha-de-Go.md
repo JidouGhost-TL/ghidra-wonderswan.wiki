@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/densha-de-go/opening/f000058.png"><img src="images/densha-de-go/opening/f000058.png" width="224" alt="Densha de Go! screenshot"></a> <a href="images/densha-de-go/opening/f000418.png"><img src="images/densha-de-go/opening/f000418.png" width="224" alt="Densha de Go! screenshot"></a> <a href="images/densha-de-go/opening/f003334.png"><img src="images/densha-de-go/opening/f003334.png" width="224" alt="Densha de Go! screenshot"></a> <a href="images/densha-de-go/opening/f007464.png"><img src="images/densha-de-go/opening/f007464.png" width="224" alt="Densha de Go! screenshot"></a> <a href="images/densha-de-go/opening/f007600.png"><img src="images/densha-de-go/opening/f007600.png" width="224" alt="Densha de Go! screenshot"></a> <a href="images/densha-de-go/opening/f007736.png"><img src="images/densha-de-go/opening/f007736.png" width="224" alt="Densha de Go! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 13 pictures: [screenshot gallery](Densha-de-Go-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Densha-de-Go-Screenshots).
 
 ## Controls
 

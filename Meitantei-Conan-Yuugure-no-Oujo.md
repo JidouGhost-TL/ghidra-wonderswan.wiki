@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/meitantei-conan-yuugure-no-oujo/opening/f000032.png"><img src="images/meitantei-conan-yuugure-no-oujo/opening/f000032.png" width="224" alt="Meitantei Conan: Yuugure no Oujo screenshot"></a> <a href="images/meitantei-conan-yuugure-no-oujo/title-menus/f000238.png"><img src="images/meitantei-conan-yuugure-no-oujo/title-menus/f000238.png" width="224" alt="Meitantei Conan: Yuugure no Oujo screenshot"></a> <a href="images/meitantei-conan-yuugure-no-oujo/title-menus/f001252.png"><img src="images/meitantei-conan-yuugure-no-oujo/title-menus/f001252.png" width="224" alt="Meitantei Conan: Yuugure no Oujo screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Meitantei-Conan-Yuugure-no-Oujo-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Meitantei-Conan-Yuugure-no-Oujo-Screenshots).
 
 ## Hidden features and debug menus
 

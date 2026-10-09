@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/blue-wing-blitz/opening/f000182.png"><img src="images/blue-wing-blitz/opening/f000182.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000238.png"><img src="images/blue-wing-blitz/title-menus/f000238.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000412.png"><img src="images/blue-wing-blitz/title-menus/f000412.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000744.png"><img src="images/blue-wing-blitz/title-menus/f000744.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f000998.png"><img src="images/blue-wing-blitz/title-menus/f000998.png" width="224" alt="Blue Wing Blitz screenshot"></a> <a href="images/blue-wing-blitz/title-menus/f001076.png"><img src="images/blue-wing-blitz/title-menus/f001076.png" width="224" alt="Blue Wing Blitz screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Blue-Wing-Blitz-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Blue-Wing-Blitz-Screenshots).
 
 ## Save data
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sd-gundam-emotional-jam/opening/f000182.png"><img src="images/sd-gundam-emotional-jam/opening/f000182.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a> <a href="images/sd-gundam-emotional-jam/title-menus/f000674.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000674.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a> <a href="images/sd-gundam-emotional-jam/title-menus/f000752.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000752.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](SD-Gundam-Emotional-Jam-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](SD-Gundam-Emotional-Jam-Screenshots).
 
 ## Hidden features and debug menus
 

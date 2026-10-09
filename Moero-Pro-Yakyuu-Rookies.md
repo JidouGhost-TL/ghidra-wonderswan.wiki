@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/moero-pro-yakyuu-rookies/title-menus/f000044.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000044.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f000152.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000152.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f003070.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f003070.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Moero-Pro-Yakyuu-Rookies-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Moero-Pro-Yakyuu-Rookies-Screenshots).
 
 ## Save data
 

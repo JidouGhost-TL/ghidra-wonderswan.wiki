@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/wonder-classic/opening/f000094.png"><img src="images/wonder-classic/opening/f000094.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f000432.png"><img src="images/wonder-classic/opening/f000432.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f000662.png"><img src="images/wonder-classic/opening/f000662.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/title-menus/f000806.png"><img src="images/wonder-classic/title-menus/f000806.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f000952.png"><img src="images/wonder-classic/opening/f000952.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f001132.png"><img src="images/wonder-classic/opening/f001132.png" width="144" alt="Wonder Classic screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Wonder-Classic-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 69 pictures: [screenshot gallery](Wonder-Classic-Screenshots).
 
 ## Hidden features and debug menus
 

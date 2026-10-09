@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/glocal-hexcite/opening/f000050.png"><img src="images/glocal-hexcite/opening/f000050.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000204.png"><img src="images/glocal-hexcite/title-menus/f000204.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000274.png"><img src="images/glocal-hexcite/title-menus/f000274.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000448.png"><img src="images/glocal-hexcite/title-menus/f000448.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000604.png"><img src="images/glocal-hexcite/title-menus/f000604.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000802.png"><img src="images/glocal-hexcite/title-menus/f000802.png" width="224" alt="Glocal Hexcite screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Glocal-Hexcite-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 20 pictures: [screenshot gallery](Glocal-Hexcite-Screenshots).
 
 ## Controls
 

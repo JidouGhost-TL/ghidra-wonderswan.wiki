@@ -15,3 +15,13 @@ Part of [Anchorz Field](Anchorz-Field); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/anchorz-field/title-menus/f000654.png"><img src="images/anchorz-field/title-menus/f000654.png" width="224" alt="Frame 654 after pressing START, A, A"></a><br><sub>Frame 654 after pressing START, A, A</sub></td><td><a href="images/anchorz-field/title-menus/f000784.png"><img src="images/anchorz-field/title-menus/f000784.png" width="224" alt="Frame 784 after pressing START, A, A, A"></a><br><sub>Frame 784 after pressing START, A, A, A</sub></td></tr>
 </table>
 
+## Playthrough (14)
+
+<table>
+<tr><td><a href="images/anchorz-field/playthrough/p001.png"><img src="images/anchorz-field/playthrough/p001.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p002.png"><img src="images/anchorz-field/playthrough/p002.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p003.png"><img src="images/anchorz-field/playthrough/p003.png" width="224" alt="Anchorz Field"></a></td></tr>
+<tr><td><a href="images/anchorz-field/playthrough/p004.png"><img src="images/anchorz-field/playthrough/p004.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p005.png"><img src="images/anchorz-field/playthrough/p005.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p006.png"><img src="images/anchorz-field/playthrough/p006.png" width="224" alt="Anchorz Field"></a></td></tr>
+<tr><td><a href="images/anchorz-field/playthrough/p007.png"><img src="images/anchorz-field/playthrough/p007.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p008.png"><img src="images/anchorz-field/playthrough/p008.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p009.png"><img src="images/anchorz-field/playthrough/p009.png" width="224" alt="Anchorz Field"></a></td></tr>
+<tr><td><a href="images/anchorz-field/playthrough/p010.png"><img src="images/anchorz-field/playthrough/p010.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p011.png"><img src="images/anchorz-field/playthrough/p011.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p012.png"><img src="images/anchorz-field/playthrough/p012.png" width="224" alt="Anchorz Field"></a></td></tr>
+<tr><td><a href="images/anchorz-field/playthrough/p013.png"><img src="images/anchorz-field/playthrough/p013.png" width="224" alt="Anchorz Field"></a></td><td><a href="images/anchorz-field/playthrough/p014.png"><img src="images/anchorz-field/playthrough/p014.png" width="224" alt="Anchorz Field"></a></td></tr>
+</table>
+

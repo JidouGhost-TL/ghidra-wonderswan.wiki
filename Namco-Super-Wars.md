@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/namco-super-wars/title-menus/f000074.png"><img src="images/namco-super-wars/title-menus/f000074.png" width="224" alt="Namco Super Wars screenshot"></a> <a href="images/namco-super-wars/title-menus/f000332.png"><img src="images/namco-super-wars/title-menus/f000332.png" width="224" alt="Namco Super Wars screenshot"></a> <a href="images/namco-super-wars/title-menus/f000418.png"><img src="images/namco-super-wars/title-menus/f000418.png" width="224" alt="Namco Super Wars screenshot"></a> <a href="images/namco-super-wars/title-menus/f000886.png"><img src="images/namco-super-wars/title-menus/f000886.png" width="224" alt="Namco Super Wars screenshot"></a> <a href="images/namco-super-wars/title-menus/f001582.png"><img src="images/namco-super-wars/title-menus/f001582.png" width="224" alt="Namco Super Wars screenshot"></a> <a href="images/namco-super-wars/title-menus/f002372.png"><img src="images/namco-super-wars/title-menus/f002372.png" width="224" alt="Namco Super Wars screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Namco-Super-Wars-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Namco-Super-Wars-Screenshots).
 
 ## Save data
 

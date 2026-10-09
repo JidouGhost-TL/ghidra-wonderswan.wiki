@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/memories-off-festa/opening/f000054.png"><img src="images/memories-off-festa/opening/f000054.png" width="224" alt="Memories Off Festa screenshot"></a> <a href="images/memories-off-festa/opening/f000184.png"><img src="images/memories-off-festa/opening/f000184.png" width="224" alt="Memories Off Festa screenshot"></a> <a href="images/memories-off-festa/opening/f001720.png"><img src="images/memories-off-festa/opening/f001720.png" width="224" alt="Memories Off Festa screenshot"></a> <a href="images/memories-off-festa/opening/f001878.png"><img src="images/memories-off-festa/opening/f001878.png" width="224" alt="Memories Off Festa screenshot"></a> <a href="images/memories-off-festa/opening/f002122.png"><img src="images/memories-off-festa/opening/f002122.png" width="224" alt="Memories Off Festa screenshot"></a> <a href="images/memories-off-festa/opening/f002682.png"><img src="images/memories-off-festa/opening/f002682.png" width="224" alt="Memories Off Festa screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Memories-Off-Festa-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 62 pictures: [screenshot gallery](Memories-Off-Festa-Screenshots).
 
 ## Save data
 

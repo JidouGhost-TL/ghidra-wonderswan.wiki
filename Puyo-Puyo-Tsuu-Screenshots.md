@@ -20,6 +20,14 @@ Part of [Puyo Puyo Tsuu](Puyo-Puyo-Tsuu); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/puyo-puyo-tsuu/title-menus/f002430.png"><img src="images/puyo-puyo-tsuu/title-menus/f002430.png" width="224" alt="Frame 2,430 after pressing A, START, A, START, A, START, START"></a><br><sub>Frame 2,430 after pressing A, START, A, START, A, START, START</sub></td><td><a href="images/puyo-puyo-tsuu/title-menus/f003510.png"><img src="images/puyo-puyo-tsuu/title-menus/f003510.png" width="224" alt="Frame 3,510 after pressing A, START, A, START, A, START, START, A, START, B, B, X3, START"></a><br><sub>Frame 3,510 after pressing A, START, A, START, A, START, START, A, START, B, B, X3, START</sub></td></tr>
 </table>
 
+## Playthrough (8)
+
+<table>
+<tr><td><a href="images/puyo-puyo-tsuu/playthrough/p001.png"><img src="images/puyo-puyo-tsuu/playthrough/p001.png" width="224" alt="Puyo Puyo Tsuu"></a></td><td><a href="images/puyo-puyo-tsuu/playthrough/p002.png"><img src="images/puyo-puyo-tsuu/playthrough/p002.png" width="224" alt="Puyo Puyo Tsuu"></a></td><td><a href="images/puyo-puyo-tsuu/playthrough/p003.png"><img src="images/puyo-puyo-tsuu/playthrough/p003.png" width="224" alt="Puyo Puyo Tsuu"></a></td></tr>
+<tr><td><a href="images/puyo-puyo-tsuu/playthrough/p004.png"><img src="images/puyo-puyo-tsuu/playthrough/p004.png" width="224" alt="Puyo Puyo Tsuu"></a></td><td><a href="images/puyo-puyo-tsuu/playthrough/p005.png"><img src="images/puyo-puyo-tsuu/playthrough/p005.png" width="224" alt="Puyo Puyo Tsuu"></a></td><td><a href="images/puyo-puyo-tsuu/playthrough/p006.png"><img src="images/puyo-puyo-tsuu/playthrough/p006.png" width="224" alt="Puyo Puyo Tsuu"></a></td></tr>
+<tr><td><a href="images/puyo-puyo-tsuu/playthrough/p007.png"><img src="images/puyo-puyo-tsuu/playthrough/p007.png" width="224" alt="Puyo Puyo Tsuu"></a></td><td><a href="images/puyo-puyo-tsuu/playthrough/p008.png"><img src="images/puyo-puyo-tsuu/playthrough/p008.png" width="224" alt="Puyo Puyo Tsuu"></a></td></tr>
+</table>
+
 ## Debug and hidden features (11)
 
 <table>

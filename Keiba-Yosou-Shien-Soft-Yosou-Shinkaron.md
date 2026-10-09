@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000112.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000112.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot"></a> <a href="images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000352.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/opening/f000352.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot"></a> <a href="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot"></a> <a href="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f001254.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f001254.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot"></a> <a href="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f003748.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f003748.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 13 pictures: [screenshot gallery](Keiba-Yosou-Shien-Soft-Yosou-Shinkaron-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Keiba-Yosou-Shien-Soft-Yosou-Shinkaron-Screenshots).
 
 ## Save data
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/taikyoku-igo-heisei-kiin/title-menus/f000060.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f000060.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f000844.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f000844.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f001094.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001094.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f001158.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001158.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f001494.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001494.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a> <a href="images/taikyoku-igo-heisei-kiin/title-menus/f002170.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f002170.png" width="224" alt="Taikyoku Igo: Heisei Kiin screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Taikyoku-Igo-Heisei-Kiin-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Taikyoku-Igo-Heisei-Kiin-Screenshots).
 
 ## Save data
 

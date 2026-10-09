@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/tanjou-debut-for-wonderswan/opening/f000054.png"><img src="images/tanjou-debut-for-wonderswan/opening/f000054.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/opening/f000230.png"><img src="images/tanjou-debut-for-wonderswan/opening/f000230.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/opening/f000406.png"><img src="images/tanjou-debut-for-wonderswan/opening/f000406.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/title-menus/f000172.png"><img src="images/tanjou-debut-for-wonderswan/title-menus/f000172.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/title-menus/f000652.png"><img src="images/tanjou-debut-for-wonderswan/title-menus/f000652.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/title-menus/f000772.png"><img src="images/tanjou-debut-for-wonderswan/title-menus/f000772.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Tanjou-Debut-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Tanjou-Debut-for-WonderSwan-Screenshots).
 
 ## Controls
 

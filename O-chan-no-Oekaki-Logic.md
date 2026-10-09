@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/o-chan-no-oekaki-logic/opening/f000122.png"><img src="images/o-chan-no-oekaki-logic/opening/f000122.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/opening/f000434.png"><img src="images/o-chan-no-oekaki-logic/opening/f000434.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000302.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000302.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000618.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000618.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000982.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000982.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f001540.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f001540.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](O-chan-no-Oekaki-Logic-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](O-chan-no-Oekaki-Logic-Screenshots).
 
 ## Save data
 

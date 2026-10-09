@@ -16,6 +16,16 @@ Part of [Side Pocket for WonderSwan](Side-Pocket-for-WonderSwan); all games: [Ho
 <tr><td><a href="images/side-pocket-for-wonderswan/title-menus/f003194.png"><img src="images/side-pocket-for-wonderswan/title-menus/f003194.png" width="224" alt="Frame 3,194 after pressing A, START, A, START, A, START, A, START, B, B, X3, START, A"></a><br><sub>Frame 3,194 after pressing A, START, A, START, A, START, A, START, B, B, X3, START, A</sub></td></tr>
 </table>
 
+## Playthrough (14)
+
+<table>
+<tr><td><a href="images/side-pocket-for-wonderswan/playthrough/p001.png"><img src="images/side-pocket-for-wonderswan/playthrough/p001.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p002.png"><img src="images/side-pocket-for-wonderswan/playthrough/p002.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p003.png"><img src="images/side-pocket-for-wonderswan/playthrough/p003.png" width="224" alt="Side Pocket for WonderSwan"></a></td></tr>
+<tr><td><a href="images/side-pocket-for-wonderswan/playthrough/p004.png"><img src="images/side-pocket-for-wonderswan/playthrough/p004.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p005.png"><img src="images/side-pocket-for-wonderswan/playthrough/p005.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p006.png"><img src="images/side-pocket-for-wonderswan/playthrough/p006.png" width="224" alt="Side Pocket for WonderSwan"></a></td></tr>
+<tr><td><a href="images/side-pocket-for-wonderswan/playthrough/p007.png"><img src="images/side-pocket-for-wonderswan/playthrough/p007.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p008.png"><img src="images/side-pocket-for-wonderswan/playthrough/p008.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p009.png"><img src="images/side-pocket-for-wonderswan/playthrough/p009.png" width="224" alt="Side Pocket for WonderSwan"></a></td></tr>
+<tr><td><a href="images/side-pocket-for-wonderswan/playthrough/p010.png"><img src="images/side-pocket-for-wonderswan/playthrough/p010.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p011.png"><img src="images/side-pocket-for-wonderswan/playthrough/p011.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p012.png"><img src="images/side-pocket-for-wonderswan/playthrough/p012.png" width="224" alt="Side Pocket for WonderSwan"></a></td></tr>
+<tr><td><a href="images/side-pocket-for-wonderswan/playthrough/p013.png"><img src="images/side-pocket-for-wonderswan/playthrough/p013.png" width="224" alt="Side Pocket for WonderSwan"></a></td><td><a href="images/side-pocket-for-wonderswan/playthrough/p014.png"><img src="images/side-pocket-for-wonderswan/playthrough/p014.png" width="224" alt="Side Pocket for WonderSwan"></a></td></tr>
+</table>
+
 ## Debug and hidden features (2)
 
 <table>

@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/rhyme-rider-kerorican/opening/f001060.png"><img src="images/rhyme-rider-kerorican/opening/f001060.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f001590.png"><img src="images/rhyme-rider-kerorican/opening/f001590.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f002670.png"><img src="images/rhyme-rider-kerorican/opening/f002670.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f003030.png"><img src="images/rhyme-rider-kerorican/opening/f003030.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f003750.png"><img src="images/rhyme-rider-kerorican/opening/f003750.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f004290.png"><img src="images/rhyme-rider-kerorican/opening/f004290.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](Rhyme-Rider-Kerorican-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 67 pictures: [screenshot gallery](Rhyme-Rider-Kerorican-Screenshots).
 
 ## Controls
 

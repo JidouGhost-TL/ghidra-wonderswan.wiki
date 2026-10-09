@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/terrors/opening/f000002.png"><img src="images/terrors/opening/f000002.png" width="224" alt="Terrors screenshot"></a> <a href="images/terrors/opening/f000722.png"><img src="images/terrors/opening/f000722.png" width="224" alt="Terrors screenshot"></a> <a href="images/terrors/title-menus/f000002.png"><img src="images/terrors/title-menus/f000002.png" width="224" alt="Terrors screenshot"></a> <a href="images/terrors/title-menus/f000362.png"><img src="images/terrors/title-menus/f000362.png" width="224" alt="Terrors screenshot"></a> <a href="images/terrors/title-menus/f000454.png"><img src="images/terrors/title-menus/f000454.png" width="224" alt="Terrors screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 5 pictures: [screenshot gallery](Terrors-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Terrors-Screenshots).
 
 ## Save data
 

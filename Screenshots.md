@@ -1,6 +1,6 @@
 # Screenshots
 
-One picture per game, usually its title screen; each game's gallery has the rest (power-on and attract mode, title screen and menus, debug features, password results). All are emulator screenshots of the unmodified games, shown at the console's size.
+One picture per game, usually its title screen; each game's gallery has the rest (power-on and attract mode, title screen and menus, a playthrough of the game, debug features, password results). All are emulator screenshots of the unmodified games (debug features excepted), shown at the console's size. The playthrough pictures follow our own play of each game in order, from the start to the furthest point we reached.
 
 ## A
 

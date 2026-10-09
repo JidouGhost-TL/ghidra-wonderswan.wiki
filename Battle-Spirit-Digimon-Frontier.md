@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/battle-spirit-digimon-frontier/opening/f000060.png"><img src="images/battle-spirit-digimon-frontier/opening/f000060.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f000358.png"><img src="images/battle-spirit-digimon-frontier/opening/f000358.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001050.png"><img src="images/battle-spirit-digimon-frontier/opening/f001050.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001770.png"><img src="images/battle-spirit-digimon-frontier/opening/f001770.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001896.png"><img src="images/battle-spirit-digimon-frontier/opening/f001896.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f002616.png"><img src="images/battle-spirit-digimon-frontier/opening/f002616.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Battle-Spirit-Digimon-Frontier-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](Battle-Spirit-Digimon-Frontier-Screenshots).
 
 ## Hidden features and debug menus
 

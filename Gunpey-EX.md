@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/gunpey-ex/opening/f000044.png"><img src="images/gunpey-ex/opening/f000044.png" width="224" alt="Gunpey EX screenshot"></a> <a href="images/gunpey-ex/title-menus/f000224.png"><img src="images/gunpey-ex/title-menus/f000224.png" width="224" alt="Gunpey EX screenshot"></a> <a href="images/gunpey-ex/title-menus/f002882.png"><img src="images/gunpey-ex/title-menus/f002882.png" width="224" alt="Gunpey EX screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 5 pictures: [screenshot gallery](Gunpey-EX-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Gunpey-EX-Screenshots).
 
 ## Save data
 

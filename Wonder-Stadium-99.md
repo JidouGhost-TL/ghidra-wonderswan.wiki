@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/wonder-stadium-99/opening/f000172.png"><img src="images/wonder-stadium-99/opening/f000172.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/opening/f000352.png"><img src="images/wonder-stadium-99/opening/f000352.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/opening/f000390.png"><img src="images/wonder-stadium-99/opening/f000390.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/title-menus/f000914.png"><img src="images/wonder-stadium-99/title-menus/f000914.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/title-menus/f001094.png"><img src="images/wonder-stadium-99/title-menus/f001094.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/title-menus/f001810.png"><img src="images/wonder-stadium-99/title-menus/f001810.png" width="224" alt="Wonder Stadium '99 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Wonder-Stadium-99-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Wonder-Stadium-99-Screenshots).
 
 ## Controls
 

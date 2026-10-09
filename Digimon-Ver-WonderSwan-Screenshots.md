@@ -16,3 +16,9 @@ Part of [Digimon Ver. WonderSwan](Digimon-Ver-WonderSwan); all games: [Home](Hom
 <tr><td><a href="images/digimon-ver-wonderswan/title-menus/f003650.png"><img src="images/digimon-ver-wonderswan/title-menus/f003650.png" width="224" alt="Frame 3,650 after pressing START, A, A, START, A, START, A, A, START, A, B, B, X3, A"></a><br><sub>Frame 3,650 after pressing START, A, A, START, A, START, A, A, START, A, B, B, X3, A</sub></td></tr>
 </table>
 
+## Playthrough (2)
+
+<table>
+<tr><td><a href="images/digimon-ver-wonderswan/playthrough/p001.png"><img src="images/digimon-ver-wonderswan/playthrough/p001.png" width="224" alt="Digimon Ver. WonderSwan"></a></td><td><a href="images/digimon-ver-wonderswan/playthrough/p002.png"><img src="images/digimon-ver-wonderswan/playthrough/p002.png" width="224" alt="Digimon Ver. WonderSwan"></a></td></tr>
+</table>
+

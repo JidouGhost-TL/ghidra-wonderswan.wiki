@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000048.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000048.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000264.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000264.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Fishing-Freaks-Bass-Rise-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Fishing-Freaks-Bass-Rise-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

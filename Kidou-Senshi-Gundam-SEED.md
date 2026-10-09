@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/kidou-senshi-gundam-seed/opening/f000294.png"><img src="images/kidou-senshi-gundam-seed/opening/f000294.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f001374.png"><img src="images/kidou-senshi-gundam-seed/opening/f001374.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f001554.png"><img src="images/kidou-senshi-gundam-seed/opening/f001554.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f002612.png"><img src="images/kidou-senshi-gundam-seed/opening/f002612.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f003014.png"><img src="images/kidou-senshi-gundam-seed/opening/f003014.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a> <a href="images/kidou-senshi-gundam-seed/opening/f003112.png"><img src="images/kidou-senshi-gundam-seed/opening/f003112.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Kidou-Senshi-Gundam-SEED-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](Kidou-Senshi-Gundam-SEED-Screenshots).
 
 ## Save data
 

@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/soccer-yarou-challenge-the-world/opening/f000076.png"><img src="images/soccer-yarou-challenge-the-world/opening/f000076.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/opening/f000240.png"><img src="images/soccer-yarou-challenge-the-world/opening/f000240.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f000420.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f000420.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f000780.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f000780.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f001140.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f001140.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f001914.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f001914.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Soccer-Yarou-Challenge-the-World-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 46 pictures: [screenshot gallery](Soccer-Yarou-Challenge-the-World-Screenshots).
 
 ## Controls
 

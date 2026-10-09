@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/rainbow-islands-puttys-party/opening/f000096.png"><img src="images/rainbow-islands-puttys-party/opening/f000096.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f000490.png"><img src="images/rainbow-islands-puttys-party/opening/f000490.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f000822.png"><img src="images/rainbow-islands-puttys-party/opening/f000822.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f000914.png"><img src="images/rainbow-islands-puttys-party/opening/f000914.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f002656.png"><img src="images/rainbow-islands-puttys-party/opening/f002656.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f002682.png"><img src="images/rainbow-islands-puttys-party/opening/f002682.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 20 pictures: [screenshot gallery](Rainbow-Islands-Puttys-Party-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Rainbow-Islands-Puttys-Party-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/naruto-konoha-ninpouchou/opening/f000732.png"><img src="images/naruto-konoha-ninpouchou/opening/f000732.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f001452.png"><img src="images/naruto-konoha-ninpouchou/opening/f001452.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002172.png"><img src="images/naruto-konoha-ninpouchou/opening/f002172.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002326.png"><img src="images/naruto-konoha-ninpouchou/opening/f002326.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002498.png"><img src="images/naruto-konoha-ninpouchou/opening/f002498.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002572.png"><img src="images/naruto-konoha-ninpouchou/opening/f002572.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Naruto-Konoha-Ninpouchou-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Naruto-Konoha-Ninpouchou-Screenshots).
 
 ## Controls
 

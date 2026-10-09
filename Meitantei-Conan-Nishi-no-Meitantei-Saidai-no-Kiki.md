@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Screenshots).
 
 ## Hidden features and debug menus
 

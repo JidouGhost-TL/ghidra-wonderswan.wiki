@@ -16,6 +16,13 @@ Part of [Gomoku Narabe & Reversi Touryuumon](Gomoku-Narabe-and-Reversi-Touryuumo
 <tr><td><a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f002806.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f002806.png" width="224" alt="Frame 2,806 after pressing START, A, START, A, A, START, A, START, A, START, B, B, X3, A"></a><br><sub>Frame 2,806 after pressing START, A, START, A, A, START, A, START, A, START, B, B, X3, A</sub></td></tr>
 </table>
 
+## Playthrough (4)
+
+<table>
+<tr><td><a href="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p001.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p001.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon"></a></td><td><a href="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p002.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p002.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon"></a></td><td><a href="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p003.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p003.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon"></a></td></tr>
+<tr><td><a href="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p004.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p004.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon"></a></td></tr>
+</table>
+
 ## Debug and hidden features (18)
 
 <table>

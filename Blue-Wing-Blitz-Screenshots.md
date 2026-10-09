@@ -16,3 +16,12 @@ Part of [Blue Wing Blitz](Blue-Wing-Blitz); all games: [Home](Home). Emulator sc
 <tr><td><a href="images/blue-wing-blitz/title-menus/f002522.png"><img src="images/blue-wing-blitz/title-menus/f002522.png" width="224" alt="Frame 2,522 after pressing A, START, A, START, A, B, B, X3, START, A, B, X3, START, A"></a><br><sub>Frame 2,522 after pressing A, START, A, START, A, B, B, X3, START, A, B, X3, START, A</sub></td></tr>
 </table>
 
+## Playthrough (12)
+
+<table>
+<tr><td><a href="images/blue-wing-blitz/playthrough/p001.png"><img src="images/blue-wing-blitz/playthrough/p001.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p002.png"><img src="images/blue-wing-blitz/playthrough/p002.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p003.png"><img src="images/blue-wing-blitz/playthrough/p003.png" width="224" alt="Blue Wing Blitz"></a></td></tr>
+<tr><td><a href="images/blue-wing-blitz/playthrough/p004.png"><img src="images/blue-wing-blitz/playthrough/p004.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p005.png"><img src="images/blue-wing-blitz/playthrough/p005.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p006.png"><img src="images/blue-wing-blitz/playthrough/p006.png" width="224" alt="Blue Wing Blitz"></a></td></tr>
+<tr><td><a href="images/blue-wing-blitz/playthrough/p007.png"><img src="images/blue-wing-blitz/playthrough/p007.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p008.png"><img src="images/blue-wing-blitz/playthrough/p008.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p009.png"><img src="images/blue-wing-blitz/playthrough/p009.png" width="224" alt="Blue Wing Blitz"></a></td></tr>
+<tr><td><a href="images/blue-wing-blitz/playthrough/p010.png"><img src="images/blue-wing-blitz/playthrough/p010.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p011.png"><img src="images/blue-wing-blitz/playthrough/p011.png" width="224" alt="Blue Wing Blitz"></a></td><td><a href="images/blue-wing-blitz/playthrough/p012.png"><img src="images/blue-wing-blitz/playthrough/p012.png" width="224" alt="Blue Wing Blitz"></a></td></tr>
+</table>
+

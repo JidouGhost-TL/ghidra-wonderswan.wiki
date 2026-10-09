@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/nazo-ou-pocket/opening/f000086.png"><img src="images/nazo-ou-pocket/opening/f000086.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f000342.png"><img src="images/nazo-ou-pocket/opening/f000342.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f000716.png"><img src="images/nazo-ou-pocket/opening/f000716.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f001958.png"><img src="images/nazo-ou-pocket/opening/f001958.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f002248.png"><img src="images/nazo-ou-pocket/opening/f002248.png" width="224" alt="Nazo-Ou Pocket screenshot"></a> <a href="images/nazo-ou-pocket/opening/f002352.png"><img src="images/nazo-ou-pocket/opening/f002352.png" width="224" alt="Nazo-Ou Pocket screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Nazo-Ou-Pocket-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Nazo-Ou-Pocket-Screenshots).
 
 ## Save data
 

@@ -16,6 +16,15 @@ Part of [Metakomi Therapy: Nee Kiite!](Metakomi-Therapy-Nee-Kiite); all games: [
 <tr><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f002260.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f002260.png" width="224" alt="Frame 2,260 after pressing START, A, START, A, START, A"></a><br><sub>Frame 2,260 after pressing START, A, START, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (10)
+
+<table>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p001.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p001.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p002.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p002.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p003.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p003.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td></tr>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p004.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p004.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p005.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p005.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p006.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p006.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td></tr>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p007.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p007.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p008.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p008.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p009.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p009.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td></tr>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p010.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p010.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td></tr>
+</table>
+
 ## Debug and hidden features (8)
 
 <table>

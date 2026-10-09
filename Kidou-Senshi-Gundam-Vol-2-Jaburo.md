@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-2-Jaburo-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 62 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-2-Jaburo-Screenshots).
 
 ## Hidden features and debug menus
 

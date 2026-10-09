@@ -23,6 +23,12 @@ Part of [Space Invaders](Space-Invaders); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/space-invaders/title-menus/f002834.png"><img src="images/space-invaders/title-menus/f002834.png" width="224" alt="Frame 2,834 after pressing A, START, START, B, B, X3, START, B, X3, START, A, START, A"></a><br><sub>Frame 2,834 after pressing A, START, START, B, B, X3, START, B, X3, START, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (2)
+
+<table>
+<tr><td><a href="images/space-invaders/playthrough/p001.png"><img src="images/space-invaders/playthrough/p001.png" width="224" alt="Space Invaders"></a></td><td><a href="images/space-invaders/playthrough/p002.png"><img src="images/space-invaders/playthrough/p002.png" width="224" alt="Space Invaders"></a></td></tr>
+</table>
+
 ## Debug and hidden features (10)
 
 <table>

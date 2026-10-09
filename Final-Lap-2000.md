@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/final-lap-2000/opening/f000088.png"><img src="images/final-lap-2000/opening/f000088.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f000268.png"><img src="images/final-lap-2000/opening/f000268.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000698.png"><img src="images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f001774.png"><img src="images/final-lap-2000/opening/f001774.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f002758.png"><img src="images/final-lap-2000/opening/f002758.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000878.png"><img src="images/final-lap-2000/title-menus/f000878.png" width="224" alt="Final Lap 2000 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Final-Lap-2000-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Final-Lap-2000-Screenshots).
 
 ## Hidden features and debug menus
 

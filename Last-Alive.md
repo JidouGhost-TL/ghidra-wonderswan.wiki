@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/last-alive/opening/f000136.png"><img src="images/last-alive/opening/f000136.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f000316.png"><img src="images/last-alive/title-menus/f000316.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f000608.png"><img src="images/last-alive/title-menus/f000608.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001188.png"><img src="images/last-alive/title-menus/f001188.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001660.png"><img src="images/last-alive/title-menus/f001660.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001994.png"><img src="images/last-alive/title-menus/f001994.png" width="224" alt="Last Alive screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Last-Alive-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Last-Alive-Screenshots).
 
 ## Save data
 

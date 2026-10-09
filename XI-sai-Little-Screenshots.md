@@ -16,6 +16,13 @@ Part of [XI [sai] Little](XI-sai-Little); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/xi-sai-little/title-menus/f002700.png"><img src="images/xi-sai-little/title-menus/f002700.png" width="224" alt="Frame 2,700 after pressing START, A, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,700 after pressing START, A, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (5)
+
+<table>
+<tr><td><a href="images/xi-sai-little/playthrough/p001.png"><img src="images/xi-sai-little/playthrough/p001.png" width="224" alt="XI [sai] Little"></a></td><td><a href="images/xi-sai-little/playthrough/p002.png"><img src="images/xi-sai-little/playthrough/p002.png" width="224" alt="XI [sai] Little"></a></td><td><a href="images/xi-sai-little/playthrough/p003.png"><img src="images/xi-sai-little/playthrough/p003.png" width="224" alt="XI [sai] Little"></a></td></tr>
+<tr><td><a href="images/xi-sai-little/playthrough/p004.png"><img src="images/xi-sai-little/playthrough/p004.png" width="224" alt="XI [sai] Little"></a></td><td><a href="images/xi-sai-little/playthrough/p005.png"><img src="images/xi-sai-little/playthrough/p005.png" width="224" alt="XI [sai] Little"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

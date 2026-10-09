@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/wonderswan-handy-sonar/opening/f000542.png"><img src="images/wonderswan-handy-sonar/opening/f000542.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f001262.png"><img src="images/wonderswan-handy-sonar/opening/f001262.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f004430.png"><img src="images/wonderswan-handy-sonar/opening/f004430.png" width="144" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f005078.png"><img src="images/wonderswan-handy-sonar/opening/f005078.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f006698.png"><img src="images/wonderswan-handy-sonar/opening/f006698.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f022554.png"><img src="images/wonderswan-handy-sonar/opening/f022554.png" width="144" alt="WonderSwan Handy Sonar screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](WonderSwan-Handy-Sonar-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](WonderSwan-Handy-Sonar-Screenshots).
 
 ## Controls
 

@@ -21,6 +21,15 @@ Part of [Inuyasha: Kagome no Yume Nikki](Inuyasha-Kagome-no-Yume-Nikki); all gam
 <tr><td><a href="images/inuyasha-kagome-no-yume-nikki/title-menus/f000786.png"><img src="images/inuyasha-kagome-no-yume-nikki/title-menus/f000786.png" width="224" alt="Frame 786 after pressing A, A"></a><br><sub>Frame 786 after pressing A, A</sub></td></tr>
 </table>
 
+## Playthrough (12)
+
+<table>
+<tr><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p001.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p001.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p002.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p002.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p003.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p003.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td></tr>
+<tr><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p004.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p004.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p005.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p005.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p006.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p006.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td></tr>
+<tr><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p007.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p007.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p008.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p008.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p009.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p009.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td></tr>
+<tr><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p010.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p010.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p011.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p011.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td><td><a href="images/inuyasha-kagome-no-yume-nikki/playthrough/p012.png"><img src="images/inuyasha-kagome-no-yume-nikki/playthrough/p012.png" width="224" alt="Inuyasha: Kagome no Yume Nikki"></a></td></tr>
+</table>
+
 ## Debug and hidden features (5)
 
 <table>

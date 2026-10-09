@@ -16,6 +16,16 @@ Part of [Armored Unit](Armored-Unit); all games: [Home](Home). Emulator screensh
 <tr><td><a href="images/armored-unit/title-menus/f001358.png"><img src="images/armored-unit/title-menus/f001358.png" width="224" alt="Frame 1,358 after pressing START, A, START, A, A"></a><br><sub>Frame 1,358 after pressing START, A, START, A, A</sub></td><td><a href="images/armored-unit/title-menus/f001502.png"><img src="images/armored-unit/title-menus/f001502.png" width="224" alt="Frame 1,502 after pressing START, A, START, A, A, B"></a><br><sub>Frame 1,502 after pressing START, A, START, A, A, B</sub></td></tr>
 </table>
 
+## Playthrough (13)
+
+<table>
+<tr><td><a href="images/armored-unit/playthrough/p001.png"><img src="images/armored-unit/playthrough/p001.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p002.png"><img src="images/armored-unit/playthrough/p002.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p003.png"><img src="images/armored-unit/playthrough/p003.png" width="224" alt="Armored Unit"></a></td></tr>
+<tr><td><a href="images/armored-unit/playthrough/p004.png"><img src="images/armored-unit/playthrough/p004.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p005.png"><img src="images/armored-unit/playthrough/p005.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p006.png"><img src="images/armored-unit/playthrough/p006.png" width="224" alt="Armored Unit"></a></td></tr>
+<tr><td><a href="images/armored-unit/playthrough/p007.png"><img src="images/armored-unit/playthrough/p007.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p008.png"><img src="images/armored-unit/playthrough/p008.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p009.png"><img src="images/armored-unit/playthrough/p009.png" width="224" alt="Armored Unit"></a></td></tr>
+<tr><td><a href="images/armored-unit/playthrough/p010.png"><img src="images/armored-unit/playthrough/p010.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p011.png"><img src="images/armored-unit/playthrough/p011.png" width="224" alt="Armored Unit"></a></td><td><a href="images/armored-unit/playthrough/p012.png"><img src="images/armored-unit/playthrough/p012.png" width="224" alt="Armored Unit"></a></td></tr>
+<tr><td><a href="images/armored-unit/playthrough/p013.png"><img src="images/armored-unit/playthrough/p013.png" width="224" alt="Armored Unit"></a></td></tr>
+</table>
+
 ## Debug and hidden features (19)
 
 <table>

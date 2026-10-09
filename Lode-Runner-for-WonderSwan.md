@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/lode-runner-for-wonderswan/opening/f000092.png"><img src="images/lode-runner-for-wonderswan/opening/f000092.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f000534.png"><img src="images/lode-runner-for-wonderswan/opening/f000534.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003004.png"><img src="images/lode-runner-for-wonderswan/opening/f003004.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003350.png"><img src="images/lode-runner-for-wonderswan/opening/f003350.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003530.png"><img src="images/lode-runner-for-wonderswan/opening/f003530.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003812.png"><img src="images/lode-runner-for-wonderswan/opening/f003812.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Lode-Runner-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Lode-Runner-for-WonderSwan-Screenshots).
 
 ## Save data
 

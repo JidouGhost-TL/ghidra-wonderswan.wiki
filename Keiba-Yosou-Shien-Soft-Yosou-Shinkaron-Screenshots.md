@@ -15,6 +15,13 @@ Part of [Keiba Yosou Shien Soft: Yosou Shinkaron](Keiba-Yosou-Shien-Soft-Yosou-S
 <tr><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f001254.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f001254.png" width="224" alt="Frame 1,254 after pressing START, A, START, A, START"></a><br><sub>Frame 1,254 after pressing START, A, START, A, START</sub></td><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f003748.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f003748.png" width="224" alt="Frame 3,748 after pressing START, A, START, A, START, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START"></a><br><sub>Frame 3,748 after pressing START, A, START, A, START, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START</sub></td></tr>
 </table>
 
+## Playthrough (6)
+
+<table>
+<tr><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p001.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p001.png" width="144" alt="Keiba Yosou Shien Soft: Yosou Shinkaron"></a></td><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p002.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p002.png" width="144" alt="Keiba Yosou Shien Soft: Yosou Shinkaron"></a></td><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p003.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p003.png" width="144" alt="Keiba Yosou Shien Soft: Yosou Shinkaron"></a></td></tr>
+<tr><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p004.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p004.png" width="144" alt="Keiba Yosou Shien Soft: Yosou Shinkaron"></a></td><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p005.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p005.png" width="144" alt="Keiba Yosou Shien Soft: Yosou Shinkaron"></a></td><td><a href="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p006.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/playthrough/p006.png" width="144" alt="Keiba Yosou Shien Soft: Yosou Shinkaron"></a></td></tr>
+</table>
+
 ## Other screens reached by automated play (6)
 
 <table>

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical n
 
 <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Bakusou-Dekotora-Densetsu-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Bakusou-Dekotora-Densetsu-for-WonderSwan-Screenshots).
 
 ## Save data
 

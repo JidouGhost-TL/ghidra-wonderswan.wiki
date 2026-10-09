@@ -17,6 +17,16 @@ Part of [Sennou Millennium](Sennou-Millennium); all games: [Home](Home). Emulato
 <tr><td><a href="images/sennou-millennium/title-menus/f001504.png"><img src="images/sennou-millennium/title-menus/f001504.png" width="224" alt="Frame 1,504 after pressing START, A, A, START"></a><br><sub>Frame 1,504 after pressing START, A, A, START</sub></td><td><a href="images/sennou-millennium/title-menus/f002632.png"><img src="images/sennou-millennium/title-menus/f002632.png" width="224" alt="Frame 2,632 after pressing START, A, A, START, A, START, A"></a><br><sub>Frame 2,632 after pressing START, A, A, START, A, START, A</sub></td><td><a href="images/sennou-millennium/title-menus/f003094.png"><img src="images/sennou-millennium/title-menus/f003094.png" width="224" alt="Frame 3,094 after pressing START, A, A, START, A, START, A, START, A, START"></a><br><sub>Frame 3,094 after pressing START, A, A, START, A, START, A, START, A, START</sub></td></tr>
 </table>
 
+## Playthrough (14)
+
+<table>
+<tr><td><a href="images/sennou-millennium/playthrough/p001.png"><img src="images/sennou-millennium/playthrough/p001.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p002.png"><img src="images/sennou-millennium/playthrough/p002.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p003.png"><img src="images/sennou-millennium/playthrough/p003.png" width="144" alt="Sennou Millennium"></a></td></tr>
+<tr><td><a href="images/sennou-millennium/playthrough/p004.png"><img src="images/sennou-millennium/playthrough/p004.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p005.png"><img src="images/sennou-millennium/playthrough/p005.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p006.png"><img src="images/sennou-millennium/playthrough/p006.png" width="144" alt="Sennou Millennium"></a></td></tr>
+<tr><td><a href="images/sennou-millennium/playthrough/p007.png"><img src="images/sennou-millennium/playthrough/p007.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p008.png"><img src="images/sennou-millennium/playthrough/p008.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p009.png"><img src="images/sennou-millennium/playthrough/p009.png" width="144" alt="Sennou Millennium"></a></td></tr>
+<tr><td><a href="images/sennou-millennium/playthrough/p010.png"><img src="images/sennou-millennium/playthrough/p010.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p011.png"><img src="images/sennou-millennium/playthrough/p011.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p012.png"><img src="images/sennou-millennium/playthrough/p012.png" width="144" alt="Sennou Millennium"></a></td></tr>
+<tr><td><a href="images/sennou-millennium/playthrough/p013.png"><img src="images/sennou-millennium/playthrough/p013.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p014.png"><img src="images/sennou-millennium/playthrough/p014.png" width="144" alt="Sennou Millennium"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

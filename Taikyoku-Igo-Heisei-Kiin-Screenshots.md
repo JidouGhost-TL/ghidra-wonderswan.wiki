@@ -15,3 +15,10 @@ Part of [Taikyoku Igo: Heisei Kiin](Taikyoku-Igo-Heisei-Kiin); all games: [Home]
 <tr><td><a href="images/taikyoku-igo-heisei-kiin/title-menus/f001158.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001158.png" width="224" alt="Frame 1,158 after pressing A, START, A, START, A"></a><br><sub>Frame 1,158 after pressing A, START, A, START, A</sub></td><td><a href="images/taikyoku-igo-heisei-kiin/title-menus/f001494.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f001494.png" width="224" alt="Frame 1,494 after pressing A, START, A, START, A, START, A"></a><br><sub>Frame 1,494 after pressing A, START, A, START, A, START, A</sub></td><td><a href="images/taikyoku-igo-heisei-kiin/title-menus/f002170.png"><img src="images/taikyoku-igo-heisei-kiin/title-menus/f002170.png" width="224" alt="Frame 2,170 after pressing A, START, A, START, A, START, A, B, B, X3, START"></a><br><sub>Frame 2,170 after pressing A, START, A, START, A, START, A, B, B, X3, START</sub></td></tr>
 </table>
 
+## Playthrough (4)
+
+<table>
+<tr><td><a href="images/taikyoku-igo-heisei-kiin/playthrough/p001.png"><img src="images/taikyoku-igo-heisei-kiin/playthrough/p001.png" width="224" alt="Taikyoku Igo: Heisei Kiin"></a></td><td><a href="images/taikyoku-igo-heisei-kiin/playthrough/p002.png"><img src="images/taikyoku-igo-heisei-kiin/playthrough/p002.png" width="224" alt="Taikyoku Igo: Heisei Kiin"></a></td><td><a href="images/taikyoku-igo-heisei-kiin/playthrough/p003.png"><img src="images/taikyoku-igo-heisei-kiin/playthrough/p003.png" width="224" alt="Taikyoku Igo: Heisei Kiin"></a></td></tr>
+<tr><td><a href="images/taikyoku-igo-heisei-kiin/playthrough/p004.png"><img src="images/taikyoku-igo-heisei-kiin/playthrough/p004.png" width="224" alt="Taikyoku Igo: Heisei Kiin"></a></td></tr>
+</table>
+

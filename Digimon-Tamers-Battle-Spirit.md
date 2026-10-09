@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/digimon-tamers-battle-spirit/opening/f000060.png"><img src="images/digimon-tamers-battle-spirit/opening/f000060.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f000358.png"><img src="images/digimon-tamers-battle-spirit/opening/f000358.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f001050.png"><img src="images/digimon-tamers-battle-spirit/opening/f001050.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f001410.png"><img src="images/digimon-tamers-battle-spirit/opening/f001410.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f002130.png"><img src="images/digimon-tamers-battle-spirit/opening/f002130.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f002458.png"><img src="images/digimon-tamers-battle-spirit/opening/f002458.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Digimon-Tamers-Battle-Spirit-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Digimon-Tamers-Battle-Spirit-Screenshots).
 
 ## Hidden features and debug menus
 

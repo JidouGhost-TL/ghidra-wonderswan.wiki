@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/dark-eyes-battle-gate/opening/f000156.png"><img src="images/dark-eyes-battle-gate/opening/f000156.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f000546.png"><img src="images/dark-eyes-battle-gate/opening/f000546.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001108.png"><img src="images/dark-eyes-battle-gate/opening/f001108.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001612.png"><img src="images/dark-eyes-battle-gate/opening/f001612.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001674.png"><img src="images/dark-eyes-battle-gate/opening/f001674.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001886.png"><img src="images/dark-eyes-battle-gate/opening/f001886.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Dark-Eyes-Battle-Gate-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Dark-Eyes-Battle-Gate-Screenshots).
 
 ## Hidden features and debug menus
 

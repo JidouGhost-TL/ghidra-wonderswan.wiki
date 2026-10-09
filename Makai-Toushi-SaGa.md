@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/makai-toushi-saga/opening/f000606.png"><img src="images/makai-toushi-saga/opening/f000606.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f001096.png"><img src="images/makai-toushi-saga/opening/f001096.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f001456.png"><img src="images/makai-toushi-saga/opening/f001456.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f002782.png"><img src="images/makai-toushi-saga/opening/f002782.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f003008.png"><img src="images/makai-toushi-saga/opening/f003008.png" width="224" alt="Makai Toushi SaGa screenshot"></a> <a href="images/makai-toushi-saga/opening/f004088.png"><img src="images/makai-toushi-saga/opening/f004088.png" width="224" alt="Makai Toushi SaGa screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Makai-Toushi-SaGa-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Makai-Toushi-SaGa-Screenshots).
 
 ## Save data
 

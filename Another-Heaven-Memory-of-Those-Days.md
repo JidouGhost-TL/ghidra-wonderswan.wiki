@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/another-heaven-memory-of-those-days/opening/f000168.png"><img src="images/another-heaven-memory-of-those-days/opening/f000168.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f000454.png"><img src="images/another-heaven-memory-of-those-days/opening/f000454.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f002420.png"><img src="images/another-heaven-memory-of-those-days/opening/f002420.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f002876.png"><img src="images/another-heaven-memory-of-those-days/opening/f002876.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f005020.png"><img src="images/another-heaven-memory-of-those-days/opening/f005020.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/title-menus/f000348.png"><img src="images/another-heaven-memory-of-those-days/title-menus/f000348.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Another-Heaven-Memory-of-Those-Days-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Another-Heaven-Memory-of-Those-Days-Screenshots).
 
 ## Hidden features and debug menus
 

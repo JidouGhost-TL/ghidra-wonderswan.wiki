@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/pro-mahjong-kiwame-for-wonderswan/opening/f000700.png"><img src="images/pro-mahjong-kiwame-for-wonderswan/opening/f000700.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot"></a> <a href="images/pro-mahjong-kiwame-for-wonderswan/opening/f001420.png"><img src="images/pro-mahjong-kiwame-for-wonderswan/opening/f001420.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot"></a> <a href="images/pro-mahjong-kiwame-for-wonderswan/opening/f001600.png"><img src="images/pro-mahjong-kiwame-for-wonderswan/opening/f001600.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot"></a> <a href="images/pro-mahjong-kiwame-for-wonderswan/opening/f002860.png"><img src="images/pro-mahjong-kiwame-for-wonderswan/opening/f002860.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot"></a> <a href="images/pro-mahjong-kiwame-for-wonderswan/opening/f003554.png"><img src="images/pro-mahjong-kiwame-for-wonderswan/opening/f003554.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot"></a> <a href="images/pro-mahjong-kiwame-for-wonderswan/opening/f004222.png"><img src="images/pro-mahjong-kiwame-for-wonderswan/opening/f004222.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Pro-Mahjong-Kiwame-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Pro-Mahjong-Kiwame-for-WonderSwan-Screenshots).
 
 ## Save data
 

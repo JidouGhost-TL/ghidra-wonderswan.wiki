@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/clock-tower-for-wonderswan/opening/f000120.png"><img src="images/clock-tower-for-wonderswan/opening/f000120.png" width="224" alt="Clock Tower for WonderSwan screenshot"></a> <a href="images/clock-tower-for-wonderswan/opening/f000374.png"><img src="images/clock-tower-for-wonderswan/opening/f000374.png" width="224" alt="Clock Tower for WonderSwan screenshot"></a> <a href="images/clock-tower-for-wonderswan/title-menus/f000718.png"><img src="images/clock-tower-for-wonderswan/title-menus/f000718.png" width="224" alt="Clock Tower for WonderSwan screenshot"></a> <a href="images/clock-tower-for-wonderswan/title-menus/f000300.png"><img src="images/clock-tower-for-wonderswan/title-menus/f000300.png" width="224" alt="Clock Tower for WonderSwan screenshot"></a> <a href="images/clock-tower-for-wonderswan/title-menus/f000554.png"><img src="images/clock-tower-for-wonderswan/title-menus/f000554.png" width="224" alt="Clock Tower for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Clock-Tower-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](Clock-Tower-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

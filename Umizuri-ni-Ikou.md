@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/umizuri-ni-ikou/opening/f000032.png"><img src="images/umizuri-ni-ikou/opening/f000032.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/opening/f000156.png"><img src="images/umizuri-ni-ikou/opening/f000156.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000406.png"><img src="images/umizuri-ni-ikou/title-menus/f000406.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000434.png"><img src="images/umizuri-ni-ikou/title-menus/f000434.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000622.png"><img src="images/umizuri-ni-ikou/title-menus/f000622.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000650.png"><img src="images/umizuri-ni-ikou/title-menus/f000650.png" width="224" alt="Umizuri ni Ikou! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Umizuri-ni-Ikou-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Umizuri-ni-Ikou-Screenshots).
 
 ## Passwords and codes
 

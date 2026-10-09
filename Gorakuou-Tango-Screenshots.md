@@ -16,6 +16,14 @@ Part of [Gorakuou Tango!](Gorakuou-Tango); all games: [Home](Home). Emulator scr
 <tr><td><a href="images/gorakuou-tango/title-menus/f001796.png"><img src="images/gorakuou-tango/title-menus/f001796.png" width="224" alt="Frame 1,796 after pressing START, A, START, A, START, B, B, X3, A"></a><br><sub>Frame 1,796 after pressing START, A, START, A, START, B, B, X3, A</sub></td><td><a href="images/gorakuou-tango/title-menus/f002394.png"><img src="images/gorakuou-tango/title-menus/f002394.png" width="224" alt="Frame 2,394 after pressing START, A, START, A, START, B, B, X3, A, B, X3, A, START"></a><br><sub>Frame 2,394 after pressing START, A, START, A, START, B, B, X3, A, B, X3, A, START</sub></td><td><a href="images/gorakuou-tango/title-menus/f002432.png"><img src="images/gorakuou-tango/title-menus/f002432.png" width="224" alt="Frame 2,432 after pressing START, A, START, A, START, B, B, X3, A, B, X3, A, START"></a><br><sub>Frame 2,432 after pressing START, A, START, A, START, B, B, X3, A, B, X3, A, START</sub></td></tr>
 </table>
 
+## Playthrough (9)
+
+<table>
+<tr><td><a href="images/gorakuou-tango/playthrough/p001.png"><img src="images/gorakuou-tango/playthrough/p001.png" width="224" alt="Gorakuou Tango!"></a></td><td><a href="images/gorakuou-tango/playthrough/p002.png"><img src="images/gorakuou-tango/playthrough/p002.png" width="224" alt="Gorakuou Tango!"></a></td><td><a href="images/gorakuou-tango/playthrough/p003.png"><img src="images/gorakuou-tango/playthrough/p003.png" width="224" alt="Gorakuou Tango!"></a></td></tr>
+<tr><td><a href="images/gorakuou-tango/playthrough/p004.png"><img src="images/gorakuou-tango/playthrough/p004.png" width="224" alt="Gorakuou Tango!"></a></td><td><a href="images/gorakuou-tango/playthrough/p005.png"><img src="images/gorakuou-tango/playthrough/p005.png" width="224" alt="Gorakuou Tango!"></a></td><td><a href="images/gorakuou-tango/playthrough/p006.png"><img src="images/gorakuou-tango/playthrough/p006.png" width="224" alt="Gorakuou Tango!"></a></td></tr>
+<tr><td><a href="images/gorakuou-tango/playthrough/p007.png"><img src="images/gorakuou-tango/playthrough/p007.png" width="224" alt="Gorakuou Tango!"></a></td><td><a href="images/gorakuou-tango/playthrough/p008.png"><img src="images/gorakuou-tango/playthrough/p008.png" width="224" alt="Gorakuou Tango!"></a></td><td><a href="images/gorakuou-tango/playthrough/p009.png"><img src="images/gorakuou-tango/playthrough/p009.png" width="224" alt="Gorakuou Tango!"></a></td></tr>
+</table>
+
 ## Debug and hidden features (6)
 
 <table>

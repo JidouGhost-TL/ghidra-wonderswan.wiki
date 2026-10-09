@@ -16,6 +16,14 @@ Part of [beatmania for WonderSwan](beatmania-for-WonderSwan); all games: [Home](
 <tr><td><a href="images/beatmania-for-wonderswan/title-menus/f002388.png"><img src="images/beatmania-for-wonderswan/title-menus/f002388.png" width="144" alt="Frame 2,388 after pressing A, START, START, B, B, X3, START, A, START, A, START, A, B, X3"></a><br><sub>Frame 2,388 after pressing A, START, START, B, B, X3, START, A, START, A, START, A, B, X3</sub></td></tr>
 </table>
 
+## Playthrough (9)
+
+<table>
+<tr><td><a href="images/beatmania-for-wonderswan/playthrough/p001.png"><img src="images/beatmania-for-wonderswan/playthrough/p001.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p002.png"><img src="images/beatmania-for-wonderswan/playthrough/p002.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p003.png"><img src="images/beatmania-for-wonderswan/playthrough/p003.png" width="144" alt="beatmania for WonderSwan"></a></td></tr>
+<tr><td><a href="images/beatmania-for-wonderswan/playthrough/p004.png"><img src="images/beatmania-for-wonderswan/playthrough/p004.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p005.png"><img src="images/beatmania-for-wonderswan/playthrough/p005.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p006.png"><img src="images/beatmania-for-wonderswan/playthrough/p006.png" width="144" alt="beatmania for WonderSwan"></a></td></tr>
+<tr><td><a href="images/beatmania-for-wonderswan/playthrough/p007.png"><img src="images/beatmania-for-wonderswan/playthrough/p007.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p008.png"><img src="images/beatmania-for-wonderswan/playthrough/p008.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p009.png"><img src="images/beatmania-for-wonderswan/playthrough/p009.png" width="144" alt="beatmania for WonderSwan"></a></td></tr>
+</table>
+
 ## Debug and hidden features (4)
 
 <table>

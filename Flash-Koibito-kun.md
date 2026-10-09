@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/flash-koibito-kun/opening/f000082.png"><img src="images/flash-koibito-kun/opening/f000082.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f001806.png"><img src="images/flash-koibito-kun/opening/f001806.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f002916.png"><img src="images/flash-koibito-kun/opening/f002916.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f003636.png"><img src="images/flash-koibito-kun/opening/f003636.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f006442.png"><img src="images/flash-koibito-kun/opening/f006442.png" width="224" alt="Flash Koibito-kun screenshot"></a> <a href="images/flash-koibito-kun/opening/f007342.png"><img src="images/flash-koibito-kun/opening/f007342.png" width="224" alt="Flash Koibito-kun screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Flash-Koibito-kun-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Flash-Koibito-kun-Screenshots).
 
 ## Save data
 

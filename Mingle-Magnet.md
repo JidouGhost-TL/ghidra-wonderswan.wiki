@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/mingle-magnet/title-menus/f000182.png"><img src="images/mingle-magnet/title-menus/f000182.png" width="144" alt="Mingle Magnet screenshot"></a> <a href="images/mingle-magnet/title-menus/f000364.png"><img src="images/mingle-magnet/title-menus/f000364.png" width="144" alt="Mingle Magnet screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 3 pictures: [screenshot gallery](Mingle-Magnet-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Mingle-Magnet-Screenshots).
 
 ## Controls
 

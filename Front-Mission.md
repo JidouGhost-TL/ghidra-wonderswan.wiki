@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/front-mission/opening/f000032.png"><img src="images/front-mission/opening/f000032.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f000954.png"><img src="images/front-mission/opening/f000954.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f001906.png"><img src="images/front-mission/opening/f001906.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002404.png"><img src="images/front-mission/opening/f002404.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002606.png"><img src="images/front-mission/opening/f002606.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f003146.png"><img src="images/front-mission/opening/f003146.png" width="224" alt="Front Mission screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Front-Mission-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 61 pictures: [screenshot gallery](Front-Mission-Screenshots).
 
 ## Hidden features and debug menus
 

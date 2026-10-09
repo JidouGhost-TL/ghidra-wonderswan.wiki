@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/x-card-of-fate/opening/f000068.png"><img src="images/x-card-of-fate/opening/f000068.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/title-menus/f000566.png"><img src="images/x-card-of-fate/title-menus/f000566.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f000984.png"><img src="images/x-card-of-fate/opening/f000984.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f001690.png"><img src="images/x-card-of-fate/opening/f001690.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f002030.png"><img src="images/x-card-of-fate/opening/f002030.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f002210.png"><img src="images/x-card-of-fate/opening/f002210.png" width="224" alt="X: Card of Fate screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 48 pictures: [screenshot gallery](X-Card-of-Fate-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 78 pictures: [screenshot gallery](X-Card-of-Fate-Screenshots).
 
 ## Passwords and codes
 

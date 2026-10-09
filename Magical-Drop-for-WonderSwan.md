@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/magical-drop-for-wonderswan/opening/f022480.png"><img src="images/magical-drop-for-wonderswan/opening/f022480.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f000032.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000032.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f000426.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000426.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f000816.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000816.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f005964.png"><img src="images/magical-drop-for-wonderswan/title-menus/f005964.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Magical-Drop-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Magical-Drop-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

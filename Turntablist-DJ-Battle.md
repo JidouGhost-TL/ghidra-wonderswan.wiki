@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/turntablist-dj-battle/opening/f000418.png"><img src="images/turntablist-dj-battle/opening/f000418.png" width="224" alt="Turntablist: DJ Battle screenshot"></a> <a href="images/turntablist-dj-battle/opening/f000548.png"><img src="images/turntablist-dj-battle/opening/f000548.png" width="224" alt="Turntablist: DJ Battle screenshot"></a> <a href="images/turntablist-dj-battle/opening/f001160.png"><img src="images/turntablist-dj-battle/opening/f001160.png" width="224" alt="Turntablist: DJ Battle screenshot"></a> <a href="images/turntablist-dj-battle/opening/f001530.png"><img src="images/turntablist-dj-battle/opening/f001530.png" width="224" alt="Turntablist: DJ Battle screenshot"></a> <a href="images/turntablist-dj-battle/opening/f001880.png"><img src="images/turntablist-dj-battle/opening/f001880.png" width="224" alt="Turntablist: DJ Battle screenshot"></a> <a href="images/turntablist-dj-battle/opening/f002230.png"><img src="images/turntablist-dj-battle/opening/f002230.png" width="224" alt="Turntablist: DJ Battle screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Turntablist-DJ-Battle-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Turntablist-DJ-Battle-Screenshots).
 
 ## Controls
 

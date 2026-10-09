@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Inuyasha-Kagome-no-Sengoku-Nikki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Inuyasha-Kagome-no-Sengoku-Nikki-Screenshots).
 
 ## Controls
 

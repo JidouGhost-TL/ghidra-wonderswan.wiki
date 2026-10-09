@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/chou-denki-card-battle-youfu-makai/opening/f000002.png"><img src="images/chou-denki-card-battle-youfu-makai/opening/f000002.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/opening/f000028.png"><img src="images/chou-denki-card-battle-youfu-makai/opening/f000028.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/opening/f000230.png"><img src="images/chou-denki-card-battle-youfu-makai/opening/f000230.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/title-menus/f000634.png"><img src="images/chou-denki-card-battle-youfu-makai/title-menus/f000634.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/title-menus/f000534.png"><img src="images/chou-denki-card-battle-youfu-makai/title-menus/f000534.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/title-menus/f000866.png"><img src="images/chou-denki-card-battle-youfu-makai/title-menus/f000866.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 13 pictures: [screenshot gallery](Chou-Denki-Card-Battle-Youfu-Makai-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Chou-Denki-Card-Battle-Youfu-Makai-Screenshots).
 
 ## Save data
 

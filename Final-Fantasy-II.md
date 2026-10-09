@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/final-fantasy-ii/opening/f000998.png"><img src="images/final-fantasy-ii/opening/f000998.png" width="224" alt="Final Fantasy II screenshot"></a> <a href="images/final-fantasy-ii/opening/f001598.png"><img src="images/final-fantasy-ii/opening/f001598.png" width="224" alt="Final Fantasy II screenshot"></a> <a href="images/final-fantasy-ii/opening/f002134.png"><img src="images/final-fantasy-ii/opening/f002134.png" width="224" alt="Final Fantasy II screenshot"></a> <a href="images/final-fantasy-ii/opening/f002802.png"><img src="images/final-fantasy-ii/opening/f002802.png" width="224" alt="Final Fantasy II screenshot"></a> <a href="images/final-fantasy-ii/opening/f002944.png"><img src="images/final-fantasy-ii/opening/f002944.png" width="224" alt="Final Fantasy II screenshot"></a> <a href="images/final-fantasy-ii/opening/f003476.png"><img src="images/final-fantasy-ii/opening/f003476.png" width="224" alt="Final Fantasy II screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 13 pictures: [screenshot gallery](Final-Fantasy-II-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Final-Fantasy-II-Screenshots).
 
 ## Controls
 

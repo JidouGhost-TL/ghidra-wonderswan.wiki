@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/armored-unit/opening/f000046.png"><img src="images/armored-unit/opening/f000046.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000256.png"><img src="images/armored-unit/title-menus/f000256.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000436.png"><img src="images/armored-unit/title-menus/f000436.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000944.png"><img src="images/armored-unit/title-menus/f000944.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001138.png"><img src="images/armored-unit/title-menus/f001138.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001212.png"><img src="images/armored-unit/title-menus/f001212.png" width="224" alt="Armored Unit screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Armored-Unit-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Armored-Unit-Screenshots).
 
 ## Hidden features and debug menus
 

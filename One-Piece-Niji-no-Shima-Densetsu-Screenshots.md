@@ -19,6 +19,13 @@ Part of [One Piece: Niji no Shima Densetsu](One-Piece-Niji-no-Shima-Densetsu); a
 <tr><td><a href="images/one-piece-niji-no-shima-densetsu/title-menus/f001570.png"><img src="images/one-piece-niji-no-shima-densetsu/title-menus/f001570.png" width="224" alt="Frame 1,570 after pressing A, A, A, START, A, START, A"></a><br><sub>Frame 1,570 after pressing A, A, A, START, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (5)
+
+<table>
+<tr><td><a href="images/one-piece-niji-no-shima-densetsu/playthrough/p001.png"><img src="images/one-piece-niji-no-shima-densetsu/playthrough/p001.png" width="224" alt="One Piece: Niji no Shima Densetsu"></a></td><td><a href="images/one-piece-niji-no-shima-densetsu/playthrough/p002.png"><img src="images/one-piece-niji-no-shima-densetsu/playthrough/p002.png" width="224" alt="One Piece: Niji no Shima Densetsu"></a></td><td><a href="images/one-piece-niji-no-shima-densetsu/playthrough/p003.png"><img src="images/one-piece-niji-no-shima-densetsu/playthrough/p003.png" width="224" alt="One Piece: Niji no Shima Densetsu"></a></td></tr>
+<tr><td><a href="images/one-piece-niji-no-shima-densetsu/playthrough/p004.png"><img src="images/one-piece-niji-no-shima-densetsu/playthrough/p004.png" width="224" alt="One Piece: Niji no Shima Densetsu"></a></td><td><a href="images/one-piece-niji-no-shima-densetsu/playthrough/p005.png"><img src="images/one-piece-niji-no-shima-densetsu/playthrough/p005.png" width="224" alt="One Piece: Niji no Shima Densetsu"></a></td></tr>
+</table>
+
 ## Debug and hidden features (15)
 
 <table>

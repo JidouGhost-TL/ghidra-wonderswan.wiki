@@ -18,6 +18,15 @@ Part of [Sangokushi II for WonderSwan](Sangokushi-II-for-WonderSwan); all games:
 <tr><td><a href="images/sangokushi-ii-for-wonderswan/title-menus/f002798.png"><img src="images/sangokushi-ii-for-wonderswan/title-menus/f002798.png" width="224" alt="Frame 2,798 after pressing START, A, A, START, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,798 after pressing START, A, A, START, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (10)
+
+<table>
+<tr><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p001.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p001.png" width="224" alt="Sangokushi II for WonderSwan"></a></td><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p002.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p002.png" width="224" alt="Sangokushi II for WonderSwan"></a></td><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p003.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p003.png" width="224" alt="Sangokushi II for WonderSwan"></a></td></tr>
+<tr><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p004.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p004.png" width="224" alt="Sangokushi II for WonderSwan"></a></td><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p005.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p005.png" width="224" alt="Sangokushi II for WonderSwan"></a></td><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p006.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p006.png" width="224" alt="Sangokushi II for WonderSwan"></a></td></tr>
+<tr><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p007.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p007.png" width="224" alt="Sangokushi II for WonderSwan"></a></td><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p008.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p008.png" width="224" alt="Sangokushi II for WonderSwan"></a></td><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p009.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p009.png" width="224" alt="Sangokushi II for WonderSwan"></a></td></tr>
+<tr><td><a href="images/sangokushi-ii-for-wonderswan/playthrough/p010.png"><img src="images/sangokushi-ii-for-wonderswan/playthrough/p010.png" width="224" alt="Sangokushi II for WonderSwan"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

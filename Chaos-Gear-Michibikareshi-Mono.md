@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/chaos-gear-michibikareshi-mono/opening/f001314.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f001314.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f001922.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f001922.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f002282.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f002282.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f003362.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f003362.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f003542.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f003542.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f004802.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f004802.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Chaos-Gear-Michibikareshi-Mono-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Chaos-Gear-Michibikareshi-Mono-Screenshots).
 
 ## Hidden features and debug menus
 

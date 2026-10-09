@@ -18,3 +18,9 @@ Part of [Medarot Perfect Edition: Kuwagata Version](Medarot-Perfect-Edition-Kuwa
 <tr><td><a href="images/medarot-perfect-edition-kuwagata-version/title-menus/f003960.png"><img src="images/medarot-perfect-edition-kuwagata-version/title-menus/f003960.png" width="224" alt="Frame 3,960 after pressing START, A, A, START, A, B, B, X3, A, START, A, B, X3, A, START, START"></a><br><sub>Frame 3,960 after pressing START, A, A, START, A, B, B, X3, A, START, A, B, X3, A, START, START</sub></td></tr>
 </table>
 
+## Playthrough (2)
+
+<table>
+<tr><td><a href="images/medarot-perfect-edition-kuwagata-version/playthrough/p001.png"><img src="images/medarot-perfect-edition-kuwagata-version/playthrough/p001.png" width="224" alt="Medarot Perfect Edition: Kuwagata Version"></a></td><td><a href="images/medarot-perfect-edition-kuwagata-version/playthrough/p002.png"><img src="images/medarot-perfect-edition-kuwagata-version/playthrough/p002.png" width="224" alt="Medarot Perfect Edition: Kuwagata Version"></a></td></tr>
+</table>
+

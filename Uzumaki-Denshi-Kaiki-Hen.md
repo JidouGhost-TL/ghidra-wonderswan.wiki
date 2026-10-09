@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/uzumaki-denshi-kaiki-hen/opening/f000152.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f000152.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/opening/f001622.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f001622.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/opening/f022548.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f022548.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Uzumaki-Denshi-Kaiki-Hen-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Uzumaki-Denshi-Kaiki-Hen-Screenshots).
 
 ## Hidden features and debug menus
 

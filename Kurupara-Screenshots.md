@@ -21,6 +21,16 @@ Part of [Kurupara](Kurupara); all games: [Home](Home). Emulator screenshots of t
 <tr><td><a href="images/kurupara/title-menus/f002094.png"><img src="images/kurupara/title-menus/f002094.png" width="144" alt="Frame 2,094 after pressing START, A, A, B, B, X3, A, START"></a><br><sub>Frame 2,094 after pressing START, A, A, B, B, X3, A, START</sub></td><td><a href="images/kurupara/title-menus/f003702.png"><img src="images/kurupara/title-menus/f003702.png" width="144" alt="Frame 3,702 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B"></a><br><sub>Frame 3,702 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B</sub></td><td><a href="images/kurupara/title-menus/f004000.png"><img src="images/kurupara/title-menus/f004000.png" width="144" alt="Frame 4,000 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B, X3"></a><br><sub>Frame 4,000 after pressing START, A, A, B, B, X3, A, START, A, START, A, START, B, X3</sub></td></tr>
 </table>
 
+## Playthrough (14)
+
+<table>
+<tr><td><a href="images/kurupara/playthrough/p001.png"><img src="images/kurupara/playthrough/p001.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p002.png"><img src="images/kurupara/playthrough/p002.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p003.png"><img src="images/kurupara/playthrough/p003.png" width="144" alt="Kurupara"></a></td></tr>
+<tr><td><a href="images/kurupara/playthrough/p004.png"><img src="images/kurupara/playthrough/p004.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p005.png"><img src="images/kurupara/playthrough/p005.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p006.png"><img src="images/kurupara/playthrough/p006.png" width="144" alt="Kurupara"></a></td></tr>
+<tr><td><a href="images/kurupara/playthrough/p007.png"><img src="images/kurupara/playthrough/p007.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p008.png"><img src="images/kurupara/playthrough/p008.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p009.png"><img src="images/kurupara/playthrough/p009.png" width="144" alt="Kurupara"></a></td></tr>
+<tr><td><a href="images/kurupara/playthrough/p010.png"><img src="images/kurupara/playthrough/p010.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p011.png"><img src="images/kurupara/playthrough/p011.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p012.png"><img src="images/kurupara/playthrough/p012.png" width="144" alt="Kurupara"></a></td></tr>
+<tr><td><a href="images/kurupara/playthrough/p013.png"><img src="images/kurupara/playthrough/p013.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p014.png"><img src="images/kurupara/playthrough/p014.png" width="144" alt="Kurupara"></a></td></tr>
+</table>
+
 ## Debug and hidden features (2)
 
 <table>

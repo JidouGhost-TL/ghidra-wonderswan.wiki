@@ -16,3 +16,10 @@ Part of [Sangokushi for WonderSwan](Sangokushi-for-WonderSwan); all games: [Home
 <tr><td><a href="images/sangokushi-for-wonderswan/title-menus/f000514.png"><img src="images/sangokushi-for-wonderswan/title-menus/f000514.png" width="224" alt="Frame 514 after pressing START, A, START"></a><br><sub>Frame 514 after pressing START, A, START</sub></td><td><a href="images/sangokushi-for-wonderswan/title-menus/f000614.png"><img src="images/sangokushi-for-wonderswan/title-menus/f000614.png" width="224" alt="Frame 614 after pressing START, A, START, A"></a><br><sub>Frame 614 after pressing START, A, START, A</sub></td><td><a href="images/sangokushi-for-wonderswan/title-menus/f001818.png"><img src="images/sangokushi-for-wonderswan/title-menus/f001818.png" width="224" alt="Frame 1,818 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 1,818 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (5)
+
+<table>
+<tr><td><a href="images/sangokushi-for-wonderswan/playthrough/p001.png"><img src="images/sangokushi-for-wonderswan/playthrough/p001.png" width="224" alt="Sangokushi for WonderSwan"></a></td><td><a href="images/sangokushi-for-wonderswan/playthrough/p002.png"><img src="images/sangokushi-for-wonderswan/playthrough/p002.png" width="224" alt="Sangokushi for WonderSwan"></a></td><td><a href="images/sangokushi-for-wonderswan/playthrough/p003.png"><img src="images/sangokushi-for-wonderswan/playthrough/p003.png" width="224" alt="Sangokushi for WonderSwan"></a></td></tr>
+<tr><td><a href="images/sangokushi-for-wonderswan/playthrough/p004.png"><img src="images/sangokushi-for-wonderswan/playthrough/p004.png" width="224" alt="Sangokushi for WonderSwan"></a></td><td><a href="images/sangokushi-for-wonderswan/playthrough/p005.png"><img src="images/sangokushi-for-wonderswan/playthrough/p005.png" width="224" alt="Sangokushi for WonderSwan"></a></td></tr>
+</table>
+

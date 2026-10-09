@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sangokushi-ii-for-wonderswan/opening/f000072.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f000072.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f000826.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f000826.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/title-menus/f001006.png"><img src="images/sangokushi-ii-for-wonderswan/title-menus/f001006.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f002154.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f002154.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f002184.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f002184.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f002246.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f002246.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Sangokushi-II-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Sangokushi-II-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

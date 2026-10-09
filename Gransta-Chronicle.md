@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/gransta-chronicle/opening/f000108.png"><img src="images/gransta-chronicle/opening/f000108.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/title-menus/f000468.png"><img src="images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000560.png"><img src="images/gransta-chronicle/opening/f000560.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000740.png"><img src="images/gransta-chronicle/opening/f000740.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001460.png"><img src="images/gransta-chronicle/opening/f001460.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001568.png"><img src="images/gransta-chronicle/opening/f001568.png" width="224" alt="Gransta Chronicle screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Gransta-Chronicle-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Gransta-Chronicle-Screenshots).
 
 ## Hidden features and debug menus
 

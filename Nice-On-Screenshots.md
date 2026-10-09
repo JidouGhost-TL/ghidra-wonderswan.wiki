@@ -17,3 +17,11 @@ Part of [Nice On](Nice-On); all games: [Home](Home). Emulator screenshots of the
 <tr><td><a href="images/nice-on/title-menus/f002056.png"><img src="images/nice-on/title-menus/f002056.png" width="224" alt="Frame 2,056 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,056 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Playthrough (9)
+
+<table>
+<tr><td><a href="images/nice-on/playthrough/p001.png"><img src="images/nice-on/playthrough/p001.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p002.png"><img src="images/nice-on/playthrough/p002.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p003.png"><img src="images/nice-on/playthrough/p003.png" width="224" alt="Nice On"></a></td></tr>
+<tr><td><a href="images/nice-on/playthrough/p004.png"><img src="images/nice-on/playthrough/p004.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p005.png"><img src="images/nice-on/playthrough/p005.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p006.png"><img src="images/nice-on/playthrough/p006.png" width="224" alt="Nice On"></a></td></tr>
+<tr><td><a href="images/nice-on/playthrough/p007.png"><img src="images/nice-on/playthrough/p007.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p008.png"><img src="images/nice-on/playthrough/p008.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p009.png"><img src="images/nice-on/playthrough/p009.png" width="224" alt="Nice On"></a></td></tr>
+</table>
+

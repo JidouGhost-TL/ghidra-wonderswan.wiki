@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000064.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000064.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000450.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000450.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000818.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000818.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002186.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002186.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002366.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002366.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f003266.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f003266.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 77 pictures: [screenshot gallery](Hunter-x-Hunter-Sorezore-no-Ketsui-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 102 pictures: [screenshot gallery](Hunter-x-Hunter-Sorezore-no-Ketsui-Screenshots).
 
 ## Hidden features and debug menus
 

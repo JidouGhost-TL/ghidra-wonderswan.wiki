@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/one-piece-treasure-wars/opening/f000110.png"><img src="images/one-piece-treasure-wars/opening/f000110.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f000428.png"><img src="images/one-piece-treasure-wars/opening/f000428.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f002284.png"><img src="images/one-piece-treasure-wars/opening/f002284.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f004018.png"><img src="images/one-piece-treasure-wars/opening/f004018.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f004108.png"><img src="images/one-piece-treasure-wars/opening/f004108.png" width="224" alt="One Piece: Treasure Wars screenshot"></a> <a href="images/one-piece-treasure-wars/opening/f004260.png"><img src="images/one-piece-treasure-wars/opening/f004260.png" width="224" alt="One Piece: Treasure Wars screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](One-Piece-Treasure-Wars-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](One-Piece-Treasure-Wars-Screenshots).
 
 ## Save data
 

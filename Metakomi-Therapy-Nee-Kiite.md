@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/metakomi-therapy-nee-kiite/opening/f019518.png"><img src="images/metakomi-therapy-nee-kiite/opening/f019518.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000042.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000042.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000412.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000412.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f001162.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001162.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f001530.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001530.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Metakomi-Therapy-Nee-Kiite-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Metakomi-Therapy-Nee-Kiite-Screenshots).
 
 ## Hidden features and debug menus
 

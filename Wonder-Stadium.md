@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/wonder-stadium/opening/f000366.png"><img src="images/wonder-stadium/opening/f000366.png" width="224" alt="Wonder Stadium screenshot"></a> <a href="images/wonder-stadium/title-menus/f000794.png"><img src="images/wonder-stadium/title-menus/f000794.png" width="224" alt="Wonder Stadium screenshot"></a> <a href="images/wonder-stadium/title-menus/f000974.png"><img src="images/wonder-stadium/title-menus/f000974.png" width="224" alt="Wonder Stadium screenshot"></a> <a href="images/wonder-stadium/title-menus/f001690.png"><img src="images/wonder-stadium/title-menus/f001690.png" width="224" alt="Wonder Stadium screenshot"></a> <a href="images/wonder-stadium/title-menus/f001716.png"><img src="images/wonder-stadium/title-menus/f001716.png" width="224" alt="Wonder Stadium screenshot"></a> <a href="images/wonder-stadium/title-menus/f002502.png"><img src="images/wonder-stadium/title-menus/f002502.png" width="224" alt="Wonder Stadium screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Wonder-Stadium-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Wonder-Stadium-Screenshots).
 
 ## Save data
 

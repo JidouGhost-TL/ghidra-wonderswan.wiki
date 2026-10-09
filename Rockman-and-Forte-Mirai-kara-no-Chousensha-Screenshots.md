@@ -19,3 +19,9 @@ Part of [Rockman & Forte: Mirai kara no Chousensha](Rockman-and-Forte-Mirai-kara
 <tr><td><a href="images/rockman-and-forte-mirai-kara-no-chousensha/title-menus/f001584.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/title-menus/f001584.png" width="224" alt="Frame 1,584 after pressing START, A, A, START, A, START"></a><br><sub>Frame 1,584 after pressing START, A, A, START, A, START</sub></td><td><a href="images/rockman-and-forte-mirai-kara-no-chousensha/title-menus/f001678.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/title-menus/f001678.png" width="224" alt="Frame 1,678 after pressing START, A, A, START, A, START"></a><br><sub>Frame 1,678 after pressing START, A, A, START, A, START</sub></td></tr>
 </table>
 
+## Playthrough (3)
+
+<table>
+<tr><td><a href="images/rockman-and-forte-mirai-kara-no-chousensha/playthrough/p001.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/playthrough/p001.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha"></a></td><td><a href="images/rockman-and-forte-mirai-kara-no-chousensha/playthrough/p002.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/playthrough/p002.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha"></a></td><td><a href="images/rockman-and-forte-mirai-kara-no-chousensha/playthrough/p003.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/playthrough/p003.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha"></a></td></tr>
+</table>
+

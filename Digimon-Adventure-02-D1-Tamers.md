@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/digimon-adventure-02-d1-tamers/opening/f000074.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f000074.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f002610.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f002610.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f003690.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f003690.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f004050.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f004050.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f007032.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f007032.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f019212.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f019212.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Digimon-Adventure-02-D1-Tamers-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Digimon-Adventure-02-D1-Tamers-Screenshots).
 
 ## Save data
 

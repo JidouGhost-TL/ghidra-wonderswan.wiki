@@ -16,7 +16,7 @@ Contents: [Screenshots](#screenshots) · [Online features](#online-features) · 
 
 <a href="images/tonpuusou/opening/f000082.png"><img src="images/tonpuusou/opening/f000082.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f001702.png"><img src="images/tonpuusou/opening/f001702.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f003858.png"><img src="images/tonpuusou/opening/f003858.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f003900.png"><img src="images/tonpuusou/opening/f003900.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f005632.png"><img src="images/tonpuusou/opening/f005632.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f007314.png"><img src="images/tonpuusou/opening/f007314.png" width="224" alt="Tonpuusou screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Tonpuusou-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Tonpuusou-Screenshots).
 
 ## Online features
 

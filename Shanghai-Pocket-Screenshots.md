@@ -16,6 +16,14 @@ Part of [Shanghai Pocket](Shanghai-Pocket); all games: [Home](Home). Emulator sc
 <tr><td><a href="images/shanghai-pocket/title-menus/f001438.png"><img src="images/shanghai-pocket/title-menus/f001438.png" width="224" alt="Frame 1,438 after pressing START, A, A, START, A"></a><br><sub>Frame 1,438 after pressing START, A, A, START, A</sub></td><td><a href="images/shanghai-pocket/title-menus/f001908.png"><img src="images/shanghai-pocket/title-menus/f001908.png" width="224" alt="Frame 1,908 after pressing START, A, A, START, A, START, B"></a><br><sub>Frame 1,908 after pressing START, A, A, START, A, START, B</sub></td><td><a href="images/shanghai-pocket/title-menus/f002520.png"><img src="images/shanghai-pocket/title-menus/f002520.png" width="224" alt="Frame 2,520 after pressing START, A, A, START, A, START, B, B, X3, A, START"></a><br><sub>Frame 2,520 after pressing START, A, A, START, A, START, B, B, X3, A, START</sub></td></tr>
 </table>
 
+## Playthrough (7)
+
+<table>
+<tr><td><a href="images/shanghai-pocket/playthrough/p001.png"><img src="images/shanghai-pocket/playthrough/p001.png" width="224" alt="Shanghai Pocket"></a></td><td><a href="images/shanghai-pocket/playthrough/p002.png"><img src="images/shanghai-pocket/playthrough/p002.png" width="224" alt="Shanghai Pocket"></a></td><td><a href="images/shanghai-pocket/playthrough/p003.png"><img src="images/shanghai-pocket/playthrough/p003.png" width="224" alt="Shanghai Pocket"></a></td></tr>
+<tr><td><a href="images/shanghai-pocket/playthrough/p004.png"><img src="images/shanghai-pocket/playthrough/p004.png" width="224" alt="Shanghai Pocket"></a></td><td><a href="images/shanghai-pocket/playthrough/p005.png"><img src="images/shanghai-pocket/playthrough/p005.png" width="224" alt="Shanghai Pocket"></a></td><td><a href="images/shanghai-pocket/playthrough/p006.png"><img src="images/shanghai-pocket/playthrough/p006.png" width="224" alt="Shanghai Pocket"></a></td></tr>
+<tr><td><a href="images/shanghai-pocket/playthrough/p007.png"><img src="images/shanghai-pocket/playthrough/p007.png" width="224" alt="Shanghai Pocket"></a></td></tr>
+</table>
+
 ## Debug and hidden features (9)
 
 <table>

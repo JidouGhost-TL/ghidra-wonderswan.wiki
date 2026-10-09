@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mahjong-touryuumon/opening/f000064.png"><img src="images/mahjong-touryuumon/opening/f000064.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f000424.png"><img src="images/mahjong-touryuumon/opening/f000424.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f001144.png"><img src="images/mahjong-touryuumon/opening/f001144.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f003484.png"><img src="images/mahjong-touryuumon/opening/f003484.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f011764.png"><img src="images/mahjong-touryuumon/opening/f011764.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/title-menus/f000244.png"><img src="images/mahjong-touryuumon/title-menus/f000244.png" width="224" alt="Mahjong Touryuumon screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Mahjong-Touryuumon-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Mahjong-Touryuumon-Screenshots).
 
 ## Hidden features and debug menus
 

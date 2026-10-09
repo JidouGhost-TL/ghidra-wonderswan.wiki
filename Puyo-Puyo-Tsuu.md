@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/puyo-puyo-tsuu/opening/f000046.png"><img src="images/puyo-puyo-tsuu/opening/f000046.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000092.png"><img src="images/puyo-puyo-tsuu/opening/f000092.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/title-menus/f000292.png"><img src="images/puyo-puyo-tsuu/title-menus/f000292.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000472.png"><img src="images/puyo-puyo-tsuu/opening/f000472.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000638.png"><img src="images/puyo-puyo-tsuu/opening/f000638.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000818.png"><img src="images/puyo-puyo-tsuu/opening/f000818.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Puyo-Puyo-Tsuu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](Puyo-Puyo-Tsuu-Screenshots).
 
 ## Hidden features and debug menus
 
