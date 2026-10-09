@@ -70,6 +70,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 86 fields are mapped, including magic, header check, header sys spare, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 sysbits copy, slotA1 resume state, slotA1 board ff and more.
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: つうしん copy (data via cable).
+Menu text: つうしんケーブルで、ワンダースワン...コピーできるぞ; つうしん成功だ 手に入った.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.

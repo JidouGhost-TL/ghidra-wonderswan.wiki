@@ -52,6 +52,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 60 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, board, size record ptr, black is computer, com level, board size index, handicap index and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link game.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

@@ -70,6 +70,13 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 
 **What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char level (x5), char record +06  +0D (x5), char XP to next level (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 対戦.
+Menu text: 物語/対戦/百人抜き.
+Inferred from the game's link code; not yet confirmed.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

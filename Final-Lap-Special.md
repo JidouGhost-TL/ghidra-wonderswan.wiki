@@ -42,6 +42,13 @@ A leftover developer start-up check from a separate, unused part of the program.
 <tr><td valign="top"><a href="images/final-lap-special/debug/fl-build-date.png"><img src="images/final-lap-special/debug/fl-build-date.png" width="224" alt="The build date screen: MAKE DATE 2001-10-19-10:43."></a><br><sub>The build date screen: MAKE DATE 2001-10-19-10:43.</sub></td></tr>
 </table>
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: VS MODE (P1 vs P2).
+Menu text: VS MODE.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y3, A, B, START individually; Y1, Y2, Y4 are read but no individual check for them was found.

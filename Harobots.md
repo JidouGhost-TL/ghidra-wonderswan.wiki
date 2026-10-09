@@ -25,6 +25,13 @@ No checksum over the save blocks was found.
 
 **What the save holds:** 2 fields are mapped; their meanings are not named yet.
 
+## Link play
+
+Data can be copied from one console to another with a link cable.
+Modes: Haro toy data via serial.
+Menu text: ハロのデータを読み込めません。シリアルを確認してから.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

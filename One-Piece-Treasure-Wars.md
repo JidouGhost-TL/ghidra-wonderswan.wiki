@@ -41,6 +41,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 125 fields are mapped, including magic, header check, header flags, header unlocks, slot0 check, slot0 game mode, slot0 sub state, slot0 script answer, slot0 turn count, slot0 acting rec, slot0 setting copy, slot0 char, slot0 charR turn order, slot0 charR pos x and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: ともだちと つうしん, たいせん.
+Menu text: ともだちと『つうしん』できるわ; たいせんもできるのよ; つうしんケーブル.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, START individually; A, B are read but no individual check for them was found.

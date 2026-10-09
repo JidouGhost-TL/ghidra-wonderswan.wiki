@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/puyo-puyo-tsuu/opening/f000046.png"><img src="images/puyo-puyo-tsuu/opening/f000046.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000092.png"><img src="images/puyo-puyo-tsuu/opening/f000092.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/title-menus/f000292.png"><img src="images/puyo-puyo-tsuu/title-menus/f000292.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000472.png"><img src="images/puyo-puyo-tsuu/opening/f000472.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000638.png"><img src="images/puyo-puyo-tsuu/opening/f000638.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000818.png"><img src="images/puyo-puyo-tsuu/opening/f000818.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](Puyo-Puyo-Tsuu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Puyo-Puyo-Tsuu-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -96,6 +96,20 @@ The SOUND TEST row of the hidden I/O TEST menu plays music and sounds by number.
 <table>
 <tr><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-sound-test.png"><img src="images/puyo-puyo-tsuu/debug/puyo-sound-test.png" width="224" alt="I/O TEST: INPUT TEST and SOUND TEST."></a><br><sub>I/O TEST: INPUT TEST and SOUND TEST.</sub></td></tr>
 </table>
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 2P (ふたりで).
+Menu text: ひとりで あそぼうよ / (2P icon) / とことん.
+Seen on screen in our own play of the game.
+
+**Tested with two consoles:** both sides of the link running in our own emulator (two emulated consoles connected by an emulated cable, not real hardware):
+
+<table>
+<tr><td valign="top"><a href="images/puyo-puyo-tsuu/link-play/consoleA.png"><img src="images/puyo-puyo-tsuu/link-play/consoleA.png" width="224" alt="Console A: two-player versus match over the link cable"></a><br><sub>Console A: two-player versus match over the link cable</sub></td><td valign="top"><a href="images/puyo-puyo-tsuu/link-play/consoleB.png"><img src="images/puyo-puyo-tsuu/link-play/consoleB.png" width="224" alt="Console B: the same match seen from the other side"></a><br><sub>Console B: the same match seen from the other side</sub></td></tr>
+</table>
+
 
 ## Controls
 

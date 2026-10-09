@@ -96,6 +96,12 @@ Found in the game code, but not reachable in the game and without a patch:
 
 **What the save holds:** 26 fields are mapped, including working memory, signature, standard shogi vs computer: game saved, standard shogi: computer level, standard shogi: player moves first/second, standard shogi: board, standard shogi: bottom side controller, standard shogi: top side controller, standard shogi: move count.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link game.
+Inferred from the game's link code; not yet confirmed.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

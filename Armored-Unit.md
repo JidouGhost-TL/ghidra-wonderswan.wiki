@@ -130,6 +130,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 72 fields are mapped, including work memory, signature, signature version, BGM on, sound effects on, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: duel link.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

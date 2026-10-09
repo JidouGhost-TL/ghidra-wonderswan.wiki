@@ -69,6 +69,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 63 fields are mapped, including live magic, live game area (not the save itself), work memory (not saved), save magic, story flags, inventory item ids, inventory counts, key item ids, key item counts, character records, record: id, record: current HP, record: current EP, record: max HP and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信共闘 (co-op).
+Menu text: 歴史を始める/歴史を続ける/通信共闘; 通信メイン機/通信サブ機.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

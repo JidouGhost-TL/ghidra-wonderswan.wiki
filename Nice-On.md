@@ -18,6 +18,13 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Nice-On-Screenshots).
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: Multiplayer.
+Menu text: Multiplayer/Entertainment/Penalty/Team/Ghost.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

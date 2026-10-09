@@ -28,6 +28,12 @@ Part of [Puyo Puyo Tsuu](Puyo-Puyo-Tsuu); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/puyo-puyo-tsuu/playthrough/p007.png"><img src="images/puyo-puyo-tsuu/playthrough/p007.png" width="224" alt="Puyo Puyo Tsuu"></a></td><td><a href="images/puyo-puyo-tsuu/playthrough/p008.png"><img src="images/puyo-puyo-tsuu/playthrough/p008.png" width="224" alt="Puyo Puyo Tsuu"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/puyo-puyo-tsuu/link-play/consoleA.png"><img src="images/puyo-puyo-tsuu/link-play/consoleA.png" width="224" alt="Puyo Puyo Tsuu"></a></td><td><a href="images/puyo-puyo-tsuu/link-play/consoleB.png"><img src="images/puyo-puyo-tsuu/link-play/consoleB.png" width="224" alt="Puyo Puyo Tsuu"></a></td></tr>
+</table>
+
 ## Debug and hidden features (11)
 
 <table>

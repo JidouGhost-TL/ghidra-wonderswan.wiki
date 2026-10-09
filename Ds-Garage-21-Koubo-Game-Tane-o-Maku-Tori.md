@@ -39,6 +39,13 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 
 **What the save holds:** 11 fields are mapped; their meanings are not named yet.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: たいせん.
+Menu text: おはなし/ずーっと/たいせん.
+Found in the game's link code and menus; not yet seen working.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

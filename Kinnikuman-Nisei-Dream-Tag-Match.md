@@ -53,6 +53,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link match.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

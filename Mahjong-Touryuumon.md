@@ -102,6 +102,12 @@ Save code (segment:offset): writes `4000:102c`, `4000:0ff1`, `4000:f5e9`, `4000:
 
 **What the save holds:** 61 fields are mapped, including magic, opt bgm, opt se, opt match bgm, p1 name, p1 money, p1 games total, p1 in use, p1 rules free kuitan, p1 rules free sanrenkou, p1 rules free tsumo pinfu, p1 rules free ippatsu, p1 rules free south noten, p1 rules free dobon and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: versus link.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

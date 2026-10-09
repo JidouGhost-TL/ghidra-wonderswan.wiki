@@ -119,6 +119,12 @@ Found in the game code, but not reachable in the game and without a patch:
 
 **What the save holds:** 30 fields are mapped, including working memory, signature, background music, sound effects, cursor style, options saved, gomoku free match: game saved, gomoku free match: level, gomoku free match: side to move, gomoku free match: player colour, gomoku free match: rule set, gomoku free match: board, reversi free match: game saved, reversi free match: level and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link game.
+Inferred from the game's link code; not yet confirmed.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

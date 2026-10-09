@@ -71,6 +71,13 @@ An ordinary SOUND TEST row on the game's own OPTION screen that plays any sound 
 <tr><td valign="top"><a href="images/golden-axe/debug/ga-sound-test-select.png"><img src="images/golden-axe/debug/ga-sound-test-select.png" width="224" alt="X2 steps to the next sound, SELECT; A plays it"></a><br><sub>X2 steps to the next sound, SELECT; A plays it</sub></td></tr>
 </table>
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 2PLAYER MODE / DUEL.
+Menu text: 2PLAYER_MODE.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y4, A, B individually; Y1, Y2, Y3, START are read but no individual check for them was found.

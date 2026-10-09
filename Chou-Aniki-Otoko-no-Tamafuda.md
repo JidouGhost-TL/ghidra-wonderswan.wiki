@@ -75,6 +75,13 @@ Found in the game code, but not reachable in the game and without a patch:
 
 - **Link error message 通信エラー (not a debug feature)**: Not a debug feature: the normal "通信エラー" message the game shows when a link-cable connection fails. (works on the unmodified game)
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信で対戦, 通信でカード送受.
+Menu text: 前回の続きから/通信で対戦/通信でカード送受.
+Found in the game's link code and menus; not yet seen working.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

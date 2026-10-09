@@ -32,6 +32,13 @@ No checksum over the save blocks was found.
 
 **What the save holds:** 180 fields are mapped; their meanings are not named yet.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: ともだちとバトル (Ver1.5とバトル / バトスピとバトル).
+Menu text: ともだちとバトル.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

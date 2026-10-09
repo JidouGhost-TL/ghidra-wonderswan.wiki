@@ -25,6 +25,12 @@ Part of [Meitantei Conan: Yuugure no Oujo](Meitantei-Conan-Yuugure-no-Oujo); all
 <tr><td><a href="images/meitantei-conan-yuugure-no-oujo/playthrough/p016.png"><img src="images/meitantei-conan-yuugure-no-oujo/playthrough/p016.png" width="144" alt="Meitantei Conan: Yuugure no Oujo"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Meitantei Conan: Yuugure no Oujo"></a></td><td><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Meitantei Conan: Yuugure no Oujo"></a></td></tr>
+</table>
+
 ## Debug and hidden features (8)
 
 <table>

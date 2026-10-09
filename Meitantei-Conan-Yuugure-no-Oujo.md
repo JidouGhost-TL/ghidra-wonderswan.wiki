@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/meitantei-conan-yuugure-no-oujo/opening/f000032.png"><img src="images/meitantei-conan-yuugure-no-oujo/opening/f000032.png" width="224" alt="Meitantei Conan: Yuugure no Oujo screenshot"></a> <a href="images/meitantei-conan-yuugure-no-oujo/title-menus/f000238.png"><img src="images/meitantei-conan-yuugure-no-oujo/title-menus/f000238.png" width="224" alt="Meitantei Conan: Yuugure no Oujo screenshot"></a> <a href="images/meitantei-conan-yuugure-no-oujo/title-menus/f001252.png"><img src="images/meitantei-conan-yuugure-no-oujo/title-menus/f001252.png" width="224" alt="Meitantei Conan: Yuugure no Oujo screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Meitantei-Conan-Yuugure-no-Oujo-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Meitantei-Conan-Yuugure-no-Oujo-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -74,6 +74,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. There is no checksum: at power-on (2000:0485) the game accepts the save when the 16-byte signature at 0x63E0 equals 'WONDERSWANCONAN3' (compared by 2000:43B2) and the own card status at 0x2AF0 is not FFFF; otherwise it plays the opening scene and re-initialises the save (2000:393F). The suspend snapshot at 0x6000 is validated the same way, by a second copy of the signature at 0x63F0 (2000:43E2/4382).
 
 **What the save holds:** 41 fields are mapped, including cast table, cast status, cast fields, profile slots, own status, own family name, own given name, own birth day, own birth month, own gender, own fav food, own fav colour, own fav sport, colour hw flag and more.
+
+## Link play
+
+Data can be copied from one console to another with a link cable.
+Modes: hidden 全メモリ送信/全メモリ受信.
+Menu text: 全メモリ送信 / 全メモリ受信.
+Seen on screen in our own play of the game.
+
+**Tested with two consoles:** both sides of the link running in our own emulator (two emulated consoles connected by an emulated cable, not real hardware):
+
+<table>
+<tr><td valign="top"><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Console A: sending the whole save memory"></a><br><sub>Console A: sending the whole save memory</sub></td><td valign="top"><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Console B: receiving it; afterwards its save is identical"></a><br><sub>Console B: receiving it; afterwards its save is identical</sub></td></tr>
+</table>
+
 
 ## Controls
 

@@ -221,6 +221,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 58 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: COMM: copy opponent Digimon.
+Menu text: COMM.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

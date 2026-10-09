@@ -44,6 +44,13 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 **What the save holds:** 57 fields are mapped, including work memory, magic, copy A status, player name, name tail, tackle box lures, tackle box colors, owned lure colors, equipped rod, equipped lure, equipped color, box cursor mode, box cursor slot, box counter and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信対戦 (fishing match).
+Menu text: 通信対戦; 対戦相手を確認しています; 対戦相手から応答がありません.
+Seen on screen in our own play of the game.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

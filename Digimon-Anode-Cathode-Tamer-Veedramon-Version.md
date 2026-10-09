@@ -37,6 +37,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **What the save holds:** 66 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, record: name, record: DP, record: AP, record: PP, record: SP, record: VP, record: steps in cycle and more.
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: link/cable feature.
+Inferred from the game's link code; not yet confirmed.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

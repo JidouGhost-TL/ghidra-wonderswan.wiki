@@ -22,6 +22,12 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 - **Developer scene jumper and link sync test**: Leftover developer screens with labels such as TEST MESSAGE, DEBUG FONT, COMPANY LOGO, PUSH A, TITLE DEMO, NAME ENTRY, ENDHING, PUSH B, SYNC WAIT, SYNC OK, SYNC FALSE and CANCEL: apparently a jumper to parts of the game, a link-cable sync tester and a font test. The code is still in the game but nothing calls it. (left in the code; no way in without a patch)
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: ともだちとバトル.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

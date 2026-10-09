@@ -56,6 +56,13 @@ Found in the game code, but not reachable in the game and without a patch:
 
 - **Link error message (not a debug feature)**: 通信エラーです。 is an ordinary message shown to players when a link-cable connection fails. It is not a developer feature. (works on the unmodified game)
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: 通信でトレード, オークションに通信で参加.
+Menu text: 通信でトレードすれば; オークションに通信で参加.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

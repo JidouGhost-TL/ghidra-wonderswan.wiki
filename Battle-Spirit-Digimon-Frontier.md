@@ -49,6 +49,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 26 fields are mapped, including work area low, work difficulty, work match time, magic, rank n kind, rank n name, rank n score, wins, match time, difficulty, work area high, console profile.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: versus link match.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

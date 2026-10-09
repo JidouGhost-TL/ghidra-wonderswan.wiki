@@ -22,6 +22,13 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 - **Debug mode message**: The message "デバッグモード中..." ("in debug mode...") sits among the battle messages, next to lines such as エラー発生！ and 敵が現れた！. It suggests the battle system once had a debug mode, but the setting that turns it on and the code that shows the message have not been found. (left in the code; no way in without a patch)
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信共闘 (co-op).
+Menu text: 修行を続ける/通信共闘; 通信メイン機/通信サブ機.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

@@ -63,6 +63,13 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 **What the save holds:** 72 fields are mapped, including header magic, checksum, save magic, funds high, funds, total prize, week counter, race class, horse name, horse age, weight raw, career weeks, fill 06BE, backup block and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 対戦 (registered horses).
+Menu text: 始めから/続きから/対戦; 対戦用に登録しました.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.

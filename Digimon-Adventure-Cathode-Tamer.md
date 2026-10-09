@@ -49,6 +49,12 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **What the save holds:** 52 fields are mapped, including game work memory, copy start marker, copy length, game tag, resume mode, battle points, Digimon list, record: in use, record: species, record: step counters, id-list count, Digimon count, event triggers, Digimon capacity and more.
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: link gift/mailbox.
+Inferred from the game's link code; not yet confirmed.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

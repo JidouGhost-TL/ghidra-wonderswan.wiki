@@ -73,6 +73,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: データ交換; hidden 全メモリ送信/受信.
+Menu text: シナリオ/コナン手帳/データ交換/おまけ.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, Y1, Y2, Y3, Y4 individually; X1, X2, X4, A, B, START are read but no individual check for them was found.

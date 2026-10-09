@@ -28,6 +28,13 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **How to leave:** not recorded; switching the console off always works.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 戦争対戦 (war vs), 家宝交換 (heirloom trade).
+Menu text: NEW GAME/LOAD GAME/戦争対戦/家宝交換; ｺｳｶﾝｼﾏｽ.
+Found in the game's link code and menus; not yet seen working.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

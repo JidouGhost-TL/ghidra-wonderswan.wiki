@@ -25,6 +25,13 @@ No checksum over the save blocks was found.
 
 **What the save holds:** 16 fields are mapped, including st0100_, st0100_gap, st0100_011d, st0100_011f, st1000_gap, st1006_gap, st100c_gap100c.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: Communication.
+Menu text: Scenario/CPU Battle/Communication/Deck.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, Y4, A, B individually; X3, X4, Y1, Y2, Y3, START are read but no individual check for them was found.

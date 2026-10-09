@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/space-invaders/opening/f000684.png"><img src="images/space-invaders/opening/f000684.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f001224.png"><img src="images/space-invaders/opening/f001224.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f002254.png"><img src="images/space-invaders/opening/f002254.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f002626.png"><img src="images/space-invaders/opening/f002626.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f004022.png"><img src="images/space-invaders/opening/f004022.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f004100.png"><img src="images/space-invaders/opening/f004100.png" width="224" alt="Space Invaders screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Space-Invaders-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Space-Invaders-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -70,6 +70,20 @@ A "DEBUG MODE" page that replaces the normal pause screen once a button code is 
 <table>
 <tr><td valign="top"><a href="images/space-invaders/debug/attract-score-table-enter-code-here.png"><img src="images/space-invaders/debug/attract-score-table-enter-code-here.png" width="224" alt="The ORIGINAL MODE attract screen (SCORE ADVANCE TABLE) where the codes are entered."></a><br><sub>The ORIGINAL MODE attract screen (SCORE ADVANCE TABLE) where the codes are entered.</sub></td><td valign="top"><a href="images/space-invaders/debug/pause-debug-mode-menu.png"><img src="images/space-invaders/debug/pause-debug-mode-menu.png" width="224" alt="The DEBUG MODE pause menu: NO DEATH, player, beam, invader, missile and UFO speeds and times."></a><br><sub>The DEBUG MODE pause menu: NO DEATH, player, beam, invader, missile and UFO speeds and times.</sub></td><td valign="top"><a href="images/space-invaders/debug/si-debug-edited.png"><img src="images/space-invaders/debug/si-debug-edited.png" width="224" alt="The DEBUG MODE pause page after editing: PLAYER SPEED raised to 02 and NO DEATH switched ON."></a><br><sub>The DEBUG MODE pause page after editing: PLAYER SPEED raised to 02 and NO DEATH switched ON.</sub></td></tr>
 </table>
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 2P対戦モード.
+Menu text: オリジナルモード/2P対戦モード/オプション設定.
+Seen on screen in our own play of the game.
+
+**Tested with two consoles:** both sides of the link running in our own emulator (two emulated consoles connected by an emulated cable, not real hardware):
+
+<table>
+<tr><td valign="top"><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Console A: two-player link match"></a><br><sub>Console A: two-player link match</sub></td><td valign="top"><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Console B: the same match"></a><br><sub>Console B: the same match</sub></td></tr>
+</table>
+
 
 ## Controls
 

@@ -86,6 +86,13 @@ The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at
 <tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-5.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-5.png" width="224" alt="SPR_NUM 0005: a small character sprite"></a><br><sub>SPR_NUM 0005: a small character sprite</sub></td></tr>
 </table>
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: VS.
+Menu text: VS/Records/History/Options.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

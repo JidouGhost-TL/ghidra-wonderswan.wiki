@@ -29,6 +29,12 @@ Part of [Space Invaders](Space-Invaders); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/space-invaders/playthrough/p001.png"><img src="images/space-invaders/playthrough/p001.png" width="224" alt="Space Invaders"></a></td><td><a href="images/space-invaders/playthrough/p002.png"><img src="images/space-invaders/playthrough/p002.png" width="224" alt="Space Invaders"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Space Invaders"></a></td><td><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Space Invaders"></a></td></tr>
+</table>
+
 ## Debug and hidden features (10)
 
 <table>

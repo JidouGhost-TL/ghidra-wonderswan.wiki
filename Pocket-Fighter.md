@@ -150,6 +150,13 @@ No working codes are known yet; the entry screen was found in the game code.
 <tr><td valign="top"><a href="images/pocket-fighter/passwords/pf-pw-option.png"><img src="images/pocket-fighter/passwords/pf-pw-option.png" width="224" alt="Unmodified game: OPTION MODE, where EXTRA is the fourth item"></a><br><sub>Unmodified game: OPTION MODE, where EXTRA is the fourth item</sub></td><td valign="top"><a href="images/pocket-fighter/passwords/pf-pw-extra-locked.png"><img src="images/pocket-fighter/passwords/pf-pw-extra-locked.png" width="224" alt="Unmodified game with no progress: all six EXTRA rows read NOTHING"></a><br><sub>Unmodified game with no progress: all six EXTRA rows read NOTHING</sub></td></tr>
 </table>
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: ともだちとたいせん, ともだちとトレード; WONDER GATE.
+Menu text: ともだちとたいせんだ！！; ともだちとトレードだ; つうしんケーブル.
+Found in the game's link code and menus; not yet seen working.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

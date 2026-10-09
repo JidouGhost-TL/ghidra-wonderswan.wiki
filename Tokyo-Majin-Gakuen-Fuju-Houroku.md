@@ -73,6 +73,13 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 
 **What the save holds:** 47 fields are mapped, including rng, progress flag, slot order, slot1 label, slot1 data, slot2 label, slot2 data, flag, progress, name, sys2 checksum, record a body, record a head, record a checksum and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信対戦, 通信交換.
+Menu text: 始めから/ロード/通信対戦/通信交換/設定.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

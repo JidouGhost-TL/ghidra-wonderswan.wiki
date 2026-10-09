@@ -48,6 +48,13 @@ Save code (segment:offset): writes `5000:32fb`; reads `5000:3373`.
 
 **What the save holds:** 93 fields are mapped, including magic, save present, army count, army records, army x, army y, army pos, army member, member present, member unit id, table a, table b, entity x, entity y and more.
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: 戦力の交換 via cable; 対戦.
+Menu text: ケーブルを使って 相手と戦力の交換ができます; 対戦用の部隊.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.

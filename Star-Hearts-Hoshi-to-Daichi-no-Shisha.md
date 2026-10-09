@@ -51,6 +51,13 @@ Status labels are explained on the [Passwords](Passwords) page.
 |---|---|---|---|---|
 | 1 | `Vジャンプ` | High starting stats: life and magic 140 and every parameter 7, according to an outside list. In our test the game started with life 140/140 (80/80 with an ordinary name); magic and parameters were not checked. | Tested: typed in an emulator and accepted | <a href="images/star-hearts-hoshi-to-daichi-no-shisha/passwords/sh-pw-1-hud.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/passwords/sh-pw-1-hud.png" width="224" alt="result"></a> |
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信ケーブル (ペット対戦), ワンダーゲート.
+Menu text: つづきから/ワンダーゲート/通信ケーブル; 現在対戦者を待っています.
+Seen on screen in our own play of the game.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

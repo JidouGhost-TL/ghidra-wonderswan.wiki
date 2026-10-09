@@ -49,6 +49,13 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **What the save holds:** 69 fields are mapped, including record copy A, record copy B, newest copy index, working record, player name, player gender, opt bgm, opt alarm, opt tsumo, opt after riichi, opt warning, rule open tanyao, rule noten penalty, tickets and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信対戦.
+Menu text: マスター制覇/フリー対戦/通信対戦.
+Seen on screen in our own play of the game.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

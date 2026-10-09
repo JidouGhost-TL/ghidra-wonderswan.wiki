@@ -68,6 +68,13 @@ No working codes are known yet; the entry screen was found in the game code.
 <tr><td valign="top"><a href="images/dark-eyes-battle-gate/passwords/de-pw-vs-nosave.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-vs-nosave.png" width="224" alt="対戦 on a new cartridge: セーブデータがありません (no save data), so the online menu does not open"></a><br><sub>対戦 on a new cartridge: セーブデータがありません (no save data), so the online menu does not open</sub></td></tr>
 </table>
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信ケーブル battle; WonderGate battle-match/mercenary trade.
+Menu text: 通信ｹｰﾌﾞﾙ / ﾜﾝﾀﾞｰｹﾞｰﾄ; ４人以下なので対戦は選択できません.
+Found in the game's link code and menus; not yet seen working.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

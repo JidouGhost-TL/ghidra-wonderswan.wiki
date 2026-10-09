@@ -23,6 +23,12 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - **Test mode** (left in the code; no way in without a patch)
 - **Sound test** (left in the code; no way in without a patch)
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: Multiplayer.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

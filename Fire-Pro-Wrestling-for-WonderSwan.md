@@ -83,6 +83,13 @@ No checksum over the save blocks was found.
 
 **What the save holds:** 34 fields are mapped, including dyn_, dyn_1019e, dyn_101b, dyn_1062c, dyn_106b, dyn_106dc, dyn_131aa, dyn_131cc, dyn_131ee, dyn_132ba, dyn_132dc, dyn_132fe, dyn_1342b, dyn_1363b and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 通信対戦, ファイヤーゲート.
+Menu text: レスラーエディット/通信対戦/ファイヤーゲート; ケーブルを接続してＡボタンを押し.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

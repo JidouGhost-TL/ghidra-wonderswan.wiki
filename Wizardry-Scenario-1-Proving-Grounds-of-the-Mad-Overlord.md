@@ -43,6 +43,13 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 **What the save holds:** 53 fields are mapped, including work area low, signature, roster, rec name, rec level, rec hp, rec hp max, rec ac base, rec ac mods, rec ac, rec stats, rec alignment, rec age, rec race and more.
 
+## Link play
+
+Data can be copied from one console to another with a link cable.
+Modes: ケーブルつうしん (town menu); WG maze/stock download.
+Menu text: ケーブルつうしん; TRADE.
+Found in the game's link code and menus; not yet seen working.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

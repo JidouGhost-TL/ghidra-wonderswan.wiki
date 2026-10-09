@@ -61,6 +61,13 @@ A small leftover test routine that reads the console's current screen drawing li
 <tr><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png"><img src="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png" width="144" alt="The screen line counter test: a row of changing numbers."></a><br><sub>The screen line counter test: a row of changing numbers.</sub></td><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png"><img src="images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png" width="144" alt="Leaving the test returns to the title screen."></a><br><sub>Leaving the test returns to the title screen.</sub></td></tr>
 </table>
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: たいせん.
+Menu text: ひたすら/.../たいせん.
+Found in the game's link code and menus; not yet seen working.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
