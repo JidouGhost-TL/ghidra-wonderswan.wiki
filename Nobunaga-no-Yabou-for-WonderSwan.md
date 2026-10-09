@@ -6,17 +6,27 @@
 
 **Nobunaga no Yabou for WonderSwan** (Japanese: 信長の野望 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed and published by Koei. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** developer leftover that you can open with a patch from this page; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Nobunaga-no-Yabou-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Nobunaga-no-Yabou-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Developer leftover
+
+**Needs a patch:** [download ddf2-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/nobunaga-no-yabou-for-wonderswan/ddf2-boot.ips) (15 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Technical notes
 

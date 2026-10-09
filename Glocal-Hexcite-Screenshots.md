@@ -25,3 +25,9 @@ Part of [Glocal Hexcite](Glocal-Hexcite); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/glocal-hexcite/playthrough/p010.png"><img src="images/glocal-hexcite/playthrough/p010.png" width="224" alt="Glocal Hexcite"></a></td><td><a href="images/glocal-hexcite/playthrough/p011.png"><img src="images/glocal-hexcite/playthrough/p011.png" width="224" alt="Glocal Hexcite"></a></td><td><a href="images/glocal-hexcite/playthrough/p012.png"><img src="images/glocal-hexcite/playthrough/p012.png" width="224" alt="Glocal Hexcite"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/glocal-hexcite/debug/debug5m-soundtest-value.png"><img src="images/glocal-hexcite/debug/debug5m-soundtest-value.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

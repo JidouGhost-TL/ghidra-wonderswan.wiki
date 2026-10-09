@@ -35,3 +35,9 @@ Part of [Ganso Jajamaru-kun](Ganso-Jajamaru-kun); all games: [Home](Home). Emula
 <tr><td><a href="images/ganso-jajamaru-kun/playthrough/p028.png"><img src="images/ganso-jajamaru-kun/playthrough/p028.png" width="224" alt="Ganso Jajamaru-kun"></a></td><td><a href="images/ganso-jajamaru-kun/playthrough/p029.png"><img src="images/ganso-jajamaru-kun/playthrough/p029.png" width="224" alt="Ganso Jajamaru-kun"></a></td><td><a href="images/ganso-jajamaru-kun/playthrough/p030.png"><img src="images/ganso-jajamaru-kun/playthrough/p030.png" width="224" alt="Ganso Jajamaru-kun"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/ganso-jajamaru-kun/debug/debug5m-scene11-menu-stage11.png"><img src="images/ganso-jajamaru-kun/debug/debug5m-scene11-menu-stage11.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

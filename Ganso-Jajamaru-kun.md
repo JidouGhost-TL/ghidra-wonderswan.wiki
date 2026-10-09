@@ -6,21 +6,31 @@
 
 **Ganso Jajamaru-kun** (Japanese: 元祖じゃじゃ丸くん) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was probably developed by TOSE and published by Jaleco. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** stage select that you can open with a patch from this page; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/ganso-jajamaru-kun/opening/f000030.png"><img src="images/ganso-jajamaru-kun/opening/f000030.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000456.png"><img src="images/ganso-jajamaru-kun/opening/f000456.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000524.png"><img src="images/ganso-jajamaru-kun/opening/f000524.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000894.png"><img src="images/ganso-jajamaru-kun/opening/f000894.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000970.png"><img src="images/ganso-jajamaru-kun/opening/f000970.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f001550.png"><img src="images/ganso-jajamaru-kun/opening/f001550.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](Ganso-Jajamaru-kun-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](Ganso-Jajamaru-kun-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `a193458c`, SHA-256 `f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Stage select
+
+**Needs a patch:** [download scene11-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ganso-jajamaru-kun/scene11-boot.ips) (16 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

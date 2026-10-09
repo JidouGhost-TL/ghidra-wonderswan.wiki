@@ -6,17 +6,22 @@
 
 **One Piece: Mezase Kaizoku Ou!** (Japanese: From TV animation ONE PIECE 〜めざせ海賊王!〜) is a WonderSwan game. **Release:** Japan: 19 July 2000. It was developed by Soft Machine and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99c831c27c478064e3d3fa8f9f089cc28f0e946f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/one-piece-mezase-kaizoku-ou/opening/f000118.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f000118.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f000654.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f000654.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f001346.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f001346.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f001936.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f001936.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f002466.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f002466.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f003366.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f003366.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](One-Piece-Mezase-Kaizoku-Ou-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 58 pictures: [screenshot gallery](One-Piece-Mezase-Kaizoku-Ou-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Test mode** (left in the code; no way in without a patch)
+- **Sound test** (left in the code; no way in without a patch)
 
 ## Controls
 

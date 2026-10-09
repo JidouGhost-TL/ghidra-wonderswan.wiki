@@ -6,21 +6,38 @@
 
 **Medarot Perfect Edition: Kabuto Version** (Japanese: メダロット・パーフェクトエディション カブトバージョン) is a WonderSwan game. **Release:** Japan: 4 May 1999. It was developed by Natsume and published by Imagineer. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `509e5748e5efdfb56093c78ae886153dd1838215`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** sound test that you can open with a patch from this page; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/medarot-perfect-edition-kabuto-version/opening/f000034.png"><img src="images/medarot-perfect-edition-kabuto-version/opening/f000034.png" width="224" alt="Medarot Perfect Edition: Kabuto Version screenshot"></a> <a href="images/medarot-perfect-edition-kabuto-version/opening/f000214.png"><img src="images/medarot-perfect-edition-kabuto-version/opening/f000214.png" width="224" alt="Medarot Perfect Edition: Kabuto Version screenshot"></a> <a href="images/medarot-perfect-edition-kabuto-version/opening/f000766.png"><img src="images/medarot-perfect-edition-kabuto-version/opening/f000766.png" width="224" alt="Medarot Perfect Edition: Kabuto Version screenshot"></a> <a href="images/medarot-perfect-edition-kabuto-version/title-menus/f000534.png"><img src="images/medarot-perfect-edition-kabuto-version/title-menus/f000534.png" width="224" alt="Medarot Perfect Edition: Kabuto Version screenshot"></a> <a href="images/medarot-perfect-edition-kabuto-version/opening/f001270.png"><img src="images/medarot-perfect-edition-kabuto-version/opening/f001270.png" width="224" alt="Medarot Perfect Edition: Kabuto Version screenshot"></a> <a href="images/medarot-perfect-edition-kabuto-version/opening/f001710.png"><img src="images/medarot-perfect-edition-kabuto-version/opening/f001710.png" width="224" alt="Medarot Perfect Edition: Kabuto Version screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Medarot-Perfect-Edition-Kabuto-Version-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Medarot-Perfect-Edition-Kabuto-Version-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `12fb8b28`, SHA-256 `74a5c1880ab91e3044f5407a2ef2b8de6e35aa45d985787c3a150e82274746e3`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound test
+
+**Needs a patch:** [download boot-mode10-soundkey.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/medarot-perfect-edition-kabuto-version/boot-mode10-soundkey.ips) (20 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Test mode** (left in the code; no way in without a patch)
+- **Debug menu** (left in the code; no way in without a patch)
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, A, B, START individually; Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, A, B, START individually; Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

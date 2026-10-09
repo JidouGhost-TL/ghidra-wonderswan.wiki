@@ -6,15 +6,26 @@
 
 **Digital Monster: D-Project** (Japanese: デジタルモンスター ディープロジェクト) is a WonderSwan Color game. **Release:** Japan: 3 August 2002. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digital-monster-d-project/title-menus/f000100.png"><img src="images/digital-monster-d-project/title-menus/f000100.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000732.png"><img src="images/digital-monster-d-project/opening/f000732.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000780.png"><img src="images/digital-monster-d-project/opening/f000780.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f003660.png"><img src="images/digital-monster-d-project/opening/f003660.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f004362.png"><img src="images/digital-monster-d-project/opening/f004362.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f005082.png"><img src="images/digital-monster-d-project/opening/f005082.png" width="224" alt="Digital Monster: D-Project screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Digital-Monster-D-Project-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Digital-Monster-D-Project-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Test mode** (left in the code; no way in without a patch)
+- **Debug menu** (left in the code; no way in without a patch)
+- **Stage select** (left in the code; no way in without a patch)
+- **Debug menu** (left in the code; no way in without a patch)
+- **Test mode** (left in the code; no way in without a patch)
+- **Sound test** (left in the code; no way in without a patch)
 
 ## Save data
 

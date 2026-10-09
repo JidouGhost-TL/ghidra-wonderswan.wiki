@@ -25,3 +25,9 @@ Part of [Digimon Tamers: Digimon Medley](Digimon-Tamers-Digimon-Medley); all gam
 <tr><td><a href="images/digimon-tamers-digimon-medley/playthrough/p013.png"><img src="images/digimon-tamers-digimon-medley/playthrough/p013.png" width="224" alt="Digimon Tamers: Digimon Medley"></a></td></tr>
 </table>
 
+## Debug and hidden features (2)
+
+<table>
+<tr><td><a href="images/digimon-tamers-digimon-medley/debug/debug5m-scene-menu.png"><img src="images/digimon-tamers-digimon-medley/debug/debug5m-scene-menu.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-tamers-digimon-medley/debug/debug5m-flag-scene.png"><img src="images/digimon-tamers-digimon-medley/debug/debug5m-flag-scene.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

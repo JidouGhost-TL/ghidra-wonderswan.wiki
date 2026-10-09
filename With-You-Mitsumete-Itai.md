@@ -6,15 +6,27 @@
 
 **With You: Mitsumete Itai** (Japanese: With You 〜みつめていたい〜) is a WonderSwan Color game. **Release:** Japan: 25 January 2001. It was probably developed by Cocktail Soft and published by Shall Luck. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6a4f4a03c367ccf00aa7462191c929a2736eb44b`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** developer leftover that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/with-you-mitsumete-itai/opening/f000090.png"><img src="images/with-you-mitsumete-itai/opening/f000090.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/opening/f000636.png"><img src="images/with-you-mitsumete-itai/opening/f000636.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000242.png"><img src="images/with-you-mitsumete-itai/title-menus/f000242.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000516.png"><img src="images/with-you-mitsumete-itai/title-menus/f000516.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000894.png"><img src="images/with-you-mitsumete-itai/title-menus/f000894.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f001456.png"><img src="images/with-you-mitsumete-itai/title-menus/f001456.png" width="224" alt="With You: Mitsumete Itai screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](With-You-Mitsumete-Itai-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](With-You-Mitsumete-Itai-Screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Developer leftover
+
+**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -39,7 +51,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

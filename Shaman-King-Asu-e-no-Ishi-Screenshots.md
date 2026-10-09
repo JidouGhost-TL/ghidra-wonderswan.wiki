@@ -30,3 +30,9 @@ Part of [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi); all games: [Hom
 <tr><td><a href="images/shaman-king-asu-e-no-ishi/playthrough/p022.png"><img src="images/shaman-king-asu-e-no-ishi/playthrough/p022.png" width="224" alt="Shaman King: Asu e no Ishi"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/shaman-king-asu-e-no-ishi/debug/debug5m-scene11-under-construction.png"><img src="images/shaman-king-asu-e-no-ishi/debug/debug5m-scene11-under-construction.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

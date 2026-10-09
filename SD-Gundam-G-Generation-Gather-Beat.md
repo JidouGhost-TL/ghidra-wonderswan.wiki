@@ -6,15 +6,27 @@
 
 **SD Gundam G Generation: Gather Beat** (Japanese: SDガンダム Gジェネレーション ギャザービート) is a WonderSwan game. **Release:** Japan: 13 July 2000. It was developed by Vanguard Works and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5e5db8b066e1b41c5c12a2d4ffa97b73ed6c3f03`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** stage select that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/sd-gundam-g-generation-gather-beat/opening/f000096.png"><img src="images/sd-gundam-g-generation-gather-beat/opening/f000096.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f000464.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f000464.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f000744.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f000744.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f001354.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f001354.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a> <a href="images/sd-gundam-g-generation-gather-beat/title-menus/f002488.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f002488.png" width="224" alt="SD Gundam G Generation: Gather Beat screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](SD-Gundam-G-Generation-Gather-Beat-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](SD-Gundam-G-Generation-Gather-Beat-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `e4eb3ab1`, SHA-256 `8228cf09d5ee43e6f94f38dd2d33d185707bd49e1ef265191fdb2c6cbfe7366f`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Stage select
+
+**Needs a patch:** [download call-37c7-orphan-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-g-generation-gather-beat/call-37c7-orphan-menu.ips) (18 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 

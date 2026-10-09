@@ -6,15 +6,27 @@
 
 **Shaman King: Asu e no Ishi** (Japanese: シャーマンキング 未来への意志) is a WonderSwan Color game. **Release:** Japan: 29 August 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `473195666a633573c777d3be98d7e8f46569c84b`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** developer leftover that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/shaman-king-asu-e-no-ishi/opening/f000082.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f000082.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001038.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001038.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001398.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001398.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001938.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001938.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f003398.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f003398.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f006212.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f006212.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Shaman-King-Asu-e-no-Ishi-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Shaman-King-Asu-e-no-Ishi-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `34908cb4`, SHA-256 `97f77e0401d4d2e42e83aa21b04e8a29a90ac76d94f0666bc28cca59e0dddb47`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Developer leftover
+
+**Needs a patch:** [download go-scene11.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shaman-king-asu-e-no-ishi/go-scene11.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -48,7 +60,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y2, A, B, START individually; Y1, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y2, A, B, START individually; Y1, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

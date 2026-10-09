@@ -26,3 +26,9 @@ Part of [Bakusou Dekotora Densetsu for WonderSwan](Bakusou-Dekotora-Densetsu-for
 <tr><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p013.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p013.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan"></a></td><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p014.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p014.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/debug/debug5m-p1b-shot_03160.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/debug/debug5m-p1b-shot_03160.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

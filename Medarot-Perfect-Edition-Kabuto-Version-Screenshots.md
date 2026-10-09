@@ -29,3 +29,9 @@ Part of [Medarot Perfect Edition: Kabuto Version](Medarot-Perfect-Edition-Kabuto
 <tr><td><a href="images/medarot-perfect-edition-kabuto-version/playthrough/p016.png"><img src="images/medarot-perfect-edition-kabuto-version/playthrough/p016.png" width="224" alt="Medarot Perfect Edition: Kabuto Version"></a></td><td><a href="images/medarot-perfect-edition-kabuto-version/playthrough/p017.png"><img src="images/medarot-perfect-edition-kabuto-version/playthrough/p017.png" width="224" alt="Medarot Perfect Edition: Kabuto Version"></a></td></tr>
 </table>
 
+## Debug and hidden features (3)
+
+<table>
+<tr><td><a href="images/medarot-perfect-edition-kabuto-version/debug/debug5m-menu-edited-2P02H.png"><img src="images/medarot-perfect-edition-kabuto-version/debug/debug5m-menu-edited-2P02H.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/medarot-perfect-edition-kabuto-version/debug/debug5m-battle-launched.png"><img src="images/medarot-perfect-edition-kabuto-version/debug/debug5m-battle-launched.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/medarot-perfect-edition-kabuto-version/debug/debug5m-soundtest-ID72.png"><img src="images/medarot-perfect-edition-kabuto-version/debug/debug5m-soundtest-ID72.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

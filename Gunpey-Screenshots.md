@@ -42,3 +42,10 @@ Part of [Gunpey](Gunpey); all games: [Home](Home). Emulator screenshots of the u
 <tr><td><a href="images/gunpey/playthrough/p028.png"><img src="images/gunpey/playthrough/p028.png" width="144" alt="Gunpey"></a></td><td><a href="images/gunpey/playthrough/p029.png"><img src="images/gunpey/playthrough/p029.png" width="144" alt="Gunpey"></a></td><td><a href="images/gunpey/playthrough/p030.png"><img src="images/gunpey/playthrough/p030.png" width="144" alt="Gunpey"></a></td></tr>
 </table>
 
+## Debug and hidden features (4)
+
+<table>
+<tr><td><a href="images/gunpey/debug/debug5m-sound-01-01.png"><img src="images/gunpey/debug/debug5m-sound-01-01.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/gunpey/debug/debug5m-matrix32-figure.png"><img src="images/gunpey/debug/debug5m-matrix32-figure.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/gunpey/debug/debug5m-selector-0E.png"><img src="images/gunpey/debug/debug5m-selector-0E.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/gunpey/debug/debug5m-matrix16-dial.png"><img src="images/gunpey/debug/debug5m-matrix16-dial.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

@@ -32,3 +32,9 @@ Part of [Densha de Go!](Densha-de-Go); all games: [Home](Home). Emulator screens
 <tr><td><a href="images/densha-de-go/playthrough/p028.png"><img src="images/densha-de-go/playthrough/p028.png" width="224" alt="Densha de Go!"></a></td><td><a href="images/densha-de-go/playthrough/p029.png"><img src="images/densha-de-go/playthrough/p029.png" width="224" alt="Densha de Go!"></a></td><td><a href="images/densha-de-go/playthrough/p030.png"><img src="images/densha-de-go/playthrough/p030.png" width="224" alt="Densha de Go!"></a></td></tr>
 </table>
 
+## Debug and hidden features (2)
+
+<table>
+<tr><td><a href="images/densha-de-go/debug/debug5m-retailB-staff.png"><img src="images/densha-de-go/debug/debug5m-retailB-staff.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go/debug/debug5m-retailA-train.png"><img src="images/densha-de-go/debug/debug5m-retailA-train.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

@@ -29,3 +29,9 @@ Part of [Nazo-Ou Pocket](Nazo-Ou-Pocket); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/nazo-ou-pocket/playthrough/p013.png"><img src="images/nazo-ou-pocket/playthrough/p013.png" width="224" alt="Nazo-Ou Pocket"></a></td></tr>
 </table>
 
+## Debug and hidden features (2)
+
+<table>
+<tr><td><a href="images/nazo-ou-pocket/debug/debug5m-hpcheat-shot_00700.png"><img src="images/nazo-ou-pocket/debug/debug5m-hpcheat-shot_00700.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/nazo-ou-pocket/debug/debug5m-hpctl-shot_00700.png"><img src="images/nazo-ou-pocket/debug/debug5m-hpctl-shot_00700.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

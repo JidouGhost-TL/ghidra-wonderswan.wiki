@@ -32,3 +32,9 @@ Part of [Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen](Super-Robot-
 <tr><td><a href="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/playthrough/p028.png"><img src="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/playthrough/p028.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen"></a></td><td><a href="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/playthrough/p029.png"><img src="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/playthrough/p029.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen"></a></td><td><a href="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/playthrough/p030.png"><img src="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/playthrough/p030.png" width="224" alt="Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen"></a></td></tr>
 </table>
 
+## Debug and hidden features (2)
+
+<table>
+<tr><td><a href="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/debug/debug5m-editor-mode0.png"><img src="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/debug/debug5m-editor-mode0.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/debug/debug5m-editor-mode1-index-plus1-after-X2.png"><img src="images/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/debug/debug5m-editor-mode1-index-plus1-after-X2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

@@ -28,3 +28,9 @@ Part of [Last Alive](Last-Alive); all games: [Home](Home). Emulator screenshots 
 <tr><td><a href="images/last-alive/playthrough/p022.png"><img src="images/last-alive/playthrough/p022.png" width="144" alt="Last Alive"></a></td><td><a href="images/last-alive/playthrough/p023.png"><img src="images/last-alive/playthrough/p023.png" width="144" alt="Last Alive"></a></td><td><a href="images/last-alive/playthrough/p024.png"><img src="images/last-alive/playthrough/p024.png" width="144" alt="Last Alive"></a></td></tr>
 </table>
 
+## Debug and hidden features (2)
+
+<table>
+<tr><td><a href="images/last-alive/debug/debug5m-third-island-hidden.png"><img src="images/last-alive/debug/debug5m-third-island-hidden.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/last-alive/debug/debug5m-scenario7-story-text.png"><img src="images/last-alive/debug/debug5m-scenario7-story-text.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

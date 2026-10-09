@@ -6,15 +6,27 @@
 
 **Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen** (Japanese: スーパーロボット大戦COMPACT2 第1部:地上激動編) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e6911e5bb0a742ba299e05b20ee81f2faa4854a5`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/opening/f004518.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/opening/f004518.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f000182.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f000722.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f000722.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f001088.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f001088.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f001200.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f001200.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen screenshot"></a> <a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f001328.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/title-menus/f001328.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `782877bc`, SHA-256 `fec0f1c16c2892d41c00655e498b1373b21eca0c1bd2ee33c37ae42e2a8e5588`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Debug menu
+
+**Needs a patch:** [download scene19.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/scene19.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -38,7 +50,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

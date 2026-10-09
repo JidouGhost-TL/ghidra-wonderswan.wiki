@@ -6,15 +6,27 @@
 
 **Digimon Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Hong Kong: release date unknown. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `5cc59ec1687fe83ec5fb048d3dfc37849747df34`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digimon-ver-wonderswan/opening/f000542.png"><img src="images/digimon-ver-wonderswan/opening/f000542.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/opening/f000614.png"><img src="images/digimon-ver-wonderswan/opening/f000614.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/opening/f000794.png"><img src="images/digimon-ver-wonderswan/opening/f000794.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/title-menus/f000182.png"><img src="images/digimon-ver-wonderswan/title-menus/f000182.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/title-menus/f000602.png"><img src="images/digimon-ver-wonderswan/title-menus/f000602.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a> <a href="images/digimon-ver-wonderswan/title-menus/f000782.png"><img src="images/digimon-ver-wonderswan/title-menus/f000782.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Digimon-Ver-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 13 pictures: [screenshot gallery](Digimon-Ver-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `94ea6ffc`, SHA-256 `93fbc61d92336a6f276c918815b095696d4d16f18f92bc77483ec58eac54587e`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Debug menu
+
+**Needs a patch:** [download s0exit-scene4.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-ver-wonderswan/s0exit-scene4.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -41,7 +53,7 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

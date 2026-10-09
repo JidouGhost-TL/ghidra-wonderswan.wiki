@@ -31,3 +31,9 @@ Part of [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer); all
 <tr><td><a href="images/digimon-adventure-cathode-tamer/playthrough/p028.png"><img src="images/digimon-adventure-cathode-tamer/playthrough/p028.png" width="224" alt="Digimon Adventure: Cathode Tamer"></a></td><td><a href="images/digimon-adventure-cathode-tamer/playthrough/p029.png"><img src="images/digimon-adventure-cathode-tamer/playthrough/p029.png" width="224" alt="Digimon Adventure: Cathode Tamer"></a></td><td><a href="images/digimon-adventure-cathode-tamer/playthrough/p030.png"><img src="images/digimon-adventure-cathode-tamer/playthrough/p030.png" width="224" alt="Digimon Adventure: Cathode Tamer"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/digimon-adventure-cathode-tamer/debug/debug5m-scene15-evselect-village.png"><img src="images/digimon-adventure-cathode-tamer/debug/debug5m-scene15-evselect-village.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

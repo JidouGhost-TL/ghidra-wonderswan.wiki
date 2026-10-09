@@ -32,3 +32,9 @@ Part of [SD Gundam Eiyuuden: Musha Densetsu](SD-Gundam-Eiyuuden-Musha-Densetsu);
 <tr><td><a href="images/sd-gundam-eiyuuden-musha-densetsu/playthrough/p028.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/playthrough/p028.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu"></a></td><td><a href="images/sd-gundam-eiyuuden-musha-densetsu/playthrough/p029.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/playthrough/p029.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu"></a></td><td><a href="images/sd-gundam-eiyuuden-musha-densetsu/playthrough/p030.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/playthrough/p030.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/sd-gundam-eiyuuden-musha-densetsu/debug/debug5m-battle-test-shot_00800.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/debug/debug5m-battle-test-shot_00800.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

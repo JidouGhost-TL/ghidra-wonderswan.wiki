@@ -33,3 +33,9 @@ Part of [Final Fantasy](Final-Fantasy); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/final-fantasy/playthrough/p028.png"><img src="images/final-fantasy/playthrough/p028.png" width="224" alt="Final Fantasy"></a></td><td><a href="images/final-fantasy/playthrough/p029.png"><img src="images/final-fantasy/playthrough/p029.png" width="224" alt="Final Fantasy"></a></td><td><a href="images/final-fantasy/playthrough/p030.png"><img src="images/final-fantasy/playthrough/p030.png" width="224" alt="Final Fantasy"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/final-fantasy/debug/debug5m-T5a-fae-yes-snap300.png"><img src="images/final-fantasy/debug/debug5m-T5a-fae-yes-snap300.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

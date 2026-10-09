@@ -6,15 +6,34 @@
 
 **Digimon Tamers: Brave Tamer** (Japanese: デジモンテイマーズ ブレイブテイマー) is a WonderSwan Color game. **Release:** Japan: 29 December 2001. It was developed by SIMS and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** cheat code that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/digimon-tamers-brave-tamer/opening/f000068.png"><img src="images/digimon-tamers-brave-tamer/opening/f000068.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000352.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000352.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000248.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000248.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000782.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000782.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000942.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000942.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000976.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000976.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Digimon-Tamers-Brave-Tamer-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `f1f4d41f`, SHA-256 `abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Cheat code
+
+**Needs a patch:** [download bravetamer-scene19-flagset.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-tamers-brave-tamer/bravetamer-scene19-flagset.ips) (26 bytes) · Partly tested in an emulator.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Developer leftover** (left in the code; no way in without a patch)
+- **Cheat code** (partly left in the code; no way in)
 
 ## Save data
 
@@ -57,7 +76,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

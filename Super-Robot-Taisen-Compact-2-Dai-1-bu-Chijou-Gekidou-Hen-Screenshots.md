@@ -31,3 +31,9 @@ Part of [Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen](Super-Robot-
 <tr><td><a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/playthrough/p025.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/playthrough/p025.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen"></a></td><td><a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/playthrough/p026.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/playthrough/p026.png" width="224" alt="Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/debug/debug5m-scene19-editor-B.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/debug/debug5m-scene19-editor-B.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

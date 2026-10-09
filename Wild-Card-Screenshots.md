@@ -28,3 +28,9 @@ Part of [Wild Card](Wild-Card); all games: [Home](Home). Emulator screenshots of
 <tr><td><a href="images/wild-card/playthrough/p022.png"><img src="images/wild-card/playthrough/p022.png" width="224" alt="Wild Card"></a></td><td><a href="images/wild-card/playthrough/p023.png"><img src="images/wild-card/playthrough/p023.png" width="224" alt="Wild Card"></a></td><td><a href="images/wild-card/playthrough/p024.png"><img src="images/wild-card/playthrough/p024.png" width="224" alt="Wild Card"></a></td></tr>
 </table>
 
+## Debug and hidden features (3)
+
+<table>
+<tr><td><a href="images/wild-card/debug/debug5m-menu-boot.png"><img src="images/wild-card/debug/debug5m-menu-boot.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/wild-card/debug/debug5m-eventtest-cards.png"><img src="images/wild-card/debug/debug5m-eventtest-cards.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/wild-card/debug/debug5m-lastcode-on.png"><img src="images/wild-card/debug/debug5m-lastcode-on.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

@@ -24,6 +24,13 @@ Part of [Umizuri ni Ikou!](Umizuri-ni-Ikou); all games: [Home](Home). Emulator s
 <tr><td><a href="images/umizuri-ni-ikou/playthrough/p007.png"><img src="images/umizuri-ni-ikou/playthrough/p007.png" width="224" alt="Umizuri ni Ikou!"></a></td><td><a href="images/umizuri-ni-ikou/playthrough/p008.png"><img src="images/umizuri-ni-ikou/playthrough/p008.png" width="224" alt="Umizuri ni Ikou!"></a></td></tr>
 </table>
 
+## Debug and hidden features (5)
+
+<table>
+<tr><td><a href="images/umizuri-ni-ikou/debug/debug5m-menu-main.png"><img src="images/umizuri-ni-ikou/debug/debug5m-menu-main.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/umizuri-ni-ikou/debug/debug5m-menu-select-umi-boat.png"><img src="images/umizuri-ni-ikou/debug/debug5m-menu-select-umi-boat.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/umizuri-ni-ikou/debug/debug5m-bgm-test.png"><img src="images/umizuri-ni-ikou/debug/debug5m-bgm-test.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/umizuri-ni-ikou/debug/debug5m-se-test.png"><img src="images/umizuri-ni-ikou/debug/debug5m-se-test.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/umizuri-ni-ikou/debug/debug5m-menu-main.png"><img src="images/umizuri-ni-ikou/debug/debug5m-menu-main.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+
 ## Password results (7)
 
 <table>

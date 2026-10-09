@@ -6,15 +6,35 @@
 
 **Umizuri ni Ikou!** (Japanese: 海釣りに行こう!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Coconuts Japan. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4f739292d11a45490851eaf40c0a7081824ad75a`).
 
-**What's documented here:** 7 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** cheat code that you can open with a patch from this page; 7 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/umizuri-ni-ikou/opening/f000032.png"><img src="images/umizuri-ni-ikou/opening/f000032.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/opening/f000156.png"><img src="images/umizuri-ni-ikou/opening/f000156.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000406.png"><img src="images/umizuri-ni-ikou/title-menus/f000406.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000434.png"><img src="images/umizuri-ni-ikou/title-menus/f000434.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000622.png"><img src="images/umizuri-ni-ikou/title-menus/f000622.png" width="224" alt="Umizuri ni Ikou! screenshot"></a> <a href="images/umizuri-ni-ikou/title-menus/f000650.png"><img src="images/umizuri-ni-ikou/title-menus/f000650.png" width="224" alt="Umizuri ni Ikou! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Umizuri-ni-Ikou-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Umizuri-ni-Ikou-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `86b56511`, SHA-256 `3a81bda4cfc629f4f1336bafb637be3459643cce3a2f6c00215dab00f07fc577`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Cheat code
+
+**Needs a patch:** [download combo7d00.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/umizuri-ni-ikou/combo7d00.ips) (15 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Sound test** (left in the code; no way in without a patch)
+- **Debug menu** (left in the code; no way in without a patch)
+- **Sound test** (left in the code; no way in without a patch)
 
 ## Passwords and codes
 
@@ -78,7 +98,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

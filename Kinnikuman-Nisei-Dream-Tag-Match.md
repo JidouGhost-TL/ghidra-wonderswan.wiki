@@ -6,15 +6,27 @@
 
 **Kinnikuman Nisei: Dream Tag Match** (Japanese: キン肉マンII世 ドリームタッグマッチ) is a WonderSwan Color game. **Release:** Japan: 2 March 2002. It was developed by TOSE and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** developer leftover that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000152.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000152.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000332.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000332.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000452.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000452.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png"><img src="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f002350.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f002350.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f004900.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f004900.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 46 pictures: [screenshot gallery](Kinnikuman-Nisei-Dream-Tag-Match-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Kinnikuman-Nisei-Dream-Tag-Match-Screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Developer leftover
+
+**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -43,7 +55,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

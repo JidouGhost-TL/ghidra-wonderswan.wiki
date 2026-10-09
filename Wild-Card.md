@@ -6,15 +6,23 @@
 
 **Wild Card** (Japanese: ワイルドカード) is a WonderSwan Color game. **Release:** Japan: 29 March 2001. It was probably developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ea878a485a20abd5251065fd66e82d9d8b8a669d`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/wild-card/opening/f000104.png"><img src="images/wild-card/opening/f000104.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/opening/f000222.png"><img src="images/wild-card/opening/f000222.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/opening/f000274.png"><img src="images/wild-card/opening/f000274.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f000720.png"><img src="images/wild-card/title-menus/f000720.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f001308.png"><img src="images/wild-card/title-menus/f001308.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f003422.png"><img src="images/wild-card/title-menus/f003422.png" width="224" alt="Wild Card screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Wild-Card-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Wild-Card-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Debug menu** (left in the code; no way in without a patch)
+- **Test mode** (left in the code; no way in without a patch)
+- **Status display** (left in the code; no way in without a patch)
 
 ## Save data
 

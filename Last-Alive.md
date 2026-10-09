@@ -6,15 +6,22 @@
 
 **Last Alive** (Japanese: LAST ALIVE) is a WonderSwan Color game. **Release:** Japan: 26 July 2001. It was probably developed by Daidalos and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/last-alive/opening/f000136.png"><img src="images/last-alive/opening/f000136.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f000316.png"><img src="images/last-alive/title-menus/f000316.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f000608.png"><img src="images/last-alive/title-menus/f000608.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001188.png"><img src="images/last-alive/title-menus/f001188.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001660.png"><img src="images/last-alive/title-menus/f001660.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001994.png"><img src="images/last-alive/title-menus/f001994.png" width="224" alt="Last Alive screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Last-Alive-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Last-Alive-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Stage select** (left in the code; no way in without a patch)
+- **Developer leftover** (left in the code; no way in without a patch)
 
 ## Save data
 

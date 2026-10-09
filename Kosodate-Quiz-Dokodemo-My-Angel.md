@@ -6,15 +6,27 @@
 
 **Kosodate Quiz: Dokodemo My Angel** (Japanese: 子育てクイズ どこでもマイエンジェル) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Kosodate-Quiz-Dokodemo-My-Angel-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Kosodate-Quiz-Dokodemo-My-Angel-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Test mode** (left in the code; no way in without a patch)
+- **Debug menu** (left in the code; no way in without a patch)
+- **Test mode** (left in the code; no way in without a patch)
+- **Test mode** (left in the code; no way in without a patch)
+- **Test mode** (left in the code; no way in without a patch)
+- **Test mode** (left in the code; no way in without a patch)
+- **Test mode** (left in the code; no way in without a patch)
 
 ## Save data
 

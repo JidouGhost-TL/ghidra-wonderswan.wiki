@@ -6,15 +6,27 @@
 
 **Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** sound test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Bakusou-Dekotora-Densetsu-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Bakusou-Dekotora-Densetsu-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `392dd813`, SHA-256 `b1c40acd05de3669ce837f03f6700c117146ec2095f8e60062c9faced2a73b9b`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound test
+
+**Needs a patch:** [download dekotora-sound-p1.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/bakusou-dekotora-densetsu-for-wonderswan/dekotora-sound-p1.ips) (15 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 

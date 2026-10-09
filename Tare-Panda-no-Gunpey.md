@@ -6,17 +6,50 @@
 
 **Tare Panda no Gunpey** (Japanese: たれぱんだのぐんぺい) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was probably developed by Koto Laboratory and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** test mode, sound test that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/tare-panda-no-gunpey/opening/f004296.png"><img src="images/tare-panda-no-gunpey/opening/f004296.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f004896.png"><img src="images/tare-panda-no-gunpey/opening/f004896.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f007092.png"><img src="images/tare-panda-no-gunpey/opening/f007092.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f008032.png"><img src="images/tare-panda-no-gunpey/opening/f008032.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f008340.png"><img src="images/tare-panda-no-gunpey/opening/f008340.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f014574.png"><img src="images/tare-panda-no-gunpey/opening/f014574.png" width="224" alt="Tare Panda no Gunpey screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 46 pictures: [screenshot gallery](Tare-Panda-no-Gunpey-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Tare-Panda-no-Gunpey-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `a5643aa3`, SHA-256 `3803794554c0b53357b6a14a05e46c4afb85d21fa4fa37d37cbef0871d3f19d3`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Test mode
+
+**Needs a patch:** [download scene22-matrix16.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene22-matrix16.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Test mode (1)
+
+**Needs a patch:** [download scene1-matrix32.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene1-matrix32.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Sound test
+
+**Needs a patch:** [download scene0-sound.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene0-sound.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Test mode** (left in the code; no way in without a patch)
+- **Debug menu** (left in the code; no way in without a patch)
 
 ## Online features
 
@@ -29,7 +62,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, START individually; B are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, START individually; B are read but no individual check for them was found.
 
 ## Technical notes
 

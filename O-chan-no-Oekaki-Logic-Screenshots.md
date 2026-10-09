@@ -24,3 +24,9 @@ Part of [O-chan no Oekaki Logic](O-chan-no-Oekaki-Logic); all games: [Home](Home
 <tr><td><a href="images/o-chan-no-oekaki-logic/playthrough/p007.png"><img src="images/o-chan-no-oekaki-logic/playthrough/p007.png" width="224" alt="O-chan no Oekaki Logic"></a></td><td><a href="images/o-chan-no-oekaki-logic/playthrough/p008.png"><img src="images/o-chan-no-oekaki-logic/playthrough/p008.png" width="224" alt="O-chan no Oekaki Logic"></a></td></tr>
 </table>
 
+## Debug and hidden features (2)
+
+<table>
+<tr><td><a href="images/o-chan-no-oekaki-logic/debug/debug5m-cheat-shot_00500.png"><img src="images/o-chan-no-oekaki-logic/debug/debug5m-cheat-shot_00500.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/o-chan-no-oekaki-logic/debug/debug5m-debugmenu-row5-value.png"><img src="images/o-chan-no-oekaki-logic/debug/debug5m-debugmenu-row5-value.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

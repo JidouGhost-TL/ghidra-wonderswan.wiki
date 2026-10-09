@@ -33,3 +33,10 @@ Part of [Tare Panda no Gunpey](Tare-Panda-no-Gunpey); all games: [Home](Home). E
 <tr><td><a href="images/tare-panda-no-gunpey/playthrough/p028.png"><img src="images/tare-panda-no-gunpey/playthrough/p028.png" width="144" alt="Tare Panda no Gunpey"></a></td><td><a href="images/tare-panda-no-gunpey/playthrough/p029.png"><img src="images/tare-panda-no-gunpey/playthrough/p029.png" width="144" alt="Tare Panda no Gunpey"></a></td><td><a href="images/tare-panda-no-gunpey/playthrough/p030.png"><img src="images/tare-panda-no-gunpey/playthrough/p030.png" width="144" alt="Tare Panda no Gunpey"></a></td></tr>
 </table>
 
+## Debug and hidden features (5)
+
+<table>
+<tr><td><a href="images/tare-panda-no-gunpey/debug/debug5m-sound-02-01.png"><img src="images/tare-panda-no-gunpey/debug/debug5m-sound-02-01.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/tare-panda-no-gunpey/debug/debug5m-matrix32-fig13.png"><img src="images/tare-panda-no-gunpey/debug/debug5m-matrix32-fig13.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/tare-panda-no-gunpey/debug/debug5m-selector-init.png"><img src="images/tare-panda-no-gunpey/debug/debug5m-selector-init.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/tare-panda-no-gunpey/debug/debug5m-selector-demo.png"><img src="images/tare-panda-no-gunpey/debug/debug5m-selector-demo.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/tare-panda-no-gunpey/debug/debug5m-matrix16-face11.png"><img src="images/tare-panda-no-gunpey/debug/debug5m-matrix16-face11.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

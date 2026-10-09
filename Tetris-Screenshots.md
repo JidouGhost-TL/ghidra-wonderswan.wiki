@@ -21,3 +21,9 @@ Part of [Tetris](Tetris); all games: [Home](Home). Emulator screenshots of the u
 <tr><td><a href="images/tetris/playthrough/p001.png"><img src="images/tetris/playthrough/p001.png" width="144" alt="Tetris"></a></td><td><a href="images/tetris/playthrough/p002.png"><img src="images/tetris/playthrough/p002.png" width="144" alt="Tetris"></a></td><td><a href="images/tetris/playthrough/p003.png"><img src="images/tetris/playthrough/p003.png" width="144" alt="Tetris"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/tetris/debug/debug5m-mono-boot-a-held-title-1100.png"><img src="images/tetris/debug/debug5m-mono-boot-a-held-title-1100.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

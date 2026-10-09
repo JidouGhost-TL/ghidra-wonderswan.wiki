@@ -30,3 +30,9 @@ Part of [SD Gundam G Generation: Gather Beat](SD-Gundam-G-Generation-Gather-Beat
 <tr><td><a href="images/sd-gundam-g-generation-gather-beat/playthrough/p028.png"><img src="images/sd-gundam-g-generation-gather-beat/playthrough/p028.png" width="224" alt="SD Gundam G Generation: Gather Beat"></a></td><td><a href="images/sd-gundam-g-generation-gather-beat/playthrough/p029.png"><img src="images/sd-gundam-g-generation-gather-beat/playthrough/p029.png" width="224" alt="SD Gundam G Generation: Gather Beat"></a></td><td><a href="images/sd-gundam-g-generation-gather-beat/playthrough/p030.png"><img src="images/sd-gundam-g-generation-gather-beat/playthrough/p030.png" width="224" alt="SD Gundam G Generation: Gather Beat"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/sd-gundam-g-generation-gather-beat/debug/debug5m-map-select-initial.png"><img src="images/sd-gundam-g-generation-gather-beat/debug/debug5m-map-select-initial.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

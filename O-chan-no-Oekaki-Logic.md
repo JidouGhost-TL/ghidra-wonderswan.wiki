@@ -6,15 +6,27 @@
 
 **O-chan no Oekaki Logic** (Japanese: おーちゃんのお絵かきロジック) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was probably developed and published by Sunsoft. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0f73d3112b1184f74e728cf1252ffbee6a146fa6`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** debug menu that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/o-chan-no-oekaki-logic/opening/f000122.png"><img src="images/o-chan-no-oekaki-logic/opening/f000122.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/opening/f000434.png"><img src="images/o-chan-no-oekaki-logic/opening/f000434.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000302.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000302.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000618.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000618.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f000982.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000982.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a> <a href="images/o-chan-no-oekaki-logic/title-menus/f001540.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f001540.png" width="224" alt="O-chan no Oekaki Logic screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](O-chan-no-Oekaki-Logic-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](O-chan-no-Oekaki-Logic-Screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Debug menu
+
+**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -52,7 +64,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y2, Y3, Y4, A, B, START individually; Y1 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y2, Y3, Y4, A, B, START individually; Y1 are read but no individual check for them was found.
 
 ## Technical notes
 

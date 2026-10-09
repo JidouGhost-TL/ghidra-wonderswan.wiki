@@ -6,21 +6,47 @@
 
 **Densha de Go! 2** (Japanese: 電車でGO!2) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed by Taito and published by Cyber Front. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** sound test, cheat code that you can open with a patch from this page; cheat code that work on the unmodified game; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/densha-de-go-2/opening/f000058.png"><img src="images/densha-de-go-2/opening/f000058.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f000418.png"><img src="images/densha-de-go-2/opening/f000418.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f005080.png"><img src="images/densha-de-go-2/opening/f005080.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007460.png"><img src="images/densha-de-go-2/opening/f007460.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007596.png"><img src="images/densha-de-go-2/opening/f007596.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007732.png"><img src="images/densha-de-go-2/opening/f007732.png" width="224" alt="Densha de Go! 2 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 44 pictures: [screenshot gallery](Densha-de-Go-2-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Densha-de-Go-2-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `af9d8f42`, SHA-256 `3ec68e02fa964383d6a0792aca7e53ab005e17a768a8546eb6dc5ed482db7c29`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound test
+
+**Needs a patch:** [download seq7-sound-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/seq7-sound-test.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Cheat code
+
+**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Cheat code (2)
+
+**Needs a patch:** [download orphan-checker-revive.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/orphan-checker-revive.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X2, X4, A, B, START individually; X1, X3, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X2, X4, A, B, START individually; X1, X3, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

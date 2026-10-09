@@ -22,3 +22,9 @@ Part of [Digimon Ver. WonderSwan](Digimon-Ver-WonderSwan); all games: [Home](Hom
 <tr><td><a href="images/digimon-ver-wonderswan/playthrough/p001.png"><img src="images/digimon-ver-wonderswan/playthrough/p001.png" width="224" alt="Digimon Ver. WonderSwan"></a></td><td><a href="images/digimon-ver-wonderswan/playthrough/p002.png"><img src="images/digimon-ver-wonderswan/playthrough/p002.png" width="224" alt="Digimon Ver. WonderSwan"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/digimon-ver-wonderswan/debug/debug5m-editor-via-menu.png"><img src="images/digimon-ver-wonderswan/debug/debug5m-editor-via-menu.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

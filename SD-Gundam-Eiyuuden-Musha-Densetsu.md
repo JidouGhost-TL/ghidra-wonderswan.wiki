@@ -6,15 +6,27 @@
 
 **SD Gundam Eiyuuden: Musha Densetsu** (Japanese: SDガンダム英雄伝 武者伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Bec and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d8097e25431f0ad5183b2479ee0837599677a300`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** test mode that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f000602.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f000602.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f001236.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f001236.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f002954.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f002954.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000824.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000824.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000078.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000078.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000310.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000310.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Musha-Densetsu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Musha-Densetsu-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Test mode
+
+**Needs a patch:** [download orphan-task-visible.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-eiyuuden-musha-densetsu/orphan-task-visible.ips) (19 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -45,7 +57,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

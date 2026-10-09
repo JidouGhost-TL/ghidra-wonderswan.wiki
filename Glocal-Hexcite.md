@@ -6,21 +6,31 @@
 
 **Glocal Hexcite** (Japanese: グローカルヘキサイト) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Gu Inc and published by Kaga Tech. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** sound test that you can open with a patch from this page; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/glocal-hexcite/opening/f000050.png"><img src="images/glocal-hexcite/opening/f000050.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000204.png"><img src="images/glocal-hexcite/title-menus/f000204.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000274.png"><img src="images/glocal-hexcite/title-menus/f000274.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000448.png"><img src="images/glocal-hexcite/title-menus/f000448.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000604.png"><img src="images/glocal-hexcite/title-menus/f000604.png" width="224" alt="Glocal Hexcite screenshot"></a> <a href="images/glocal-hexcite/title-menus/f000802.png"><img src="images/glocal-hexcite/title-menus/f000802.png" width="224" alt="Glocal Hexcite screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 20 pictures: [screenshot gallery](Glocal-Hexcite-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Glocal-Hexcite-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound test
+
+**Needs a patch:** [download scene1-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/glocal-hexcite/scene1-boot.ips) (14 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

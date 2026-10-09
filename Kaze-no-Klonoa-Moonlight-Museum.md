@@ -6,15 +6,27 @@
 
 **Kaze no Klonoa: Moonlight Museum** (Japanese: 風のクロノア ムーンライトミュージアム) is a WonderSwan game. **Release:** Japan: 20 May 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** sound test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000126.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000126.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000386.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000386.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000478.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000478.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Kaze-no-Klonoa-Moonlight-Museum-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Kaze-no-Klonoa-Moonlight-Museum-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `80c6ef12`, SHA-256 `1cbdeff06376c195f28ca03bbdf1a9af9eb28d166e5178b6ee0461b62618cc86`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound test
+
+**Needs a patch:** [download soundtest-ab-hook.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kaze-no-klonoa-moonlight-museum/soundtest-ab-hook.ips) (59 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -48,7 +60,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

@@ -6,15 +6,27 @@
 
 **X: Card of Fate** (Japanese: X CARD OF FATE) is a WonderSwan Color game. **Release:** Japan: 27 June 2002. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`).
 
-**What's documented here:** 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** debug menu that you can open with a patch from this page; 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/x-card-of-fate/opening/f000068.png"><img src="images/x-card-of-fate/opening/f000068.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/title-menus/f000566.png"><img src="images/x-card-of-fate/title-menus/f000566.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f000984.png"><img src="images/x-card-of-fate/opening/f000984.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f001690.png"><img src="images/x-card-of-fate/opening/f001690.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f002030.png"><img src="images/x-card-of-fate/opening/f002030.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f002210.png"><img src="images/x-card-of-fate/opening/f002210.png" width="224" alt="X: Card of Fate screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 78 pictures: [screenshot gallery](X-Card-of-Fate-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 79 pictures: [screenshot gallery](X-Card-of-Fate-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Debug menu
+
+**Needs a patch:** [download boot-b-debug-restore.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/x-card-of-fate/boot-b-debug-restore.ips) (15 bytes) · Partly tested in an emulator.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Passwords and codes
 
@@ -85,7 +97,7 @@ Save code (segment:offset): writes `5000:7ebc`; reads not found.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

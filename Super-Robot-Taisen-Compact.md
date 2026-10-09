@@ -6,15 +6,27 @@
 
 **Super Robot Taisen Compact** (Japanese: スーパーロボット大戦COMPACT) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e93d58ab5819992e54223f5d1c4d5aeb6983d6a3`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/super-robot-taisen-compact/title-menus/f000182.png"><img src="images/super-robot-taisen-compact/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/opening/f001082.png"><img src="images/super-robot-taisen-compact/opening/f001082.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f000542.png"><img src="images/super-robot-taisen-compact/title-menus/f000542.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f001262.png"><img src="images/super-robot-taisen-compact/title-menus/f001262.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f001450.png"><img src="images/super-robot-taisen-compact/title-menus/f001450.png" width="224" alt="Super Robot Taisen Compact screenshot"></a> <a href="images/super-robot-taisen-compact/title-menus/f001604.png"><img src="images/super-robot-taisen-compact/title-menus/f001604.png" width="224" alt="Super Robot Taisen Compact screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 44 pictures: [screenshot gallery](Super-Robot-Taisen-Compact-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `7021d54f`, SHA-256 `e060ed3db1f14f98c829c938485aee6a79999b1e948a2b4b719f6565099eb2f6`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Debug menu
+
+**Needs a patch:** [download gate-to-scene15.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/super-robot-taisen-compact/gate-to-scene15.ips) (41 bytes) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Save data
 
@@ -44,7 +56,7 @@ Save code (segment:offset): writes `d000:9658`, `d000:98a8`; reads `d000:9b0c`, 
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

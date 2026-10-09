@@ -32,3 +32,9 @@ Part of [Kaze no Klonoa: Moonlight Museum](Kaze-no-Klonoa-Moonlight-Museum); all
 <tr><td><a href="images/kaze-no-klonoa-moonlight-museum/playthrough/p028.png"><img src="images/kaze-no-klonoa-moonlight-museum/playthrough/p028.png" width="224" alt="Kaze no Klonoa: Moonlight Museum"></a></td><td><a href="images/kaze-no-klonoa-moonlight-museum/playthrough/p029.png"><img src="images/kaze-no-klonoa-moonlight-museum/playthrough/p029.png" width="224" alt="Kaze no Klonoa: Moonlight Museum"></a></td><td><a href="images/kaze-no-klonoa-moonlight-museum/playthrough/p030.png"><img src="images/kaze-no-klonoa-moonlight-museum/playthrough/p030.png" width="224" alt="Kaze no Klonoa: Moonlight Museum"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/kaze-no-klonoa-moonlight-museum/debug/debug5m-sndtest-gameplay-cursor1-val2.png"><img src="images/kaze-no-klonoa-moonlight-museum/debug/debug5m-sndtest-gameplay-cursor1-val2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

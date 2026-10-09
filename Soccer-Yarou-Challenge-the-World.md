@@ -6,21 +6,31 @@
 
 **Soccer Yarou!: Challenge the World** (Japanese: サッカーやろう! 〜Challenge The World〜) is a WonderSwan game. **Release:** Japan: 12 August 1999. It was probably developed and published by Coconuts Japan. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `435f207cce79ad6ac5b564e8a37e0d4395bd3739`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** sound test that work on the unmodified game; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/soccer-yarou-challenge-the-world/opening/f000076.png"><img src="images/soccer-yarou-challenge-the-world/opening/f000076.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/opening/f000240.png"><img src="images/soccer-yarou-challenge-the-world/opening/f000240.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f000420.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f000420.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f000780.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f000780.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f001140.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f001140.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a> <a href="images/soccer-yarou-challenge-the-world/title-menus/f001914.png"><img src="images/soccer-yarou-challenge-the-world/title-menus/f001914.png" width="224" alt="Soccer Yarou!: Challenge the World screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 46 pictures: [screenshot gallery](Soccer-Yarou-Challenge-the-World-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Soccer-Yarou-Challenge-the-World-Screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Sound test
+
+**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

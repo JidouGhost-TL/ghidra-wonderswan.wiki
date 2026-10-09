@@ -32,3 +32,9 @@ Part of [Super Robot Taisen Compact](Super-Robot-Taisen-Compact); all games: [Ho
 <tr><td><a href="images/super-robot-taisen-compact/playthrough/p028.png"><img src="images/super-robot-taisen-compact/playthrough/p028.png" width="224" alt="Super Robot Taisen Compact"></a></td><td><a href="images/super-robot-taisen-compact/playthrough/p029.png"><img src="images/super-robot-taisen-compact/playthrough/p029.png" width="224" alt="Super Robot Taisen Compact"></a></td><td><a href="images/super-robot-taisen-compact/playthrough/p030.png"><img src="images/super-robot-taisen-compact/playthrough/p030.png" width="224" alt="Super Robot Taisen Compact"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/super-robot-taisen-compact/debug/debug5m-menu-bit-toggled.png"><img src="images/super-robot-taisen-compact/debug/debug5m-menu-bit-toggled.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

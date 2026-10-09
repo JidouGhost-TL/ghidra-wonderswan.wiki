@@ -38,6 +38,12 @@ Part of [X: Card of Fate](X-Card-of-Fate); all games: [Home](Home). Emulator scr
 <tr><td><a href="images/x-card-of-fate/playthrough/p028.png"><img src="images/x-card-of-fate/playthrough/p028.png" width="224" alt="X: Card of Fate"></a></td><td><a href="images/x-card-of-fate/playthrough/p029.png"><img src="images/x-card-of-fate/playthrough/p029.png" width="224" alt="X: Card of Fate"></a></td><td><a href="images/x-card-of-fate/playthrough/p030.png"><img src="images/x-card-of-fate/playthrough/p030.png" width="224" alt="X: Card of Fate"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/x-card-of-fate/debug/debug5m-flag-ptop-highlight.png"><img src="images/x-card-of-fate/debug/debug5m-flag-ptop-highlight.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+
 ## Password results (17)
 
 <table>

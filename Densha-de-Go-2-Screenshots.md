@@ -33,3 +33,9 @@ Part of [Densha de Go! 2](Densha-de-Go-2); all games: [Home](Home). Emulator scr
 <tr><td><a href="images/densha-de-go-2/playthrough/p028.png"><img src="images/densha-de-go-2/playthrough/p028.png" width="224" alt="Densha de Go! 2"></a></td><td><a href="images/densha-de-go-2/playthrough/p029.png"><img src="images/densha-de-go-2/playthrough/p029.png" width="224" alt="Densha de Go! 2"></a></td><td><a href="images/densha-de-go-2/playthrough/p030.png"><img src="images/densha-de-go-2/playthrough/p030.png" width="224" alt="Densha de Go! 2"></a></td></tr>
 </table>
 
+## Debug and hidden features (3)
+
+<table>
+<tr><td><a href="images/densha-de-go-2/debug/debug5m-staff-3-coordinater.png"><img src="images/densha-de-go-2/debug/debug5m-staff-3-coordinater.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go-2/debug/debug5m-sound-1-track04.png"><img src="images/densha-de-go-2/debug/debug5m-sound-1-track04.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go-2/debug/debug5m-bonus-0-ready.png"><img src="images/densha-de-go-2/debug/debug5m-bonus-0-ready.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

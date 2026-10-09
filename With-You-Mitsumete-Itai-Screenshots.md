@@ -30,3 +30,9 @@ Part of [With You: Mitsumete Itai](With-You-Mitsumete-Itai); all games: [Home](H
 <tr><td><a href="images/with-you-mitsumete-itai/playthrough/p028.png"><img src="images/with-you-mitsumete-itai/playthrough/p028.png" width="224" alt="With You: Mitsumete Itai"></a></td><td><a href="images/with-you-mitsumete-itai/playthrough/p029.png"><img src="images/with-you-mitsumete-itai/playthrough/p029.png" width="224" alt="With You: Mitsumete Itai"></a></td><td><a href="images/with-you-mitsumete-itai/playthrough/p030.png"><img src="images/with-you-mitsumete-itai/playthrough/p030.png" width="224" alt="With You: Mitsumete Itai"></a></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/with-you-mitsumete-itai/debug/debug5m-s202-combo-shot_00100.png"><img src="images/with-you-mitsumete-itai/debug/debug5m-s202-combo-shot_00100.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+
