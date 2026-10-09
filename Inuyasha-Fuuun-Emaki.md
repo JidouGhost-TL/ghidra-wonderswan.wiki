@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/inuyasha-fuuun-emaki/opening/f000166.png"><img src="images/inuyasha-fuuun-emaki/opening/f000166.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/opening/f000346.png"><img src="images/inuyasha-fuuun-emaki/opening/f000346.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f000600.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f000600.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f000884.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f000884.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f001096.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f001096.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f001194.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f001194.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Inuyasha-Fuuun-Emaki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Inuyasha-Fuuun-Emaki-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -50,21 +50,23 @@ A complete developer test program left in the cartridge, dated 2002-06-24 on its
 ## Save data
 
 
-**Checksum:** It is a 16-bit sum of the saved words plus 0x17EF, stored at 0x503A; the flags word at 0x5000 only counts bits 0x30, and the word at 0x5038 plus the map-point word at +8 are excluded from the sum. It is written at 4000:834d and checked by the loader at 4000:869c; if the check fails, the game writes new-game values back (new-game block 0x1957, story save 0x588C). Verified by recomputing it over real saves made by playing.
+**Checksum:** The save block (SRAM 0x5000-0x545F) is protected by a 16-bit word sum plus 0x17EF stored at 0x503A: the writer (4000:834d) adds every saved word - flags masked to 0x30, progress words, per-character level/XP/equip/technique/bonus words, and per-map-point flags/X/Y/event/id - then adds 0x17EF; the loader (4000:84f8, check at 4000:869c) recomputes it, and on mismatch resets everything to new-game values, rewrites the save, and reports failure. Two saved words are excluded: the console-memory byte at 0x5038 and each map point's sprite handle (+8, always 0xFFFF). Verified by recomputing it over real saves made by playing.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:834d`; reads `4000:84f8`.
 
-**What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char record +06  +0D (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
+**What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char level (x5), char record +06  +0D (x5), char XP to next level (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
 
 **How to save and load:**
 
-- This game keeps one save in the cartridge's battery-backed memory; there are no save slots.
-- It saves at story points on the chapter map, where the game offers to save and writes it when you accept. In our play the save came while talking with the old man who appears when you press START on the chapter map.
-- Starting a new game does not erase the save until the game saves again.
-- To load: on the title screen choose 物語 (Story), then 続きから (Continue). With a save present the title menu also shows a third item, 百人抜き (Hundred-opponent mode).
-- If the save is damaged, the game quietly resets it to new-game values.
+- This game saves by itself at story points; there is no save menu.
+- When a character offers to record your progress, answer yes to save.
+- Saving unlocks Continue in the Story menu and the Hundred-opponent mode on the title screen.
+- Continue resumes on the chapter map; without a save the Story menu starts over.
+- One save only: each new save overwrites the previous one.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/inuyasha-fuuun-emaki/inuyasha-fuuun-emaki.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Inuyasha: Fuuun Emaki save map](Inuyasha-Fuuun-Emaki-Save-map)**
 

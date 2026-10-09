@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Tokyo-Majin-Gakuen-Fuju-Houroku-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Tokyo-Majin-Gakuen-Fuju-Houroku-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -50,16 +50,24 @@ A developer test that skips the story and starts a fixed card battle straight aw
 
 Found in the game code, but not reachable in the game and without a patch:
 
-- **Developer debug menu (removed)**: The text of a "DEBUG MENU" is still in the cartridge, with the entries MAIN GAME, TITLE, CHR VIEW MODE, ROM VIEW MODE, VOICE CHECK and "Test Room!". The code that drew the menu and handled the choices was removed before release, so it cannot be switched back on; bringing it back would mean writing a new menu. (left in the code; no way in without a patch)
+- **Developer debug menu (removed)**: The text of a "DEBUG MENU" is still in the cartridge, with the entries MAIN GAME, TITLE, CHR VIEW MODE, ROM VIEW MODE, VOICE CHECK and "Test Room!". The code that drew the menu and handled the choices was removed before release, so it cannot be switched back on; bringing it back would mean writing a new menu. (removed; only traces are left)
 
 ## Save data
 
 
-No checksum over the save blocks was found.
+**Checksum:** Each of the two redundant records (A at 0x1028, B at 0x1EA4, 3708 bytes each) ends with a 16-bit checksum word equal to the negated sum of the other 1853 little-endian words, so the word sum over a valid record is zero (writer 4000:34C5, loader 4000:354C). The save counts as present only when header bit0 at 0x1000 is set and a record sums to zero; the loader tries record A first, then record B, and clears the flag if both fail. A second checksum of the same style covers the late-game data areas (backup code 4000:3612, checker 4000:3659) but is never valid in this early save.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`; reads not found.
 
-**What the save holds:** 38 fields are mapped; their meanings are not named yet.
+**What the save holds:** 47 fields are mapped, including rng, progress flag, slot order, slot1 label, slot1 data, slot2 label, slot2 data, flag, progress, name, sys2 checksum, record a body, record a head, record a checksum and more.
+
+**How to save and load:**
+
+- Open the main menu (after character creation) and choose Save (top row, left).
+- Confirm the "Save?" prompt with Yes. The game keeps one slot only.
+- Loading happens from the title screen, which gains a Load option once a save exists.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Tokyo Majin Gakuen: Fuju Houroku save map](Tokyo-Majin-Gakuen-Fuju-Houroku-Save-map)**
 

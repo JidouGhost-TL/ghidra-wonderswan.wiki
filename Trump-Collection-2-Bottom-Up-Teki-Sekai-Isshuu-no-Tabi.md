@@ -23,9 +23,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - built-in EEPROM 0xc-0x17 (12 bytes) <-> RAM 0x00c0
 
-**Checksum:** None. Code at 8000:0ca0/0465 accepts the record when the slot key 0x0017 matches and the marker byte equals 2; no check value is ever written.
+**Checksum:** None. The save is protected only by the slot key 0x0017 and the game-marker byte 2: the loader (8000:0465, via 8000:0ca0/0cd6) accepts any slot whose key matches and whose marker is 2, with no check value anywhere in the 10-byte record. The only internal-EEPROM accesses are a word read (8000:0e52) and word write (8000:0e7f), and the load/save functions are called only from 8000:015e/0172, so no hidden checksum path exists.
 
-**What the save holds:** 12 fields are mapped, including slot age, slot1 key, game marker, rules, exp, other slots, owner profile.
+**What the save holds:** 12 fields are mapped, including slot age, slot1 key, game marker, rules, exp, slots 2, owner profile.
 
 **How to save and load:**
 
@@ -37,6 +37,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - The first Trump Collection uses the same save place, so saving in one of the two games replaces the other's save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi save map](Trump-Collection-2-Bottom-Up-Teki-Sekai-Isshuu-no-Tabi-Save-map)**
 

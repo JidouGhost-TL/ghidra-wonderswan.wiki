@@ -32,9 +32,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x210-0x22f (32 bytes) <-> RAM 0x0e46
 - cartridge EEPROM 0x230-0x237 (8 bytes) <-> RAM 0x0e46
 
-**Checksum:** None. The writers at e000:464e, 4226, 4192 and 458a do no summing; they perform a plain one-to-one copy of RAM. Integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000, which re-creates the whole save when it does not match, and "EXIST_CONTINUE_D" at 0x260, which turns CONTINUE on.
+**Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 57 fields are mapped, including magic, endless best score, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, panels erased, play counter copy, panel count and more.
+**What the save holds:** 97 fields are mapped, including magic, endless best score, endless best panels, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, play counter copy, panel count and more.
 
 **How to save and load:**
 
@@ -45,6 +45,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - A stored game can be resumed once; resuming it clears the stored game.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gunpey-ex/gunpey-ex.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Gunpey EX save map](Gunpey-EX-Save-map)**
 

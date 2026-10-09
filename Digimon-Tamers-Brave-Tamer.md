@@ -23,19 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - cartridge EEPROM 0x0-0x6b1 (1,714 bytes) <-> RAM 0x03000
 
-**Checksum:** A CRC-16/KERMIT checksum (reflected polynomial 0x1021, initial value 0, no final XOR) is computed over bytes 0x001-0x6AF and stored little-endian at 0x6B0, using a table-based routine at b000:1f28 with tables at b000:1f68/2068. Verified by recomputing it over real saves made by playing.
+**Checksum:** CRC-16/KERMIT (reflected poly 0x1021, init 0, no final XOR) over bytes 0x001-0x6AF (body length + body + end marker), stored low byte first at 0x6B0. The code (b000:1f28 + step b000:1f54, tables at b000:1F68/2068) computes the byte-swapped value and stores it high byte first, which lands the standard KERMIT value little-endian; the loader (b000:dead) rejects the save (no Continue on the title screen) when the start marker is not 2, the end marker is not 3, or the checksum mismatches.
 
-**What the save holds:** 44 fields are mapped, including start marker, body length, magic, id list count, timer seconds, timer minutes, end marker, checksum, cleared area, console owner data.
+**What the save holds:** 45 fields are mapped, including start marker, body length, magic, id list count, player name, story progress, party x, party y, event flag word, timer seconds, timer minutes, end marker, checksum, cleared area and more.
 
 **How to save and load:**
 
-- Saving: on the field, open the menu, choose セーブ (Save), answer OK to "ここまでの しんこうを セーブしますか?". The game shows "セーブしました!".
+- On the field, press A to open the menu, move down to セーブ (Save) and press A, then move up to YES and press A. The game shows "セーブしました!".
 - Some story events also save the game on their own.
 - There is one save slot; a new save replaces the old one.
-- Loading: on the title screen choose つづきから (Continue). It only appears when a valid save is present.
+- To load, choose つづきから (Continue) on the title screen. It only appears when a valid save exists.
 - The save lives in the cartridge's own memory chip, not in the console.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-tamers-brave-tamer/digimon-tamers-brave-tamer.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digimon Tamers: Brave Tamer save map](Digimon-Tamers-Brave-Tamer-Save-map)**
 

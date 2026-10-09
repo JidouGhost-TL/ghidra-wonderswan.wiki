@@ -29,9 +29,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x171-0x176 (6 bytes) <-> RAM 0x0162
 - SRAM 0xc01-0xcae (174 bytes) <-> RAM 0x0480
 
-**Checksum:** None. At power-on (4000:00fa-010b) the game only checks the magic word 0x574B ("KW") at SRAM address 0000, wiping 0000-1FFF at 4000:010c if it is missing; the snapshot loader at 6000:2e2f copies without any check, and none of the 145 places that load segment 1000 sum or XOR anything. An apparent xor8 pattern over 0c26+89 is not a checksum: it happens to equal 0xFF only because the 136-tile wall holds each of 34 tile codes exactly 4 times and ends with an FF mark.
+**Checksum:** None. The save is protected only by the two magic bytes "KW" at SRAM 0000: at power-on 4000:0102-0104 compares SRAM word 0 with 0x574B and, on mismatch, 4000:010c wipes SRAM 0000-1FFF and boots as a new player (no checksum, sum or CRC exists anywhere: the boot reads only the magic, then loads individual fields on demand).
 
-**What the save holds:** 76 fields are mapped, including magic, player name, tip pages seen, turn counter, type A, match scores, type A, work memory (task slots), work memory (screen backup), work memory (sprite backup), suspend valid, type A, scores at hand start, tile wall, wall end mark, turn log, outside the chip and more.
+**What the save holds:** 76 fields are mapped, including magic, player name, player level, tip pages seen, turn counter, type A, match scores, type A, work memory (task slots), work memory (screen backup), work memory (sprite backup), suspend valid, type A, game step at suspend, opponents, seat order, match type and more.
 
 **How to save and load:**
 
@@ -43,6 +43,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - A blank cartridge (or one without the save) asks for your name first.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pro-mahjong-kiwame-for-wonderswan/pro-mahjong-kiwame-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Pro Mahjong Kiwame for WonderSwan save map](Pro-Mahjong-Kiwame-for-WonderSwan-Save-map)**
 

@@ -23,20 +23,25 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x33eb-0x33ee (4 bytes) <-> RAM 0x0244
 
-**Checksum:** A 16-bit sum of little-endian words, computed by a custom 16-byte do-while loop at d000:b3c2, covers the whole area from 0x33EB-0x741A and is stored at 0x33E9, mirrored at 0x742C, with an additional sum per slot: slot 0 (0x33EB-0x53BA) at 0x53C2, slot 1 (0x53C4-0x63A3) at 0x63A7, and slot 2 (0x63A9-0x7388) at 0x738C. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each slot and the whole area are protected by a 16-bit sum of little-endian words (code d000:b3c2, with an identical second implementation at c000:7230): slot 0 covers 0x33EB-0x53BA with its sum at 0x53C2, slot 1 covers 0x53C4-0x63A3 (sum 0x63A7), slot 2 covers 0x63A9-0x7388 (sum 0x738C), the global sum covers 0x33EB-0x741A and lives at 0x33E9 with a mirror at 0x742C, and each of the four 35-byte records has a 17-word sum at mark+2 (code c000:7230). A slot loads only when its mark equals the format mark 0x7B at 0x33E7 and its stored sum matches (code d000:b362, c000:71ce for records); at power-on any bad mark, mirror mismatch or wrong global sum reformats the whole area and every save is lost (code d000:b258, called from e000:da36). Verified by recomputing it over real saves made by playing.
 
 Save code (segment:offset): writes `d000:a7aa`, `d000:aa24`; reads `d000:ad15`, `d000:afa0`.
 
-**What the save holds:** 42 fields are mapped, including live work area, magic, global checksum, funds, cursor x, valid, checksum, data, magic copy, global checksum copy, not used.
+**What the save holds:** 45 fields are mapped, including live work area, magic, global checksum, funds, cursor col, mark, checksum, data, magic copy, global checksum copy, not used.
 
 **How to save and load:**
 
-- During a map: put the cursor on an empty square, press A, choose セーブ from the map menu and answer はい. This is the mid-battle save; there is one such slot and a new one overwrites it.
-- To resume, choose コンティニュー on the title menu; it returns you to the map where you saved.
-- The game also keeps two separate save slots for progress between maps (seen in the game code; not yet tried in play).
-- If the save memory is damaged, the game wipes all saves at power-on and starts fresh.
+- During a map: put the cursor on an empty square, press A, choose the save command
+- from the map menu and answer yes. This is the mid-battle save; there is one such
+- slot and a new one overwrites it.
+- To resume, choose Continue on the title menu; it returns you to the map where
+- you saved. The game also has two separate slots for progress between maps.
+- If the save memory is damaged, the game wipes all saves at power-on and starts
+- fresh.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-for-wonderswan-color/super-robot-taisen-compact-for-wonderswan-color.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Super Robot Taisen Compact for WonderSwan Color save map](Super-Robot-Taisen-Compact-for-WonderSwan-Color-Save-map)**
 

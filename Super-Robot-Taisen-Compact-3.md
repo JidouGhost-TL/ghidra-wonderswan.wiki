@@ -47,18 +47,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x5546-0x5555 (16 bytes) <-> RAM 0x39b1
 - SRAM 0x5556-0x5560 (11 bytes) <-> RAM 0x08bb
 
-**Checksum:** It is a 16-bit little-endian word sum computed at d000:d10a, with the length padded up to whole 16-byte blocks: the in-battle file covers 0x0004-0x2643 and is stored at 0x2651 with a marker 0x7B at 0x264f; normal files 1-3 cover their first 0xFA0 bytes and are stored at +0xFA3; and the global sum covers 0x0004-0x5533, stored at both 0x0002 and 0x5544, with a marker 0x7B at 0x0000 and 0x5542. Files 1-3 were never seen filled, so their sum is known from code only. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save file carries a 16-bit sum of its 16-bit words (routine d000:d10a adds 8 words per pass over 16-byte blocks, length rounded up to a multiple of 16, minimum 16): the battle save sums 0x0004-0x2643 (stored at 0x2651), each between-maps save sums its first 0xFA0 bytes, and a global sum covers 0x0004-0x5533 (stored twice, at 0x0002 and 0x5544). A file counts as present when its marker word equals the global marker 0x007B (0xFFFF means empty) and its stored sum matches the recomputation (d000:d0aa); at boot the game requires both global markers to be 0x007B and both global sums to match, otherwise it wipes and re-formats the whole memory (d000:cfd2). The in-battle extras at 0x5546-0x5560, the file-0 tail bytes 0x2644-0x264E (inside the global sum only), and everything from 0x5561 up (except the live names at 0x5C2A) are outside the per-file checksums.
 
-**What the save holds:** 88 fields are mapped, including global magic, global checksum, b cursor y, b cursor x, unit position, b mech name, b hero name, b hero nickname, b magic, b checksum, global magic copy, global checksum copy, live names, console eeprom.
+**What the save holds:** 113 fields are mapped, including global magic, global checksum, b cursor y, b cursor x, b packed 29d, b packed 396b, unit position, b mech name, b hero name, b hero nickname, b magic, b checksum, global magic copy, global checksum copy and more.
 
 **How to save and load:**
 
 - This game saves to battery-backed memory in the cartridge.
 - During a battle: press START on the map; the game asks セーブしますか? (Save?). Choose はい to save. There is one battle save, and saving again overwrites it.
 - To resume a battle save: at the title choose コンティニュー; play goes back to the battle map where you saved.
-- Between maps the game also has three normal save files; load them with ロード on the title menu. Empty files show データがありません.
+- Between maps the game also has three normal save files; load them with ロード on the title menu. Empty files show no-data text (データがありません).
+- If the memory is blank or corrupted, the game silently wipes and re-formats it at power-on.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-3/super-robot-taisen-compact-3.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-3/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-3/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Super Robot Taisen Compact 3 save map](Super-Robot-Taisen-Compact-3-Save-map)**
 

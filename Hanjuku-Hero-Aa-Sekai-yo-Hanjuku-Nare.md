@@ -26,20 +26,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x116b-0x19aa (2,112 bytes) <-> RAM 0xd000
 - SRAM 0x19ab-0x1aaa (256 bytes) <-> RAM 0xd840
 
-**Checksum:** Each file has a 16-bit byte sum over its 0xA80 bytes (including the status byte), stored little-endian at 0x1021+2*file, written at 4000:c1a4 and checked at 4000:c114/c0e4. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the five save files carries a 16-bit checksum: the plain sum of all 0xA80 bytes of the file (status byte included), stored little-endian at 0x1021 + 2*file (writer 4000:c13a/c1a4, checker 4000:c0c0/c114). If a used file fails the check when CONTINUE is opened, the game restores it from its backup copy at +0x3480 and checks again; if it still fails, the file is marked damaged (status bit 0x10).
 
 Save code (segment:offset): writes `4000:c13a`; reads not found.
 
-**What the save holds:** 34 fields are mapped, including signature, last slot, slot checksums, slot status, year, month, player name, gold, file, backup files.
+**What the save holds:** 69 fields are mapped, including signature, last slot, slot checksums, slot status, scenario, year, month, ckpt year month, player name, gold, cc9e castle income, cca0 unit cost, cca2 castles, cca3 units and more.
 
 **How to save and load:**
 
-- Saving is done from the main menu: on the map press Y1 to open the main menu, choose セーブ (Save), pick one of five files (セーブ1-5) and confirm with うむッ!
-- The menu entry is greyed out during the monthly council; leave the council (もーおしまい) first.
-- Each file shows the chapter, year, month, money and your name. The game keeps a hidden backup copy of every file and repairs a damaged file from it at power-on.
-- To load: at the title screen choose CONTINUE (it only appears when a file exists), pick the file and confirm.
+- On the map, press Y1 for the main menu, choose セーブ (Save), pick one of the
+- five files (セーブ1-5), move to うむッ! and confirm; the game reports
+- セーブが おわりましたぞ!! when done. Each file lists chapter, year, month, gold and lord name.
+- At the title screen, CONTINUE appears once a file exists; pick the file and confirm to load it.
+- A hidden backup copy of every file is kept and used to repair a damaged file automatically.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanjuku-hero-aa-sekai-yo-hanjuku-nare/hanjuku-hero-aa-sekai-yo-hanjuku-nare.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!! save map](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare-Save-map)**
 

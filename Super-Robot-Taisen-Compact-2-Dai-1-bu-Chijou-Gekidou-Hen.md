@@ -19,18 +19,20 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** It is a 16-bit sum of little-endian words with the carry dropped, processed in 16-byte strides by code at d000:af68: the battle save covers 404E-5F1D and is stored at 5F22, data slots cover their first 0xED0 bytes, and the whole area 404E-7D7D is stored at both 404C and 7D86. The data-slot sums are known from code only, since those slots have never been seen filled. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each slot is protected by a 16-bit sum of little-endian words (carry dropped): the battle save covers 404E-5F1D with the sum stored at 5F22, and each Data slot covers its first 0ED0h bytes. The whole save area 404E-7D7D is additionally covered by an area checksum stored twice (404C and 7D86), computed by d000:AF68 (slots/area) and c000:27A2 (records/area). A slot counts as used only when its marker equals the 007Bh signature (5F20/6E02/7CE4, checked by d000:AF08) and its checksum matches; at power-on d000:ADFE requires both signatures (404A/7D84) and both area sums to match, otherwise it rewrites every slot to empty (markers FFFF) and recomputes the area sums.
 
-**What the save holds:** 67 fields are mapped, including work memory, signature, area checksum, battle save: money, battle save: total turns, battle save: owner name, battle save: owner birth year, battle save: owner birth month, battle save: owner birth day, battle save: owner sex, battle save: owner blood type, battle save: marker, battle save: checksum, signature copy and more.
+**What the save holds:** 69 fields are mapped, including work memory, signature, area checksum, battle save: money, battle save: cursor row, battle save: cursor column, battle save: total turns, battle save: owner name, battle save: owner birth year, battle save: owner birth month, battle save: owner birth day, battle save: owner sex, battle save: owner blood type, battle save: marker and more.
 
 **How to save and load:**
 
-- During a battle, press A on an empty map square to open the map menu, choose セーブ, then はい. This saves the battle exactly where you are (one battle save; a new save replaces it).
-- To resume, choose コンティニュー on the title menu; it only appears when a battle save exists.
-- The game also has two data slots (Data 1 / Data 2) for saving between maps; they were not tested here.
-- Owner name and birthday shown in the game come from the console's owner profile.
+- During a battle, press A on an empty map square to open the map menu, choose Save, then Yes. This saves the battle exactly where you are (one battle save; a new save replaces it).
+- To resume, choose Continue on the title menu; it only appears when a battle save exists.
+- Between maps the game also offers two data slots (Data 1 / Data 2) on the save menu.
+- Owner name and birthday shown in the game come from the handheld's owner profile.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen save map](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen-Save-map)**
 

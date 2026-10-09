@@ -19,18 +19,20 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** It is a 16-bit sum of the 142 little-endian words at slot+0x10 through slot+0x12B, stored at slot+0x0E, computed at f000:c704 and verified at f000:c812. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each slot is protected by a 16-bit sum (plain wraparound addition) of the 142 little-endian words of the slot body, stored at slot offset 0x0E (link-play slots also add their 26-word extra block). The sum is computed at save time (code f000:c704) and recomputed and compared at load (f000:c812); on mismatch the game shows an error message (screen 0x12) and returns to the slot list instead of loading.
 
-**What the save holds:** 44 fields are mapped, including slots main, magic, checksum, file id, age, family name, daughter name, birth day, personality type, money, missed count, console history order, console history entry, owner info.
+**What the save holds:** 44 fields are mapped, including slots home, magic, checksum, file id, age, family name, daughter name, birth day, birth month blood, hearts, hearts max, personality type, money, missed count and more.
 
 **How to save and load:**
 
-- Between seasons, and once after the family is created, the game asks セーブしますか?: choose はい, then pick one of three slots (1-3). A used slot asks before overwriting.
-- Each slot shows the family name, the daughter's name and her age.
-- To load: at the mode menu choose アットホーム, then CONTINUE; at データをロードしますか? choose ロードする and pick the slot. データを消す on the same menu deletes a slot.
-- Empty slots show ----- and say データがありません. A slot whose data does not add up is not loaded (an error message is shown instead).
+- Between quiz rounds, and once right after the family is created, the game asks whether to save: answer yes, then pick one of three slots. A used slot asks for confirmation before it is overwritten.
+- Each used slot shows the family name, the daughter's name and her age; empty slots show dashes.
+- To load, choose the home game mode, then CONTINUE; answer that you want to load and pick the slot. The same menu can delete a slot (it asks first).
+- A slot whose data does not add up is refused with an error message instead of loading.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kosodate-quiz-dokodemo-my-angel/kosodate-quiz-dokodemo-my-angel.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kosodate Quiz: Dokodemo My Angel save map](Kosodate-Quiz-Dokodemo-My-Angel-Save-map)**
 

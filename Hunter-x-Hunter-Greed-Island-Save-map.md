@@ -4,23 +4,25 @@ Part of [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island#save-data)
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (71 fields, 14 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (71 fields, 17 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
-| cartridge SRAM 256Kbit | 0x0000 | 0x10 | unused head | not touched by the game (zero in every state) | - | likely |
+| cartridge SRAM 256Kbit | 0x0000 | 0x10 | unused head | not touched by the game (zero in every state) | - | confirmed |
 | cartridge SRAM 256Kbit | 0x0010 | 0x53D0 | work area (not save data) | scratch memory: cleared to zero at every power-on that finds a valid signature; filled with the word 1000 when the cartridge is first formatted; never read back as save data | - | confirmed |
 | cartridge SRAM 256Kbit | 0x53E0 | 1 | last-saved byte | bits 0-1 = number of the FILE (1-3) saved last; bit 7 = the AUTO file has been saved; bits 2-6 kept as they were. Copied to RAM at power-on | bitflags | confirmed |
 | cartridge SRAM 256Kbit | 0x53E1 | 1 | new-game flag byte | OR-ed into the first event-flag byte when a new game starts; nothing writes it except the format fill (so a formatted cartridge holds 0x10 here and every new game starts with event flag 4 set) | bitflags | likely |
 | cartridge SRAM 256Kbit | 0x53E2 | 0x364 | slot 0 main copy (AUTO) | save file AUTO: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | likely |
 | cartridge SRAM 256Kbit | 0x5746 | 0x364 | slot 1 main copy (FILE 01) | save file FILE 01: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | confirmed |
-| cartridge SRAM 256Kbit | 0x5AAA | 0x364 | slot 2 main copy (FILE 02) | save file FILE 02: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | likely |
+| cartridge SRAM 256Kbit | 0x5AAA | 0x364 | slot 2 main copy (FILE 02) | save file FILE 02: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | confirmed |
 | cartridge SRAM 256Kbit | 0x5E0E | 0x364 | slot 3 main copy (FILE 03) | save file FILE 03: an exact copy of game RAM 0500-0863 (0x362 bytes of game state + 2-byte checksum); layout below, offsets relative to the slot start | block | likely |
 | cartridge SRAM 256Kbit | 0x6172 | 0x364 | slot 0 backup copy (AUTO) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | likely |
 | cartridge SRAM 256Kbit | 0x64D6 | 0x364 | slot 1 backup copy (FILE 01) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | confirmed |
-| cartridge SRAM 256Kbit | 0x683A | 0x364 | slot 2 backup copy (FILE 02) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | likely |
+| cartridge SRAM 256Kbit | 0x683A | 0x364 | slot 2 backup copy (FILE 02) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | confirmed |
 | cartridge SRAM 256Kbit | 0x6B9E | 0x364 | slot 3 backup copy (FILE 03) | second copy of the same file, written right after the main copy; used at power-on to repair a damaged main copy | block | likely |
 | cartridge SRAM 256Kbit | 0x6F02 | 0xDE | unused tail | between the last backup copy and the signature; fill pattern only | - | likely |
 | cartridge SRAM 256Kbit | 0x6FE0 | 0x10 | signature | "text ""HUNTERxHUNTER IV""; if it does not match the game formats the cartridge (all save files lost)" | ascii | confirmed |
@@ -43,7 +45,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x016 | 52 | flags | event flags | bitflags | likely |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x04A | 4 | money | money, 32-bit, in units of 10,000 Jenny (load screen shows 100万J for 100), capped at 999,999 | u32le | confirmed |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x04E | 1 | char0 level | character record 0, LV, 1-99 | u8 | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x04F | 1 | char0 r01 | character record 0, copied by d000:1d44 from the template | u8 | guessed |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x04F | 1 | char0 r01 | character record 0, card-binder index for this character (chars 0-3 use binders 0-3, chars 4-12 use binder 4 in the verified save) | u8 | likely |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x050 | 1 | char0 r02 | character record 0, template byte | u8 | guessed |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x051 | 1 | char0 r03 | character record 0, template byte | u8 | guessed |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x052 | 1 | char0 growth | character record 0, experience curve id: c000:7208 passes +04 with the level to d000:1fa8 | u8 | likely |
@@ -60,18 +62,18 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x068 | 2 | char0 exp | character record 0, experience | u16le | likely |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x06A | 1 | char0 face | character record 0, portrait/sprite id passed to d000:161c by the status screen | u8 | likely |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x06B | 1 | char0 title | character record 0, index into the text table 7000:a600 shown on the status screen | u8 | confirmed |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x06C | 0x1E | character record 1 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x08A | 0x1E | character record 2 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0A8 | 0x1E | character record 3 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0C6 | 0x1E | character record 4 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0E4 | 0x1E | character record 5 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x102 | 0x1E | character record 6 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x120 | 0x1E | character record 7 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x13E | 0x1E | character record 8 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x15C | 0x1E | character record 9 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x17A | 0x1E | character record 10 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x198 | 0x1E | character record 11 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
-| cartridge SRAM 256Kbit (offset within each slot copy) | +0x1B6 | 0x1E | character record 12 | same 30-byte layout as character record 0 (level, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x06C | 0x1E | character record 1 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x08A | 0x1E | character record 2 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0A8 | 0x1E | character record 3 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0C6 | 0x1E | character record 4 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x0E4 | 0x1E | character record 5 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x102 | 0x1E | character record 6 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x120 | 0x1E | character record 7 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x13E | 0x1E | character record 8 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x15C | 0x1E | character record 9 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x17A | 0x1E | character record 10 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x198 | 0x1E | character record 11 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
+| cartridge SRAM 256Kbit (offset within each slot copy) | +0x1B6 | 0x1E | character record 12 | same 30-byte layout as character record 0 (level, binder index, HP/AP and max, Power/Speed/Skill/Luck, experience, portrait, title) | record | likely |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x1D4 | 13 | binder0 designated | designated pocket, one bit per card 000-100 | bitflags | likely |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x1E1 | 45 | binder0 free | free pocket: 45 card ids | u8 card ids x45 | likely |
 | cartridge SRAM 256Kbit (offset within each slot copy) | +0x20E | 0x3A | card binder 1 | same layout as binder 0: 13-byte designated-pocket bitmap + 45 free-pocket card ids | record | likely |
@@ -350,7 +352,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x0830-0861 | 50 | locationState | 50-byte table taken as a DS pointer by c000:12ce and c000:1790 (location handlers); per-location state | 14 |
 | 0x0862-0863 | 2 | saveChecksum | sum16 of 0500-0861 computed by the save writer d000:20c2-20d2 and stored at [SI]=0862 before the 0x364-byte copy; checked by f000:41f3 and d000:1fdc (saveformat 2026-10-09: recomputed over test save: 3B6D) | d000:2086 |
 
-## Game code that changes saved values (144)
+## Game code that changes saved values (150)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -498,3 +500,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | e000:38b0 | auto_save | fileCursor |
 | e000:372d | menu_load_screen | fileCursor, 0500 block |
 | e000:4041 | save_slot_is_valid | - |
+| d000:2168 | save_erase_slot | SRAM slot main+backup (zeroed), slotStatus |
+| d000:21c6 | save_erase_all | SRAM slots 0-3, SRAM 53E0 |
+| d000:1fa8 | exp_for_level | (exp value returned) |
+| d000:1f48 | hp_for_level | char hp/hpMax |
+| d000:1f7c | ap_for_level | char ap/apMax |
+| d000:1f44 | stat_for_level | char power/speed/skill/luck |

@@ -22,3 +22,9 @@ Part of [Chaos Gear: Michibikareshi Mono](Chaos-Gear-Michibikareshi-Mono); all g
 <tr><td><a href="images/chaos-gear-michibikareshi-mono/title-menus/f004014.png"><img src="images/chaos-gear-michibikareshi-mono/title-menus/f004014.png" width="224" alt="Frame 4,014 after pressing START, A, A, A, START, A, B, B, X3, A, B, X3, A, START, START, A, START"></a><br><sub>Frame 4,014 after pressing START, A, A, A, START, A, B, B, X3, A, B, X3, A, START, START, A, START</sub></td><td><a href="images/chaos-gear-michibikareshi-mono/title-menus/f004694.png"><img src="images/chaos-gear-michibikareshi-mono/title-menus/f004694.png" width="224" alt="Frame 4,694 after pressing START, A, A, A, START, A, B, B, X3, A, B, X3, A, START, START, A, START, A, START"></a><br><sub>Frame 4,694 after pressing START, A, A, A, START, A, B, B, X3, A, B, X3, A, START, START, A, START, A, START</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/chaos-gear-michibikareshi-mono/debug/r5c-consumer-watch-02-snap3000.png"><img src="images/chaos-gear-michibikareshi-mono/debug/r5c-consumer-watch-02-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

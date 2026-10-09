@@ -6,15 +6,15 @@
 
 **Kurupara** (Japanese: くるパラ) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed and published by Tom Create. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9942d1b7d1c00126b9891e560e6a3e264f8fdc2e`).
 
-**What's documented here:** hidden save reset that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** hidden save reset that work on the unmodified game; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/kurupara/opening/f000140.png"><img src="images/kurupara/opening/f000140.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000592.png"><img src="images/kurupara/opening/f000592.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/title-menus/f000738.png"><img src="images/kurupara/title-menus/f000738.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000910.png"><img src="images/kurupara/opening/f000910.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f003280.png"><img src="images/kurupara/opening/f003280.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f005268.png"><img src="images/kurupara/opening/f005268.png" width="144" alt="Kurupara screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Kurupara-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Kurupara-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -41,6 +41,24 @@ A hidden button combination at power-on that erases the game's save data on the 
 <table>
 <tr><td valign="top"><a href="images/kurupara/debug/kuru-after-clear.png"><img src="images/kurupara/debug/kuru-after-clear.png" width="144" alt="The normal title after holding Y1+X3 at power-on; the erase itself shows nothing"></a><br><sub>The normal title after holding Y1+X3 at power-on; the erase itself shows nothing</sub></td></tr>
 </table>
+
+## Save data
+
+The cartridge header declares EEPROM on the cartridge (2 KB).
+
+**What the save holds:** 18 fields are mapped, including magic, progress, rank name.
+
+**How to save and load:**
+
+- Kurupara! saves automatically to the cartridge. Solving a problem in the
+- problem collection instantly records your current problem number, so
+- Continue resumes where you left off. Rank-exam results (rank, name and
+- scores) and option settings are saved when they change. If the save data
+- is ever invalid, the game silently starts over with fresh defaults.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Detailed map of the saved fields traced so far: [Kurupara save map](Kurupara-Save-map)**
 
 ## Controls
 

@@ -23,19 +23,24 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x7000-0x735f (864 bytes) <-> RAM 0x10b52
 
-**Checksum:** A CRC-16/KERMIT checksum (polynomial 0x1021 reflected, initial value 0, table routine at d000:051e) is computed over bytes 7001-735d (the length, data, and end marker) and stored low byte first at 735e-735f. Verified by recomputing it over real saves made by playing.
+**Checksum:** The save is one block at SRAM 7000-735F: byte 02, length 0x035A, 858 data bytes, byte 03, then a 2-byte CRC. The CRC is CRC-16/KERMIT (reflected polynomial 0x1021, start value 0) computed over the length, data and end marker (7001-735D) and stored low byte first at 735E; the game computes it with a 256-entry table routine (d000:051E, step d000:054A, tables at d000:055E and d000:065E), whose internal value is the byte-swapped standard value, written high byte first, which is the same two bytes on disk. The loader (d000:6854) rejects the save with error 1 (bad 02), 2 (bad 03) or 3 (bad CRC); on any error the game starts over as a new game with the opening (d000:26A8), leaving work flag 0EAE at 0.
 
-**What the save holds:** 50 fields are mapped, including work memory, start marker, data length, clock ticks, clock seconds, clock minutes, clock hours, hours played, creature record +1c birth hour, creature record +1d birth minute, end marker, checksum, hourly backup copy.
+**What the save holds:** 52 fields are mapped, including work memory, start marker, data length, clock ticks, clock seconds, clock minutes, clock hours, hours played, flags 80-81 plus constant, record +1C birth hour, record +1D birth minute, end marker, checksum, hourly backup copy.
 
 **How to save and load:**
 
-- The game saves your pet on its own while you play on the pet screen, and once more every in-game hour.
-- To save and stop, open the system menu and pick SAVE & EXIT; the game returns to the title screen.
-- To load, press START at the title screen (then A): a saved game skips the opening and goes straight back to the pet screen with the saved clock time.
-- A new game (no save) shows the opening and starts the clock at 12:00.
-- The save is one block with a check value; if it is damaged the game starts over as a new game.
+- The game saves your pet on its own while you play on the pet screen, and writes
+- an extra copy once every in-game hour.
+- To save and stop, open the system menu and pick SAVE & EXIT; the game returns
+- to the title screen.
+- To load, press START at the title screen (then A): a saved game skips the
+- opening and goes straight back to the pet screen with the saved clock time.
+- A new game (no save, or a damaged save) shows the opening and starts the
+- clock at 12:00.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digital Monster Ver. WonderSwan save map](Digital-Monster-Ver-WonderSwan-Save-map)**
 

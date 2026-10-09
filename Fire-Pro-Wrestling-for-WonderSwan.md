@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/fire-pro-wrestling-for-wonderswan/title-menus/f000232.png"><img src="images/fire-pro-wrestling-for-wonderswan/title-menus/f000232.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot"></a> <a href="images/fire-pro-wrestling-for-wonderswan/opening/f000470.png"><img src="images/fire-pro-wrestling-for-wonderswan/opening/f000470.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot"></a> <a href="images/fire-pro-wrestling-for-wonderswan/opening/f000530.png"><img src="images/fire-pro-wrestling-for-wonderswan/opening/f000530.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot"></a> <a href="images/fire-pro-wrestling-for-wonderswan/opening/f000868.png"><img src="images/fire-pro-wrestling-for-wonderswan/opening/f000868.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot"></a> <a href="images/fire-pro-wrestling-for-wonderswan/opening/f001140.png"><img src="images/fire-pro-wrestling-for-wonderswan/opening/f001140.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot"></a> <a href="images/fire-pro-wrestling-for-wonderswan/title-menus/f000290.png"><img src="images/fire-pro-wrestling-for-wonderswan/title-menus/f000290.png" width="224" alt="Fire Pro Wrestling for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Fire-Pro-Wrestling-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Fire-Pro-Wrestling-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

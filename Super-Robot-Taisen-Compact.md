@@ -23,20 +23,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x3ccd-0x3cd0 (4 bytes) <-> RAM 0x0244
 
-**Checksum:** It is a 16-bit sum of little-endian words in 16-byte blocks, computed at d000:a0ce, with the loop skipping the tail of each range. The global sum covers 0x3CCD-0x7FDC and is stored at 0x3CCB with a copy at 0x7FE9; slot 0's sum covers 0x3CCD-0x595C and is stored at 0x5969; and slots 1-3 each sum their first 0xCC0 bytes. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each slot and the whole save area are protected by a plain 16-bit sum of little-endian words (d000:A0CE), computed over whole 16-byte blocks so the last 10 bytes of slot 0 (0x595D-0x5966), the last 16 bytes of each other slot's data, and the 10 bytes before the global copy (0x7FDD-0x7FE6) are not covered. Slot 0 sums 0x3CCD-0x595C into 0x5969, slots 1-3 sum their 0xCC0 covered bytes into 0x663D/0x7311/0x7FE5, and the global sum over 0x3CCD-0x7FDC (which includes the slot checksums) is stored twice at 0x3CCB and 0x7FE9. At power-on (d000:9F96) both format marks (0x3CC9/0x7FE7) must equal 0x7B and both global copies must equal the recomputed sum, else the area is formatted and every save is lost; before loading, the slot mark must equal the format mark and the slot checksum must recompute (d000:A06E), else the title screen withholds コンティニュー/ロード.
 
 Save code (segment:offset): writes `d000:9658`, `d000:98a8`; reads `d000:9b0c`, `d000:9d6c`.
 
-**What the save holds:** 39 fields are mapped, including live work area, format mark, global checksum, owner birth year, owner birth month, owner birth day, owner sex, owner blood type, map units, valid, checksum, data, format mark copy, global checksum copy and more.
+**What the save holds:** 75 fields are mapped, including live work area, format mark, global checksum, cursor y, cursor x, owner birth year, owner birth month, owner birth day, owner sex, owner blood type, map units, map units[] side acted, map units[] robot index, map units[] nosave and more.
 
 **How to save and load:**
 
-- During a battle map, open the map menu and choose セーブ, then はい: this keeps one mid-battle save.
+- During a battle map, open the map menu on an empty tile and choose セーブ, then はい: this keeps one mid-battle save.
 - On the title screen, コンティニュー resumes that mid-battle save on the map where you saved it.
 - The game also keeps three save files for between maps; ロード on the title screen loads one of them. スタート begins a new game.
 - If the save area is found damaged at power-on, the game wipes all saves.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact/super-robot-taisen-compact.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Super Robot Taisen Compact save map](Super-Robot-Taisen-Compact-Save-map)**
 

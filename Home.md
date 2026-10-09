@@ -10,7 +10,7 @@ The extension adds a cartridge loader, the V30MZ CPU language, analyzers, an emu
 
 Browse 204 cartridge versions of licensed WonderSwan games: hidden debug menus and how to open them, passwords and cheat codes with their effects, save formats, and screenshots. Each game has its English and Japanese titles, with technical notes for emulator developers and ROM hackers. Debug patches are small IPS files you apply to your own copy of the game. [About this wiki](About) explains the evidence and test labels, and the [Glossary](Glossary) explains the terms.
 
-**Browse by topic:** [Games by Japanese title](Japanese-Index) · [Debug menus](Debug-Menus) (58 versions) · [Passwords](Passwords) (18 versions) · [Save data](Save-Data) (136 versions) · [Emulation](Emulation) · [Screenshots](Screenshots) · [How to apply a patch](How-to-apply-a-patch)
+**Browse by topic:** [Games by Japanese title](Japanese-Index) · [Debug menus](Debug-Menus) (58 versions) · [Passwords](Passwords) (18 versions) · [Save data](Save-Data) (141 versions) · [Emulation](Emulation) · [Screenshots](Screenshots) · [How to apply a patch](How-to-apply-a-patch)
 
 ## All games
 
@@ -123,7 +123,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Hanafuda Shiyouyo](Hanafuda-Shiyouyo) | 花札しようよ | mono | 2000 | **Save map** |
 | [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare) | 半熟英雄 ああ、世界よ半熟なれ…!! | Color | 2002 | **Save map** |
 | [Harobots](Harobots) | Harobots 〜ハロボッツ〜 | mono | 1999 | **Save map** |
-| [Hataraku Chocobo](Hataraku-Chocobo) | はたらくチョコボ | Color | 2000 | screenshots, notes |
+| [Hataraku Chocobo](Hataraku-Chocobo) | はたらくチョコボ | Color | 2000 | **Save map** |
 | [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island) | HUNTER×HUNTER G・I | Color | 2003 | **Debug patch** · **Hidden features** · **Passwords** · **Save map** |
 | [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono) | HUNTER×HUNTER 〜意志を継ぐ者〜 | mono | 2000 | **Debug patch** · **Hidden features** · **Passwords** · **Save map** |
 | [Hunter × Hunter: Michibikareshi Mono](Hunter-x-Hunter-Michibikareshi-Mono) | HUNTER×HUNTER 〜導かれし者〜 | Color | 2001 | **Debug patch** · **Passwords** · **Save map** |
@@ -159,8 +159,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match) | キン肉マンII世 ドリームタッグマッチ | Color | 2002 | **Save map** |
 | [Kiss yori...: Seaside Serenade](Kiss-yori-Seaside-Serenade) | KISSより… 〜Seaside Serenade〜 | mono | 1999 | **Save map** |
 | [Kosodate Quiz: Dokodemo My Angel](Kosodate-Quiz-Dokodemo-My-Angel) | 子育てクイズ どこでもマイエンジェル | mono | 1999 | **Save map** |
-| [Kurupara](Kurupara) | くるパラ | Color | 2001 | **Hidden features** |
-| [Kyousouba Ikusei Simulation: Keiba](Kyousouba-Ikusei-Simulation-Keiba) | 競走馬育成シミュレーション KEIBA | mono | 1999 | **Passwords** |
+| [Kurupara](Kurupara) | くるパラ | Color | 2001 | **Hidden features** · **Save map** |
+| [Kyousouba Ikusei Simulation: Keiba](Kyousouba-Ikusei-Simulation-Keiba) | 競走馬育成シミュレーション KEIBA | mono | 1999 | **Passwords** · **Save map** |
 
 ### L
 
@@ -226,7 +226,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Pocket Fighter](Pocket-Fighter) | ポケットファイター | mono | 2000 | **Debug patch** · **Passwords** · **Online** |
 | [Pocket no Naka no Doraemon](Pocket-no-Naka-no-Doraemon) | ポケットの中のDoraemon | Color | 2001 | **Save map** · **Online** |
 | [Pro Mahjong Kiwame for WonderSwan](Pro-Mahjong-Kiwame-for-WonderSwan) | プロ麻雀 極 for ワンダースワン | mono | 1999 | **Save map** |
-| [Puyo Puyo Tsuu](Puyo-Puyo-Tsuu) | ぷよぷよ通 | mono | 1999 | **Debug patch** |
+| [Puyo Puyo Tsuu](Puyo-Puyo-Tsuu) | ぷよぷよ通 | mono | 1999 | **Debug patch** · **Hidden features** |
 | [Puzzle Bobble](Puzzle-Bobble) | パズルボブル | mono | 1999 | **Debug patch** |
 
 ### R
@@ -237,7 +237,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Raku Jongg](Raku-Jongg) | 落雀 | Color | 2001 | **Online** |
 | [Rhyme Rider Kerorican](Rhyme-Rider-Kerorican) | ライムライダー・ケロリカン | Color | 2000 | screenshots, notes |
 | [Ring Infinity](Ring-Infinity) | リング∞ | mono | 2000 | **Save map** · **Online** |
-| [Riviera: The Promised Land](Riviera-The-Promised-Land) | Riviera 〜約束の地リヴィエラ〜 | Color | 2002 | screenshots, notes |
+| [Riviera: The Promised Land](Riviera-The-Promised-Land) | Riviera 〜約束の地リヴィエラ〜 | Color | 2002 | **Save map** |
 | [Robot Works](Robot-Works) | ロボットワークス | mono | 2000 (uncertain) | **Passwords** · **Save map** |
 | [Rockman & Forte: Mirai kara no Chousensha](Rockman-and-Forte-Mirai-kara-no-Chousensha) | ロックマン&フォルテ 未来からの挑戦者 | mono | 1999 (uncertain) | screenshots, notes |
 | [Rockman EXE N1 Battle](Rockman-EXE-N1-Battle) | ロックマンエグゼ N1バトル | Color | 2003 | **Save map** |
@@ -270,7 +270,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Side Pocket for WonderSwan](Side-Pocket-for-WonderSwan) | サイドポケット for ワンダースワン | mono | 1999 | **Debug patch** |
 | [Slither Link](Slither-Link) | スリザーリンク | mono | 2000 | screenshots, notes |
 | [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World) | サッカーやろう! 〜Challenge The World〜 | mono | 1999 | screenshots, notes |
-| [Sorobang](Sorobang) | そろばんぐ | Color | 2000 | screenshots, notes |
+| [Sorobang](Sorobang) | そろばんぐ | Color | 2000 | **Save map** |
 | [Sotsugyou for WonderSwan](Sotsugyou-for-WonderSwan) | 卒業 〜Graduation〜 for ワンダースワン | mono | 1999 | **Save map** |
 | [Space Invaders](Space-Invaders) | スペースインベーダー | mono | 1999 | **Hidden features** |
 | [Star Hearts: Hoshi to Daichi no Shisha](Star-Hearts-Hoshi-to-Daichi-no-Shisha) | スターハーツ 〜星と大地の使者〜 | Color | 2001 | **Passwords** · **Online** |

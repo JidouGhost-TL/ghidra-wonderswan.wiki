@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mobile-suit-gundam-msvs/opening/f000064.png"><img src="images/mobile-suit-gundam-msvs/opening/f000064.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000758.png"><img src="images/mobile-suit-gundam-msvs/opening/f000758.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000904.png"><img src="images/mobile-suit-gundam-msvs/opening/f000904.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001048.png"><img src="images/mobile-suit-gundam-msvs/opening/f001048.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001192.png"><img src="images/mobile-suit-gundam-msvs/opening/f001192.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001626.png"><img src="images/mobile-suit-gundam-msvs/opening/f001626.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Mobile-Suit-Gundam-MSVS-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Mobile-Suit-Gundam-MSVS-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -110,6 +110,12 @@ A SOUND TEST screen with a BGM (music) number and an SE (sound effect) number. I
 <tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png" width="144" alt="Unmodified game: SOUND TEST opened from the option menu"></a><br><sub>Unmodified game: SOUND TEST opened from the option menu</sub></td></tr>
 </table>
 
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Stage select** (left in the code; no way in without a patch)
+
 ## Save data
 
 
@@ -117,18 +123,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x7000-0x72f9 (762 bytes) <-> RAM 0x1000
 
-**Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x8408, initial value 0, no final xor) computed over 0x7001-0x72F7 (a length word, the 756-byte image and a 0x03 end marker), stored little-endian at 0x72F8, via code at d000:0543; copy B uses the same scheme. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the two save copies (at 0x7000 and 0x7800) ends with a CRC-16/KERMIT checksum (reflected polynomial 0x8408, start value 0) computed over the length, image and end marker (0x2F7 bytes) and stored low byte first. If a copy's start marker, end marker or checksum is wrong the game tries the other copy, and if both fail it starts fresh (code: writer f000:d20d, checker f000:d3bf, CRC d000:0543, boot d000:d3b7).
 
-**What the save holds:** 47 fields are mapped, including work memory, slotA start mark, slotA length, save image, money, pilots, pilot1 registered, pilot1 name, pilot1 portrait, pilot1 age, pilot1 career, pilot1 rank, pilot1 mission ability, pilot1 personality and more.
+**What the save holds:** 68 fields are mapped, including work memory, slotA start mark, slotA length, save image, ms deck1 type, ms deck1 specs a, ms deck1 specs b, ms deck1 part count, ms deck1 parts, ms deck2 type, ms deck2 specs a, ms deck2 specs b, ms deck2 part count, ms deck2 parts and more.
 
 **How to save and load:**
 
-- The game saves by itself; there is no save menu. It writes after you register a pilot in the Standby Room (スタンバイルーム → トウロク → name, portrait, age, career → YES) and after other events such as shopping and battles.
+- The game saves by itself; there is no save menu. It writes after you register a pilot in the Standby Room (register menu, then name, portrait, age, career and YES) and after other events such as shopping and battles.
 - Two identical copies are kept; if one is damaged the game uses the other.
-- To load: just switch on. With a registered pilot the title menu has COMモード and VSモード enabled and Status works in the Standby Room.
+- To load: just switch on. With a registered pilot the title menu has its battle modes enabled and Status works in the Standby Room.
 - Up to three pilots can be registered.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-suit-gundam-msvs/mobile-suit-gundam-msvs.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Mobile Suit Gundam MSVS save map](Mobile-Suit-Gundam-MSVS-Save-map)**
 

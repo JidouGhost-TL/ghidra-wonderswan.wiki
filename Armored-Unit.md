@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/armored-unit/opening/f000046.png"><img src="images/armored-unit/opening/f000046.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000256.png"><img src="images/armored-unit/title-menus/f000256.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000436.png"><img src="images/armored-unit/title-menus/f000436.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000944.png"><img src="images/armored-unit/title-menus/f000944.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001138.png"><img src="images/armored-unit/title-menus/f001138.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001212.png"><img src="images/armored-unit/title-menus/f001212.png" width="224" alt="Armored Unit screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Armored-Unit-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Armored-Unit-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -112,19 +112,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x1e00-0x1f5d (350 bytes) <-> RAM 0x11e00
 
-**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template.
+**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at save offset 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template and shows a "save data initialized" message. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 72 fields are mapped, including work memory, signature, signature version, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP, file ENG, file TP and more.
+**What the save holds:** 72 fields are mapped, including work memory, signature, signature version, BGM on, sound effects on, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP and more.
 
 **How to save and load:**
 
 - The game saves by itself to the cartridge memory; there is no save menu.
 - Story mode: on the unit screen pick a unit and NEW GAME; this makes a save file (up to 8, SAVE FILE1-8), one per unit type.
-- After every stage the file keeps your best mark for that stage and the points (TP) earned; beating stages also opens new unit types.
+- After every story stage the file keeps your best mark for that stage (1-4) and the points (TP) earned; beating stages 4, 8, 12, 16 and the ending also opens new unit types.
 - To continue, start the game, choose story mode and pick the unit; the unit screen shows its SAVE FILE number and stage.
-- Music and sound effect settings are kept too.
+- BGM and sound-effect settings are kept too. Trial and duel results are never saved.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/armored-unit/armored-unit.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Armored Unit save map](Armored-Unit-Save-map)**
 

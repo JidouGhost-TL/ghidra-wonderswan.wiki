@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000108.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000108.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot"></a> <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000258.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000258.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot"></a> <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000416.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000416.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot"></a> <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000518.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000518.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot"></a> <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000678.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000678.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot"></a> <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000760.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/opening/f000760.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 76 pictures: [screenshot gallery](Hunter-x-Hunter-Ishi-o-Tsugu-Mono-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 82 pictures: [screenshot gallery](Hunter-x-Hunter-Ishi-o-Tsugu-Mono-Screenshots).
 
 ## Hidden features and debug menus
 

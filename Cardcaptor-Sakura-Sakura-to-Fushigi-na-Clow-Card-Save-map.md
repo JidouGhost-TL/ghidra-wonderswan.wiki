@@ -4,52 +4,54 @@ Part of [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sa
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (38 fields, 25 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (38 fields, 30 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
-| SRAM | 0000 | 7000 | working memory | The game keeps its live working state in the cartridge SRAM (including the current-game block at 0ADC-0B41 and the options block at 0B4A-0B5D listed below). This area is not loaded as a save; continuing a game reloads it from a diary record. | mixed | confirmed |
-| SRAM | 7000 | 1 | diary 1 record tag | Record start marker: 02 when the slot holds a diary, 00 when empty. Diary 2 and diary 3 use the same layout at 7070 and 70E0 (slot stride 0x70). | u8 | confirmed |
+| SRAM | 0000 | 7000 | working memory | The game keeps its live working state in the cartridge SRAM, including the current-game block at 0ADC-0B41 and the options block at 0B4A-0B5D detailed below. This area is not loaded as a save; continuing reloads it from a diary record. | mixed | confirmed |
+| SRAM | 7000 | 1 | diary 1 record tag | Record start marker: 02 when the slot holds a diary, 00 when empty. Diaries 2 and 3 use the same layout at 7070 and 70E0 (slot stride 0x70). | u8 | confirmed |
 | SRAM | 7001 | 2 | diary 1 payload length | Length of the stored game state, always 0x0066 (102 bytes). | u16le | confirmed |
 | SRAM | 7003 | 2E | story event flags | Bit flags for story and calendar events that have happened (first bit set at new game; more bits appear as the story advances). Payload offset 00-2D. | bitflags | likely |
-| SRAM | 7031 | 2 | money | Pocket money. Starts at 1000; shop purchases subtract the price. | u16le | confirmed |
+| SRAM | 7031 | 2 | money | Pocket money. Starts at 1000; shop purchases subtract the price (refused when short); allowance events add 700 up to 3000. | u16le | confirmed |
 | SRAM | 7033 | 2 | derived value A | Battle value computed from the first two ability stats: (stat1 + stat2) x 2 - stat5/10, at least 4. | u16le | confirmed |
 | SRAM | 7035 | 2 | derived value B | Battle value computed from the third and fourth ability stats: (stat3 + stat4) x 2 - stat5/10, at least 4. | u16le | confirmed |
-| SRAM | 7037 | 4 | unknown | Always zero in every observed state; no meaning found. | - | guessed |
-| SRAM | 703B | 10 | character affinity table | 16 per-character counters (the game asks to raise the affinity of Tomoyo, Syaoran, Yukito and others); first entry starts at 20, the rest at 1; event script commands compare, raise and lower them, capped at 20. | u8 x16 | likely |
-| SRAM | 704B | 2 | bought items | Bit flags for shop items already bought (bit set after paying). Starts as 0x2001. | bitflags | likely |
-| SRAM | 704D | D | captured cards | Two bits per Clow Card for 52 cards (card n in byte n/4, bits 2*(n%4)); low bit set means the card is held (01 and 02 bits are set together in play). Payload offset 4A-56. | 2-bit fields | confirmed |
-| SRAM | 705A | 2 | unknown | Never non-zero in observed states (sits after the card table). | - | guessed |
-| SRAM | 705C | 4 | ability stats 1-4 | Four of Sakura's ability values (new game 5, 6, 5, 7); they rise through the week and are compared by story events. | u8 x4 | likely |
-| SRAM | 7060 | 1 | stat 5 | Fifth value (starts 0, grows over time); every 10 points lower both derived values by 1. | u8 | likely |
-| SRAM | 7061 | 1 | unknown | Zero in all observed states. | - | guessed |
-| SRAM | 7062 | 1 | month | Calendar month (4 = April). | u8 | confirmed |
-| SRAM | 7063 | 1 | day | Day of the month (0x12 = 18 in the verified save). | u8 | confirmed |
+| SRAM | 7037 | 4 | unknown | Always zero in every observed state; no meaning found. | - | unknown |
+| SRAM | 703B | 10 | character affinity table | 16 per-character counters (the game raises the affinity of Tomoyo, Syaoran, Yukito and others); first entry starts at 20, the rest at 1; story events compare, raise and lower them, capped at 20. | u8 x16 | likely |
+| SRAM | 704B | 2 | bought items | Bit flags for shop items already bought: item id maps to byte (id+1)/8, bit (id+1)%8; bit set after paying, some bits cleared when items are used up. Starts as 0x2001. | bitflags | confirmed |
+| SRAM | 704D | D | captured cards | Two bits per Clow Card for 52 cards (card n in byte n/4, bits 2*(n%4)); low bit set means the card is held. Payload offset 4A-56. | 2-bit fields | confirmed |
+| SRAM | 705A | 2 | unknown | Never non-zero in observed states (sits after the card table). | - | unknown |
+| SRAM | 705C | 4 | ability stats 1-4 | Four of Sakura's ability values (new game 5, 6, 5, 7); they change through daily activities and story events and feed the derived battle values; shown on the status screen. Stat names not decoded. | u8 x4 | confirmed |
+| SRAM | 7060 | 1 | stat 5 | Fifth value (starts 0, grows over time, capped at 199); every 10 points lower both derived values by 1; shown divided by 10 on the status screen. | u8 | confirmed |
+| SRAM | 7061 | 1 | unknown | Zero in all observed states. | - | unknown |
+| SRAM | 7062 | 1 | month | Calendar month (4 = April); wraps from 12 to 1. | u8 | confirmed |
+| SRAM | 7063 | 1 | day | Day of the month (0x12 = 18 in the verified save); the story can skip days. | u8 | confirmed |
 | SRAM | 7064 | 1 | weekday | Day of the week, 0 = Sunday ... 6 = Saturday. | u8 | confirmed |
-| SRAM | 7065 | 1 | unknown | Set to 0 at new game; never changed in play. | u8 | guessed |
-| SRAM | 7066 | 1 | week counter | Number of weeks passed; goes up on each Sunday (or on special calendar days). | u8 | confirmed |
-| SRAM | 7067 | 2 | two chosen menu items | Two selections made on the daily menu grid (value = row x 3 + column, FF = none). | u8 x2 | guessed |
+| SRAM | 7065 | 1 | diary-menu flag | Always 0 in observed play; read by the diary screen, where a nonzero value takes an alternate branch. | u8 | guessed |
+| SRAM | 7066 | 1 | week counter | Number of weeks passed; goes up on each Sunday and on special calendar days. | u8 | confirmed |
+| SRAM | 7067 | 2 | two daily activity picks | Two selections made on the daily grid (value = row x 3 + column, FF = none); each indexes a stat-change table applied when the day resolves. | u8 x2 | confirmed |
 | SRAM | 7069 | 1 | diary 1 end tag | End marker, always 03. | u8 | confirmed |
-| SRAM | 706A | 2 | diary 1 checksum | CRC-16/KERMIT (reflected polynomial 0x1021, start 0) over offsets 7001-7069 (length, payload and end tag), stored low byte first. | u16le | confirmed |
+| SRAM | 706A | 2 | diary 1 checksum | CRC-16/KERMIT (reflected poly 0x8408, start 0) over offsets 7001-7069 (length, payload and end tag), stored low byte first. | u16le | confirmed |
 | SRAM | 706C | 4 | unused | Padding to the 0x70-byte slot; never written. | - | confirmed |
 | SRAM | 7070 | 70 | diary 2 record | Same layout as diary 1. | record | confirmed |
 | SRAM | 70E0 | 70 | diary 3 record | Same layout as diary 1. | record | confirmed |
-| SRAM | 7150 | 1 | options record tag | Start marker 02 of the options record (stored as slot 4 of the same record format). | u8 | confirmed |
+| SRAM | 7150 | 1 | options record tag | Start marker 02 of the options record (stored as slot 3 of the same record format). | u8 | confirmed |
 | SRAM | 7151 | 2 | options payload length | Always 0x0014 (20 bytes). | u16le | confirmed |
 | SRAM | 7153 | D | card album | Cards ever held in any saved diary: same 2-bit layout as captured cards; each diary save merges the held cards into it. | 2-bit fields | confirmed |
-| SRAM | 7160 | 1 | unknown | Part of the album area that a hidden title-screen routine clears or fills; no meaning found. | u8 | guessed |
+| SRAM | 7160 | 1 | unknown | Filled together with the album by a hidden title-screen cheat, but always 0 in normal play; no meaning found. | u8 | unknown |
 | SRAM | 7161 | 1 | title menu level | 0 = title menu shows only New Game and Settings; 1 = adds Diary (load) and the cursor starts on it; 2 = also adds a further option. Set to 1 by the first diary save. | u8 | confirmed |
-| SRAM | 7162 | 1 | button layout | Index of the button mapping used by menus. | u8 | likely |
-| SRAM | 7163 | 1 | text option | Option chosen in the Settings menu (default 1); passed to the text window, probably message speed. | u8 | likely |
+| SRAM | 7162 | 1 | button layout | Index of the button mapping used by menus (times 12 into a pad-mask table). | u8 | likely |
+| SRAM | 7163 | 1 | text speed | Message speed 0/1/2 chosen in the Settings menu (default 1); the text window uses value x 4 as the per-character delay. | u8 | confirmed |
 | SRAM | 7164 | 3 | cards per diary | Number of cards held in diary 1, 2 and 3, shown next to each diary in the list. | u8 x3 | confirmed |
 | SRAM | 7167 | 1 | options end tag | Always 03. | u8 | confirmed |
 | SRAM | 7168 | 2 | options checksum | CRC-16/KERMIT over 7151-7167, stored low byte first. | u16le | confirmed |
 | SRAM | 716A | E96 | unused | Not written by the save code; zero. | - | confirmed |
-| Internal EEPROM | 0000 | 80 | owner profile | The console's owner data only; this game does not save to it (unchanged by saving). | - | confirmed |
+| Internal EEPROM | 0000 | 80 | owner profile | The console's owner data only; this game never writes to it. | - | confirmed |
 
-## Saved fields (458)
+## Saved fields (463)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
@@ -493,26 +495,31 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x11fe5-12e41 | 3677 | sram_1fe5 | - | 0 |
 | 0x12fd2-148c1 | 6384 | sram_2fd2 | - | 0 |
 | 0x14a52-16341 | 6384 | sram_4a52 | - | 0 |
-| 0x10adc-10b09 | 46 | story_event_flags | diff along play path; event flag bits | d000:7056,d000:82fd,event script |
-| 0x10b0a-10b0b | 2 | money | code d000:7056 init 1000; e000:002e shop subtract | d000:7056,d000:82fd,e000:002e |
-| 0x10b14-10b23 | 16 | affinity_table | code d000:7056 init; event ops | d000:7056,event script |
-| 0x10b24-10b25 | 2 | bought_item_flags | code e000:002e | d000:7056,e000:944b |
-| 0x10b26-10b32 | 13 | captured_cards | diff test saves; code e000:1f87 count | card capture events,d000:293a |
-| 0x10b35-10b38 | 4 | ability_stats_1_4 | diff test saves | d000:cd65,8000:a4a4,d000:7056,d000:82fd |
-| 0x10b39 | 1 | stat_5 | diff; code formula | d000:cd65,8000:a4a4,e000:2cf1 |
-| 0x10b3b | 1 | calendar_month | diff; code d000:df8d | d000:df8d,d000:7056,d000:82fd |
-| 0x10b3c | 1 | calendar_day | diff; code d000:df8d | d000:df8d,d000:8340,d000:7056 |
-| 0x10b3d | 1 | calendar_weekday | diff; screen a test save | d000:df8d |
-| 0x10b3f | 1 | week_counter | diff; code d000:df8d | d000:df8d,d000:7056 |
-| 0x10b40-10b41 | 2 | chosen_menu_items | code d000:a5c8 | d000:a5c8 |
-| 0x10b4a-10b56 | 13 | card_album | code e000:1f87 OR at save | e000:1f87,d000:293a,d000:7056 |
-| 0x10b58 | 1 | title_menu_level | code 8000:62a7, e000:1f87 | e000:1f87(0->1),d000:293a(2),d000:7056 |
-| 0x10b59 | 1 | button_layout | code button table index | settings menu |
-| 0x10b5a | 1 | text_option | code 8000:62a7 write, text window read | 8000:622d(default),8000:62a7 |
-| 0x17000-1714f | 336 | diary_slots | code d000:8114/81fb; test saves | d000:8114 |
-| 0x17150-17169 | 26 | options_record | code 8000:622d | d000:8114 |
+| 0x10adc-10b09 | 46 | story_event_flags | diff path: 0ADC bit0 new game, 0AF6 bits test saves, 0AF7 test saves, 0AE7 a test save, 0B05 test saves, 0ADD a test save; init d000:7056 | d000:7056(new game),event-script interpreter e000:9c79 |
+| 0x10b0a-10b0b | 2 | money | code d000:7056 init, e000:002e subtract/refuse, e000:944b +700 cap, e000:0e63 display; diff a test save | d000:7056,e000:002e,e000:944b,d000:82fd(orphan) |
+| 0x10b14-10b23 | 16 | affinity_table | code d000:7056 init; event ops per earlier catalog (unverified here); diff: static in play | d000:7056,event-script interpreter |
+| 0x10b24-10b25 | 2 | bought_item_flags | code e000:002e set/test, e000:944b clear, d000:7056 init 0x2001; diff a test save | d000:7056,e000:002e,e000:944b |
+| 0x10b26-10b32 | 13 | captured_cards | code e000:1f87 count/merge, d000:293a sc0x36 grant, d000:7056 cheat; diff 03/0F/3F/FF test saves | card-capture events,d000:293a,d000:7056(cheat) |
+| 0x10b35-10b38 | 4 | ability_stats_1_4 | code d000:7056 init, d000:cd65 +/- via delta table, d000:a5c8 status display + derived inputs; diff test saves | d000:7056,d000:cd65,d000:82fd(orphan) |
+| 0x10b39 | 1 | stat_5 | code d000:a5c8 + d000:cd65 (cap 199); diff test save: 4 test save: 7 | d000:7056,d000:cd65 |
+| 0x10b3b | 1 | calendar_month | code d000:df8d wrap, d000:7056 init 4; diff static 4; list shows | d000:df8d,d000:7056,d000:8340(orphan) |
+| 0x10b3c | 1 | calendar_day | code d000:df8d; diff 3..18 incl story skips test saves; list shows | d000:df8d,d000:7056,d000:8340(orphan) |
+| 0x10b3d | 1 | calendar_weekday | code d000:df8d mod7; diff 0 on 4/4,4/11,4/18; screen 4/18 Sun | d000:df8d,d000:7056,d000:8340(orphan) |
+| 0x10b3f | 1 | week_counter | code d000:df8d; diff 0->1 a test save ->2 a test save ->3 a test save | d000:df8d,d000:7056 |
+| 0x10b40-10b41 | 2 | daily_choices | code d000:a5c8 writes, d000:cd65 applies via stat-delta table; diff 00/03/04/07/FF a test save-a test save | d000:a5c8 |
+| 0x10b4a-10b56 | 13 | card_album | code e000:1f87 OR at save, d000:293a sc0x36, d000:7056 cheat fill; diff a test save FF | e000:1f87,d000:293a,d000:7056 |
+| 0x10b58 | 1 | title_menu_level | code 8000:62a7 count+cursor, e000:1f87 0->1, d000:293a + cheat =2; reviewer a test save vs blank; diff a test save | e000:1f87,d000:293a,d000:7056,boot 8000:622d |
+| 0x10b59 | 1 | button_layout | code readers 8000:62a7, d000:7056, d000:4265 (xrefs); diff: always 0 | unknown (boot default 0 via memset; no change observed) |
+| 0x10b5a | 1 | text_speed | code 8000:62a7 3-choice write, d000:617c <<2 use, 8000:622d default; diff a test save ->1 | 8000:62a7,boot 8000:622d |
+| 0x17000-1714f | 336 | diary_slots | code d000:8114/81fb/825e; a test save slot1, a test save slot2; CRC proven 405/405 | d000:8114 |
+| 0x17150-17169 | 26 | options_record | code 8000:622d boot check; valid since a test save; CRC proven | d000:8114 |
+| 0x10b10-10b13 | 4 | unk_0b10 | diff: zero in all 403 states | d000:7056(zero init) |
+| 0x10b33-10b34 | 2 | unk_0b33 | diff: zero in all 403 states | d000:7056(zero init) |
+| 0x10b3a | 1 | unk_0b3a | diff: zero in all 403 states | d000:7056(zero init) |
+| 0x10b3e | 1 | unk_0b3e | code e000:1f87 (nonzero takes other branch); diff: zero in all 403 states | d000:7056(zero init) |
+| 0x10b57 | 1 | unk_0b57 | code d000:7056 memset len 0xF covers it; diff: zero in all 403 states | d000:7056,boot 8000:622d(zero) |
 
-## Game code that changes saved values (98)
+## Game code that changes saved values (102)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -526,8 +533,8 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 8000:1f73 | scene_29_story | sram_1c5a, sram_1c66, sram_1ca0, sram_1da0, sram_1da4, sram_1da6, sram_1da8, sram_1daa, sram_1dac, sram_1dae, sram_1db4, sram_1dd0, sram_1dd4, sram_1dd6, sram_1dd8, sram_1dde, sram_1de0, sram_1de2, sram_1e53, sram_1e54,  |
 | 8000:3e3a | card_battle_stats | sram_1da0, sram_1da2, sram_1dcc, sram_1dda, sram_1de4, sram_1de5, sram_1def, sram_1e7c, sram_1e7e |
 | 8000:5b7e | card_battle_setup | sram_1e6e, sram_1e6f, sram_1e70, sram_1e71 |
-| 8000:622d | boot_options_load | 1000:0b4a-0b5d; on bad record: defaults,  rewrite options,  clear 7000-714f |
-| 8000:62a7 | title_menu | menu item count from 0b58,  0b5a option |
+| 8000:622d | boot_options_load | 1000:0B4A-0B5D live; on bad record: defaults,  rewrite options,  wipe 7000-714F |
+| 8000:62a7 | title_menu | cursor + settings choice -> 0B5A; item count from 0B58 |
 | 8000:72cb | scene_2c_enter | sram_1ee8 |
 | 8000:72ea | scene_2d_story | sram_1ec8, sram_1eca |
 | 8000:79a5 | scene_2e_enter | sram_1f0a |
@@ -562,22 +569,22 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | d000:1700 | sys_task_switch | sram_0008, sram_00b4, sram_00d6, sram_00da |
 | d000:1cd3 | sys_main_loop | sram_0009 |
 | d000:2189 | sys_random_range | - |
-| d000:617c | txt_window_setup | sram_1b97, sram_1ba1, sram_1ba2, sram_1ba3 |
+| d000:617c | text_window_setup | print ctx byte10 = 0B5A*4 (glyph delay) |
 | d000:6255 | txt_print | sram_1ba3 |
 | d000:6597 | txt_print_glyph | sram_1b97, sram_1ba3 |
-| d000:7056 | scene_05_main_menu | -, sram_1964, sram_1966, sram_1b18, sram_1b18_work, sram_1b20, sram_1bba, sram_1bbc |
-| d000:82fd | new_game_state_init | 1000:0adc-0b41 defaults |
+| d000:7056 | main_menu_and_new_game | new-game init block (money/stats/date/affinity/bought/flags); title cheat (album fill,  0B58,  save) |
+| d000:82fd | state_init_variant | 1000:0ADC block fill + alt defaults (day=1,  wd=1,  stats=0x14,  money=0) |
 | d000:8b1c | link_msg_send_typed | sram_1c9e |
 | d000:8bff | link_msg_store | - |
 | d000:912f | link_duel_deal | - |
 | d000:93e9 | link_duel_play_turn | -, sram_1e9e_work |
-| d000:a5c8 | scene_09_menu_hub | sram_1fde |
-| d000:cd65 | scene_0b_card_grid | -, sram_1bba, sram_1bbc |
+| d000:a5c8 | daily_hub | derived 0B0C/0B0E recompute; status screen; daily choices 0B40/41 writes |
+| d000:cd65 | card_grid | day resolution: derived recompute; stat deltas from 0B40/41 table; calls next-day |
 | d000:ee97 | gfx_map_attr_rect | sram_1964, sram_1966 |
 | d000:f21c | card_name_print | sram_1964, sram_1966 |
 | d000:f293 | gfx_map_cell_ptr | - |
 | e000:0000 | scene_12_enter | sram_19c6 |
-| e000:002e | scene_13_card_list | -, sram_19b2, sram_19b6, sram_19c0, sram_19c2, sram_19c4 |
+| e000:002e | shop_menu | money -= price; bought bit set; refuse messages |
 | e000:09c8 | menu_text_print_09c8 | sram_1999, sram_199a, sram_19a5, sram_19a7 |
 | e000:0a22 | menu_range_filter | sram_1984, sram_1986 |
 | e000:0b53 | scene_13_grid | sram_19c0 |
@@ -589,7 +596,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | e000:16bd | scene_16_enter | sram_19e6, sram_19e8, sram_19ec, sram_19ee, sram_19f0, sram_1a12, sram_1a14, sram_1a16, sram_1a18, sram_1a1a, sram_1a1c, sram_1a1e, sram_1a20 |
 | e000:173c | scene_17_story | sram_19e6, sram_19e8, sram_19f5, sram_19f6, sram_1a12, sram_1a14, sram_1a16, sram_1a18, sram_1a1c, sram_1a1e, sram_1bba, sram_1bbc |
 | e000:1f68 | scene_18_enter | sram_1a66 |
-| e000:1f87 | diary_menu | diary save (8114 slot) + album/card counts + options save; diary load (81fb); list shows date and card count |
+| e000:1f87 | diary_menu | diary save (8114 slot) + album merge + counts + 0B58 0->1 + options save; load (81fb); list |
 | e000:2cc0 | scene_1a_enter | sram_1a68, sram_1a6a, sram_1aa4, sram_1aa6 |
 | e000:2cf1 | scene_1b_hub | sram_1a68, sram_1a6a, sram_1a6f, sram_1a70, sram_1a7d, sram_1a8b, sram_1a8c, sram_1aa4, sram_1bba, sram_1bbc, sram_1fde |
 | e000:4720 | scene_0c_enter | sram_1b1c, sram_1b1e, sram_1b50 |
@@ -601,16 +608,20 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | e000:82ce | scene_0d_driver | sram_1960, sram_1962, sram_1b4c, sram_1b4e, sram_1b55, sram_1b56, sram_1b6e, sram_1b8e, sram_1f0a |
 | e000:8f5a | scene_0d_text | sram_193e, sram_1b55, sram_1b56, sram_1b63 |
 | e000:9188 | scene_0d_records | sram_1960, sram_1962 |
-| e000:92b6 | card_draw_odds | sram_1b33, sram_1b36, sram_1b37, sram_1b39, sram_1b3a, sram_1b3d, sram_1b40, sram_1b44, sram_1b46, sram_1b48 |
+| e000:92b6 | card_draw_odds | (reads 0B0C derived A) |
 | e000:941a | scene_1e_duel_setup | sram_1bbc, sram_1bbe, sram_1bc0, sram_1bc2 |
-| e000:944b | scene_1f_duel | -, sram_1b96, sram_1bbe |
+| e000:944b | duel_driver | money +700 cap 3000 (script 0BC); bought-bit clears (script 029 etc) |
 | e000:9c79 | evt_interpreter | sram_1b18, sram_1b90, sram_1ba1, sram_1ba2, sram_1bbe, sram_1f28 |
 | e000:c8c0 | scene_20_enter | sram_1be0 |
 | e000:c8df | scene_21_preduel | sram_1964, sram_1966, sram_1bba, sram_1bbc |
 | e000:cd34 | scene_22_enter | sram_1bfe |
-| d000:8114 | save_record_write | SRAM 7000+slot*0x70 record (02, len, payload, 03, crc) |
-| d000:81fb | save_record_load | copies a verified record payload back to its RAM block |
-| d000:825e | save_record_check | returns 0 ok, 1 bad start tag, 2 bad end tag, 3 bad CRC |
-| d000:0530 | crc16_kermit_far | CRC over es:di/cx (table at d000:0570 lo,  0670 hi) |
-| d000:df8d | calendar_next_day | 0b3b month, 0b3c day, 0b3d weekday, 0b3f week |
-| d000:293a | scene_36_all_cards | sets every card bit,  album,  0b58=2,  saves options |
+| d000:8114 | save_record_write | SRAM 7000+slot*0x70 record (02, len, payload, 03, crc lo-first) |
+| d000:81fb | save_record_load | copies verified payload to RAM block; 0 ok else 1/2/3 |
+| d000:825e | save_record_check | returns 0 ok,  1 bad tag,  2 bad end,  3 bad CRC |
+| d000:0530 | crc16_kermit | returns byteswapped KERMIT in AX |
+| d000:df8d | calendar_next_day | 0B3B month,  0B3C day,  0B3D=(+1)%7,  0B3F week (+Sun +special) |
+| d000:293a | scene_dispatcher | dispatch on scene id 0x090E; sc0x36: cards 0B31/32,  album,  0B58=2,  save options |
+| d000:055c | crc16_kermit_step | BX = next swapped CRC |
+| d000:21bf | mem_fill_byte | fills [dst, dst+len) with byte |
+| d000:4265 | input_handler_layout | (reads button layout) |
+| d000:8340 | calendar_advance_variant | 0B3B/0B3C/0B3D with 1-based weekday,  no Dec wrap |

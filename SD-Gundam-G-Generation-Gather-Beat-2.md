@@ -23,18 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x3000-0x45fd (5,630 bytes) <-> RAM 0x1000
 
-**Checksum:** A CRC-16/X-25 checksum (reflected polynomial 0x8408, initial value 0xFFFF, result inverted) is computed over file bytes 0x0000-0x15FD and stored little-endian at +0x15FE, using the routine at 8000:0114 with its table at ROM offset 0x78015A. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 0x1600-byte file is protected by a CRC-16/X-25 (reflected poly 0x8408, init 0xFFFF, result inverted) over bytes 0x0000-0x15FD, stored little-endian at +0x15FE; code at 8000:0114 (table ROM 0x78015A), stored by d000:b6bc, verified by d000:c93a as part of d000:b8bc/d000:c10b. A file with a bad value, wrong magic ("MT" at +0, checked d000:c8f8) or wrong version (4 at +2, checked d000:c919) is treated as empty (NO DATA). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 34 fields are mapped, including work area, magic, format version, turn, stage, play time, supply points, battle unit count, check value, file (DATA2), file (DATA3), not used.
+**What the save holds:** 34 fields are mapped, including work area, magic, format version, turn, settings, stage, play time, supply points, battle unit count, difficulty, check value, file (DATA2), file (DATA3), not used.
 
 **How to save and load:**
 
-- During a battle, press START to open the battle menu and choose Save (セーブ), then pick one of three files (DATA1-DATA3). Saves made between stages use the same three files (seen in the game code, not yet tried in play).
+- During a battle, press START to open the battle menu and choose Save, then pick one of three files (DATA1-DATA3). Saves made between stages use the same three files (seen in the game code, not yet tried in play).
 - Each file shows the stage name, difficulty, turn, supply points and play time.
-- To load, choose Continue (コンティニュー) on the title screen, pick the file and answer Yes.
+- To load, choose Continue on the title screen, pick the file and answer Yes.
+- The battle menu also has a settings screen with two toggles (attack confirmation, auto-advance of battle messages); they are stored in the save.
 - A file whose check value does not match is shown as NO DATA.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-gather-beat-2/sd-gundam-g-generation-gather-beat-2.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [SD Gundam G Generation: Gather Beat 2 save map](SD-Gundam-G-Generation-Gather-Beat-2-Save-map)**
 

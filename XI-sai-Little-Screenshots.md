@@ -16,3 +16,9 @@ Part of [XI [sai] Little](XI-sai-Little); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/xi-sai-little/title-menus/f002700.png"><img src="images/xi-sai-little/title-menus/f002700.png" width="224" alt="Frame 2,700 after pressing START, A, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,700 after pressing START, A, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/xi-sai-little/debug/r5c-consumer-watch-36-snap3000.png"><img src="images/xi-sai-little/debug/r5c-consumer-watch-36-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/gransta-chronicle/opening/f000108.png"><img src="images/gransta-chronicle/opening/f000108.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/title-menus/f000468.png"><img src="images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000560.png"><img src="images/gransta-chronicle/opening/f000560.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000740.png"><img src="images/gransta-chronicle/opening/f000740.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001460.png"><img src="images/gransta-chronicle/opening/f001460.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001568.png"><img src="images/gransta-chronicle/opening/f001568.png" width="224" alt="Gransta Chronicle screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Gransta-Chronicle-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Gransta-Chronicle-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -62,18 +62,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x6c38-0x70e7 (1,200 bytes) <-> RAM 0x1df0
 - SRAM 0x70ea-0x7ef9 (3,600 bytes) <-> RAM 0x3e80
 
-**Checksum:** Three 16-bit little-endian checksums sit one after each block, at 6C36, 70E8 and 7EFA, each equal to the block's byte sum plus 0xFF, masked to 16 bits; they are written by code at e000:1117, e000:2ad7 and e000:f99f, and checked at e000:113c, e000:2afc and e000:f9c4. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the three save blocks ends with a 16-bit checksum stored little-endian right after the block: the sum of all block bytes plus 0xFF, masked to 16 bits (field block 4E22-6C35 summed at 6C36, event block 6C38-70E7 at 70E8, party block 70EA-7EF9 at 7EFA). On mismatch the title screen treats the save as absent (CONTINUE stays unavailable). Writers e000:10F8/2AB8/F980, checkers e000:1121/2AE1/F9A9 via e000:0FE2.
 
-**What the save holds:** 59 fields are mapped, including live game memory (not save data), save marker, field snapshot: overlap with event block, field snapshot checksum, event: script data segment, event block checksum, party size, party member 1: name, party member 1: HP, party member 1: max HP, money, party block checksum.
+**What the save holds:** 63 fields are mapped, including live game memory (not save data), save marker, field snapshot: overlap with event block, field snapshot checksum, event: script data segment, event block checksum, party size, party member 1: character number, party member 1: name, party member 1: level, party member 1: experience, party member 1: experience for next level, party member 1: base battle stats, party member 1: HP and more.
 
 **How to save and load:**
 
-- Save from the field: press START, choose セーブ (Save), then answer yes; "セーブしました。" confirms it.
+- Save from the field: press START, choose the first entry (Save), then answer yes; the "saved" message confirms it.
 - There is one save. Saving again replaces it.
 - To load, choose CONTINUE on the title screen. CONTINUE can only be chosen when a valid save exists; otherwise the game starts with name entry.
-- The party data (characters, money, items) is also saved by itself at some money changes (probably buying and selling) and after a link-cable exchange, but your place on the map is only kept by the menu save.
+- The party data (characters, money, items) is also saved by itself whenever money changes (buying and selling) and after a link-cable exchange, but your place on the map is only kept by the menu save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gransta-chronicle/gransta-chronicle.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Gransta Chronicle save map](Gransta-Chronicle-Save-map)**
 

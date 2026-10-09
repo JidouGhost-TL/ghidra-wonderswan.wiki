@@ -28,18 +28,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x142-0x17d (60 bytes) <-> RAM 0x1480
 - built-in EEPROM 0xc-0x17 (12 bytes) <-> RAM 0x12ca
 
-**Checksum:** None. The loader at 4000:F302 copies the blocks without checking them; the only checks are the "KLONOA " signature at 4000:F2BE, which wipes 0008-01FF on a mismatch, and the FEFE block markers.
+**Checksum:** None. The loader (4000:F302) is a plain word copy with no verification: the only validity checks in the whole game are the 8-byte 'KLONOA ' signature at SRAM 0000 (compared at 4000:F2D5; a mismatch rewrites it and wipes 0008-01FF) and the FEFE markers at the head of each 64-byte block (tested at 4000:F3C5 for file slots and 4000:F3F4 for the mid-vision record). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 48 fields are mapped, including signature, mid-vision marker, lives, lives copy, vision number, file slot, current-game marker, file number, progress, lives carried, game key.
+**What the save holds:** 60 fields are mapped, including signature, mid-vision marker, lives, checkpoint lives, vision number, file slot, current-game marker, file number, progress, lives carried, beyond cartridge, shared-table ages, game key, not this game's.
 
 **How to save and load:**
 
-- There is no save command during play: entering a vision and losing a life save automatically, so you can resume that vision later.
-- At the title screen, "ビジョンのとちゅうから" (continue from the middle of the vision) appears when a vision is in progress and restarts it with the lives you had left. A game over removes that choice.
-- Progress between visions (dream stones, unlocked visions, lives, best times) is kept on one of three game files, written from the game's file-save screen and picked again from the file screen.
-- On a blank cartridge only "はじめから" (new game) is offered.
+- There is no save command during play: entering a vision, touching a checkpoint, and losing a life all save automatically, so you can resume that vision later.
+- At the title screen, 'continue from the middle of the vision' appears when a vision is in progress and restarts it from the last checkpoint with the lives you had left. A game over removes that choice.
+- After clearing a vision the game offers its file-save screen: pick one of three files to keep your progress (unlocked visions, dream stones, lives, best times). Saving to a file clears the mid-vision resume.
+- From the title screen you can also open your files to keep playing one, or start a new game (picking an occupied file erases it first).
+- On a blank cartridge only 'new game' is offered.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kaze no Klonoa: Moonlight Museum save map](Kaze-no-Klonoa-Moonlight-Museum-Save-map)**
 

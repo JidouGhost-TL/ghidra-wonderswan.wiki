@@ -6,17 +6,33 @@
 
 **Sorobang** (Japanese: そろばんぐ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by Mechanic Arms and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `983582fe8d18839df30b6d29fb75780a9e32f4ec`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/sorobang/opening/f000092.png"><img src="images/sorobang/opening/f000092.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/opening/f000390.png"><img src="images/sorobang/opening/f000390.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f000648.png"><img src="images/sorobang/title-menus/f000648.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f000734.png"><img src="images/sorobang/title-menus/f000734.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f003442.png"><img src="images/sorobang/title-menus/f003442.png" width="144" alt="Sorobang screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Sorobang-Screenshots).
+
+## Save data
+
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+
+**What the save holds:** 15 fields are mapped, including magic, rank tables, controls, block type, difficulty, sound select, sound test, bgm off, bgm seg, checksum, last mode, n/a.
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge; there is no save command.
+- Changes on the option screen (controls, block type, game level, sound) are stored the moment you change them; pick EXIT to leave.
+- A top-5 score is stored when you finish entering your 3 initials after the game.
+- The mode-select cursor position is remembered until you switch the power off.
+- If the save data is ever corrupted, the game quietly resets everything to defaults on the next boot.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sorobang/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sorobang/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Detailed map of the saved fields traced so far: [Sorobang save map](Sorobang-Save-map)**
 
 ## Controls
 

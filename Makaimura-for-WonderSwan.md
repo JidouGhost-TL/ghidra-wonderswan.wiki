@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/makaimura-for-wonderswan/opening/f000002.png"><img src="images/makaimura-for-wonderswan/opening/f000002.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f000376.png"><img src="images/makaimura-for-wonderswan/opening/f000376.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f001276.png"><img src="images/makaimura-for-wonderswan/opening/f001276.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f021950.png"><img src="images/makaimura-for-wonderswan/opening/f021950.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/title-menus/f000240.png"><img src="images/makaimura-for-wonderswan/title-menus/f000240.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/title-menus/f000336.png"><img src="images/makaimura-for-wonderswan/title-menus/f000336.png" width="224" alt="Makaimura for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Makaimura-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Makaimura-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -96,9 +96,9 @@ Status labels are explained on the [Passwords](Passwords) page.
 ## Save data
 
 
-**Checksum:** None. The loader only compares the "MAKAIMURA" signature at 4000:093b and range-checks the area, weapon and lives values at 4000:053f and 4000:0653; no routine sums over SRAM.
+**Checksum:** None. The save has no checksum: the only boot-time integrity check is the 9-byte "MAKAIMURA" signature at SRAM 0x0000 (compared with ROM 4000:c970 by 4000:093b), plus range checks on area (0..17), weapon (0..7) and lives (0..8) in 4000:053f/4000:0653/d000:11ba; on a signature mismatch the game rewrites the signature and wipes all progress and records (4000:053f -> 4000:075f/078a/07ab), and out-of-range area/weapon/lives are silently reset to defaults. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 73 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint lives, demon book seen, item book seen, deaths and more.
+**What the save holds:** 78 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint score, checkpoint lives, demon book seen, item book seen and more.
 
 **How to save and load:**
 
@@ -109,6 +109,8 @@ Status labels are explained on the [Passwords](Passwords) page.
 - OPTION settings (level, number of players, button layout) and the LIBRARY books and records are kept on the cartridge too.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makaimura-for-wonderswan/makaimura-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Makaimura for WonderSwan save map](Makaimura-for-WonderSwan-Save-map)**
 

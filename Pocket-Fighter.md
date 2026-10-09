@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/pocket-fighter/title-menus/f000090.png"><img src="images/pocket-fighter/title-menus/f000090.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f000386.png"><img src="images/pocket-fighter/opening/f000386.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f001356.png"><img src="images/pocket-fighter/opening/f001356.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002298.png"><img src="images/pocket-fighter/opening/f002298.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002514.png"><img src="images/pocket-fighter/opening/f002514.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f003594.png"><img src="images/pocket-fighter/opening/f003594.png" width="224" alt="Pocket Fighter screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Pocket-Fighter-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Pocket-Fighter-Screenshots).
 
 ## Hidden features and debug menus
 

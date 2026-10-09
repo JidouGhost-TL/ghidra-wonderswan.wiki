@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/one-piece-chopper-no-daibouken/opening/f000284.png"><img src="images/one-piece-chopper-no-daibouken/opening/f000284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f000354.png"><img src="images/one-piece-chopper-no-daibouken/opening/f000354.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f001284.png"><img src="images/one-piece-chopper-no-daibouken/opening/f001284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f001790.png"><img src="images/one-piece-chopper-no-daibouken/opening/f001790.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f004044.png"><img src="images/one-piece-chopper-no-daibouken/opening/f004044.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f004940.png"><img src="images/one-piece-chopper-no-daibouken/opening/f004940.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](One-Piece-Chopper-no-Daibouken-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](One-Piece-Chopper-no-Daibouken-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -60,19 +60,21 @@ Found in the game code, but not reachable in the game and without a patch:
 ## Save data
 
 
-**Checksum:** It is a 16-bit byte sum (add al / adc ah) of bytes rec+0x22 through rec+0x23C, stored at rec+0x20 by code at a000:0230. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 0x23D-byte record carries a 16-bit byte sum at rec+0x20 over rec+0x22..rec+0x23C (0x21B bytes), computed by a000:0230 and compared on load (a000:01D0, a000:02C0); a 32-byte text mark "WscActRpgChopperAdventure2003^^;" at rec+0x00 must also match (a000:0244), and the magic is written last so an interrupted save stays invalid. On mismatch the loader falls back to the slot's backup copy, and only reports failure if both copies fail. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 46 fields are mapped, including slots 0, slot suspend, slot checkpoint, backups, last slot, rec+0x000 magic, rec+0x020 checksum, rec+0x022 play time, rec+0x027 level copy, rec+0x028 hp copy, rec+0x02a max hp copy, rec+0x02c money copy, rec+0x032 level, rec+0x038 hp and more.
+**What the save holds:** 73 fields are mapped, including slots 0, slot suspend, slot checkpoint, backups, last slot, rec+0x000 magic, rec+0x020 checksum, rec+0x022 play time, rec+0x027 level copy, rec+0x028 hp copy, rec+0x02a max hp copy, rec+0x02c money copy, rec+0x030 base max hp, rec+0x032 level and more.
 
 **How to save and load:**
 
-- To stop mid-game, open the menu, choose 設定, then 中断, and answer はい. The game says セーブしました and stores a suspend file.
+- To stop mid-game, open the menu, choose Settings, then Suspend, and answer yes. The game says it saved and stores a suspend file.
 - A suspend file does not keep the exact moment you stopped: it keeps the game as it was at the last automatic checkpoint, which the game records by itself at story events and area changes (HP, items and play time go back to that point).
 - The game also has three regular save files with their own save screen; where that screen is offered in play was not checked.
-- To load: on the title screen choose ちゅうだんから to see the stored place, level and HP, then answer ロードしますか? with はい.
+- To load: on the title screen choose the continue-from-suspend option to see the stored place, level and HP, then answer the load question with yes.
 - With no saved data the title goes straight into a new game.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [One Piece: Chopper no Daibouken save map](One-Piece-Chopper-no-Daibouken-Save-map)**
 

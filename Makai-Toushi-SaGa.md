@@ -23,19 +23,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x3300-0x3300 (1 bytes) <-> RAM 0xd842
 
-**Checksum:** It is a 16-bit sum over the 0x439-byte file, stored little-endian right after it, plus a marker 1b e4 at file+0x435; written at 4000:6a48 and checked at 4000:69e1. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save file is protected by a 16-bit byte-sum checksum (sum of its 0x439 body bytes mod 0x10000, stored little-endian right after the body) plus a 2-byte marker 1B E4 at body offset 0x435, written by 4000:6A0C via 4000:6A48 and checked by 4000:69E1 called from the loader 4000:69A4. On mismatch or a bad marker the loader retries the backup copy 0xCB1 bytes later and reports the file empty (EMPTY) when both fail; erasing writes zeros with sum+1 so the check fails (4000:6A62/6A96). The single byte at 0x3300 (last file) has no checksum; values above 2 are treated as 0 (4000:6B04).
 
-**What the save holds:** 46 fields are mapped, including work area, last file, files, m1 name, m1 hp, m1 max hp, m1 hearts, m1 items, m, money, max floor, current floor, play time, leader and more.
+**What the save holds:** 46 fields are mapped, including work area, last file, files, m1 name, m1 hp, m1 max hp, m1 hearts, m1 items, m, money, event bits ae, max floor, current floor, play time and more.
 
 **How to save and load:**
 
-- Save from the field menu: press START, choose セーブ (the last entry), pick one of 3 files and answer はい to "セーブしますか？".
-- Each file shows the lead party member (picture, name, HP, hearts), the tower floor you are on and the highest floor reached, and the play time.
-- There is no automatic save of your progress.
-- To load: at the title choose つづき, pick a file and confirm; empty files show EMPTY.
-- Every file is kept twice; if the first copy is damaged the game uses the second one.
+- Save from the field menu: press START, choose the last entry (save),
+- pick one of 3 files and answer yes when asked to save.
+- Each file shows the lead member (portrait, name, HP, hearts), the current
+- and highest tower floors reached, and the play time.
+- To load: at the title screen choose Continue, pick a file and confirm;
+- empty files show EMPTY. Every file is stored twice: if the first copy is
+- damaged, the game silently uses the second one.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makai-toushi-saga/makai-toushi-saga.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makai-toushi-saga/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makai-toushi-saga/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Makai Toushi SaGa save map](Makai-Toushi-SaGa-Save-map)**
 

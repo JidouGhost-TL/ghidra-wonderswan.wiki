@@ -6,9 +6,9 @@
 
 **Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
 
-**What's documented here:** 1 password with their effects; screenshots and technical notes.
+**What's documented here:** 1 password with their effects; a map of the save data; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -43,6 +43,23 @@ Status labels are explained on the [Passwords](Passwords) page.
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
 | 1 | `ｽﾍﾞﾃﾉﾒﾓﾘｹｽ` | Erases all save data: the trainer says すべてのメモリを初期化します (initialise all memory) and warns that the save and versus data will be lost; answering はい erases them and asks you to switch the console off and on. | Tested: typed in an emulator and accepted | <a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png" width="224" alt="result"></a> |
+
+## Save data
+
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+
+**What the save holds:** 72 fields are mapped, including header magic, checksum, save magic, funds high, funds, total prize, week counter, race class, horse name, horse age, weight raw, career weeks, fill 06BE, backup block and more.
+
+**How to save and load:**
+
+- The game saves by itself as you play (every week on the stable screen).
+- To continue: on the title screen press START, choose Continue, and confirm.
+- If the save is missing or broken the game says so and starts over instead.
+- There is a single stable per cartridge; starting over erases it.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Detailed map of the saved fields traced so far: [Kyousouba Ikusei Simulation: Keiba save map](Kyousouba-Ikusei-Simulation-Keiba-Save-map)**
 
 ## Controls
 

@@ -16,3 +16,10 @@ Part of [beatmania for WonderSwan](beatmania-for-WonderSwan); all games: [Home](
 <tr><td><a href="images/beatmania-for-wonderswan/title-menus/f002388.png"><img src="images/beatmania-for-wonderswan/title-menus/f002388.png" width="144" alt="Frame 2,388 after pressing A, START, START, B, B, X3, START, A, START, A, START, A, B, X3"></a><br><sub>Frame 2,388 after pressing A, START, START, B, B, X3, START, A, START, A, START, A, B, X3</sub></td></tr>
 </table>
 
+## Debug and hidden features (4)
+
+<table>
+<tr><td><a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/beatmania-for-wonderswan/debug/r5c-beatmania-save-songs-snap800.png"><img src="images/beatmania-for-wonderswan/debug/r5c-beatmania-save-songs-snap800.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

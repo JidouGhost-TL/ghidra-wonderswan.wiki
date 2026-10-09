@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/uchuu-senkan-yamato/opening/f000106.png"><img src="images/uchuu-senkan-yamato/opening/f000106.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f000646.png"><img src="images/uchuu-senkan-yamato/opening/f000646.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f001014.png"><img src="images/uchuu-senkan-yamato/opening/f001014.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f001226.png"><img src="images/uchuu-senkan-yamato/opening/f001226.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f002120.png"><img src="images/uchuu-senkan-yamato/opening/f002120.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f002430.png"><img src="images/uchuu-senkan-yamato/opening/f002430.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 61 pictures: [screenshot gallery](Uchuu-Senkan-Yamato-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 71 pictures: [screenshot gallery](Uchuu-Senkan-Yamato-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -173,19 +173,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x10-0x1b4 (421 bytes) <-> RAM 0x113df
 - SRAM 0x6a4-0x1393 (3,312 bytes) <-> RAM 0x113df
 
-**Checksum:** The check word has a low byte equal to an 8-bit XOR and a high byte equal to an 8-bit sum, both over the 0x1A3 bytes after the word for files, or 0xCEE bytes for the suspend record; computed by code at c000:caa2 and c000:ce47. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each file record starts with a 16-bit check word: the low byte is the XOR of the 0x1A3 bytes after it and the high byte is their 8-bit sum (computed by c000:CA85); the suspend record uses the same scheme over 0xCEE bytes (c000:CE42). A record counts as valid only when the check word matches and the next 6 bytes read "YAMATO" (c000:CAC6/c000:CE5A). At power-on (c000:CD4F, called from reset 4000:4222) a file that fails is restored from its backup copy, a good file refreshes its backup, and a file whose backup fails too is erased.
 
-**What the save holds:** 48 fields are mapped, including file1 check, file1 magic, f1 stage, f1 units pct, f1 days left, f1 year, f1 month, f1 day, f1 materials, f1 crew, f1 lost, file, file1 backup, file2 backup and more.
+**What the save holds:** 51 fields are mapped, including file1 check, file1 magic, f1 stage, f1 turn, f1 units pct, f1 days left, f1 year, f1 month, f1 day, f1 materials, f1 crew, f1 lost, file, file1 backup and more.
 
 **How to save and load:**
 
-- Saving is manual from the INTERMISSION menu: pick セーブ, choose FILE1 or FILE2, and confirm with A ("うむ。無事にセーブ完了だ" means it worked).
-- The INTERMISSION menu appears between stages; during a battle you can reach it with 中断 (suspend) on the SYSTEM menu (START).
-- 中断 also stores a separate quick-resume record of the battle in progress.
-- There are two save files; each is also kept as a hidden backup copy that the game uses if the main copy is damaged.
-- To load: on the title menu pick ロード and choose the file; if a suspend record exists the title offers 再開 (resume) instead.
+- Saving is manual from the INTERMISSION menu between stages: pick save, choose FILE1 or FILE2, and confirm ("Done. Save complete." means it worked).
+- During a battle, the SYSTEM menu (START button) offers a suspend that stores a separate quick-resume record of the battle in progress.
+- There are two save files; each is also kept as a hidden backup copy that the game uses to repair the file at power-on if it is damaged.
+- To load: on the title menu pick Load and choose the file; if a suspend record exists the title offers Resume instead.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uchuu-senkan-yamato/uchuu-senkan-yamato.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Uchuu Senkan Yamato save map](Uchuu-Senkan-Yamato-Save-map)**
 

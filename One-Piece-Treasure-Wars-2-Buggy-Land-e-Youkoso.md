@@ -53,18 +53,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x32-0x4f (30 bytes) <-> RAM 0x0aaa
 
-**Checksum:** Each block's check word is the bitwise NOT of the 16-bit sum of all bytes that follow it, written by code at 4000:00bc and verified at 4000:008e; block lengths are 0x20 or 0x9C for the header, 0xABF for type A slots, and 0xA89 for type B slots. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the 5 blocks (header @0x20/0x9C, A0 @0xBC/0xABF, A1 @0xB7B/0xABF, B0 @0x163A/0xA89, B1 @0x20C3/0xA89) stores a u16 checksum equal to the bitwise NOT of the 16-bit-wrapping sum of every byte after it in the block. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 47 fields are mapped, including magic, header check, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 resume state, slotA1 progress copy, slotB.
+**What the save holds:** 86 fields are mapped, including magic, header check, header sys spare, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 sysbits copy, slotA1 resume state, slotA1 board ff and more.
 
 **How to save and load:**
 
-- The game saves to the battery memory in the cartridge; there are no named save files.
-- In Story mode the game keeps one game in progress: it saves by itself during play (the turn menu also shows a SAVE icon).
-- A copy is also kept from the moment the current stage started.
-- To load: on the main menu choose STORY; if a game is in progress the game asks whether to continue it, choose CONTINUE (START begins a new game).
+- Boot checks the 16-byte tag, formats SRAM if missing, loads the header if its checksum passes, then always re-saves the header.
+- Story saves go to slot A0 at stage start (5000:07d4, AX=0) and slot A1 via the in-play autosave (5000:09a8, AX=1), both through dispatcher 5000:2f38; the header is rewritten on every save. A forced menu-SAVE path (5000:0eb6, AX=3) exists in ROM but no save in the tree uses it (no 001E resume anywhere).
+- CONTINUE is offered iff the A1 in-use word != 0 (tested by 6000:245a -> 4000:02f8); loading re-verifies the checksum and refuses on mismatch.
+- Type-B slots are never written by this path (in-use test 4000:0472 unreferenced; B empty in all 92 saves).
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [One Piece: Treasure Wars 2: Buggy Land e Youkoso save map](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso-Save-map)**
 

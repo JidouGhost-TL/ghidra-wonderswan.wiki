@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/wasabi-produce-street-dancer/opening/f000092.png"><img src="images/wasabi-produce-street-dancer/opening/f000092.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000272.png"><img src="images/wasabi-produce-street-dancer/opening/f000272.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000350.png"><img src="images/wasabi-produce-street-dancer/opening/f000350.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000438.png"><img src="images/wasabi-produce-street-dancer/opening/f000438.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/opening/f000590.png"><img src="images/wasabi-produce-street-dancer/opening/f000590.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a> <a href="images/wasabi-produce-street-dancer/title-menus/f000770.png"><img src="images/wasabi-produce-street-dancer/title-menus/f000770.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Wasabi-Produce-Street-Dancer-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Wasabi-Produce-Street-Dancer-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -25,20 +25,21 @@ Developer leftovers found in the game code. None of them can be reached in the g
 ## Save data
 
 
-**Checksum:** None. The only check is a 5-byte signature "UCHI!" at 0958, compared at 4000:b73a; if it does not match, code at 4000:b764 resets everything to defaults.
+**Checksum:** None. The save has no checksum or CRC: power-on validation is only the 5-byte signature "UCHI!" at SRAM 0x958 (checked by 4000:b730, called from boot code 4000:00dd); any mismatch wipes the whole save area to defaults via 4000:b764, which writes the signature last. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 48 fields are mapped, including work memory, signature, learned moves, level, score table, score, score dancer, score name, step data slots, slot used, slot rating, slot name, slot routine, replay saved and more.
+**What the save holds:** 48 fields are mapped, including work memory, frame counter, signature, learned moves, level, score table, score, score dancer, score name, step data slots, slot used, slot rating, slot name, slot routine and more.
 
 **How to save and load:**
 
-- The game keeps everything in battery-backed cartridge memory; there is no single save file and no save menu for story progress.
-- Story progress is kept automatically after each cleared stage; choose CONTINUE on the title menu to resume.
-- To keep a dance routine: pause during a dance (START), choose the step data option, pick one of the 3 slots, type a name and confirm OK.
-- Saved routines are listed under STYLE SELECT > SETUP > D-DATA (STEP DATA); choosing a slot loads it.
+- The game keeps everything in battery-backed cartridge memory; story progress is kept automatically after each cleared stage, and CONTINUE on the title menu resumes it.
+- To keep a dance routine: pause during a dance (START), leave the pause menu to the step data screen, pick one of the 3 slots, type a name and confirm OK.
+- Saved routines are listed under STYLE SELECT > SETUP > D-DATA; choosing a slot loads it back for dancing.
 - REPLAY D-SAVE on the pause menu keeps one recorded dance with a name, to watch again later.
-- High scores, the LEVEL setting and unlocked dance moves are also kept automatically.
+- High scores (separate story and free-play lists per song), the LEVEL setting and unlocked dance moves are also kept automatically.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wasabi-produce-street-dancer/wasabi-produce-street-dancer.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Wasabi Produce: Street Dancer save map](Wasabi-Produce-Street-Dancer-Save-map)**
 

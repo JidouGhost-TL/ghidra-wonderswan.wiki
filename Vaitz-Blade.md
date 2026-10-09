@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/vaitz-blade/opening/f000102.png"><img src="images/vaitz-blade/opening/f000102.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f000282.png"><img src="images/vaitz-blade/opening/f000282.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f000324.png"><img src="images/vaitz-blade/opening/f000324.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f001426.png"><img src="images/vaitz-blade/opening/f001426.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f001456.png"><img src="images/vaitz-blade/opening/f001456.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f002176.png"><img src="images/vaitz-blade/opening/f002176.png" width="224" alt="Vaitz Blade screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Vaitz-Blade-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Vaitz-Blade-Screenshots).
 
 ## Hidden features and debug menus
 

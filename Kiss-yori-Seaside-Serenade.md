@@ -19,19 +19,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** Each 0x300-byte file has a 16-bit sum of its 384 little-endian words, stored at 1012+2*file (files 1-4, then AUTO at 101a); there are also two 8-bit byte sums, one over 1f20-1f3f stored at 101c and one over 1f40-1f63 stored at 101d. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 768-byte file is protected by a 16-bit sum of its 384 little-endian words stored in the header (files 1-4 at 0x1012/14/16/18, AUTO at 0x101A); the 32-byte profile and 36-byte shared block are each protected by an 8-bit byte sum (at 0x101C/0x101D). A file whose sum mismatches reports status 2 (bad sum) and is not offered for loading; a bad profile/shared sum reports status 4, a missing signature reformats the whole area (f000:0466 check, f000:0571/0685 writers, f000:030B formatter). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 46 fields are mapped, including signature, slot-used bits, file checksum, AUTO file checksum, profile checksum, shared settings checksum, last file saved, file, AUTO file, file: copy of player profile, file: day number, file: player name, profile: player name.
+**What the save holds:** 47 fields are mapped, including signature, slot-used bits, file checksum, AUTO file checksum, profile checksum, shared settings checksum, last file saved, file, AUTO file, file: copy of player profile, file: day number, file: place, file: player name, profile: player name.
 
 **How to save and load:**
 
 - Kiss yori... Seaside Serenade keeps its saves in the cartridge's battery-backed memory: four save files plus one AUTO file.
 - To save, open システム on the home menu and choose セーブ, pick file 1-4 and answer はい; the game answers セーブしたよ.
-- The AUTO file is written by the game itself at the start of each new day.
+- The AUTO file is written by the game itself at the start of each new day and at event checkpoints.
 - The file list shows the player's name, the date and time of day (for example 7/22 朝) and the place.
 - To load, choose CONTINUE on the title screen (it only appears when a save exists) and pick a file. The システム menu also has a ロード entry.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kiss-yori-seaside-serenade/kiss-yori-seaside-serenade.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kiss yori...: Seaside Serenade save map](Kiss-yori-Seaside-Serenade-Save-map)**
 

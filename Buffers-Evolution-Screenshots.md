@@ -20,3 +20,9 @@ Part of [Buffers Evolution](Buffers-Evolution); all games: [Home](Home). Emulato
 <tr><td><a href="images/buffers-evolution/title-menus/f001680.png"><img src="images/buffers-evolution/title-menus/f001680.png" width="224" alt="Frame 1,680 after pressing START, A, A, A, START, A"></a><br><sub>Frame 1,680 after pressing START, A, A, A, START, A</sub></td><td><a href="images/buffers-evolution/title-menus/f004246.png"><img src="images/buffers-evolution/title-menus/f004246.png" width="224" alt="Frame 4,246 after pressing START, A, A, A, START, A, B, B, X3, A, START, A, B, X3, A, START"></a><br><sub>Frame 4,246 after pressing START, A, A, A, START, A, B, B, X3, A, START, A, B, X3, A, START</sub></td><td><a href="images/buffers-evolution/title-menus/f004340.png"><img src="images/buffers-evolution/title-menus/f004340.png" width="224" alt="Frame 4,340 after pressing START, A, A, A, START, A, B, B, X3, A, START, A, B, X3, A, START, A"></a><br><sub>Frame 4,340 after pressing START, A, A, A, START, A, B, B, X3, A, START, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (2)
+
+<table>
+<tr><td><a href="images/buffers-evolution/debug/r5c-buffers-poller-retry-snap1200.png"><img src="images/buffers-evolution/debug/r5c-buffers-poller-retry-snap1200.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/buffers-evolution/opening/f003478.png"><img src="images/buffers-evolution/opening/f003478.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

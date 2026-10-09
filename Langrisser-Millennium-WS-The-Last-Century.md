@@ -23,18 +23,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x4000-0x4cf7 (3,320 bytes) <-> RAM 0x0000
 
-**Checksum:** It is a 16-bit sum of the data bytes (the LANG signature excluded), stored little-endian right after the data: for slot 1 this is the 0xcf2 bytes from 4004-4cf5 stored at 4cf6, and for slots 2 and 3 it covers 0x6ed bytes in the same way; written at 4000:00a4 and checked at 4000:0110. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save file starts with the text LANG followed by its data and a 16-bit sum of all data bytes (signature not included), stored little-endian right after the data; slot 1 sums 3314 bytes, slots 2/3 sum 1773 bytes each. The whole save area is stored twice, and when the file list is opened a file whose sum fails is repaired from the other copy; if both copies fail the file is shown as empty (save 4000:006f/0095, check 4000:00b4/0100, list scan 4000:025b).
 
-**What the save holds:** 29 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally count, sortie record: mercenary type, sortie record: mercenary count, slot checksum, backup copy.
+**What the save holds:** 33 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally list, battle tally count, sortie record: mercenary type, sortie record: mercenary count, character record: level, slot checksum and more.
 
 **How to save and load:**
 
-- Saving is done by hand from the preparation menu before each battle: choose セーブ, then はい; the game answers セーブしました。 No slot choice is offered there; it always uses the first save file.
-- To load, pick ロード on the title screen (or in the preparation menu) and choose the file; a saved file is listed as "シナリオN の続き", an empty one as データがありません.
+- Saving is done by hand from the preparation menu before each battle: choose Save, then Yes; the game answers that it saved. No file choice is offered there; it always uses the first save file.
+- To load, pick Load on the title screen (or in the preparation menu) and choose the file; a saved file is listed as "Scenario N continued", an empty one as no data.
 - The game keeps two copies of every save file and repairs a damaged copy from the other one when the list is opened.
-- The second and third save files hold a smaller between-scenario record; the screen that writes them was not reached in this play-through.
+- The second and third save files hold a smaller between-scenarios record; the screen that writes them was not reached in this play-through.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/langrisser-millennium-ws-the-last-century/langrisser-millennium-ws-the-last-century.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Langrisser Millennium WS: The Last Century save map](Langrisser-Millennium-WS-The-Last-Century-Save-map)**
 

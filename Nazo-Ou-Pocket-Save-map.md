@@ -4,16 +4,18 @@ Part of [Nazo-Ou Pocket](Nazo-Ou-Pocket#save-data); all games: [Home](Home), [Sa
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
 ## Save layout (48 fields, 14 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
-| cartridge EEPROM | 0x0000 | 0x2 | hp | Current life points (生), shown as the first number of 生 50/50 | u16le | confirmed |
+| cartridge EEPROM | 0x0000 | 0x2 | hp | Current life points (生), the first number of 生 50/50 | u16le | confirmed |
 | cartridge EEPROM | 0x0002 | 0x2 | hp max | Maximum life points (second number of 生 50/50); a new game sets 50 | u16le | confirmed |
-| cartridge EEPROM | 0x0004 | 0x2 | map id | Current map/room number; used to look up where the player stands on loading | u16le | likely |
-| cartridge EEPROM | 0x0006 | 0x2 | area id | Area/scene number copied from the map number; after loading it picks the area music/scene from a table | u16le | likely |
+| cartridge EEPROM | 0x0004 | 0x2 | map id | Current map/room number; on loading it looks up the start point | u16le | likely |
+| cartridge EEPROM | 0x0006 | 0x2 | area id | Area/scene number; on loading, its low 5 bits pick the entry scene from a table | u16le | likely |
 | cartridge EEPROM | 0x0008 | 0x2 | map state | Small map state value (0-3) set when entering/leaving places | u16le | guessed |
 | cartridge EEPROM | 0x000a | 0x2 | flags 12a | Bit flags tested and set with per-place masks (probably places opened/visited) | bitflags | guessed |
 | cartridge EEPROM | 0x000c | 0x2 | flags 7c4 | Bit flags set during map events | bitflags | guessed |
@@ -21,40 +23,40 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge EEPROM | 0x0010 | 0x2 | flags 7b2 | Two-bit flag word (set to 3, bits cleared one by one) | bitflags | guessed |
 | cartridge EEPROM | 0x0012 | 0x2 | state 7ac | General game state word used by many routines | u16le | guessed |
 | cartridge EEPROM | 0x0014 | 0x2 | flags 132 | Bit field (masked and merged) | bitflags | guessed |
-| cartridge EEPROM | 0x0016 | 0x2 | count 136 | Counter, increased by an event; shown on the status page | u16le | guessed |
+| cartridge EEPROM | 0x0016 | 0x2 | count 136 | Counter shown on the status page item list; increased by an event | u16le | likely |
 | cartridge EEPROM | 0x0018 | 0x2 | value 138 | Value read by the room setup code | u16le | guessed |
 | cartridge EEPROM | 0x001a | 0x2 | story flags | Story event flags (bits 0x0100-0x4000 set as events happen) | bitflags | likely |
-| cartridge EEPROM | 0x001c | 0x2 | item 11e | Item count shown on the status page (gains 5 from one event) | u16le | likely |
-| cartridge EEPROM | 0x001e | 0x2 | item 120 | Item count shown on the status page (gains 5 from one event, used one at a time) | u16le | likely |
-| cartridge EEPROM | 0x0020 | 0x2 | item 122 | Healing item count: using one (when life is below maximum) takes one away and restores life; most likely the 生 item | u16le | likely |
-| cartridge EEPROM | 0x0022 | 0x2 | item 124 | Item/counter shown on the status page (increased and decreased by events) | u16le | guessed |
+| cartridge EEPROM | 0x001c | 0x2 | item 11e | Item count (gains 5 from a pickup, used one at a time for a quiz-help effect) | u16le | likely |
+| cartridge EEPROM | 0x001e | 0x2 | item 120 | Item count (gains 5 from a pickup, used one at a time) | u16le | likely |
+| cartridge EEPROM | 0x0020 | 0x2 | item 122 | Healing item count: using one (while hurt) spends one and refills life to maximum | u16le | likely |
+| cartridge EEPROM | 0x0022 | 0x2 | item 124 | Item/counter shown on the status page item list (raised and lowered by events) | u16le | likely |
 | cartridge EEPROM | 0x0024 | 0x2 | mask 126 | Bit mask that starts as 0x00FF on a new game; bits are cleared during play | bitflags | likely |
-| cartridge EEPROM | 0x0026 | 0x2 | state 7c2 | State value 0/1/2 used by map code | u16le | guessed |
-| cartridge EEPROM | 0x0028 | 0x2 | sages count | Counter capped at 7, increased by an event (probably memories received from the eight sages) | u16le | guessed |
+| cartridge EEPROM | 0x0026 | 0x2 | state 7c2 | State value 0/1/2; picks which map start-point table is used | u16le | guessed |
+| cartridge EEPROM | 0x0028 | 0x2 | sages count | Counter capped at 7, increased by an event (probably memories from the sages) | u16le | guessed |
 | cartridge EEPROM | 0x002a | 0x2 | player x | Player position on the map, X in pixels; a new game starts at 0x280 | u16le | confirmed |
 | cartridge EEPROM | 0x002c | 0x2 | player y | Player position on the map, Y in pixels; a new game starts at 0x288 | u16le | confirmed |
-| cartridge EEPROM | 0x002e | 0x4 | play time | Time spent in the kingdom (王国滞在時間) in frames (about 75.5 per second); shown as hours and minutes; stops at 0x019F0000 | u32le (two words) | confirmed |
+| cartridge EEPROM | 0x002e | 0x4 | play time | Time spent in the kingdom in frames (about 75.5 per second); shown as hours and minutes; stops at 0x019F0000 | u32le (two words) | confirmed |
 | cartridge EEPROM | 0x0032 | 0x2 | value 75e | Index/counter used by an event script | u16le | guessed |
-| cartridge EEPROM | 0x0034 | 0x4 | quiz sports | Quiz answers in the sports (スポーツ) genre: first word = questions asked, second word = answered correctly; percent = correct x 100 / asked | u16le x2 | confirmed |
-| cartridge EEPROM | 0x0038 | 0x4 | quiz arts | Quiz answers in the arts (芸能) genre: first word = questions asked, second word = answered correctly; percent = correct x 100 / asked | u16le x2 | confirmed |
-| cartridge EEPROM | 0x003c | 0x4 | quiz science | Quiz answers in the science (科学) genre: first word = questions asked, second word = answered correctly; percent = correct x 100 / asked | u16le x2 | confirmed |
-| cartridge EEPROM | 0x0040 | 0x4 | quiz society | Quiz answers in the society (社会) genre: first word = questions asked, second word = answered correctly; percent = correct x 100 / asked | u16le x2 | confirmed |
-| cartridge EEPROM | 0x0044 | 0x4 | quiz literature history | Quiz answers in the literature and history (文学・歴史) genre: first word = questions asked, second word = answered correctly; percent = correct x 100 / asked | u16le x2 | confirmed |
-| cartridge EEPROM | 0x0048 | 0x2 | percent sports | Stored correct-answer percentage for sports, computed from the counts above at one story point | u16le | likely |
-| cartridge EEPROM | 0x004a | 0x2 | percent arts | Stored correct-answer percentage for arts, computed from the counts above at one story point | u16le | likely |
-| cartridge EEPROM | 0x004c | 0x2 | percent science | Stored correct-answer percentage for science, computed from the counts above at one story point | u16le | likely |
-| cartridge EEPROM | 0x004e | 0x2 | percent society | Stored correct-answer percentage for society, computed from the counts above at one story point | u16le | likely |
-| cartridge EEPROM | 0x0050 | 0x2 | percent literature history | Stored correct-answer percentage for literature/history, computed from the counts above at one story point | u16le | likely |
+| cartridge EEPROM | 0x0034 | 0x4 | quiz sports | Quiz answers in sports: first word asked, second word correct; percent = correct x 100 / asked | u16le x2 | confirmed |
+| cartridge EEPROM | 0x0038 | 0x4 | quiz arts | Quiz answers in arts: first word asked, second word correct; percent = correct x 100 / asked | u16le x2 | confirmed |
+| cartridge EEPROM | 0x003c | 0x4 | quiz science | Quiz answers in science: first word asked, second word correct; percent = correct x 100 / asked | u16le x2 | confirmed |
+| cartridge EEPROM | 0x0040 | 0x4 | quiz society | Quiz answers in society: first word asked, second word correct; percent = correct x 100 / asked | u16le x2 | confirmed |
+| cartridge EEPROM | 0x0044 | 0x4 | quiz literature history | Quiz answers in literature/history: first word asked, second word correct; percent = correct x 100 / asked | u16le x2 | confirmed |
+| cartridge EEPROM | 0x0048 | 0x2 | percent sports | Stored correct-answer percentage for sports, snapshotted from the counts at one story point | u16le | likely |
+| cartridge EEPROM | 0x004a | 0x2 | percent arts | Stored correct-answer percentage for arts | u16le | likely |
+| cartridge EEPROM | 0x004c | 0x2 | percent science | Stored correct-answer percentage for science | u16le | likely |
+| cartridge EEPROM | 0x004e | 0x2 | percent society | Stored correct-answer percentage for society | u16le | likely |
+| cartridge EEPROM | 0x0050 | 0x2 | percent literature history | Stored correct-answer percentage for literature/history | u16le | likely |
 | cartridge EEPROM | 0x0052 | 0x2 | unused 52 | Not written by the game (stays zero) | - | confirmed |
-| cartridge EEPROM | 0x0054 | 0x2 | magic | Save marker 0x0710; the game treats the save as present only if this word reads 0x0710 (tried 3 times) | u16le const | confirmed |
+| cartridge EEPROM | 0x0054 | 0x2 | magic | Save marker 0x0710; the save counts as present only if this word reads 0x0710 (tried 3 times) | u16le const | confirmed |
 | cartridge EEPROM | 0x0056 | 0x2a | unused 56 | Not written by the game (stays zero) | - | confirmed |
-| cartridge EEPROM | 0x0080 | 0x3c | quiz cat state | 15 question categories, 4 bytes each: remaining/working count and the last question number picked. Kept across new games | u16le x2 per category | likely |
-| cartridge EEPROM | 0x00bc | 0x14a | quiz used bitmaps | Per-category bitmaps of questions already asked (one bit per question), so questions are not repeated; kept across new games | bitflags | likely |
-| cartridge EEPROM | 0x0190 | 0x2 | clear marker | Inside the question bitmap area: the special save writes 0x0222 here; on a menu the game reads it back to set clear_flag. A later normal save overwrites it with bitmap bits | u16le const | likely |
-| cartridge EEPROM | 0x0206 | 0x2 | quiz cycle flags | One bit per category, toggled each time a category runs out of questions and is reset | bitflags | likely |
-| cartridge EEPROM | 0x0208 | 0x4 | quiz cycle seen | Two bit masks per category: category finished once / finished twice (after that, picks no longer count as new) | bitflags x2 | likely |
-| cartridge EEPROM | 0x020c | 0x2 | questions seen | Number of different questions met so far, capped at 5000; used for the 消化設問率 (questions-used percentage) on the time page | u16le | likely |
-| cartridge EEPROM | 0x020e | 0x2 | clear flag | Set to 2 when a special save (probably after finishing the game) is made | u16le | guessed |
+| cartridge EEPROM | 0x0080 | 0x3c | quiz cat state | 15 question categories, 4 bytes each: remaining count and last question picked. Kept across new games | u16le x2 per category | likely |
+| cartridge EEPROM | 0x00bc | 0x14a | quiz used bitmaps | Per-category bitmaps of asked questions (one bit each), so questions repeat only after a reset; kept across new games | bitflags | likely |
+| cartridge EEPROM | 0x0190 | 0x2 | clear marker | Inside the bitmap area: the special save writes 0x0222 here; a menu reads it back to set the clear flag. A later normal save overwrites it | u16le const | likely |
+| cartridge EEPROM | 0x0206 | 0x2 | quiz cycle flags | One bit per category, toggled each time a category runs out and resets | bitflags | likely |
+| cartridge EEPROM | 0x0208 | 0x4 | quiz cycle seen | Two bit masks per category: finished once / finished twice (then picks stop counting as new) | bitflags x2 | likely |
+| cartridge EEPROM | 0x020c | 0x2 | questions seen | Different questions met so far, capped at 5000; feeds the questions-used percentage page | u16le | likely |
+| cartridge EEPROM | 0x020e | 0x2 | clear flag | Set to 2 when the special (probably post-game) save is made | u16le | guessed |
 | cartridge EEPROM | 0x0210 | 0x2 | value 2d0 | Last word of the kept-across-games block; no other use found | u16le | guessed |
 | cartridge EEPROM | 0x0212 | 0x5ec | unused 212 | Not written by the game (stays zero) | - | confirmed |
 | cartridge EEPROM | 0x07fe | 0x2 | test word | Last word of the chip: routines write/read the life value here, but nothing calls them | u16le | guessed |
@@ -74,13 +76,13 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0xeeprom:0010 | 0x2 | eep_flags_7b2 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 8); reader 4000:bfbb; 4000:26f5 (=3), 4000:1e9e/1ea8 (clear bits); test save: 0 [guessed] | 4000:bf2c |
 | 0xeeprom:0012 | 0x2 | eep_state_7ac | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 9); reader 4000:bfbb; about 70 references in bank 4; test save: 0 [guessed] | 4000:bf2c |
 | 0xeeprom:0014 | 0x2 | eep_flags_132 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 10); reader 4000:bfbb; 4000:3c96/3c9d; cleared 4000:0047; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:0016 | 0x2 | eep_count_136 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 11); reader 4000:bfbb; inc 4000:1e6e; printed by status page 4000:468a; test save: 0 [guessed] | 4000:bf2c |
+| 0xeeprom:0016 | 0x2 | eep_count_136 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 11); reader 4000:bfbb; inc 4000:1e6e; printed (low byte) by status page 4000:468a; all saves 0 [likely] | 4000:bf2c |
 | 0xeeprom:0018 | 0x2 | eep_value_138 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 12); reader 4000:bfbb; read 4000:02be; test save: 0 [guessed] | 4000:bf2c |
 | 0xeeprom:001a | 0x2 | eep_story_flags | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 13); reader 4000:bfbb; or at 4000:1ee2,2bb1,5d95,7302,c451,c46e,c4eb,c542; test save: 0 [likely] | 4000:bf2c |
 | 0xeeprom:001c | 0x2 | eep_item_11e | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 14); reader 4000:bfbb; +5 at 4000:55e9; status page 4000:468a; new game 0 (4000:6560) [likely] | 4000:bf2c |
 | 0xeeprom:001e | 0x2 | eep_item_120 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 15); reader 4000:bfbb; +5 at 4000:55f2, dec 4000:22f6; status page 4000:468a; new game 0 [likely] | 4000:bf2c |
 | 0xeeprom:0020 | 0x2 | eep_item_122 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 16); reader 4000:bfbb; +2 at 4000:55e0; dec with life refill 4000:4fa3/4fa7; new game 0 [likely] | 4000:bf2c |
-| 0xeeprom:0022 | 0x2 | eep_item_124 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 17); reader 4000:bfbb; inc 4000:04e4/42ae, dec 4000:4286; status page 4000:468a [guessed] | 4000:bf2c |
+| 0xeeprom:0022 | 0x2 | eep_item_124 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 17); reader 4000:bfbb; inc 4000:04e4/42ae, dec 4000:4286; printed (low byte) by status page 4000:468a; all saves 0 [likely] | 4000:bf2c |
 | 0xeeprom:0024 | 0x2 | eep_mask_126 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 18); reader 4000:bfbb; new game 4000:6544 sets 0xFF; and 4000:04da; test save: 0x00FF [likely] | 4000:bf2c |
 | 0xeeprom:0026 | 0x2 | eep_state_7c2 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 19); reader 4000:bfbb; set 4000:254c,3967,39a9; test save: 0 [guessed] | 4000:bf2c |
 | 0xeeprom:0028 | 0x2 | eep_sages_count | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 20); reader 4000:bfbb; cmp 7 at 4000:1db5/1ecc, inc 4000:1ed4; test save: 0 [guessed] | 4000:bf2c |
@@ -112,7 +114,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0xeeprom:0212 | 0x5ec | eep_unused_212 | no writer covers it; diff all states 0 [confirmed] | - |
 | 0xeeprom:07fe | 0x2 | eep_test_word | 4000:be7c (write), 4000:bead (read); no call sites found; test save: 0 [guessed] | - |
 
-## Game code that changes saved values (19)
+## Game code that changes saved values (28)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -135,3 +137,12 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:7302 | store_genre_percents | RAM 0x7E4-0x7EC,  story_flags bit 0x4000 |
 | 4000:0370 | pick_question | RAM 0x140-0x2CD (category record,  bitmap,  cycle flags,  seen count) |
 | 4000:468a | status_time_page | display |
+| 4000:bd56 | save_prompt_handler | RAM 0x708 cursor,  save_all call,  next scene |
+| 4000:5188 | record_position | RAM 0x12C/0x12E (saved X/Y) |
+| 4000:1d71 | map_start | RAM 0x12C/0x12E (saved X/Y) |
+| 4000:55d3 | pickup_event | items 0x11E/0x120/0x122 |
+| 4000:2246 | use_item | items 0x11E/0x120/0x122,  hp |
+| 4000:4f40 | use_healing_item_menu | hp,  item 0x122 |
+| 4000:e73c | clear_save_menu | eeprom 0x54 + 0x80-0x211 (via bf4b),  eeprom 0x190 = 0x0222 |
+| 4000:f037 | erase_menu | eeprom zeroed (via bf7e) |
+| 4000:ebff | clear_check_menu | RAM 0x2CE via check_clear_marker |

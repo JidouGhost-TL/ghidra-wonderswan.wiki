@@ -19,19 +19,20 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** It is a 16-bit sum of little-endian words, computed at d000:b0a6: per slot, the battle save covers 33eb-53ba and is stored at 53c0, plus a whole-area sum over 33eb-741a stored twice, at 33e9 and 7426, next to a signature 007b at 33e7/7424. The clear records use a separate word sum at c000:4d5a, known from code only because those records have always been empty. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each slot ends with an in-use marker (007B, FFFF when empty, must equal the area signature) and a 16-bit sum of little-endian words computed in 16-byte strides: the battle save covers 33EB-53BA, Data slots their first FD0h bytes (d000:b0a6), clear records a plain 17-word sum (c000:4d5a). The whole area 33EB-741A is covered by a second stride sum stored twice (33E9, 7426) next to two signature copies (33E7, 7424). On any mismatch at start-up (d000:af3c) the game rebuilds the area with all slots empty.
 
-**What the save holds:** 79 fields are mapped, including work memory, signature, area checksum, suspend: money, suspend: total turns, suspend: owner name, suspend: battle units, suspend: battle objects, suspend: marker, suspend: checksum, signature copy, area checksum copy, console profile.
+**What the save holds:** 108 fields are mapped, including work memory, signature, area checksum, suspend: money, suspend: map turn, suspend: map cursor row, suspend: map cursor column, suspend: total turns, suspend: owner name, suspend: battle units, battle unit +13 HP, battle unit +15 energy, battle unit +17 max HP, battle unit +19 max energy and more.
 
 **How to save and load:**
 
-- During a battle: open the map menu (press A on an empty square), choose セーブ (Save) and answer はい (Yes). This keeps one battle save; resume it with コンティニュー (Continue) on the title menu.
-- Between battles the game also has two numbered save slots (Data 1 and Data 2); load them with ロード (Load) on the title menu.
-- コンティニュー can only be chosen when a battle save exists; otherwise the cursor skips it.
-- When a part of the story is finished, a short clear record is kept for transfer to the next part (データ転送).
-- The save is protected by checksums; if the save memory is damaged the game clears all slots at power-on.
+- During a battle: move the cursor to an empty square and press A to open the map menu, choose Save (5th item) and answer Yes. This keeps one battle save.
+- Resume it with Continue on the title menu; Continue is skipped when no battle save exists.
+- Between battles the game also has two numbered save slots (Data 1 and Data 2); load them with Load on the title menu.
+- When a part of the story is finished, a short clear record is kept for transfer to the next part.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen save map](Super-Robot-Taisen-Compact-2-Dai-2-bu-Uchuu-Gekishin-Hen-Save-map)**
 

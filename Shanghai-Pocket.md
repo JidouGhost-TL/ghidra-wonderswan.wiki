@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/shanghai-pocket/opening/f000048.png"><img src="images/shanghai-pocket/opening/f000048.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000208.png"><img src="images/shanghai-pocket/title-menus/f000208.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000414.png"><img src="images/shanghai-pocket/title-menus/f000414.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000538.png"><img src="images/shanghai-pocket/title-menus/f000538.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f001002.png"><img src="images/shanghai-pocket/title-menus/f001002.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f001364.png"><img src="images/shanghai-pocket/title-menus/f001364.png" width="224" alt="Shanghai Pocket screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Shanghai-Pocket-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Shanghai-Pocket-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -72,18 +72,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x7e00-0x7f1f (288 bytes) <-> RAM 0x17e00
 
-**Checksum:** None. Only the 4-byte signature "MS 01 03" at 0x7e00 is checked, at 9000:828c; if it does not match, the 0x120-byte block is reset from ROM defaults at linear address 0xbc264.
+**Checksum:** None. The save is protected only by the 4-byte signature "MS" 01 03 at SRAM 0x7e00: at power-on the boot check (9000:828c) compares those 4 bytes and, on any mismatch, reformats the whole 0x120-byte block from ROM defaults. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 20 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: LEVEL, console owner data.
+**What the save holds:** 22 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: TIME, Shanghai: LEVEL, Shanghai: ROW1 tile design, Shanghai: ROW2 tile design, console owner data.
 
 **How to save and load:**
 
 - The game saves by itself: there is no save or load menu.
-- Options set on each game's CONFIG screen (music, time limit, level, tile designs) are kept as soon as you change them.
+- Options set on each mode's CONFIG screen (music, time limit, difficulty, tile designs) are kept the moment you change them; B cancels back to the values kept when the screen opened.
 - Cleared SHANGHAI zodiac boards, CHALLENGE progress with times and undos, and the KONG KONG and GOLD RUSH high scores are also kept automatically.
 - Just switch the game on to continue: the stored options and progress are used straight away.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Shanghai Pocket save map](Shanghai-Pocket-Save-map)**
 

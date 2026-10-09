@@ -56,19 +56,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x407e-0x40b4 (55 bytes) <-> RAM 0x14031
 - SRAM 0x40c8-0x40e7 (32 bytes) <-> RAM 0x14052
 
-**Checksum:** Each block stores a 16-bit little-endian value at offset +0, after a 4-byte header with a "UM" marker at +2: the low byte is the 8-bit sum and the high byte is the 8-bit XOR of the data bytes that follow. The code writes this at e000:0f00 and checks it at e000:0f6d. Verified by recomputing it over real saves made by playing, including story, settings and training blocks at offsets such as 0x0006, 0x012D and 0x1519.
+**Checksum:** Each save block keeps a 2-byte check (low byte = 8-bit sum, high byte = 8-bit XOR) computed over the data bytes after the 4-byte header, stored u16le at the block start next to the 'UM' marker (checksum routine e000:0f00, stamped by the writer e000:0fa9, verified per copy by e000:0f6d). On mismatch the game repairs the bad copy from the good one (e000:0f1b) and, at boot, rewrites defaults when both copies fail (e000:0x1220). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 26 fields are mapped, including settings block checksum, settings block marker, settings block copy, story block checksum, story block marker, story continue stage, story block copy, training slot checksum, training slot marker, training slot copy, training slot.
+**What the save holds:** 29 fields are mapped, including settings block checksum, settings block marker, right button upper action, right button lower action, upper-left button group, lower-left button group, settings block copy, story block checksum, story block marker, play level setting, saved story play level, story continue stage, stages reached, per-stage event flags and more.
 
 **How to save and load:**
 
 - Story Mode: when you lose a battle the game asks Continue (yes/no) and then Save (yes/no); choose Save "yes" to record the stage you reached.
-- To load: Main Menu > Story Mode > Continue (つづきから). This option only appears once a story save exists; Delete Data (データ消去) clears it.
+- To load: Main Menu > Story Mode > Continue. This option only appears once a story save exists; Delete Data clears it.
 - Training Mode (育成モード > キャラクター育成): after a battle pick Save (セーブ) from the menu, choose one of three slots and confirm with YES. Load it from the same menu with Load (ロード).
-- The Play Level and button setup chosen under Option are also kept in the save.
+- Option > Play Level (Kids/Normal/Hard) saves at once when you pick it, and new story games start at that level.
+- Option > Button Setup: punch<->kick and special<->move rows swap the assignments; choose the save row to keep them.
 - Everything is kept on the cartridge's battery-backed memory, each record stored twice so a damaged copy can be recovered.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ultraman-hikari-no-kuni-no-shisha/ultraman-hikari-no-kuni-no-shisha.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Ultraman: Hikari no Kuni no Shisha save map](Ultraman-Hikari-no-Kuni-no-Shisha-Save-map)**
 

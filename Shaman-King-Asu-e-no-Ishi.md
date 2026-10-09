@@ -28,19 +28,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x4f0-0x9b7 (1,224 bytes) <-> RAM 0x054a
 - SRAM 0x135a-0x1421 (200 bytes) <-> RAM 0x0a20
 
-**Checksum:** It is a custom 16-bit sum of (word value plus its index) modulo 0x10000: per slot over 0x4CD words, stored at slot+0x99A, plus an overall total over 0x20-0x1357 (0x99C words) stored at 0x1358; computed by the routine at 4000:01a2, stored at 4000:012e and checked at power-on at 4000:00e2. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each slot ends with a 16-bit check word: the sum of (little-endian word[i] + i) over the slot's 0x4CD words, mod 0x10000, stored at slot+0x99A; a second word at 0x1358 protects both slots plus their checks (0x99C words from 0x20) with the same algorithm (computed by 4000:01a2, stored by 4000:012e, verified at power-on by 4000:00e2 from 5000:0c0a). At power-on a slot whose check fails is erased; the slot-1 check also covers the total, so one corrupt slot wipes both saves. The signature '- Shaman King !-' at 0x10 guards the whole area (mismatch reformats everything); the 200 counter bytes and internal EEPROM are unprotected/unused.
 
-**What the save holds:** 50 fields are mapped, including signature, slots, save count, party, roster, roster[n] number, roster[n] smp, roster[n] waza, roster[n] tai, roster[n] kokoro, roster[n] gp, roster[n] element levels, hdr copy, pos x and more.
+**What the save holds:** 58 fields are mapped, including signature, slots, save no, party, roster, roster[n] number, roster[n] id, roster[n] flags, roster[n] smp, roster[n] waza, roster[n] tai, roster[n] kokoro, roster[n] gp, roster[n] element levels and more.
 
 **How to save and load:**
 
-- Save from the field menu: press Start on the map, choose 記録, pick 記録1 or 記録2 and answer はい (yes).
-- There are two save slots; each shows the chapter (e.g. 第1廻 初めてのバトル), the party portrait and a save number.
-- After saving the game asks whether to quit (続ける keeps playing, 終了 quits).
-- To load: at the title choose つづきから (the cursor starts there once a save exists) and pick a slot.
+- Save from the field menu: press Start on the map, choose Record, pick record 1 or 2 and answer yes.
+- There are two save slots; each shows the story scene (e.g. chapter 1 'first battle'), the party portraits and a save number.
+- After saving the game asks whether to quit (continue keeps playing, quit ends the session).
+- To load: at the title screen choose Continue (the cursor starts there once a save exists) and pick a slot.
 - After finishing the game, loading that slot offers a new game that keeps all abilities except special moves.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shaman-king-asu-e-no-ishi/shaman-king-asu-e-no-ishi.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Shaman King: Asu e no Ishi save map](Shaman-King-Asu-e-no-Ishi-Save-map)**
 

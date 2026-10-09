@@ -18,3 +18,9 @@ Part of [Sotsugyou for WonderSwan](Sotsugyou-for-WonderSwan); all games: [Home](
 <tr><td><a href="images/sotsugyou-for-wonderswan/title-menus/f003848.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f003848.png" width="224" alt="Frame 3,848 after pressing START, A, A, A, START, B, B, X3, A, B, X3, A, START, A, START"></a><br><sub>Frame 3,848 after pressing START, A, A, A, START, B, B, X3, A, B, X3, A, START, A, START</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/sotsugyou-for-wonderswan/debug/r5c-consumer-watch-27-snap3000.png"><img src="images/sotsugyou-for-wonderswan/debug/r5c-consumer-watch-27-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

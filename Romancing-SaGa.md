@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/romancing-saga/opening/f001188.png"><img src="images/romancing-saga/opening/f001188.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f001728.png"><img src="images/romancing-saga/opening/f001728.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f003472.png"><img src="images/romancing-saga/opening/f003472.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f003652.png"><img src="images/romancing-saga/opening/f003652.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f004602.png"><img src="images/romancing-saga/opening/f004602.png" width="224" alt="Romancing SaGa screenshot"></a> <a href="images/romancing-saga/opening/f005322.png"><img src="images/romancing-saga/opening/f005322.png" width="224" alt="Romancing SaGa screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Romancing-SaGa-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Romancing-SaGa-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -29,19 +29,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x40-0xeeb (3,756 bytes) <-> RAM 0xc60e
 
-**Checksum:** Each slot has a 16-bit sum of its 0xEAC bytes added one by one into a cumulative total, stored little-endian at 0x22+4n, written at c000:02d2 and checked at c000:12e7/c000:036f. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the 4 slots is protected by a 16-bit byte sum over its 0xEAC bytes, stored little-endian in the slot table (writer c000:02d2, checker c000:12e7). At power-on (c000:1257) and whenever the save/load list opens (c000:0428), a used slot whose sum mismatches is silently erased (filled with 0xCC, flag cleared); the header itself has no checksum, and a bad header signature reformats the whole save area instead.
 
-**What the save holds:** 64 fields are mapped, including signature, last slot, slot1 checksum, slot1 used, slot2 checksum, slot2 used, slot3 checksum, slot3 used, slot4 checksum, slot4 used, slots, party, m1 name, m1 hp and more.
+**What the save holds:** 65 fields are mapped, including signature, last slot, slot1 checksum, slot1 used, slot2 checksum, slot2 used, slot3 checksum, slot3 used, slot4 checksum, slot4 used, slots, y assign, opt sound, opt b button and more.
 
 **How to save and load:**
 
-- Save from the field menu: press START, switch to the command menu, pick セーブ, choose one of 4 slots and answer はい to セーブしますか?; the game shows セーブしました.
-- Each slot shows the lead character (portrait, name, HP), play time, gold (きんか), jewels (ジュエル) and the current place; empty slots read セーブデータがありません.
+- Save from the field menu: press START, open the command menu, pick Save, choose one of 4 slots and answer Yes.
+- Each slot shows the lead character (portrait, name, HP), play time, gold, jewels and the current place; empty slots say no data.
 - There is no automatic save.
-- To load: at the title screen choose LOAD (only selectable when a save exists), pick a slot and answer ロードしますか? with yes.
-- If a slot's data is damaged the game quietly empties that slot at power-on.
+- To load: at the title screen choose LOAD (only selectable when a save exists), pick a slot and answer Yes.
+- If a slot's data is damaged the game quietly empties that slot when it is powered on or the list is opened.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/romancing-saga/romancing-saga.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Romancing SaGa save map](Romancing-SaGa-Save-map)**
 

@@ -19,18 +19,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** It uses CRC-16/X-25 (reflected polynomial 0x8408, initial value 0xFFFF, xorout 0xFFFF) computed over slot bytes 0x0000-0x1AA1, stored little-endian at slot+0x1AA2, via the routine at 8000:79b4 with its table at 8000:79fa. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save file ends with a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) computed over the 0x1AA2 bytes before it and stored little-endian at file offset 0x1AA2; the writer is 4c6c:18d6 (algorithm 8000:79b4, table 8000:79fa) and the check is 4c6c:1813/1826. A file is accepted only when its "WV" magic, zero flag byte and CRC all pass (c000:00f6); otherwise it is treated as empty and never loaded.
 
-**What the save holds:** 62 fields are mapped, including working area, slots, magic, valid flag, turn, area, play time, supply points, units, table, checksum.
+**What the save holds:** 63 fields are mapped, including working area, slots, magic, valid flag, turn, area, play time, supply points, units, table, checksum.
 
 **How to save and load:**
 
 - The game saves to the cartridge battery memory, which holds three save files.
-- To save: during a battle, press START on the map to open the menu, choose セーブ, then pick one of the three files (a used file asks before it is overwritten). The game shows セーブしました。
+- To save: during a battle, press START on the map to open the menu, choose Save, then pick one of the three files (a used file asks before it is overwritten). The game shows a "saved" message.
 - Each file shows the area, difficulty, turn number, supply points and play time.
-- To load: on the title screen choose コンティニュー, pick a file and answer はい; the game shows ロードしました。 The map menu also has a ロード (load) entry.
+- To load: on the title screen choose Continue, pick a file and answer yes; the game shows a "loaded" message. The map menu also has a Load entry.
+- A file with damaged data is treated as empty (NO DATA).
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-mono-eye-gundams/sd-gundam-g-generation-mono-eye-gundams.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [SD Gundam G Generation: Mono-Eye Gundams save map](SD-Gundam-G-Generation-Mono-Eye-Gundams-Save-map)**
 

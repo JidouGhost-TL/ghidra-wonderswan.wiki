@@ -15,3 +15,9 @@ Part of [Mobile WonderGate](Mobile-WonderGate); all games: [Home](Home). Emulato
 <tr><td><a href="images/mobile-wondergate/title-menus/f000460.png"><img src="images/mobile-wondergate/title-menus/f000460.png" width="224" alt="Frame 460 after pressing A, START"></a><br><sub>Frame 460 after pressing A, START</sub></td><td><a href="images/mobile-wondergate/title-menus/f000572.png"><img src="images/mobile-wondergate/title-menus/f000572.png" width="224" alt="Frame 572 after pressing A, START, START"></a><br><sub>Frame 572 after pressing A, START, START</sub></td><td><a href="images/mobile-wondergate/title-menus/f001824.png"><img src="images/mobile-wondergate/title-menus/f001824.png" width="224" alt="Frame 1,824 after pressing A, START, START, B, B, X3, START, B, X3, START, A"></a><br><sub>Frame 1,824 after pressing A, START, START, B, B, X3, START, B, X3, START, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/mobile-wondergate/title-menus/f000460.png"><img src="images/mobile-wondergate/title-menus/f000460.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

@@ -66,19 +66,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x2250-0x2a56 (2,055 bytes) <-> RAM 0x1c8b
 
-**Checksum:** It is a 32-bit byte sum stored after each block of data: the suspend sum covers 426c-797b and is stored at 798c, while each file's sum covers 0x807 bytes starting at 2250+n*0x807 and is stored at 797c+4n; both are written at 2000:346e and checked at 2000:3540, where a bad sum is set to ffffffff, and resuming a game zeroes the suspend sum. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save is protected by a plain 32-bit sum of every byte in its area, stored low word first right after the data: each 2055-byte file at 2250+n*0x807 is summed into 797c+4n (2000:3407), and the whole suspend area 426c-797b is summed into 798c (2000:346e). At power-on the game recomputes both and writes ffffffff over any stored sum that does not match (2000:3540); a zero sum means the slot is empty and is skipped. Resuming a suspended game zeroes its checksum (4000:49a2), so a suspend works exactly once; loading a file zeroes it too (4000:440c).
 
-**What the save holds:** 57 fields are mapped, including signature, palette backup, suspend record (whole), play time minutes, play time hours, party formation, character records, character current HP, character max HP, character MP, character number, character level, character names, gil and more.
+**What the save holds:** 61 fields are mapped, including signature, palette backup, suspend record (whole), play time minutes, play time hours, party formation, character records, character current HP, character max HP, character MP, character number, character level, character names, gil and more.
 
 **How to save and load:**
 
-- Suspend (ちゅうだん): open the field menu with START, pick ちゅうだん, answer はい. You can then turn the power off.
-- Save files (セーブ): the セーブ item in the same menu works only at save points; it writes one of the save files.
-- To continue a suspended game: at the title press a button, choose さいかい, answer はい. The suspended game is used up when you resume it.
-- To load a save file: at the title choose ロードゲーム (it appears once a save file exists).
+- Suspend: open the field menu with START, pick the suspend option, answer yes. You can then turn the power off.
+- Save files: the save option in the same menu works only at save points; it writes one of the four save files.
+- To continue a suspended game: at the title press a button, choose resume, answer yes. The suspended game is used up when you resume it.
+- To load a save file: at the title choose load game (it appears once a save file exists).
 - If no save exists the title has no menu and a button press starts a new game.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy-iv/final-fantasy-iv.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Final Fantasy IV save map](Final-Fantasy-IV-Save-map)**
 

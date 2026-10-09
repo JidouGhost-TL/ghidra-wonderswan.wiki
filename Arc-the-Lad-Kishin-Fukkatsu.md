@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/arc-the-lad-kishin-fukkatsu/opening/f000148.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f000148.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f000950.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f000950.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001076.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001076.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001648.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001648.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001884.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001884.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f002054.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f002054.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Arc-the-Lad-Kishin-Fukkatsu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Arc-the-Lad-Kishin-Fukkatsu-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -165,18 +165,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x28-0x595 (1,390 bytes) <-> RAM 0x0800
 
-**Checksum:** It is a plain 16-bit sum of the bytes from the slot start (including the 8-byte marker) through end-1, stored as a little-endian 16-bit value at the slot end (for file 1, the sum of 0020-0595 is stored at 0596), computed at f000:32fa, written at f000:3255 and checked at f000:31f9. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save file and the suspend slot end with a plain 16-bit sum of all their bytes from the slot start (including the 8-byte marker) through the last data byte, stored little-endian in the 2 bytes right after the data (file 1: sum of 0020-0595 stored at 0596). It is computed at f000:32fa, written at f000:3255 and checked at f000:31f9; a file whose marker or sum mismatches is treated as empty. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 56 fields are mapped, including signature, file marker, location, window colour, party, play time: hours, play time: minutes, play time: seconds, play time: 1/76 s, character records, character: level, character: HP, character: MP, file checksum and more.
+**What the save holds:** 66 fields are mapped, including signature, file marker, location, window colour, party, item counts, money high, money low, play time: hours, play time: minutes, play time: seconds, play time: 1/76 s, party tile X, party tile Y and more.
 
 **How to save and load:**
 
 - Arc the Lad: Kishin Fukkatsu keeps its saves in the cartridge's battery-backed memory, in three files plus one suspend slot.
 - The game offers to save at story points: a "where do you want to save?" list (どこにセーブしますか?) appears with files 1-3; pick a file to save there.
-- The save list shows the place name, play time (hours:minutes) and the level, HP and MP of the party.
-- To load, choose Load on the title screen (it is already selected when a save exists) and pick a file. Continue appears instead when only a suspended game exists.
+- The file list shows the place name, play time (hours:minutes) and the level, HP and MP of the party members.
+- To load, choose Load on the title screen (already selected when a save exists) and pick a file. Continue appears instead when only a suspended game exists.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/arc-the-lad-kishin-fukkatsu/arc-the-lad-kishin-fukkatsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Arc the Lad: Kishin Fukkatsu save map](Arc-the-Lad-Kishin-Fukkatsu-Save-map)**
 

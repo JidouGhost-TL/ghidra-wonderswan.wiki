@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/xi-sai-little/opening/f000050.png"><img src="images/xi-sai-little/opening/f000050.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/opening/f000292.png"><img src="images/xi-sai-little/opening/f000292.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000250.png"><img src="images/xi-sai-little/title-menus/f000250.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000450.png"><img src="images/xi-sai-little/title-menus/f000450.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000572.png"><img src="images/xi-sai-little/title-menus/f000572.png" width="224" alt="XI [sai] Little screenshot"></a> <a href="images/xi-sai-little/title-menus/f000728.png"><img src="images/xi-sai-little/title-menus/f000728.png" width="224" alt="XI [sai] Little screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](XI-sai-Little-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](XI-sai-Little-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -29,20 +29,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x3550-0x3a87 (1,336 bytes) <-> RAM 0x121b8
 
-**Checksum:** The checksum is a 16-bit sum of the bytes at offsets 0x10-0x537 of the block (0x528 bytes), stored little-endian at offset 0x0e; it is written by code at f000:85f2-860b and checked at f000:80ec-8105. Verified by recomputing it over real saves made by playing.
+**Checksum:** 16-bit sum of the 0x528 payload bytes at block offsets +0x10..+0x537, stored little-endian at offset +0x0e; written by f000:85f2-860b (twin f000:8d5a-8d73) and checked by f000:80ec-8105 (twin f000:8e0c-8e25). On mismatch the loader copies the backup block over the main block and retries; if the checksum still fails after 2 tries it shows a bad-data message and returns to the LOAD DATA? prompt, and if the title text is bad in both copies it boots with default records as if no save existed.
 
-**What the save holds:** 16 fields are mapped, including signature, checksum, backup copy.
+**What the save holds:** 16 fields are mapped, including signature, checksum, endless ranking, time limited ranking, start level, unlocked level, backup copy.
 
 **How to save and load:**
 
 - The game saves to the cartridge only when you ask it to.
-- To save: during play press START to pause, choose EXIT, then answer YES (A button) to SAVE DATA?.
+- To save: during play press START to pause, choose EXIT, then answer YES (A button) to SAVE DATA?; leaving the trial mode menu (EXIT/B button) also asks to save.
 - If a save already exists, the game shows one more confirmation (A = yes) before overwriting it.
 - The save keeps the best-score tables, puzzle progress, the unlocked starting level and one menu setting; a game in progress is not saved.
 - To load: at the title screen press START; when LOAD DATA? appears, press A for YES (LOAD FINISHED is shown).
 - A second copy of the save is kept automatically and is used if the first one is damaged.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/xi-sai-little/xi-sai-little.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [XI [sai] Little save map](XI-sai-Little-Save-map)**
 

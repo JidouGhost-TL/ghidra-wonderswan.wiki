@@ -17,6 +17,12 @@ Part of [Romancing SaGa](Romancing-SaGa); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/romancing-saga/opening/f007422.png"><img src="images/romancing-saga/opening/f007422.png" width="224" alt="Frame 206 after pressing START"></a><br><sub>Frame 206 after pressing START</sub></td><td><a href="images/romancing-saga/title-menus/f000348.png"><img src="images/romancing-saga/title-menus/f000348.png" width="224" alt="Frame 348 after pressing START, A"></a><br><sub>Frame 348 after pressing START, A</sub></td><td><a href="images/romancing-saga/title-menus/f000730.png"><img src="images/romancing-saga/title-menus/f000730.png" width="224" alt="Frame 730 after pressing START, A, A"></a><br><sub>Frame 730 after pressing START, A, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/romancing-saga/debug/r5c-consumer-watch-21-snap3000.png"><img src="images/romancing-saga/debug/r5c-consumer-watch-21-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+
 ## Other screens reached by automated play (11)
 
 <table>

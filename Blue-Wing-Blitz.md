@@ -26,20 +26,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x6a00-0x6bff (512 bytes) <-> RAM 0x10f00
 - SRAM 0x7600-0x79ff (1,024 bytes) <-> RAM 0x10800
 
-**Checksum:** An 8-bit sum: byte 0x6C00 holds marker 0x49, and byte 0x6C01 holds the 8-bit sum of bytes 0x6000-0x6C00 (0xC01 bytes, marker included), written by code at f000:7f50-7f6b and checked at load by f000:801f-8044. A short save uses the same rule over 0x7600-0x7A00, stored into 0x7A01, though that path only exists in code and has never been filled. Verified by recomputing it over real saves made by playing.
+**Checksum:** An 8-bit sum protects the save: byte 0x6C00 holds marker 0x49 and byte 0x6C01 holds the 8-bit sum of bytes 0x6000-0x6C00 (0xC01 bytes, marker included), written by f000:7f50-7f6b and checked on load by f000:801f-8044 (load) and f000:8183-81a0 (boot check), which report failure in a result register without copying anything back. A second, short save uses the same rule over 0x7600-0x7A00 into 0x7A01, but no played game ever filled it. Verified by recomputing it over real saves made by playing.
 
 Save code (segment:offset): writes `f000:7df2`; reads `f000:7f83`.
 
-**What the save holds:** 35 fields are mapped, including work area (not save data), last save kind, turn number, player name, save marker, checksum, short save marker, not used.
+**What the save holds:** 47 fields are mapped, including work area (not save data), last save kind, unit index, units 10-63 (empty), turn number, save marker, checksum, not used.
 
 **How to save and load:**
 
-- The game saves on the cartridge's battery memory.
-- At the start of every turn on the map a banner shows "TURN nn/99" and "SAVE -> PUSH START": press START there to save the mission as it stands.
-- There is one mission save; a new save replaces the old one. (The game also has a second, smaller save kind that was not seen in play.)
-- To load, choose CONTINUE on the title screen (the cursor starts on it when a save exists). The map comes back at the saved turn.
+- The game saves into the cartridge's battery memory.
+- At the start of every turn on the map a banner shows TURN nn/99 and SAVE -> PUSH START: press START there to save the mission as it stands.
+- There is one mission save; each new save replaces the old one.
+- To load, choose CONTINUE on the title screen (the cursor starts on it when a save exists); the map resumes at the saved turn.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/blue-wing-blitz/blue-wing-blitz.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Blue Wing Blitz save map](Blue-Wing-Blitz-Save-map)**
 

@@ -63,11 +63,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - cartridge EEPROM 0x0-0x7ff (2,048 bytes) <-> RAM 0x2000
 
-**Checksum:** None. Validity is only the "C of F X" signature at 0x7f6 and the word 0x55AA at 0x7fe, checked by code at 5000:1e9c and 5000:8c84; the writer at 5000:8cc5 computes no sum.
+**Checksum:** None. There is no checksum: a save is accepted when the word at 0x7fe is 0x55AA (checked by 5000:8c84 at power-on) and bytes 0x7f6-0x7fd read "C of F X" (checked by 5000:1e9c against ROM 5000:c269). If either check fails the game treats the cartridge as empty: it zeroes the progress bytes and deals fresh decks, and the title menu does not offer LOAD.
 
 Save code (segment:offset): writes `5000:7ebc`; reads not found.
 
-**What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, player character, card list of current character, deck, card slot: card number, card slot: in-use bit, signature, valid marker, console owner profile (not save data).
+**What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, ward occupants, player character, maximum life, current life, characters completed, events seen, card list of current character, deck, card slot: card number and more.
 
 **How to save and load:**
 
@@ -78,6 +78,8 @@ Save code (segment:offset): writes `5000:7ebc`; reads not found.
 - Character decks are kept even when you start a new game.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/x-card-of-fate/x-card-of-fate.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [X: Card of Fate save map](X-Card-of-Fate-Save-map)**
 

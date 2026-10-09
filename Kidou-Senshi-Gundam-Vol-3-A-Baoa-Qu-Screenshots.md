@@ -22,3 +22,9 @@ Part of [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa
 <tr><td><a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000842.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000842.png" width="224" alt="Frame 842 after pressing A, START, START, A"></a><br><sub>Frame 842 after pressing A, START, START, A</sub></td><td><a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f001092.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f001092.png" width="224" alt="Frame 1,092 after pressing A, START, START, A, START, A"></a><br><sub>Frame 1,092 after pressing A, START, START, A, START, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/debug/r5c-consumer-watch-17-snap3000.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/debug/r5c-consumer-watch-17-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

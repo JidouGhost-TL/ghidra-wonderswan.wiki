@@ -4,84 +4,117 @@ Part of [Front Mission](Front-Mission#save-data); all games: [Home](Home), [Save
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (34 fields, 19 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (40 fields, 24 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
-| cartridge SRAM | 0000 | 16674 | work memory | Game working memory used while playing (mech records, name list, inventory, map and battle buffers). Not save data: it is wiped when the game returns to the title after a suspend, and the save routines copy the parts they need out of it | - | confirmed |
-| cartridge SRAM | 4122 | 3016 | unused gap | Not written by any save routine; zero in every natural save | - | likely |
-| cartridge SRAM | 4cea | 3008 | suspend: battle units | Battle unit table of the suspended battle: 32 units of 94 bytes each (player and enemy mechs on the map). Copied as a whole from the in-battle unit table and copied back on CONTINUE. Not covered by the checksum | raw 32 x 94-byte records | confirmed |
-| cartridge SRAM | 4cea+n*5e+01 | 3 | suspend: unit map position (per unit) | Bytes that change when a unit moves on the map; most likely its map position | u8 x3 | guessed |
-| cartridge SRAM | 58aa | 2 | suspend: turn number | Current turn number of the suspended battle | u16le | confirmed |
-| cartridge SRAM | 58ac | 4 | suspend: battle view state | Four battle state bytes (RAM 15d1-15d4); the last two are set to 5 and 6 at the start of a battle | u8 x4 | guessed |
-| cartridge SRAM | 58b0 | 2 | suspend: map cursor | Map cursor column and row; on CONTINUE the screen position is derived from them (2*col-26, 2*row-17) | u8 x2 | likely |
-| cartridge SRAM | 58b2 | 64 | suspend: extra table copy | Copy of the 64-byte table kept at 7e4e (see below); all zero in the natural saves | raw | confirmed |
-| cartridge SRAM | 58f2 | 7424 | LOAD GAME slots 1-4 | Four normal save slots of 0x740 bytes at 58f2, 6032, 6772, 6eb2, same layout as the suspend record at 75f2. Empty (all zero) in the natural save, which only holds a suspend | 4 x record | confirmed |
-| cartridge SRAM | 75f2 | 2 | record checksum | Checksum of the record: 16-bit sum of the 0x39f little-endian words that follow (record bytes +2..+0x73f). Checked for each used slot at power-on; a bad sum marks the slot empty | u16le sum16 | confirmed |
-| cartridge SRAM | 75f4 | 4 | money | Money (credits), capped at 0xFFFFFF | u32le | confirmed |
-| cartridge SRAM | 75f8 | 16 | hero name | Name of the main character as entered on the pilot name screen , zero padded. Shown in the LOAD GAME list | ascii, zero padded | confirmed |
-| cartridge SRAM | 7608 | 12 | progress flags | Six 16-bit story/progress flag words. A new game sets the first word to 0x20; bits 0-1 are cleared at mission end, bit 1 is cleared on load | u16le x6 bitflags | likely |
-| cartridge SRAM | 7614 | 30 | turns per mission | Number of turns each finished mission took (one byte per mission, 0xff if 256 or more) | u8 x30 | likely |
-| cartridge SRAM | 7632 | 1 | mission number | Current mission number, counting from 0. Its value plus 1 also forms the high byte of the slot-used word | u8 | confirmed |
-| cartridge SRAM | 7633 | 1 | mission part | Sub-stage index within the mission; it selects the area value kept at record +0x3f8 and in the slot-used word | u8 | likely |
-| cartridge SRAM | 7634 | 17 | unknown block 1602 | 17 bytes copied from RAM 1602 | raw | guessed |
-| cartridge SRAM | 7645 | 456 | mech records | 19 mech (wanzer) records of 24 bytes, packed from the 26-byte mech table: word +0, byte +2 (slot number 1-19), word +3, bytes +0f..+19, bytes +05..+0c. Two mechs are filled at the first battle | packed records | confirmed |
-| cartridge SRAM | 780d | 171 | mech names | 19 mech names of 9 bytes each, ended with @ and zero padded | ascii, @ terminated, 9-byte slots | confirmed |
-| cartridge SRAM | 78b8 | 306 | pilot records | 18 pilot records of 17 bytes (pilots 1-18): pilot id word (0 = not in the party), a second word, 5 attribute bytes, then four experience words; the rest of each pilot comes from ROM on load | u16le,u16le,u8 x5,u16le x4 | confirmed |
-| cartridge SRAM | 79ea | variable | parts inventory (variable length) | Inventory counts: one byte per item number 0-861, but only for items whose ROM item entry has attribute bit 1 clear, so the length is fixed per ROM but not stored. All zero in the natural save | u8 per item | confirmed |
-| cartridge SRAM | after inventory | 1 | area value | Area value for the current mission part (RAM 15d5); also the low byte of the slot-used word | u8 | likely |
-| cartridge SRAM | after area | 84 | three-word table | 14 entries of three 16-bit words, purpose unknown (RAM 1941, 195f, 197d arrays); on load the 195f/197d pair feeds a pilot record | u16le x3 x14 | guessed |
-| cartridge SRAM | rest of record | variable | padding | Rest of the 0x740-byte record is zero | - | confirmed |
-| cartridge SRAM | 7d32 | 8 | format signature | Signature 22 22 55 55 88 88 aa aa. If it is missing when the game first saves, the whole save area 58f2-7d31 is cleared and the slot table reset | u16le x4 | confirmed |
-| cartridge SRAM | 7d3a | 10 | slot-used words | One word per record (LOAD GAME slots 1-4, then the suspend at 7d42): 0 = empty, else (mission number+1)*256 + area value. The suspend word is cleared as soon as the suspend is resumed, so a suspend can be continued once | u16le x5 | confirmed |
-| cartridge SRAM | 7d44 | 4 | slot level | Level shown in the LOAD GAME list for slots 1-4 (copy of 7d48 at save time) | u8 x4 | likely |
-| cartridge SRAM | 7d48 | 1 | last computed level | Level computed from the four experience words of the last pilot record at save time | u8 | likely |
-| cartridge SRAM | 7d49 | 259 | unused gap | Not written by the save routines; zero | - | likely |
-| cartridge SRAM | 7e4c | 1 | title menu mode | 0 = no save, 1 = LOAD GAME slots exist, 2 = suspend data exists (CONTINUE offered) | u8 | confirmed |
-| cartridge SRAM | 7e4d | 1 | last slot | Last used LOAD GAME slot (0-3), for the menu cursor | u8 | confirmed |
-| cartridge SRAM | 7e4e | 64 | extra table | 64-byte table copied into the suspend data at 58b2; zero in all natural saves; no other writer found | raw | guessed |
-| cartridge SRAM | 7e8e | 370 | unused | Zero | - | likely |
-| console EEPROM | 0000 | 2048 | not used | The game does not write the console EEPROM (identical to the blank one) | - | confirmed |
+| cartridge SRAM | 0000 | 16674 | work memory | Battle, map and menu scratch: mech work table, name buffer, inventory counts, map buffers. Not save data: wiped when play returns to the title, and the save routines copy out only the parts they keep | - | confirmed |
+| cartridge SRAM | 4122 | 968 | occupancy scratch | Tile occupancy map used only during battle: tile row*width+col holds unit index\|0x80. Zero at the title; never saved | u8 per tile | confirmed |
+| cartridge SRAM | 4cea | 3008 | suspend: battle units | 32 battle units of 94 bytes (player + enemy mechs on the map), copied whole and restored on CONTINUE. Not checksummed | 32 x 94-byte records | confirmed |
+| cartridge SRAM | 4cea+n*5e+00 | 1 | suspend: unit present | 0x00 = active unit (plotted on the map), 0xff = empty/inactive slot | u8 | confirmed |
+| cartridge SRAM | 4cea+n*5e+01 | 2 | suspend: unit map column/row | Map coordinates of the unit | u8 x2 | confirmed |
+| cartridge SRAM | 4cea+n*5e+03 | 1 | suspend: unit move byte A | Changes when the unit moves (facing or sub-position) | u8 | guessed |
+| cartridge SRAM | 4cea+n*5e+05 | 1 | suspend: unit move byte B | Changes when the unit moves | u8 | guessed |
+| cartridge SRAM | 4cea+n*5e+20 | 1 | suspend: unit link byte | Recomputed from mech data every time a suspend is resumed (halved when the status word is -1); empty slots flip ff to 00 through one resume cycle | u8 | confirmed |
+| cartridge SRAM | 4cea+n*5e+23 | 1 | suspend: unit action flag | Player unit flag 1->0 after its side acted | u8 | guessed |
+| cartridge SRAM | 4cea+n*5e+34 | 2 | suspend: unit status word | -1 for empty/inactive units | s16le | likely |
+| cartridge SRAM | 4cea+n*5e+rest | 78 | suspend: unit remaining bytes | Per-unit battle state not yet identified | raw | unknown |
+| cartridge SRAM | 58aa | 2 | suspend: turn number | Current battle turn | u16le | confirmed |
+| cartridge SRAM | 58ac | 4 | suspend: battle view state | Four battle state bytes; the last two are set to 5 and 6 at battle start | u8 x4 | guessed |
+| cartridge SRAM | 58b0 | 2 | suspend: map dimensions | Map width and height in tiles (30x24 in the first battle); the resume code also seeds the initial view origin from them (2*W-26, 2*H-17) | u8 x2 | confirmed |
+| cartridge SRAM | 58b2 | 64 | suspend: extra table copy | Copy of the 64-byte block at 7e4e; all zero in every save | raw | confirmed |
+| cartridge SRAM | record+000 | 2 | record checksum | 16-bit sum of the 0x39f little-endian words that follow (record bytes +2..+0x73f). A bad sum marks the slot empty at power-on | u16le sum16 | confirmed |
+| cartridge SRAM | record+002 | 4 | money | Credits, capped at 0xffffff | u32le | confirmed |
+| cartridge SRAM | record+006 | 16 | hero name | Hero name as entered (Roid in the saves), shown in the LOAD GAME list | ASCII, NUL padded | confirmed |
+| cartridge SRAM | record+016 | 12 | progress flags | Six story/progress flag words; a new game sets the first to 0x20; low bits clear at mission end and on load | u16le x6 bitflags | likely |
+| cartridge SRAM | record+022 | 30 | turns per mission | Turns each finished mission took (0xff if 256+) | u8 x30 | likely |
+| cartridge SRAM | record+040 | 1 | mission number | Current mission from 0; plus 1 it forms the high byte of the slot-used word | u8 | confirmed |
+| cartridge SRAM | record+041 | 1 | mission part | Sub-stage within the mission; selects the area value | u8 | likely |
+| cartridge SRAM | record+042 | 17 | mission setup block | 17 bytes from RAM 0x1602, written by mission setup code, unchanged across battle turns; purpose unknown | raw | unknown |
+| cartridge SRAM | record+053 | 456 | mech records | 19 mech records of 24 bytes: id word, slot number 1-19, a word, 11 body bytes, 8 equipment bytes (packed from the 26-byte work table; work bytes +0x0d..+0x0e are dropped) | packed records | confirmed |
+| cartridge SRAM | record+21b | 171 | mech names | Mech names in 9-byte slots ended with @ (Shrike, Raioh, ...). Only 18 default names exist; the 10-letter Supply Car overflows slot 17 into slot 18 | ASCII @-terminated | confirmed |
+| cartridge SRAM | record+2c6 | 306 | pilot records | 18 pilot records of 17 bytes (pilots 1-18): present-flag word, second id word, 5 attribute bytes, four experience words. Only the flag's nonzero-ness and the bytes from +0x11 on survive loading; the rest is refilled from ROM | u16,u16,u8 x5,u16 x4 | confirmed |
+| cartridge SRAM | record+3f8 | 486 | parts inventory | One count byte per stored part, in item order skipping ROM-excluded parts (486 of 862 items). All zero in the saves | u8 per stored item | confirmed |
+| cartridge SRAM | record+5de | 1 | area value | Area value for the current mission part; also the low byte of the slot-used word | u8 | likely |
+| cartridge SRAM | record+5df | 84 | three-word table | 14 rows of three 16-bit words (RAM 0x1941/0x195f/0x197d arrays). Row 0 is written into pilot 1 on load; purpose unknown | u16le x3 x14 | unknown |
+| cartridge SRAM | record+633 | 269 | record padding | Zero fill to the 0x740-byte record end | - | confirmed |
+| cartridge SRAM | 7d32 | 8 | format signature | 22 22 55 55 88 88 aa aa. Missing on first save clears 0x58f2-0x7d31 and resets the slot table | u16le x4 | confirmed |
+| cartridge SRAM | 7d3a | 10 | slot-used words | One word per record (slots 1-4, then suspend): 0 = empty, else (mission+1)*256 + area. The suspend word clears on resume, so a suspend works once | u16le x5 | confirmed |
+| cartridge SRAM | 7d44 | 4 | slot level | Level shown per LOAD GAME slot (copy of 7d48 at save time) | u8 x4 | likely |
+| cartridge SRAM | 7d48 | 1 | last computed level | Level of the last saved pilot slot (a save-loop quirk: recomputed per pilot, last one wins; 1 with a small party) | u8 | confirmed |
+| cartridge SRAM | 7d49 | 259 | unused gap | Zero | - | likely |
+| cartridge SRAM | 7e4c | 1 | title menu mode | 0 = no save, 1 = slots exist, 2 = suspend exists | u8 | confirmed |
+| cartridge SRAM | 7e4d | 1 | last slot | Last used LOAD GAME slot 0-3 (menu cursor) | u8 | confirmed |
+| cartridge SRAM | 7e4e | 64 | extra table | Copied into every suspend; no other writer exists in the code; always zero. Effectively unused; purpose unknown | raw | unknown |
+| cartridge SRAM | 7e8e | 370 | unused tail | Zero | - | likely |
+| console EEPROM | 0000 | 2048 | not used | The game never touches the console EEPROM | - | confirmed |
 
 ## Saved fields (10)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x175f2-17d31 | 1856 | sram_suspend_record | code f000:acfe/f000:b03d; recomputed checksum test saves | f000:acfe |
-| 0x175f2-175f3 | 2 | sram_record_sum | code f000:ad61; recomputed | f000:acfe |
-| 0x14cea-158a9 | 3008 | sram_suspend_units | code f000:b2f5/f000:b37e; diff test saves | f000:b2f5 |
-| 0x158aa-158b1 | 8 | sram_suspend_state | code f000:b2f5/f000:b37e; diff turn 4->5 | f000:b2f5 |
-| 0x158b2-158f1 | 64 | sram_suspend_extra | code f000:b2f5 | f000:b2f5 |
-| 0x17d32-17d39 | 8 | sram_signature | code f000:ad94 | f000:ad94 |
-| 0x17d3a-17d43 | 10 | sram_slot_used | code f000:acfe,f000:ab30,f000:b415 | f000:acfe,f000:ad94,f000:ab30,f000:b415 |
-| 0x17d44-17d48 | 5 | sram_slot_level | code f000:af14,f000:acfe | f000:af14,f000:acfe |
-| 0x17e4c | 1 | sram_menu_mode | code f000:ab30 | f000:ab30,f000:acfe,f000:ad94 |
-| 0x17e4d | 1 | sram_last_slot | code f000:acfe | f000:acfe,f000:ab30,f000:ad94 |
+| 0xsram:75f2-7d31 | 1856 | sram_suspend_record | code f000:acfe/f000:b03d; checksum proof over 28 images | f000:acfe |
+| 0xsram:rec+000 | 2 | sram_record_sum | code f000:ad61 write, f000:acc9/f000:b069 check; recomputed | f000:acfe |
+| 0xsram:4cea-58a9 | 3008 | sram_suspend_units | code f000:b2f5/f000:b37e; move diffs; occupancy cross-check 8/8 | f000:b2f5 |
+| 0xsram:58aa-58b1 | 8 | sram_suspend_head | code f000:b2f5/f000:b37e; turn 4->5 diff | f000:b2f5 |
+| 0xsram:58b2-58f1 | 64 | sram_suspend_extra | code f000:b2f5/f000:b37e; always zero | f000:b2f5 |
+| 0xsram:7d32-7d39 | 8 | sram_signature | code f000:ad94; first-save diff | f000:ad94 |
+| 0xsram:7d3a-7d43 | 10 | sram_slot_used | code f000:acfe,f000:ab30,f000:b415; resume diffs | f000:acfe,f000:ad94,f000:ab30,f000:b415 |
+| 0xsram:7d44-7d48 | 5 | sram_slot_level | code f000:af14,f000:acfe,f000:53b7 | f000:af14,f000:acfe |
+| 0xsram:7e4c | 1 | sram_menu_mode | code f000:ab30; mode diffs | f000:ab30,f000:acfe,f000:ad94 |
+| 0xsram:7e4d | 1 | sram_last_slot | code f000:acfe,f000:ab30 | f000:acfe,f000:ab30,f000:ad94 |
 
-## Game code that changes saved values (21)
+## Game code that changes saved values (46)
 
 | Address | Name | Updates |
 |---|---|---|
-| f000:acfe | save_record(slot AL 0-3, 4=suspend) | sram_slot_used, sram_menu_mode, sram_last_slot, record 158f2+0x740*slot, sram_record_sum, sram_slot_level |
-| f000:ad94 | format_save_area_if_unsigned | sram_signature, 158f2-17d31 cleared, sram_slot_used, sram_menu_mode, sram_last_slot |
-| f000:afb3 | ser_money_and_name | record +02..+15 |
+| f000:acfe | save_record | sram record slot AL (0-3,  4=suspend),  used word,  menu mode/last slot,  level copy |
+| f000:ad94 | format_save_area | signature,  58f2-7d31 clear,  slot table + menu reset |
+| f000:afb3 | ser_money_name | record +02..+15 |
 | f000:ae28 | ser_progress | record +16..+52 |
 | f000:ae73 | ser_mechs | record +53..+2c5 |
 | f000:af14 | ser_pilots | record +2c6..+3f7,  sram 7d48 |
-| f000:af86 | ser_inventory | record +3f8.. (variable) |
-| f000:afe6 | ser_area_and_table | record tail |
-| f000:b2f5 | save_suspend | record 4 via acfe,  14cea-158f1 |
-| f000:b37e | load_suspend | RAM 0a00,  15c0,  15d1-15d4,  1613-1616,  SRAM 7e4e; then b03d(4) |
-| f000:b03d | load_record(slot) | RAM via b24b, b0c2, b10d, b1ae, b215, b27e |
-| f000:ab30 | check_slots_at_boot | sram_slot_used (cleared if bad sum),  sram_menu_mode,  sram_last_slot |
-| f000:acc9 | verify_record_sum | - |
-| f000:ac4e | build_load_list | RAM 0a00 list (used word,  level,  16-byte name per slot) |
-| f000:b415 | after_load_fixup | clears sram 7d42 after suspend resume; 15ca,  15d8 bit1 |
-| f000:9bf1 | mission_end | 15e4[mission]=turn,  15d8&=~3,  15c7++ |
-| f000:4b03 | money_add | money 1929 (cap 0xffffff) |
-| f000:4b2f | money_sub | money 1929 (floor 0) |
-| f000:53b7 | pilot_level | - |
+| f000:af86 | ser_inventory | record +3f8..,  486 bytes |
+| f000:afe6 | ser_area_table | record tail area + 14x3 words |
+| f000:b2f5 | save_suspend | record 4 + units/state/dims/extra |
+| f000:b37e | load_suspend | RAM units/state/dims/view,  SRAM 7e4e; then b03d(4) |
+| f000:b03d | load_record | RAM via b24b, b0c2, b10d, b1ae, b215, b27e |
+| f000:ab30 | check_slots_at_boot | used words (bad->0),  menu mode,  last slot clamp |
+| f000:acc9 | verify_record_sum | DX result (0 ok) |
+| f000:ac4e | build_load_list | RAM 0a00 list (used,  level,  name per slot 0-3) |
+| f000:b415 | after_load_fixup | clears 7d42 if suspend; 15ca; 15d8 bit1 |
+| f000:b453 | restore_pilot_defaults | pilot +00..+10 from ROM e000:0020 |
+| f000:b02b | inventory_saved_p | DX filter result |
+| f000:0388 | item_entry_lookup | ES:BP item entry |
+| f000:9bf1 | mission_end_bookkeeping | 15e4[mission]=turn,  15d8&=~3,  15c7++ |
+| f000:4b03 | money_add | money 1929 cap 0xffffff |
+| f000:4b2f | money_sub | money 1929 floor 0 |
+| f000:53b7 | pilot_level | AL level |
+| f000:2510 | exp_level_lookup | AL level |
 | f000:5513 | set_area_value | 15d5 |
-| f000:5cb5 | new_game_progress_init | 15c7=0, 15c8=0, 15e4[]=0, 15d8=0x20 |
+| f000:5cb5 | new_game_progress_init | 15c7/15c8=0,  15e4=0,  15d8=0x20 |
+| f000:5387 | pilot_record_lookup | AX record addr or 0 |
+| f000:4bcb | unit_post_restore | unit+0x20 from mech+5 (halve if +0x34==-1); mech sync |
+| f000:4bfd | unit_plot_map | SRAM 4122 occupancy tile=unit\|0x80 |
+| f000:4c3f | unit_spawn | new unit record (present 0,  coords,  zero state) |
+| f000:4800 | unit_sync_mech | mech work record from unit battle bytes |
+| f000:00f5 | far_save_record | -> acfe |
+| f000:00f9 | far_load_record | -> b03d |
+| f000:00fd | far_save_suspend | -> b2f5 |
+| f000:0101 | far_load_continue | -> b37e |
+| f000:b0c2 | load_progress | RAM 15d8/15e4/15c7/15c8/1602 |
+| f000:b10d | load_mechs | SRAM 2fd0/31d8 |
+| f000:b1ae | load_pilots | RAM 1696 pilots 1..18 + b453 refill |
+| f000:b215 | load_inventory | SRAM 3283 (cleared first) |
+| f000:b24b | load_money_name | RAM 1929/192d |
+| f000:b27e | load_area_table | RAM 15d5/1941/195f/197d + b2c9 |
+| f000:b2c9 | apply_first_row_table | pilot1 +2/+4 from 195f[0]/197d[0] |
+| 8000:54c8 | map_setup_dims | 1613/1614 from ROM per-map table + view seed |
+| f000:4044 | script_set_dims | 1613/1614 from mission script + view seed |
+| f000:2f04 | map_area | AX = width*height |
+| e000:27b6 | default_mech_names | SRAM 31d8: 18 default names from ROM |
+| e000:2812 | setup_1602_block | RAM 1602 block (mission-indexed dispatch) |

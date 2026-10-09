@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000048.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000048.png" width="224" alt="Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori screenshot"></a> <a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000336.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000336.png" width="224" alt="Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori screenshot"></a> <a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000624.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000624.png" width="224" alt="Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori screenshot"></a> <a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000866.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f000866.png" width="224" alt="Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori screenshot"></a> <a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f001226.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f001226.png" width="224" alt="Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori screenshot"></a> <a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f002254.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/opening/f002254.png" width="224" alt="Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -51,19 +51,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x7a90-0x7f5e (1,231 bytes) <-> RAM 0x0000
 
-**Checksum:** It uses a custom shift-add algorithm over bytes 5900-7FFD (0x26FE bytes): starting with A=B=0, for each byte B is doubled, A adds the byte, then B adds A (both 8-bit), with the result stored little-endian (A low, B high) at 7FFE; written at 6000:4145 and checked at 6000:41cb. Verified by recomputing it over real saves made by playing.
+**Checksum:** The save is protected by a 15-byte magic marker ("000925190422" + 00 FF 00) at 0x5900 plus a 2-byte rolling checksum at 0x7FFE over bytes 0x5900-0x7FFD: start A=B=0, and for each byte do B=2*B, A+=byte, B+=A (all 8-bit math), storing A then B. Writer 6000:417f-4189, checker 6000:41f5-41ff (subtracts the stored word, valid when zero). If either check fails at boot (6000:0ef0) or on the title screen (5000:0758), the whole 32 KB is cleared and the game starts the opening story with no Continue option; the internal-EEPROM link record has its own 1-byte XOR check.
 
-**What the save holds:** 41 fields are mapped, including live magic, live game area (not the save itself), work memory (not saved), save magic, story flags, inventory item ids, inventory counts, key item ids, key item counts, character records, record: id, record: HP, EP, record: max HP, max EP, record: skill count and more.
+**What the save holds:** 63 fields are mapped, including live magic, live game area (not the save itself), work memory (not saved), save magic, story flags, inventory item ids, inventory counts, key item ids, key item counts, character records, record: id, record: current HP, record: current EP, record: max HP and more.
 
 **How to save and load:**
 
 - Senkaiden Ni keeps one save in the cartridge's battery-backed memory.
-- To save, press START in the field to open the menu, go down to 記録 (Record) and press A, then choose はい at "今の状態を記録する？". If a save already exists the game asks "前の記録に上書きするよ？" (overwrite?); choose はい again.
-- After "記録が終了したよ" the game asks "ゲームをやめる？" (quit?); choose いいえ to keep playing.
-- To load, press START on the title screen: with a save present a menu appears with 歴史を続ける (Continue) already selected; press A to return to where you saved.
+- To save, press START in the field to open the menu, go down to Record and press A, then choose yes at "record the current state?". If a save already exists the game asks whether to overwrite it; choose yes again.
+- After "recording finished" the game asks whether to quit; choose no to keep playing.
+- To load, press START on the title screen: with a save present a menu appears with Continue already selected; press A to return to where you saved.
 - Without a save, START goes straight into the opening story. Saving also leaves a small progress note in the console's own memory for linked games to read.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori save map](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori-Save-map)**
 

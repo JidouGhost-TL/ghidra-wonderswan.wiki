@@ -19,19 +19,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** The little-endian word at slot+0 is the 16-bit sum of the 0x281 bytes from slot+2 through slot+0x282, computed at b000:e1fa; a slot counts as valid only when the sum matches and is non-zero, checked at c000:7c40. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the 3 season slots starts with a 16-bit checksum word equal to the plain byte sum (mod 0x10000) of the 0x281 body bytes that follow it. A slot counts as used only if the recomputed sum matches the stored word and is nonzero; otherwise the slot shows NO DATA and cannot be loaded. Checksum code b000:e1fa (sum), title check c000:7c40, save-screen init 4000:266e, load-screen init 4000:28e6; the loader itself (b000:de6f) does not re-verify.
 
-**What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, pitcher: earned run average, pitcher: outs recorded, pitcher: earned runs, saved stats, opponent, slot and more.
+**What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, wins, season day, same-opponent flag, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, batter: home runs, pitcher: earned run average and more.
 
 **How to save and load:**
 
-- Saving is only in the pennant race (ペナントレース) mode.
-- After each pennant-race game, the result screen leads to a "データセーブ" (data save) screen with three slots.
-- Pick a slot and press A; if the slot already holds a season, choose to overwrite it.
-- The slot then shows your team letter and the number of games played (for example "Dチーム 1戦").
-- To load: on the title menu choose つづきから (continue), then pick the slot on the "データロード" list.
+- Saving is only in the pennant race (single-player season) mode.
+- After each season game, the result screen leads to a "data save" screen with three slots.
+- Pick a slot and press A; if the slot already holds a season, confirm to overwrite it.
+- The slot then shows your team letter and the number of games played (for example "D team, 1 game").
+- To load: on the title menu choose Continue, then pick the slot on the "data load" list (empty slots show NO DATA).
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/moero-pro-yakyuu-rookies/moero-pro-yakyuu-rookies.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Moero!! Pro Yakyuu Rookies save map](Moero-Pro-Yakyuu-Rookies-Save-map)**
 

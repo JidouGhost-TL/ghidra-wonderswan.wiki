@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -25,19 +25,21 @@ Developer leftovers found in the game code. None of them can be reached in the g
 ## Save data
 
 
-**Checksum:** It is a 32-bit byte sum of SRAM 0x2FC2 through 0x4151, stored little-endian at 0x4152 by code at 2000:4d18/4d3f; a backup copy at 0x4322-0x54B5 has its own matching sum stored at 0x54B2. Verified by recomputing it over real saves made by playing.
+**Checksum:** The save is protected by a 32-bit plain sum: the unsigned sum of all 0x1190 bytes from 0x2FC2 to 0x4151 is stored little-endian at 0x4152 (computed in BX:AX by 2000:4D18, stored by 2000:4D3F after every roster or setting change; the backup copy carries its own sum at 0x54B2). At power-on 2000:4A60 checks two signatures (WANDER SWAN WIZ1 at 0x2FB2, 2000BANDAI/STING at 0x7FF0) plus this sum: if all pass, play continues; if the signatures pass but the sum fails, the backup is verified and copied back (2000:4D80); if a signature is bad, the whole 32 KiB is wiped and a fresh roster is generated.
 
-**What the save holds:** 48 fields are mapped, including work area low, signature, roster, rec level, rec hp, rec hp max, rec ac base, rec ac, rec stats, rec alignment, rec race, rec class, rec saves, rec to hit and more.
+**What the save holds:** 53 fields are mapped, including work area low, signature, roster, rec name, rec level, rec hp, rec hp max, rec ac base, rec ac mods, rec ac, rec stats, rec alignment, rec age, rec race and more.
 
 **How to save and load:**
 
 - This game has no save command and no Continue item: the cartridge's battery-backed memory always holds the live roster.
-- Every change to a character (equipping or dropping items, resting at the inn, and so on) is kept at once.
+- Every change to a character (equipping or dropping items, resting at the inn, changing class, and so on) is kept at once.
 - To stop playing, go to the edge of town (まちはずれ) and choose ゲームのちゅうだん, then switch off when the game says so.
 - To continue, switch on and choose START on the title menu; your characters are waiting in the castle.
 - The game also keeps a backup copy, made each time you choose START, and uses it if the main copy is damaged.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/wizardry-scenario-1-proving-grounds-of-the-mad-overlord.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Wizardry Scenario 1: Proving Grounds of the Mad Overlord save map](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Save-map)**
 

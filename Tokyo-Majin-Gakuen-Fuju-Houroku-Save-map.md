@@ -4,76 +4,81 @@ Part of [Tokyo Majin Gakuen: Fuju Houroku](Tokyo-Majin-Gakuen-Fuju-Houroku#save-
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Saved fields (38)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (47 fields, 30 confirmed)
+
+Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
+
+| Memory | Offset | Size | Field | Meaning | Format | Certainty |
+|---|---|---|---|---|---|---|
+| sram | 0x0000 | 293 | unused 0000 | Always zero | u8 | confirmed |
+| sram | 0x0125 | 1 | title state | Title/menu state byte (0x01 after first title input) | u8 | guessed |
+| sram | 0x0126 | 18 | unused 0126 | Always zero | u8 | confirmed |
+| sram | 0x0138 | 8 | rng | RNG seeds (4 x u16, x = byteswap(x*0x80D+7)), change every frame | u16le | confirmed |
+| sram | 0x0140 | 117 | char stats | Character stats and derived values (small ints/pairs) | u8 | likely |
+| sram | 0x01B5 | 63 | card records | 21 triple-byte card/skill records (group, id, flags) | 3xu8 | likely |
+| sram | 0x01F4 | 2892 | unused ff | 0xFF fill (unused character space) | u8 | confirmed |
+| sram | 0x0DAC | 20 | flags dac | Flag bytes (two nonzero, set during story setup) | u8 | likely |
+| sram | 0x0DC0 | 32 | flags dc0 | Flag bytes, all zero except last byte | u8 | likely |
+| sram | 0x0DDF | 1 | progress flag | Story progress flag (0x01 once the battle tutorial starts) | u8 | confirmed |
+| sram | 0x0DE0 | 160 | param table | Parameter table derived at character creation | u8 | likely |
+| sram | 0x0E80 | 8 | slot label | Slot-table label, Shift-JIS ("Shinjin" + space by default) | shift-jis | likely |
+| sram | 0x0E88 | 120 | slot order | 60-entry u16 identity order table 0..59 | u16le | confirmed |
+| sram | 0x0F00 | 8 | slot1 label | Empty table label (zeros) | u8 | confirmed |
+| sram | 0x0F08 | 120 | slot1 data | 60-entry u16 empty table (all 0xFFFF) | u16le | confirmed |
+| sram | 0x0F80 | 8 | slot2 label | Empty table label (zeros) | u8 | confirmed |
+| sram | 0x0F88 | 120 | slot2 data | 60-entry u16 empty table (all 0xFFFF) | u16le | confirmed |
+| sram | 0x1000 | 2 | flag | Save-present flag: bit0 = save exists; bit1 cleared on save | u16le | confirmed |
+| sram | 0x1002 | 2 | progress | Story progress (0 at save menu, 2 in battle tutorial) | u16le | confirmed |
+| sram | 0x1004 | 8 | reserved | Always zero | u8 | confirmed |
+| sram | 0x100C | 1 | unk 0c | Always 0x00 | u8 | unknown |
+| sram | 0x100D | 1 | unk 0d | Always 0x00 | u8 | unknown |
+| sram | 0x100E | 1 | chapter | Story chapter (=1); set by boot when starting fresh | u8 | likely |
+| sram | 0x100F | 1 | unk 0f | Always 0x00 | u8 | unknown |
+| sram | 0x1010 | 12 | name | Protagonist name, Shift-JIS (family + space + given + space) | shift-jis | confirmed |
+| sram | 0x101C | 2 | name pad | Zero padding after name | u8 | confirmed |
+| sram | 0x101E | 1 | birth month | Birthday month (default 1) | u8 | likely |
+| sram | 0x101F | 1 | birth day | Birthday day (default 1) | u8 | likely |
+| sram | 0x1020 | 4 | creation | Creation choices area (hometown/blood type candidates; all zero) | u8 | unknown |
+| sram | 0x1024 | 2 | table slots | Number 60: capacity of the 60-entry slot tables | u16le | likely |
+| sram | 0x1026 | 2 | sys2 checksum | Second-system checksum slot (0x0000: never written here) | u16le | confirmed |
+| sram | 0x1028 | 3668 | record a body | Record A body: copies of the live workspace blocks above | u8 | confirmed |
+| sram | 0x1E7C | 38 | record a head | Record A header copy (same as global header) | mixed | confirmed |
+| sram | 0x1EA2 | 2 | record a checksum | Record A checksum: NEG16 of the other 1853 words | u16le | confirmed |
+| sram | 0x1EA4 | 3668 | record b body | Record B body (identical to record A body) | u8 | confirmed |
+| sram | 0x2CF8 | 38 | record b head | Record B header copy | u8 | confirmed |
+| sram | 0x2D1E | 2 | record b checksum | Record B checksum (same algorithm) | u16le | confirmed |
+| sram | 0x2D9A | 44 | sys2 extra | Second-system data (all zero in this save) | u8 | confirmed |
+| sram | 0x3600 | 44 | nameentry | Name-entry working buffer (live only, not checksummed) | u8 | likely |
+| sram | 0x4000 | 752 | sys2 area1 | Second-system data (all zero in this save) | u8 | confirmed |
+| sram | 0x42F0 | 752 | sys2 area2 | Second-system data (all zero in this save) | u8 | confirmed |
+| sram | 0x45E0 | 360 | sys2 area3 | Second-system data (all zero in this save) | u8 | confirmed |
+| sram | 0x5FC0 | 5724 | sys2 backup | Second-system backup copy (all zero: never backed up here) | u8 | confirmed |
+| sram | 0x7FC0 | 4 | boot tag | 0x00000015, rewritten on every boot | u32le | confirmed |
+| sram | 0x7FC4 | 28 | title tag | "TokyoMajinGakuen Hujuhouroku" cart tag; mismatch formats SRAM | ascii | confirmed |
+| sram | 0x7FFE | 2 | entry misc | 0x004E; touched during name entry | u16le | guessed |
+| ieep | 0x0000 | 128 | unused | Console EEPROM is never read or written by this title | u8 | confirmed |
+
+## Saved fields (0)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x10125 | 1 | sram_0125 | - | 3 |
-| 0x10138-10139 | 2 | sram_0138 | - | 2 |
-| 0x10140-10141 | 2 | sram_0140 | - | 6 |
-| 0x10142 | 1 | sram_0142 | - | 6 |
-| 0x10143-10220 | 222 | sram_0143 | - | 5 |
-| 0x10b9a-10d3f | 422 | sram_0b9a | - | 3 |
-| 0x10dac-10dad | 2 | sram_0dac | - | 3 |
-| 0x10dae-10dbf | 18 | sram_0dae | - | 3 |
-| 0x10dc0 | 1 | sram_0dc0 | - | 4 |
-| 0x10dc1-10ddf | 31 | sram_0dc1 | - | 3 |
-| 0x10de0 | 1 | sram_0de0 | - | 3 |
-| 0x10de1-10fff | 543 | sram_0de1 | - | 9 |
-| 0x11000-11001 | 2 | sram_1000 | - | 5 |
-| 0x11002-11003 | 2 | sram_1002 | - | 4 |
-| 0x11004 | 1 | sram_1004 | - | 3 |
-| 0x11005 | 1 | sram_1005 | - | 4 |
-| 0x11006-11007 | 2 | sram_1006 | - | 3 |
-| 0x11008 | 1 | sram_1008 | - | 3 |
-| 0x11009 | 1 | sram_1009 | - | 2 |
-| 0x1100a | 1 | sram_100a | - | 3 |
-| 0x1100b | 1 | sram_100b | - | 4 |
-| 0x1100c | 1 | sram_100c | - | 6 |
-| 0x1100d | 1 | sram_100d | - | 6 |
-| 0x1100e | 1 | sram_100e | - | 6 |
-| 0x1100f | 1 | sram_100f | - | 6 |
-| 0x11010-11011 | 2 | sram_1010 | - | 3 |
-| 0x11012-1101d | 12 | sram_1012 | - | 3 |
-| 0x1101e | 1 | sram_101e | - | 3 |
-| 0x1101f | 1 | sram_101f | - | 3 |
-| 0x11020 | 1 | sram_1020 | - | 3 |
-| 0x11021 | 1 | sram_1021 | - | 3 |
-| 0x11022 | 1 | sram_1022 | - | 3 |
-| 0x11023 | 1 | sram_1023 | - | 2 |
-| 0x11024-11025 | 2 | sram_1024 | - | 4 |
-| 0x12d9a-12d9d | 4 | sram_2d9a | - | 2 |
-| 0x12d9e-12d9f | 2 | sram_2d9e | - | 2 |
-| 0x12da0-12dc5 | 38 | sram_2da0 | - | 2 |
-| 0x13600-13601 | 2 | sram_3600 | - | 11 |
 
-## Game code that changes saved values (26)
+## Game code that changes saved values (13)
 
 | Address | Name | Updates |
 |---|---|---|
-| - | write_sram_3600 *(guessed)* | sram_3600 |
-| 4000:0508 | set_sram_3600_const *(guessed)* | sram_3600 |
-| 4000:05e2 | writes_9_vars_sram_0125_etc *(guessed)* | sram_0125, sram_0138, sram_0140, sram_0142, sram_0143, sram_100c, sram_100d, sram_100e, sram_100f |
-| 4000:0dc7 | load_sram_0140_etc_from_rom *(guessed)* | sram_0140, sram_0142, sram_0dc0 |
-| 4000:2164 | add_to_sram_3600 *(guessed)* | sram_3600 |
-| 4000:2193 | sub_from_sram_3600 *(guessed)* | sram_3600 |
-| 4000:21bd | add_to_sram_3600 *(guessed)* | sram_3600 |
-| 4000:21e2 | sub_from_sram_3600 *(guessed)* | sram_3600 |
-| 4000:220b | add_to_sram_3600 *(guessed)* | sram_3600 |
-| 4000:2227 | sub_from_sram_3600 *(guessed)* | sram_3600 |
-| 4000:224e | copy_into_sram_1005 *(guessed)* | sram_1005 |
-| 4000:226e | add_sub_sram_1024 *(guessed)* | sram_1024 |
-| 4000:22b2 | write_sram_100b *(guessed)* | sram_100b |
-| 4000:22c4 | write_sram_1002 *(guessed)* | sram_1002 |
-| 4000:22d4 | write_sram_100a *(guessed)* | sram_100a |
-| 4000:22e6 | writes_6_vars_sram_0dac_etc *(guessed)* | sram_0dac, sram_0dae, sram_0dc0, sram_0dc1, sram_0de0, sram_0de1 |
-| 4000:231b | writes_23_vars_sram_0140_etc *(guessed)* | sram_0140, sram_0142, sram_0143, sram_0b9a, sram_0de1, sram_1000, sram_1002, sram_1004, sram_1005, sram_1006, sram_1008, sram_100b, sram_1010, sram_1012, sram_101e, sram_101f, sram_1020, sram_1021, sram_1022, sram_1024,  |
-| 4000:253a | add_to_sram_0138 *(guessed)* | sram_0138 |
-| 4000:34c5 | set_clear_bits_sram_1000 *(guessed)* | sram_1000 |
-| 4000:354c | writes_32_vars_sram_0140_etc *(guessed)* | sram_0140, sram_0142, sram_0143, sram_0b9a, sram_0dac, sram_0dae, sram_0dc0, sram_0dc1, sram_0de0, sram_0de1, sram_1000, sram_1002, sram_1004, sram_1005, sram_1006, sram_1008, sram_1009, sram_100a, sram_100b, sram_100c,  |
-| 4000:3659 | writes_35_vars_sram_0140_etc *(guessed)* | sram_0140, sram_0142, sram_0143, sram_0b9a, sram_0dac, sram_0dae, sram_0dc0, sram_0dc1, sram_0de0, sram_0de1, sram_1000, sram_1002, sram_1004, sram_1005, sram_1006, sram_1008, sram_1009, sram_100a, sram_100b, sram_100c,  |
-| 4000:3aec | load_v15fc0_from_rom *(guessed)* | - |
-| 4000:b580 | set_sram_0125_const *(guessed)* | sram_0125 |
-| 4000:ba7d | set_sram_0125_const *(guessed)* | sram_0125 |
-| 8000:1262 | modify_sram_100c_etc *(guessed)* | sram_100c, sram_100d, sram_100e, sram_100f |
-| 8000:8901 | write_v17c73 *(guessed)* | - |
+| 4000:34C5 | save_records | Write records A/B + checksums; set flag bit0 |
+| 4000:354C | load_records | Restore workspace + header from record A,  else B; clear bit0 if both bad |
+| 4000:3612 | backup_sys2 | Copy 2nd-system primary to backup; set checksums at 0x1026/0x6EA6 |
+| 4000:3659 | validate_sys2 | Validate 2nd-system primary; else restore backup over it; else clear bits 0-1 |
+| 4000:05E2 | boot_check | Format SRAM if title tag bad; run validate/load; set boot tag; fresh-header fixups |
+| 4000:231B | init_defaults | Zero flag/reserved; birthday 1/1; name default; table_slots=60; FF fills; 180-B template; zero sys2 extra |
+| 4000:22E6 | rebuild_param | Rebuild 0xDE0 param block from stride-2 source; zero flag blocks |
+| 4000:2419 | set_scene | Set scene id at RAM 0x584 + clear scene state |
+| 4000:2434 | clear_scene_state | Clear RAM 0x580 scene-state words |
+| 4000:253A | rng_next | Advance RNG seed at 0x138 |
+| 4000:2556 | rng_range | Advance seed at 0x13A/0x13C(/0x13E?) and return value mod BX |
+| 8000:B04F | save_menu_commit | Handle save-confirm ("yes") and call save_records |
+| 8000:AFE6 | setup_save_dialog | Open the save/confirm dialog |

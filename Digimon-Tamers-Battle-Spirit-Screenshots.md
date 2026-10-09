@@ -22,9 +22,9 @@ Part of [Digimon Tamers: Battle Spirit](Digimon-Tamers-Battle-Spirit); all games
 <tr><td><a href="images/digimon-tamers-battle-spirit/title-menus/f004398.png"><img src="images/digimon-tamers-battle-spirit/title-menus/f004398.png" width="224" alt="Frame 4,398 after pressing START, A, A, START, B, B, X3, A, START, B, X3, A, START, START, A"></a><br><sub>Frame 4,398 after pressing START, A, A, START, B, B, X3, A, START, B, X3, A, START, START, A</sub></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (3)
 
 <table>
-<tr><td><a href="images/digimon-tamers-battle-spirit/debug/scene10-blank.png"><img src="images/digimon-tamers-battle-spirit/debug/scene10-blank.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-tamers-battle-spirit/debug/scene15-network-error.png"><img src="images/digimon-tamers-battle-spirit/debug/scene15-network-error.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-tamers-battle-spirit/debug/scene10-blank.png"><img src="images/digimon-tamers-battle-spirit/debug/scene10-blank.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-tamers-battle-spirit/debug/scene15-network-error.png"><img src="images/digimon-tamers-battle-spirit/debug/scene15-network-error.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-tamers-battle-spirit/debug/r5c-consumer-watch-06-snap3000.png"><img src="images/digimon-tamers-battle-spirit/debug/r5c-consumer-watch-06-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

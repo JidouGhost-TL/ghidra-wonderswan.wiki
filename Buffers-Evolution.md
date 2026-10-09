@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/buffers-evolution/opening/f000066.png"><img src="images/buffers-evolution/opening/f000066.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f000144.png"><img src="images/buffers-evolution/opening/f000144.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f000554.png"><img src="images/buffers-evolution/opening/f000554.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f000890.png"><img src="images/buffers-evolution/opening/f000890.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f001014.png"><img src="images/buffers-evolution/opening/f001014.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f001554.png"><img src="images/buffers-evolution/opening/f001554.png" width="224" alt="Buffers Evolution screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Buffers-Evolution-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Buffers-Evolution-Screenshots).
 
 ## Hidden features and debug menus
 

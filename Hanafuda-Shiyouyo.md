@@ -19,18 +19,20 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** An 8-bit sum of each byte XORed with its index (masked to 8 bits) is taken over the block, covering 0x139 bytes at 0x4150 stored at 0x43ea, and 0x160 bytes at 0x4289 stored at 0x43eb, with code at 8000:81ab and 8000:828b. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save block is protected by a signature (ALREADYSAVED plus a zero byte at the block start) and a check byte: the low 8 bits of the sum of (byte XOR its index) over the block, stored right after the blocks (koi-koi block at 0x4150 checked at 0x43ea, hana-awase block at 0x4289 checked at 0x43eb). The check routine is at 8000:81ab, called by the writers (8000:81cf/822d) and the title-screen validators (8000:828b/82e0). If either the signature or the check byte mismatches, that block is treated as no save and the title screen offers only a new game.
 
-**What the save holds:** 35 fields are mapped, including work and scratch, koikoi signature, koikoi match length, koikoi random seed, koikoi month scores p, koikoi total p, koikoi month, koikoi year, hanaawase signature, koikoi checksum, hanaawase checksum, internal eeprom.
+**What the save holds:** 55 fields are mapped, including work and scratch, koikoi signature, koikoi match length, koikoi moon viewing rule, koikoi dealer draw rule, koikoi character ids, koikoi random seed, koikoi month scores p, koikoi total p, koikoi dealer, koikoi last winner, koikoi month, koikoi year, koikoi end flag and more.
 
 **How to save and load:**
 
 - The game saves by itself during a match: each time a month (round) ends and you press A on the score table to go on, the match is saved.
 - There is no save menu. Koi-koi and hana-awase each keep one saved match.
 - To continue: on the title screen choose 1人であそぶ, then pick つづきから (it only appears when a saved match exists).
-- After the last month of a match no new save is made; the saved match may also be erased when you leave a finished match (not checked in play).
+- After the last month of a match no new save is made; leaving a finished match erases its save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanafuda-shiyouyo/hanafuda-shiyouyo.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanafuda-shiyouyo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanafuda-shiyouyo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Hanafuda Shiyouyo save map](Hanafuda-Shiyouyo-Save-map)**
 

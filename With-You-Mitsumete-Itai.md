@@ -19,19 +19,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** None. The writer at f000:1d78/1cf4 and the readers at f000:1cba/1e18 copy the raw words, and the only validity checks are the "WY" magic and a non-zero chapter+1 byte.
+**Checksum:** None. The 2048-byte cart EEPROM holds raw 16-bit words with no checksum: the writer (f000:1d78/1cf4) stores the header and file bytes as-is and the readers (f000:1cba/1e18) load them back unchecked; the only validity tests are the "WY" magic at byte 0x20 and a non-zero first byte (chapter+1) per file, and a bad magic makes the game clear the header and report every file empty (f000:1c92). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 53 fields are mapped, including header magic, last file used, file used / chapter, month, day, first name, last name, story variable (return point), story variable (date), scene number, script bank, script start, message counter, message speed and more.
 
 **How to save and load:**
 
 - Saving is manual. During the story press START to open the settings screen, choose SAVE and press A.
-- Pick one of the 11 files with up/down and press A; the game saves at once (no yes/no question).
+- Pick one of the 11 files with up/down and press A; the game saves at once.
 - Each file shows the chapter, the story date and the player's name.
-- To load, pick つづきから on the title screen (or LOAD on the settings screen), choose a file and press A.
+- To load, pick continue on the title screen (or LOAD on the settings screen), choose a file and press A.
 - The message speed, page-wait and auto-advance settings are stored inside each file.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/with-you-mitsumete-itai/with-you-mitsumete-itai.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/with-you-mitsumete-itai/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/with-you-mitsumete-itai/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [With You: Mitsumete Itai save map](With-You-Mitsumete-Itai-Save-map)**
 

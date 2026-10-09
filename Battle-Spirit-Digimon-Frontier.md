@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/battle-spirit-digimon-frontier/opening/f000060.png"><img src="images/battle-spirit-digimon-frontier/opening/f000060.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f000358.png"><img src="images/battle-spirit-digimon-frontier/opening/f000358.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001050.png"><img src="images/battle-spirit-digimon-frontier/opening/f001050.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001770.png"><img src="images/battle-spirit-digimon-frontier/opening/f001770.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001896.png"><img src="images/battle-spirit-digimon-frontier/opening/f001896.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f002616.png"><img src="images/battle-spirit-digimon-frontier/opening/f002616.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Battle-Spirit-Digimon-Frontier-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Battle-Spirit-Digimon-Frontier-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -30,20 +30,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x78-0x147 (208 bytes) <-> RAM 0x0f930
 
-**Checksum:** None. The only integrity check is an 8-byte signature compare against "DIMPS Ver0.72" at 4000:f97b; if it does not match, the save resets to defaults.
+**Checksum:** None. No sum, CRC or hash is computed anywhere in the save or load path; a save is accepted when its first 8 bytes match "DIMPS Ve" (checked by the loader at 4000:F97B against the copy in the cartridge program, ROM file offset 0x34F94A), and any mismatch resets the whole block to defaults and writes it back. Every field is range-clamped by 4000:FB1D on each save instead, except match time and difficulty whose range checks are dead code.
 
-**What the save holds:** 24 fields are mapped, including work area low, work difficulty, work match time, magic, rank n name, rank n score, wins, match time, difficulty, work area high, console profile.
+**What the save holds:** 26 fields are mapped, including work area low, work difficulty, work match time, magic, rank n kind, rank n name, rank n score, wins, match time, difficulty, work area high, console profile.
 
 **How to save and load:**
 
 - The game saves by itself; there is no save menu and no save slot to choose.
-- Changing settings on the OPTION screen (match time, difficulty) is saved when you leave it with もどる.
-- Results such as cleared characters, rankings and two-player battle results are also stored automatically.
-- Nothing needs to be loaded: the settings and records come back the next time the game is switched on.
-- OPTION > データをけす erases the stored data and restores the default settings.
+- Changing settings on the OPTION screen (match time, difficulty) is saved when you leave it with the bottom entry.
+- Match results, rankings and link-battle records are also stored automatically.
+- Nothing needs to be loaded: everything comes back the next time the game is switched on.
+- The second-to-last OPTION entry erases all stored data and restores the defaults.
 - The data lives in the cartridge's own battery-backed memory, not in the console.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/battle-spirit-digimon-frontier/battle-spirit-digimon-frontier.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Battle Spirit: Digimon Frontier save map](Battle-Spirit-Digimon-Frontier-Save-map)**
 

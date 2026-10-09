@@ -4,7 +4,9 @@ Part of [Terrors](Terrors#save-data); all games: [Home](Home), [Save data](Save-
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (34 fields, 20 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (34 fields, 21 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
@@ -17,12 +19,12 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM | 0x0006 | 0x2 | header sum | Checksum: 16-bit sum of the three words 0x0000-0x0005 | u16le | confirmed |
 | cartridge SRAM | 0x0008 | 0x6f2 | book | Three record books (story files) of 0x6f2 bytes at 0x0008 + b*0x6f2 (b=0..2): a 14-byte book header, then six chapter pages of 0x126 bytes. Rows below use book 0 | struct[3] | confirmed |
 | cartridge SRAM | 0x0008 | 0xa | chapter results | Five words, one per chapter 1-5: the result value the story script hands over when that chapter ends (nonzero = chapter finished; the value likely says which ending was reached) | u16le[5] | likely |
-| cartridge SRAM | 0x0012 | 0x2 | all chapters done | Set to 1 when all five chapter results are nonzero (all five chapters finished) | u16le | likely |
+| cartridge SRAM | 0x0012 | 0x2 | all chapters done | Set to 1 when all five chapter results are nonzero (all five chapters finished); unlocks chapter 6 (max chapter becomes 5 instead of 4) | u16le | likely |
 | cartridge SRAM | 0x0014 | 0x2 | book header sum | Checksum: 16-bit sum of the six words 0x0008-0x0013 | u16le | confirmed |
-| cartridge SRAM | 0x0016 | 0x126 | chapter page | Six chapter pages of 0x126 bytes per book at book + 0x0e + c*0x126 (c=0..5 = chapters 1-6; chapter 6 is handled apart by the code and is likely the final chapter). Each page is seven blocks, each block followed by its own checksum word. Rows below use book 0 chapter 1 (0x0016); the a test save progress sits in book 0 chapter 2 at 0x013c | struct[6] | confirmed |
+| cartridge SRAM | 0x0016 | 0x126 | chapter page | Six chapter pages of 0x126 bytes per book at book + 0x0e + c*0x126 (c=0..5 = chapters 1-6; chapter 6 is the final chapter, unlocked after the others). Each page is seven blocks, each block followed by its own checksum word. Rows below use book 0 chapter 1 (0x0016); the natural-save progress sits in book 0 chapter 2 at 0x013c | struct[6] | confirmed |
 | cartridge SRAM | 0x0016 | 0x2 | times started | How many times this chapter was started from the beginning | u16le | confirmed |
 | cartridge SRAM | 0x0018 | 0x2 | times finished | How many times this chapter was played to its end | u16le | likely |
-| cartridge SRAM | 0x001a | 0x2 | in progress | "1 while a story in this chapter is under way (a bookmark can be resumed), 0 after the chapter ends. Decides whether the book shows a resume or the new-game prompt ""この物語をはじめる""" | u16le | confirmed |
+| cartridge SRAM | 0x001a | 0x2 | in progress | "1 while a story in this chapter is under way (a bookmark can be resumed), 0 after the chapter ends. Decides whether the book shows a resume or the new-game prompt" | u16le | confirmed |
 | cartridge SRAM | 0x001c | 0x2 | story mode a | Copy of a story-state word (set to 2 when a chapter starts); meaning unknown | u16le | guessed |
 | cartridge SRAM | 0x001e | 0x2 | story mode b | Copy of a second story-state word (0 when a chapter starts); meaning unknown | u16le | guessed |
 | cartridge SRAM | 0x0020 | 0x2 | story mode c | Meant to hold a third story-state word (set to 3 at chapter start), but the save routine copies an unrelated scratch word, so it is normally 0 | u16le | likely |
@@ -41,9 +43,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM | 0x00b8 | 0x2 | block6 sum | Checksum: 16-bit sum of the 16 words 0x0098-0x00b7 | u16le | confirmed |
 | cartridge SRAM | 0x00ba | 0x80 | scene table | 128 one-byte values, one per scene number, written and read by the story script | u8[128] | likely |
 | cartridge SRAM | 0x013a | 0x2 | block7 sum | Checksum: 16-bit sum of the 64 words 0x00ba-0x0139 | u16le | confirmed |
-| cartridge SRAM | 0x0420 | 0xa0 | stray sound bytes | Not save data. Copy 0 only: 0x0420-0x04bf (silence wave pattern 0x88) and 0x0ba8-0x0bab, 0x0bdc-0x0bdf (sound counters) are written by the sound routines, which address their work memory without setting the segment; when they run while the save memory is mapped, the bytes land here. They spoil the checksums of those pages in copy 0, so the game falls back to copy 1 | bytes | likely |
+| cartridge SRAM | 0x0420 | 0xa0 | stray sound bytes | Not save data. Copy 0 only: 0x0420-0x04bf (silence wave pattern 0x88) and 0x0ba8-0x0bab, 0x0bdc-0x0bdf (sound counters) are written by the sound interrupt handler, which uses the caller's memory segment; when it runs while the save memory is mapped, the bytes land here. They spoil 7 checksums in copy 0, so the game falls back to copy 1 | bytes | confirmed |
 | cartridge SRAM | 0x7d34 | 0x2cc | unused | After the six copies; always zero | - | confirmed |
-| cartridge SRAM | - | - | internal EEPROM | Not used by this game; identical to blank in every state | - | confirmed |
+| cartridge SRAM | - | - | internal EEPROM | Not used by this game; identical to blank in every save | - | confirmed |
 
 ## Saved fields (16)
 
@@ -55,7 +57,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x10006 | 2 | sram_header_sum | recomputed a test save | 4000:76fd |
 | 0x10008 | 0xe | sram_book_header | code 4000:76fd/7926 | 4000:76fd |
 | 0x10016 | 0x126 | sram_chapter_page | code 4000:72b3/76fd/786a; diff test saves-a test save | 4000:76fd |
-| 0x10420 | 0xa0 | sram_stray_sound | code 4000:54cb/512f/0f40; diff all states | 4000:54cb,4000:512f,4000:0f40 |
+| 0x10420 | 0xa0 | sram_stray_sound | code 4000:54cb (0x420/460/4a0 tables + 0xba8/0xbaa/0xbdc/0xbde) + 4000:0f40/1139 (DEC 0xbdc), interrupt handlers using caller ES; 512f writes 0x400/440/480 from main loop, no diffs there in 136 saves; copy0-vs-copy1 diffs + values (0x88,3,decrementing,0x0f) | 4000:54cb,4000:0f40 |
 | 0x10000-1013b | 316 | sram_0000 | - | 3 |
 | 0x10190-114dd | 4942 | sram_0190 | - | 4 |
 | 0x114de-114df | 2 | sram_14de | - | 2 |
@@ -66,20 +68,20 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x14a25-175eb | 11207 | sram_4a25 | - | 2 |
 | 0x1777c-17d33 | 1464 | sram_777c | - | 0 |
 
-## Game code that changes saved values (111)
+## Game code that changes saved values (120)
 
 | Address | Name | Updates |
 |---|---|---|
-| 4000:76fd | save_write_block | sram copies 0-5: header / book header / chapter page |
+| 4000:76fd | save_write_block | sram copies 0-5: header (4w, +0) / book header (7w, +72b3+8) / chapter page (0x93w, +72b3+0x16); ES=0x1000 during copies |
 | 4000:7795 | save_compute_sums | 0a6c,  0a7a,  page block sums |
-| 4000:7660 | save_read_block | RAM 0a66 / 0a6e / 0a7c |
-| 4000:79b8 | save_pick_header_copy | 0c94 (copy offset) |
-| 4000:7926 | save_pick_book_copy | 0c94 |
-| 4000:786a | save_pick_page_copy | 0c94 |
+| 4000:7660 | save_read_block | RAM 0a66 (4w) / 0a6e (7w) / 0a7c (0x93w) from SRAM; gate 0c68!=0 |
+| 4000:79b8 | save_pick_header_copy | 0c94=copy*0x14de (first good) or 0 + zero 3w headers if none |
+| 4000:7926 | save_pick_book_copy | 0c94=copy*0x14de or 0 + zero 6w book data if none |
+| 4000:786a | save_pick_page_copy | 0c94=copy*0x14de or 0 + 72e8 re-init book if none |
 | 4000:72b3 | save_page_offset | AX |
 | 4000:72e8 | save_init_book | 0a6e, 0a7c then SRAM book |
-| 4000:7828 | save_format_copies | SRAM magic/sums |
-| 4000:759b | save_last_position | 0a68/0a6a <-> 0c92/0c94 |
+| 4000:7828 | save_format_copies | SRAM 6 copies: magic 0x0114 + sum 0x0114 if wiped; else keep |
+| 4000:759b | save_last_position | 0a68/0a6a <-> 0c92/0c94 (dir 0c90: 0=load to scratch,  else store to RAM); clamp 0c92<=3,  0c94<=5 |
 | 4000:1425 | story_start_resume_erase | page counters,  in-progress,  flags; saves page+book header |
 | 4000:1c80 | chapter_end | chapter_results,  times_finished,  in_progress=0,  seen_flags; saves |
 | 4000:1dfb | all_chapters_check | all_chapters_done; chapter-6 page in_progress |
@@ -87,14 +89,14 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:3338 | pack_unpack_book_and_scene | 0a0c<->0a6e,  09f6<->0aa8,  0a50/0a54<->0aa2/0aa4 |
 | 4000:32de | pack_unpack_story_mode | 0a82-0a86 <-> 0a5e, 0a60, 09e2 |
 | 4000:3522 | pack_unpack_scene_display | 0a8a <-> 0a2c (12 w) |
-| 4000:3559 | bookmark_save | page+book header in SRAM |
-| 4000:db84 | bookmark_menu_likely | saves via 3559 + 76fd |
+| 4000:3559 | bookmark_save | page+book header in SRAM (sums+2x76fd); packs per 0c90 bits (1:32de story_mode,  2:3338 book/scene) |
+| 4000:db84 | bookmark_menu | saves via 3559 (0c90=1: story_mode pack only) + 7795/76fd page+header; sets 09e6=1 |
 | 4000:3a62 | resume_story | 0a50, 0a54, 09da, 0a2c etc |
 | 4000:34a0 | script_story_flag | 0aba bits |
 | 4000:34e0 | script_run_flag | 0afe bits |
 | 4000:345c | script_scene_table | 0b20 bytes |
 | 4000:7624 | merge_run_flags | 0adc \|= 0afe; clear 0afe |
-| 4000:54cb | sound_update | 0420-04bf,  0ba4-0bde (sound work) - stray into SRAM copy 0 when save memory is mapped |
+| 4000:54cb | sound_update_ch1 | RAM 0x420/460/4a0 wave tables (0x8888 or wave data) + 0xba8/0xbaa=3/2/0 + 0xbdc/0xbde counters; STRAYS to SRAM copy0 when ES=0x1000 |
 | - | write_scratch_0c92_etc *(guessed)* | -, scratch_0c68, scratch_0c6a, scratch_0c90, scratch_0c92 |
 | 4000:0000 reset | reset | -, scratch_0c68, scratch_0c6a, scratch_0c6e, scratch_0c90, scratch_0c92 |
 | 4000:0d22 | load_scratch_0c92_etc_from_rom *(guessed)* | -, scratch_0c92, scratch_0c96 |
@@ -145,24 +147,24 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:5462 | update_scratch_0c90 *(guessed)* | -, scratch_0c90 |
 | 4000:598e | set_v0c18_const *(guessed)* | - |
 | 4000:601e | load_v0c18_from_rom *(guessed)* | - |
-| 4000:738b | copy_into_v0a66 *(guessed)* | - |
-| 4000:73ad | copy_into_v0c9c *(guessed)* | - |
-| 4000:73ca | set_bits_v0a66 *(guessed)* | - |
-| 4000:740c | set_bits_v0a66 *(guessed)* | - |
-| 4000:744e | copy_into_v0a66 *(guessed)* | - |
-| 4000:7478 | copy_into_v0a66 *(guessed)* | - |
-| 4000:74b0 | copy_into_v0a66 *(guessed)* | - |
-| 4000:74e8 | copy_into_v0a66 *(guessed)* | - |
-| 4000:7520 | copy_into_v0a66 *(guessed)* | - |
-| 4000:7535 | copy_into_v0c9a *(guessed)* | - |
-| 4000:754a | add_to_v0a66 *(guessed)* | - |
+| 4000:738b | page_set_story_mode | 0a82=0c94,  0a84=0c96,  0a86=0c9c (BUG: 3rd should be 0c98) |
+| 4000:73ad | page_get_story_mode | 0c98/0c9a/0c9c=0a82/0a84/0a86 |
+| 4000:73ca | page_set_story_flag | set bit 0c94 in 0aba (SI=0xaba+0c94/8,  OR 1<<(0c94%8)) |
+| 4000:740c | page_set_run_flag | set bit 0c94 in 0afe |
+| 4000:744e | page_write_scene_table | 0b20[0c94]=0c96 (byte; 09da value via 345c) |
+| 4000:7478 | page_set_run_values | 0aa8[8]=RAM[0c94..] (8 words from 09f6 via 3338) |
+| 4000:74b0 | page_set_scene_display | 0a8a[12]=RAM[0c94..] (12 words from 0a2c via 3522) |
+| 4000:74e8 | page_set_book_results | 0a6e[5]=RAM[0c94..] (5 words from 0a0c via 3338) |
+| 4000:7520 | page_set_scene_pos | 0aa2=0c94 (scene#),  0aa4=0c96 (position) |
+| 4000:7535 | page_get_scene_pos | 0c98/0c9a=0aa2/0aa4 |
+| 4000:754a | page_inc_counter | 0a7c[0c94]++ if 0c94<=1 (0=started, 1=finished); ffff->0x100 |
 | 4000:7581 | copy_into_v0a66 *(guessed)* | - |
-| 4000:7610 | copy_into_v0a66 *(guessed)* | - |
+| 4000:7610 | book_set_all_done | 0c98=0a78; 0a78=0c94 |
 | 4000:7a50 | load_scratch_0c68_etc_from_rom *(guessed)* | -, scratch_0c68, scratch_0c6a, scratch_0c6e, scratch_0c90 |
 | 4000:db0c | write_scratch_0c68 *(guessed)* | scratch_0c68 |
 | 4000:db1d | load_scratch_0c92_etc_from_rom *(guessed)* | -, scratch_0c90, scratch_0c92, scratch_0c96 |
 | 4000:db5c | update_scratch_0c68_etc *(guessed)* | -, scratch_0c68, scratch_0c6a, scratch_0c6e |
-| 4000:dc7b | write_scratch_0c92_etc *(guessed)* | -, scratch_0c90, scratch_0c92, scratch_0c96 |
+| 4000:dc7b | book_screen | shows resume (in_progress!=0) vs new-game/replay (in_progress==0 + times_finished) vs final-ch (chapter==5) |
 | 4000:dd8d | write_scratch_0c7c *(guessed)* | -, scratch_0c7c |
 | 4000:de05 | add_sub_scratch_0c7c_etc *(guessed)* | -, scratch_0c7c, scratch_0c90 |
 | 4000:dff9 | write_scratch_0c92_etc *(guessed)* | -, scratch_0c7c, scratch_0c90, scratch_0c92 |
@@ -181,3 +183,12 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:e85e | set_scratch_0c6e_const *(guessed)* | -, scratch_0c6e |
 | 4000:e8e4 | writes_6_vars_scratch_0c92_etc *(guessed)* | -, scratch_0c68, scratch_0c6a, scratch_0c6e, scratch_0c90, scratch_0c92 |
 | 4000:eb39 | set_scratch_0c6e_const *(guessed)* | -, scratch_0c6e |
+| 4000:73ea | page_test_story_flag | 0c98=0aba bit 0c94 (AND) |
+| 4000:742c | page_test_run_flag | 0c98=0afe bit 0c94 |
+| 4000:7463 | page_read_scene_table | 0c98=0b20[0c94] |
+| 4000:7494 | page_get_run_values | RAM[0c94..]=0aa8[8] |
+| 4000:74cc | page_get_scene_display | RAM[0c94..]=0a8a[12] |
+| 4000:7504 | page_get_book_results | RAM[0c94..]=0a6e[5] |
+| 4000:756c | page_get_counter | 0c98=0a7c[0c94] |
+| 4000:75e9 | book_all_done_check | 0c98=(all 5 words at 0a6e nonzero ? 1 : 0) |
+| 4000:7648 | page_clear_run_flags | zero 16 words at 0afe |

@@ -20,3 +20,9 @@ Part of [Battle Spirit: Digimon Frontier](Battle-Spirit-Digimon-Frontier); all g
 <tr><td><a href="images/battle-spirit-digimon-frontier/title-menus/f002684.png"><img src="images/battle-spirit-digimon-frontier/title-menus/f002684.png" width="224" alt="Frame 2,684 after pressing START, A, A, START, B, B, X3, A, START, B, X3"></a><br><sub>Frame 2,684 after pressing START, A, A, START, B, B, X3, A, START, B, X3</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/battle-spirit-digimon-frontier/debug/r5c-consumer-watch-01-snap3000.png"><img src="images/battle-spirit-digimon-frontier/debug/r5c-consumer-watch-01-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

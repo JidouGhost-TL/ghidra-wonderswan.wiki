@@ -19,19 +19,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** A negated 16-bit word sum is stored at record +0x1D2 so that all 0xEA words of the 0x1D4-byte record add up to 0 modulo 0x10000; there is also a magic word 0x5200 at +0x1D0. It is written at 4800:1d51 and checked at 4800:1cd7/1d22. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 0x1D4-byte record ends with marker 0x5200 plus a checksum word equal to minus the 16-bit sum of all other words, so the whole record adds to 0 mod 0x10000 (writer 4800:1d51, checker 4800:1cbb). At power-on the live copy must also sum to zero and the newest index (1 or 2) must point at a copy carrying the marker, or the game starts a new player instead of loading. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 68 fields are mapped, including record copy A, record copy B, newest copy index, working record, player name, player gender, opt bgm, opt after riichi, tickets, opponent order, magic, checksum.
+**What the save holds:** 69 fields are mapped, including record copy A, record copy B, newest copy index, working record, player name, player gender, opt bgm, opt alarm, opt tsumo, opt after riichi, opt warning, rule open tanyao, rule noten penalty, tickets and more.
 
 **How to save and load:**
 
-- The game saves by itself; there is no save menu. It saves after you enter your name and gender, every time you change a setting, and repeatedly during a game (at the start of every hand and after moves).
-- The save is kept in the cartridge's battery memory, as two copies that are written in turn.
-- To load, just switch the game on: with a save it goes straight to the main menu showing your name and tickets; without one it starts at the name-entry screen.
-- The state of an unfinished master-match game is stored as well.
-- "データ消去" on the main menu starts a new player from name entry, replacing the save.
+- The game saves by itself; there is no save command. It saves after name, gender and rules are set, after every settings change, and repeatedly during play (every hand start and logged action).
+- The save lives in the cartridge's battery memory as two copies written in turn, so one always survives.
+- Switch on to load: with a save you go straight to the main menu with your name and tickets; without one you start at name entry.
+- Free-match rule tweaks apply to that match only and are not saved; your saved rules are the ones picked when the player was created.
+- データ消去 on the main menu erases the player and starts over at name entry.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/nihon-pro-mahjong-renmei-kounin-tetsuman/nihon-pro-mahjong-renmei-kounin-tetsuman.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Nihon Pro Mahjong Renmei Kounin: Tetsuman save map](Nihon-Pro-Mahjong-Renmei-Kounin-Tetsuman-Save-map)**
 

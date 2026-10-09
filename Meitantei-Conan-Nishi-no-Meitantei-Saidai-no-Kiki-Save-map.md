@@ -4,6 +4,8 @@ Part of [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?](Meitantei-Conan-N
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
 ## Save layout (33 fields, 16 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
@@ -23,13 +25,13 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM | 0x2b06 | 4 | profile birth day | Birthday: day of month as two digits (tens, ones); a one-digit day is stored as the digit then 0xFFFF | 2 x u16le digit 0-9 | confirmed |
 | cartridge SRAM | 0x2b0a | 4 | profile birth month | Birthday: month as two digits (tens, ones) | 2 x u16le digit 0-9 | confirmed |
 | cartridge SRAM | 0x2b0e | 2 | profile blood type | Blood type: 0x00BB = O; 0x00AD = A, 0x00AE = B, 0x00E0 = AB | u16le character code | likely |
-| cartridge SRAM | 0x2b10 | 2 | profile gender | Gender: low byte 0xDD = male, 0xDE = female; bit 15 (0x8000) is set on the player's own record and on records received by exchange | u16le (code + flag bit) | confirmed |
+| cartridge SRAM | 0x2b10 | 2 | profile gender | Gender: low byte 0xDD = male, 0xDE = female; bit 15 (0x8000) marks a registered person (own profile or exchanged friend) vs a built-in cast entry | u16le (code + flag bit) | confirmed |
 | cartridge SRAM | 0x2b12 | 26 | profile phone | Phone number field (13 characters) | 13 x u16le character code (0xFFFF = blank) | confirmed |
 | cartridge SRAM | 0x2b2c | 16 | profile memo 1 | Profile free text line 1 (8 characters); empty in the verified save | 8 x u16le character code (0xFFFF = blank) | likely |
 | cartridge SRAM | 0x2b3c | 16 | profile memo 2 | Profile free text line 2 (8 characters); empty in the verified save | 8 x u16le character code (0xFFFF = blank) | likely |
 | cartridge SRAM | 0x2b4c | 16 | profile memo 3 | Profile free text line 3 (8 characters); empty in the verified save | 8 x u16le character code (0xFFFF = blank) | likely |
 | cartridge SRAM | 0x2b5c | 16 | profile memo 4 | Profile free text line 4 (8 characters); empty in the verified save | 8 x u16le character code (0xFFFF = blank) | likely |
-| cartridge SRAM | 0x2b6c | 16 | profile memo 5 | Profile free text line 5 (8 characters); empty in the verified save. At power-on with a certain button held, this line is compared with a fixed text in the game data and, if equal, a hidden scenario select opens | 8 x u16le character code (0xFFFF = blank) | likely |
+| cartridge SRAM | 0x2b6c | 16 | profile memo 5 | Profile free text line 5 (8 characters); empty in the verified save. At power-on with a certain button held, this line is compared with fixed codes 60 8E 80 4B C7 6D 7A 2F in the game data and, if equal, a hidden scenario select opens | 8 x u16le character code (0xFFFF = blank) | likely |
 | cartridge SRAM | 0x2b7c | 13444 | unused 2 | Not used; zero in every state | zero | confirmed |
 | cartridge SRAM | 0x6000 | 768 | suspend ram | Suspended game: copy of the game's working memory (internal RAM 0x0100-0x03FF) saved when a case is interrupted, restored on resume | raw RAM image | likely |
 | cartridge SRAM | 0x6300 | 137 | unused 3 | Not used (zero; cleared with the system block) | zero | confirmed |
@@ -40,7 +42,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM | 0x63b0 | 37 | picture flags | Picture collection: one byte per picture (37), 1 = seen/unlocked; locked pictures show a placeholder | 37 x u8 (0/1) | likely |
 | cartridge SRAM | 0x63d5 | 11 | unused 5 | Not used | zero | confirmed |
 | cartridge SRAM | 0x63e0 | 16 | magic | Fixed text "WONDERSWANCONAN2" marking the save memory as initialised; checked at power-on (together with the profile marker) | ASCII | confirmed |
-| cartridge SRAM | 0x63f0 | 16 | suspend marker | Suspended game marker: the same "WONDERSWANCONAN2" text is written here with the suspended game copy; its first byte is set to 0 once the game resumes or the notebook is reset | ASCII / 0 | likely |
+| cartridge SRAM | 0x63f0 | 16 | suspend marker | Suspended game marker: the same "WONDERSWANCONAN2" text is written here with the suspended game copy; cleared once the game resumes or the notebook is reset | ASCII / 0 | likely |
 | cartridge SRAM | 0x6400 | 42 | sticker board | Board of an extra mode: 7 x 6 cells, each holds an item number placed by the player, 0xFF = empty | 42 x u8 | likely |
 | cartridge SRAM | 0x642a | 7126 | unused 6 | Not used; filled with 0xFF at first start | 0xFF | confirmed |
 
@@ -48,20 +50,20 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x1000:2af0-2b7b | 140 | sv_profile | diff test saves; code 2000:98ec | 2000:98ec |
+| 0x1000:2af0-2b7b | 140 | sv_profile | diff on registration confirm; code 2000:98ec | 2000:98ec |
 | 0x1000:2000-2aef | 2800 | sv_friends | code 2000:6b14,2000:964e | 2000:6b14,2000:964e,2000:98ec,2000:5704,2000:5917,2000:57fd,2000:b46a |
-| 0x1000:0e00-1f7f | 4480 | sv_cast | diff test saves; recomputed equality with ROM | 2000:57ab,2000:5862 |
+| 0x1000:0e00-1f7f | 4480 | sv_cast | diff; recomputed equality with ROM | 2000:57ab,2000:5862 |
 | 0x1000:0000-008b | 140 | sv_recv_buf | code 2000:6c90 | 2000:6c90 |
 | 0x1000:6000-62ff | 768 | sv_suspend | code 2000:6726,2000:c615 | 2000:6726,2000:c615 |
-| 0x1000:6389 | 5 | sv_chapter_rank | code 2000:01f0; diff a test save | 2000:01f0,2000:76bb |
-| 0x1000:638e | 2 | sv_progress | code 2000:0214,2000:0677,2000:57b0 | 2000:0214,2000:0677,2000:57b0 |
+| 0x1000:6389 | 5 | sv_chapter_rank | code 2000:01f0; diff | 2000:01f0,2000:76bb |
+| 0x1000:638e | 2 | sv_progress | code 2000:0677,2000:01f0,2000:57b0 | 2000:0677,2000:01f0,2000:57b0 |
 | 0x1000:6390 | 29 | sv_case_rank | code 2000:025a | 2000:025a |
-| 0x1000:63b0 | 37 | sv_pictures | diff test saves; code 2000:33dd | 2000:33dd,2000:349f |
+| 0x1000:63b0 | 37 | sv_pictures | diff flag0 0->1; code 2000:33dd | 2000:33dd,2000:349f |
 | 0x1000:63e0 | 16 | sv_magic | boot read 2000:0340 | 2000:76cf,2000:8202 |
 | 0x1000:63f0 | 16 | sv_suspend_marker | boot read 2000:6724 | 2000:6743,2000:c635,2000:01dd,2000:57bf |
-| 0x1000:6400 | 42 | sv_board | code 2000:e5e1 | 2000:e5d1,2000:e67f,2000:b486 |
+| 0x1000:6400 | 42 | sv_board | code 2000:e5b4 | 2000:e5d1,2000:e67f,2000:b486 |
 
-## Game code that changes saved values (23)
+## Game code that changes saved values (29)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -71,6 +73,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 2000:769e | first_run_registration | SRAM 2000-2b7b, 6400-7fff (via 2000:b46a); 6000-63ff zero; 6389-638d FF; 63e0 magic; cast table |
 | 2000:b46a | format_friends_and_board | SRAM 2000-2b7b = FF,  6400-7fff = FF |
 | 2000:81f0 | registration_entry | 02ef=0x14,  then SRAM 6000-63ff zero,  63e0 magic (2000:8202) |
+| 2000:9c59 | registration_confirm_handler | record_store call when cursor on とうろく |
 | 2000:98ec | record_store | SRAM 2000+slot*0x8c (slot 0x14 = 2af0) |
 | 2000:9816 | record_load | editor RAM 02a9-02ed |
 | 2000:9a22 | store_two_digits | 2 words |
@@ -82,9 +85,14 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 2000:6c21 | exchange_send | - |
 | 2000:01f0 | chapter_rank_update | SRAM 6389+chapter (max),  638e |
 | 2000:022b | case_rank_store | SRAM 6390+case |
+| 2000:026b | rank_compute | - |
+| 2000:7b94 | chapter_rank_average | - |
 | 2000:0677 | progress_update | SRAM 638e |
 | 2000:33c8 | picture_unlock | SRAM 63b0+n = 1 |
+| 2000:349f | picture_unlock_2 | SRAM 63b0+n = 1 |
 | 2000:6726 | suspend_save | SRAM 6000-62ff,  63f0 text |
 | 2000:c615 | suspend_save_extra | SRAM 6000-62ff,  63f0 text |
 | 2000:674d | suspend_restore | RAM 0100-03ff |
-| 2000:e5d1 | board_place | SRAM 6400+cell |
+| 2000:e5b4 | board_place | SRAM 6400+cell |
+| 2000:5d5e | reset_notebook_action | notebook_reset only |
+| 2000:5da4 | erase_all_data_action | notebook_reset + zero 6000-63ff + format |

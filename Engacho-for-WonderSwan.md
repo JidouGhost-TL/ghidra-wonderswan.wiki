@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/engacho-for-wonderswan/opening/f000058.png"><img src="images/engacho-for-wonderswan/opening/f000058.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f000734.png"><img src="images/engacho-for-wonderswan/opening/f000734.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f001010.png"><img src="images/engacho-for-wonderswan/opening/f001010.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f002304.png"><img src="images/engacho-for-wonderswan/opening/f002304.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f002444.png"><img src="images/engacho-for-wonderswan/opening/f002444.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f004604.png"><img src="images/engacho-for-wonderswan/opening/f004604.png" width="224" alt="Engacho! for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Engacho-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Engacho-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -54,19 +54,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - cartridge EEPROM 0x6-0x7d (120 bytes) <-> RAM 0x0b80
 
-**Checksum:** The checksum word at 0x7E covers words 3-62 (bytes 0x06-0x7D): its low byte is the sum of the low bytes modulo 256, and its high byte is the XOR of the high bytes, written at f000:0aa1 and checked by the loader at f000:0af7. Verified by recomputing it over real saves made by playing.
+**Checksum:** The 128-byte save ends with a 16-bit checksum at 0x7E (little-endian): the low byte is the sum (mod 256) of the low bytes of the 60 payload words (bytes 0x06-0x7D), and the high byte is the XOR of their high bytes; the writer is f000:0a68 (accumulate at 0aa1-0aa3) and the boot loader f000:0ac8 recomputes it (0af7-0af9) and compares it against stored word 63. On a mismatch, or if the NAC0YK magic at 0x00 is wrong, the loader returns failure and the game silently keeps the default settings and zero progress. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 14 fields are mapped, including magic, control style, match length, com level, sound test, checksum.
 
 **How to save and load:**
 
 - Engacho! saves automatically to the cartridge's built-in memory; there is no save menu and only one save.
-- Settings from the Game Option screen (control style, match length, computer strength, sound test) are saved when you leave the screen with B.
+- Settings on the Game Option screen (control style, match length, computer strength, sound test) are saved when you leave the screen with B.
 - Puzzle, VS COM and hidden-mode progress and the best move count for each puzzle stage are saved after a stage; the game may ask whether to save first.
 - "SAVEデータをクリア" on the Game Option screen resets everything to the defaults, which are stored when you leave the screen.
 - The save is loaded automatically at power-on. If it is damaged, the game quietly starts with the default settings and no progress.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/engacho-for-wonderswan/engacho-for-wonderswan.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Engacho! for WonderSwan save map](Engacho-for-WonderSwan-Save-map)**
 

@@ -18,3 +18,9 @@ Part of [Sangokushi II for WonderSwan](Sangokushi-II-for-WonderSwan); all games:
 <tr><td><a href="images/sangokushi-ii-for-wonderswan/title-menus/f002798.png"><img src="images/sangokushi-ii-for-wonderswan/title-menus/f002798.png" width="224" alt="Frame 2,798 after pressing START, A, A, START, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,798 after pressing START, A, A, START, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/sangokushi-ii-for-wonderswan/debug/r5c-consumer-watch-22-snap3000.png"><img src="images/sangokushi-ii-for-wonderswan/debug/r5c-consumer-watch-22-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

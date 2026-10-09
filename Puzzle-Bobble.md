@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/puzzle-bobble/opening/f000182.png"><img src="images/puzzle-bobble/opening/f000182.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f000340.png"><img src="images/puzzle-bobble/opening/f000340.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f000644.png"><img src="images/puzzle-bobble/opening/f000644.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f001444.png"><img src="images/puzzle-bobble/opening/f001444.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f001532.png"><img src="images/puzzle-bobble/opening/f001532.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f003840.png"><img src="images/puzzle-bobble/opening/f003840.png" width="144" alt="Puzzle Bobble screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Puzzle-Bobble-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Puzzle-Bobble-Screenshots).
 
 ## Hidden features and debug menus
 

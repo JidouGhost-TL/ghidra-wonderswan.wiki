@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mobile-wondergate/opening/f000116.png"><img src="images/mobile-wondergate/opening/f000116.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000254.png"><img src="images/mobile-wondergate/title-menus/f000254.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000434.png"><img src="images/mobile-wondergate/title-menus/f000434.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000460.png"><img src="images/mobile-wondergate/title-menus/f000460.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000572.png"><img src="images/mobile-wondergate/title-menus/f000572.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f001824.png"><img src="images/mobile-wondergate/title-menus/f001824.png" width="224" alt="Mobile WonderGate screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Mobile-WonderGate-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Mobile-WonderGate-Screenshots).
 
 ## Hidden features and debug menus
 

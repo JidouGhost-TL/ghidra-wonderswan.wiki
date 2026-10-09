@@ -26,18 +26,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x177a-0x1b9d (1,060 bytes) <-> RAM 0x3980
 - SRAM 0x1b9f-0x21f6 (1,624 bytes) <-> RAM 0x06a0
 
-**Checksum:** It is a 16-bit byte sum of bytes 0x0CF9-0x111C plus 0x111E-0x1775, stored little-endian at 0x1777, with the B/E/C markers left out of the sum; written at d000:90c9 and checked at d000:916b. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save copy is protected by a 16-bit byte sum (sum of all 0x424 + 0x658 = 2666 data bytes, markers excluded, mod 0x10000) stored little-endian right after the 'C' marker (slot 0 at 0x1777, slot 1 at 0x21F8), plus three marker bytes 'B'/'E'/'C' framing the two blocks. On mismatch (or a bad marker) the verify handler (d000:9136, event command 0x2C) jumps execution to its fail address instead of continuing, so the continue option cannot load that copy.
 
-**What the save holds:** 47 fields are mapped, including work memory low, live party block, slot0 marker B, slot0 world block, obj facing, slot0 marker E, slot0 party block, party members, unit records, unit level, unit exp, slot0 marker C, slot0 checksum, slot1 copy and more.
+**What the save holds:** 58 fields are mapped, including work memory low, live party block, slot0 marker B, slot0 world block, obj x, obj tile x, obj facing, slot0 marker E, slot0 party block, party members, unit records, unit hp, unit hp max, unit en and more.
 
 **How to save and load:**
 
-- Save from the field menu: press B to open MENU, choose SAVE, then press A when asked to write the travel record ("旅の書に旅の記録を、Aボタンで書きこみます"). Do not switch off while it writes.
-- The game keeps one save (stored twice in the cartridge for safety). Saving again overwrites it.
-- After saving you can press A to keep playing or switch the console off.
-- To load: on the title menu press down to つづきから (Continue) and press A; you resume where you saved. With no save, つづきから cannot be selected.
+- Save from the field menu: press B to open MENU, choose SAVE, then press A on the travel-record prompt (do not switch off while it writes).
+- The game keeps one save, stored twice in the cartridge for safety; saving again overwrites both copies.
+- After saving, press A to keep playing.
+- To load: on the title menu move down toつづきから (Continue) and press A; you resume where you saved. With no valid save,つづきから cannot be selected.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-eiyuuden-musha-densetsu/sd-gundam-eiyuuden-musha-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [SD Gundam Eiyuuden: Musha Densetsu save map](SD-Gundam-Eiyuuden-Musha-Densetsu-Save-map)**
 

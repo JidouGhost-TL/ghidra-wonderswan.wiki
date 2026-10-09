@@ -25,3 +25,9 @@ Part of [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV
 <tr><td><a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/title-menus/f001866.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/title-menus/f001866.png" width="224" alt="Frame 1,866 after pressing START, A, A, B, B, X3, A, B, X3, A, START"></a><br><sub>Frame 1,866 after pressing START, A, A, B, B, X3, A, B, X3, A, START</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-review-28-snap1620.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-review-28-snap1620.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

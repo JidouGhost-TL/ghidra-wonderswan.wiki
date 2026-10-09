@@ -24,20 +24,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x0-0x19f (416 bytes) <-> RAM 0x0b97
 - cartridge EEPROM 0x1a0-0x33f (416 bytes) <-> RAM 0x0b97
 
-**Checksum:** For each group of 8 words, the 8th word holds the 16-bit sum of the 7 words before it, giving 26 such groups per copy; the code is at 4000:7F8A (write) and 4000:8052 (check). Verified by recomputing it over real saves made by playing, including a case where changing the in-game text speed changed byte 0A and its checksum word exactly as the rule predicts.
+**Checksum:** Each 416-byte copy is 26 groups of 8 words and the 8th word of every group is the 16-bit sum of the 7 words before it; the loader (4000:801E, check at 4000:8052, writer 4000:7F4A) verifies every group, falls back to the backup copy when a bad group in the first copy lies before byte 0x150, and otherwise resets the save to defaults when any group or the F3 A1 1F 5F signature (checked at 4000:80D0) is wrong.
 
 **What the save holds:** 53 fields are mapped, including magic, bookmark flag, text speed, one-hand mode, checksum, save present flag, section history, section history length, checksum (all groups), backup copy, console owner data.
 
 **How to save and load:**
 
-- Press START while reading to open the menu, then pick しおりをはさむ (insert bookmark) at the top. The game saves and asks you to switch the power off.
+- Press START while reading to open the menu, then pick the top row (insert bookmark). The game saves and asks you to switch the power off.
 - Text speed and one-hand mode on the same menu are stored with the bookmark.
-- To load, pick つづきから読む (continue reading) on the title screen; it only appears once a bookmark exists.
+- To load, pick Continue on the title screen; it only appears once a bookmark exists.
 - The bookmark takes you back to the start of the section you were reading, not the exact page.
 - Reaching an ending saves the play record automatically and clears the bookmark.
-- データを消す (delete data) on the title screen wipes the save.
+- Delete Data on the title screen wipes the save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ring-infinity/ring-infinity.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Ring Infinity save map](Ring-Infinity-Save-map)**
 

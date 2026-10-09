@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-2-Jaburo-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-2-Jaburo-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -29,18 +29,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0xff-0x1cd (207 bytes) <-> RAM 0xc
 
-**Checksum:** None. When loading, the game only checks ranges at faad:021c (episode 13-30, furthest episode 12 or 16-31, three totals at most 9999); the main record and its backup pass these checks, while an empty second record fails them.
+**Checksum:** None. There is no checksum: the 15-byte signature at SRAM 0x20 is compared with a ROM template at boot (b63c:01ca, mismatch wipes all of SRAM), and each 207-byte record is validated by six range checks in faad:021c (episode 13-30; furthest 12 or 16-31; three score totals at most 9999; the trust comparison always passes); a main record that fails is restored from the backup at 0xFF and rechecked, else only the main record is cleared (faad:030e). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 23 fields are mapped, including signature, record in use, current episode, furthest episode, story flags, backup record, work memory.
+**What the save holds:** 23 fields are mapped, including signature, record in use, current episode, furthest episode, last mission result, previous-volume bonus, game cleared, clear data exported, score A, this episode, score A, total, score B, this episode, score B, total, score C, this episode, score C, total and more.
 
 **How to save and load:**
 
-- The game saves at the end of each episode: after the battle report it asks whether to save; choose Yes.
-- There is one save; each save also keeps a spare copy that the game uses if the main copy is damaged.
-- To continue, choose Load on the title menu (the cursor starts on Load when a save exists).
-- Finishing the last episode also stores your results in the console's shared memory so the next volume can carry them over.
+- At the end of each episode the game asks "Save?" (in Japanese). Choose Yes.
+- There is a single save slot; every save also refreshes a spare copy that the game uses to repair a damaged main copy.
+- To continue, pick Load on the title screen (the cursor starts on Load when a save exists).
+- Clearing the final episode also stores your totals in the console's shared memory so the next volume can grant a bonus.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kidou Senshi Gundam Vol. 2: Jaburo save map](Kidou-Senshi-Gundam-Vol-2-Jaburo-Save-map)**
 

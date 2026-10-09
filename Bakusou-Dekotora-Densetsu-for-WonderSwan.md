@@ -23,19 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x8-0xa7 (160 bytes) <-> RAM 0x03e0
 
-**Checksum:** It is a 16-bit sum of the 80 little-endian words at 0x08-0xa7, stored little-endian at 0xa8, written at 2000:06dd and checked by the loader at 2000:0794. Verified by recomputing it over real saves made by playing.
+**Checksum:** The save is guarded by an 8-byte signature plus a checksum: the writer (2000:06ca) stores the letters DECOTORA at SRAM 0x0000 and the 16-bit sum of the 80 little-endian words at 0x0008-0x00a7 at 0x00a8. The loader (2000:0735, reached from title Continue via f000:d0ff) rejects the save unless the letters and the sum both match; on mismatch it copies nothing and Continue shows the no-save-data message. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 33 fields are mapped, including signature, current town, destination town, money (BP), player name, truck name, auto-save setting, checksum.
+**What the save holds:** 33 fields are mapped, including signature, current town, destination town, origin town, cargo kind of job, route leg, money (BP), player name, truck name, auto-save setting, loaded cargo, cargo kind, checksum.
 
 **How to save and load:**
 
 - One save file on the cartridge.
 - To save: on the hub screen choose 日報 (daily report), then セーブ (Save).
-- The same screen has an auto-save switch (オートセーブ ON/OFF); the game also saves by itself right after you name your truck, and after a delivery run.
+- The same screen has an auto-save switch (オートセーブ ON/OFF); the game also saves by itself right after you name your truck, and after every delivery run (win or lose).
 - To load: at the title press START, pick 全国制覇へ, then つづきからはじめる (Continue).
 - If the save is missing or damaged, Continue shows セーブデーターがありません (no save data).
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/bakusou-dekotora-densetsu-for-wonderswan/bakusou-dekotora-densetsu-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Bakusou Dekotora Densetsu for WonderSwan save map](Bakusou-Dekotora-Densetsu-for-WonderSwan-Save-map)**
 

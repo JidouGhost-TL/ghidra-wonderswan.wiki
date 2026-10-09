@@ -24,20 +24,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x0-0x2bf (704 bytes) <-> RAM 0x0ce6
 - cartridge EEPROM 0x400-0x6bf (704 bytes) <-> RAM 0x0ce6
 
-**Checksum:** A 16-bit sum of all 352 little-endian words of the 0x2C0-byte copy, with the checksum word at +4 zeroed during the sum, follows a magic value 01 02 03 04 at offset +0; it is written by code at d000:9e1d-9e36 and checked at d000:6938. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 704-byte save copy starts with the magic bytes 01 02 03 04 and carries a 16-bit checksum at offset +4: the sum of all 352 little-endian words of the copy, computed with the checksum word itself counted as zero (written by d000:9dfb, checked by d000:6938). Continue first tries the resume copy and falls back to the chapter copy (repairing the resume copy from it); if both copies fail the magic or checksum check the game shows a no-save error instead of loading.
 
 Save code (segment:offset): writes `d000:9dfb`; reads `d000:68ef`.
 
-**What the save holds:** 51 fields are mapped, including copy A checkpoint, copy B resume, magic, checksum, birthday, checkpoint, script position, meter, mood, checkpoint script position.
+**What the save holds:** 56 fields are mapped, including copy A chapter, copy B resume, magic, checksum, current scene, birthday, date text template, checkpoint, script position, meter, mood, checkpoint script position.
 
 **How to save and load:**
 
 - The game saves by itself: the cartridge memory is updated automatically each time the story reaches a checkpoint. There is no save menu to use.
 - To load, choose つづきから (Continue) on the title screen; the story resumes from the last checkpoint.
-- はじめから (New game) starts over and the first checkpoint replaces the old save.
-- The cartridge keeps a second, older copy; if the latest one is damaged, Continue falls back to it.
+- はじめから (New game) starts over, and the first checkpoint replaces the old save.
+- The cartridge keeps a second, older copy from the start of the story; if the latest copy is damaged, Continue falls back to it.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pocket-no-naka-no-doraemon/pocket-no-naka-no-doraemon.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Pocket no Naka no Doraemon save map](Pocket-no-Naka-no-Doraemon-Save-map)**
 

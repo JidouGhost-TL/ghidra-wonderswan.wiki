@@ -68,19 +68,21 @@ A developer screen titled "DUMP TEST" that shows a grid of memory values in hexa
 ## Save data
 
 
-**Checksum:** None. The loader at c000:1c32 (and its copy at c000:1e0a) only checks two marker words, 0x1452 at 0x000 and 0x0710 at 0x340; no routine sums the save image.
+**Checksum:** None. Integrity rests on two marker words: 0x1452 at word 0 and 0x0710 at word 0x1a0 (byte 0x340); a wrong magic word triggers the new-cartridge screen plus a full rebuild (c000:1d7b -> 8000:edff), while a right magic with a wrong end marker shows the corrupt-data screen and also rebuilds (c000:1d4c). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, end marker, not used.
+**What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
 
 **How to save and load:**
 
-- In Story Mode, before a battle the game offers セーブして、バトルへ (save, then battle); choosing it saves your story progress.
-- Cards you receive in the story are saved straight away; deck changes are also written to the cartridge.
-- There is one save file. There is no load option: at power-on the game reads the save by itself and goes to the main menu.
-- With no save (or a new cartridge) the game starts with the first-time introduction instead.
-- The save is kept in the cartridge's own memory chip, not in the console.
+- In Story Mode, before a battle the game offers save-then-battle; choosing it writes your story progress to the cartridge.
+- Cards you receive are saved immediately, and deck edits are written back to the cartridge as well.
+- There is one save file and no load command: every power-on reads it automatically and continues to the main menu.
+- With no save (or a wiped cartridge) the game plays the first-time introduction instead.
+- The save lives in the cartridge's own memory chip, not in the console.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digital Monster Card Game Ver. WonderSwan Color save map](Digital-Monster-Card-Game-Ver-WonderSwan-Color-Save-map)**
 

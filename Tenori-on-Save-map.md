@@ -4,16 +4,18 @@ Part of [Tenori-on](Tenori-on#save-data); all games: [Home](Home), [Save data](S
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
 ## Save layout (17 fields, 10 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
-| cartridge SRAM | 0x00000 | 0x3520 | pattern file | The save file: 50 pattern slots (FILE NO. 01-50), 0x110 bytes each; slot n (n=0..49, shown as FILE NO. n+1) starts at 0x0000 + n*0x110. Stored as a named file ("tenoridata") by the cartridge's built-in file system. The rows below give the slot layout; it is the same for every slot | struct[50] | confirmed |
-| cartridge SRAM | 0x0000+n*0x110 | 0x100 | note grid | The 16x16 note grid of one saved pattern. Byte (column*16 + row): column = time step 0-15 left to right, row 0-15 top to bottom (top = highest note). 01 = no note, 02 = note on. The game allows at most 3 notes per column | u8[16][16], 01/02 | confirmed |
+| cartridge SRAM | 0x00000 | 0x3520 | pattern file | The save file: 50 pattern slots (FILE NO. 01-50), 0x110 bytes each; slot n (n=0..49, shown as FILE NO. n+1) starts at 0x0000 + n*0x110. Stored as a named file ("tenoridata") by the cartridge's built-in file system; the rows below give the slot layout, identical for every slot | struct[50] | confirmed |
+| cartridge SRAM | 0x0000+n*0x110 | 0x100 | note grid | The 16x16 note grid of one saved pattern. Byte (column*16 + row): column = time step 0-15 left to right, row 0-15 top to bottom (top = highest note). 01 = no note, 02 = note on; at most 3 notes per column | u8[16][16], 01/02 | confirmed |
 | cartridge SRAM | 0x0100+n*0x110 | 1 | octave | Octave shift of the saved pattern, stored as shift+2: 00=-2 octaves, 01=-1, 02=normal, 03=+1, 04=+2 | u8 (value-2 = signed octave) | confirmed |
-| cartridge SRAM | 0x0101+n*0x110 | 0xF | slot padding | Unused tail of each slot; always zero | zero | confirmed |
+| cartridge SRAM | 0x0101+n*0x110 | 0xF | slot padding | Unused tail of each slot; always zero. Zeroed when the file is created, never given a value afterwards | zero | confirmed |
 | cartridge SRAM | 0x03520 | 0x1CAE0 | unused low | Not used: rest of the first two 64 KB SRAM banks stays zero | - | confirmed |
 | cartridge SRAM | 0x20000 | 0x10000 | program memory | Working memory of the running program (third SRAM bank). Not part of the save: rebuilt at every power-on. Holds the in-memory copy of the save file at 0x260A0 and the one-slot write buffer at 0x25F90 | - | confirmed |
 | cartridge SRAM | 0x306F2 | 0x10 | dir name | File-system directory entry of the save file: file name "tenoridata" | ascii, zero padded | confirmed |
@@ -32,10 +34,10 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0xsram:00000-0351f | 0x3520 | sram_tenoridata | code 8000:4697 (write slot), 8000:4505 (undo write), 8000:4139 (create + 50 empty slots, boot load); diff test saves, test saves; boot read trace fd90:12e9 x13600 | 8000:4697,8000:4505,8000:4139 |
-| 0xsram:306f2-30731 | 0x40 | sram_dir_tenoridata | byte dump test saves; boot reads 8000:0f9d/0fa0/2a08 | 8000:701c (create, via system call) |
+| 0xsram:00000-0351f | 0x3520 | sram_tenoridata | code 8000:4697 (write slot), 8000:4505 (undo write), 8000:4139 (create + 50 empty slots, boot load); save diffs into slots 2, 3, 4; boot read of all 13600 bytes | 8000:4697,8000:4505,8000:4139 |
+| 0xsram:306f2-30731 | 0x40 | sram_dir_tenoridata | byte dump every image; boot reads 8000:0f9d/0fa0/2a08 | 8000:701c (create, via system call) |
 
-## Game code that changes saved values (13)
+## Game code that changes saved values (16)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -43,12 +45,15 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 8000:4612 | save_slot_to_memory | file_image[slot] |
 | 8000:4505 | undo_save_to_disk | file_image[slot],  sram_tenoridata (slot),  slot_write_buf |
 | 8000:4139 | open_or_create_save_file | file_image,  sram_tenoridata,  sram_dir_tenoridata |
-| 8000:4496 | backup_slot | undo_grid,  d36e |
-| 8000:43be | backup_layer | undo_grid,  d36e |
-| 8000:4429 | undo_load | layer_grids[cur_layer],  layer_octave |
-| 8000:4820 | load_slot_into_layer | layer_grids[cur_layer],  column_counts,  layer_octave (= byte-2) |
-| 8000:4773 | load_slot_preview | layer_grids[preview],  column_counts |
-| 8000:62a4 | input_handler | layer_grids (A toggles note),  cursor_col/row,  cur_layer,  file_no,  menu_item,  undo_kind,  menu_task |
-| 8000:6120 | b_combo_handler | layer_octave (B+UP/DOWN),  tempo 1000:5e86 (B+LEFT/RIGHT,  not saved),  layer copy (B+Y) |
-| 8000:6a55 | main_loop_play | menu_task; runs save_slot_to_disk |
+| 8000:4496 | backup_slot | undo_grid,  undo_octave (stored byte,  +2 form) |
+| 8000:43be | backup_layer | undo_grid,  undo_octave (raw signed value) |
+| 8000:4429 | undo_load | layer_grids_live[cur_layer],  layer_octave |
+| 8000:4820 | load_slot_into_layer | layer_grids_live[cur_layer],  layer_grid_nowplaying,  column_counts,  layer_octave (= byte-2) |
+| 8000:4773 | load_slot_preview | layer_grid_preview,  column_counts |
+| 8000:62a4 | input_handler | layer grids (A toggles note),  cursor_col/row,  cur_layer,  prev_layer,  file_no,  menu_item,  menu_open,  undo_kind,  clear_done,  menu_task |
+| 8000:6120 | b_combo_handler | layer_octave (B+UP/DOWN,  clamp -2..+2),  tempo 1000:5e86 (B+LEFT/RIGHT 6..0x1c,  not saved),  layer copy via 8000:4316 (B+Y1..Y4) |
+| 8000:6a55 | main_loop_play | menu_task dispatch (runs save_slot_to_disk); play_pos/tick; sounds+paints notes |
+| 8000:4316 | copy_layer | layer_grids_live[cur_layer],  column_counts,  layer_octave |
+| 8000:6fcd | mul | returns a*b |
+| 8000:5f1a | clear_layer (inferred) | layer_grids_live[cur_layer] (emptied) |
 | 8000:7559/725c/701c/7211/7310/75d4/6fdd | sys_stat/open/create/seek/read/write/close | - |

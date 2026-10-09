@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000048.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000048.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000264.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000264.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Fishing-Freaks-Bass-Rise-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Fishing-Freaks-Bass-Rise-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -25,19 +25,22 @@ Developer leftovers found in the game code. None of them can be reached in the g
 ## Save data
 
 
-**Checksum:** It is an 8-bit XOR over the status byte plus the following 0x24B data bytes, seeded with the status byte (the writer seeds it as 1), stored right after the data once per copy (at 0x5088 and 0x52AD). Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the two save copies is protected by an xor8 check byte stored right after its data (copy A at 0x5088, copy B at 0x52AD): the byte must equal the status byte XORed with all 0x223 data bytes (writer 4000:efcf seeds with constant 1; checker 4000:eeb8 recomputes both copies and returns one ok-bit per copy). Power-on (4000:ed67) only checks the BASSSAVE signature and that both status bytes are nonzero, wiping all SRAM otherwise; the xor is verified when loading (4000:ee08): if both copies fail it shows the corrupted-save message and refuses to load, otherwise it loads a passing copy whose status is 1. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 33 fields are mapped, including work memory, magic, copy A status, player name, name end marker, animation state, copy A check value, copy B status, copy B data, copy B check value, not used.
+**What the save holds:** 57 fields are mapped, including work memory, magic, copy A status, player name, name tail, tackle box lures, tackle box colors, owned lure colors, equipped rod, equipped lure, equipped color, box cursor mode, box cursor slot, box counter and more.
 
 **How to save and load:**
 
-- The game saves by itself to the cartridge: finishing a fishing outing (pick 釣り終了 from the in-game menu) writes the save and returns to the title screen.
-- There is one save. It holds your name, tackle box, play progress and the catch records.
+- The game saves by itself to the cartridge: finishing a fishing outing (pick 釣り終了 on the lake map menu) writes the save and returns to the title screen.
+- There is one save. It holds your name, tackle box, outing conditions and the catch records.
 - To continue, pick データロード on the title menu; it shows ロードしました and goes to the mode menu.
-- Picking ニューゲーム while a save exists warns セーブデータが既に存在しています; going on erases the old save.
-- With no save, データロード says セーブデータがありません.
+- Picking ニューゲーム while a save exists warns that a save already exists; going on erases the old save.
+- With no save, データロード says there is no save data. A damaged save says the data is broken and asks you to pick New Game.
+- Multi-day contests save after each day; loading one takes you back into the contest.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/fishing-freaks-bass-rise-for-wonderswan/fishing-freaks-bass-rise-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fishing-freaks-bass-rise-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fishing-freaks-bass-rise-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Fishing Freaks: Bass Rise for WonderSwan save map](Fishing-Freaks-Bass-Rise-for-WonderSwan-Save-map)**
 

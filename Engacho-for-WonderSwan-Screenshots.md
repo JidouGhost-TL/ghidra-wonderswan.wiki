@@ -20,10 +20,10 @@ Part of [Engacho! for WonderSwan](Engacho-for-WonderSwan); all games: [Home](Hom
 <tr><td><a href="images/engacho-for-wonderswan/title-menus/f006336.png"><img src="images/engacho-for-wonderswan/title-menus/f006336.png" width="224" alt="Frame 6,336 after pressing START, A, START, A, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START"></a><br><sub>Frame 6,336 after pressing START, A, START, A, A, A, B, B, X3, A, START, A, START, A, START, B, X3, A, START</sub></td></tr>
 </table>
 
-## Debug and hidden features (4)
+## Debug and hidden features (6)
 
 <table>
 <tr><td><a href="images/engacho-for-wonderswan/debug/en-main-menu.png"><img src="images/engacho-for-wonderswan/debug/en-main-menu.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/engacho-for-wonderswan/debug/en-game-option.png"><img src="images/engacho-for-wonderswan/debug/en-game-option.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/engacho-for-wonderswan/debug/en-bgm-2.png"><img src="images/engacho-for-wonderswan/debug/en-bgm-2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
-<tr><td><a href="images/engacho-for-wonderswan/debug/en-bgm-4.png"><img src="images/engacho-for-wonderswan/debug/en-bgm-4.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/engacho-for-wonderswan/debug/en-bgm-4.png"><img src="images/engacho-for-wonderswan/debug/en-bgm-4.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/engacho-for-wonderswan/debug/r5c-engacho-bgm-exact-snap150.png"><img src="images/engacho-for-wonderswan/debug/r5c-engacho-bgm-exact-snap150.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/engacho-for-wonderswan/debug/r5c-engacho-bgm-exact-snap350.png"><img src="images/engacho-for-wonderswan/debug/r5c-engacho-bgm-exact-snap350.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

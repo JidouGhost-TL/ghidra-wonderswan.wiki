@@ -24,18 +24,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x7003-0x7068 (102 bytes) <-> RAM 0x1000
 - SRAM 0x7153-0x7166 (20 bytes) <-> RAM 0x1000
 
-**Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0, via the table routine at d000:0530) computed over the record from byte 1 through the end tag (length, payload, 03), with the result stored low byte first. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each record (3 diaries + settings) carries a CRC-16/KERMIT checksum (reflected poly 0x8408, init 0) computed over the length, payload and end tag, stored low byte first right after the 03 end tag; the checker d000:825e returns 1/2/3 for bad start tag/end tag/CRC. On a settings mismatch at boot (8000:622d) the game restores default settings, rewrites the settings record, and erases all three diaries; a diary with a bad checksum simply shows as empty and cannot be loaded. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 38 fields are mapped, including working memory, diary record tag, diary payload length, money, derived value A, derived value B, captured cards, month, day, weekday, week counter, diary end tag, diary checksum, diary record and more.
+**What the save holds:** 38 fields are mapped, including working memory, diary record tag, diary payload length, money, derived value A, derived value B, bought items, captured cards, ability stats 1-, stat, month, day, weekday, week counter and more.
 
 **How to save and load:**
 
-- The game saves only when you choose to: on the daily screen ("今日はなにをするんや?") pick the diary icon, choose 日記1, 日記2 or 日記3 and answer はい.
-- There are three diary slots; each shows the saved date and how many Clow Cards you had.
-- Saving also updates a shared card album and settings, kept separately from the three diaries.
-- To load, pick 日記 on the title screen (it appears after your first save and the cursor starts on it), then choose a diary.
+- On the daily screen ("What will you do today?") pick the diary icon, choose diary 1, 2 or 3, and answer yes.
+- Each diary shows its saved date and how many Clow Cards you held.
+- Saving also updates a shared card album and your settings, stored separately from the diaries.
+- To continue, pick Diary on the title screen (it appears after your first save, with the cursor already on it), then choose a diary.
+- If the settings data is damaged, the game resets it to defaults and erases all three diaries.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Cardcaptor Sakura: Sakura to Fushigi na Clow Card save map](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card-Save-map)**
 

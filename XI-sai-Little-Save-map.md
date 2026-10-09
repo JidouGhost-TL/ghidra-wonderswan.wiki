@@ -4,7 +4,9 @@ Part of [XI [sai] Little](XI-sai-Little#save-data); all games: [Home](Home), [Sa
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (16 fields, 3 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (16 fields, 8 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
@@ -12,17 +14,17 @@ Where each value sits in the save memory itself, worked out from a real save mad
 |---|---|---|---|---|---|---|
 | cartridge SRAM | 0x3550 | 0xe | signature | Game title text "WonderSwan Xi " marking a saved file; if missing, the game starts with no save | ASCII | confirmed |
 | cartridge SRAM | 0x355e | 0x2 | checksum | 16-bit sum of all bytes from offset 0x10 to the end of the copy (0x528 bytes) | u16le | confirmed |
-| cartridge SRAM | 0x3560 | 0x60 | endless ranking | Endless mode best-score table, 8 entries of 12 bytes, best first: score (4 bytes), player initials (4 letters), three result grades 0-4 (1 byte each) and a spare byte | 8 x {u32le score; 4 x letter code (1=A..26=Z, 0=blank); 3 x u8 grade; u8 pad} | likely |
-| cartridge SRAM | 0x35c0 | 0x40 | second mode ranking | Best-score table for the other scored trial mode (likely Time Limited), 8 entries of 8 bytes: score (4 bytes) and initials (4 letters) | 8 x {u32le score; 4 x letter code} | likely |
-| cartridge SRAM | 0x3600 | 0x18 | stat ranking 1 | Top 3 for a result statistic shared by both scored modes (value stored minus 1); 3 entries of value (4 bytes) and initials | 3 x {u32le value (low word used); 4 x letter code} | likely |
-| cartridge SRAM | 0x3618 | 0x18 | stat ranking 2 | Top 3 for a second result statistic (4-byte value); 3 entries of value and initials | 3 x {u32le value; 4 x letter code} | likely |
-| cartridge SRAM | 0x3630 | 0x8 | stat record 3 | Single best value for a third result statistic (Endless only) with initials | u16le value; 2 spare; 4 x letter code | likely |
-| cartridge SRAM | 0x3638 | 0x64 | puzzle status a | Status byte for each of 100 puzzles: 0xFF = never played, bit 7 set = cleared | 100 x u8 bitflags | likely |
-| cartridge SRAM | 0x369c | 0x3e8 | puzzle status b | Status byte for each of 1000 further puzzles: 0xFF = never played, bits 7 and 6 each count toward completion | 1000 x u8 bitflags | likely |
-| cartridge SRAM | 0x3a84 | 0x1 | start level | Starting level chosen on the level-select screen (kept between 0 and the highest unlocked level) | u8 | likely |
-| cartridge SRAM | 0x3a85 | 0x1 | unlocked level | Highest starting level unlocked; starts at 2 and rises to 3, 4 or 5 when all three Endless grades reach 2, 3 or 4 | u8 | likely |
-| cartridge SRAM | 0x3a86 | 0x1 | option setting | A setting chosen on a menu screen (exact option not identified) | u8 | guessed |
-| cartridge SRAM | 0x3a87 | 0x1 | unknown pad | Covered by the checksum but never written or read by the save code | u8 (0) | likely |
+| cartridge SRAM | 0x3560 | 0x60 | endless ranking | Endless mode best-score table, 8 entries of 12 bytes, best first: score (4 bytes), player initials (4 letters), three result grades 0-4 (1 byte each) and a spare byte | 8 x {u32le score; 4 x letter code (1=A..26=Z, 0=blank); 3 x u8 grade; u8 pad} | confirmed |
+| cartridge SRAM | 0x35c0 | 0x40 | time limited ranking | Time Limited mode best-score table, 8 entries of 8 bytes: score (4 bytes) and initials (4 letters) | 8 x {u32le score; 4 x letter code} | confirmed |
+| cartridge SRAM | 0x3600 | 0x18 | stat ranking 1 | Top 3 for a result statistic shared by both scored modes (value stored is the in-game value minus 1); 3 entries of value and initials | 3 x {u16le value; 2 pad bytes (never written); 4 x letter code} | likely |
+| cartridge SRAM | 0x3618 | 0x18 | stat ranking 2 | Top 3 for a second result statistic shared by both scored modes; 3 entries of value and initials | 3 x {u32le value; 4 x letter code} | likely |
+| cartridge SRAM | 0x3630 | 0x8 | stat record 3 | Single best value for a third result statistic (Endless mode only) with initials; replaced only when the new value beats it | u16le value; 2 spare; 4 x letter code | likely |
+| cartridge SRAM | 0x3638 | 0x64 | puzzle status a | Status byte for each of 100 puzzles: 0xFF = never played, bit 7 tested as a played-state flag | 100 x u8 bitflags | likely |
+| cartridge SRAM | 0x369c | 0x3e8 | puzzle status b | Status byte for each of 1000 further entries: 0xFF = never played, bits 7 and 6 each counted as progress flags | 1000 x u8 bitflags | likely |
+| cartridge SRAM | 0x3a84 | 0x1 | start level | Starting level cursor chosen on the level-select screen, kept between 0 and the highest unlocked level | u8 | confirmed |
+| cartridge SRAM | 0x3a85 | 0x1 | unlocked level | Highest starting level unlocked; rises to 3, 4 or 5 when all three Endless grades reach 2, 3 or 4 | u8 | confirmed |
+| cartridge SRAM | 0x3a86 | 0x1 | option setting | A setting from a 5-choice menu (values 0-4); which setting is unidentified | u8 (0-4) | likely |
+| cartridge SRAM | 0x3a87 | 0x1 | unknown pad | Covered by the checksum but never written or read by the save code | u8 (0) | confirmed |
 | cartridge SRAM | 0x3a88 | 0x538 | backup copy | Second identical copy of the whole save (header, records, settings). Written right after the main copy; used only when the main copy has a bad title text or checksum. | same layout as 0x3550-0x3a87 | confirmed |
 | cartridge SRAM | 0x0000 | 0x3550 | work memory low | Game working memory that happens to live in the battery-backed chip; reset by the game at power-on, not part of the save | - | likely |
 | cartridge SRAM | 0x3fc0 | 0x4040 | work memory high | Game working memory, not part of the save | - | likely |
@@ -281,7 +283,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x13550-1355d | 14 | save_signature | code f000:845b writes from ROM f000:9154; f000:7fb2 checks | f000:845b |
 | 0x1355e-1355f | 2 | save_checksum | code f000:85f2-860b; recomputed 0x5705 over a test save | f000:860b |
 | 0x13560-135bf | 96 | save_endless_ranking | code f000:8483 copy from 121b8 | f000:8483 |
-| 0x135c0-135ff | 64 | save_mode2_ranking | code f000:84ab copy from 12218 | f000:84ab |
+| 0x135c0-135ff | 64 | save_timelimit_ranking | code f000:8c13/84ab copy from 12218; RECORD 004210 shown in Time Limited play = table top | f000:84ab |
 | 0x13600-13617 | 24 | save_stat1_top3 | code f000:84d3 copy from 12258 | f000:84d3 |
 | 0x13618-1362f | 24 | save_stat2_top3 | code f000:84fc copy from 12270 | f000:84fc |
 | 0x13630-13637 | 8 | save_stat3_best | code f000:8525 copy from 12288 | f000:8525 |
@@ -291,7 +293,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x13a86 | 1 | save_option | code f000:85c9 copy from 126dd | f000:85c9 |
 | 0x13a88-13fbf | 1336 | save_backup_copy | code f000:860e copy; restore f000:7fc6,f000:810c | f000:8632 |
 
-## Game code that changes saved values (115)
+## Game code that changes saved values (120)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -405,8 +407,13 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | f000:c4bf | set_sram_0020_const *(guessed)* | sram_0020 |
 | f000:8307 | save_data_prompt_and_write | 13550-13a87, 13a88-13fbf |
 | f000:7fa0 | load_data_at_boot | 12191, 121b8-126db, 126dc, 126dd (and 13550 from backup on error) |
-| f000:8b51 | menu_save_load_pair | 13550-13fbf / work copies |
+| f000:8b51 + f000:8db9 | menu_save_and_menu_load_verify | 13550-13fbf / work copies |
 | f000:79ed | endless_results_records | 121b8-12217, 12258-12287, 12288, 126dc |
-| f000:7489 | mode2_results_records | 12218-12257, 12258-12287 |
+| f000:7489 | timelimit_results_records | 12218-12257, 12258-12287 |
 | f000:7856 | result_grades | 1219c-1219e |
 | f000:9dd8 | level_select | 12191 |
+| f000:6298 | name_entry | 13540-13543 |
+| f000:5be9 | ranking_viewer | 12180, 12185 tile regs |
+| f000:50ae | puzzle_completion_count | display tiles |
+| f000:85f2 (inline) | save_checksum_write | 1355e |
+| f000:80ec (inline) | save_checksum_check | 13550 (via restore), 12191, 121b8-126dd |

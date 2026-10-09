@@ -23,19 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x1000-0x1003 (4 bytes) <-> RAM 0x16d6
 
-**Checksum:** A CRC-16/X-25 checksum (reflected polynomial 0x8408, initial value 0xFFFF, final value inverted) is computed over slot+0000 through slot+1bf1 and stored little-endian at slot+1bf2, using the routine at 9000:11d4. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save slot is protected by a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) computed over slot bytes 0 to 0x1BF1 and stored little-endian at slot offset 0x1BF2; the routine is at 9000:11d4 with its table at 9000:02ca. A slot counts as valid only when its signature is "WV" (9000:8312), its version word is 0 (9000:8344) and the CRC matches (9000:8376); anything else shows as NO DATA and cannot be loaded. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 47 fields are mapped, including live game tables (not the save itself), settings signature, slot signature, slot version, play time, AP, turn, commander, copy of live game tables, checksum, file.
+**What the save holds:** 52 fields are mapped, including live game tables (not the save itself), settings signature, slot signature, slot version, play time, AP, turn, commander, copy of live game tables, checksum, file.
 
 **How to save and load:**
 
 - The game saves to the cartridge memory: three save files plus one suspend save.
-- At the start of each turn the strategy phase screen offers "フェイズ開始" (start phase) and "セーブ" (save); pick セーブ, choose file 1-3 and answer YES.
-- To load, press START on the title screen and choose LOAD GAME; the file list shows the commander, play time, AP and turn.
+- At the start of each turn the strategy screen offers save; pick it, choose file 1-3 and answer YES.
+- To load, press START on the title screen and choose LOAD GAME; the file list shows commander, play time, AP and turn.
 - Inside a battle you can suspend from the START menu; CONTINUE on the title screen resumes it.
 - Game settings from the options menu are kept separately in the same memory.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha save map](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha-Save-map)**
 

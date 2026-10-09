@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sennou-millennium/opening/f000906.png"><img src="images/sennou-millennium/opening/f000906.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f001190.png"><img src="images/sennou-millennium/opening/f001190.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/title-menus/f000468.png"><img src="images/sennou-millennium/title-menus/f000468.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f001376.png"><img src="images/sennou-millennium/opening/f001376.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f011286.png"><img src="images/sennou-millennium/opening/f011286.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/title-menus/f000938.png"><img src="images/sennou-millennium/title-menus/f000938.png" width="224" alt="Sennou Millennium screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Sennou-Millennium-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 15 pictures: [screenshot gallery](Sennou-Millennium-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -25,19 +25,21 @@ Developer leftovers found in the game code. None of them can be reached in the g
 ## Save data
 
 
-**Checksum:** Word 0x3f, at bytes 0x7e-0x7f, holds the bitwise NOT of the XOR of the unscrambled words 0x00-0x3e, written by code at c000:144f and verified at c000:137c. Verified by recomputing it over real saves made by playing.
+**Checksum:** Word 63 (bytes 0x7e-0x7f) is the bitwise NOT of the XOR of the 63 unscrambled data words 0-62; it is stored scrambled like every other word. The game keeps the running XOR in RAM 0x1a0, updating it on every word write (c000:1408), and commits the checksum with c000:144f. At power-on (c000:00b0) the game verifies the checksum (c000:137c); on mismatch it wipes the save to zeros with checksum 0xFFFF (c000:13ae) and verifies again, and if that still fails it disables saving (reads return 0).
 
-**What the save holds:** 24 fields are mapped, including word scrambling, endless mode best score, endless mode record time, endless mode record level, endless mode result portrait, checksum.
+**What the save holds:** 24 fields are mapped, including word scrambling, endless mode best score, endless mode record time, endless mode record level, endless mode result portrait, hidden option flag, checksum.
 
 **How to save and load:**
 
 - This game keeps records only; there is no save slot or save menu.
 - Your best result is saved automatically on the results screen after a game ends.
-- In endless mode a new result replaces the stored one when its score is equal or higher.
+- A new result replaces the stored one when its score is equal or higher.
 - Records load automatically at power-on and can be viewed from the records menu.
 - If the saved data is damaged, the game clears all records at power-on.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sennou-millennium/sennou-millennium.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Sennou Millennium save map](Sennou-Millennium-Save-map)**
 

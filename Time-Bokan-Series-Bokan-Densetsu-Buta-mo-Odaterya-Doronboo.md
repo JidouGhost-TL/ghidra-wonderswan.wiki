@@ -23,18 +23,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x7400-0x79ad (1,454 bytes) <-> RAM 0x01c00
 
-**Checksum:** A 16-bit sum is stored per section, three sections per copy: 0x00-0x4A stored little-endian at 0x4B, 0x4D-0x82 at 0x83, and 0x85-0x5AB at 0x5AC, with each section ending in the text "99/12/21" just before its sum. The code writes these at 2000:de46, 2000:df24 and 2000:df59, and checks them at 2000:e0de. Verified by recomputing it over real saves made by playing, matching in both copies.
+**Checksum:** Each of the two save copies (0x7400 player, 0x7a00 start point) holds three sections, and each section ends with the 8-byte text 99/12/21 (from ROM 2000:de28) plus a little-endian 16-bit sum of all data bytes including that text (header 0x4b bytes at 0x4b, section 2 0x36 bytes at 0x83, section 3 0x527 bytes at 0x5ac), written by 2000:de30/df19/df4e and verified by 2000:e0de; on mismatch the loaders (2000:dfac/dfed/e02e) skip the copy and run the inline fail branch instead of jumping, and the title (2000:dee3) greys out Continue.
 
-**What the save holds:** 47 fields are mapped, including work memory, section signature, header checksum, section checksum, parts count, selected mecha, selected mecha record pointer, start point copy, not used.
+**What the save holds:** 51 fields are mapped, including work memory, current episode, map number, player X, player Y, leader facing, party facing, party positions, episodes cleared, section signature, header checksum, mecha tune levels, money, item count and more.
 
 **How to save and load:**
 
-- Save from the field menu: press START, choose セーブ, then はい. The game says セーブしました.
-- The save always brings you back to the start point of the current episode, not to where you stood when saving.
-- The game also keeps a copy of the start point, written automatically when an episode begins.
-- To load, choose コンティニュー on the title menu; it shows the episode number (for example 1話) and is greyed out when there is no save.
+- Save from the field menu: press START, choose セーブ, then はい ("save?"). The game says セーブしました.
+- Continuing always returns you to the start point of the current episode, not where you stood (the prompt itself warns this).
+- The game keeps a second copy of the start point, written automatically when an episode begins.
+- To load, choose コンティニュー on the title menu; it shows the episode (1話 etc.) and is greyed out with no valid save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo save map](Time-Bokan-Series-Bokan-Densetsu-Buta-mo-Odaterya-Doronboo-Save-map)**
 

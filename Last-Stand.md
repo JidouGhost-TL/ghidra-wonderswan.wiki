@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/last-stand/opening/f000066.png"><img src="images/last-stand/opening/f000066.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f001620.png"><img src="images/last-stand/opening/f001620.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f003380.png"><img src="images/last-stand/opening/f003380.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f004586.png"><img src="images/last-stand/opening/f004586.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f005830.png"><img src="images/last-stand/opening/f005830.png" width="224" alt="Last Stand screenshot"></a> <a href="images/last-stand/opening/f006996.png"><img src="images/last-stand/opening/f006996.png" width="224" alt="Last Stand screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Last-Stand-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Last-Stand-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -78,19 +78,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x2f00-0x2f7f (128 bytes) <-> RAM 0x118c0
 - SRAM 0x2f80-0x2f87 (8 bytes) <-> RAM 0x10130
 
-**Checksum:** It is the 16-bit word sum of slot bytes 0x000-0xffd (which includes a random salt word at 0xffc) plus 0x579d, stored at 0xffe. It is written at 2000:fe3f and checked at power-on at 2000:fe6a, which wipes any file that fails. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the four 4 KiB save files ends with a random salt word and a checksum word: the checksum is the 16-bit sum of the 2047 little-endian words before it (salt included) plus 0x579d, written by the save code at 2000:fe3f and rechecked for all four files at power-on (2000:fe77); a file that fails is wiped to zero, given a fresh salt and checksum, and then shows as Empty.
 
-**What the save holds:** 31 fields are mapped, including work area, slot n, year, month, player name, home kingdom, ally table, rec name, play hours, play minutes, play frames, save count, check salt, checksum and more.
+**What the save holds:** 85 fields are mapped, including work area, slot n, year, month, player name, home kingdom, victories, story step, event id, story flags, evflags c, ally table, class id, rec name and more.
 
 **How to save and load:**
 
 - Last Stand saves to battery memory in the cartridge; it has four save files.
-- To save, open the castle command menu during a month (the screen with 教育, 探索, 情報, 来月, 進軍, 保存), choose 保存 (Save) and pick a file.
+- To save, open the castle command menu during a month, choose 保存 (Save) and pick a file; saving to a used file asks before overwriting it.
 - The file list shows the ruler's name, the year and month, the kingdom, the play time and how many times the file was saved.
 - To load, choose 続きから (Continue) on the title screen and pick a file; play resumes at the start of the saved month.
-- If a file is damaged the game clears it at power-on and it then shows as Empty.
+- If a file is damaged the game clears it when powered on and it then shows as Empty.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-stand/last-stand.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-stand/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-stand/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Last Stand save map](Last-Stand-Save-map)**
 

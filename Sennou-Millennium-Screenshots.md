@@ -17,3 +17,9 @@ Part of [Sennou Millennium](Sennou-Millennium); all games: [Home](Home). Emulato
 <tr><td><a href="images/sennou-millennium/title-menus/f001504.png"><img src="images/sennou-millennium/title-menus/f001504.png" width="224" alt="Frame 1,504 after pressing START, A, A, START"></a><br><sub>Frame 1,504 after pressing START, A, A, START</sub></td><td><a href="images/sennou-millennium/title-menus/f002632.png"><img src="images/sennou-millennium/title-menus/f002632.png" width="224" alt="Frame 2,632 after pressing START, A, A, START, A, START, A"></a><br><sub>Frame 2,632 after pressing START, A, A, START, A, START, A</sub></td><td><a href="images/sennou-millennium/title-menus/f003094.png"><img src="images/sennou-millennium/title-menus/f003094.png" width="224" alt="Frame 3,094 after pressing START, A, A, START, A, START, A, START, A, START"></a><br><sub>Frame 3,094 after pressing START, A, A, START, A, START, A, START, A, START</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/sennou-millennium/debug/r5c-consumer-watch-25-snap3000.png"><img src="images/sennou-millennium/debug/r5c-consumer-watch-25-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

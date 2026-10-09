@@ -26,7 +26,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x60-0x65 (6 bytes) <-> RAM 0x0591
 - cartridge EEPROM 0xa0-0xb5 (22 bytes) <-> RAM 0x068c
 
-**Checksum:** It uses a standard CRC-32 (polynomial 0xEDB88320, starting value 0xFFFFFFFF, with final inversion) computed over record bytes 0x000-0x1F9, stored as the low word then the high word at +0x1FA, with a marker 0x974C at +0x1FE; the routine is at 8000:7ab4. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each edited-map slot (MAP 1 at 0x200, MAP 2 at 0x400) is protected by a standard CRC-32 (polynomial 0xEDB88320, init 0xFFFFFFFF, final inversion) computed over record bytes +0x000..+0x1F9 (tiles plus music word) and stored low word first at +0x1FA, plus a valid marker 0x974C at +0x1FE (0x96B3 is written first while saving, so an interrupted save reads as empty). The CRC routine is at 8000:7AB4 (called from writer 8000:61DA and loader 8000:6229); on CRC or marker mismatch the loader discards the slot and falls back to a blank map (8000:62A2), and the slot picker shows the "no map data to load" message, while the other blocks (settings, stage flags, best record, name) use only the 0x974C/0x96B3 marker with no checksum. Verified by recomputing it over real saves made by playing.
 
 Save code (segment:offset): writes `8000:6b2a`, `8000:6bd7`; reads `8000:6ad3`, `8000:6baa`, `8000:6bfd`.
 
@@ -37,10 +37,13 @@ Save code (segment:offset): writes `8000:6b2a`, `8000:6bd7`; reads `8000:6ad3`, 
 - This game keeps its saved data on the cartridge (no battery: the data survives without power).
 - Stages you build in MAP EDIT are saved by choosing to save in the editor and picking MAP 1 or MAP 2 (two save spaces).
 - Saving over a space that already holds a map asks for confirmation first.
-- To load: title screen > MAP EDIT > つづきから (continue) > pick MAP 1 or MAP 2.
+- You can also pick one of 4 background tunes per map in the editor's Sound menu.
+- To load: title screen > MAP EDIT > continue (つづきから) > pick MAP 1 or MAP 2.
 - If the chosen space is empty the game shows "no map data to load".
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/lode-runner-for-wonderswan/lode-runner-for-wonderswan.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Lode Runner for WonderSwan save map](Lode-Runner-for-WonderSwan-Save-map)**
 

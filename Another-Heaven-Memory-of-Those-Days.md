@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/another-heaven-memory-of-those-days/opening/f000168.png"><img src="images/another-heaven-memory-of-those-days/opening/f000168.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f000454.png"><img src="images/another-heaven-memory-of-those-days/opening/f000454.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f002420.png"><img src="images/another-heaven-memory-of-those-days/opening/f002420.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f002876.png"><img src="images/another-heaven-memory-of-those-days/opening/f002876.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f005020.png"><img src="images/another-heaven-memory-of-those-days/opening/f005020.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/title-menus/f000348.png"><img src="images/another-heaven-memory-of-those-days/title-menus/f000348.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Another-Heaven-Memory-of-Those-Days-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Another-Heaven-Memory-of-Those-Days-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -31,19 +31,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x4-0x23 (32 bytes) <-> RAM 0x0200
 - cartridge EEPROM 0x200-0x21f (32 bytes) <-> RAM 0x0222
 
-**Checksum:** It uses a 16-bit sum of the record's 16 words, treating the check word itself as 0, applied to both the settings record ("SY", 0x004-0x023) and each save slot ("AH", 32 bytes at 0x200/0x400/0x600), written by code at 4200:800d/4200:7e77 and checked at 4200:8093/4200:7f0f. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 32-byte record (the shared "SY" settings at 0x004 and each "AH" slot at 0x200/0x400/0x600) stores a 16-bit sum of its 16 words with the check word itself (+2) counted as 0, written by 4200:800d/4200:7e77 and verified by 4200:8093/4200:7f0f; a slot with a bad marker or sum is listed as empty (0xffff), and bad settings at boot are replaced with defaults and re-saved. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 36 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
+**What the save holds:** 35 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
 
 **How to save and load:**
 
-- Press START during the story to open the notebook menu and choose セーブ (Save), then pick one of the three notes (捜査メモ その1-3) and answer はい (Yes).
+- Press START during the story to open the notebook menu and choose Save, then pick one of the three notes (search notes 1-3) and answer Yes.
 - Each note keeps your place in the story, the play time and the text speed.
-- To load, choose 続きから (Continue) on the title screen; it only appears once at least one note has been saved. Pick the note to resume.
-- The game also keeps, outside the three notes, which chapters and scenes you have already seen and the total play time; this is saved automatically as you play.
+- To load, choose Continue on the title screen; it only appears once at least one note has been saved. Pick the note to resume.
+- The game also keeps, outside the three notes, which chapters and scenes you have already seen, the total play time and a dial-pad code; this is saved automatically as you play.
 - If a note is damaged it shows as empty; if the whole memory is unformatted the game clears it on start-up.
+- Holding the erase button combination at power-on opens a screen that wipes all notes.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/another-heaven-memory-of-those-days/another-heaven-memory-of-those-days.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Another Heaven: Memory of Those Days save map](Another-Heaven-Memory-of-Those-Days-Save-map)**
 

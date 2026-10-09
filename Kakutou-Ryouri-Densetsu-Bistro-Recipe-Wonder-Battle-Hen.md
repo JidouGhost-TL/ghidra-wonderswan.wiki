@@ -23,18 +23,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x0-0x7ff (2,048 bytes) <-> RAM 0x10800
 
-**Checksum:** It is a 16-bit sum of the 1023 words from 0x0000 to 0x07FD, stored at 0x07FE, along with a format mark covering words 0 to 0x88 stored at 0x06EC; the writer is at 4000:07c6 and the check is at 4000:076f. Verified by recomputing it over real saves made by playing.
+**Checksum:** The 2 KB slot is protected by a 16-bit sum of its 1023 little-endian words (offsets 0x000-0x7FD), stored at 0x7FE, plus a format mark: 137 words counting 0..0x88 at 0x6EC. Both are written by the save routine (4000:07C6) and both must match for the loader (4000:076F) to accept the save; blank memory passes the sum but fails the mark, so a fresh cartridge offers no Continue option.
 
-**What the save holds:** 42 fields are mapped, including save slot, playtime ticks, playtime seconds, playtime minutes, playtime hours, map, player x, player y, player name, blank cards, foodon count, foodon party, foodon cook, foodon name and more.
+**What the save holds:** 42 fields are mapped, including save slot, playtime ticks, playtime seconds, playtime minutes, playtime hours, map, player x, player y, player name, items, blank cards, foodon count, money, foodon party and more.
 
 **How to save and load:**
 
 - The game has one save file.
-- To save: press START on the field to open the menu, choose セーブ (the last entry), then answer はい to "セーブして よろしいですか?".
-- To load: on the title screen choose つづきから. A box shows your name, the place you saved, your Foodon count and play time; answer はい to ロードしますか?.
+- To save: press START on the field to open the menu, choose Save (the last entry), then answer yes to "Save?".
+- To load: on the title screen choose Continue. A box shows your name, where you saved, your Foodon count and play time; answer yes to "Load?".
 - Saving again replaces the old save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen save map](Kakutou-Ryouri-Densetsu-Bistro-Recipe-Wonder-Battle-Hen-Save-map)**
 

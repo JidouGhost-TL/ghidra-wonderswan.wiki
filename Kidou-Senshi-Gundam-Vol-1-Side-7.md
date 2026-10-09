@@ -26,19 +26,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x59-0x10c (180 bytes) <-> RAM 0x142f
 - built-in EEPROM 0xc-0x5f (84 bytes) <-> RAM 0x2538
 
-**Checksum:** None. Integrity comes from three things: the magic text "Gundam1_1116_17", a range check at f7c2:0443 (episode 1-12, furthest episode 1-13, levels at most 99, totals at most 9999), and a backup copy that restores the main block when the check fails.
+**Checksum:** None. There is no stored checksum: integrity is the magic text "Gundam1_1116_17" at SRAM 0x20 (checked at power-on by d0a2:01F8; a mismatch wipes the save area), plus the loader range check f7c2:0443 (episode 1-12, furthest 1-13, three levels <=99, three totals <=9999; the kills compare is dead code that cannot fail), plus an identical 221-byte backup at 0x10D that f7c2:04FD restores from when the main copy fails (if both fail the block is zeroed). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 31 fields are mapped, including magic, save present, episode, furthest episode, bonus record ok, shooting level, melee level, reaction level, shooting total, melee total, reaction total, trust, kills, event flags and more.
+**What the save holds:** 30 fields are mapped, including magic, save present, episode, furthest episode, bonus record ok, shooting level, melee level, reaction level, shooting total, melee total, reaction total, trust, kills, event flags and more.
 
 **How to save and load:**
 
 - The game saves only at SAVE POINT screens between story parts (after an episode's battle and result report).
-- At a SAVE POINT choose 「データセーブする」 (save data); 「セーブせずに続ける」 continues without saving.
+- At a SAVE POINT choose the save-data option; the other option continues without saving.
 - There is one save. Saving again overwrites it.
 - To load, press START at the title screen and choose CONTINUE (it only appears when a save exists).
 - After the whole game is cleared, the title menu gets an extra item, and a small record of your skill levels is also stored in the console's own memory.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kidou Senshi Gundam Vol. 1: Side 7 save map](Kidou-Senshi-Gundam-Vol-1-Side-7-Save-map)**
 

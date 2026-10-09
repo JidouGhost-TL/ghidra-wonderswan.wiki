@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/hunter-x-hunter-greed-island/opening/f000102.png"><img src="images/hunter-x-hunter-greed-island/opening/f000102.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f000396.png"><img src="images/hunter-x-hunter-greed-island/opening/f000396.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f000464.png"><img src="images/hunter-x-hunter-greed-island/opening/f000464.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f001008.png"><img src="images/hunter-x-hunter-greed-island/opening/f001008.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f001588.png"><img src="images/hunter-x-hunter-greed-island/opening/f001588.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a> <a href="images/hunter-x-hunter-greed-island/opening/f003286.png"><img src="images/hunter-x-hunter-greed-island/opening/f003286.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 151 pictures: [screenshot gallery](Hunter-x-Hunter-Greed-Island-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 164 pictures: [screenshot gallery](Hunter-x-Hunter-Greed-Island-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -277,18 +277,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x683a-0x6b9d (868 bytes) <-> RAM 0x0500
 - SRAM 0x6b9e-0x6f01 (868 bytes) <-> RAM 0x0500
 
-**Checksum:** It is a 16-bit sum of block bytes +0x000 through +0x361, stored little-endian at +0x362 (RAM 0862); an all-zero block counts as empty. It is written at d000:20c2, checked and repaired at power-on by f000:41de, and loaded at d000:1fdc. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 0x364-byte slot copy is protected by a 16-bit sum of its 0x362 payload bytes, stored little-endian in the last 2 bytes (writer d000:2086; power-on/title checks f000:4160/d000:21f2; loader d000:1fdc). On mismatch the main copy is repaired from the backup (or vice versa); if both fail the slot is zeroed and reported damaged, and a failed save is erased by e000:4e9a/d000:2168. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 71 fields are mapped, including work area (not save data), last-saved byte, slot main copy (FILE 01), slot backup copy (FILE 01), signature, program version, save layout version, month, day, areaBank, party[3], money, char0 title, checksum.
+**What the save holds:** 71 fields are mapped, including work area (not save data), last-saved byte, slot main copy (FILE 01), slot main copy (FILE 02), slot backup copy (FILE 01), slot backup copy (FILE 02), signature, program version, save layout version, month, day, areaBank, party[3], money and more.
 
 **How to save and load:**
 
-- Press START during play to open the SAVE screen, pick 01 FILE, 02 FILE or 03 FILE with the D-pad, press A and answer はい to セーブしますか?; "セーブしました。" confirms it.
-- The game also keeps an AUTO file (00 AUTO) that it writes by itself, without a message, at some points of play (for example from the world map screen); it can be loaded like the other files.
-- To load, choose Load on the title screen, pick a file (its date, place, money and hunter title are shown on the right) and answer はい to ロードしますか?.
+- Press START during play to open the SAVE screen, pick 01 FILE, 02 FILE or 03 FILE with the D-pad, press A and answer Yes to the confirm question; a "saved" message confirms it.
+- The game also keeps an AUTO file that it writes by itself, silently, at some points of play (for example from the world map screen); it can be loaded like the other files.
+- To load, choose Load on the title screen, pick a file (its date, place, money and hunter title are shown on the right) and confirm the load question.
 - Every file is stored twice on the cartridge with a checksum, so a damaged copy is repaired from the other one when the game starts.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-greed-island/hunter-x-hunter-greed-island.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Hunter × Hunter: Greed Island save map](Hunter-x-Hunter-Greed-Island-Save-map)**
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/beatmania-for-wonderswan/opening/f000036.png"><img src="images/beatmania-for-wonderswan/opening/f000036.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000482.png"><img src="images/beatmania-for-wonderswan/title-menus/f000482.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000914.png"><img src="images/beatmania-for-wonderswan/title-menus/f000914.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f001010.png"><img src="images/beatmania-for-wonderswan/title-menus/f001010.png" width="144" alt="beatmania for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](beatmania-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](beatmania-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -77,9 +77,9 @@ Found in the game code, but not reachable in the game and without a patch:
 ## Save data
 
 
-**Checksum:** None. Only a magic "Beat" at 0x0002 is checked, at fff0:006b; the loader at 7000:1774 limits each value to its valid range instead.
+**Checksum:** None. The only integrity check is the 4-byte magic "Beat" at SRAM 0x0002: at power-on (f000:ff00, reached from fff0:0000) the game keeps the save when the magic matches, and otherwise clears 0x0000-0x03FF, restores default rankings/unlocks and writes the magic; out-of-range values are clamped on load (7000:1774), never checksummed. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 60 fields are mapped, including magic, songs unlocked, continue chosen, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal and more.
+**What the save holds:** 60 fields are mapped, including magic, songs unlocked, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal, rank name and more.
 
 **How to save and load:**
 
@@ -90,6 +90,8 @@ Found in the game code, but not reachable in the game and without a patch:
 - The game reads the console owner name for ranking entries.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/beatmania-for-wonderswan/beatmania-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [beatmania for WonderSwan save map](beatmania-for-WonderSwan-Save-map)**
 

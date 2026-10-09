@@ -19,19 +19,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** It uses CRC-16/KERMIT (table-driven, routine at d000:0580, tables at d000:05C0/06C0) computed over copy bytes 1 through 0xB22 (length, data and end marker), stored low byte first. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0) computed over the length field, the 2847 data bytes and the end marker, stored low byte first right after the end marker. The writer (d000:5327) stores it and re-verifies the copy; the validator (d000:5474) returns 1/2/3/0 for bad start marker, bad end marker, CRC mismatch, or OK, and the loader (d000:5741) silently falls back to the backup copy when the first copy fails, treating the save as missing only when both copies fail.
 
-**What the save holds:** 52 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, Digimon count, player X, copy end marker, copy checksum, copy (backup).
+**What the save holds:** 53 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, Digimon count, player X, copy end marker, copy checksum, copy (backup), not used.
 
 **How to save and load:**
 
 - Saving is done from the terminal box on the small island next to Gennai's house: stand next to the box, press A, choose セーブ (Save); the game answers セーブしたよ.
 - The game keeps two identical copies of the save on the cartridge; if the first one is damaged it uses the second.
 - To load, choose つづきから (Continue) on the title screen; it only appears when a save exists.
-- Continue puts you back on the map next to the box where you saved.
-- はじめから (New Game) starts over at name entry.
+- Continue puts you back on the map next to the box where you saved, or restarts your card-battle chapter if you saved mid-battle.
+- はじめから (New Game) starts over.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-campaign-limited-version/digimon-adventure-campaign-limited-version.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digimon Adventure (Campaign Limited Version) save map](Digimon-Adventure-Campaign-Limited-Version-Save-map)**
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f000362.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f000362.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f000470.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f000470.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f022530.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f022530.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f000182.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f000182.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001536.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001536.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Kinnikuman-Nisei-Choujin-Seisenshi-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Kinnikuman-Nisei-Choujin-Seisenshi-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -4,6 +4,8 @@ Part of [Uzumaki: Noroi Simulation](Uzumaki-Noroi-Simulation#save-data); all gam
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
 ## Save layout (37 fields, 11 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
@@ -17,18 +19,18 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge EEPROM | 0008 | 42 | snail-raising record: data | Snail-raising mode state (bytes from RAM 04b5-04de). Byte 0008 nonzero = record in use; words at 0010.. hold stats that start at 100, 0, 10000, 100, 5000, 100. Exact meanings not mapped | mixed u8/u16le | guessed |
 | cartridge EEPROM | 0032 | 462 | unused | Never written | - | likely |
 | cartridge EEPROM | 0200+n*200 | 218 | save slot n (n=1  3) | Three save slots at 0200, 0400, 0600, each 0xDA bytes, a straight copy of the game's state block. Rows below give offsets inside a slot | - | confirmed |
-| cartridge EEPROM | 0200+n*200+00 | 2 | slot mark | "UZ" mark; a slot without it shows as empty (データ無し) | ascii 'UZ' | confirmed |
+| cartridge EEPROM | 0200+n*200+00 | 2 | slot mark | "UZ" mark; a slot without it shows as empty | ascii 'UZ' | confirmed |
 | cartridge EEPROM | 0200+n*200+02 | 2 | slot checksum | 16-bit sum of all 109 little-endian words of the slot (offsets +00..+D9) taken with this word as zero. A slot whose sum does not match shows as empty | u16le sum16 | confirmed |
 | cartridge EEPROM | 0200+n*200+04 | 1 | scenario | Current scenario, counted from 0 (0 = scenario 1). Shown on the load/save slot label; goes up by one when a scenario is cleared; 6 = game finished | u8 | confirmed |
 | cartridge EEPROM | 0200+n*200+05 | 1 | current location | Town-map location the cursor is on (0 = Tonbo Pond, 8 = Kurouzu Hospital, 13 = Kurouzu Station) | u8 location id | confirmed |
 | cartridge EEPROM | 0200+n*200+06 | 1 | scenario step | Event step counter inside the current scenario; advanced by the scenario event scripts, reset to 0 at scenario start | u8 | likely |
 | cartridge EEPROM | 0200+n*200+07 | 1 | unknown byte | Reset to 0 at new game; read by map/location code. Meaning not found | u8 | guessed |
-| cartridge EEPROM | 0200+n*200+08 | 1 | lives | Remaining lives (ライフ icons on the map screen). 3 at scenario start; 0 = game over | u8 | confirmed |
+| cartridge EEPROM | 0200+n*200+08 | 1 | lives | Remaining lives (life icons on the map screen). 3 at scenario start; 0 = game over | u8 | confirmed |
 | cartridge EEPROM | 0200+n*200+09 | 14 | location gauges | One value per town location (14 locations), 0-100; rises during events, and reaching 100 triggers a special event. Shown on the location info screen | u8 x14 | likely |
 | cartridge EEPROM | 0200+n*200+17 | 64 | item table | One byte per item (64 items). Low 4 bits = item state (1 = held, 2 = used), high 4 bits = location where it was used. The item list (10 pages x 5) reads it | u8 x64 (nibbles) | likely |
 | cartridge EEPROM | 0200+n*200+57 | 64 | item table at scenario start | Copy of the item table taken when a scenario starts; copied back when the player retries after a game over | u8 x64 | confirmed |
 | cartridge EEPROM | 0200+n*200+97 | 2 | unknown word | Cleared when a game starts; no other use found | u16le | guessed |
-| cartridge EEPROM | 0200+n*200+99 | 32 | look progress per location | For each of 16 locations, how far its Look (覗く) event script has run (offset into the script) | u16le x16 | likely |
+| cartridge EEPROM | 0200+n*200+99 | 32 | look progress per location | For each of 16 locations, how far its Look event script has run (offset into the script) | u16le x16 | likely |
 | cartridge EEPROM | 0200+n*200+B9 | 2 | unknown word | Not referenced by name in the code; zero in all saves | - | guessed |
 | cartridge EEPROM | 0200+n*200+BB | 2 | script read position | Read position of the event script that is running | u16le | likely |
 | cartridge EEPROM | 0200+n*200+BD | 2 | script state word | Event-script engine word; cleared at game start | u16le | guessed |
@@ -56,15 +58,15 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x04b3-04b4 | 2 | maimai_checksum | code 4000:bd3f | 4000:bd3f |
 | 0x04b5 | 1 | maimai_in_use | code 4000:a490, 4000:a8ad | 4000:bd93 (load) |
 | 0x04bb-04d3 | 26 | maimai_stats | code 4000:a490 | 4000:a490, snail mode 4000:8ce3 subroutines |
-| 0x04e1-04e2 | 2 | slot_mark | code 4000:bc5b | 4000:bc5b |
-| 0x04e3-04e4 | 2 | slot_checksum | code 4000:bc5b; recomputed test saves | 4000:bc5b |
-| 0x04e5 | 1 | scenario | code 4000:c065, 4000:c59e; diff a test save | 4000:bfea (=0), 4000:c065 (+1), 4000:7e90 (+-1 around retry) |
-| 0x04e6 | 1 | map_location | diff test saves; code 4000:b055 | 4000:ae06/4000:ae17 (map cursor 4000:adfa), 4000:afe0, 4000:b007, 4000:b02e |
+| 0x04e1-04e2 | 2 | slot_mark | code 4000:bc5b; live trace shows bytes written at 4000:bc64/bc6a | 4000:bc5b |
+| 0x04e3-04e4 | 2 | slot_checksum | code 4000:bc5b; recomputed on 3 natural saves; live trace shows zero-then-store at 4000:bc70/bc8d | 4000:bc5b |
+| 0x04e5 | 1 | scenario | code 4000:c065, 4000:c59e; natural save | 4000:bfea (=0), 4000:c065 (+1), 4000:7e90 (+-1 around retry) |
+| 0x04e6 | 1 | map_location | natural save diffs; code 4000:b055 | 4000:ae06/4000:ae17 (map cursor 4000:adfa), 4000:afe0, 4000:b007, 4000:b02e |
 | 0x04e7 | 1 | scenario_step | code 4000:cefc..4000:d242 | scenario event routines 4000:cefc, 4000:cfca, 4000:d079, 4000:d0f2, 4000:d1a1, 4000:d242 |
 | 0x04e8 | 1 | unk_04e8 | code 4000:bfea | 4000:bfea |
-| 0x04e9 | 1 | lives | code 4000:86c6, 4000:7e90; screen a test save | 4000:bfea/4000:c0b2.. (=3..5 per scenario), 4000:86c6 (= event result) |
+| 0x04e9 | 1 | lives | code 4000:86c6, 4000:7e90; on-screen icons | 4000:bfea/4000:c0b2.. (=3..5 per scenario), 4000:86c6 (= event result) |
 | 0x04ea-04f7 | 14 | location_gauge | code 4000:cb30, 4000:cb48 | 4000:cb48 (from 4000:86c6), 4000:c177 |
-| 0x04f8-0537 | 64 | item_table | code 4000:8552, 4000:8575; diff test saves | 4000:8575 (from 4000:ce70), 4000:c1d2, 4000:c1e6, 4000:bfc1 |
+| 0x04f8-0537 | 64 | item_table | code 4000:8552, 4000:8575; natural save diff | 4000:8575 (from 4000:ce70), 4000:c1d2, 4000:c1e6, 4000:bfc1 |
 | 0x0538-0577 | 64 | item_table_checkpoint | code 4000:c1be, 4000:c1d2 | 4000:c1be |
 | 0x0578-0579 | 2 | unk_0578 | code 4000:720e | 4000:720e |
 | 0x057a-0599 | 32 | look_progress | code 4000:7349, 4000:732c | 4000:7349 (from 4000:73d7 script engine), 4000:7259 |
@@ -75,7 +77,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x05a3 | 1 | look_location_saved | code 4000:73a1 | 4000:73a1 |
 | 0x05a4-05b8 | 21 | script_state | code 4000:720e, 4000:7259 | 4000:720e, 4000:7259 |
 
-## Game code that changes saved values (30)
+## Game code that changes saved values (46)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -83,6 +85,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:03b6 | eep_read_word | - |
 | 4000:045c | eep_write_word | EEPROM word |
 | 4000:be04 | eep_read_w | - |
+| 4000:be36 | eep_delay | - |
 | 4000:be40 | eep_write_w | EEPROM word BX |
 | 4000:bb20 | eep_format_check | EEPROM 0000,  all words on wipe |
 | 4000:bba0 | eep_erase_all_menu | EEPROM 0000 (0x52f7) then reformat |
@@ -94,7 +97,12 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:bdbd | maimai_check | - |
 | 4000:c331 | save_menu | 043b slot cursor |
 | 4000:c481 | load_menu | 043b |
+| 4000:c541 | slot_menu_redraw | - |
 | 4000:c59e | slot_label_draw | - |
+| 4000:c757 | slot_check_1based | - |
+| 4000:c3f4 | save_confirm_dialog | - |
+| 4000:c441 | save_msg_show | - |
+| 4000:c473 | save_msg_clear | - |
 | 4000:bfea | new_game_init | 04e5-04e9,  04ea-04f7,  04f8-0577,  057a-05b8 |
 | 4000:c065 | scenario_clear | 04e5 (+1),  0538-0577 |
 | 4000:c0b2 | scenario_start_2 | 04e6,  04e7,  04e9=3,  04ea-04f7,  057a-05b8 |
@@ -109,3 +117,13 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:86c6 | event_result_apply | 04e9 lives,  04ea+location gauge |
 | 4000:cb48 | location_gauge_set | 04ea+location |
 | 4000:ce70 | item_use | 04f8+item (location<<4\|2),  04e7 via scenario routines |
+| 4000:6000 | boot_main | RAM init,  then format check + main loop |
+| 4000:70e0 | map_command_menu | - |
+| 4000:c210 | system_menu_save | - |
+| 4000:c25e | title_continue_menu | - |
+| 4000:7dc6 | title_dispatch | - |
+| 4000:7e90 | game_loop | 04e5 scenario,  04e9 lives,  via subroutines |
+| 4000:8ce3 | snail_mode_main | via 4000:a524 (persist on exit) |
+| 4000:a524 | maimai_persist | EEPROM 0004-0031 |
+| 4000:a490 | maimai_init_or_load | 04bb-04d3 defaults or RAM 04b1-04de |
+| 4000:a8ad | maimai_continue_menu | 043b choice,  043c flag |

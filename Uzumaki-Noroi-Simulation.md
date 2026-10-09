@@ -14,11 +14,11 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/uzumaki-noroi-simulation/opening/f000170.png"><img src="images/uzumaki-noroi-simulation/opening/f000170.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/opening/f000380.png"><img src="images/uzumaki-noroi-simulation/opening/f000380.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/title-menus/f000810.png"><img src="images/uzumaki-noroi-simulation/title-menus/f000810.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/title-menus/f004644.png"><img src="images/uzumaki-noroi-simulation/title-menus/f004644.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/title-menus/f005564.png"><img src="images/uzumaki-noroi-simulation/title-menus/f005564.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Uzumaki-Noroi-Simulation-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Uzumaki-Noroi-Simulation-Screenshots).
 
 ## Hidden features and debug menus
 
-This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `ca3f0b00`, SHA-256 `cb726ea64e6d189835af81aab5339a8713cf749adc4cee119d6680975de5c316`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `ca3f0b00`, SHA-256 `cb726ea64e6d189835af81aab5339a8713cf749adc4cee119d6680975de5c316` (some patches list a different ROM; see each one). Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
 <table>
 <tr><td><a href="#save-memory-error-screen"><img src="images/uzumaki-noroi-simulation/debug/eeprom-init-error-f100.png" width="224" alt="Save memory error screen"><br><sub>Save memory error screen</sub></a></td></tr>
@@ -59,18 +59,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x400-0x4d9 (218 bytes) <-> RAM 0x0000
 - cartridge EEPROM 0x600-0x6d9 (218 bytes) <-> RAM 0x0000
 
-**Checksum:** A 16-bit sum is computed over each 0xDA-byte slot (109 little-endian words, with the checksum word at slot+2 treated as zero during the sum), marked "UZ" at slot+0; it is written by code at 4000:bc5b and checked at 4000:bce3. Verified by recomputing it over real saves made by playing. The snail-mode "MY" record at 0x004 uses the same sum, at 4000:bd3f, but that one is known only from the code, since no such save exists to check it against.
+**Checksum:** Each story slot stores a 16-bit sum (mod 0x10000) of all 109 little-endian words of the slot with the checksum word itself treated as zero; the sum lives at slot offset +02 and a slot whose sum mismatches is treated as empty. The saver (4000:bc5b) stamps "UZ" at RAM 04e1, zeroes 04e3, sums words 04e1-05ba and stores the result at 04e3 before writing words to EEPROM address (slot+1)*0x100; the checker (4000:bce3) requires the "UZ" mark and equality of mark + words 2..108 against word 1, returning the scenario byte or 0xFFFF. The snail record uses the same sum over 23 words at 0004-0031, stored at +02 (saver 4000:bd3f, checker 4000:bdbd returning 1/0).
 
 **What the save holds:** 37 fields are mapped, including format mark, snail-raising record: mark, save slot n (n=1  3), slot mark, slot checksum, scenario, current location, lives, item table at scenario start, script base, not used.
 
 **How to save and load:**
 
-- Saving is manual. On the town map press A to open the command menu, scroll down to システム (System), choose 保存 (Save), pick one of the three slots and confirm with 保存.
-- A saved slot is labelled with its scenario number (for example "2.シナリオ 1"); empty slots read データ無し.
-- To load, choose 続きから (Continue) on the title screen and pick a slot. 続きから only appears once a valid save exists.
-- The snail-raising mode (マイマイ育成) keeps its own separate record, saved when you leave that mode.
+- Saving is manual. On the town map press A to open the command menu, scroll down to System, choose Save, pick one of the three slots and confirm.
+- A saved slot is labelled with its scenario number (for example "2. Scenario 1"); empty slots read "no data".
+- To load, choose Continue on the title screen and pick a slot. Continue only appears once a valid save exists.
+- The snail-raising mode keeps its own separate record, saved when you leave that mode.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-noroi-simulation/uzumaki-noroi-simulation.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Uzumaki: Noroi Simulation save map](Uzumaki-Noroi-Simulation-Save-map)**
 

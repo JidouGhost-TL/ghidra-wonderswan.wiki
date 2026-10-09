@@ -22,6 +22,12 @@ Part of [Star Hearts: Hoshi to Daichi no Shisha](Star-Hearts-Hoshi-to-Daichi-no-
 <tr><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/title-menus/f000416.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/title-menus/f000416.png" width="224" alt="Frame 416 after pressing START, A, A"></a><br><sub>Frame 416 after pressing START, A, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/star-hearts-hoshi-to-daichi-no-shisha/debug/r5c-consumer-watch-28-snap3000.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/debug/r5c-consumer-watch-28-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+
 ## Password results (9)
 
 <table>

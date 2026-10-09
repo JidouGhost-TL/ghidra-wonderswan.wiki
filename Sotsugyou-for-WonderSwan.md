@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sotsugyou-for-wonderswan/opening/f000042.png"><img src="images/sotsugyou-for-wonderswan/opening/f000042.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/opening/f000192.png"><img src="images/sotsugyou-for-wonderswan/opening/f000192.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/opening/f022190.png"><img src="images/sotsugyou-for-wonderswan/opening/f022190.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/title-menus/f000412.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f000412.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/title-menus/f000526.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f000526.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a> <a href="images/sotsugyou-for-wonderswan/title-menus/f000694.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f000694.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Sotsugyou-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Sotsugyou-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -25,18 +25,20 @@ Developer leftovers found in the game code. None of them can be reached in the g
 ## Save data
 
 
-**Checksum:** The 16-bit value at slot+0 is 1 plus the byte sum of slot+0x002 through slot+0x56E (0x56D bytes, wrapping to 16 bits); computed at f000:188b, written at f000:1832 and checked at f000:4ae7, and if it does not match the slot is listed as unused. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each slot starts with a 16-bit check word equal to 1 plus the byte sum of the 0x56D bytes from slot+0x002 to slot+0x56E (computed by f000:188b, stored by the save writer f000:1832). A slot whose stored word differs from the recomputed sum is treated as empty and shown as unused on the slot list (f000:4ae7); the loader itself (f000:185e) does no checking. The gallery flags and new-game counter outside the slots are unprotected, and power-on only checks the "Graduation" signature, wiping all SRAM if it is missing (f000:1a56).
 
-**What the save holds:** 67 fields are mapped, including live checksum, signature, live state, slot, slot checksum, slot signature, slot people, person basic, person applied, person memory, person languages, person popularity, person refinement, person stamina and more.
+**What the save holds:** 76 fields are mapped, including live checksum, signature, live state, slot, slot checksum, slot signature, slot people, person basic, person applied, person memory, person languages, person popularity, person refinement, person stamina and more.
 
 **How to save and load:**
 
-- Saving is manual: on the main schedule screen choose システム (System), then セーブ (Save), and pick one of the four slots.
-- A used slot shows the playthrough number, the date and the teacher type (for example "1回目 9月 1日 金持ち型"); an empty slot shows 未使用. Saving over a used slot shows a question first; saving into an empty slot happens at once.
+- Saving is manual: on the main schedule screen choose System, then Save, and pick one of the four slots.
+- A used slot shows the playthrough number, the date and the teacher type (for example "1st game, September 1st, rich type"); an empty slot shows as unused. Saving over a used slot asks for confirmation first; saving into an empty slot happens at once.
 - To continue, choose the load option on the title menu and pick a filled slot.
 - The game does not save automatically; a game left unsaved is lost when the power is turned off.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sotsugyou-for-wonderswan/sotsugyou-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Sotsugyou for WonderSwan save map](Sotsugyou-for-WonderSwan-Save-map)**
 

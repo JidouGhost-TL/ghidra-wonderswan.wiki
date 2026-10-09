@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Save format of Nazo Ou Pocket, from the JidouGhost-TL ghidra-wonderswan research wiki.
+"""Decode a Nazo Ou Pocket cartridge-EEPROM save image to JSON.
+
+Usage: python3 parse_save.py <save file> [more files] | --fix <in> <out>
+The game keeps one 2048-byte save with no checksum; word 0x2A must be 0x0710.
+--fix writes the marker word so an edited image validates. Stdlib only.
+"""
+import json
+import struct
+import sys
+
+SIZE = 2048
+MAGIC = 0x0710
+FRAMES_PER_MIN = 4528  # 60 x ~75.47 Hz vertical blanks
+
+GENRES = ["sports", "arts", "science", "society", "literature_history"]
+CATS = 15
+
+
+def pct(asked, correct):
+    if asked == 0:
+        return 0  # routine 4000:516c returns (correct*100)>>16 == 0 here
+    return min(0xFFFF, correct * 100 // asked)
+
+
+def parse(data, name=""):
+    if len(data) != SIZE:
+        return {"file": name, "valid": False, "error": f"size {len(data)}, want {SIZE}"}
+    w = struct.unpack("<1024H", data)
+
+    def quiz(i):
+        asked, correct = w[i], w[i + 1]
+        return {"asked": asked, "correct": correct, "percent": pct(asked, correct)}
+
+    frames = w[0x17] | (w[0x18] << 16)
+    minutes = frames // FRAMES_PER_MIN
+    cats = [{"remaining": w[0x40 + 2 * n], "last_picked": w[0x40 + 2 * n + 1]}
+            for n in range(CATS)]
+    magic_ok = w[0x2A] == MAGIC
+    unused_ok = (w[0x29] == 0 and all(v == 0 for v in w[0x2B:0x40])
+                 and all(v == 0 for v in w[0x109:0x3FF]))
+    out = {
+        "file": name,
+        "valid": bool(magic_ok),
+        # No algebraic checksum exists; the marker word is the only integrity
+        # check, so checksum_ok mirrors it (see the save map page on the wiki).
+        "checksum_ok": bool(magic_ok),
+        "magic": f"0x{w[0x2A]:04x}",
+        "hp": w[0], "hp_max": w[1],
+        "map_id": w[2], "area_id": w[3],
+        "map_state": w[4], "flags_12a": w[5], "flags_7c4": w[6],
+        "flag_130": w[7], "flags_7b2": w[8], "state_7ac": w[9],
+        "flags_132": w[10], "count_136": w[11], "value_138": w[12],
+        "story_flags": w[13],
+        "item_11e": w[14], "item_120": w[15], "item_122_healing": w[16],
+        "item_124": w[17], "mask_126": f"0x{w[18]:04x}",
+        "state_7c2": w[19], "sages_count": w[20],
+        "player_x": w[0x15], "player_y": w[0x16],
+        "play_time_frames": frames,
+        "play_time": f"{min(frames // FRAMES_PER_MIN // 60, 99)}:{min(frames // FRAMES_PER_MIN % 60, 59) if frames // FRAMES_PER_MIN // 60 < 100 else 59:02d}",
+        "value_75e": w[0x19],
+        "quiz": {g: quiz(0x1A + 2 * i) for i, g in enumerate(GENRES)},
+        "stored_percent": {g: w[0x24 + i] for i, g in enumerate(GENRES)},
+        "quiz_categories": cats,
+        "quiz_cycle_flags": f"0x{w[0x103]:04x}",
+        "quiz_cycle_once": f"0x{w[0x104]:04x}",
+        "quiz_cycle_twice": f"0x{w[0x105]:04x}",
+        "questions_seen": w[0x106],
+        "clear_flag": w[0x107],
+        "value_2d0": w[0x108],
+        "clear_marker_word": f"0x{w[0xC8]:04x}",
+        "unused_zero": bool(unused_ok),
+        "test_word": w[0x3FF],
+    }
+    if minutes // 60 >= 100:  # game caps the display at 99:59
+        out["play_time"] = "99:59"
+    return out
+
+
+def main(argv):
+    if len(argv) == 4 and argv[1] == "--fix":
+        data = bytearray(open(argv[2], "rb").read())
+        if len(data) != SIZE:
+            sys.exit(f"size {len(data)}, want {SIZE}")
+        struct.pack_into("<H", data, 0x54, MAGIC)
+        open(argv[3], "wb").write(bytes(data))
+        print(f"wrote {argv[3]} with marker 0x0710")
+        return
+    if len(argv) < 2 or argv[1].startswith("-"):
+        sys.exit("usage: parse_save.py <save file> [more files] | --fix <in> <out>")
+    res = [parse(open(p, "rb").read(), p) for p in argv[1:]]
+    print(json.dumps(res[0] if len(res) == 1 else res, indent=2))
+
+
+if __name__ == "__main__":
+    main(sys.argv)

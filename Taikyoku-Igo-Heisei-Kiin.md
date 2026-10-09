@@ -23,18 +23,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x0-0xcad3 (51,924 bytes) <-> RAM 0xd
 
-**Checksum:** None. The only check is a compare of a 32-byte Shift-JIS key, "ワンダースワン版囲碁のキーワード", at SRAM 0x01E4 against the ROM copy at 8000:0145, performed at 8000:002b.
+**Checksum:** None. There is no checksum or CRC anywhere on the save path. The only protection is a 32-byte Shift-JIS resume key at cartridge SRAM 0x01E4 (written by 8000:0122 from ROM 8000:0145 when the player saves and quits); at power-on 8000:002B compares it with the ROM copy and wipes it to 0xFF either way, so a suspended game resumes exactly once and any mismatch boots as a new session.
 
-**What the save holds:** 52 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, size record ptr, black is computer, com level, board size index, handicap index, clock side and more.
+**What the save holds:** 60 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, board, size record ptr, black is computer, com level, board size index, handicap index and more.
 
 **How to save and load:**
 
-- This game has one suspend save, not save slots. During a match press START to open the function menu (機能メニュー), choose 保存終了 and answer はい; the game stops and you can switch off.
-- At the next power-on the game skips the title screen and continues the suspended match with the function menu open; press A to go back to the board.
-- The suspend can be resumed only once: the game clears the marker as soon as it starts, so save again with 保存終了 before switching off if you want to continue later.
+- This game has one suspend save, not save slots. During a match press START to open the function menu, choose the save-and-quit entry and answer yes; the game stops and you can switch off.
+- At the next power-on the game skips the title screen and continues the suspended match with the function menu open; confirm to go back to the board.
+- The suspend can be resumed only once: the game clears the marker as soon as it starts, so save again with save-and-quit before switching off if you want to continue later.
 - Settings, board, clocks and moves are all kept. Without a suspended match the game starts at the title screen as new.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Taikyoku Igo: Heisei Kiin save map](Taikyoku-Igo-Heisei-Kiin-Save-map)**
 

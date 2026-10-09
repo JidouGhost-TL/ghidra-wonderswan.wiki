@@ -4,90 +4,92 @@ Part of [Pro Mahjong Kiwame for WonderSwan](Pro-Mahjong-Kiwame-for-WonderSwan#sa
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (76 fields, 15 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (76 fields, 20 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
-| cartridge SRAM | 0000 | 2 | magic | The letters "KW". Checked at power-on; if missing the game wipes save memory 0000-1FFF and starts as a first-time player (asks for a name) | ascii | confirmed |
-| cartridge SRAM | 0002 | 8 | player name | Player name, 4 characters of 2 bytes each . Unused characters are 0 | u16le game character codes | confirmed |
-| cartridge SRAM | 000A | 1 | player level | Player level shown on the title menu; 0 = LEVEL 1. Higher levels unlock more menu items (checks for 3,4,5,7,9) | u8 (level-1) | likely |
+| cartridge SRAM | 0000 | 2 | magic | The letters "KW". Checked at power-on; if missing the game wipes save memory 0000-1FFF and starts as a first-time player (tip MEMO_001, then asks for a name) | ascii | confirmed |
+| cartridge SRAM | 0002 | 8 | player name | Player name, 4 characters of 2 bytes each (example save: "なななな"; character code 0x0030 = な). A cancelled character is stored as 0 | u16le game character codes | confirmed |
+| cartridge SRAM | 000A | 1 | player level | Player level shown on the title menu; 0 = LEVEL 1. Higher levels unlock menu items and records (code checks raw values 3, 5, 7, 9) | u8 (level-1; RAM bit 7 masked off on store) | confirmed |
 | cartridge SRAM | 000B | 1 | level progress | Second level/progress value saved with the level (RAM 0121); exact meaning not established | u8 | guessed |
-| cartridge SRAM | 000C | 2 | best score, match type A | Best final score in match type A, in hundreds of points; updated when a finished match beats it (needs level 3+) | 2-byte BCD, high byte first | likely |
+| cartridge SRAM | 000C | 2 | best score, match type A | Best final score in a type A match, in hundreds of points; a new best is staged at 0139 and moved here when announced (needs raw level 3+) | 2-byte BCD, high byte first | likely |
 | cartridge SRAM | 000E | 2 | best score, match type B | Same as 000C for match type B | 2-byte BCD, high byte first | likely |
-| cartridge SRAM | 0010 | 1 | record 2, type A | Second per-mode record shown on the title menu from level 5 (kind of record not identified) | u8 | guessed |
-| cartridge SRAM | 0011 | 1 | record 2, type B | Same as 0010 for match type B | u8 | guessed |
-| cartridge SRAM | 0012 | 1 | record 3, type A | Third per-mode record shown from level 7 (kind not identified) | u8 | guessed |
-| cartridge SRAM | 0013 | 1 | record 3, type B | Same as 0012 for match type B | u8 | guessed |
-| cartridge SRAM | 0014 | 1 | option value | A setting copied to RAM 012D at power-on; a new player starts with 7 | u8 | guessed |
+| cartridge SRAM | 0010 | 1 | record 2, type A | Best value ever of the 0120 counter in type A matches; kept as a max (pending announcement at 013F) | u8 | likely |
+| cartridge SRAM | 0011 | 1 | record 2, type B | Same as 0010 for match type B | u8 | likely |
+| cartridge SRAM | 0012 | 1 | record 3, type A | Best value ever of the 0122 BCD counter in type A matches; kept as a max (pending announcement at 0143) | u8 | likely |
+| cartridge SRAM | 0013 | 1 | record 3, type B | Same as 0012 for match type B | u8 | likely |
+| cartridge SRAM | 0014 | 1 | option value | A setting copied to RAM 012D at power-on; a new player starts with 7 | u8 | likely |
 | cartridge SRAM | 0015 | 100 | tip pages seen | One byte per numbered tip page (MEMO_001..MEMO_100): 1 = already shown. Page n is at 0015+n-1. A new player starts with pages 1 and 5 marked | u8 flags | confirmed |
-| cartridge SRAM | 0079 | 4 | kept-hand slot status | Status of the 4 kept-hand slots: 2 = empty (new player), 1 = in use | u8 x4 | likely |
-| cartridge SRAM | 007D | 64 | kept-hand slot titles | A name of 8 characters for each of the 4 kept-hand slots (16 bytes per slot) | u16le game character codes x8, x4 | likely |
-| cartridge SRAM | 00BD | 12 | table, match type A | Six 2-byte values read by index on a records/opponent screen (not identified) | u16le x6 | guessed |
-| cartridge SRAM | 00C9 | 12 | table, match type B | Same layout as 00BD for match type B | u16le x6 | guessed |
-| cartridge SRAM | 00D5 | 68 | unknown | No reader or writer found; zero in every state | - | likely |
-| cartridge SRAM | 0119 | 1 | last menu choice, type A | Menu choice last used in match type A, restored at power-on | u8 | likely |
+| cartridge SRAM | 0079 | 4 | kept-hand slot status | Status of the 4 kept-hand slots: 2 = empty (new player), 1 = in use; 0 = cleared on one level-up path | u8 x4 | likely |
+| cartridge SRAM | 007D | 64 | kept-hand slot titles | A name of 8 game characters for each of the 4 kept-hand slots (16 bytes per slot); never filled in any save so far | u16le game character codes x8, x4 | likely |
+| cartridge SRAM | 00BD | 12 | table, match type A | Six 2-byte values read by index on a records/opponent screen (not identified); zero in all saves | u16le x6 | guessed |
+| cartridge SRAM | 00C9 | 12 | table, match type B | Same layout as 00BD for match type B; zero in all saves | u16le x6 | guessed |
+| cartridge SRAM | 00D5 | 68 | unknown | No reader or writer found; zero in every save | - | likely |
+| cartridge SRAM | 0119 | 1 | last menu choice, type A | Menu choice last used in a type A match, restored at power-on | u8 | likely |
 | cartridge SRAM | 011A | 1 | last menu choice, type B | Same as 0119 for match type B | u8 | likely |
 | cartridge SRAM | 011B | 1 | setting 011B | A setting read and written by one menu (not identified) | u8 | guessed |
 | cartridge SRAM | 011C | 1 | setting 011C | A setting read and written by one menu (not identified) | u8 | guessed |
-| cartridge SRAM | 011D | 1 | unknown | No access found | - | likely |
-| cartridge SRAM | 011E | 2 | progress pair 011E | Two per-mode progress values compared against 2..8 by menu logic (not identified) | u8 x2 | guessed |
-| cartridge SRAM | 0120 | 2 | progress pair 0120 | Two per-mode progress values (0121 compared with 4, 6, 8 to unlock items) | u8 x2 | guessed |
-| cartridge SRAM | 0122 | 2 | progress pair 0122 | Two per-mode values used by a menu (not identified) | u8 x2 | guessed |
-| cartridge SRAM | 0124 | 1 | progress 0124 | A value set and cleared by the same unlock logic (not identified) | u8 | guessed |
-| cartridge SRAM | 0125 | 1 | turn counter, type A | Turn number in the current hand of a type A match . Reset when a hand starts, +1 each turn | BCD u8 | confirmed |
-| cartridge SRAM | 0126 | 1 | turn counter, type B | Same as 0125 for match type B | BCD u8 | likely |
-| cartridge SRAM | 0127 | 8 | match block A1 | Four 2-byte values from RAM 018A saved at the end of a type A hand (not identified) | u16le x4 | guessed |
-| cartridge SRAM | 012F | 8 | match block B1 | Same as 0127 for match type B | u16le x4 | guessed |
-| cartridge SRAM | 0137 | 2 | match byte A/B | One byte per match type copied from RAM 04E6 | u8 x2 | guessed |
-| cartridge SRAM | 0139 | 3 | new best score pending, type A | 80 + score when a new best is waiting to be announced; copied to 000C and cleared later | u8 flag 0x80 + 2-byte BCD | likely |
-| cartridge SRAM | 013C | 3 | new best score pending, type B | Same as 0139 for match type B | u8 flag + 2-byte BCD | likely |
-| cartridge SRAM | 013F | 4 | record 2 pending flags | Pending-announcement flags (0x80) for the 0010/0011 records | u8 x4 | guessed |
-| cartridge SRAM | 0143 | 4 | record 3 pending flags | Pending-announcement flags (0x80) for the 0012/0013 records | u8 x4 | guessed |
-| cartridge SRAM | 0147 | 12 | match scores, type A | Current scores of the four players in the type A match being played, in hundreds of points | 3-byte BCD x4, high byte first | confirmed |
-| cartridge SRAM | 0153 | 4 | match state, type A | Four bytes of match state from RAM 012F-0132 (probably round/wind data) | u8 x4 | guessed |
-| cartridge SRAM | 0157 | 1 | match byte, type A | One byte from RAM 04A6 | u8 | guessed |
-| cartridge SRAM | 0158 | 1 | unknown | No access found | - | likely |
-| cartridge SRAM | 0159 | 12 | match scores, type B | Same as 0147 for match type B | 3-byte BCD x4 | likely |
-| cartridge SRAM | 0165 | 4 | match state, type B | Same as 0153 for match type B | u8 x4 | guessed |
-| cartridge SRAM | 0169 | 2 | match bytes, type B | Same as 0157 for match type B (0169); 016A not seen used | u8 | guessed |
-| cartridge SRAM | 016B | 2 | match byte from RAM 014D | One byte per match type from RAM 014D | u8 x2 | guessed |
+| cartridge SRAM | 011D | 1 | unknown | No access found; zero in every save | - | likely |
+| cartridge SRAM | 011E | 2 | progress pair 011E | Two per-type progress values compared against 2..8 by menu logic (not identified); zero in all saves | u8 x2 | guessed |
+| cartridge SRAM | 0120 | 2 | progress counters | Two per-type counters; the running value whose best is kept at 0010/0011. The type A counter at 0120 gates a level-up event at value 2 (level up, tip pages marked, 0124 cleared); zero in all saves | u8 x2 | guessed |
+| cartridge SRAM | 0122 | 2 | streak counters | Two per-type BCD counters; the running value whose best is kept at 0012/0013. +1 (decimal) per finished match once past level 7, capped at 99; reset to 0 when RAM 01A7 is nonzero (so probably a win streak); zero in all saves | BCD u8 x2 | guessed |
+| cartridge SRAM | 0124 | 1 | progress 0124 | Cleared (set 0) on the 0120 level-up path (not identified); zero in all saves | u8 | guessed |
+| cartridge SRAM | 0125 | 1 | turn counter, type A | Turn number in the current hand of a type A match (example: 3 while the screen says 3巡目). Cleared when a hand starts, +1 each turn | BCD u8 | confirmed |
+| cartridge SRAM | 0126 | 1 | turn counter, type B | Same as 0125 for match type B; zero in all saves | BCD u8 | likely |
+| cartridge SRAM | 0127 | 8 | match block A1 | Four 2-byte values from RAM 018A saved at the end of a type A hand (not identified); zero in all saves | u16le x4 | guessed |
+| cartridge SRAM | 012F | 8 | match block B1 | Same as 0127 for match type B; zero in all saves | u16le x4 | guessed |
+| cartridge SRAM | 0137 | 2 | match byte A/B | One byte per match type copied from RAM 04E6 (not identified); zero in all saves | u8 x2 | guessed |
+| cartridge SRAM | 0139 | 3 | new best score pending, type A | 0x80 + score when a new best is waiting to be announced; moved to 000C and cleared later; zero in all saves | u8 flag 0x80 + 2-byte BCD | likely |
+| cartridge SRAM | 013C | 3 | new best score pending, type B | Same as 0139 for match type B; zero in all saves | u8 flag + 2-byte BCD | likely |
+| cartridge SRAM | 013F | 4 | record 2 pending flags | Pending-announcement flags (0x80) and values for the 0010/0011 records; zero in all saves | u8 x4 | likely |
+| cartridge SRAM | 0143 | 4 | record 3 pending flags | Pending-announcement flags (0x80) and values for the 0012/0013 records; zero in all saves | u8 x4 | likely |
+| cartridge SRAM | 0147 | 12 | match scores, type A | Live scores of the four players in the type A match being played, in hundreds of points (example: 25000 each, as on the continue screen) | 3-byte BCD x4, high byte first | confirmed |
+| cartridge SRAM | 0153 | 4 | match state, type A | Four bytes of match state from RAM 012F-0132 (probably round/wind data); zero in the observed matches | u8 x4 | guessed |
+| cartridge SRAM | 0157 | 1 | match byte, type A | One byte from RAM 04A6 (not identified); zero in the observed matches | u8 | guessed |
+| cartridge SRAM | 0158 | 1 | unknown | No access found; zero in every save | - | likely |
+| cartridge SRAM | 0159 | 12 | match scores, type B | Same as 0147 for match type B; zero in all saves | 3-byte BCD x4 | likely |
+| cartridge SRAM | 0165 | 4 | match state, type B | Same as 0153 for match type B; zero in all saves | u8 x4 | guessed |
+| cartridge SRAM | 0169 | 2 | match bytes, type B | First byte as 0157 for match type B; the second byte's use was not seen | u8 | guessed |
+| cartridge SRAM | 016B | 2 | match byte from RAM 014D | One byte per match type from RAM 014D (not identified); zero in all saves | u8 x2 | guessed |
 | cartridge SRAM | 016D | 2 | value pair 016D | Two values written and read by one menu (not identified) | u8 x2 | guessed |
 | cartridge SRAM | 016F | 1 | flag 016F | Set to 0x80 and cleared around a match start (not identified) | u8 flag | guessed |
-| cartridge SRAM | 0170 | 1 | seat value | A random seat value 0-3 used to start the next match | u8 | guessed |
-| cartridge SRAM | 0171 | 6 | opponent data, type A | Five bytes from RAM 0162-0166 plus one from RAM 04E6, saved per match type | u8 x6 | guessed |
-| cartridge SRAM | 0177 | 6 | opponent data, type B | Same as 0171 for match type B | u8 x6 | guessed |
-| cartridge SRAM | 017D | 131 | unknown | No access found; zero in every state | - | likely |
+| cartridge SRAM | 0170 | 1 | seat value | A random seat value 0-3 dealt into the next match setup (middle opponent slot) | u8 | likely |
+| cartridge SRAM | 0171 | 6 | opponent data, type A | Five bytes from RAM 0162-0166 plus one from RAM 04E6, saved per match type (not identified); zero in all saves | u8 x6 | guessed |
+| cartridge SRAM | 0177 | 6 | opponent data, type B | Same as 0171 for match type B; zero in all saves | u8 x6 | guessed |
+| cartridge SRAM | 017D | 131 | unknown | No access found; zero in every save | - | likely |
 | cartridge SRAM | 0200 | 256 | work memory (task slots) | Not save data: four 64-byte slots where the game parks running tasks | - | confirmed |
-| cartridge SRAM | 0300 | 2048 | work memory (screen backup) | Not save data: copy of the background tile map (RAM 1000-17FF or 1800-1B3F) kept while a window is open; 0340-04FF is also cleared at power-on | - | confirmed |
+| cartridge SRAM | 0300 | 2048 | work memory (screen backup) | Not save data: copy of the background tile map kept while a window is open; 0340-04FF is also cleared at power-on | - | confirmed |
 | cartridge SRAM | 0B00 | 256 | work memory (sprite backup) | Not save data: copy of the sprite table (RAM 0880-097F) | - | confirmed |
-| cartridge SRAM | 0C00 | 1 | suspend valid, type A | 1 = a suspended type A hand exists; drives the 続きから (continue) offer | u8 | confirmed |
-| cartridge SRAM | 0C01 | 1 | game step at suspend | Game sequence step when the hand was saved (RAM 0480); continue screen checks 0, 4, 14h, 18h | u8 | likely |
-| cartridge SRAM | 0C02 | 3 | opponents | The three computer opponents of the match (RAM 0491-0493, copied from the chosen opponents at RAM 012A-012C) | u8 ids x3 | likely |
-| cartridge SRAM | 0C05 | 1 | random value 1 | Random 0-3 drawn when the hand starts (RAM 04B0; probably the dice or start seat) | u8 | guessed |
-| cartridge SRAM | 0C06 | 1 | random value 2 | Random 0-3 drawn when the hand starts (RAM 04B2) | u8 | guessed |
-| cartridge SRAM | 0C07 | 4 | seat order | Seating order: a shuffled list of 0-3 (RAM 0494-0497) | u8 x4 permutation | likely |
-| cartridge SRAM | 0C0B | 1 | match byte (RAM 012E) | Match setting from RAM 012E | u8 | guessed |
-| cartridge SRAM | 0C0C | 1 | match type | Match type of the suspended hand (RAM 0122: 0 = type A) | u8 | likely |
-| cartridge SRAM | 0C0D | 12 | scores at hand start | Four players scores when the hand began, in hundreds of points | 3-byte BCD x4, high byte first | confirmed |
-| cartridge SRAM | 0C19 | 3 | round bytes | Three bytes from RAM 0127-0129 (probably round, dealer repeat and deposit counts) | u8 x3 | guessed |
-| cartridge SRAM | 0C1C | 1 | hand byte (RAM 0484) | Hand state from RAM 0484 | u8 | guessed |
-| cartridge SRAM | 0C1D | 2 | hand bytes (RAM 048A) | Hand state from RAM 048A-048B | u8 x2 | guessed |
-| cartridge SRAM | 0C1F | 1 | hand byte (RAM 04A6) | Hand state from RAM 04A6 | u8 | guessed |
-| cartridge SRAM | 0C20 | 1 | hand byte (RAM 04EA) | Hand state from RAM 04EA | u8 | guessed |
-| cartridge SRAM | 0C21 | 4 | hand bytes (RAM 012F) | Hand state from RAM 012F-0132 | u8 x4 | guessed |
-| cartridge SRAM | 0C25 | 1 | hand byte (RAM 04E9) | Hand state from RAM 04E9 | u8 | guessed |
+| cartridge SRAM | 0C00 | 1 | suspend valid, type A | 1 = a suspended type A hand exists; drives the continue offer (続きから) | u8 | confirmed |
+| cartridge SRAM | 0C01 | 1 | game step at suspend | Game sequence step when the hand was saved (RAM 0480); 4 while a hand is in progress, 0 before the deal. The continue screen checks values 0, 4, 14h, 18h | u8 | confirmed |
+| cartridge SRAM | 0C02 | 3 | opponents | The three computer opponents of the match (RAM 0491-0493, from the chosen opponents at RAM 012A-012C); the continue screen names three pros | u8 ids x3 | confirmed |
+| cartridge SRAM | 0C05 | 1 | random value 1 | Random 0-3 drawn when the hand starts (RAM 04B0; probably the dice or start seat) | u8 | likely |
+| cartridge SRAM | 0C06 | 1 | random value 2 | Random 0-3 drawn when the hand starts (RAM 04B2); in replay mode restored from RAM 077B instead | u8 | likely |
+| cartridge SRAM | 0C07 | 4 | seat order | Seating order: 0,1,2,3 shuffled by 64 random swaps (RAM 0494-0497); a fresh shuffle each hand | u8 x4 permutation | confirmed |
+| cartridge SRAM | 0C0B | 1 | match byte (RAM 012E) | Match setting from RAM 012E (not identified) | u8 | guessed |
+| cartridge SRAM | 0C0C | 1 | match type | Match type of the suspended hand (RAM 0122: 0 = type A); selects slot 0C00/0F00/1E00 | u8 | confirmed |
+| cartridge SRAM | 0C0D | 12 | scores at hand start | Four players scores when the hand began, in hundreds of points (example: 25000 each) | 3-byte BCD x4, high byte first | confirmed |
+| cartridge SRAM | 0C19 | 3 | round bytes | Three bytes from RAM 0127-0129 (probably round, dealer-repeat and deposit counts); zero in the observed matches | u8 x3 | guessed |
+| cartridge SRAM | 0C1C | 1 | hand byte (RAM 0484) | Hand state from RAM 0484 (not identified); zero in the observed matches | u8 | guessed |
+| cartridge SRAM | 0C1D | 2 | hand bytes (RAM 048A) | Hand state from RAM 048A-048B (not identified); zero in the observed matches | u8 x2 | guessed |
+| cartridge SRAM | 0C1F | 1 | hand byte (RAM 04A6) | Hand state from RAM 04A6 (not identified); zero in the observed matches | u8 | guessed |
+| cartridge SRAM | 0C20 | 1 | hand byte (RAM 04EA) | Hand state from RAM 04EA (not identified); zero in the observed matches | u8 | guessed |
+| cartridge SRAM | 0C21 | 4 | hand bytes (RAM 012F) | Hand state from RAM 012F-0132 (not identified); zero in the observed matches | u8 x4 | guessed |
+| cartridge SRAM | 0C25 | 1 | hand byte (RAM 04E9) | Hand state from RAM 04E9 (not identified); zero in the observed matches | u8 | guessed |
 | cartridge SRAM | 0C26 | 136 | tile wall | All 136 tiles of the hand in shuffled draw order. Codes 01-09, 11-19, 21-29 are the three suits 1-9, 31-37 the honour tiles; each code appears 4 times | u8 tile codes | confirmed |
 | cartridge SRAM | 0CAE | 1 | wall end mark | Always FF, ends the wall | u8 0xFF | confirmed |
-| cartridge SRAM | 0CAF | 593 | turn log | Log of the turns played since the hand started: one 8-byte record per turn, appended in order, ended by FF FF; the rest of the slot is zero. Replayed on continue to rebuild the hand . Record bytes are game values from RAM 041D, 0418, 0415, 04E6, 042F, 0416, 014B, 014C (meaning of each not identified) | u8 x8 per record, FFFF end | confirmed |
-| cartridge SRAM | 0F00 | 768 | suspend slot, type B | Same layout as 0C00-0EFF for a type B match | as 0C00 | likely |
-| cartridge SRAM | 1200 | 3072 | kept hands 1-4 | Four kept-hand copies of 0x300 bytes each (1200, 1500, 1800, 1B00): a whole suspend slot copied when the player keeps a hand under a title (see 0079/007D); replayed later | 4 x suspend-slot layout | likely |
-| cartridge SRAM | 1E00 | 512 | replay slot | Suspend slot used while a kept hand is being replayed (RAM 0123 set) | suspend-slot layout | likely |
+| cartridge SRAM | 0CAF | 593 | turn log | Log of the turns played since the hand started: 8-byte records back to back (first record usually 07 02 02 00..., later ones 07 02 0D 80... with occasional 00 FF 0D 80...), ended by FF FF; the rest of the slot is zero. Replayed on continue to rebuild the hand. Record bytes are game values from RAM 041D, 0418, 0415, 04E6, 042F, 0416, 014B, 014C (meaning of each not identified) | u8 x8 per record, FFFF end | confirmed |
+| cartridge SRAM | 0F00 | 768 | suspend slot, type B | Same layout as 0C00-0EFF for a type B match; empty in every save | as 0C00 | likely |
+| cartridge SRAM | 1200 | 3072 | kept hands 1-4 | Four kept-hand copies of 0x300 bytes each (1200, 1500, 1800, 1B00): a whole suspend slot copied when the player keeps a hand under a title (see 0079/007D); replayed later. Empty in every save | 4 x suspend-slot layout | likely |
+| cartridge SRAM | 1E00 | 512 | replay slot | Suspend slot used while a kept hand is being replayed (RAM 0123 set). Only 0x200 bytes fit before the chip end; the turn log is never written here (append skips replay mode) | suspend-slot layout (truncated) | likely |
 | cartridge SRAM | 2000 | 24576 | outside the chip | The cartridge has 8 KB of save memory; bytes past 1FFF are not on the chip (the file is padded) | - | confirmed |
-| built-in EEPROM | 0000 | 128 | console owner data | Not written by this game: the console owner profile; identical at boot and in every state | - | confirmed |
+| built-in EEPROM | 0000 | 128 | console owner data | Not written by this game: the console owner profile; identical in the blank and in every save | - | confirmed |
 
-## Saved fields (52)
+## Saved fields (69)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
@@ -143,8 +145,25 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x019b-01a6 | 12 | player_scores | code 4000:31a8-31b2 init 25000; 6000:2bdf | 4000:31a8 (init), scoring routines (not traced) |
 | 0x0486 | 1 | menu_choice | code 4000:0fe2/0fe9, load 4000:0c35 | menu |
 | 0x075d-076c | 16 | kept_hand_title | code 4000:4e44-4e79 | name entry |
+| 0x0122 | 1 | match_type | code 6000:2dcc/2e2f + every per-type branch | menu (match setup) |
+| 0x0123 | 1 | replay_mode | code 6000:2dd1, 4000:7dd5, 6000:2bbf guards | menu (kept-hand replay) |
+| 0x014D | 1 | match_extra_byte | code 6000:2d04-2d07 save, 6000:2c75-2c80 load | - |
+| 0x0162-0166 | 5 | opponent_bytes | code 6000:2d10-2d3e save, 6000:2c89-2cb7 load | - |
+| 0x018A-0191 | 8 | hand_end_block | code 6000:2d7c-2d8b save, 6000:2d8e load | hand-end logic (not traced) |
+| 0x0127-0129 | 3 | round_state | code snapshot table entries 8-10 | round logic (not traced) |
+| 0x012E | 1 | match_setting | code snapshot table entry 5 | match setup (not traced) |
+| 0x012F-0132 | 4 | hand_state_012f | code snapshot entry 15; 6000:2bbf/2c19/2cbc | hand logic (not traced) |
+| 0x0484 | 1 | hand_state_0484 | code snapshot table entry 11 | hand logic (not traced) |
+| 0x048A-048B | 2 | hand_state_048a | code snapshot table entry 12 | hand logic (not traced) |
+| 0x04A6 | 1 | hand_state_04a6 | code snapshot entry 13; 6000:2bbf/2c19 | hand logic (not traced) |
+| 0x04E6 | 1 | hand_state_04e6 | code 6000:2d5b-2d6f; 4000:7dd5 | hand/turn logic (not traced) |
+| 0x04E9 | 1 | hand_state_04e9 | code snapshot table entry 16 | hand logic (not traced) |
+| 0x04EA | 1 | hand_state_04ea | code snapshot table entry 14 | hand logic (not traced) |
+| 0x03F0-03F7 | 8 | player_name_codes | code 4000:1a35 | name entry screen |
+| 0xROM5000:F1F0 | 72 | snapshot_table | ROM bytes verified against code + boot-time reads | - |
+| 0xROM5000:EED8 | 136 | wall_tile_table | ROM histogram 34x4; code 4000:a652 | - |
 
-## Game code that changes saved values (56)
+## Game code that changes saved values (66)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -188,19 +207,29 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 6000:152e | write_sram_0301 *(guessed)* | sram_0301 |
 | 6000:2e2f | restore_hand_snapshot | sram_0c26, sram_0c27, sram_0c28, sram_0c3f, sram_0c40, sram_0c41, sram_0c43, sram_0c45, sram_0c46, sram_0c47, sram_0c48, sram_0c49, sram_0c4b, sram_0c4d, sram_0c4f, sram_0c50, sram_0c51, sram_0c52, sram_0c53, sram_0c55,  |
 | 6000:4036 | load_sram_0301_etc_from_rom *(guessed)* | sram_0301, sram_0443, sram_0445 |
-| 6000:2dcc | save_hand_snapshot | SRAM 0C00 flag,  0C01-0CAE (slot A) / 0F00 / 1E00 |
-| 4000:9d08 | clear_suspend_slot | SRAM 0C00-0EFF or 0F00-11FF zero |
-| 4000:7de2 | append_turn_record | SRAM turn log at [RAM 07EC],  8 bytes + FFFF |
-| 4000:7e46 | read_turn_record | RAM (replay) |
-| 6000:2bbf | save_match_scores | SRAM 0147-0157 / 0159-0169 |
-| 6000:2c19 | load_match_scores | RAM 019b+12,  012f+4,  04a6,  014d,  0162-0166,  04e6 |
-| 6000:2cbc | save_match_extra | SRAM 0153..,  016B/016C,  0171-0176/0177-017C |
-| 6000:2d43 | save_match_block | SRAM 0127-012E/012F-0136,  0137/0138 |
-| 6000:2b57 | clear_turn_counter | SRAM 0125/0126 = 0 |
-| 6000:2b7f | inc_turn_counter | SRAM 0125/0126 BCD +1 |
-| 4000:1a35 | store_name_new_player | SRAM 0002-0009,  0000 "KW",  0014=7,  0015=1,  0019=1,  0079-007C=2 |
-| 6000:19df | store_level_records | SRAM 000A,  000B,  0014,  0139-013E pending best |
-| 6000:22e8 | mark_tip_page_seen | SRAM 0015+n-1 = 1 |
-| 6000:2827 | keep_hand_copy | SRAM 1200/1500/1800/1B00 (+300) |
-| 4000:4e44 | store_kept_hand_title | SRAM 007D+16*n,  0079+n = 1 |
-| 4000:0102 | check_magic | - |
+| 4000:009a | boot_check_magic | wipes SRAM 0000-1FFF when magic missing |
+| 4000:010c | save_wipe | SRAM 0000-1FFF = 0 |
+| 4000:0bef | poweron_load_profile | RAM 03F0 (name),  0120,  0121,  012D,  0486,  07E8 |
+| 4000:1a35 | store_name_new_player | SRAM 0002-0009 (FFFF->0); new player: magic,  0014=7,  0015=1,  0019=1,  0079-007C=2 |
+| 6000:19df | store_level_records | SRAM 000A/000B/0014; pending best 0139/013C; pending rec2/rec3 013F/0143; streak 0122 |
+| 6000:22e8 | tip_mark_seen | SRAM 0015+n-1 = 1 |
+| 6000:22f8 | tip_test_unseen | carry = page unseen |
+| 6000:2b57 | turn_clear | SRAM 0125/0126 = 0 (guarded by 0123/07EA/07E8) |
+| 6000:2b7f | turn_inc | SRAM 0125/0126 BCD +1 (DAA; same guards) |
+| 6000:2bac | turn_read | CL = SRAM 0125/0126 |
+| 6000:2bbf | match_save_scores | SRAM 0147-0157/0159-0169: 6 words RAM 019B,  2 words RAM 012F,  byte RAM 04A6 (guarded) |
+| 6000:2c19 | match_load_scores | RAM 019B/012F/04A6/014D/0162-0166/04E6 |
+| 6000:2cbc | match_save_extra | SRAM 0153/0165 (RAM 012F),  0157 (RAM 04A6),  016B (RAM 014D),  0171 (RAM 0162-0166, 04E6) |
+| 6000:2d43 | match_save_block | SRAM 0137/0138 (RAM 04E6); SRAM 0127/012F (4 words RAM 018A) |
+| 6000:2dcc | snapshot_save | slot flag = 1; slot+1.. = 18 RAM pieces via ROM 5000:F1F0 |
+| 6000:2e2f | snapshot_restore | 17 RAM pieces (skips game step) |
+| 6000:2e88 | kept_hand_load | 17 RAM pieces from kept slot+2 (1202/1502/1802/1B02) |
+| 6000:2827 | kept_hand_copy | SRAM 1200/1500/1800/1B00 = 0x300 bytes of slot 0C00/0F00 |
+| 4000:4e44 | kept_title_store | SRAM 007D+16*slot (8 chars,  FFFF->0); SRAM 0079+slot = 1 |
+| 4000:9d08 | suspend_slot_clear | SRAM 0C00-0EFF or 0F00-11FF = 0 (0x180 words) |
+| 4000:7dd5 | turn_log_append | 8 bytes at SRAM [RAM 07EC] + FFFF after; pointer += 8 |
+| 4000:7e36 | turn_log_replay_read | RAM 041D.. <- record at [RAM 07EC]; pointer += 8; FFFF ends (clears 07E8/07EB) |
+| 4000:36b1 | turn_log_init | SRAM16[RAM 07EC] = 0xFFFF (empty log at hand setup) |
+| 4000:a652 | shuffle_wall | RAM 0367-03EE = random permutation of 0-135 mapped via ROM 5000:EED8; RAM 03EF = FF |
+| 4000:30f1 | hand_setup | RAM opponents/seats/scores/randoms; calls clear + snapshot |
+| 4000:9cc3 | rng_step | RAM 0124 += port 0x92 + port 0x02 low byte; returns it |

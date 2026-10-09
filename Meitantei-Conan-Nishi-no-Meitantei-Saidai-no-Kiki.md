@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -55,7 +55,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x2000-0x2b7b (2,940 bytes) <-> RAM 0x02a9
 - SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
 
-**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at 0x63E0 plus a profile marker 0xFFFE at 0x2AF0, checked at 2000:032b; no writer computes a sum or XOR.
+**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at SRAM 0x63e0 plus the profile header at SRAM 0x2af0 not equal to 0xFFFF (boot check 2000:032a), with suspend validity being the same text at 0x63f0 (2000:6710); a mismatch boots into first-run registration. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
 
@@ -68,6 +68,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Everything is loaded when the game is switched on; if no profile is saved, the game starts with the first-run registration again.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? save map](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Save-map)**
 

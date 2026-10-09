@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mr-driller/opening/f000050.png"><img src="images/mr-driller/opening/f000050.png" width="224" alt="Mr. Driller screenshot"></a> <a href="images/mr-driller/opening/f000230.png"><img src="images/mr-driller/opening/f000230.png" width="224" alt="Mr. Driller screenshot"></a> <a href="images/mr-driller/opening/f000774.png"><img src="images/mr-driller/opening/f000774.png" width="224" alt="Mr. Driller screenshot"></a> <a href="images/mr-driller/opening/f001618.png"><img src="images/mr-driller/opening/f001618.png" width="224" alt="Mr. Driller screenshot"></a> <a href="images/mr-driller/opening/f001978.png"><img src="images/mr-driller/opening/f001978.png" width="224" alt="Mr. Driller screenshot"></a> <a href="images/mr-driller/opening/f005488.png"><img src="images/mr-driller/opening/f005488.png" width="224" alt="Mr. Driller screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 20 pictures: [screenshot gallery](Mr-Driller-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Mr-Driller-Screenshots).
 
 ## Hidden features and debug menus
 

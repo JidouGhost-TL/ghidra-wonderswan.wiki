@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sangokushi-ii-for-wonderswan/opening/f000072.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f000072.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f000826.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f000826.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/title-menus/f001006.png"><img src="images/sangokushi-ii-for-wonderswan/title-menus/f001006.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f002154.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f002154.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f002184.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f002184.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a> <a href="images/sangokushi-ii-for-wonderswan/opening/f002246.png"><img src="images/sangokushi-ii-for-wonderswan/opening/f002246.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Sangokushi-II-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Sangokushi-II-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -39,6 +39,8 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - If a slot's data is damaged the game warns you and asks whether to load it anyway; if you say no, that slot is cleared.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-ii-for-wonderswan/sangokushi-ii-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Sangokushi II for WonderSwan save map](Sangokushi-II-for-WonderSwan-Save-map)**
 

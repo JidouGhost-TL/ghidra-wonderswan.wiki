@@ -23,19 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - cartridge EEPROM 0x0-0x1f (32 bytes) <-> RAM 0x0ad
 
-**Checksum:** A 16-bit sum of the 256 words at 0000-01FF is stored little-endian at 0200; it is checked by code at 4000:cceb, adjusted on each write at 4000:cc65, and fully recomputed at 4000:ccbf. A mismatch at boot erases the whole save, at 4000:ca1e. Verified by recomputing it over real saves made by playing.
+**Checksum:** The bytes at 0x0200 hold a 16-bit checksum: the sum (mod 0x10000) of the 256 little-endian words at 0x0000-0x01FF, kept correct after every write (delta-adjusted at 4000:cc65, or fully recomputed at 4000:ccbf). At power-on the game recomputes it (4000:cceb) and silently erases the whole game area (4000:ca1e) if it does not match.
 
-**What the save holds:** 19 fields are mapped, including stages reached (boy), stages reached (girl), last chosen character, checksum, console settings.
+**What the save holds:** 17 fields are mapped, including stages reached (boy), stages reached (girl), last chosen hero, demo number, (inside boy stage-6 record) also RNG seed, checksum, console memory, not this game's save.
 
 **How to save and load:**
 
 - The game saves automatically; there is no save menu.
-- It records which hero you picked on the title screen (boy or girl), each stage you reach, and your best result per stage.
+- It records which hero you picked (boy or girl), each stage you reach, and your best rank and score per stage.
 - The boy and the girl keep separate progress in the same cartridge.
-- To continue, turn the game on: it skips the opening story and goes to the DATA screen for the last hero you picked.
-- A new game (or the opening story) only plays when the cartridge has no saved data.
+- To continue, turn the game on: with a save it opens the DATA screen for your last hero instead of the opening story.
+- Leaving the title screen idle plays an attract demo (the game remembers which demo is next).
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/flash-koibito-kun/flash-koibito-kun.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Flash Koibito-kun save map](Flash-Koibito-kun-Save-map)**
 

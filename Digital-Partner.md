@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/digital-partner/opening/f000934.png"><img src="images/digital-partner/opening/f000934.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/opening/f002590.png"><img src="images/digital-partner/opening/f002590.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/opening/f005724.png"><img src="images/digital-partner/opening/f005724.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/title-menus/f000182.png"><img src="images/digital-partner/title-menus/f000182.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/title-menus/f000364.png"><img src="images/digital-partner/title-menus/f000364.png" width="224" alt="Digital Partner screenshot"></a> <a href="images/digital-partner/title-menus/f000454.png"><img src="images/digital-partner/title-menus/f000454.png" width="224" alt="Digital Partner screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Digital-Partner-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Digital-Partner-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -190,6 +190,12 @@ The TIME row of the developer menu changes the game's stored time value right on
 <tr><td valign="top"><a href="images/digital-partner/debug/screen-37595d8372.png"><img src="images/digital-partner/debug/screen-37595d8372.png" width="224" alt="TIME: the clock value on the hub, edited with X2."></a><br><sub>TIME: the clock value on the hub, edited with X2.</sub></td><td valign="top"><a href="images/digital-partner/debug/dp-time.png"><img src="images/digital-partner/debug/dp-time.png" width="224" alt="TIME changed with X2 to 00002 right on the menu"></a><br><sub>TIME changed with X2 to 00002 right on the menu</sub></td></tr>
 </table>
 
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Test mode** (left in the code; no way in without a patch)
+
 ## Save data
 
 
@@ -197,19 +203,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x6010-0x6155 (326 bytes) <-> RAM 0x0100
 
-**Checksum:** It is a 16-bit sum of SRAM bytes 0x6000-0x6155 (0x156 bytes, including the magic), stored little-endian at 0x6156, written at 4000:0348 and checked at 4000:02fe-0315. Verified by recomputing it over real saves made by playing.
+**Checksum:** The save block is protected by a 16-bit byte-sum: the writer (4000:0348-035F) sums SRAM bytes 0x6000-0x6155 (344 bytes, magic included) and stores the total little-endian at 0x6156; the loader (4000:0308-0315) recomputes it after checking the "-DIGITALPARTNER-" magic. On a magic or checksum mismatch the continue option starts a new game instead (4000:185E sets mode 8). The character queues (0x0010) and album flags (0x7800) are not checksummed.
 
-**What the save holds:** 56 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
+**What the save holds:** 58 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
 
 **How to save and load:**
 
 - The game saves by itself; there is no save menu.
-- It saves at fixed points while you play (for example when you enter a room and when the day ends) and when the in-game clock runs out at the end of the day.
+- It saves at fixed points while you play (for example when you enter or leave a room and when the day ends).
 - To load, choose つづきから (Continue) on the title screen; the game resumes where it last saved.
 - If the day had ended, continuing starts a new day with the clock back at 8:00.
-- Some unlock flags are kept in a separate area and survive starting a new game.
+- Album unlock flags are kept in a separate area and survive starting a new game.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-partner/digital-partner.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digital Partner save map](Digital-Partner-Save-map)**
 

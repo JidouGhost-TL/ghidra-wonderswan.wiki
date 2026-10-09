@@ -23,9 +23,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - cartridge EEPROM 0x0-0x71 (114 bytes) <-> RAM 0x054e
 
-**Checksum:** A 16-bit XOR of the 57 data words (bytes 0x00-0x71) is also XORed with the 8 words of the ROM key "Vanguard" (UTF-16LE text at 5000:0d62, net value 0x003c) and stored at word 0x3a (byte 0x74); word 0x39 is skipped. Code at 4000:7b0c writes it and 4000:7ad7 checks it. Verified by recomputing it over real saves made by playing.
+**Checksum:** Checksum = XOR (16-bit, little-endian words) of the 57 data words (save bytes 0x00-0x71) and the 8 key words at ROM 5000:0d62, the UTF-16LE text "Vanguard" (net key contribution 0x003c); the result is stored at save bytes 0x74-0x75 (word 0x3a; word 0x39 is skipped by both writer and reader). Computed by 4000:7b0c on save, verified by 4000:7ad7 on load (returns 0 when valid); a mismatch makes the loader 4000:72cb silently install default options and ROM default rankings. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 54 fields are mapped, including ghost piece, next piece, option cursor, marathon score, marathon time, marathon lines, 40lines score, 40lines time, 3min score, 3min lines, checksum.
+**What the save holds:** 54 fields are mapped, including ghost piece, hold, next piece, option cursor, bgm, se, marathon score, marathon time, marathon lines, 40lines score, 40lines time, 3min score, 3min lines, checksum.
 
 **How to save and load:**
 
@@ -35,6 +35,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Everything is loaded automatically when the game is switched on. If the saved data is damaged, the game quietly goes back to the default options and rankings.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tetris/tetris.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tetris/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tetris/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Tetris save map](Tetris-Save-map)**
 

@@ -58,9 +58,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - built-in EEPROM 0xe-0x14 (7 bytes) <-> RAM 0x0e9e
 - built-in EEPROM 0x15-0x16 (2 bytes) <-> RAM 0x0ea5
 
-**Checksum:** None. An entry counts as valid when key 000A is found and byte 0x17 is the AA marker; the password shown on screen has its own 6-bit sum digit (the sum of the other 9 digits modulo 64), which is not itself stored in the save.
+**Checksum:** None. No checksum is stored in save memory: an entry counts as a valid save when the game finds its key (0x000A) in the shared table and the entry's last byte is the 0xAA marker (loader f000:9f4d, marker test f000:9f58; anything else boots as if no save exists and the password screen opens empty). The shown 10-character password carries its own check digit instead (10th character = sum of the first 9 digits mod 64, verified by f000:a80e along with a longest-run-of-4 and key>=8 test), but that digit is recomputed for display, never stored.
 
-**What the save holds:** 15 fields are mapped, including shared-table ages, table header spare byte, game key, progress record, password key, stage, catch record, current stage, items, valid marker, other shared-table entries.
+**What the save holds:** 16 fields are mapped, including shared-table ages, table header spare byte, game key, progress record, password key, stage, catch record, current stage, items, valid marker, other shared-table entries.
 
 **How to save and load:**
 
@@ -68,8 +68,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To save: open the menu, choose ゲーム終了, then セーブ, and answer はい to "WONDERSWANほんたいにパスワードをセーブします". The game shows the password and says it was saved.
 - To load: on the title screen choose つづきからスタート; the password screen opens already filled in with the saved password. Choose OK.
 - Only one password is kept; saving again replaces it. The password can also be written down and typed in by hand.
+- Opening the save menu draws a fresh password (same progress, new scrambling); saving twice without leaving the menu stores identical bytes.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/umizuri-ni-ikou/umizuri-ni-ikou.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/umizuri-ni-ikou/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/umizuri-ni-ikou/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Umizuri ni Ikou! save map](Umizuri-ni-Ikou-Save-map)**
 

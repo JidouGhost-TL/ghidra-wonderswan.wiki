@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png"><img src="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot"></a> <a href="images/mikeneko-holmes-ghost-panic/opening/f000324.png"><img src="images/mikeneko-holmes-ghost-panic/opening/f000324.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot"></a> <a href="images/mikeneko-holmes-ghost-panic/opening/f000504.png"><img src="images/mikeneko-holmes-ghost-panic/opening/f000504.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot"></a> <a href="images/mikeneko-holmes-ghost-panic/opening/f001910.png"><img src="images/mikeneko-holmes-ghost-panic/opening/f001910.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot"></a> <a href="images/mikeneko-holmes-ghost-panic/opening/f002192.png"><img src="images/mikeneko-holmes-ghost-panic/opening/f002192.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot"></a> <a href="images/mikeneko-holmes-ghost-panic/opening/f002334.png"><img src="images/mikeneko-holmes-ghost-panic/opening/f002334.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Mikeneko-Holmes-Ghost-Panic-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Mikeneko-Holmes-Ghost-Panic-Screenshots).
 
 ## Hidden features and debug menus
 

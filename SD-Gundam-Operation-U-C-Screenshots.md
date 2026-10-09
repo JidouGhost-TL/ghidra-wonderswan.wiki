@@ -15,9 +15,9 @@ Part of [SD Gundam: Operation U.C.](SD-Gundam-Operation-U-C); all games: [Home](
 <tr><td><a href="images/sd-gundam-operation-u-c/title-menus/f000548.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000548.png" width="224" alt="Frame 548 after pressing START, A, A"></a><br><sub>Frame 548 after pressing START, A, A</sub></td><td><a href="images/sd-gundam-operation-u-c/title-menus/f001016.png"><img src="images/sd-gundam-operation-u-c/title-menus/f001016.png" width="224" alt="Frame 1,016 after pressing START, A, A, B, B, X3, A"></a><br><sub>Frame 1,016 after pressing START, A, A, B, B, X3, A</sub></td><td><a href="images/sd-gundam-operation-u-c/title-menus/f001484.png"><img src="images/sd-gundam-operation-u-c/title-menus/f001484.png" width="224" alt="Frame 1,484 after pressing START, A, A, B, B, X3, A, B, X3, A, START"></a><br><sub>Frame 1,484 after pressing START, A, A, B, B, X3, A, B, X3, A, START</sub></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

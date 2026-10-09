@@ -24,11 +24,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x4-0x4 (1 bytes) <-> RAM 0x012d
 
-**Checksum:** A 16-bit sum of bytes 0x0000-0x5FFD is stored little-endian at 0x5FFE, written by code at 8000:02b3 and checked at boot by 8000:0265. Verified by recomputing it over real saves made by playing.
+**Checksum:** The save is a 16-bit sum of bytes 0x0000-0x5FFD, stored little-endian at 0x5FFE, written by 8000:02B3 after every race/logic/slot save and checked at boot by 8000:0265 (after a magic-word check at 8000:0244); any mismatch wipes 0x0000-0x5FFF and restores the 9 sample races plus sample logic 0 (8000:0275). Verified by recomputing it over real saves made by playing.
 
 Save code (segment:offset): writes `8000:02b3`, `8000:853c`, `8000:6f79`, `8000:ae05`, `8000:8c41`, `8000:8c74`; reads `8000:0231`, `8000:0184`, `8000:850b`, `8000:6f99`, `8000:87c1`.
 
-**What the save holds:** 34 fields are mapped, including magic, active logic slot, logic1 name, logic1 used, logic1 rules, race number, race day, race month, distance, venue, runners, checksum, work area, not used.
+**What the save holds:** 36 fields are mapped, including magic, active logic slot, logic name[s], logic used[s], logic rules[s], race number, race day, race month, race distance, race venue, race runners, race first, race second, horse name and more.
 
 **How to save and load:**
 
@@ -36,8 +36,11 @@ Save code (segment:offset): writes `8000:02b3`, `8000:853c`, `8000:6f79`, `8000:
 - At the very first start (or if the saved data is damaged) it shows a welcome message and fills the memory with 9 sample races and the sample logic "SAMPLE-1".
 - Up to 14 race cards and 3 prediction-logic slots are kept; the logic menu chooses which slot is active, and that choice is saved too.
 - Loading is automatic: switch the system on and the stored race list appears.
+- Note: the race-list copy and delete commands do not update the save checksum, so powering off right after using them can reset the save to the samples.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/keiba-yosou-shien-soft-yosou-shinkaron/keiba-yosou-shien-soft-yosou-shinkaron.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Keiba Yosou Shien Soft: Yosou Shinkaron save map](Keiba-Yosou-Shien-Soft-Yosou-Shinkaron-Save-map)**
 

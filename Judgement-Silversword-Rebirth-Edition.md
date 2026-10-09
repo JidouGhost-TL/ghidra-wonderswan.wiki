@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/judgement-silversword-rebirth-edition/title-menus/f000202.png"><img src="images/judgement-silversword-rebirth-edition/title-menus/f000202.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot"></a> <a href="images/judgement-silversword-rebirth-edition/title-menus/f000044.png"><img src="images/judgement-silversword-rebirth-edition/title-menus/f000044.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 3 pictures: [screenshot gallery](Judgement-Silversword-Rebirth-Edition-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Judgement-Silversword-Rebirth-Edition-Screenshots).
 
 ## Hidden features and debug menus
 

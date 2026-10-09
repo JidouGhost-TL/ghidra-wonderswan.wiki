@@ -19,19 +19,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** Each block ends in a check byte equal to the sum of the block's data bytes plus 0x32, masked to 8 bits, computed by the routine at f000:9a70. There are 23 such blocks: the 4-byte setting block at 0x100, the 0x1E-byte adventure block at 0x180, and 21 character records of 0x22 bytes starting at 0x200. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the 23 save blocks carries its own check byte right after its data: the low 8 bits of (sum of the data bytes + 0x32), computed by f000:9a70 (options block: 3 bytes at 0x100, check at 0x103; adventure block: 29 bytes at 0x180, check at 0x19d; each of the 21 character records: 0x21 bytes, check in the last record byte). At boot, f000:9b60 (called from reset f000:00c9) rechecks every block and silently re-initialises any bad one to defaults, so a blank or corrupted SRAM is simply reformatted with no error message.
 
-**What the save holds:** 25 fields are mapped, including header check byte, current adventure character, characters available, adventure check byte, character record: next map area, character record: level, character record: check byte, not used by the game.
+**What the save holds:** 25 fields are mapped, including header check byte, current adventure character, characters available, adventure check byte, character record: stage, character record: stars, character record: next map area, character record: level, character record: check byte, not used by the game.
 
 **How to save and load:**
 
 - The game saves by itself; there is no save menu.
-- In Adventure, choosing a character saves at once. After that, progress (level, cards, deck and combo choices, stage) is saved when a stage is finished, when the stage counter runs out, and at the ending.
-- Healing at a shrine, winning a single battle on the map and changing the deck or combos are not saved until one of those moments.
-- Each of the 21 characters has its own saved record. To continue, pick アドベンチャー on the main menu and choose a character from the CHARACTER SELECT grid.
-- データ初期化 on the main menu erases the saved data.
+- In Adventure, choosing a character saves at once. After that, progress (level, cards, deck and combo choices, stage, stars) is saved when a stage is finished, when the stage counter runs out, and at the ending.
+- Healing at a shrine, winning a single battle, and changing the deck or combos are not saved until one of those moments.
+- Each of the 21 characters has its own saved record. To continue, pick Adventure on the main menu and choose a character from the CHARACTER SELECT grid.
+- The erase-data option on the main menu wipes the whole save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tekken-card-challenge/tekken-card-challenge.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Tekken Card Challenge save map](Tekken-Card-Challenge-Save-map)**
 

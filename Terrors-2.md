@@ -19,20 +19,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** Each 16-byte group has a word at +0x0E equal to the 16-bit sum of the 7 preceding words, present in both copies; written at 4000:8f18 and checked at 4000:8fec. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 16-byte group of the save carries a 16-bit checksum: the last word of the group is the sum of the preceding 7 words (mod 0x10000), computed by the writer 4000:8f18 for both copies and verified word-by-word by the loader 4000:8fec. On a bad group in bytes 0x000-0x14F of the first copy the loader restarts from the backup copy at 0x180, but a bad group in bytes 0x150-0x17F of the first copy (loader bound 0x18A8) or any bad group in the backup fails the load; then the magic words A1F1/5F12 at 0x000 must match, otherwise the game starts with a blank image (defaults: text speed normal, one-hand off) and the title menu shows no continue option.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8f18`; reads `4000:8fec`.
 
-**What the save holds:** 37 fields are mapped, including magic, bookmark present, chapter, scene, text speed, one hand mode, check group, background picture, story vars 0, story vars 7, scene history, check words in lists, history length, backup copy and more.
+**What the save holds:** 38 fields are mapped, including magic, bookmark present, chapter, scene, text speed, one hand mode, check group, background picture, story vars 0, story vars 7, text delay base, scene history, history tail, history length and more.
 
 **How to save and load:**
 
 - The game keeps one bookmark on the cartridge.
-- To save: while reading, press START to open the menu and choose しおりをはさむ (insert bookmark). The text speed and one-hand settings are saved with it.
+- To save: while reading, press START to open the menu and choose しおりをはさむ (insert bookmark). The text speed and one-hand settings are saved with it. After saving, the game asks you to turn the power off.
 - To load: at the title screen choose つづきから読む (continue reading); it only appears once a bookmark exists, and the cursor starts on it.
-- Starting a new story does not erase the bookmark until you make a new one.
+- Starting a new story does not erase the cartridge bookmark until you make a new one.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors-2/terrors-2.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors-2/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors-2/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Terrors 2 save map](Terrors-2-Save-map)**
 

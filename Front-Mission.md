@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/front-mission/opening/f000032.png"><img src="images/front-mission/opening/f000032.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f000954.png"><img src="images/front-mission/opening/f000954.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f001906.png"><img src="images/front-mission/opening/f001906.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002404.png"><img src="images/front-mission/opening/f002404.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002606.png"><img src="images/front-mission/opening/f002606.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f003146.png"><img src="images/front-mission/opening/f003146.png" width="224" alt="Front Mission screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Front-Mission-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Front-Mission-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -98,18 +98,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x4cea-0x58a9 (3,008 bytes) <-> RAM 0x0a00
 
-**Checksum:** A 16-bit sum of 0x39f little-endian words over record+2 through record+0x73f is stored at record+0, written by code at f000:ad61 and checked at f000:acc9 and f000:b069. Verified by recomputing it over real saves made by playing. The suspend-only battle block at 0x4cea-0x58f1 and the header at 0x7d32 have no checksum.
+**Checksum:** Each 0x740-byte record starts with a 16-bit checksum - the sum of the 0x39f little-endian words covering record bytes +2..+0x73f, modulo 0x10000, stored at record+0 - written by the save routine (f000:acfe inline loop at ad61), checked for every used slot at power-on (f000:ab30 via f000:acc9) and again before loading (f000:b03d), with a mismatch marking the slot empty. The suspend battle block 0x4cea-0x58f1 and the header 0x7d32-0x7e8d are not checksummed. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 34 fields are mapped, including work memory, suspend: battle units, suspend: turn number, suspend: extra table copy, LOAD GAME slots 1-, record checksum, money, hero name, mission number, mech records, mech names, pilot records, parts inventory (variable length), format signature and more.
+**What the save holds:** 40 fields are mapped, including work memory, occupancy scratch, suspend: battle units, suspend: unit present, suspend: unit map column/row, suspend: unit link byte, suspend: turn number, suspend: map dimensions, suspend: extra table copy, record checksum, money, hero name, mission number, mech records and more.
 
 **How to save and load:**
 
-- Front Mission (WonderSwan Color) keeps its saves in the cartridge's battery-backed memory.
-- During a battle, press START on the map to open the SYSTEM menu, choose "Interruption" and answer "Yes": the battle is suspended and the game returns to the title screen.
-- At the next start, GAME MENU shows CONTINUE (already selected); choose it to resume the battle at the player phase. A suspended battle can be continued once; continuing it uses it up.
-- The game also has four normal save slots (written outside battles); load them with LOAD GAME from the same menu.
+- Front Mission (WonderSwan Color) saves to the cartridge's battery-backed memory.
+- During a battle, press START on the map to open the SYSTEM menu, choose Interruption and answer Yes: the battle is suspended and the game returns to the title.
+- Next time, GAME MENU shows CONTINUE (preselected); choosing it resumes the battle at the player phase. A suspend works once: resuming it uses it up.
+- Outside battle the game also offers four normal save slots, loaded with LOAD GAME from the same menu.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/front-mission/front-mission.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Front Mission save map](Front-Mission-Save-map)**
 

@@ -23,3 +23,9 @@ Part of [Kidou Senshi Gundam Vol. 2: Jaburo](Kidou-Senshi-Gundam-Vol-2-Jaburo); 
 <tr><td><a href="images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f001518.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f001518.png" width="224" alt="Frame 1,518 after pressing A, START, START, A, START, A, B"></a><br><sub>Frame 1,518 after pressing A, START, START, A, START, A, B</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/kidou-senshi-gundam-vol-2-jaburo/debug/r5c-consumer-watch-16-snap3000.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/debug/r5c-consumer-watch-16-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sd-gundam-emotional-jam/opening/f000182.png"><img src="images/sd-gundam-emotional-jam/opening/f000182.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a> <a href="images/sd-gundam-emotional-jam/title-menus/f000674.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000674.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a> <a href="images/sd-gundam-emotional-jam/title-menus/f000752.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000752.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](SD-Gundam-Emotional-Jam-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](SD-Gundam-Emotional-Jam-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -146,18 +146,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x7c00-0x7cff (256 bytes) <-> RAM 0x0300
 - SRAM 0x7d00-0x7d00 (1 bytes) <-> RAM 0x06c6
 
-**Checksum:** None. A save is treated as valid only when the 10-byte marker "コンティニュー・OK" at 0x5E60 is present, written last and checked at e000:caed. A 20-byte format signature at 0x7FEC is checked at power-on, and a mismatch wipes all 32 KB; no byte in the save range acts as a sum.
+**Checksum:** None. Validity is a 10-byte magic 'ｺﾝﾃｨﾆｭｰ･OK' at SRAM 0x5E60, written last by the save routine (e000:cb17) and compared against ROM e000:cba1 by the checker (e000:caed), with a mismatch or blank memory making the title Continue option do nothing; a separate 20-byte format signature at 0x7FEC is checked at reset (e000:c920), and on mismatch the whole 32 KB is wiped and reformatted (e000:c960). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 47 fields are mapped, including live battle state, resume magic, resume screen, scenario number, war funds, turns left, battle state, unlock flags, format signature, not used.
+**What the save holds:** 51 fields are mapped, including live battle state, resume magic, resume screen, scenario number, funds side, income structures, income record7 trunc, turns left, battle state, unlock flags, format signature, not used.
 
 **How to save and load:**
 
 - This game saves to the cartridge's battery-backed memory, one save only.
 - To save during a battle: on your turn press START to open the map menu, choose セーブ (the last item), then はい. The current battle, turn count and funds are kept.
-- To load: on the title screen move right to コンティニュー and press A; the game returns to the saved battle. With no save, コンティニュー does nothing.
+- To load: on the title screen move to コンティニュー and press A; the game returns to the saved battle. With no save, コンティニュー does nothing.
 - Saving again overwrites the previous save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-emotional-jam/sd-gundam-emotional-jam.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [SD Gundam: Emotional Jam save map](SD-Gundam-Emotional-Jam-Save-map)**
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000068.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000068.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000368.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000368.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000736.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000736.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001304.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001304.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001420.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001420.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001896.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001896.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 80 pictures: [screenshot gallery](Hunter-x-Hunter-Michibikareshi-Mono-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 89 pictures: [screenshot gallery](Hunter-x-Hunter-Michibikareshi-Mono-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -223,11 +223,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x27c-0x3b9 (318 bytes) <-> RAM 0x0512
 - cartridge EEPROM 0x3ba-0x4f7 (318 bytes) <-> RAM 0x0512
 
-**Checksum:** None. A slot counts as valid when byte 0 equals slot+1 and the word at +0x13C is 0x55AA, checked at 4000:8bde; byte 1 holds game progress data, not a check value.
+**Checksum:** None. A file counts as present when its first byte equals the slot number + 1 and the word at slot offset +0x13C equals 0x55AA; anything else (including a failed write, which the game rewrites as marker 0 / magic 0) is treated as no file and the load list shows NO FILE for it; the check lives at 4000:8bde (read via 4000:1bc6/21ef into RAM 08D0, two comparisons, result in RAM 0825) with no summation or checksum anywhere. Verified by recomputing it over real saves made by playing.
 
 Save code (segment:offset): writes `4000:8c39`; reads `4000:8bde`.
 
-**What the save holds:** 44 fields are mapped, including slot AUTO SAVE, slot FILE I, slot FILE II, slot FILE III, slot marker, game state at save time, month, day, hour, minute, time points left, location, event script position, magic and more.
+**What the save holds:** 44 fields are mapped, including slot AUTO SAVE, slot FILE I, slot FILE II, slot FILE III, slot marker, game state at save time, month, day, hour, minute, time points left, location, event script segment, event script position and more.
 
 **How to save and load:**
 
@@ -237,6 +237,8 @@ Save code (segment:offset): writes `4000:8c39`; reads `4000:8bde`.
 - To load: on the title screen choose つづきから (Continue; the cursor starts there when a file exists), pick a file with up/down, press A and confirm ロードしますか? with A.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-michibikareshi-mono/hunter-x-hunter-michibikareshi-mono.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Hunter × Hunter: Michibikareshi Mono save map](Hunter-x-Hunter-Michibikareshi-Mono-Save-map)**
 

@@ -27,19 +27,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0xc00-0xdff (512 bytes) <-> RAM 0x0200
 - SRAM 0x1000-0x11ff (512 bytes) <-> RAM 0x0200
 
-**Checksum:** None. The save routine at 4000:14cc and the load routine at 4000:1493 are plain 0x100-word copies; the only integrity check is an 8-byte signature at SRAM 0x1400 (17 0B 0D 1D 19 1D 03 01), compared with the ROM copy at 4000:1364 at power-on, and SRAM 0000-17FF is wiped if it does not match.
+**Checksum:** None. The save has no checksum: the writer (4000:14CC) and loader (4000:1493) are plain 0x100-word copies between RAM 0200-03FF and the slot, and a census of all 14 cartridge-memory access sites in the code shows no summing routine anywhere. The only protection is the 8-byte format mark at SRAM 0x1400 (compared against ROM 4000:1364 by 4000:1337 at power-on); on any mismatch 4000:1370 clears SRAM 0x0000-0x17FF, rewrites the mark, and sets all 5 slot headers (0x1410/0x1420/0x1430/0x1440/0x1450) to 0x63 empty.
 
-**What the save holds:** 62 fields are mapped, including slot, fighter, gerwalk, battroid, schedule, day, month, popularity, hp max, hp, week, mission count x, week start day, week start month and more.
+**What the save holds:** 73 fields are mapped, including slot, fighter, gerwalk, battroid, schedule, day, month, popularity, hp max, hp, week, mission count x, week start day, week start month and more.
 
 **How to save and load:**
 
 - The game saves to the cartridge's battery memory, which has 5 save slots.
 - At the end of each in-game week the story stops at a save screen: press A to save (B skips), pick a slot 1-5 with up/down, press A and answer YES.
-- Each slot is listed by the week it was saved in, for example "August 16~ August 22".
+- Each slot is listed by the week it was saved in, for example August 16 to August 22.
 - To load, choose CONTINUE on the title menu (it only appears once a slot is used), pick the slot, press A and answer YES.
 - There is no checksum: if the cartridge memory loses its format mark, the game clears all 5 slots at power-on.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/macross-true-love-song/macross-true-love-song.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Macross: True Love Song save map](Macross-True-Love-Song-Save-map)**
 

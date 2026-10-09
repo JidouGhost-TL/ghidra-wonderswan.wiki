@@ -42,18 +42,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x177a-0x1b9d (1,060 bytes) <-> RAM 0x3980
 - SRAM 0x1b9f-0x21f6 (1,624 bytes) <-> RAM 0x06a0
 
-**Checksum:** Each copy stores a 16-bit little-endian sum of its 0x424 and 0x658 data bytes (the 'B', 'E' and 'C' markers are not included) at copy+0xA7F, written by code at d000:90c9 and checked at d000:916b. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save copy carries a 16-bit checksum: the plain sum of its 0xA7C data bytes (the three B/E/C markers excluded), stored little-endian right after the C marker. At boot the title event handler runs the check command (d000:9136), which recomputes the sum over copy 0 and compares the markers; on mismatch it branches to the no-save path, so the title cursor starts on New Game instead of Continue. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 71 fields are mapped, including work memory low, copy0 marker B, script result, script pc, script stack, script stack index, copy0 marker E, team count, money, char rec 0a, char rec 0c, char rec, char rec 1a, item count and more.
+**What the save holds:** 77 fields are mapped, including work memory low, copy0 marker B, script result, script pc, script stack, stack index, copy0 marker E, team count, money, char rec 0a, char rec 0c, char rec, char rec 1a, item count and more.
 
 **How to save and load:**
 
-- Saving is done from the field menu: press B to open the menu, pick the save command and confirm with A; the game reports that the adventure record was written.
-- Each save writes the same game twice on the cartridge (a main copy and a spare copy), so the game appears to keep one saved game; saving again replaces it.
-- To load, choose つづきから (Continue) on the title screen; the cursor starts there when a save exists.
+- Press B on the field to open the menu book, move to SAVE and press A, then press A again on the confirmation screen; the game writes the travel record into the travel book.
+- Each save stores the same game twice on the cartridge (a main copy and a spare copy); there is a single save game, and saving again replaces it.
+- To load, choose Continue (つづきから) on the title screen; when a valid save exists the cursor starts there, otherwise it starts on New Game (はじめから).
 - Do not switch off the power while the save message is on screen.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-eiyuuden-kishi-densetsu/sd-gundam-eiyuuden-kishi-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [SD Gundam Eiyuuden: Kishi Densetsu save map](SD-Gundam-Eiyuuden-Kishi-Densetsu-Save-map)**
 

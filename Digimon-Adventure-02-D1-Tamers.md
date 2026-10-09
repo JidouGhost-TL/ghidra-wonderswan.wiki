@@ -36,6 +36,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-d1-tamers/digimon-adventure-02-d1-tamers.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
 **Detailed map of the saved fields traced so far: [Digimon Adventure 02: D1 Tamers save map](Digimon-Adventure-02-D1-Tamers-Save-map)**
 
 ## Online features

@@ -23,18 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x32-0x37 (6 bytes) <-> RAM 0x0a91
 
-**Checksum:** Each block stores the bitwise NOT of the 16-bit sum of the bytes after the check word: the header at 0x20 covers 0x22-0x95, and the slots at 0x96, 0x5A4 and 0xAB2 each cover the next 0x50C bytes; an empty slot stores check+1 instead, written at 4000:030c/033a and checked at 4000:02a4/02ce. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each protected block starts with a check word holding the bitwise NOT of the 16-bit sum of every byte after it: the header word at 0x20 covers 0x22-0x95, and each slot word (0x96, 0x5A4, 0xAB2) covers the 0x50C bytes after it (writers 4000:030c/033a, verifiers 4000:02a4/02ce). An empty slot stores the correct value plus one (0x0000 for a zeroed body), so it always fails verification; a bad magic wipes and reformats the whole save at boot, a bad header check reformats too, and a bad slot check sends the continue menu back instead of loading.
 
-**What the save holds:** 46 fields are mapped, including magic, header check, slot0 check, slot0 game mode, slot1 check, slot1 game mode, slot, record id, record game, record flags, console settings.
+**What the save holds:** 125 fields are mapped, including magic, header check, header flags, header unlocks, slot0 check, slot0 game mode, slot0 sub state, slot0 script answer, slot0 turn count, slot0 acting rec, slot0 setting copy, slot0 char, slot0 charR turn order, slot0 charR pos x and more.
 
 **How to save and load:**
 
 - The game saves to the battery memory in the cartridge (a small record of progress flags is also stored in the console).
-- Story mode keeps two saves: a copy made automatically when an island begins, and an in-progress save that is updated at turn changes and when you save from the in-game menu (answer "yes" to save).
-- To load: on the main menu choose つづきから (Continue), answer YES to continue Story mode.
+- Story mode keeps two automatic saves: a copy made when an island begins, and an in-progress save updated during turns.
+- You can also suspend-save at any time in gameplay: press START, choose "yes" when it asks to save, then turn the power off.
+- To load: on the main menu choose Continue (つづきから), answer YES to continue Story mode.
 - The game then asks whether to restart from the beginning of the saved island: YES loads the island-start copy, NO resumes the in-progress save.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [One Piece: Treasure Wars save map](One-Piece-Treasure-Wars-Save-map)**
 

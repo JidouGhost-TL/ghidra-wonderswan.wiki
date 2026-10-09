@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/tenori-on/opening/f000166.png"><img src="images/tenori-on/opening/f000166.png" width="224" alt="Tenori-on screenshot"></a> <a href="images/tenori-on/title-menus/f000318.png"><img src="images/tenori-on/title-menus/f000318.png" width="224" alt="Tenori-on screenshot"></a> <a href="images/tenori-on/title-menus/f002066.png"><img src="images/tenori-on/title-menus/f002066.png" width="224" alt="Tenori-on screenshot"></a> <a href="images/tenori-on/title-menus/f002222.png"><img src="images/tenori-on/title-menus/f002222.png" width="224" alt="Tenori-on screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Tenori-on-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Tenori-on-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -26,7 +26,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 ## Save data
 
 
-**Checksum:** None. Every byte of each 0x110 slot is accounted for (256 grid bytes, an octave byte, and 15 zero bytes); the loader at 8000:4139/8000:4820 does no sum or compare, and validity depends only on the file-system directory lookup.
+**Checksum:** None. The save file has no checksum, magic, or version field: the writer (8000:4697) stores the grid and octave bytes as-is, and both the boot loader (8000:4139) and LOAD (8000:4820) copy them blindly without checking anything, so a corrupt byte would simply load as whatever value it holds. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 17 fields are mapped, including pattern file, note grid, octave, program memory, dir name, dir info, dir length, -.
 
@@ -35,9 +35,12 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - Press START to open the menu. LEFT/RIGHT picks FILE NO. 01-50; the right-hand box shows what that file holds.
 - Move the arrow to SAVE and press A: the pattern of the layer you are editing (its notes and its octave setting) is stored in that file right away.
 - To load, open the menu, pick the FILE NO., move to LOAD and press A: the file's pattern replaces the current layer.
-- Files stay on the cartridge when the power is off. There is no separate save for the other layers or the tempo.
+- CLEAR wipes the current layer; EXIT closes the menu. Pressing B right after LOAD, CLEAR or SAVE undoes it.
+- Files stay on the cartridge when the power is off. The other layers, the tempo and the cursor are never saved.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (262,144 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tenori-on/tenori-on.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Tenori-on save map](Tenori-on-Save-map)**
 

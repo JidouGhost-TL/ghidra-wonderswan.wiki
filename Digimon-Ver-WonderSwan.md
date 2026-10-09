@@ -19,7 +19,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** A table-based CRC-16 at d000:051e, equal to CRC-16/KERMIT (polynomial 0x8408 reflected, initial value 0) with its two bytes swapped, is computed over copy+1 to copy+0x35e (the length field, data, and end mark) and stored high byte first, using ROM tables at file offsets 0x1d055e and 0x1d065e. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each of the two save copies ends with a 2-byte check value: a table CRC over the length field, the 859 data bytes and the end mark (copy+1 through copy+0x35e, 862 bytes), starting from 0, which equals CRC-16/KERMIT with its two bytes swapped, stored high byte first (code d000:051e/054a; tables in ROM at file offsets 0x1d055e and 0x1d065e). The checker (d000:6cb4) returns 0 when it matches, 1/2/3 for a bad start mark, end mark or check value. On mismatch the loader (d000:6c45) tries the backup copy, and if both fail the game starts over instead of loading.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:6b61`; reads `d000:6c45`.
 
@@ -27,12 +27,15 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 
 **How to save and load:**
 
-- Save: on the main map open SYSTEM and choose SAVE & EXIT; the game saves and returns to the title screen.
+- On the main map move the cursor to SYSTEM and press A, choose SAVE & EXIT and confirm; the game saves and returns to the title screen.
 - The game also saves by itself from time to time while you play, and keeps a second backup copy that it updates once per in-game hour.
-- Load: switch the console on and press A at the title; a saved game skips the intro and goes straight back to the main map with the clock where it was.
-- If the main copy is damaged the game loads the backup copy instead.
+- To load, switch the console on and press A at the title screen; a saved game skips the intro and returns to the main map with the clock where it was.
+- If the main copy is damaged the game loads the backup copy instead; if both are damaged it starts a new game.
+- At the title screen there is also an option to erase the save data (it asks for confirmation first).
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-ver-wonderswan/digimon-ver-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digimon Ver. WonderSwan save map](Digimon-Ver-WonderSwan-Save-map)**
 

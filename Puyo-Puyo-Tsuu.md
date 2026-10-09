@@ -6,7 +6,7 @@
 
 **Puyo Puyo Tsuu** (Japanese: ぷよぷよ通) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Compile and published by Bandai. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`).
 
-**What's documented here:** input test, hidden option menu, sound test that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** input test, hidden option menu, sound test that you can open with a patch from this page; test mode that work on the unmodified game; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -14,15 +14,23 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/puyo-puyo-tsuu/opening/f000046.png"><img src="images/puyo-puyo-tsuu/opening/f000046.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000092.png"><img src="images/puyo-puyo-tsuu/opening/f000092.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/title-menus/f000292.png"><img src="images/puyo-puyo-tsuu/title-menus/f000292.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000472.png"><img src="images/puyo-puyo-tsuu/opening/f000472.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000638.png"><img src="images/puyo-puyo-tsuu/opening/f000638.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000818.png"><img src="images/puyo-puyo-tsuu/opening/f000818.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Puyo-Puyo-Tsuu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Puyo-Puyo-Tsuu-Screenshots).
 
 ## Hidden features and debug menus
 
-These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `5a41a7ba`, SHA-256 `fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `5a41a7ba`, SHA-256 `fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
 <table>
 <tr><td><a href="#input-test"><img src="images/puyo-puyo-tsuu/debug/puyo-input-right.png" width="224" alt="Input test"><br><sub>Input test</sub></a></td><td><a href="#hidden-option-menu"><img src="images/puyo-puyo-tsuu/debug/screen-378fa95506.png" width="224" alt="Hidden option menu"><br><sub>Hidden option menu</sub></a></td><td><a href="#sound-test"><img src="images/puyo-puyo-tsuu/debug/puyo-sound-test.png" width="224" alt="Sound test"><br><sub>Sound test</sub></a></td></tr>
 </table>
+
+### Test mode
+
+**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
+
+**How to get there:** route not recorded yet.
+
+**How to leave:** not recorded; switching the console off always works.
 
 ### Input test
 

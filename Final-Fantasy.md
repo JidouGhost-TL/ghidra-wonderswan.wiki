@@ -23,18 +23,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x1830-0x1baf (896 bytes) <-> RAM 0x3800
 
-**Checksum:** Each slot has a 16-bit sum of its 0x300 bytes (little-endian words, including the "F1" marker), stored at 0x1BB2+2n; the suspend record has its own sum at 0x1BC2 (0 when the record is empty), and the header sum at 0x1BB0 is only written when the save area is formatted, with nothing ever calling code to check it. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 0x300-byte slot (including its F1 mark) is protected by a 16-bit sum of its 0x180 little-endian words, stored at 0x1bb2 + 2n per slot (code f000:1211 sums, f000:132c checks); a slot whose sum mismatches is treated as corrupt (f000:1529 returns code 2). The suspend record has the same word-sum at 0x1bc2, and the header word at 0x1bb0 is only written when formatting - nothing ever checks it.
 
-**What the save holds:** 53 fields are mapped, including signature, cart id, slots, slot magic, key items, inventory, gil, time hours, time minutes, time seconds, time frames, characters, char hp, char4 last byte and more.
+**What the save holds:** 57 fields are mapped, including signature, cart id, slots, slot magic, map id, map pos b, chest flags, event flags, key items, inventory, gil, steps, time hours, time minutes and more.
 
 **How to save and load:**
 
-- Save at an inn: talk to the innkeeper, answer yes to "ここにとまるとセーブします。いいかしら？", pay the fee, then pick one of 8 save slots.
-- Each slot shows the party (names, level, HP), the place, gil, play time and a counter marked ポ.
+- Save at an inn: talk to the innkeeper, accept the offer to rest (this saves the game), pay the fee, then pick one of 8 save slots.
+- Each slot shows the party (names, level, HP), the place, gil, play time and a step counter marked ポ.
 - There is no automatic save of your game progress.
 - To load: at the title choose ロードゲーム (it appears only when a save exists) and pick a slot; empty slots show EMPTY.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy/final-fantasy.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Final Fantasy save map](Final-Fantasy-Save-map)**
 

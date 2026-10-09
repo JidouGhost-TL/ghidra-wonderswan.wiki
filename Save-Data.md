@@ -2,7 +2,7 @@
 
 WonderSwan cartridges keep saves in battery-backed [SRAM](Glossary#sram) or in an [EEPROM](Glossary#eeprom); the console also has a small built-in EEPROM. For the games below we found the code that loads and saves, and traced saved fields back to their writers in RAM. Save-format pages describe blocks and checksums where known; save maps list the fields traced so far. Unnamed fields and gaps are left explicit.
 
-## Documented saves (136)
+## Documented saves (141)
 
 | Game | Saves to | Details |
 |---|---|---|
@@ -51,6 +51,7 @@ WonderSwan cartridges keep saves in battery-backed [SRAM](Glossary#sram) or in a
 | [Hanafuda Shiyouyo](Hanafuda-Shiyouyo#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Hanafuda-Shiyouyo-Save-map) |
 | [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare-Save-map) |
 | [Harobots](Harobots#save-data) | battery-backed SRAM on the cartridge (8 KB) | [save map](Harobots-Save-map) |
+| [Hataraku Chocobo](Hataraku-Chocobo#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Hataraku-Chocobo-Save-map) |
 | [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Hunter-x-Hunter-Greed-Island-Save-map) |
 | [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#save-data) | EEPROM on the cartridge (2 KB) | [save map](Hunter-x-Hunter-Ishi-o-Tsugu-Mono-Save-map) |
 | [Hunter × Hunter: Michibikareshi Mono](Hunter-x-Hunter-Michibikareshi-Mono#save-data) | EEPROM on the cartridge (2 KB) | [save map](Hunter-x-Hunter-Michibikareshi-Mono-Save-map) |
@@ -67,6 +68,8 @@ WonderSwan cartridges keep saves in battery-backed [SRAM](Glossary#sram) or in a
 | [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match#save-data) | EEPROM on the cartridge (128 bytes) | [save map](Kinnikuman-Nisei-Dream-Tag-Match-Save-map) |
 | [Kiss yori...: Seaside Serenade](Kiss-yori-Seaside-Serenade#save-data) | battery-backed SRAM on the cartridge (8 KB) | [save map](Kiss-yori-Seaside-Serenade-Save-map) |
 | [Kosodate Quiz: Dokodemo My Angel](Kosodate-Quiz-Dokodemo-My-Angel#save-data) | battery-backed SRAM on the cartridge (8 KB) | [save map](Kosodate-Quiz-Dokodemo-My-Angel-Save-map) |
+| [Kurupara](Kurupara#save-data) | EEPROM on the cartridge (2 KB) | [save map](Kurupara-Save-map) |
+| [Kyousouba Ikusei Simulation: Keiba](Kyousouba-Ikusei-Simulation-Keiba#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Kyousouba-Ikusei-Simulation-Keiba-Save-map) |
 | [Langrisser Millennium WS: The Last Century](Langrisser-Millennium-WS-The-Last-Century#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Langrisser-Millennium-WS-The-Last-Century-Save-map) |
 | [Last Alive](Last-Alive#save-data) | EEPROM on the cartridge (2 KB) | [save map](Last-Alive-Save-map) |
 | [Last Stand](Last-Stand#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Last-Stand-Save-map) |
@@ -96,6 +99,7 @@ WonderSwan cartridges keep saves in battery-backed [SRAM](Glossary#sram) or in a
 | [Pocket no Naka no Doraemon](Pocket-no-Naka-no-Doraemon#save-data) | EEPROM on the cartridge (2 KB) | [save map](Pocket-no-Naka-no-Doraemon-Save-map) |
 | [Pro Mahjong Kiwame for WonderSwan](Pro-Mahjong-Kiwame-for-WonderSwan#save-data) | battery-backed SRAM on the cartridge (8 KB) | [save map](Pro-Mahjong-Kiwame-for-WonderSwan-Save-map) |
 | [Ring Infinity](Ring-Infinity#save-data) | EEPROM on the cartridge (2 KB) | [save map](Ring-Infinity-Save-map) |
+| [Riviera: The Promised Land](Riviera-The-Promised-Land#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Riviera-The-Promised-Land-Save-map) |
 | [Robot Works](Robot-Works#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Robot-Works-Save-map) |
 | [Rockman EXE N1 Battle](Rockman-EXE-N1-Battle#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Rockman-EXE-N1-Battle-Save-map) |
 | [Romancing SaGa](Romancing-SaGa#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Romancing-SaGa-Save-map) |
@@ -113,6 +117,7 @@ WonderSwan cartridges keep saves in battery-backed [SRAM](Glossary#sram) or in a
 | [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Shaman-King-Asu-e-no-Ishi-Save-map) |
 | [Shanghai Pocket](Shanghai-Pocket#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Shanghai-Pocket-Save-map) |
 | [Shougi Touryuumon](Shougi-Touryuumon#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Shougi-Touryuumon-Save-map) |
+| [Sorobang](Sorobang#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Sorobang-Save-map) |
 | [Sotsugyou for WonderSwan](Sotsugyou-for-WonderSwan#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Sotsugyou-for-WonderSwan-Save-map) |
 | [Super Robot Taisen Compact](Super-Robot-Taisen-Compact#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Super-Robot-Taisen-Compact-Save-map) |
 | [Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen#save-data) | battery-backed SRAM on the cartridge (32 KB) | [save map](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen-Save-map) |

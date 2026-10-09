@@ -19,19 +19,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ## Save data
 
 
-**Checksum:** A CRC-16/KERMIT checksum (polynomial 0x1021 reflected, initial value 0, table at d000:05c0/06c0) is computed over copy bytes 1 through 0xB22 (the length, data, and end marker) and stored low byte first. Verified by recomputing it over real saves made by playing, matching in both copies.
+**Checksum:** Each save copy is protected by a CRC-16/KERMIT (reflected poly 0x8408, start 0), computed by d000:0580/05ac with tables at d000:05c0/06c0 over the length field, the 2847 data bytes and the end marker (slot bytes 1..0xB22); the byte-swapped residue is stored high byte first right after the end marker. On load, d000:5538 rejects a copy whose start marker, end marker or CRC is wrong (codes 1/2/3), and d000:5805 falls back to the backup copy, then also requires the 16-byte ROM tag to match; with no good copy the title screen offers no Continue. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 50 fields are mapped, including game work memory, slot0 start marker, slot0 length, game tag, Digimon list, record: in use, record: species, Digimon count, slot0 end marker, slot0 checksum, slot1 (backup copy).
+**What the save holds:** 63 fields are mapped, including game work memory, slot0 start marker, slot0 length, game tag, resume mode, Digimon list, record: in use, record: species, record: DP, record: AP, record: VP, Digimon count, event triggers, Digimon capacity and more.
 
 **How to save and load:**
 
-- Saving is done from the field menu at the desk on the island map: stand at the desk, press A, choose セーブ (Save); the game answers セーブしたよ.
-- The game keeps two identical copies of the save on the cartridge; if the first is damaged it uses the second.
+- Stand at the glowing desk on the island map and press A to open its menu.
+- Choose セーブ (Save, third item); the game answers セーブしたよ when done.
+- The game keeps two identical copies of the save; if the first is damaged it uses the second.
 - To load, choose つづきから (Continue) on the title screen; it only appears when a save exists.
 - Continue puts you back on the map at the spot where you saved.
 - はじめから (New Game) starts over with name entry.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-anode-tamer/digimon-adventure-anode-tamer.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-anode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-anode-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digimon Adventure: Anode Tamer save map](Digimon-Adventure-Anode-Tamer-Save-map)**
 

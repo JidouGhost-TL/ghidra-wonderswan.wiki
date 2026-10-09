@@ -19,3 +19,9 @@ Part of [Mr. Driller](Mr-Driller); all games: [Home](Home). Emulator screenshots
 <tr><td><a href="images/mr-driller/title-menus/f003184.png"><img src="images/mr-driller/title-menus/f003184.png" width="224" alt="Frame 3,184 after pressing START, A, START, A, START, A, B, B, X3, A, START"></a><br><sub>Frame 3,184 after pressing START, A, START, A, START, A, B, B, X3, A, START</sub></td><td><a href="images/mr-driller/title-menus/f004700.png"><img src="images/mr-driller/title-menus/f004700.png" width="224" alt="Frame 4,700 after pressing START, A, START, A, START, A, B, B, X3, A, START, A, B, X3, A, START"></a><br><sub>Frame 4,700 after pressing START, A, START, A, START, A, B, B, X3, A, START, A, B, X3, A, START</sub></td><td><a href="images/mr-driller/title-menus/f004726.png"><img src="images/mr-driller/title-menus/f004726.png" width="224" alt="Frame 4,726 after pressing START, A, START, A, START, A, B, B, X3, A, START, A, B, X3, A, START"></a><br><sub>Frame 4,726 after pressing START, A, START, A, START, A, B, B, X3, A, START, A, B, X3, A, START</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/mr-driller/opening/f000230.png"><img src="images/mr-driller/opening/f000230.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

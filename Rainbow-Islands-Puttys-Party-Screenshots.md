@@ -19,3 +19,9 @@ Part of [Rainbow Islands: Putty's Party](Rainbow-Islands-Puttys-Party); all game
 <tr><td><a href="images/rainbow-islands-puttys-party/title-menus/f001186.png"><img src="images/rainbow-islands-puttys-party/title-menus/f001186.png" width="144" alt="Frame 1,186 after pressing A, START, START, START, A, START"></a><br><sub>Frame 1,186 after pressing A, START, START, START, A, START</sub></td><td><a href="images/rainbow-islands-puttys-party/title-menus/f001730.png"><img src="images/rainbow-islands-puttys-party/title-menus/f001730.png" width="144" alt="Frame 1,730 after pressing A, START, START, START, A, START, B, B, X3"></a><br><sub>Frame 1,730 after pressing A, START, START, START, A, START, B, B, X3</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/rainbow-islands-puttys-party/debug/r5c-consumer-watch-20-snap3000.png"><img src="images/rainbow-islands-puttys-party/debug/r5c-consumer-watch-20-snap3000.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

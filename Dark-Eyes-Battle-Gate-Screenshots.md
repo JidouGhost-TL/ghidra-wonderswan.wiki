@@ -20,6 +20,12 @@ Part of [Dark Eyes: Battle Gate](Dark-Eyes-Battle-Gate); all games: [Home](Home)
 <tr><td><a href="images/dark-eyes-battle-gate/title-menus/f003274.png"><img src="images/dark-eyes-battle-gate/title-menus/f003274.png" width="224" alt="Frame 3,274 after pressing START, A, START, A, A, B, B, X3, A, START, B, X3, A, START, A"></a><br><sub>Frame 3,274 after pressing START, A, START, A, A, B, B, X3, A, START, B, X3, A, START, A</sub></td><td><a href="images/dark-eyes-battle-gate/title-menus/f003478.png"><img src="images/dark-eyes-battle-gate/title-menus/f003478.png" width="224" alt="Frame 3,478 after pressing START, A, START, A, A, B, B, X3, A, START, B, X3, A, START, A"></a><br><sub>Frame 3,478 after pressing START, A, START, A, A, B, B, X3, A, START, B, X3, A, START, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/dark-eyes-battle-gate/title-menus/f003274.png"><img src="images/dark-eyes-battle-gate/title-menus/f003274.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+
 ## Password results (7)
 
 <table>

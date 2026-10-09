@@ -14,3 +14,9 @@ Part of [Dicing Knight.](Dicing-Knight); all games: [Home](Home). Emulator scree
 <tr><td><a href="images/dicing-knight/title-menus/f000044.png"><img src="images/dicing-knight/title-menus/f000044.png" width="224" alt="Frame 44 after power-on, no buttons pressed yet"></a><br><sub>Frame 44 after power-on, no buttons pressed yet</sub></td><td><a href="images/dicing-knight/title-menus/f000202.png"><img src="images/dicing-knight/title-menus/f000202.png" width="224" alt="Frame 202 after pressing START"></a><br><sub>Frame 202 after pressing START</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/dicing-knight/debug/r5c-dicing-color-retry-snap900.png"><img src="images/dicing-knight/debug/r5c-dicing-color-retry-snap900.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

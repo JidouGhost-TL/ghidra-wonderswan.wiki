@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/neon-genesis-evangelion-shito-ikusei/opening/f000058.png"><img src="images/neon-genesis-evangelion-shito-ikusei/opening/f000058.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/opening/f000568.png"><img src="images/neon-genesis-evangelion-shito-ikusei/opening/f000568.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/opening/f001078.png"><img src="images/neon-genesis-evangelion-shito-ikusei/opening/f001078.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000418.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000418.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000506.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000506.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Neon-Genesis-Evangelion-Shito-Ikusei-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Neon-Genesis-Evangelion-Shito-Ikusei-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -57,19 +57,21 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 ## Save data
 
 
-**Checksum:** It is an 8-bit XOR of bytes 0x000-0x45F, then XORed again with 0x04, stored at +0x460 by code at 4000:2a8c. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 0x461-byte save copy ends with a one-byte XOR checksum: XOR of bytes 0x000-0x45F, then XOR 0x04, stored at +0x460 (computed by the routine at 4000:2a8c). At the title screen the game verifies the first copy, falls back to the second copy if the first fails, and offers Continue only when at least one copy verifies (4000:284f/28c4); otherwise the menu has New Game only. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 52 fields are mapped, including work area, clock flags, clock subtick, clock ticks, clock seconds, clock minutes, clock hours, clock day, minute count, minutes meter d empty, hourly totals, check, backup copy.
+**What the save holds:** 51 fields are mapped, including work area, clock flags, clock subtick, clock ticks, clock seconds, clock minutes, clock hours, clock day, minute count, minutes meter d empty, hourly totals, save counter, check, backup copy.
 
 **How to save and load:**
 
 - The game saves to the cartridge on its own after scheduled events during the day, so progress is kept as you play.
-- To save and stop: pick the save option at the facility screen; it warns that saving returns you to the title screen, answer YES.
+- To save and stop: open the menu at the facility monitor screen and pick the save option; it warns that saving returns you to the title screen, answer YES.
 - To load: at the title screen press START; if a save exists the menu shows 続きから (Continue) with the cursor on it. Press A to resume at the facility screen.
 - Choosing はじめから (New Game) erases the existing save.
 - The cartridge keeps two identical copies of the save; if one is damaged the other is used.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/neon-genesis-evangelion-shito-ikusei/neon-genesis-evangelion-shito-ikusei.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Neon Genesis Evangelion: Shito Ikusei save map](Neon-Genesis-Evangelion-Shito-Ikusei-Save-map)**
 

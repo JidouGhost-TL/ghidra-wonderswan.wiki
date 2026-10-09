@@ -39,9 +39,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x20-0x10f (240 bytes) <-> RAM 0x10010
 
-**Checksum:** None. The only checks are a 16-byte signature, "ROBOTWORKS_R01.1", at 7fe0, which erases 0010-7fef at boot on a mismatch, and an 8-byte "SAVE2YOU" marker per file; the save and load routines at f000:67d2, f000:681e and f000:67a2 contain no sum or XOR.
+**Checksum:** None. There is no checksum, sum, or CRC anywhere in the save path: the save writer (f000:67d2) stores only program bytes, name bytes, and markers, and a full-disassembly scan shows no accumulation loop over any save range; integrity is the 16-byte signature ROBOTWORKS_R01.1 at 0x7fe0 (checked at boot by f000:0150; mismatch erases 0x0010-0x7fef and rewrites the signature) plus one 8-byte SAVE2YOU marker per used file at entry+8 and per stored course program at 0x7da8+8*course (checked by f000:67a2 / f000:34c8; mismatch means the slot reads as empty). Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 31 fields are mapped, including current program name (work), name entry buffer (work), file name, file in-use marker, file entry, program in editor (work), file program, signature, console owner data (not used by the game).
+**What the save holds:** 33 fields are mapped, including current program name (work), name entry buffer (work), file name, file in-use marker, file entry, program in editor (work), file program, signature, console owner data (not used by the game).
 
 **How to save and load:**
 
@@ -52,6 +52,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Time-trial course best times (and the program used for them) are kept separately from the 15 files.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/robot-works/robot-works.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/robot-works/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/robot-works/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Robot Works save map](Robot-Works-Save-map)**
 

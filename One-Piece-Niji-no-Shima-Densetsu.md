@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/one-piece-niji-no-shima-densetsu/opening/f000062.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f000062.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f000328.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f000328.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001472.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001472.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001752.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001752.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001780.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001780.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f002374.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f002374.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](One-Piece-Niji-no-Shima-Densetsu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](One-Piece-Niji-no-Shima-Densetsu-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -91,18 +91,20 @@ A developer browser for the game's 52 character cut-in pictures. A shows the nex
 ## Save data
 
 
-**Checksum:** It is a 32-bit sum of the 0xF3 little-endian words in each 0x1E6-byte block, computed at 2000:2e16; the game stores the bitwise NOT of the carry count at +0x1E6 and the NOT of the low 16 bits at +0x1E8, and a value of FFFF FFFF marks an empty log. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each log copy checks itself with a 32-bit sum of its 243 little-endian data words (bytes +0x000..+0x1E5), stored bitwise-inverted as two words right after the data (~carry at +0x1E6, ~low half at +0x1E8); FFFF FFFF there instead marks a blank log. The checksum code is at 2000:2e16, verified by 2000:2e2d. Whenever the log list is shown, a bad copy A is repaired from copy B, else from copy C, and a log with all three copies bad is wiped to blank (2000:2ed0); SRAM as a whole is guarded only by the 'TOMCATSYSTEM ONEPIECE' signature at 0x7000, whose mismatch reformats the logs (2000:046d).
 
 **What the save holds:** 36 fields are mapped, including slots, chapter, map id, hero name, rank, fame, stamina, attack, defense, knockback, endurance, speed, techniques, player pos and more.
 
 **How to save and load:**
 
-- Saving: press START on the field to open the menu, choose 航海日誌 (logbook), pick one of the three logs and press A. Writing over a used log asks for confirmation (はい).
+- Saving: on the field press START, choose the logbook (航海日誌), pick one of the three voyage logs and press A. Writing over a used log asks for confirmation (はい = yes).
 - Each log shows the hero's name, pirate rank, chapter number and place name; an unused log reads 白紙の航海日誌 (blank log).
-- Loading: on the title screen press START, choose 開く (open) in the logbook menu, then pick a log. The same menu can also delete a log.
-- The game keeps three copies of every log and repairs a damaged copy from a good one when the list is shown.
+- Loading: on the title screen press START, choose open (開く) in the logbook menu, then pick a log. The same menu can delete a log.
+- The game keeps three copies of every log and silently repairs a damaged copy from a good one whenever the list is shown.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-niji-no-shima-densetsu/one-piece-niji-no-shima-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [One Piece: Niji no Shima Densetsu save map](One-Piece-Niji-no-Shima-Densetsu-Save-map)**
 

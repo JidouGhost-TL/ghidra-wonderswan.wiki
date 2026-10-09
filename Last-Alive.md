@@ -23,19 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - cartridge EEPROM 0x0-0x1ff (512 bytes) <-> RAM 0x0b3f
 
-**Checksum:** For each 16-byte group, the little-endian word at +0x0E equals the 16-bit sum of the 7 words before it, with 32 groups in each copy, written at 4000:909f and checked at 4000:9173 along with the magic words 0xDCA5/0x97FC. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 16-byte group of the 512-byte save block ends with a 16-bit sum of the seven words before it (32 sums per copy, stored at group offset +0x0E). A mismatch in the first copy at word 0xA8 or earlier makes the loader restart from the backup copy; a later mismatch, or any backup mismatch, plus wrong magic words (0xDCA5/0x97FC), makes the loader discard the save and build a fresh one (no bookmark). Writer 4000:909F, verifier 4000:9173.
 
 **What the save holds:** 39 fields are mapped, including magic word, bookmark present, bookmarked scene, text speed, hint system, checksum (group 0), checksum (group 1), checksum (group 2), checksum (group 3), checksum (group 4), checksum (group 5), checksum (group 18), checksum words, backup copy and more.
 
 **How to save and load:**
 
 - This game saves with a bookmark. While reading, press START to open the options menu.
-- Choose しおりをはさむ (insert bookmark) at the top of the menu and confirm it; the screen then says 電源を切って下さい (please turn the power off).
-- Only one bookmark exists. It remembers the scene you were in (reading resumes at the start of that scene), plus the text speed and hint settings.
-- To load, turn the game on and pick 続きから読む (continue reading) on the title menu; it appears only after a bookmark was made.
-- データを消す (erase data) on the same menu wipes the bookmark.
+- Choose the top entry (insert bookmark) and confirm it; the screen then asks you to turn the power off.
+- There is only one bookmark. It remembers the scene you were in (reading resumes at the start of that scene), the story flags, and the text speed and hint settings.
+- To load, turn the game on and pick Continue on the title menu; that entry appears only after a bookmark was made.
+- The erase-data entry on the same menu wipes the bookmark.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-alive/last-alive.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Last Alive save map](Last-Alive-Save-map)**
 

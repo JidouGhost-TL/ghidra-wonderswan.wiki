@@ -23,18 +23,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x2120-0x2127 (8 bytes) <-> RAM 0x111c8
 
-**Checksum:** None. The header check at 9545:000e only compares an 8-byte header ("KOEI", a 16-bit value of 4, an 8-bit value of 2, an 8-bit value of 0x10); the loader at 9545:016b copies the slot back with no other check, and no stored value depends on which slot is used.
+**Checksum:** None. A slot is valid when its first 8 bytes match exactly (text "KOEI", publisher 4, game 2, format 0x10); the 3354 body bytes are never verified, so any body corruption still loads. The checker is at 9545:000e, the loader (check, then unconditional copy back) at 9545:016b, and a boot trace confirms only header and summary bytes are ever read before the file-select screen.
 
 **What the save holds:** 67 fields are mapped, including work area, slot, magic, maker code, game code, format code, provinces, gold, food, soldiers, land, flood control, people loyalty, population and more.
 
 **How to save and load:**
 
-- Press START on the main command screen, choose セーブ (Save), then pick slot 1, 2 or 3 and press A; the game shows "セーブがおわりました" when done.
-- The same START menu has ロード (Load) to go back to a saved game, and 速度 (Speed), which is also stored in the save.
-- To continue after switching on: go past the title screen (1 PLAY or 2 PLAY); the game lists the three slots with each used slot's in-game year and month (dashes = empty slot).
-- Saves are kept on the cartridge's battery-backed memory; there are three independent slots and no automatic save.
+- Press START on the province screen, choose the top item (save), then pick slot 1, 2 or 3 and press A; the game shows a "save is complete" message when done.
+- The same START menu offers loading a slot and the game-speed setting, which is stored in the save too.
+- To continue after switching on: pass the title screen, then the game lists the three slots, each used slot with its stored year and month (dashes mean empty).
+- Saves live on the cartridge's battery-backed memory; there are three independent slots and no automatic saving.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-for-wonderswan/sangokushi-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Sangokushi for WonderSwan save map](Sangokushi-for-WonderSwan-Save-map)**
 

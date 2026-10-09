@@ -4,7 +4,9 @@ Part of [Keiba Yosou Shien Soft: Yosou Shinkaron](Keiba-Yosou-Shien-Soft-Yosou-S
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (34 fields, 14 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (36 fields, 21 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
@@ -13,37 +15,39 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | sram | 0x0000 | 4 | magic | Save signature 'YS91'; if it does not match the copy in the cartridge ROM the whole save is wiped and rebuilt from the built-in samples | ascii | confirmed |
 | sram | 0x0004 | 1 | active logic slot | Which of the three prediction-logic slots is in use (0-2) | u8 | confirmed |
 | sram | 0x0005 | 11 | unused | Always zero | - | unknown |
-| sram | 0x0010 | 12 | logic1 name | Name of prediction-logic slot 1 (factory value 'SAMPLE-1') | ascii, zero padded | confirmed |
-| sram | 0x001C | 2 | logic1 used | Number of non-empty instruction words in logic slot 1 (shown on the logic menu) | u16le | confirmed |
-| sram | 0x001E | 2 | unknown | Zero | - | unknown |
-| sram | 0x0020 | 12 | logic2 name | Name of logic slot 2 (empty when all zero; menu then shows a placeholder) | ascii | likely |
-| sram | 0x002C | 2 | logic2 used | Used-word count of logic slot 2 | u16le | likely |
-| sram | 0x002E | 2 | unknown | Zero | - | unknown |
-| sram | 0x0030 | 12 | logic3 name | Name of logic slot 3 | ascii | likely |
-| sram | 0x003C | 2 | logic3 used | Used-word count of logic slot 3 | u16le | likely |
-| sram | 0x003E | 2 | unknown | Zero | - | unknown |
-| sram | 0x0040 | 0xDC8 | logic1 rules | Prediction-logic slot 1: 21 rule lines of 0xA8 bytes (84 words each); factory copy of the built-in sample logic, 14 lines used | u16le words; word layout (type in top nibble, operand below) not decoded | confirmed |
-| sram | 0x0E08 | 0xDC8 | logic2 rules | Prediction-logic slot 2 rule lines (same layout) | u16le words | likely |
-| sram | 0x1BD0 | 0xDC8 | logic3 rules | Prediction-logic slot 3 rule lines (same layout) | u16le words | likely |
-| sram | 0x2998+0x369*n+0x00 | 2 (bits 0-3) | race number | Race number of race-card entry n (n=0..13), e.g. 11 for '11R' | u16le bitfield | confirmed |
-| sram | 0x2998+0x369*n+0x00 | (bits 4-8) | race day | Day of month; whole word zero = empty slot | u16le bitfield | confirmed |
+| sram | 0x0010+0x10*s | 12 | logic name[s] | Name of prediction-logic slot s (factory 'SAMPLE-1/2/3') | ascii, zero padded | confirmed |
+| sram | 0x001C+0x10*s | 2 | logic used[s] | Number of non-empty instruction words in logic slot s (shown on the logic menu) | u16le | confirmed |
+| sram | 0x001E+0x10*s | 2 | logic reserved[s] | Zero; copied along with the header but never read or written on its own | - | unknown |
+| sram | 0x0040+0xDC8*s | 0xDC8 | logic rules[s] | Prediction-logic slot s: 21 rule lines of 84 words; factory copy of the built-in sample logic in slot 0, 14 of 21 lines used | u16le words; word layout (high bytes 00/10/20/40 only, low byte 0x14 is an END marker) not fully decoded | confirmed |
+| sram | 0x2998+0x369*n+0x00 | 2 (bits 0-3) | race number | Race number of race card n (n=0..13), e.g. 11 for '11R' | u16le bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x00 | (bits 4-8) | race day | Day of month; whole word zero (top 12 bits) = empty slot | u16le bitfield | confirmed |
 | sram | 0x2998+0x369*n+0x00 | (bits 9-15) | race month | Months counted from January of Heisei 10: year = value/12 + 10 (Heisei), month = value%12 + 1 | u16le bitfield | confirmed |
-| sram | 0x2998+0x369*n+0x02 | 2 (bit 0) | unknown | Zero in all samples | - | unknown |
-| sram | 0x2998+0x369*n+0x02 | (bits 1-5) | distance | Race distance: (value + 9) x 100 metres | u16le bitfield | confirmed |
-| sram | 0x2998+0x369*n+0x02 | (bits 6-7) | surface | Track surface symbol index (1 = turf in all samples) | u16le bitfield | likely |
-| sram | 0x2998+0x369*n+0x03 | (bits 8-11) | venue | Racecourse: 1 Tokyo, 2 Nakayama, 3 Kyoto, 4 Hanshin, 7 Chukyo (2-character name table at ROM 9000:56D0) | u16le bitfield | confirmed |
-| sram | 0x2998+0x369*n+0x03 | (bits 12-15) | unknown | 1 in all samples | - | unknown |
-| sram | 0x2998+0x369*n+0x04 | 1 (bits 0-4) | runners | Number of horses in the race (filled runner entries) | u8 bitfield | confirmed |
-| sram | 0x2998+0x369*n+0x04 | (bits 5-7) | unknown | 1 in all samples | - | unknown |
-| sram | 0x2998+0x369*n+0x05 | 1 | unknown | Flags (0x40/0x80/0xC0 in samples) | bitflags? | unknown |
-| sram | 0x2998+0x369*n+0x06 | 3 | unknown | Varies per race; meaning not found | - | unknown |
-| sram | 0x2998+0x369*n+0x09+0x30*k | 9 | horse name | Name of runner k (k=0..17) | game character codes, zero padded | likely |
-| sram | 0x2998+0x369*n+0x12+0x30*k | 39 | horse data | Per-runner data used by the prediction (past form etc.), packed | not decoded | unknown |
-| sram | 0x2998+0x369*n+0x365 | 4 | unknown | Last 4 bytes of the record; hold 2B 06 34 01 even when the 18th runner slot is empty | - | unknown |
-| sram | 0x5AE4 | 0x51A | unused | After the 14th race slot; always zero | - | likely |
+| sram | 0x2998+0x369*n+0x02 | 2 (bit 0) | race spare0 | Zero in all samples | - | unknown |
+| sram | 0x2998+0x369*n+0x02 | (bits 1-5) | race distance | Race distance: (value + 9) x 100 metres | u16le bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x02 | (bits 6-7) | race surface | Track surface symbol index (1 = turf in all samples) | u16le bitfield | likely |
+| sram | 0x2998+0x369*n+0x03 | (bits 8-11) | race venue | Racecourse: 1 Tokyo, 2 Nakayama, 3 Kyoto, 4 Hanshin, 7 Chukyo (2-character name table at ROM 9000:56D0); 5/6/8 probably Fukushima, Niigata, Kokura | u16le bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x03 | (bits 12-15) | race spare1 | 1 in all samples | - | unknown |
+| sram | 0x2998+0x369*n+0x04 | 1 (bits 0-4) | race runners | Number of horses in the race (filled runner entries) | u8 bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x04 | (bits 5-7) | race spare2 | 1 in all samples | - | unknown |
+| sram | 0x2998+0x369*n+0x05 | 2 (bits 11-15) | race first | Winning horse number (1-18) of the stored race result | u16le bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x05 | (bits 6-10) | race second | Second-place horse number (1-18) of the stored race result | u16le bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x05 | (bits 4-5) | race spare3 | 0 in all samples | - | unknown |
+| sram | 0x2998+0x369*n+0x05 | (bits 0-3) | payout high | High nibble of the dividend (0 in all samples) | u16le bitfield | likely |
+| sram | 0x2998+0x369*n+0x07 | 2 | payout | Winning dividend in yen | u16le | likely |
+| sram | 0x2998+0x369*n+0x09+0x30*k | 9 | horse name | Name of runner k (k=0..17) | game character codes (0x60=ア katakana base, 0x8E small kana, voiced via dakuten/handakuten composites, ASCII 0x20-0x5F), zero padded | confirmed |
+| sram | 0x2998+0x369*n+0x09+0x30*k+9 | 1 (bits 6-7) | horse sex | Sex: 1 colt, 2 filly, 3 gelding | u8 bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x09+0x30*k+9 | (bits 3-5) | horse age | Age in years: value + 2 | u8 bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x09+0x30*k+9 | (bits 0-2) | horse mark | Prediction mark from the last forecast run (0 = none); the scorer pays out when the two placed runners' marks sum under 5 | u8 bitfield | likely |
+| sram | 0x2998+0x369*n+0x09+0x30*k+10 | 1 (bits 0-5) | horse weight | Carried weight: (value + 95) / 2 kg, half-kilo steps | u8 bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x09+0x30*k+10 | (bits 6-7) | horse flag | Unknown flag (0 except bit 7 set in two runners) | - | unknown |
+| sram | 0x2998+0x369*n+0x09+0x30*k+11 | 1 | horse body | Body weight: value + 349 kg | u8 + 349 | likely |
+| sram | 0x2998+0x369*n+0x09+0x30*k+12+12*j | 12 (word0 bits 0-3) | past grade | Class of past run j (j=0..2): 1 GI, 2 GII, 3 GIII, 4 OPEN, 5 1600万下, 6 900万下S, 7 900万下, 8 500万下S, 9 500万下, 10 新馬, 11 未勝利; 0 = no run (block all zero) | u16le bitfield | confirmed |
+| sram | 0x2998+0x369*n+0x09+0x30*k+12+12*j | (word2 bits 6-10) | past finish | Finishing position (1-18) of past run j | u16le bitfield | likely |
+| sram | 0x2998+0x369*n+0x09+0x30*k+12+12*j | (rest of 12) | past rest | Remaining 9.5 bytes of the past-run block (date, course and distance of that run not located) | - | unknown |
+| sram | 0x5956 | 0x6A8 | unused | After the 14th race slot; always zero | - | likely |
 | sram | 0x5FFE | 2 | checksum | Sum of all bytes 0x0000-0x5FFD as 16-bit, little-endian; a mismatch wipes the save and restores the samples | u16le | confirmed |
-| sram | 0x6000 | 0x2000 | work area | Not save data: scratch memory the game uses while running; not read at power-on | - | confirmed |
-| ieep | 0x00 | 128 | not used | Console internal EEPROM is not touched by this game (owner name/profile area only) | - | confirmed |
+| sram | 0x6000 | 0x2000 | work area | Not save data: scratch memory the game uses while running (prediction stack etc.); not read at power-on | - | confirmed |
+| ieep | 0x00 | 128 | not used | Console internal EEPROM is not touched by this game | - | confirmed |
 
 ## Saved fields (35)
 
@@ -85,7 +89,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x1b67 | 1 | rec_1b67 | - | 7 |
 | 0x1b68-1d68 | 513 | rec_gap1b68 | - | 11 |
 
-## Game code that changes saved values (76)
+## Game code that changes saved values (119)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -165,3 +169,46 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 8000:8c41 | copy_race_record | sram race[1a00] |
 | 8000:8c74 | clear_race_record | sram race[1a01] |
 | 8000:87c1 | draw_race_list | - |
+| 8000:52ca | print_string | tilemap |
+| 8000:542d | print_num_2 | tilemap |
+| 8000:533b | print_num_w | tilemap |
+| 8000:520d | put_tile | tilemap |
+| 8000:538b | print_dividend | tilemap |
+| 8000:6a3a | print_no_and_name | tilemap |
+| 8000:6a5f | print_sex | tilemap |
+| 8000:6a93 | print_age | tilemap |
+| 8000:6b31 | print_grade | tilemap |
+| 8000:6c56 | print_weight | tilemap |
+| 8000:6c95 | print_body | tilemap |
+| 8000:6ca3 | print_number | tilemap |
+| 8000:6764 | horse_detail | tilemap |
+| 8000:6f42 | predict_loop | ram 1da6/1da7/1da8 |
+| 8000:95d0 | predict_runner | ram 1da7,  work SRAM 6000+ |
+| 8000:9b08 | predict_vm_stack | work SRAM 6000+ |
+| 8000:9784 | predict_vm_step | work SRAM |
+| 8000:bbfc | score_display | tilemap |
+| 8000:bc7f | score_accumulate | ram 1dc5-1ddc stats |
+| 8000:8ab6 | race_slot_occupied | Carry flag |
+| 8000:8878 | draw_race_row | tilemap |
+| 8000:8946 | clear_race_row | tilemap |
+| 8000:8adb | race_list_move_key | ram 1a00/1a02/1a04/0112,  SRAM races |
+| 8000:8b77 | race_list_confirm_key | ram 1a00/1a02/1a04/1a05/0112,  SRAM races |
+| 8000:8d18 | race_list_sample_key | ram 1a00/1a05,  SRAM races |
+| 8000:b244 | copy_logic_slot | SRAM logic header+rules,  checksum |
+| 8000:b2a6 | clear_logic_slot | SRAM logic header+rules,  checksum |
+| 8000:b51d | rename_logic_slot | SRAM logic name,  checksum |
+| 8000:ad0b | logic_pick_menu | ram 012d,  SRAM 0004 |
+| 8000:af71 | logic_highlight | tilemap palette |
+| 8000:b0e1 | logic_menu_key1 | SRAM logic slots |
+| 8000:b17f | logic_menu_key2 | SRAM logic slots |
+| 8000:b441 | logic_rename_key | SRAM logic name |
+| 8000:57e6 | race_screen | SRAM races,  RAM predictions |
+| 8000:59a9 | race_edit_keys | RAM edit buffer,  SRAM races |
+| 8000:72e8 | save_confirm_key | SRAM races |
+| 8000:7576 | logic_editor | RAM 1a00 buffer,  SRAM logic line |
+| 8000:85d3 | logic_editor_init | ram 1a00/1b50-52,  tilemaps |
+| 8000:73dc | race_open | ram 1da5,  edit buffer |
+| 8000:bb03 | predict_screen | prediction results |
+| 8000:5bb2 | past_edit | RAM edit buffer,  tilemap |
+| 8000:6ade | print_venue | tilemap |
+| 8000:730b | save_race_and_result | SRAM race,  RAM 0113/012e/0111/0112 |

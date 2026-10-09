@@ -18,3 +18,9 @@ Part of [Senkaiden: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-TV-Anima
 <tr><td><a href="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000734.png"><img src="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000734.png" width="224" alt="Frame 734 after pressing START, A, START"></a><br><sub>Frame 734 after pressing START, A, START</sub></td><td><a href="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000884.png"><img src="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000884.png" width="224" alt="Frame 884 after pressing START, A, START, A"></a><br><sub>Frame 884 after pressing START, A, START, A</sub></td><td><a href="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f001218.png"><img src="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f001218.png" width="224" alt="Frame 1,218 after pressing START, A, START, A, START, A"></a><br><sub>Frame 1,218 after pressing START, A, START, A, START, A</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-consumer-watch-23-snap3000.png"><img src="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-consumer-watch-23-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

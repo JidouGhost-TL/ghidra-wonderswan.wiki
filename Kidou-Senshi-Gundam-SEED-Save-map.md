@@ -4,6 +4,8 @@ Part of [Kidou Senshi Gundam SEED](Kidou-Senshi-Gundam-SEED#save-data); all game
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
 ## Save layout (24 fields, 15 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
@@ -18,7 +20,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM | 0009 | 1 | bonus rank | Rank 0-5 derived from the bonus counter (0-2 -> 0, 3-5 -> 1, 6-8 -> 2, 9-11 -> 3, 12-14 -> 4, 15+ -> 5); only ever rises | u8 | likely |
 | cartridge SRAM | 000a | 1 | bonus counter | Count of 20,000-point score milestones earned after the game is cleared, capped at 100 | u8 | likely |
 | cartridge SRAM | 000b | 1 | story: mission number | Mission (stage) the story save resumes at, 0 = first mission; values 8-12 are used by special start modes that do not add score | u8 | likely |
-| cartridge SRAM | 000c | 4 | story: four settings | Four small values (one byte each) that start at 3 on a new game and are adjusted in pairs on a setup screen (raising one lowers its partner) | u8 x4 | guessed |
+| cartridge SRAM | 000c | 4 | story: four settings | Four gauges, values 1-6 in two tradeoff pairs (each pair sums to 6: raising one lowers its partner); they start at 3,3,3,3 on a new game | u8 x4 | guessed |
 | cartridge SRAM | 0010 | 1 | story: score milestones | Number of 20,000-point milestones reached in the campaign, capped at 6 | u8 | likely |
 | cartridge SRAM | 0011 | 4 | story: total score | Campaign total score, capped at 9,999,999; each mission result adds its points (low word first) | u32le (two u16le, low then high) | confirmed |
 | cartridge SRAM | 0015 | 4 | unused | Never written or read by the save code | - | confirmed |
@@ -39,11 +41,11 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0xsram:0000-000a | 11 | sram_header | code 5000:eb41 writes / 5000:eace reads; diff boot->a test save | 5000:eb41 |
-| 0xsram:000b-0014 | 10 | sram_story_record | code 5000:ea20 writes / 5000:ea7c reads | 5000:ea20 |
-| 0xsram:0019-48b5 | 18589 | sram_suspend_snapshot | code 5000:eb8c writes / 5000:ec5d reads; boot-time reads a test save | 5000:eb8c |
+| 0xsram:0000-000a | 11 | sram_header | code 5000:eb41 writes / 5000:eace reads; decompiled both | 5000:eb41 |
+| 0xsram:000b-0014 | 10 | sram_story_record | code 5000:ea20 writes / 5000:ea7c reads; decompiled both | 5000:ea20 |
+| 0xsram:0019-48b5 | 18589 | sram_suspend_snapshot | code 5000:eb8c writes / 5000:ec5d reads; decompiled both; block sizes verified | 5000:eb8c |
 
-## Game code that changes saved values (12)
+## Game code that changes saved values (16)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -51,11 +53,15 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 5000:eace | save_check_header | c5cc-c5d0 |
 | 5000:ea20 | save_write_story_record | sram:0006 (=1),  sram:000b-0014 |
 | 5000:ea7c | save_load_story_record | c652,  efe4-efe8,  f008-f00b |
-| 5000:eb8c | save_write_suspend | sram:0007 (=1),  sram:0019-48b5 |
+| 5000:eb8c | save_write_suspend | sram:0007 (=1),  sram:0019-48b5; c5ea (=0) |
 | 5000:ec5d | save_load_suspend | the same RAM blocks; sram:0007 (=0) |
-| 5000:c000 | suspend_check_and_power_off | c5cb (=0),  port 62 (power off) |
+| 5000:c000 | suspend_check_and_power_off | c5cb (=0),  port 62 (power off),  scene (=2) |
 | 4000:fa5b | bonus_counter_update | c5d0,  c5cf,  sram header |
 | 4000:f931 | mission_result_score | f008-f00b,  efe8,  300c |
 | 4000:c425 | title_menu_dispatch | c652,  efe4-efe8,  f008 (new game),  scene c5d1 |
+| bank3a:09eb | title_cursor_init | 2fd5 (0/1/2) |
 | 4000:fbc9 | erase_save_menu | c5cc-c5d0 (=0),  sram header |
-| 4000:e562 | story_record_menu | c652 (=0),  c5cc (=0) |
+| 4000:e562 | story_record_menu | choice1: c652 (=0) + record reload; choice2: c5cc (=0) + header |
+| 4000:e128 | post_mission_save_step | eff2,  sram story record |
+| 4000:ca8a | settings_adjust | efe4-efe7 (paired 1-6),  2fe9 (=10) |
+| 4000:c8ad | settings_display | screen bars |

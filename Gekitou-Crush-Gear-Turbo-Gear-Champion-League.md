@@ -23,18 +23,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x20-0x909 (2,282 bytes) <-> RAM 0xce02
 
-**Checksum:** It is a negated sum of the 0x8EA data bytes, stored as a little-endian 16-bit word equal to -(sum) mod 0x10000 at copy+0xA9A, computed at a000:0b6a, with the main copy checked at 0xABA and the backup checked at 0x1556. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each 0x8EA-byte copy is protected by a 16-bit negated byte-sum: the check word equals minus the sum of the data bytes mod 0x10000, stored little-endian at copy+0xA9A (main 0x0ABA, backup 0x1556), computed by the routine at a000:0B6A. At power-on the game verifies the signature and both checks (a000:09D0) and restores a bad main copy from the backup (up to 4 tries); a bad backup is refreshed from a good main, and when neither copy checks out the game shows a message and wipes the save memory (a000:0B88 via a000:0BA4).
 
-**What the save holds:** 24 fields are mapped, including signature, main copy, money, month, check main, backup copy, not used.
+**What the save holds:** 27 fields are mapped, including signature, main copy, event flags, money, month, check main, backup copy, check backup, not used.
 
 **How to save and load:**
 
-- Save from the club (トビタクラブ) menu: choose セーブ, then はい. The game says the save is complete and then returns to the title screen.
-- There is one save file. The game keeps a second copy holding your previous save and uses it automatically if the main copy is damaged.
-- The game does not save by itself; progress since your last save is lost when you switch off.
-- To load: on the title menu (プロローグ / ニューゲーム / ロード) choose ロード; you continue at the club in the saved month.
+- Save from the club menu: choose Save (6th item), then Yes. The game confirms the save and returns to the title screen.
+- There is one save file. The game keeps a second copy holding your previous save and repairs the main copy from it automatically when needed.
+- The game never saves by itself; anything since your last save is lost when you switch off.
+- To load: on the title menu (Prologue / New Game / Load) choose Load; you continue at the club in the saved month.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gekitou-crush-gear-turbo-gear-champion-league/gekitou-crush-gear-turbo-gear-champion-league.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Gekitou! Crush Gear Turbo: Gear Champion League save map](Gekitou-Crush-Gear-Turbo-Gear-Champion-League-Save-map)**
 

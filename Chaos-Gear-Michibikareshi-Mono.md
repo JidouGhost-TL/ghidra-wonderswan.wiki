@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/chaos-gear-michibikareshi-mono/opening/f001314.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f001314.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f001922.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f001922.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f002282.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f002282.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f003362.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f003362.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f003542.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f003542.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a> <a href="images/chaos-gear-michibikareshi-mono/opening/f004802.png"><img src="images/chaos-gear-michibikareshi-mono/opening/f004802.png" width="224" alt="Chaos Gear: Michibikareshi Mono screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Chaos-Gear-Michibikareshi-Mono-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Chaos-Gear-Michibikareshi-Mono-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -29,20 +29,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - SRAM 0x27a5-0x27cc (40 bytes) <-> RAM 0x0444
 
-**Checksum:** A custom 16-bit sum of the little-endian words at 0x0000-0x2FFB is rotated right by the sum's own low byte (mod 16) and stored as a little-endian 16-bit value at 0x2FFE; it is written by code at 5000:316e and checked at boot by 5000:3136. Verified by recomputing it over real saves made by playing.
+**Checksum:** Checksum at SRAM 0x2FFE (u16le): 16-bit sum of all little-endian words at 0x0000-0x2FFB, then rotated right by (low byte of the sum) bits (code 5000:314e computes, 5000:316e stores, 5000:3136 verifies at boot after the magic check at 5000:311a). On mismatch the boot code (5000:310c) calls 5000:3180, which silently zeroes 0x0000-0x2FFD, rewrites the magic and a fresh checksum, so the save is lost. Verified by recomputing it over real saves made by playing.
 
 Save code (segment:offset): writes `5000:32fb`; reads `5000:3373`.
 
-**What the save holds:** 41 fields are mapped, including magic, save present, army count, army records, army x, army y, table a, player money, opponent money, map tiles, chapter, phase, map width, map height and more.
+**What the save holds:** 93 fields are mapped, including magic, save present, army count, army records, army x, army y, army pos, army member, member present, member unit id, table a, table b, entity x, entity y and more.
 
 **How to save and load:**
 
-- Saving is manual. On the campaign field map, press Y3 to bring up the save prompt ("保存しますか？"), choose はい, and wait for "保存しました".
+- Saving is manual. On the campaign field map, press Y3 to bring up the save prompt ("Do you want to save?"), choose yes, and wait for "Saved.".
 - There is one save slot; a new save overwrites it.
-- To load, choose 続きから遊ぶ (Continue) on the title menu; it only appears once a save exists, and returns you to the field map where you saved.
-- If the save is damaged, the game quietly wipes it at power-on and only 最初から遊ぶ (New game) is offered.
+- To load, choose Continue on the title menu; it only appears once a save exists, and returns you to the field map where you saved.
+- If the save is damaged, the game quietly wipes it at power-on and only New Game is offered.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/chaos-gear-michibikareshi-mono/chaos-gear-michibikareshi-mono.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/chaos-gear-michibikareshi-mono/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/chaos-gear-michibikareshi-mono/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Chaos Gear: Michibikareshi Mono save map](Chaos-Gear-Michibikareshi-Mono-Save-map)**
 

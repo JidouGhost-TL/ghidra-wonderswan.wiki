@@ -14,11 +14,11 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/uzumaki-denshi-kaiki-hen/opening/f000152.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f000152.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/opening/f001622.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f001622.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/opening/f022548.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f022548.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Uzumaki-Denshi-Kaiki-Hen-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Uzumaki-Denshi-Kaiki-Hen-Screenshots).
 
 ## Hidden features and debug menus
 
-This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34` (some patches list a different ROM; see each one). Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
 <table>
 <tr><td><a href="#save-memory-error-screen"><img src="images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png" width="144" alt="Save memory error screen"><br><sub>Save memory error screen</sub></a></td></tr>
@@ -57,19 +57,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - cartridge EEPROM 0x4-0x15 (18 bytes) <-> RAM 0x0643
 - cartridge EEPROM 0x5e-0x5f (2 bytes) <-> RAM 0x0655
 
-**Checksum:** It is the sum, modulo 0x10000, of the ten little-endian words at 0x02-0x15, stored little-endian at 0x16; written at 4000:5c64, and the checker at 4000:5dc6 first tests the "UZ" magic, then the sum. The page-read bits at 0x60-0x7F, the bonus record at 0x5E and the format mark at 0x00 are all outside the sum. Verified by recomputing it over real saves made by playing.
+**Checksum:** The story record is protected by a 16-bit word sum: the ten little-endian words at bytes 0x02-0x15 (magic "UZ" through story mark 6) are added with carry dropped and stored at bytes 0x16-0x17. The writer accumulates it at 4000:5c73 and the title menu rechecks it at 4000:5dc6; on mismatch the save is silently ignored and the cursor starts on New Game instead of Continue. The pages-read bits, bonus record and unused area are outside the checksum.
 
 **What the save holds:** 22 fields are mapped, including format mark, save magic, current page, read position, resume point, text speed, background brightness, checksum, pages read.
 
 **How to save and load:**
 
-- There is one save. While reading, press START to open the menu and choose the bottom item 保存して終了 (Save and quit).
-- The game saves the page you are on, your text speed and background brightness, and then asks you to switch the power off or press a button.
-- To load, choose 続きから読む (Continue) on the title menu; when a save exists the cursor starts on it, and reading resumes at the last line you were waiting on.
-- Pages you have read are remembered automatically (without saving); the menu item ページめくり (page turning) lets you jump back to any page already read.
+- There is one save. While reading, press START to open the menu and choose the bottom item Save and quit.
+- The game saves the page you are on, your text speed and background brightness, then asks you to switch the power off or press a button.
+- To load, choose Continue on the title menu; when a save exists the cursor starts on it, and reading resumes at the last line you were waiting on.
+- Pages you have read are remembered automatically without saving; the menu item for page turning lets you jump back to any page already read.
 - Reaching an ending unlocks the ??? item on the title menu.
+- Holding a button combination at power-on opens a prompt that can erase everything after two confirmations.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-denshi-kaiki-hen/uzumaki-denshi-kaiki-hen.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-denshi-kaiki-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-denshi-kaiki-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Uzumaki: Denshi Kaiki Hen save map](Uzumaki-Denshi-Kaiki-Hen-Save-map)**
 

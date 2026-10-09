@@ -6,17 +6,34 @@
 
 **Hataraku Chocobo** (Japanese: はたらくチョコボ) is a WonderSwan Color game. **Release:** Japan: 21 September 2000. It was probably developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9bd63ed48926b27be70333fbe07da2ceed56328a`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** a map of the save data; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/hataraku-chocobo/title-menus/f000120.png"><img src="images/hataraku-chocobo/title-menus/f000120.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f000300.png"><img src="images/hataraku-chocobo/title-menus/f000300.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f000546.png"><img src="images/hataraku-chocobo/title-menus/f000546.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f001266.png"><img src="images/hataraku-chocobo/title-menus/f001266.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f001910.png"><img src="images/hataraku-chocobo/title-menus/f001910.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f002446.png"><img src="images/hataraku-chocobo/title-menus/f002446.png" width="224" alt="Hataraku Chocobo screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Hataraku-Chocobo-Screenshots).
+
+## Save data
+
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+
+**What the save holds:** 37 fields are mapped, including format mark, zero, const, zero 33a, magic, checksum, slot, live window.
+
+**How to save and load:**
+
+- The game saves by itself at story and menu transitions; there is no save menu.
+- Leaving the ranch screen and reaching the world map both store progress.
+- To load, start the game and confirm past the title screen: with a save, the
+- campaign resumes on the world map; without one, a newcomer registration
+- starts instead. The title screen also offers a data-erase option (with a
+- yes/no confirm) that resets the save to its fresh state.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hataraku-chocobo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hataraku-chocobo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Detailed map of the saved fields traced so far: [Hataraku Chocobo save map](Hataraku-Chocobo-Save-map)**
 
 ## Controls
 

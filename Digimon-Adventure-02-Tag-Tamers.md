@@ -42,19 +42,21 @@ Status labels are explained on the [Passwords](Passwords) page.
 ## Save data
 
 
-**Checksum:** It uses CRC-16/KERMIT (table-driven, routine at d000:04d8, tables at d000:0518/0618) computed over the length, data and end marker (copy+1 through copy+0xFAA), with the low byte of the value stored first. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each copy ends with a CRC-16/KERMIT (init 0, reflected poly 0x8408) computed over the length bytes, the data and the 03 end marker, stored high result byte first (code d000:04D8/0504, tables d000:0518/0618). On mismatch the checker d000:7EC6 reports code 3 and the loader d000:80B2 repairs the bad copy from the good one; if both copies are bad the save is rejected.
 
-**What the save holds:** 70 fields are mapped, including game work memory, copy start marker, copy length, game tag, tamer (player) Digimon party, record: name, tamer (second tamer) Digimon party, tamer record, tamer: name, copy end marker, copy checksum, copy data.
+**What the save holds:** 86 fields are mapped, including game work memory, copy start marker, copy length, game tag, active tamer, Ryo Digimon party, record: in use, record: species, record: name, record: byte 1D, record: flags, record: step counter, Ken Digimon party, Ryo party count and more.
 
 **How to save and load:**
 
-- Save from the field: press START to open the menu (じょうたい / じんけい / アイテム / セーブ / アーマー / やめる), choose セーブ (Save), then OK.
-- The game says セーブしました! and asks whether to keep playing (ゲームを つづけますか?).
-- The game keeps two identical copies of the save on the cartridge; if one is damaged at power-on it is repaired from the other.
-- To load, choose つづきから (Continue) on the title screen; you resume on the map where you saved, with your party.
-- はじめから (New Game) starts over with name entry for Ryo.
+- In the field, press A with nothing to talk to: the menu opens (じょうたい / じんけい / アイテム / セーブ / アーマー / やめる).
+- Choose セーブ (Save), confirm the progress question, then choose OK.
+- The game shows セーブしました! and asks whether to keep playing (ゲームを つづけますか?).
+- The cartridge keeps two identical copies; if one is damaged at power-on the game repairs it from the other.
+- To load, choose つづきから (Continue) on the title screen; you resume where you saved. はじめから starts over.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-tag-tamers/digimon-adventure-02-tag-tamers.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-tag-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-tag-tamers/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Digimon Adventure 02: Tag Tamers save map](Digimon-Adventure-02-Tag-Tamers-Save-map)**
 

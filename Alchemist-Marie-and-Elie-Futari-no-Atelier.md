@@ -24,18 +24,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x57e8-0x57e9 (2 bytes) <-> RAM 0x038e
 - SRAM 0x5b00-0x5f05 (1,030 bytes) <-> RAM 0xca00
 
-**Checksum:** An 8-bit sum of record bytes 0x000-0x9A5 is stored at 0x9A6, followed by a constant byte 0x63 that the reader never checks. It is written by code at c000:992d and checked at c000:9960, and the global record uses the same scheme over 0x000-0x403. Verified by recomputing it over real saves made by playing, matching in all 3 copies.
+**Checksum:** Each slot record carries an 8-bit wrapping sum of bytes 0x000-0x9A5 stored at 0x9A6, and the shared extras/album record uses the same sum over 0x000-0x403 stored at 0x404, followed by an unchecked constant 0x63 byte; both are written by c000:992d (sum core e000:14b8) and checked by c000:9960, which reports a missing "ME" magic, a bad sum, or OK. If copy A fails, the game tries copy B, then copy C, then a byte-wise majority vote across all three (c000:9e3e for slots, c000:a0b0 for the global record); bytes with no majority are erased, and a slot with no magic anywhere is simply treated as empty rather than corrupt.
 
-**What the save holds:** 49 fields are mapped, including slots copy A, slots copy B, slots copy C, slot magic, char mp, char carried items, slot money, slot accepted requests, slot event flags, slot days left, slot request count, slot checksum, slot end marker, slot2 copy A and more.
+**What the save holds:** 50 fields are mapped, including slots copy A, slots copy B, slots copy C, slot magic, char mp max, char carried items, slot money, slot accepted requests, slot event flags, slot days left, slot request count, slot checksum, slot end marker, slot2 copy A and more.
 
 **How to save and load:**
 
-- Save from the workshop: open the command menu (アイテム / 調合 / 装備 / ステータス / スケジュール / システム), choose システム, then セーブ.
-- Pick one of three slots (データ1-3); a used slot asks for confirmation. The slot shows year, month, day, money and the number of accepted requests.
-- There is no automatic save of your game progress; only the extras/item album record is updated by itself during play.
-- To load: at power-on press A on the title picture; the menu gains a continue item with the cursor on it; choose the slot. You can also load from システム → ロード.
+- Save from the workshop: open the command menu, choose System, then Save.
+- Pick one of three slots (Data 1-3); a used slot asks for confirmation. Each slot shows the date, money and number of accepted requests.
+- There is no automatic saving of game progress; only the shared extras/item-album record is updated by itself during play.
+- To load: at power-on press A on the title picture; if a save exists the menu gains a Continue item with the cursor on it. You can also load from System, then Load.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/alchemist-marie-and-elie-futari-no-atelier/alchemist-marie-and-elie-futari-no-atelier.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Alchemist Marie & Elie: Futari no Atelier save map](Alchemist-Marie-and-Elie-Futari-no-Atelier-Save-map)**
 

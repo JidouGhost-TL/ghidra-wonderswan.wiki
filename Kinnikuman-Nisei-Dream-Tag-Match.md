@@ -23,19 +23,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 - cartridge EEPROM 0x4-0x4b (72 bytes) <-> RAM 0x0514
 
-**Checksum:** A 16-bit sum of the 19 little-endian words at EEPROM addresses 0024-0049 is stored little-endian at 004a, with code at F000:1d10, F000:1def and F000:1ed8. Verified by recomputing it over real saves made by playing.
+**Checksum:** Checksum is a 16-bit wrapping sum (sum16) of the 19 little-endian words at EEPROM 0024-0049, stored at EEPROM 004a. Computed by F000:1d10, written by the save writer F000:1ed8, and checked at boot by the loader F000:1def together with the 32-byte text signature at 0004; if either check fails, RAM defaults are used (auto-save ON, everything else 0) and nothing is written back until the next save. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
 
 **How to save and load:**
 
 - The game saves by itself to the cartridge; there is no save menu.
-- Story mode and the tag match course are saved after every match, won or lost, while OPTION > AUTO SAVE is ON (the default).
+- Story mode and the tag match course are stored after every match, won or lost, while OPTION > AUTO SAVE is ON (the default).
 - To go on, pick STORY or TAG MATCH on the title menu and choose CONTINUE; you restart at the saved match.
-- Story clear, tag match clear marks, the auto save setting and the link battle win/loss record are saved too.
-- OPTION > 初期化する (initialize) resets the save to a fresh start.
+- Story clear, tag match clear marks, the option settings and the link battle win/loss record are stored too.
+- OPTION > initialize (the second line) resets the save to a fresh start.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kinnikuman-nisei-dream-tag-match/kinnikuman-nisei-dream-tag-match.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Kinnikuman Nisei: Dream Tag Match save map](Kinnikuman-Nisei-Dream-Tag-Match-Save-map)**
 

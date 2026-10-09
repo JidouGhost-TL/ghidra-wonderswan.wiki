@@ -15,3 +15,9 @@ Part of [Fishing Freaks: Bass Rise for WonderSwan](Fishing-Freaks-Bass-Rise-for-
 <tr><td><a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png" width="144" alt="Frame 1,960 after pressing A, START, START, A, START, A, START, A, B, B, X3"></a><br><sub>Frame 1,960 after pressing A, START, START, A, START, A, START, A, B, B, X3</sub></td></tr>
 </table>
 
+## Debug and hidden features (1)
+
+<table>
+<tr><td><a href="images/fishing-freaks-bass-rise-for-wonderswan/debug/r5c-consumer-watch-08-snap3000.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/debug/r5c-consumer-watch-08-snap3000.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

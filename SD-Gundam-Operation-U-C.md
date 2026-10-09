@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sd-gundam-operation-u-c/title-menus/f000092.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000092.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f000356.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000356.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f000450.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000450.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f000548.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000548.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f001016.png"><img src="images/sd-gundam-operation-u-c/title-menus/f001016.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f001484.png"><img src="images/sd-gundam-operation-u-c/title-menus/f001484.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](SD-Gundam-Operation-U-C-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](SD-Gundam-Operation-U-C-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -60,6 +60,8 @@ A hidden start-up button combination that runs the game's own save-reset routine
 - Holding X1+X2+Y1+Y4 while switching on erases the save data.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-operation-u-c/sd-gundam-operation-u-c.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-operation-u-c/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-operation-u-c/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [SD Gundam: Operation U.C. save map](SD-Gundam-Operation-U-C-Save-map)**
 

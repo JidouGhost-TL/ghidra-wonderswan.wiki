@@ -4,7 +4,9 @@ Part of [Hunter × Hunter: Sorezore no Ketsui](Hunter-x-Hunter-Sorezore-no-Ketsu
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (43 fields, 27 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (43 fields, 28 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
@@ -15,7 +17,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge EEPROM 16Kbit | 0x194 | 0xCA | slot 2 (FILE II) | manual save file 2; same layout | block | confirmed |
 | cartridge EEPROM 16Kbit | 0x25E | 0xCA | slot 3 (FILE III) | manual save file 3; same layout | block | likely |
 | cartridge EEPROM 16Kbit | 0x328 | 0x4D8 | unused | never written by the game | zero | confirmed |
-| cartridge EEPROM 16Kbit | slot+0x00 | 1 | slot marker | slot number + 1 (1 auto, 2-4 files); 0 = empty/deleted. A slot is valid only if this matches its position and the magic is AA55. In memory it also tells the story engine to redraw the saved scene after loading | u8 | confirmed |
+| cartridge EEPROM 16Kbit | slot+0x00 | 1 | slot marker | slot number + 1 (1 auto, 2-4 files); 0 = empty/deleted. A slot is valid only if this matches its position and the magic is AA55. It also tells the story engine to redraw the saved scene after loading | u8 | confirmed |
 | cartridge EEPROM 16Kbit | slot+0x01 | 1 | game state | main game mode at save time (4 = story scene, 5 = area map, 0x0C = save menu) | u8 | confirmed |
 | cartridge EEPROM 16Kbit | slot+0x02 | 1 | previous game state | game mode before the current one; the story engine only auto-saves when it is 4 or 5 | u8 | confirmed |
 | cartridge EEPROM 16Kbit | slot+0x03 | 1 | route | current character pair 0-3 (0 = Gon & Killua) | u8 | confirmed |
@@ -37,7 +39,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge EEPROM 16Kbit | slot+0x2C | 2 | strip picture | id of the picture strip shown in the scene (FFFF = none); used to redraw the scene after loading | u16le | likely |
 | cartridge EEPROM 16Kbit | slot+0x2E | 2 | background picture | id of the full-screen background picture (FFFF = none) | u16le | confirmed |
 | cartridge EEPROM 16Kbit | slot+0x30 | 2 | left portrait | character portrait on the left (FFFF = none) | u16le | confirmed |
-| cartridge EEPROM 16Kbit | slot+0x32 | 2 | right portrait | character portrait on the right (FFFF = none) | u16le | likely |
+| cartridge EEPROM 16Kbit | slot+0x32 | 2 | right portrait | character portrait on the right (FFFF = none) | u16le | confirmed |
 | cartridge EEPROM 16Kbit | slot+0x34 | 1 | music | id of the music playing, restarted after loading (FF = none) | u8 | confirmed |
 | cartridge EEPROM 16Kbit | slot+0x35 | 1 | last sound effect | id of the last sound effect requested | u8 | likely |
 | cartridge EEPROM 16Kbit | slot+0x36 | 16 | story flags B | 128 story flags (glossary entries etc.), tested by story condition kind 1 | bitflags | confirmed |

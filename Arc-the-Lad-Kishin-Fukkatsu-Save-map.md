@@ -4,94 +4,131 @@ Part of [Arc the Lad: Kishin Fukkatsu](Arc-the-Lad-Kishin-Fukkatsu#save-data); a
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (56 fields, 17 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (66 fields, 25 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
-| cartridge SRAM | 0000 | 16 | unused | Never written; zero in every state | - | likely |
-| cartridge SRAM | 0010 | 16 | signature | Fixed text ' sweet-and-sour ' marking the memory as formatted. Checked at every power-on; if it does not match, all 32 KB are cleared and the signature is written again | ascii | confirmed |
-| cartridge SRAM | 0020 | 8 | file 1 marker | Text 'CHONGARA' written when file 1 is saved; file 1 counts as present only if this marker and the checksum both match | ascii | confirmed |
-| cartridge SRAM | 0028 | 2 | location | Map the party is on: high byte = area, low byte = room/sub-map (0x0702 in the natural save, the bedroom). The area picks the place name shown in the save list and the field menu (here ギスレム) | u16le | confirmed |
-| cartridge SRAM | 002a | 2 | unknown (word after location) | Set to 0 when a new game starts; 0 in the natural save | u16le | guessed |
-| cartridge SRAM | 002c | 2 | current music (probably) | Number passed to the music/sound starter; 0x0c in the natural save | u16le | guessed |
-| cartridge SRAM | 002e | 96 | unknown (story/event area) | Mostly zero; one byte (0x35 = f0) set in the natural save. Probably story progress flags | bytes | guessed |
-| cartridge SRAM | 008e | 9 | three 3-byte entries | Table of three entries of 3 bytes; the game searches the first byte of each for an id, 0 = free entry. Meaning not identified (all zero in the natural save) | 3 x 3 bytes | likely |
-| cartridge SRAM | 0097 | 4 | unknown | Zero in the natural save | bytes | guessed |
-| cartridge SRAM | 009b | 3 | unknown (ff ff ff) | Set to ff ff ff when a new game starts | bytes | likely |
-| cartridge SRAM | 009e | 7 | unknown | Zero in the natural save | bytes | guessed |
-| cartridge SRAM | 00a5 | 1 | extra-block flag | When set, the 56-byte block at 055e-0595 is shown with the save list entry; cleared or set by the save menu. Meaning not identified; 0 in the natural save | u8 | guessed |
-| cartridge SRAM | 00a6 | 2 | unknown setting (0x0100 at start) | Set to 0x0100 at new game; subtracted from screen values by f000:6834 | u16le | guessed |
-| cartridge SRAM | 00a8 | 2 | window colour | Colour of the message/menu windows as a 12-bit colour (0x666 grey at new game). Written into the palette each time windows are drawn | u16le (0x0RGB) | confirmed |
-| cartridge SRAM | 00aa | 1 | flags | Bit flags; bit 2 changes how the save/load menu behaves. 0 in the natural save | bitflags | guessed |
-| cartridge SRAM | 00ab | 1 | unknown setting (7 at start) | Set to 7 at new game, 1 in the natural save | u8 | guessed |
-| cartridge SRAM | 00ac | 6 | party | The three party places, each the number of a character record (0-7), ffff = empty. Natural save: 0000 ffff ffff (one member). The save list shows the level/HP/MP of these characters | 3 x u16le | confirmed |
-| cartridge SRAM | 00b2 | 498 | unknown (items/flags area) | Mostly zero; 0189 = 02 and 01aa = d7 in the natural save. A byte table starting at 00b2 is read and written by the game (b000:0397-047c); probably items and story flags | bytes | guessed |
-| cartridge SRAM | 02a4 | 1 | play time: hours | Hours of play time (shown in the save list as HH:MM) | u8 | confirmed |
+| cartridge SRAM | 0000 | 16 | unused | Never written; zero in every save | - | likely |
+| cartridge SRAM | 0010 | 16 | signature | Fixed text ' sweet-and-sour ' marking the memory as formatted. Checked at every power-on: missing means the whole 32 KB is cleared and the signature rewritten | ascii | confirmed |
+| cartridge SRAM | 0020 | 8 | file 1 marker | Text 'CHONGARA' written when file 1 is saved; the file counts as present only if this marker and the checksum both match | ascii | confirmed |
+| cartridge SRAM | 0028 | 2 | location | Map the party is on: high byte = area, low byte = room (0x0702 in the real save, the bedroom). The area picks the place name in the file list and field menu | le u16 | confirmed |
+| cartridge SRAM | 002a | 2 | unknown (word after location) | Always 0; no code is known to read it | le u16 | unknown |
+| cartridge SRAM | 002c | 2 | current music | Number of the music track now playing (0x0c in the real save); stored right before the music driver is restarted | le u16 | likely |
+| cartridge SRAM | 002e | 96 | story flags (probably) | Nearly all zero; one byte (0x35 = f0) set in real saves. Probably story/event progress flags | bytes | guessed |
+| cartridge SRAM | 008e | 9 | three 3-byte entries | Table of three 3-byte entries; the game searches the first byte of each for an id (0 = free). All zero in real saves | 3 x 3 bytes | likely |
+| cartridge SRAM | 0097 | 4 | unknown | Zero in real saves | bytes | unknown |
+| cartridge SRAM | 009b | 3 | unknown (ff ff ff) | 0xFFFF + 0xFF written at new game; no reader found | bytes | unknown |
+| cartridge SRAM | 009e | 7 | unknown | Zero in real saves | bytes | unknown |
+| cartridge SRAM | 00a5 | 1 | extra-block flag | When set, the 56-byte block at 055e-0595 is copied along with the file-list entry | u8 | likely |
+| cartridge SRAM | 00a6 | 2 | timer step | Step subtracted from on-screen actor timers every tick (0x0100 default) | le u16 | likely |
+| cartridge SRAM | 00a8 | 2 | window colour | Colour of message/menu windows as 12-bit colour (0x666 grey default); written into the palette whenever windows are drawn | le u16 0x0RGB | confirmed |
+| cartridge SRAM | 00aa | 1 | flags | Bit flags; bit 2 switches menu behaviour (save menu and item list test it). 0 in real saves | bitflags | likely |
+| cartridge SRAM | 00ab | 1 | display select (probably) | 7 at new game, 1 in the real save; read when drawing the party panels |  u8 | guessed |
+| cartridge SRAM | 00ac | 6 | party | The three party slots, each a character record number 0-7 (0xFFFF = empty). Real save: one member. The list shows these characters' level/HP/MP | 3 x le u16 | confirmed |
+| cartridge SRAM | 00b2 | 256 | item counts | Owned count (0-99) of each item id; adding caps at 99, removing at 0 also unlists the id. Real save: item 215 x2 (item 248 holds 215, above the cap, so high ids may be flags instead) | 256 x u8 | confirmed |
+| cartridge SRAM | 01b2 | 238 | unknown | Zero in real saves; no code references found | bytes | unknown |
+| cartridge SRAM | 02a0 | 2 | money high | High part of the money 0-9999; value = high*1000 + low, max 9,999,999 (0 in the real save) | le u16 | confirmed |
+| cartridge SRAM | 02a2 | 2 | money low | Low part of the money 0-999 | le u16 | confirmed |
+| cartridge SRAM | 02a4 | 1 | play time: hours | Hours of play time (list shows HH:MM) | u8 | confirmed |
 | cartridge SRAM | 02a5 | 1 | play time: minutes | Minutes 0-59 | u8 | confirmed |
 | cartridge SRAM | 02a6 | 1 | play time: seconds | Seconds 0-59 | u8 | confirmed |
-| cartridge SRAM | 02a7 | 1 | play time: 1/76 s | Frame counter within the second (0-75) | u8 | confirmed |
-| cartridge SRAM | 02a8 | 1 | party X position | Party column on the map in 24-pixel tiles | u8 | likely |
-| cartridge SRAM | 02a9 | 1 | party Y position | Party row on the map in 24-pixel tiles | u8 | likely |
-| cartridge SRAM | 02aa | 1 | unknown | Zero | u8 | guessed |
-| cartridge SRAM | 02ab | 1 | unknown (entry/facing number) | Copied from a value 0-5 when a map is entered; used to pick the spot on one special map | u8 (written as a word) | guessed |
-| cartridge SRAM | 02ac | 688 | character records | Eight character records of 86 bytes (0x56), character n at 02ac + n*0x56. Record 0 is the hero; the others hold the prologue characters. Rows below give the offsets inside one record | 8 x 86 bytes | confirmed |
-| cartridge SRAM | 02ac+n*56+00 | 1 | character: unknown | 0 in all records (in record 0 this byte is also the high byte of the word at 02ab) | u8 | guessed |
-| cartridge SRAM | 02ac+n*56+01 | 1 | character: level | Character level (LV in the save list and status) | u8 | confirmed |
-| cartridge SRAM | 02ac+n*56+02 | 2 | character: unknown | 0 in all records | u16le | guessed |
-| cartridge SRAM | 02ac+n*56+04 | 2 | character: experience | Experience points: 0 at level 1, 104 at level 2, 348-1851 at levels 10-20 | u16le | likely |
-| cartridge SRAM | 02ac+n*56+06 | 2 | character: HP (second value) | Equal to the shown HP in every record; probably maximum HP | u16le | guessed |
-| cartridge SRAM | 02ac+n*56+08 | 2 | character: MP (second value) | Equal to the shown MP in every record; probably maximum MP | u16le | guessed |
-| cartridge SRAM | 02ac+n*56+0a | 2 | character: stat | Grows with level; probably a battle stat (attack/defence) | u16le | guessed |
-| cartridge SRAM | 02ac+n*56+0c | 2 | character: stat | Grows with level; probably a battle stat | u16le | guessed |
-| cartridge SRAM | 02ac+n*56+0e | 9 | character: stats | Small per-character numbers; probably further stats | bytes | guessed |
-| cartridge SRAM | 02ac+n*56+17 | 2 | character: HP | HP shown in the save list and status (34 for the hero) | u16le | confirmed |
-| cartridge SRAM | 02ac+n*56+19 | 2 | character: MP | MP shown in the save list and status (25 for the hero) | u16le | confirmed |
-| cartridge SRAM | 02ac+n*56+1b | 3 | character: unknown (per character) | Different for every character; looks like a pointer into game data | bytes | guessed |
-| cartridge SRAM | 02ac+n*56+1e | 14 | character: unknown | Small values | bytes | guessed |
-| cartridge SRAM | 02ac+n*56+2c | 1 | character: character number | Equals the record number | u8 | likely |
-| cartridge SRAM | 02ac+n*56+2d | 13 | character: unknown | Zero | bytes | guessed |
-| cartridge SRAM | 02ac+n*56+3a | 1 | character: character number (copy) | Equals the record number | u8 | likely |
-| cartridge SRAM | 02ac+n*56+3b | 6 | character: unknown | Zero | bytes | guessed |
-| cartridge SRAM | 02ac+n*56+41 | 6 | character: unknown (ff x6) | ff in every record; probably empty equipment or item places | bytes | guessed |
-| cartridge SRAM | 02ac+n*56+47 | 15 | character: unknown | Zero | bytes | guessed |
-| cartridge SRAM | 055c | 2 | unknown | Zero | bytes | guessed |
-| cartridge SRAM | 055e | 56 | extra block | 56-byte block shown with the save list entry when the flag at 00a5 is set. Zero in the natural save | bytes | likely |
-| cartridge SRAM | 0596 | 2 | file 1 checksum | 16-bit sum of all bytes 0020-0595 (marker + data). Recomputed: 0x5b88 on the natural save | u16le | confirmed |
-| cartridge SRAM | 0598 | 1400 | file 2 | Same layout as file 1 (0020-0597) shifted by 0x578; marker 'DIECBECK'; empty in the natural save | as file 1 | confirmed |
-| cartridge SRAM | 0b10 | 1400 | file 3 | Same layout as file 1 shifted by 0xaf0; marker 'TEO(^o^)'; empty in the natural save | as file 1 | confirmed |
-| cartridge SRAM | 1088 | 1677 | suspend record | Marker '.SHANTE.' (8 bytes), then 0x683 bytes of game data (the same data as a file plus 0x115 more bytes), then a 16-bit byte-sum at 1713. The title menu offers Continue when it is valid and no file is. Empty in the natural save; not seen being written | marker + data + sum16 | likely |
+| cartridge SRAM | 02a7 | 1 | play time: 1/76 s | Frame ticks within the second, 0-75 | u8 | confirmed |
+| cartridge SRAM | 02a8 | 1 | party tile X | Party column on the map in 24-pixel tiles | u8 | confirmed |
+| cartridge SRAM | 02a9 | 1 | party tile Y | Party row on the map in 24-pixel tiles | u8 | confirmed |
+| cartridge SRAM | 02aa | 1 | unknown | Zero; no code references found | u8 | unknown |
+| cartridge SRAM | 02ab | 1 | map-entry variant | Entry-spot variant 0-5 copied in when a map is entered; picks the spot on maps with several entries (written as a word, high byte overlaps record 0 byte +0) | u8 | likely |
+| cartridge SRAM | 02ac | 688 | character records | Eight 86-byte records (0x56 each), character n at 02ac + n*0x56. Record 0 is the hero; the rest hold earlier companions. Rows below give offsets inside one record | 8 x 86 bytes | confirmed |
+| cartridge SRAM | 02ac+n*56+00 | 1 | character: pad | 0 in all records (in record 0 also the high byte of the word at 02ab) | u8 | unknown |
+| cartridge SRAM | 02ac+n*56+01 | 1 | character: level | Level shown in the file list and status | le u8 | confirmed |
+| cartridge SRAM | 02ac+n*56+02 | 2 | character: unknown | 0 in all records | le u16 | unknown |
+| cartridge SRAM | 02ac+n*56+04 | 2 | character: experience | Experience points; the status screen bars it against the next-level table | le u16 | confirmed |
+| cartridge SRAM | 02ac+n*56+06 | 2 | character: max HP | Maximum HP (bar maximum; current HP below never exceeds it) | le u16 | confirmed |
+| cartridge SRAM | 02ac+n*56+08 | 2 | character: max MP | Maximum MP (bar maximum) | le u16 | confirmed |
+| cartridge SRAM | 02ac+n*56+0a | 2 | character: stat A | Base battle stat; displayed as base + bonus, clamped 0-999 | le u16 | likely |
+| cartridge SRAM | 02ac+n*56+0c | 2 | character: stat B | Base battle stat; displayed as base + bonus, clamped 0-999 | le u16 | likely |
+| cartridge SRAM | 02ac+n*56+0e | 1 | character: stat C | Base battle stat; displayed as base + bonus, clamped 0-99 | u8 | likely |
+| cartridge SRAM | 02ac+n*56+0f | 2 | character: stat D | Base battle stat (high byte +10 is 0); displayed as base + bonus, clamped 0-999 | le u16 | likely |
+| cartridge SRAM | 02ac+n*56+11 | 5 | character: unknown | Per-character bytes, no reader found | bytes | unknown |
+| cartridge SRAM | 02ac+n*56+16 | 1 | character: unknown | 0x05 in every record | u8 | unknown |
+| cartridge SRAM | 02ac+n*56+17 | 2 | character: HP | Current HP shown in the file list and status (34 for the hero) | le u16 | confirmed |
+| cartridge SRAM | 02ac+n*56+19 | 2 | character: MP | Current MP shown in the file list and status (25 for the hero) | le u16 | confirmed |
+| cartridge SRAM | 02ac+n*56+1b | 3 | character: equipment (probably) | Three icon ids drawn on the status page, probably equipped items | 3 x u8 | likely |
+| cartridge SRAM | 02ac+n*56+1e | 2 | character: bonus A | Signed bonus added to stat A for display (can be negative) | le s16 | likely |
+| cartridge SRAM | 02ac+n*56+20 | 2 | character: bonus B | Signed bonus added to stat B for display | le s16 | likely |
+| cartridge SRAM | 02ac+n*56+22 | 1 | character: bonus C | Signed bonus added to stat C for display (one record holds -20) | s8 | likely |
+| cartridge SRAM | 02ac+n*56+23 | 2 | character: bonus D | Signed bonus added to stat D for display | le s16 | likely |
+| cartridge SRAM | 02ac+n*56+25 | 7 | character: unknown | Zero | bytes | unknown |
+| cartridge SRAM | 02ac+n*56+2c | 1 | character: number | Equals the record number 0-7 | u8 | likely |
+| cartridge SRAM | 02ac+n*56+2d | 13 | character: unknown | Zero | bytes | unknown |
+| cartridge SRAM | 02ac+n*56+3a | 1 | character: number (copy) | Equals the record number | u8 | likely |
+| cartridge SRAM | 02ac+n*56+3b | 6 | character: unknown | Zero | bytes | unknown |
+| cartridge SRAM | 02ac+n*56+41 | 6 | character: unknown (ff x6) | 0xFF in every record | bytes | guessed |
+| cartridge SRAM | 02ac+n*56+47 | 15 | character: unknown | Zero | bytes | unknown |
+| cartridge SRAM | 055c | 2 | unknown | Zero | bytes | unknown |
+| cartridge SRAM | 055e | 56 | extra block | 56-byte block copied with the file-list entry when the flag at 00a5 is set; zero in real saves | bytes | likely |
+| cartridge SRAM | 0596 | 2 | file 1 checksum | 16-bit plain sum of bytes 0020-0595 (marker + data); recomputed 0x5b88 on the real save | le u16 | confirmed |
+| cartridge SRAM | 0598 | 1400 | file 2 | Same layout as file 1 shifted by 0x578; marker 'DIECBECK' | as file 1 | confirmed |
+| cartridge SRAM | 0b10 | 1400 | file 3 | Same layout as file 1 shifted by 0xaf0; marker 'TEO(^o^)' | as file 1 | confirmed |
+| cartridge SRAM | 1088 | 1677 | suspend record | Marker '.SHANTE.' + 0x683 data bytes (the file data plus 0x115 more, RAM 0d6e-0e82) + 16-bit byte-sum at 1713. The title offers Continue when it verifies and no file does. No writer found in disassembled code | marker + data + sum16 | likely |
 | cartridge SRAM | 1715 | 26827 | unused | Never written | - | likely |
-| cartridge SRAM | 7fe0 | 16 | signature copy | Second copy of ' sweet-and-sour '. If the first copy matches but this one does not, the game stops at power-on | ascii | confirmed |
+| cartridge SRAM | 7fe0 | 16 | signature copy | Second copy of ' sweet-and-sour '. First copy good but this one bad stops the game at power-on | ascii | confirmed |
 | cartridge SRAM | 7ff0 | 16 | unused | Never written | - | likely |
-| built-in EEPROM | 0000 | 2048 | unused | Not used for saves: identical to the blank state in the natural save | - | likely |
+| built-in EEPROM | 0000 | 2048 | unused | Not used for saves: identical to blank in every save | - | likely |
 
 ## Saved fields (6)
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x10010-1001f | 16 | sram_signature | code f000:30d4; boot-time reads a test save f000:30f7 | f000:313b |
-| 0x17fe0-17fef | 16 | sram_signature_copy | code f000:30d4; boot-time reads f000:3113 | f000:3150 |
-| 0x10020-10027 | 8 | sram_file1_marker | code f000:31a0; boot-time reads f000:31da | f000:322e |
+| 0x10010-1001f | 16 | sram_signature | code f000:30d4; boot reads f000:30f7 | f000:313b |
+| 0x17fe0-17fef | 16 | sram_signature_copy | code f000:30d4; boot reads f000:3113 | f000:3150 |
+| 0x10020-10027 | 8 | sram_file1_marker | code f000:31a0; boot reads f000:31da | f000:322e |
 | 0x10028-10595 | 1390 | sram_file1_data | code f000:3283/f000:32b1 | f000:32b1 |
-| 0x10596-10597 | 2 | sram_file1_sum | code f000:32fa; recomputed a test save 0x5b88 | f000:3255 |
-| 0x11088-11714 | 1677 | sram_suspend_slot | code f000:31a0 slot 3; d000:6824 | f000:316c? (not seen) |
+| 0x10596-10597 | 2 | sram_file1_sum | code f000:32fa; recomputed on 3 real saves | f000:3255 |
+| 0x11088-11714 | 1677 | sram_suspend_slot | code f000:31a0 slot 3; title d000:6824 | (none found) |
 
-## Game code that changes saved values (13)
+## Game code that changes saved values (38)
 
 | Address | Name | Updates |
 |---|---|---|
 | f000:30d4 | check_or_format_sram | sram_signature, sram_signature_copy, whole SRAM cleared |
 | f000:31a0 | slot_op(BX slot 0-3, CX op: 0 verify,1 write marker,2 write sum,3 load to RAM 0800,4 save RAM 0800) | slot marker,  slot data,  slot sum,  RAM 0800.. |
-| f000:32fa | byte_sum16(SI,CX) | BX |
+| f000:32fa | byte_sum16(SI,CX)->BX | RAM BX |
 | f000:316c | save_file(BL) | slot via ops 1, 4, 2 |
-| f000:3185 | verify_and_load_slot(BL) | RAM 0800-0d6d (or 0e82) |
-| b000:498a | save_load_menu | 087d, 0d36 cleared, 11a0..11a6 |
-| b000:3773 | draw_file_list | 11a2, 11ee list, 3800 buffer |
-| d000:47e5 | set_location | 0800 |
-| b000:e12a | play_time_tick | 0a7c-0a7f |
-| e000:2fbe | update_party_tile | 0a80, 0a81 |
-| d000:1134 | map_enter_entry | 0a83 |
-| f000:0c20 | new_game_init | 0800, 0802, 087e, 0880, 0882, 0883, 0884-0889, 0873, 0875 |
+| f000:3185 | verify_and_load_slot(BL) | RAM 0800-0d6d (or 0e82) if verify passes |
+| d000:6558 | title_boot | boot checks,  Load/Continue preselect |
+| b000:498a | save_load_menu | slots via save_file/verify_and_load; 087d, 0d36, 11a0..11a6, 124a |
+| b000:3773 | draw_file_list | 11a2 results, 11ee members, 3800 entries,  c000 backup |
+| b000:4276 | draw_file_preview | preview panel; c000 backup |
+| b000:433b | draw_party_panels | party member panels |
+| d000:47e5 | set_location | RAM 0800 |
+| d000:1134 | map_enter_entry | RAM 0a83 |
+| b000:e12a | play_time_tick | RAM 0a7c-0a7f, 1249 |
+| e000:2fbe | update_party_tile | RAM 0a80, 0a81, 0f45, 0f46 |
+| f000:0c20 | new_game_init | 0800, 0802, 087e, 0880, 0882, 0883, 0884-0889, 0873, 0875, 0f81 + engine vecs |
 | b000:41fa | new_game_from_menu | RAM 0800-0eff cleared + same defaults |
+| 8000:bed2 | place_name_no | AX = place-name number |
+| b000:0397 | item_get | AX = count:8\|id |
+| b000:03a3 | item_add | RAM 088a+AL (cap 99),  category list |
+| b000:040b | item_remove | RAM 088a+AL (floor 0),  category list |
+| b000:059b | count_items_d7 | AX = sum over item ids d7-dc |
+| b000:05c4 | count_items_e7 | AX = sum over item ids e7-ee |
+| b000:e192 | money_add | RAM 0a78/0a7a (cap 9, 999, 999); 1 ok / 0 fail |
+| b000:e208 | money_spend | RAM 0a78/0a7a; 1 ok / 0 if insufficient |
+| b000:e26a | format_number | RAM 0f92 glyph buffer |
+| f000:8c61 | music_start | RAM 0804,  music driver |
+| 8000:b56e | draw_bar | VRAM bar tiles |
+| 9000:baa1 | exp_table | AX = level-table pointer |
+| b000:9d38 | status_screen | status screen |
+| b000:9fe1 | stats_page | character stats page (bars + base+bonus stats) |
+| b000:2722 | shop | buy/sell UI |
+| b000:aceb | field_menu | field menu (time/items/party) |
+| 8000:3748 | event_script | event/map script dispatcher |
+| f000:755d | palette_set_WINDOW | window palette |
+| f000:3496 | table_search_A | AX search result |
+| f000:34b7 | table_search_B | AX search result |
+| 5000:2247 | battle_write_76 | RAM 0e76 (suspend-only) |
+| 5000:24ad | battle_write_77 | RAM 0e77 (suspend-only); reads party |

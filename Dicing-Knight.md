@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/dicing-knight/title-menus/f000202.png"><img src="images/dicing-knight/title-menus/f000202.png" width="224" alt="Dicing Knight. screenshot"></a> <a href="images/dicing-knight/title-menus/f000044.png"><img src="images/dicing-knight/title-menus/f000044.png" width="224" alt="Dicing Knight. screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 3 pictures: [screenshot gallery](Dicing-Knight-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Dicing-Knight-Screenshots).
 
 ## Hidden features and debug menus
 

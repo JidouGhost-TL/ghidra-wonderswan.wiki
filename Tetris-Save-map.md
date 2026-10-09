@@ -4,18 +4,20 @@ Part of [Tetris](Tetris#save-data); all games: [Home](Home), [Save data](Save-Da
 
 Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-## Save layout (54 fields, 42 confirmed)
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tetris/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tetris/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+## Save layout (54 fields, 45 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
 
 | Memory | Offset | Size | Field | Meaning | Format | Certainty |
 |---|---|---|---|---|---|---|
 | cartridge EEPROM | 0x00 | 1 | ghost piece | Ghost piece option: 0 = ON, 1 = OFF | u8 | confirmed |
-| cartridge EEPROM | 0x01 | 1 | hold | Hold option: 0 = ON, 1 = OFF | u8 | likely |
+| cartridge EEPROM | 0x01 | 1 | hold | Hold option: 0 = ON, 1 = OFF | u8 | confirmed |
 | cartridge EEPROM | 0x02 | 1 | next piece | Number of next pieces shown: 0 = OFF, 1-3 (default 3) | u8 | confirmed |
 | cartridge EEPROM | 0x03 | 1 | option cursor | Position of the OPTION menu cursor when the save was made (0-9; 9 = EXIT). Loaded back but reset when the menu opens; not a setting | u8 | confirmed |
-| cartridge EEPROM | 0x04 | 1 | bgm | Music option: 0 = ON, 1 = OFF | u8 | likely |
-| cartridge EEPROM | 0x05 | 1 | se | Sound effects option: 0 = ON, 1 = OFF | u8 | likely |
+| cartridge EEPROM | 0x04 | 1 | bgm | Music option: 0 = ON, 1 = OFF | u8 | confirmed |
+| cartridge EEPROM | 0x05 | 1 | se | Sound effects option: 0 = ON, 1 = OFF | u8 | confirmed |
 | cartridge EEPROM | 0x06 | 3 | marathon 1 name | Marathon ranking, place 1: player initials, three letter codes | u8 x3 (letter index) | likely |
 | cartridge EEPROM | 0x09 | 1 | marathon 1 pad | unused, always 0 | zero | confirmed |
 | cartridge EEPROM | 0x0a | 4 | marathon 1 score | Marathon ranking, place 1: score (max 999,999,999) | u32le | confirmed |
@@ -69,14 +71,14 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 | RAM | Size | Name | Meaning | Written by (routines) |
 |---|---|---|---|---|
-| 0x054e-05bf | 114 | save_image | code 4000:77b6/7a8d/7a41; diff test saves | 4000:77b6,4000:7a41,4000:9f58 |
-| 0x054e | 1 | sv_ghost | code 4000:77d1; diff test saves | 4000:77b6 |
-| 0x054f | 1 | sv_hold | code 4000:77d7 | 4000:77b6 |
-| 0x0550 | 1 | sv_next | code 4000:77dd; diff test saves | 4000:77b6 |
-| 0x0551 | 1 | sv_opt_cursor | code 4000:77e3 | 4000:77b6 |
-| 0x0552 | 1 | sv_bgm | code 4000:77e9 | 4000:77b6 |
-| 0x0553 | 1 | sv_se | code 4000:77ef | 4000:77b6 |
-| 0x0554-05bf | 108 | sv_rankings | code 4000:77f2-79e0 | 4000:77b6 |
+| 0x054e-05bf | 114 | save_image | code 4000:77b6/7a8d/7a41/0d18/35fc; diffs across 6 saves | 4000:77b6,4000:7a41,4000:9f58,4000:35fc |
+| 0x054e | 1 | sv_ghost | code 4000:77ce; diff (GHOST toggled) | 4000:77b6 |
+| 0x054f | 1 | sv_hold | code 4000:77d1; diff (HOLD toggled) | 4000:77b6 |
+| 0x0550 | 1 | sv_next | code 4000:77da; diff (NEXT toggled) | 4000:77b6 |
+| 0x0551 | 1 | sv_opt_cursor | code 4000:77e0; diff (9 in EXIT saves) | 4000:77b6 |
+| 0x0552 | 1 | sv_bgm | code 4000:77e9; diff (BGM toggled) | 4000:77b6 |
+| 0x0553 | 1 | sv_se | code 4000:77ef; diff (SE toggled) | 4000:77b6 |
+| 0x0554-05bf | 108 | sv_rankings | code 4000:77f2-79e0; bytes match ROM defaults | 4000:77b6 |
 | 0x054e-054f | 2 | eep_000 | earlier: treated as one 2-byte field; DISPROVEN: bytes 054e/054f are two separate options (ghost, hold) | 18 |
 | 0x0550 | 1 | eep_002 | [earlier row; superseded by row above] | 7 |
 | 0x0551 | 1 | eep_003 | [earlier row; superseded by row above] | 2 |
@@ -84,7 +86,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 0x0553 | 1 | eep_005 | [earlier row; superseded by row above] | 2 |
 | 0x0554-05be | 107 | eep_006 | earlier: one 107-byte field; refined: 0554-05bf rankings (see sv_rankings) | 2 |
 
-## Game code that changes saved values (31)
+## Game code that changes saved values (44)
 
 | Address | Name | Updates |
 |---|---|---|
@@ -96,12 +98,25 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | 4000:7b0c | save_check_compute | check word |
 | 4000:77b6 | save_build_and_write | save_image 054e-05bf |
 | 4000:72cb | save_load_or_default | options + ranking tables |
-| 4000:6151 | option_menu | 0426, 0429, 042a, 042b, 042c, 042d |
-| 4000:4e6b | rank_store_result | ranking record |
+| 4000:0cfe | boot_init_save | 04be/04c0/04c1,  then save load |
+| 4000:6151 | option_menu | 0426, 0429, 042a, 042b, 042c, 042d; saves on EXIT |
+| 4000:63cd | option_draw_cursor | - |
+| 4000:6525 | option_draw_toggles | - |
+| 4000:4e6b | rank_store_result | ranking record at [0536] |
 | 4000:4c20 | rank_find_place | 0536,  shifts records |
-| 4000:3bb7 | name_entry | record name bytes,  then 4000:4e6b + 4000:77b6 |
-| 4000:35fc | score_lines_update | 040f-0412,  0423 |
-| 4000:a3d5 | play_clock | 0419, 041a, 041b |
+| 4000:3bb7 | result_name_entry | record name bytes,  then 4000:4e6b + 4000:77b6 |
+| 4000:35fc | score_lines_update | 040f-0412,  0423,  041e,  021e,  digits |
+| 4000:a3d5 | play_clock | 0419, 041a, 041b + digit mirrors |
+| 4000:1cf6 | mode_init | clock/lines/mode flags per 04aa |
+| 4000:0d18 | game_clear_state | 040f, 0406, 0423, 041e (from 04be),  digits,  scratch |
+| 4000:4b07 | digits_expand | digit bytes at dst |
+| 4000:9f20 | mem_copy | dst |
+| 4000:9f58 | mem_fill | dst |
+| 4000:66a8 | marathon_ranking_view | - |
+| 4000:6b28 | lines40_ranking_view | - |
+| 4000:6f1f | min3_ranking_view | - |
+| 4000:6870 | marathon_row_draw | - |
+| 4000:8a3b | credits_view | - |
 | 4000:0d18 | set_v0423_const *(guessed)* | - |
 | 4000:1b5a | set_v041b_const *(guessed)* | - |
 | 4000:1c24 | set_v041b_const *(guessed)* | - |

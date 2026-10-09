@@ -26,7 +26,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x580c-0x66fb (3,824 bytes) <-> RAM 0x0842
 - SRAM 0x480c-0x56fb (3,824 bytes) <-> RAM 0x0842
 
-**Checksum:** A 16-bit sum of the payload bytes is stored at header offset +4, following the "INTI" signature and preceding the length field, with the check code at 2000:0cf3. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each save block carries a 16-bit sum of its payload bytes at header offset +4, after the INTI signature: the game save sums 0x466 bytes and the system data block sums 0xef0 bytes. The sum is computed when saving (2000:1188), checked at boot before use (2000:0db6, copy A then copy B, 3 tries each), and verified again over the RAM copy after loading (2000:144f); if both copies fail, the game behaves as if no save exists (new game / rebuilt system defaults).
 
 **What the save holds:** 58 fields are mapped, including game save, copy B, game save: signature, game save: checksum, game save: payload length, game save: format byte, game save: block number, game save: valid flag, program deck slots, chip folder, chip collection, money, play time ticks, system data, copy B, system data: header and more.
 
@@ -39,6 +39,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Some system data is also written by itself the first time the game is switched on.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/rockman-exe-n1-battle/rockman-exe-n1-battle.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Rockman EXE N1 Battle save map](Rockman-EXE-N1-Battle-Save-map)**
 

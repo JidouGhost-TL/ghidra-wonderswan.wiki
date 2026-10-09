@@ -40,19 +40,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x7d08-0x7f07 (512 bytes) <-> RAM 0xfc00
 - SRAM 0x20-0x21 (2 bytes) <-> RAM 0x06de
 
-**Checksum:** A "CS" marker (0x5343) is followed by a 48-bit sum of little-endian words, stored as three words (low, carry, and carry-of-carry): for a file this covers 0x6F8 words from the file base and is stored at base+0xDF8, and for the suspend block it covers 0x2A78 words from 0x2A50 and is stored at 0x7F48. Verified by recomputing it over real saves made by playing.
+**Checksum:** Each game file and the suspend snapshot end with the text CS and a 48-bit checksum - the sum of every 16-bit little-endian word in the block (tag included), stored as three words (low, carry, carry-of-carry) - covering file offsets 0x000-0xDEF and stored at file offset 0xDF8 for files (code f000:0911 writes it, f000:095a checks it), or covering 0x2A50-0x7F3F and stored at 0x7F48 for the suspend snapshot (f000:0a37 / f000:0af5). A slot loads only if its tag reads THISAREAISUSED!! and the checksum matches (tag compare f000:0e58); otherwise the title offers no Load/Continue for it, and the header and shared album have no checksum. Verified by recomputing it over real saves made by playing.
 
-**What the save holds:** 50 fields are mapped, including signature, last file, build date, file1 tag, file1 album flags, file1 play time, file1 check magic, file1 checksum, file, suspend tag, suspend check magic, suspend checksum, album tag, album flags and more.
+**What the save holds:** 52 fields are mapped, including signature, last file, build date, file1 tag, file1 album flags, file1 play time, file1 check magic, file1 checksum, file, suspend tag, suspend play time, suspend check magic, suspend checksum, album tag and more.
 
 **How to save and load:**
 
-- The game has three save files on the cartridge. When the game offers to save (the first time right after the opening), pick a file 1-3 and answer はい; each file shows the scenario, level, deck size, place, goal and play time.
+- The game has three save files on the cartridge. When the game offers to save (the first time right after the opening), pick a file 1-3 and answer はい; each file entry shows its name and play time.
 - To load a file: at the title choose Load Game and pick the file.
-- Opening the Y menu during play also takes a quick snapshot of the exact moment (even mid-battle). Choosing 中断 (Suspend) in that menu returns to the title and keeps the snapshot; choosing Resume discards it.
-- To go back to a suspended game: at the title choose Continue (it appears only while a snapshot exists).
+- Opening the in-play menu during the game also takes a quick snapshot of the exact moment (even mid-battle). Choosing 中断 (Suspend) in that menu returns to the title and keeps the snapshot; choosing Resume discards it.
+- To go back to a suspended game: at the title choose Continue (it appears only while a snapshot exists). Loading it consumes the snapshot: it is gone if you leave to the title again without suspending.
 - The Album on the title screen keeps what you have seen across all files.
 
 **Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wild-card/wild-card.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wild-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wild-card/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Detailed map of the saved fields traced so far: [Wild Card save map](Wild-Card-Save-map)**
 
