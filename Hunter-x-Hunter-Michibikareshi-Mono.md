@@ -1,0 +1,261 @@
+# Hunter × Hunter: Michibikareshi Mono
+
+**Japanese title:** HUNTER×HUNTER 〜導かれし者〜（はんたーはんたー みちびかれしもの）
+
+<a href="images/hunter-x-hunter-michibikareshi-mono/title-menus/f000448.png"><img src="images/hunter-x-hunter-michibikareshi-mono/title-menus/f000448.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a>
+
+**Hunter × Hunter: Michibikareshi Mono** (Japanese: HUNTER×HUNTER 〜導かれし者〜) is a WonderSwan Color game. **Release:** Japan: 23 August 2001. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`).
+
+**What's documented here:** developer options menu, developer options menu (hold-B version), control all battle slots (BATTL), nen mini-game: opponent frozen (MINI) and more that you can open with a patch from this page; 35 passwords with their effects; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000068.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000068.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000368.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000368.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f000736.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f000736.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001304.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001304.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001420.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001420.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a> <a href="images/hunter-x-hunter-michibikareshi-mono/opening/f001896.png"><img src="images/hunter-x-hunter-michibikareshi-mono/opening/f001896.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 80 pictures: [screenshot gallery](Hunter-x-Hunter-Michibikareshi-Mono-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `9402bca9`, SHA-256 `a24d5b98e6657b2f14ba914712558dc2bbf07239de3af33cb5b0c41de70a2009`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-options-menu"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png" width="224" alt="Developer options menu"><br><sub>Developer options menu</sub></a></td></tr>
+</table>
+
+### Developer options menu
+
+**Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · Tested in an emulator.
+
+A debug version of the OPTION screen. Instead of COLOR BAR, MINI GAME LEVEL and PASSWORD it lists SOUND (BGM/SE sound test: X2/X4 change the number, X3 moves to SE, A plays), BATTL and MINI (ON/OFF cheat switches), KEY and EVENT (editors for the game's story switches: X2/X4 step the switch number by 1, X1/X3 by 10, and the switch's OFF/ON state is shown) and SCLEEN (A shows colour bars, A again plays an event scene). X1/X3 move between rows, A enters a row, B leaves it. Debug mode also shows the hidden hunter/spider/Jenny point counters as numbers. The game disables it with a skipped check that set it when B was held at power-on; this patch forces it on, another patch restores the hold-B check (see below).
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; during the opening press START, then A at PUSH START BUTTON: the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A
+
+**What you should see:** The OPTION screen lists SOUND, BATTL, MINI, KEY, EVENT and SCLEEN.
+
+**How to leave:** Press B on the OPTION list: you return to the title screen (the opening plays again).
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png" width="224" alt="The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN)."></a><br><sub>The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN).</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/options-retail-layout.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/options-retail-layout.png" width="224" alt="The normal Option menu of the unmodified game, for comparison."></a><br><sub>The normal Option menu of the unmodified game, for comparison.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-sound.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-sound.png" width="224" alt="Debug OPTION, SOUND row: A enters, X2 sets BGM 1, A plays."></a><br><sub>Debug OPTION, SOUND row: A enters, X2 sets BGM 1, A plays.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-key-on.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-key-on.png" width="224" alt="KEY editor: switch 1 reads ON."></a><br><sub>KEY editor: switch 1 reads ON.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-key-11.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-key-11.png" width="224" alt="KEY editor after X1 (+10): switch 11."></a><br><sub>KEY editor after X1 (+10): switch 11.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-event.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-event.png" width="224" alt="EVENT editor: X1 adds 10, X2 adds 1 (switch 11)."></a><br><sub>EVENT editor: X1 adds 10, X2 adds 1 (switch 11).</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-scleen-bars.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-scleen-bars.png" width="224" alt="A on SCLEEN: a colour-bar screen."></a><br><sub>A on SCLEEN: a colour-bar screen.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-scleen-scene.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/mi-debug-options-scleen-scene.png" width="224" alt="A again plays a scene (Gon and Killua); B returns to OPTION."></a><br><sub>A again plays a scene (Gon and Killua); B returns to OPTION.</sub></td></tr>
+</table>
+
+### Developer options menu (hold-B version)
+
+**Needs a patch:** [download debug-bootcombo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-bootcombo.ips) (15 bytes) · Tested in an emulator.
+
+The same debug OPTION screen as above, but this patch restores the game's own switch instead of forcing debug mode on: the game turns debug mode on only when B is held at power-on, so with this patch applied the game plays normally unless you hold B.
+
+**How to get there** (with the patch applied):
+
+1. Hold B while switching on the console (about 3 seconds)
+2. During the opening press START, then A at PUSH START BUTTON
+3. On the title menu press X2 twice to move to オプション, then press A
+
+**What you should see:** The debug OPTION screen with SOUND, BATTL, MINI, KEY, EVENT and SCLEEN. Without holding B the normal OPTION screen appears.
+
+**How to leave:** Press B on the OPTION list: you return to the title screen (the opening plays again).
+
+### Control all battle slots (BATTL)
+
+**Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
+
+The BATTL switch on the debug options screen. With it ON, the player gives commands for all four battle slots, including those normally run by the game.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; during the opening press START, then A at PUSH START BUTTON: the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A
+3. Move to BATTL and set it to ON with X2
+4. Start or continue a game and enter a battle
+
+**What you should see:** You choose the commands for all four fighters in battle.
+
+**How to leave:** Set the switch back to OFF on the debug OPTION screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png" width="224" alt="The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN)."></a><br><sub>The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN).</sub></td></tr>
+</table>
+
+### Nen mini-game: opponent frozen (MINI)
+
+**Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
+
+With the MINI switch ON on the debug options screen, the opponent in the Nen push mini-game never pushes back.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; during the opening press START, then A at PUSH START BUTTON: the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A
+3. Move to MINI and set it to ON with X2
+4. Play the Nen mini-game
+
+**What you should see:** The opponent does not push.
+
+**How to leave:** Set the switch back to OFF on the debug OPTION screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png" width="224" alt="The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN)."></a><br><sub>The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN).</sub></td></tr>
+</table>
+
+### Slot mini-game: bonus shown and chosen by hand
+
+**Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
+
+In debug mode the slot mini-game shows its hidden bonus lamps; with the MINI switch ON you can also pick the bonus yourself.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; during the opening press START, then A at PUSH START BUTTON: the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A
+3. Move to MINI and set it to ON with X2
+4. Play the slot mini-game
+
+**What you should see:** The bonus lamps are visible and the bonus can be chosen manually.
+
+**How to leave:** Set the switch back to OFF on the debug OPTION screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png" width="224" alt="The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN)."></a><br><sub>The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN).</sub></td></tr>
+</table>
+
+### Tailing and auction mini-games: fast step (MINI)
+
+**Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
+
+With the MINI switch ON on the debug options screen, the tailing and auction mini-games advance in fast steps.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; during the opening press START, then A at PUSH START BUTTON: the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A
+3. Move to MINI and set it to ON with X2
+4. Play the tailing or auction mini-game
+
+**What you should see:** The mini-game moves forward faster.
+
+**How to leave:** Set the switch back to OFF on the debug OPTION screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png"><img src="images/hunter-x-hunter-michibikareshi-mono/debug/options-debug-layout.png" width="224" alt="The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN)."></a><br><sub>The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN).</sub></td></tr>
+</table>
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### Bonus password screen
+
+16 codes: 16 tested: typed in an emulator and accepted.
+
+**Where to enter:**
+
+1. Switch on the console (no save needed); during the opening press START, then A at PUSH START BUTTON
+2. On the title menu press X2 twice to move to オプション, then press A
+3. Press X3 three times to move to PASSWORD (the fourth row), then press A
+4. Press A through おまけコーナーです / パスワードを入力して下さい
+
+**Keyboard:** Page 1: katakana with small kana, ッ ャ ュ ョ and a separate ゛ cell at the bottom right (バ = ハ then ゛). Moving X3 past the last kana row scrolls to page 2: digits 0-9, ー and A-Z. Up to 12 characters.
+
+**Confirming:** X1-X4 move the cursor (rows and columns wrap), A types, B deletes the last character, START submits. A correct password starts its bonus or shows its message; a wrong one shows パスワードがちがいます and returns to the title screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-option.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-option.png" width="224" alt="The OPTION menu: PASSWORD is the fourth row."></a><br><sub>The OPTION menu: PASSWORD is the fourth row.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-prompt.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-prompt.png" width="224" alt="おまけコーナー: パスワードを入力して下さい."></a><br><sub>おまけコーナー: パスワードを入力して下さい.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-kbd1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-kbd1.png" width="224" alt="Keyboard page 1 (kana)."></a><br><sub>Keyboard page 1 (kana).</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-kbd2.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-kbd2.png" width="224" alt="Keyboard page 2 (digits, ー, A-Z), with J typed."></a><br><sub>Keyboard page 2 (digits, ー, A-Z), with J typed.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-wrong.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-wrong.png" width="224" alt="A wrong password: パスワードがちがいます."></a><br><sub>A wrong password: パスワードがちがいます.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11-4.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11-4.png" width="224" alt="No. M11-4 (キ－ON): キーON: キーワードがすべてONになりました."></a><br><sub>No. M11-4 (キ－ON): キーON: キーワードがすべてONになりました.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m12.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m12.png" width="224" alt="No. M12-1 (J): J: 999億999万J てにいれた!"></a><br><sub>No. M12-1 (J): J: 999億999万J てにいれた!</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m2.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m2.png" width="224" alt="No. M2-1 (ツイセキ): ツイセキ: the chase game."></a><br><sub>No. M2-1 (ツイセキ): ツイセキ: the chase game.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m3.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m3.png" width="224" alt="No. M3-1 (ア－ムレスリンク゛): アームレスリング: arm wrestling."></a><br><sub>No. M3-1 (ア－ムレスリンク゛): アームレスリング: arm wrestling.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m4.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m4.png" width="224" alt="No. M4-1 (スロットル): スロットル: the slot machine."></a><br><sub>No. M4-1 (スロットル): スロットル: the slot machine.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m5-1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m5-1.png" width="224" alt="No. M5-1 (ハ゛トルH): バトルH: the underground arena, choose a fighter."></a><br><sub>No. M5-1 (ハ゛トルH): バトルH: the underground arena, choose a fighter.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m5-2.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m5-2.png" width="224" alt="No. M5-2 (ハ゛トルG): バトルG: the arena as a spectator."></a><br><sub>No. M5-2 (ハ゛トルG): バトルG: the arena as a spectator.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m6.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m6.png" width="224" alt="No. M6-1 (キ゛ャラリ－R): ギャラリーR: the auction-house picture gallery."></a><br><sub>No. M6-1 (キ゛ャラリ－R): ギャラリーR: the auction-house picture gallery.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m8.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m8.png" width="224" alt="No. M8-1 (ト゛リ－ムマッチ): ドリームマッチ: the dream matches."></a><br><sub>No. M8-1 (ト゛リ－ムマッチ): ドリームマッチ: the dream matches.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-x7.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-x7.png" width="224" alt="No. X7-1 (ソレソ゛レノケツイ): ソレゾレノケツイ without Sorezore clear data: その他のクリアデータはかくにんできません."></a><br><sub>No. X7-1 (ソレソ゛レノケツイ): ソレゾレノケツイ without Sorezore clear data: その他のクリアデータはかくにんできません.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-x8.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-x8.png" width="224" alt="No. X8-1 (イシヲツク゛モノ): イシヲツグモノ: an advert for the earlier game."></a><br><sub>No. X8-1 (イシヲツク゛モノ): イシヲツグモノ: an advert for the earlier game.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `ネンケ゛－ム` | Opens Wing's Nen training mini-game (ここでは念のしゅぎょうを行えます). The password is shown on the ノーマル・END card. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m1.png" width="224" alt="result"></a> |
+| 2 | `シタイハフェイク` | Unlocks the hunter point setup (ハンターポイントのセット). The phrase comes from Hisoka's email 「死体はフェイク♣」 in the story, not from an ending card. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m10.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m10.png" width="224" alt="result"></a> |
+| 3 | `キ゛ャラリ－` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11.png" width="224" alt="result"></a> |
+| 4 | `ハ゛トル` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in an emulator and accepted |  |
+| 5 | `ミニ` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in an emulator and accepted |  |
+
+### Name input on Hisoka's phone
+
+19 codes: 19 tested: typed in an emulator and accepted.
+
+**Where to enter:**
+
+1. During the story, on 3 September in the morning, Hisoka's portrait appears on the map (area 11); press A on it
+2. Hisoka says そうだ♥電話でもしようかな? and offers かける / やめる / 使い方を思い出す: choose かける
+3. After the dialling tones the PASS INPUT keyboard opens: type the name of the person to call
+
+*Note:* We reached this with a save edited to the morning of 3 September in that area; which choices lead there in normal play is inferred from the game's schedule table only.
+
+**Keyboard:** Same keyboard as the bonus screen: katakana with a separate ゛ cell, digits, ー and A-Z on page 2. Up to 12 characters. X1-X4 move, A types, B deletes.
+
+**Confirming:** START submits. A known name plays that character's call, answering machine or remark, then the menu returns; an unknown name gets おかけになったバンゴウはげんざいつかわれておりません. 使い方を思い出す explains that you type the name directly.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-map.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-map.png" width="224" alt="3 September, morning: Hisoka's portrait on the map; A starts the scene."></a><br><sub>3 September, morning: Hisoka's portrait on the map; A starts the scene.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-menu.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-menu.png" width="224" alt="そうだ♥電話でもしようかな?: かける / やめる / 使い方を思い出す."></a><br><sub>そうだ♥電話でもしようかな?: かける / やめる / 使い方を思い出す.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-kbd1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-kbd1.png" width="224" alt="The keyboard for the name to call."></a><br><sub>The keyboard for the name to call.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-wrong.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-wrong.png" width="224" alt="An unknown name: おかけになったバンゴウはげんざいつかわれておりません."></a><br><sub>An unknown name: おかけになったバンゴウはげんざいつかわれておりません.</sub></td><td valign="top"><a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-6.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-6.png" width="224" alt="No. M13-6 (ハンソ゛－): ハンゾー: his answering machine."></a><br><sub>No. M13-6 (ハンソ゛－): ハンゾー: his answering machine.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `コ゛ン` | Calls Gon: he answers (はい。ゴン=フリークスです), Hisoka stays silent and hangs up. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-1.png" width="224" alt="result"></a> |
+| 2 | `シス゛ク` | No call: Hisoka remembers that Shizuku has no phone (ケータイもってなかったような気が). | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-10.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-10.png" width="224" alt="result"></a> |
+| 3 | `マチ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in an emulator and accepted |  |
+| 4 | `ヨシヒロトカ゛シ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in an emulator and accepted |  |
+| 5 | `タケウチシ゛ュンコ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in an emulator and accepted |  |
+
+**All 35 codes: [Hunter × Hunter: Michibikareshi Mono passwords](Hunter-x-Hunter-Michibikareshi-Mono-Passwords)**
+
+## Save data
+
+The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an EEPROM on the cartridge, the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x13d (318 bytes) <-> RAM 0x08d0
+- built-in EEPROM 0x60-0x6f (16 bytes) <-> RAM 0x0000
+
+No checksum over the save blocks was found.
+
+Save code (segment:offset): writes `4000:2295`; reads `4000:1bc6`, `4000:1eb4`, `4000:21ef`.
+
+**What the save holds:** 40 fields are mapped, including slot marker, game state, mode, menu index, day index, hour, clock, minute, clock051a, time points, hunter points, spider points, jenny points, state051f and more.
+
+**Detailed map of the saved fields traced so far: [Hunter × Hunter: Michibikareshi Mono save map](Hunter-x-Hunter-Michibikareshi-Mono-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: sound data (a set of twelve built-in instrument waveforms).
+
+<details><summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word | 0x3421ef |
+| ws_eeprom_write_word | 0x342295 |
+| ws_eeprom_write_unlock | 0x342193 |
+| sdk_ieep_registry_find | 0x341f90 |
+| sdk_ieep_registry_pick_slot | 0x342052 |
+| sdk_ieep_registry_update_rank | 0x341fbb |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 537 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `042b` (held, 2 bytes), `042d` (held, 1 byte), `042e` (previous frame, 2 bytes), `0430` (previous frame, 1 byte), `0442` (held, 1 byte), `0443` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wsc/563021-hunter-x-hunter-michibi-kareshi-mono/boxes/2739) [4](https://lutris.net/games/hunter-x-hunter-michibikareshi-mono/) [5](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

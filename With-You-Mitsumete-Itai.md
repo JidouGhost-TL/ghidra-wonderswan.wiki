@@ -1,0 +1,64 @@
+# With You: Mitsumete Itai
+
+**Japanese title:** With You 〜みつめていたい〜（うぃず ゆー みつめていたい）
+
+<a href="images/with-you-mitsumete-itai/title-menus/f000516.png"><img src="images/with-you-mitsumete-itai/title-menus/f000516.png" width="224" alt="With You: Mitsumete Itai screenshot"></a>
+
+**With You: Mitsumete Itai** (Japanese: With You 〜みつめていたい〜) is a WonderSwan Color game. **Release:** Japan: 25 January 2001. It was probably developed by Cocktail Soft and published by Shall Luck. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6a4f4a03c367ccf00aa7462191c929a2736eb44b`).
+
+**What's documented here:** a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/with-you-mitsumete-itai/opening/f000090.png"><img src="images/with-you-mitsumete-itai/opening/f000090.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/opening/f000636.png"><img src="images/with-you-mitsumete-itai/opening/f000636.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000242.png"><img src="images/with-you-mitsumete-itai/title-menus/f000242.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000516.png"><img src="images/with-you-mitsumete-itai/title-menus/f000516.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f000894.png"><img src="images/with-you-mitsumete-itai/title-menus/f000894.png" width="224" alt="With You: Mitsumete Itai screenshot"></a> <a href="images/with-you-mitsumete-itai/title-menus/f001456.png"><img src="images/with-you-mitsumete-itai/title-menus/f001456.png" width="224" alt="With You: Mitsumete Itai screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](With-You-Mitsumete-Itai-Screenshots).
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 2 fields are mapped, including st0066_.
+
+**Detailed map of the saved fields traced so far: [With You: Mitsumete Itai save map](With-You-Mitsumete-Itai-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3e0795 |
+| sdk_sound_update_channel_mask | 0x3e0769 |
+| sdk_sound_start_banked_voice | 0x3e0a2b |
+| sdk_sound_init | 0x3e0022 |
+| sdk_sound_stop_voice | 0x3e0aa8 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 384 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0040` (held, 2 bytes), `0042` (held, 1 byte), `0043` (held, 1 byte), `0046` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `6a4f4a03c367ccf00aa7462191c929a2736eb44b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/31212/with-you-mitsumete-itai/releases/) [4](https://www.retrocollect.com/releases/17002/with-you-mitsumete-itai).
+
+<details><summary>Text found in the ROM (2 strings: staff credits 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x2d87d | 嵐【後藤田刑事】一応、捜査にもやり方がありましてね。不快に思われるでしょうけど、ご協力願いますよ。 |
+| 0x5dd01 | 嵐【女レポーター】ノルマが終わらない限り、私スタジオに戻れないんですぅ！　ご協力願いまーす。 |
+
+</details>

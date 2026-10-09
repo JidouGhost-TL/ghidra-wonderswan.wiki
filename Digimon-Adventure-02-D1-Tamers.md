@@ -1,0 +1,100 @@
+# Digimon Adventure 02: D1 Tamers
+
+**Japanese title:** デジモンアドベンチャー02 ディーワンテイマーズ（でじもんあどべんちゃー ぜろつー でぃーわんていまーず）
+
+<a href="images/digimon-adventure-02-d1-tamers/title-menus/f001174.png"><img src="images/digimon-adventure-02-d1-tamers/title-menus/f001174.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a>
+
+**Digimon Adventure 02: D1 Tamers** (Japanese: デジモンアドベンチャー02 ディーワンテイマーズ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`).
+
+**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/digimon-adventure-02-d1-tamers/opening/f000074.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f000074.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f002610.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f002610.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f003690.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f003690.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f004050.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f004050.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f007032.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f007032.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a> <a href="images/digimon-adventure-02-d1-tamers/opening/f019212.png"><img src="images/digimon-adventure-02-d1-tamers/opening/f019212.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Digimon-Adventure-02-D1-Tamers-Screenshots).
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| id battle: dm4idbtl.cgi 18B challenge; battle setup via 0xE28BC; 117B format opaque | yes | only with a lot of work |
+| id search: dm4idsrch.cgi 16B query; 208B opponent table to 0x47B4; 0xE266A; match rule unknown | yes | with moderate work |
+| id upload: dm4idupld.cgi 143B party upload; 0xE27B5 | yes | with moderate work |
+| login: dm4login.cgi 9B body; token to 0x4988; 0xE244F | yes | with moderate work |
+| rank battle upload: dm4rankbtl.cgi 143B party upload; 0xE24C4; ranking rules opaque | yes | only with a lot of work |
+| rank download: dm4rankdl.cgi 8B query; count + 208B table to 0x48B8; 0xE25F9 | yes | with moderate work |
+| signup: dm4signup.cgi 9B ID body; mints 8B login ID + flag; 0xE23C3 | yes | with moderate work |
+| wg session: wgb01 nph-gettime (origin-form, Host wgg01) via F stack; PPP aaa/aaa, dial #9602 | no | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B individually; START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details><summary>Library routines found in this ROM (27)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x3a5776 |
+| sdk_display_init | 0x3a0217 |
+| ws_eeprom_write_word_internal | 0x3a57a3 |
+| ws_eeprom_write_unlock | 0x3a57e5 |
+| ws_eeprom_read_word | 0x3a5842 |
+| ws_eeprom_write_word | 0x3a58e8 |
+| sdk_ieep_registry_find | 0x3a55fa |
+| sdk_ieep_registry_pick_slot | 0x3a56bc |
+| sdk_ieep_registry_update_rank | 0x3a5625 |
+| _LMUL | 0x3fe20a |
+| wg_check_pdc | 0x3a12dd |
+| wg_command_01_01 | 0x3a1330 |
+| wg_init | 0x3a1381 |
+| wg_command_01_03 | 0x3a13ff |
+| wg_command_01_04 | 0x3a1471 |
+| wg_dial | 0x3a14e3 |
+| wg_command_01_09 | 0x3a15b8 |
+| wg_ppp_login | 0x3a16c6 |
+| wg_set_dns | 0x3a177c |
+| wg_get_status | 0x3a17ed |
+| wg_deinit | 0x3a18b3 |
+| wg_socket_create | 0x3a1918 |
+| wg_socket_connect | 0x3a1971 |
+| wg_socket_poll | 0x3a1a0b |
+| wg_socket_close | 0x3a1a71 |
+| wg_socket_read_line | 0x3a1b57 |
+| wg_socket_read | 0x3a1c7d |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 246 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0972` (changed, 1 byte), `0973` (changed, 1 byte), `0974` (held, 1 byte), `0975` (held, 1 byte), `0976` (held|changed, 1 byte), `0977` (held|changed, 1 byte), `10972` (changed, 1 byte), `10973` (changed, 1 byte), `10974` (held, 1 byte), `10975` (held, 1 byte), `10976` (held|changed, 1 byte), `10977` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details><summary>Text found in the ROM (7 strings: library 6, other 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3972e2 | http://digi4.wgg.channel.or.jp/cgi-bin/ |
+| 0x3a5dfa | User-Agent: SWAN/1.0 DIGIMON-04 |
+| 0x3a5eb0 | http://www.gwp3d.com/chater.asis |
+| 0x3a5ed1 | http://wgb01.channel.or.jp:80/service/charge/nph-gettime |
+| 0x3a5f0a | wgb01.channel.or.jp |
+| 0x3a5f49 | Host: wgg01.channel.or.jp |
+| 0x3a5f64 | User-Agent: SWAN/1.0 |
+
+</details>

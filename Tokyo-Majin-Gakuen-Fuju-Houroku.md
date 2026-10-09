@@ -1,0 +1,101 @@
+# Tokyo Majin Gakuen: Fuju Houroku
+
+**Japanese title:** 東京魔人学園符咒封録（とうきょうまじんがくえん ふじゅほうろく）
+
+<a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a>
+
+**Tokyo Majin Gakuen: Fuju Houroku** (Japanese: 東京魔人学園符咒封録) is a WonderSwan game. **Release:** Japan: 12 October 2000. It was probably developed by Shout! Design Works and published by Asmik Ace. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`).
+
+**What's documented here:** battle test that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a> <a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Tokyo-Majin-Gakuen-Fuju-Houroku-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#battle-test"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png" width="144" alt="Battle test"><br><sub>Battle test</sub></a></td></tr>
+</table>
+
+### Battle test
+
+**Needs a patch:** [download battle-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tokyo-majin-gakuen-fuju-houroku/battle-test.ips) (19 bytes) · Tested in an emulator.
+
+A developer test that skips the story and starts a fixed card battle straight away: 常世の使者 against 緋勇 龍麻. It is the part of the developer test mode that survived; the menu that once led to it is gone.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically): the match-up 常世の使者 対 緋勇 龍麻 is shown
+2. The card battle screen follows (your card 貫く拳, with 戦闘 / セーブ buttons)
+3. Press Y3 to see the opponent's card details and Y1 to go back
+4. Press START for the rules help list
+
+**What you should see:** The match-up screen, then the normal card battle screen with portrait, HP and the command menu.
+
+**How to leave:** not recorded; switching the console off always works.
+
+<table>
+<tr><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png" width="144" alt="The battle test: the match-up screen (常世の使者 against 緋勇 龍麻)."></a><br><sub>The battle test: the match-up screen (常世の使者 against 緋勇 龍麻).</sub></td><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png" width="144" alt="The battle test card fight with the card description."></a><br><sub>The battle test card fight with the card description.</sub></td><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/screen-902d7a53e1.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/screen-902d7a53e1.png" width="144" alt="The battle test card fight with the card description."></a><br><sub>The battle test card fight with the card description.</sub></td></tr>
+<tr><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png" width="144" alt="Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back"></a><br><sub>Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back</sub></td><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png" width="144" alt="START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)"></a><br><sub>START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Developer debug menu (removed)**: The text of a "DEBUG MENU" is still in the cartridge, with the entries MAIN GAME, TITLE, CHR VIEW MODE, ROM VIEW MODE, VOICE CHECK and "Test Room!". The code that drew the menu and handled the choices was removed before release, so it cannot be switched back on; bringing it back would mean writing a new menu. (left in the code; no way in without a patch)
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`; reads not found.
+
+**What the save holds:** 38 fields are mapped; their meanings are not named yet.
+
+**Detailed map of the saved fields traced so far: [Tokyo Majin Gakuen: Fuju Houroku save map](Tokyo-Majin-Gakuen-Fuju-Houroku-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x74432c |
+| sdk_sound_update_channel_mask | 0x744300 |
+| sdk_sound_start_banked_voice | 0x7445c2 |
+| sdk_sound_init | 0x743bc2 |
+| sdk_sound_stop_voice | 0x74463f |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 126 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `003a` (held, 2 bytes), `003c` (previous frame, 2 bytes), `003e` (just pressed, 2 bytes), `0040` (just pressed, 1 byte), `0041` (held, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 10=Y1, 20=Y2, 40=Y3, 80=Y4, 200=START, 400=A, 800=B.
+- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7f7d7f | DEBUG MENU |
+
+</details>

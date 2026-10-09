@@ -1,0 +1,47 @@
+# Ganso Jajamaru-kun
+
+**Japanese title:** 元祖じゃじゃ丸くん（がんそじゃじゃまるくん）
+
+<a href="images/ganso-jajamaru-kun/title-menus/f000710.png"><img src="images/ganso-jajamaru-kun/title-menus/f000710.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a>
+
+**Ganso Jajamaru-kun** (Japanese: 元祖じゃじゃ丸くん) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was probably developed by TOSE and published by Jaleco. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/ganso-jajamaru-kun/opening/f000030.png"><img src="images/ganso-jajamaru-kun/opening/f000030.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000456.png"><img src="images/ganso-jajamaru-kun/opening/f000456.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000524.png"><img src="images/ganso-jajamaru-kun/opening/f000524.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000894.png"><img src="images/ganso-jajamaru-kun/opening/f000894.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000970.png"><img src="images/ganso-jajamaru-kun/opening/f000970.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f001550.png"><img src="images/ganso-jajamaru-kun/opening/f001550.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Ganso-Jajamaru-kun-Screenshots).
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x07c23d |
+| sdk_sound_update_channel_mask | 0x07c211 |
+| sdk_sound_init | 0x07ba52 |
+| sdk_sound_stop_voice | 0x07c630 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 102 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0106` (held, 2 bytes), `0108` (just pressed, 2 bytes), `010a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 512 KB (4 Mbit), Bandai 2001 mapper; SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/company/12903-jaleco-entertainment) [4](https://Gamefaqs.gamespot.com/wonderswan/576620-ganso-jajamaru-kun).

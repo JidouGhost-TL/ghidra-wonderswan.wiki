@@ -1,0 +1,72 @@
+# Digimon Tamers: Brave Tamer
+
+**Japanese title:** デジモンテイマーズ ブレイブテイマー（でじもんていまーず ぶれいぶていまー）
+
+<a href="images/digimon-tamers-brave-tamer/title-menus/f000352.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000352.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a>
+
+**Digimon Tamers: Brave Tamer** (Japanese: デジモンテイマーズ ブレイブテイマー) is a WonderSwan Color game. **Release:** Japan: 29 December 2001. It was developed by SIMS and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`).
+
+**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/digimon-tamers-brave-tamer/opening/f000068.png"><img src="images/digimon-tamers-brave-tamer/opening/f000068.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000352.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000352.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000248.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000248.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000782.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000782.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000942.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000942.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a> <a href="images/digimon-tamers-brave-tamer/title-menus/f000976.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000976.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Digimon-Tamers-Brave-Tamer-Screenshots).
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| id battle: dmBidbtl.cgi 18B challenge; opponent party to arena 0x3400; 0xF817C | yes | only with a lot of work |
+| id search: dmBidsrch.cgi 16B query; 8x26B results at 0x391C; 0xF80F5; match rule unknown | yes | with moderate work |
+| id upload: dmBidupld.cgi 191B party upload; 0xF8240 | yes | with moderate work |
+| rank battle: dmBrankbtl.cgi 191B party upload + match result; 0xF7F4F/0xF8347 | yes | only with a lot of work |
+| rank list: dmBrankdl.cgi [count][8x26B] entries ID/name/score; 0xF8084/0xF7ACC | yes | with moderate work |
+| tamer login: dmBlogin.cgi 9B body; token to 0x3A20; 0xF7ED6 | yes | with moderate work |
+| tamer register: dmBsignup.cgi 9B ID body; sets [0x3A0C] + save; 0xF7E4A | yes | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_init | 0x3b02d2 |
+| ws_eeprom_write_unlock | 0x3b4056 |
+| ws_eeprom_read_word | 0x3b40b3 |
+| ws_eeprom_write_word | 0x3b4159 |
+| _LMUL | 0x3fdbde |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 230 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `092a` (changed, 1 byte), `092b` (changed, 1 byte), `092c` (held, 1 byte), `092d` (held, 1 byte), `092e` (held|changed, 1 byte), `092f` (held|changed, 1 byte), `2000` (held, 2 bytes), `2004` (held, 1 byte), `2005` (held, 1 byte), `2006` (changed, 1 byte), `2007` (changed, 1 byte), `2008` (held|changed, 1 byte), `2009` (held|changed, 1 byte), `c92a` (changed, 1 byte), `c92b` (changed, 1 byte), `c92c` (held, 1 byte), `c92d` (held, 1 byte), `c92e` (held|changed, 1 byte), `c92f` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://giantbomb.com/wiki/Games/Digimon_Tamers_Brave_Tamer) [4](http://www.gamefaqs.com/wsc/580563-digimon-tamers-brave-tamers/data) [5](https://vgmdb.net/org/2868?tab=products).
+
+<details><summary>Text found in the ROM (2 strings: library 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3abd26 | http://digi_b.wgg.channel.or.jp/cgi-bin/ |
+| 0x3b45ba | User-Agent: SWAN/1.0 DIGIMON-0B |
+
+</details>

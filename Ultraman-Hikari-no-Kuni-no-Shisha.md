@@ -1,0 +1,82 @@
+# Ultraman: Hikari no Kuni no Shisha
+
+**Japanese title:** ウルトラマン 光の国の使者（うるとらまん ひかりのくにのししゃ）
+
+<a href="images/ultraman-hikari-no-kuni-no-shisha/title-menus/f000720.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/title-menus/f000720.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a>
+
+**Ultraman: Hikari no Kuni no Shisha** (Japanese: ウルトラマン 光の国の使者) is a WonderSwan Color game. **Release:** Japan: 21 June 2001. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`).
+
+**What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f000706.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f000706.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f001610.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f001610.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f002330.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f002330.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f002870.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f002870.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f003652.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f003652.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a> <a href="images/ultraman-hikari-no-kuni-no-shisha/opening/f005012.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/opening/f005012.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Ultraman-Hikari-no-Kuni-no-Shisha-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `de2208ab`, SHA-256 `c305a8fe3a06085551fb0db14f531c53f59df16ca6a5ea5ae72ad438f20c9ce6`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png" width="224" alt="Developer debug menu"><br><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download ultraman-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ultraman-hikari-no-kuni-no-shisha/ultraman-debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04/10 15:45:36" (the same menu style as the Uchuu Senkan Yamato debug menu). X1 / X3 move between SCENE, BGM and SE; X2 / X4 change the number; A starts the scene or plays the sound. SCENE jumps to a part of the game: SCENE 12 opens a battle settings screen (stage, the two fighters CHR_ID1 and CHR_ID2 with their levels, status, trigger, technique and more) that then runs a battle; SCENE 14 is a demo player; SCENE 8 starts the normal game.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in the debug menu (SCENE 00012)
+2. Press X1 / X3 to pick SCENE, BGM or SE and X2 / X4 to change its number
+3. With SCENE selected press A to go to that scene
+4. In the battle settings screen (SCENE 12) move through the rows with X1 / X3, change values with X2 / X4 and press A to start the battle (START does nothing there)
+5. For BGM or SE, set the number and press A to play it
+
+**What you should see:** The "ULTRAMAN DEBUG MENU" screen. SCENE 12 shows the battle settings screen and then a live battle (Ultraman against Ultraman by default); SCENE 14 shows "指定されたデモは存在しません" (the chosen demo does not exist) when no demo is set; SCENE 8 starts the normal opening.
+
+**How to leave:** Set SCENE to 8 and press A to leave for the normal game (opening logo, then the staff). START+A+B during a battle resets into the normal game opening, not back to the debug menu. B does nothing in the menu.
+
+<table>
+<tr><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/ultraman-debug-menu.png" width="224" alt="ULTRAMAN DEBUG MENU: SCENE, BGM and SE numbers with the build date."></a><br><sub>ULTRAMAN DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-param-editor.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-param-editor.png" width="224" alt="Scene 12: the battle parameter editor (mode, stage, characters, levels, HP)."></a><br><sub>Scene 12: the battle parameter editor (mode, stage, characters, levels, HP).</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-running.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/scene12-battle-running.png" width="224" alt="Starting the battle from the editor: Ultraman against Ultraman."></a><br><sub>Starting the battle from the editor: Ultraman against Ultraman.</sub></td></tr>
+<tr><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/scene14-demo-player-no-demo.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/scene14-demo-player-no-demo.png" width="224" alt="Scene 14, the demo player: 指定されたデモは存在しません (the chosen demo does not exist)."></a><br><sub>Scene 14, the demo player: 指定されたデモは存在しません (the chosen demo does not exist).</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/um-scene8-normal-game.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/um-scene8-normal-game.png" width="224" alt="SCENE 8 + A leaves the debug menu for the normal game opening."></a><br><sub>SCENE 8 + A leaves the debug menu for the normal game opening.</sub></td><td valign="top"><a href="images/ultraman-hikari-no-kuni-no-shisha/debug/um-bgm-play.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/debug/um-bgm-play.png" width="224" alt="BGM 1 set with X2 and played with A."></a><br><sub>BGM 1 set with X2 and played with A.</sub></td></tr>
+</table>
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details><summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f078e |
+| sdk_sound_update_channel_mask | 0x1f0762 |
+| sdk_sound_start_banked_voice | 0x1f0a24 |
+| sdk_sound_init | 0x1f0022 |
+| sdk_sound_stop_voice | 0x1f0aa1 |
+| sdk_display_mono_fallback | 0x1e516e |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 404 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://db.hfsplay.fr/systems/36345/games).
+
+<details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1dbbc0 | ULTRAMAN DEBUG MENU |
+
+</details>

@@ -1,0 +1,53 @@
+# Densha de Go! 2
+
+**Japanese title:** 電車でGO!2（でんしゃでごー つー）
+
+<a href="images/densha-de-go-2/title-menus/f000462.png"><img src="images/densha-de-go-2/title-menus/f000462.png" width="224" alt="Densha de Go! 2 screenshot"></a>
+
+**Densha de Go! 2** (Japanese: 電車でGO!2) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed by Taito and published by Cyber Front. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/densha-de-go-2/opening/f000058.png"><img src="images/densha-de-go-2/opening/f000058.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f000418.png"><img src="images/densha-de-go-2/opening/f000418.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f005080.png"><img src="images/densha-de-go-2/opening/f005080.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007460.png"><img src="images/densha-de-go-2/opening/f007460.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007596.png"><img src="images/densha-de-go-2/opening/f007596.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007732.png"><img src="images/densha-de-go-2/opening/f007732.png" width="224" alt="Densha de Go! 2 screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Densha-de-Go-2-Screenshots).
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X2, X4, A, B, START individually; X1, X3, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f9a0c |
+| ws_eeprom_read_word_internal | 0x3ebaf2 |
+| ws_eeprom_write_word_internal | 0x3ebb1f |
+| ws_eeprom_read_word | 0x3ebbbd |
+| ws_eeprom_write_word | 0x3ebc63 |
+| ws_eeprom_write_unlock | 0x3ebb61 |
+| sdk_ieep_registry_find | 0x3eb976 |
+| sdk_ieep_registry_pick_slot | 0x3eba38 |
+| sdk_ieep_registry_update_rank | 0x3eb9a1 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 291 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `013d` (held, 2 bytes), `013f` (just pressed, 2 bytes), `0141` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).

@@ -1,0 +1,244 @@
+# Uchuu Senkan Yamato
+
+**Japanese title:** 宇宙戦艦ヤマト（うちゅうせんかんやまと）
+
+<a href="images/uchuu-senkan-yamato/title-menus/f000562.png"><img src="images/uchuu-senkan-yamato/title-menus/f000562.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a>
+
+**Uchuu Senkan Yamato** (Japanese: 宇宙戦艦ヤマト) is a WonderSwan Color game. **Release:** Japan: 8 February 2001. It was published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`).
+
+**What's documented here:** developer debug menu, combat setup editor and combat demo, event debug mode, bonus sound and demo test and more that you can open with a patch from this page; how its code entry works; its online (WonderGate) features; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/uchuu-senkan-yamato/opening/f000106.png"><img src="images/uchuu-senkan-yamato/opening/f000106.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f000646.png"><img src="images/uchuu-senkan-yamato/opening/f000646.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f001014.png"><img src="images/uchuu-senkan-yamato/opening/f001014.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f001226.png"><img src="images/uchuu-senkan-yamato/opening/f001226.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f002120.png"><img src="images/uchuu-senkan-yamato/opening/f002120.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f002430.png"><img src="images/uchuu-senkan-yamato/opening/f002430.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 61 pictures: [screenshot gallery](Uchuu-Senkan-Yamato-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `5793bdda`, SHA-256 `68cda4b6bcfd9abdea53c4313d1b84ef7c41986f9909d55dc315f7a41a44ecb8`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png" width="224" alt="Developer debug menu"><br><sub>Developer debug menu</sub></a></td><td><a href="#combat-setup-editor-and-combat-demo"><img src="images/uchuu-senkan-yamato/debug/scene22-combat-setup-debug.png" width="224" alt="Combat setup editor and combat demo"><br><sub>Combat setup editor and combat demo</sub></a></td><td><a href="#event-debug-mode"><img src="images/uchuu-senkan-yamato/debug/scene4-event-debug-mode.png" width="224" alt="Event debug mode"><br><sub>Event debug mode</sub></a></td><td><a href="#bonus-sound-and-demo-test"><img src="images/uchuu-senkan-yamato/debug/scene40-omake-sound-test.png" width="224" alt="Bonus sound and demo test"><br><sub>Bonus sound and demo test</sub></a></td></tr>
+<tr><td><a href="#tactical-map-and-game-debug-mode"><img src="images/uchuu-senkan-yamato/debug/scene2-tactical-map-debug.png" width="224" alt="Tactical map and game debug mode"><br><sub>Tactical map and game debug mode</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+
+The "YAMATO DEBUG MENU" with SCENE, BGM and SE numbers and a build date "00/12/10 18:18:01". SCENE jumps to any part of the game: 2 tactical map, 3 game debug, 4 event debug, 22 combat setup, 40 and 41 the bonus sound and demo test, 43 combat demo; numbers outside the list run garbage. The same patch also restores three other in-game button codes: hold A+B and press Y3 for 7x fast forward, A+B+Y1 to jump to scene 5, A+B+Y2 to switch between black-and-white and colour.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and let the intro run (about 17 seconds)
+2. Hold A+B, then a moment later also press Y4: the YAMATO DEBUG MENU opens with SCENE 00022 (if A is still held as the menu opens, it starts SCENE 22 at once)
+3. X1 / X3 move between the SCENE, BGM and SE rows; X2 / X4 change the number (hold for faster steps)
+4. Press A to go to the scene shown
+
+**What you should see:** The "YAMATO DEBUG MENU" screen with SCENE 00022, BGM and SE counters and the build date 00/12/10 18:18:01 at the bottom.
+
+**How to leave:** No way back to the game was found: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png"><img src="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png" width="224" alt="YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date."></a><br><sub>YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-debug-menu-bgm-se.png"><img src="images/uchuu-senkan-yamato/debug/ym-debug-menu-bgm-se.png" width="224" alt="X3 moves to the BGM / SE rows and X2 raises the numbers (BGM 00002, SE 00001)"></a><br><sub>X3 moves to the BGM / SE rows and X2 raises the numbers (BGM 00002, SE 00001)</sub></td></tr>
+</table>
+
+### Combat setup editor and combat demo
+
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+
+Two developer scenes reached from the debug menu. SCENE 22 is an editor for a test battle: the attacking unit (先手ユニット) and its weapon (武装), the background (背景), attack states, specials, advantage (有利不利) and the defending unit (後手ユニット). SCENE 43 plays a battle animation.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and let the intro run (about 17 seconds)
+2. Hold A+B, then a moment later also press Y4: the YAMATO DEBUG MENU opens with SCENE 00022 (if A is still held as the menu opens, it starts SCENE 22 at once)
+3. X1 / X3 move between the SCENE, BGM and SE rows; X2 / X4 change the number (hold for faster steps)
+4. For the combat setup editor (SCENE 22): open the menu with A still held, or press A on SCENE 00022
+5. In the editor X3 moves the row and X2 changes it; holding Y4 scrolls the unit
+6. For the combat demo: press X2 21 times (SCENE 00043) and A
+
+**What you should see:** SCENE 22: a list of battle settings such as 背景 基本宇宙 that can be edited (the attacker unit scrolled to 人工太陽 in our test). SCENE 43: a battle animation plays, for example a 反射衛星砲 shot.
+
+**How to leave:** No way out found: START, B and A did not start a battle from the editor. Switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png"><img src="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png" width="224" alt="YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date."></a><br><sub>YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene22-combat-setup-debug.png"><img src="images/uchuu-senkan-yamato/debug/scene22-combat-setup-debug.png" width="224" alt="Scene 22: the combat setup editor (units, weapons, background, attack states)."></a><br><sub>Scene 22: the combat setup editor (units, weapons, background, attack states).</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene43-combat-demo.png"><img src="images/uchuu-senkan-yamato/debug/scene43-combat-demo.png" width="224" alt="Scene 43: the combat demo plays an attack."></a><br><sub>Scene 43: the combat demo plays an attack.</sub></td></tr>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-combat-setup-unit.png"><img src="images/uchuu-senkan-yamato/debug/ym-combat-setup-unit.png" width="224" alt="The combat setup editor (SCENE 22); holding Y4 scrolls the attacker unit to 人工太陽"></a><br><sub>The combat setup editor (SCENE 22); holding Y4 scrolls the attacker unit to 人工太陽</sub></td></tr>
+</table>
+
+### Event debug mode
+
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+
+An "EVENT DEBUG MODE" screen for playing any story event: choose STAGE, SCENE and EVENT, set story flags (FLAG-H, FLAG-L) and a COUNT value, then press A to run the event.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and let the intro run (about 17 seconds)
+2. Hold A+B, then a moment later also press Y4: the YAMATO DEBUG MENU opens with SCENE 00022 (if A is still held as the menu opens, it starts SCENE 22 at once)
+3. X1 / X3 move between the SCENE, BGM and SE rows; X2 / X4 change the number (hold for faster steps)
+4. Press X4 18 times (SCENE 00004) and A
+5. X1 / X3 move between STAGE, SCENE, EVENT, FLAG-H, FLAG-L and COUNT; X2 / X4 change the value
+6. Press A to run the event
+
+**What you should see:** The "EVENT DEBUG MODE" screen; A runs the chosen event (stage 0 scene 2 event 1 is the game-over scene; with stage 0 the opening event plays).
+
+**How to leave:** not recorded; switching the console off always works.
+
+<table>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png"><img src="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png" width="224" alt="YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date."></a><br><sub>YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene4-event-debug-mode.png"><img src="images/uchuu-senkan-yamato/debug/scene4-event-debug-mode.png" width="224" alt="Scene 4: EVENT DEBUG MODE (stage, scene, event, flags, count)."></a><br><sub>Scene 4: EVENT DEBUG MODE (stage, scene, event, flags, count).</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-event-debug-edited.png"><img src="images/uchuu-senkan-yamato/debug/ym-event-debug-edited.png" width="224" alt="EVENT DEBUG MODE with the rows edited by X3 / X2 (SCENE 002, EVENT 001)"></a><br><sub>EVENT DEBUG MODE with the rows edited by X3 / X2 (SCENE 002, EVENT 001)</sub></td></tr>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-event-debug-run-gameover.png"><img src="images/uchuu-senkan-yamato/debug/ym-event-debug-run-gameover.png" width="224" alt="A runs stage 0 scene 2 event 1: the game-over scene"></a><br><sub>A runs stage 0 scene 2 event 1: the game-over scene</sub></td></tr>
+</table>
+
+### Bonus sound and demo test
+
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+
+A finished-looking "オマケ" (bonus) screen with BGM, SE and DEMO numbers, player buttons and EXIT; the help line reads "音楽のテストを行います" for music and "デモのテストを行います" for demos. It may be a bonus mode that was cut rather than a pure developer tool.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and let the intro run (about 17 seconds)
+2. Hold A+B, then a moment later also press Y4: the YAMATO DEBUG MENU opens with SCENE 00022 (if A is still held as the menu opens, it starts SCENE 22 at once)
+3. X1 / X3 move between the SCENE, BGM and SE rows; X2 / X4 change the number (hold for faster steps)
+4. Press X2 18 times (SCENE 00040) and A: the オマケ screen
+5. Press A on BGM to enter the row, X2 / X4 to change the number and A to play
+6. X3 moves on to SE (the same way), DEMO and EXIT
+7. SCENE 41 opens the same screen on the DEMO row
+
+**What you should see:** The "オマケ" screen with the BGM, SE and DEMO counters and a character portrait; the track name shows next to the number (BGM 01: 宇宙戦艦ヤマトOPテーマ).
+
+**How to leave:** The EXIT row says オマケを終了します (end the bonus), but A, B and START left the screen unchanged in our test: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png"><img src="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png" width="224" alt="YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date."></a><br><sub>YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene40-omake-sound-test.png"><img src="images/uchuu-senkan-yamato/debug/scene40-omake-sound-test.png" width="224" alt="Scene 40: the bonus menu (オマケ) music test."></a><br><sub>Scene 40: the bonus menu (オマケ) music test.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene41-omake-demo-test.png"><img src="images/uchuu-senkan-yamato/debug/scene41-omake-demo-test.png" width="224" alt="Scene 41: the bonus menu (オマケ) demo test."></a><br><sub>Scene 41: the bonus menu (オマケ) demo test.</sub></td></tr>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-omake-bgm01.png"><img src="images/uchuu-senkan-yamato/debug/ym-omake-bgm01.png" width="224" alt="The オマケ screen: X2 sets BGM 01 (宇宙戦艦ヤマトOPテーマ) and A plays it"></a><br><sub>The オマケ screen: X2 sets BGM 01 (宇宙戦艦ヤマトOPテーマ) and A plays it</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-omake-se.png"><img src="images/uchuu-senkan-yamato/debug/ym-omake-se.png" width="224" alt="X3 moves to the SE row (波動砲発射1)"></a><br><sub>X3 moves to the SE row (波動砲発射1)</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-omake-exit.png"><img src="images/uchuu-senkan-yamato/debug/ym-omake-exit.png" width="224" alt="The EXIT row (オマケを終了します)"></a><br><sub>The EXIT row (オマケを終了します)</sub></td></tr>
+</table>
+
+### Tactical map and game debug mode
+
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+
+TACTICAL MAP (SCENE 2) and "GAME DEBUG MODE" (SCENE 3) screens with STAGE, SCENE, MAP and ID values; A starts the tactical map battle of the chosen stage, so any stage can be played directly.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and let the intro run (about 17 seconds)
+2. Hold A+B, then a moment later also press Y4: the YAMATO DEBUG MENU opens with SCENE 00022 (if A is still held as the menu opens, it starts SCENE 22 at once)
+3. X1 / X3 move between the SCENE, BGM and SE rows; X2 / X4 change the number (hold for faster steps)
+4. Press X4 20 times (SCENE 00002) and A: TACTICAL MAP DEBUG MODE
+5. X1 / X3 move between STAGE, SCENE, MAP and ID; X2 / X4 change the value
+6. Press A to start the map battle
+
+**What you should see:** The debug screen with STAGE, SCENE, MAP and ID; A starts that stage's map battle at "TURN 01 ENEMY PHASE" (stages 3 and 4 tested).
+
+**How to leave:** not recorded; switching the console off always works.
+
+<table>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png"><img src="images/uchuu-senkan-yamato/debug/uyamato-debug-menu.png" width="224" alt="YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date."></a><br><sub>YAMATO DEBUG MENU: SCENE, BGM and SE numbers with the build date.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene2-tactical-map-debug.png"><img src="images/uchuu-senkan-yamato/debug/scene2-tactical-map-debug.png" width="224" alt="Scene 2: TACTICAL MAP DEBUG MODE (stage, scene, map, ID)."></a><br><sub>Scene 2: TACTICAL MAP DEBUG MODE (stage, scene, map, ID).</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene3-game-debug-mode.png"><img src="images/uchuu-senkan-yamato/debug/scene3-game-debug-mode.png" width="224" alt="Scene 3: GAME DEBUG MODE (stage, scene, map, ID)."></a><br><sub>Scene 3: GAME DEBUG MODE (stage, scene, map, ID).</sub></td></tr>
+<tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene2-tactical-map-launched.png"><img src="images/uchuu-senkan-yamato/debug/scene2-tactical-map-launched.png" width="224" alt="Starting the tactical map: the battle map at turn 1."></a><br><sub>Starting the tactical map: the battle map at turn 1.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-tactical-stage4.png"><img src="images/uchuu-senkan-yamato/debug/ym-tactical-stage4.png" width="224" alt="TACTICAL MAP DEBUG MODE: X2 three times sets STAGE 004"></a><br><sub>TACTICAL MAP DEBUG MODE: X2 three times sets STAGE 004</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-tactical-stage4-map.png"><img src="images/uchuu-senkan-yamato/debug/ym-tactical-stage4-map.png" width="224" alt="A starts the stage 4 map battle (TURN 01 ENEMY PHASE)"></a><br><sub>A starts the stage 4 map battle (TURN 01 ENEMY PHASE)</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Error screen (register dump)**: The game has a crash screen meant to show the processor's register values when an internal check fails; many places in the program can call it, and it then stops the game. No player input reaches it in normal play: it runs only when one of the game's internal checks fails. It was entered once by forcing it with a debugger, but the text did not show up readably. (hidden in the unmodified game)
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### Possible code entry (unconfirmed)
+
+No working codes are known yet; the entry screen was found in the game code.
+
+**Where to enter:**
+
+1. Route not recorded
+
+**Keyboard:** not recorded
+
+**Confirming:** not recorded
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| ranking submit | yes | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, Y3, A, B, START individually; X2, X4, Y1, Y2, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (16)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f1dae |
+| sdk_sound_update_channel_mask | 0x3f1d82 |
+| sdk_sound_start_banked_voice | 0x3f2044 |
+| sdk_sound_init | 0x3f1642 |
+| sdk_sound_stop_voice | 0x3f20c1 |
+| ws_eeprom_read_word_internal | 0x3c256a |
+| ws_eeprom_write_word_internal | 0x3c2597 |
+| ws_eeprom_read_word | 0x3c2635 |
+| ws_eeprom_write_word | 0x3c26db |
+| ws_eeprom_write_unlock | 0x3c25d9 |
+| sdk_ieep_registry_find | 0x3c23ee |
+| sdk_ieep_registry_find | 0x3c290e |
+| sdk_ieep_registry_pick_slot | 0x3c24b0 |
+| sdk_ieep_registry_pick_slot | 0x3c29d0 |
+| sdk_ieep_registry_update_rank | 0x3c2419 |
+| sdk_ieep_registry_update_rank | 0x3c2939 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 603 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0365` (held, 2 bytes), `0367` (just pressed, 1 byte), `0368` (just pressed, 1 byte), `0369` (held, 1 byte), `036a` (held, 1 byte), `036b` (held, 1 byte), `036c` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/580428-uchuu-senkan-yamato) [4](https://gamefaqs.gamespot.com/gameboy/569734-uchuu-senkan-yamato/data).
+
+<details><summary>Text found in the ROM (22 strings: staff credits 9, debug messages 7, library 6)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3517d6 | 6 UYAMATO DEBUG MENU |
+| 0x369acd | 戦闘デモデバッグ |
+| 0x372e68 | 効果音テストを行います　 |
+| 0x395f15 | プロデューサー |
+| 0x395fc1 | プログラム |
+| 0x395fe1 | グラフィック |
+| 0x396027 | サウンド |
+| 0x396111 | 原案・総設定・監修 |
+| 0x3962e9 | 有限会社スタジオスタット |
+| 0x39630b | バンダイビジュアル株式会社　 |
+| 0x396331 | 株式会社ベック |
+| 0x396353 | 株式会社バンダイ |
+| 0x3987b2 | 通信または認証に失敗しました |
+| 0x39f6aa | User-Agent: SWAN/1.0 |
+| 0x39f6d4 | Content-Type: application/x-www-form-urlencoded |
+| 0x39f758 | http://sample.wgg.channel.or.jp/siplib302.asis |
+| 0x39f787 | http://yamato.wgg.channel.or.jp/swan-ranking |
+| 0x39f7b4 | yamato.wgg.channel.or.jp |
+| 0x3c4c70 | EVENT DEBUG MODE |
+| 0x3c69f6 | @WONDER GATE |
+| 0x3caf64 | TACTICAL MAP DEBUG MODE |
+| 0x3caf7c | GAME DEBUG MODE |
+
+</details>

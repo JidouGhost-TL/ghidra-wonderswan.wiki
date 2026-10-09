@@ -1,0 +1,114 @@
+# One Piece: Treasure Wars 2: Buggy Land e Youkoso
+
+**Japanese title:** From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ（ふろむ てぃーぶい あにめーしょん わんぴーす とれじゃーうぉーず つー ばぎーらんどへようこそ）
+
+<a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/title-menus/f000422.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/title-menus/f000422.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a>
+
+**One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
+
+**What's documented here:** event script self-test that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000142.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000142.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a> <a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000806.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f000806.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a> <a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f002458.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f002458.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a> <a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f004074.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f004074.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a> <a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f006064.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f006064.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a> <a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f007288.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/opening/f007288.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#event-script-self-test"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-bank-jump.png" width="224" alt="Event script self-test"><br><sub>Event script self-test</sub></a></td></tr>
+</table>
+
+### Event script self-test
+
+**Needs a patch:** [download script-selftest-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-treasure-wars-2-buggy-land-e-youkoso/script-selftest-v2.ips) (16 bytes) · Tested in an emulator.
+
+A block of developer test messages for the game's event script system, left unused in the game. It prints a page for each check: バンクジャンプせいこう (bank jump success), a text-display test that names an item (レッドピース, Red Piece), a flag jump test, then "flag was off", "setting the flag", "flag was on" and "resetting the flag", and starts over.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and press nothing through the copyright and Graphic Research logos
+2. When the opening letter scene starts, the self-test messages appear in its text box instead of the normal invitation
+3. Press A (hold it briefly) to go to the next page
+
+**What you should see:** Over the opening letter picture, the text box shows バンクジャンプせいこう, then the further test pages as you press A: ワークさんしょうによる もじれつひょうじのテストです, レッドピース, フラグジャンプのテストです, フラグはオフでした, フラグをセットします, フラグはオンでした, フラグをリセットします. The pages repeat in a loop.
+
+**How to leave:** No exit found: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-bank-jump.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-bank-jump.png" width="224" alt="The event script self-test: バンクジャンプせいこう (bank jump succeeded)."></a><br><sub>The event script self-test: バンクジャンプせいこう (bank jump succeeded).</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-red-piece.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-red-piece.png" width="224" alt="Self-test message: レッドピース."></a><br><sub>Self-test message: レッドピース.</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/screen-95ecab4def.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/screen-95ecab4def.png" width="224" alt="Self-test message: フラグジャンプのテストです (flag jump test)."></a><br><sub>Self-test message: フラグジャンプのテストです (flag jump test).</sub></td></tr>
+<tr><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-set.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-set.png" width="224" alt="Self-test message: フラグをセットします (setting the flag)."></a><br><sub>Self-test message: フラグをセットします (setting the flag).</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-on.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-on.png" width="224" alt="Self-test message: フラグはオンでした (the flag was on)."></a><br><sub>Self-test message: フラグはオンでした (the flag was on).</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-work-string.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-work-string.png" width="224" alt="Page 2: a text-display test (ワークさんしょうによる もじれつひょうじのテストです)"></a><br><sub>Page 2: a text-display test (ワークさんしょうによる もじれつひょうじのテストです)</sub></td></tr>
+<tr><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-jump.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-jump.png" width="224" alt="Page 4: フラグジャンプのテストです (flag jump test)"></a><br><sub>Page 4: フラグジャンプのテストです (flag jump test)</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-off.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-off.png" width="224" alt="Page 5: フラグはオフでした (the flag was off)"></a><br><sub>Page 5: フラグはオフでした (the flag was off)</sub></td><td valign="top"><a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-reset.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/debug/tw2-flag-reset.png" width="224" alt="Page 9: フラグをリセットします (resetting the flag); the test keeps looping"></a><br><sub>Page 9: フラグをリセットします (resetting the flag); the test keeps looping</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details><summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x7ff2ea |
+| ws_eeprom_write_word_internal | 0x7ff317 |
+| ws_eeprom_read_word | 0x7ff3b5 |
+| ws_eeprom_write_word | 0x7ff45b |
+| ws_eeprom_write_unlock | 0x7ff359 |
+| sdk_ieep_registry_find | 0x7ff16e |
+| sdk_ieep_registry_find | 0x7ff68e |
+| sdk_ieep_registry_pick_slot | 0x7ff230 |
+| sdk_ieep_registry_pick_slot | 0x7ff750 |
+| sdk_ieep_registry_update_rank | 0x7ff199 |
+| sdk_ieep_registry_update_rank | 0x7ff6b9 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 538 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0129` (held, 2 bytes), `012d` (held, 2 bytes), `0131` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 8 MB (64 Mbit), Bandai 2003 mapper; SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles).
+
+<details><summary>Text found in the ROM (25 strings: staff credits 25)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x292ac7 | プロデューサー： |
+| 0x292b66 | かいはつとうかつ： |
+| 0x292bac | ディレクター： |
+| 0x292bbc | 　あべ　ゆうじ |
+| 0x292bf6 | 　ごみ　ひろゆき |
+| 0x292c6e | プログラム： |
+| 0x292c7c | 　はやし　まさと |
+| 0x292c94 | つつい　としき |
+| 0x292cd8 | もり　のぶひろ |
+| 0x292cf6 | プログラムアシスト： |
+| 0x292d0c | 　いいじま　こういち |
+| 0x292d24 | はまだ　やすゆき |
+| 0x292da6 | グラフィック： |
+| 0x292db6 | 　ほりうち　たくや |
+| 0x292dce | さかもと　かずや |
+| 0x292dfe | 　ほしの　さき |
+| 0x292e16 | しなだ　りょうこ |
+| 0x292ecc | サウンド： |
+| 0x292ed8 | 　ますざわ　みきお |
+| 0x292f70 | せいさくサポート： |
+| 0x29332d | 　ワンピースデバッグチーム |
+| 0x2933af | 制作： |
+| 0x2933b7 | グラフィックリサーチ（株） |
+| 0x293412 | 企画・販売： |
+| 0x293420 | （株）バンダイ |
+
+</details>

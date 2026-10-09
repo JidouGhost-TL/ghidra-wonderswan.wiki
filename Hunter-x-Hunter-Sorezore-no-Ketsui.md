@@ -1,0 +1,218 @@
+# Hunter × Hunter: Sorezore no Ketsui
+
+**Japanese title:** HUNTER×HUNTER 〜それぞれの決意〜（はんたーはんたー それぞれのけつい）
+
+<a href="images/hunter-x-hunter-sorezore-no-ketsui/title-menus/f000428.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/title-menus/f000428.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a>
+
+**Hunter × Hunter: Sorezore no Ketsui** (Japanese: HUNTER×HUNTER 〜それぞれの決意〜) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`).
+
+**What's documented here:** developer options menu, developer options menu (hold-B version), scene viewer (SCLEEN) that you can open with a patch from this page; sound test that work on the unmodified game; 30 passwords with their effects; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000064.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000064.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000450.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000450.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000818.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f000818.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002186.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002186.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002366.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f002366.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a> <a href="images/hunter-x-hunter-sorezore-no-ketsui/opening/f003266.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/opening/f003266.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 74 pictures: [screenshot gallery](Hunter-x-Hunter-Sorezore-no-Ketsui-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-options-menu"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-debug-layout.png" width="224" alt="Developer options menu"><br><sub>Developer options menu</sub></a></td><td><a href="#scene-viewer-scleen"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/scene-viewer.png" width="224" alt="Scene viewer (SCLEEN)"><br><sub>Scene viewer (SCLEEN)</sub></a></td><td><a href="#sound-test"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-retail-layout.png" width="224" alt="Sound test"><br><sub>Sound test</sub></a></td></tr>
+</table>
+
+### Developer options menu
+
+**Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in an emulator.
+
+A debug version of the OPTION screen with six rows: SOUND (sound test: X2/X4 change the music number, X3 moves to SE, A plays), BATTL and MINI (ON/OFF switches: BATTL lets you control the enemy side in battle, MINI disables the Nen mini-game opponent), KEY and EVENT (editors for the game's story switches: A enters, X2/X4 change the number by 1, X1/X3 by 10) and SCLEEN (scene viewer). X1/X3 move between rows, A enters a row, B leaves it. Debug mode also adds title shortcuts (Y1 opens the options screen directly) and extra choices on the route and area select screens. The game skips the check that turned it on when B was held at power-on; this patch forces debug mode on, another restores the hold-B check (see below).
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; at PUSH START BUTTON press START (twice if the opening is still running): the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A (or press Y1 at the title to jump straight there)
+
+**What you should see:** The OPTION screen shows SOUND, BATTL, MINI, KEY, EVENT and SCLEEN instead of SOUND, COLOR BAR and MINI GAME LEVEL.
+
+**How to leave:** Press B to leave a row, then B on the OPTION list to return to the title screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-debug-layout.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-debug-layout.png" width="224" alt="The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN)."></a><br><sub>The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN).</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-retail-layout.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-retail-layout.png" width="224" alt="The normal Option menu of the unmodified game, for comparison."></a><br><sub>The normal Option menu of the unmodified game, for comparison.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-debug-options-sound.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-debug-options-sound.png" width="224" alt="The debug OPTION screen, SOUND row: X2 sets BGM 1."></a><br><sub>The debug OPTION screen, SOUND row: X2 sets BGM 1.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-debug-options-key.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-debug-options-key.png" width="224" alt="KEY editor: X2 adds 1, X1 adds 10, X3 subtracts 10."></a><br><sub>KEY editor: X2 adds 1, X1 adds 10, X3 subtracts 10.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-debug-options-event.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-debug-options-event.png" width="224" alt="EVENT editor: X1 adds 10, X2 adds 1 (switch 11)."></a><br><sub>EVENT editor: X1 adds 10, X2 adds 1 (switch 11).</sub></td></tr>
+</table>
+
+### Developer options menu (hold-B version)
+
+**Needs a patch:** [download debug-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-combo.ips) (15 bytes) · Tested in an emulator.
+
+The same debug OPTION screen as above, but this patch restores the game's own switch instead of forcing debug mode on: the game turns debug mode on only when B is held at power-on, so with this patch applied the game plays normally unless you hold B.
+
+**How to get there** (with the patch applied):
+
+1. Hold B while switching on the console (about 3 seconds)
+2. At PUSH START BUTTON press START (twice if the opening is still running)
+3. On the title menu press X2 twice to move to オプション, then press A
+
+**What you should see:** The six-row debug OPTION screen (SOUND, BATTL, MINI, KEY, EVENT, SCLEEN). Without holding B the normal OPTION screen appears.
+
+**How to leave:** Press B to leave a row, then B on the OPTION list to return to the title screen.
+
+### Scene viewer (SCLEEN)
+
+**Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in an emulator.
+
+The SCLEEN row of the debug options screen opens a viewer for the game's event scenes (backgrounds with character pictures); it can also show battle scenes.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; at PUSH START BUTTON press START (twice if the opening is still running): the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A
+3. Press X3 five times to move to SCLEEN, then press A: a colour-bar screen appears
+4. Press A again
+
+**What you should see:** An event scene is played, for example Gon in the house with a text window.
+
+**How to leave:** Press B to return to the OPTION screen, then B again to return to the title screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-debug-layout.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-debug-layout.png" width="224" alt="The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN)."></a><br><sub>The Option menu with the developer rows (BATTL, MINI, KEY, EVENT, SCLEEN).</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/scene-viewer.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/scene-viewer.png" width="224" alt="The scene viewer (SCLEEN) showing a chosen scene picture."></a><br><sub>The scene viewer (SCLEEN) showing a chosen scene picture.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-scene-viewer-start.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-scene-viewer-start.png" width="224" alt="A on SCLEEN: the colour-bar screen; A again starts a scene."></a><br><sub>A on SCLEEN: the colour-bar screen; A again starts a scene.</sub></td></tr>
+</table>
+
+### Sound test
+
+**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+
+The SOUND row of the normal OPTION screen plays the game's music (BGM) and sound effects (SE). It is part of the released game, no patch needed. A enters the row, X2/X4 change the number, X3 moves to SE, A plays.
+
+**How to get there**:
+
+1. Switch on the console; at PUSH START BUTTON press START (twice if the opening is still running): the title menu はじめから / つづきから / オプション appears
+2. Press X2 twice to move to オプション, then press A
+3. SOUND is the first row: press A to enter it
+4. X2/X4 change the BGM number, X3 moves to SE, A plays
+
+**What you should see:** The OPTION screen shows SOUND with BGM and SE numbers, COLOR BAR and MINI GAME LEVEL; the numbers change as you press X2/X4.
+
+**How to leave:** Press B to leave the row, then B again to return to the title screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-retail-layout.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/options-retail-layout.png" width="224" alt="The normal Option menu of the unmodified game, for comparison."></a><br><sub>The normal Option menu of the unmodified game, for comparison.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-sound-test-retail.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/debug/sz-sound-test-retail.png" width="224" alt="Unmodified game, OPTION &gt; SOUND: A enters, X2 changes BGM, X3 moves to SE."></a><br><sub>Unmodified game, OPTION &gt; SOUND: A enters, X2 changes BGM, X3 moves to SE.</sub></td></tr>
+</table>
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### Bonus (おまけ) password screen
+
+6 codes: 6 tested: typed in an emulator and accepted.
+
+**Where to enter:**
+
+1. The OMAKE row only appears once all four story routes are cleared; we reached it with the game's memory edited to read as all routes cleared
+2. Switch on the console; during the opening press START, then A at PUSH START BUTTON
+3. On the title menu press X2 twice to move to オプション, then press A
+4. Press X3 three times to move to OMAKE (the fourth row), then press A
+5. Press A through おまけコーナーです / エンディングでひょうじされた / パスワードを入力して下さい
+
+**Keyboard:** Katakana with small kana, ッ ャ ュ ョ and a separate ゛ cell (バ = ハ then ゛), digits 0-9, ー (also used as -), and A-Z further down the grid. Up to 12 characters, no spaces.
+
+**Confirming:** X1-X4 move the cursor (rows and columns wrap), A types, B deletes the last character, START submits. A correct password starts its mode or shows its message; a wrong one shows パスワードがちがいます and returns to the title screen.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-option.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-option.png" width="224" alt="The OPTION menu with the OMAKE row (after all four routes are cleared)."></a><br><sub>The OPTION menu with the OMAKE row (after all four routes are cleared).</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-prompt.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-prompt.png" width="224" alt="おまけコーナー: enter the password shown at the endings."></a><br><sub>おまけコーナー: enter the password shown at the endings.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-kbd1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-kbd1.png" width="224" alt="Keyboard page 1 (kana)."></a><br><sub>Keyboard page 1 (kana).</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-kbd2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-kbd2.png" width="224" alt="Keyboard page 2 (digits, ー, A-Z)."></a><br><sub>Keyboard page 2 (digits, ー, A-Z).</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-wrong.png" width="224" alt="A wrong password: パスワードがちがいます."></a><br><sub>A wrong password: パスワードがちがいます.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x6.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x6.png" width="224" alt="No. X6-1 (トオイキオクハトモニアリ): トオイキオクハトモニアリ: an advert for Ishi o Tsugu Mono."></a><br><sub>No. X6-1 (トオイキオクハトモニアリ): トオイキオクハトモニアリ: an advert for Ishi o Tsugu Mono.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `キャラ` | Shows the message キャラクター しょうかい (character introductions), then returns to the title. It is listed on the bonus screen, not shown at a route ending. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x1.png" width="224" alt="result"></a> |
+| 2 | `ハ゛トル` | Opens the Heavens Arena battle mode (天空闘技場) with a choice of fighter (ゴン / キルア / クラピカ / レオリオ / ヒソカ). Shown at the end of the Gon & Killua route. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x2.png" width="224" alt="result"></a> |
+| 3 | `ミニ` | Opens Wing's Nen training mini-game (念のしゅぎょう, だれがしゅぎょうしますか?). Shown at the end of the Leorio route. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x3.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x3.png" width="224" alt="result"></a> |
+| 4 | `キ－ON` | Turns all keywords on (message キーワードがすべてONになりました). It is not shown anywhere in the game. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x4.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x4.png" width="224" alt="result"></a> |
+| 5 | `キ゛ャラリ－` | Opens the scene gallery (ギャラリーです, ごらんになりますか? みない / みる). Shown at the end of the Kurapika route. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x5.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x5.png" width="224" alt="result"></a> |
+
+### Story password puzzles (PASS INPUT)
+
+24 codes: 11 from the game code, not yet tested in play; 13 tested: typed in an emulator and accepted.
+
+**Where to enter:**
+
+1. Each puzzle comes up at its point in the story; see each answer for its route and chapter. Examples we tested: Gon & Killua route chapter 4 (talk to Mito, こたえがわかったよ!), chapter 5 (opening Ging's box), Kurapika route chapter 1 and 2 (the cyber café PC), chapter 5 (the falls on the map), Leorio route chapter 3 (the informant in the back streets), Hisoka route chapter 5 (電脳 on the map)
+2. Only the chapter 5 box was reached from an unedited save; the others were reached with saves edited to start that chapter with the earlier story switches set; in normal play each comes up as you play that chapter
+
+**Keyboard:** Same keyboard as the bonus screen: katakana, separate ゛ cell, digits, ー, A-Z. Up to 12 characters.
+
+**Confirming:** START submits. A correct answer moves the story on; a few puzzles have a scripted reply for an obvious wrong answer (ハンターライセンス / ライセンス for the box, ハラキリ for the informant); any other wrong answer gets the puzzle's own reply (for example Killua's ちがうって そんなんじゃなくてさ) and you can try again.
+
+<table>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-load.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-load.png" width="224" alt="Loading FILE I, Gon &amp; Killua chapter 5."></a><br><sub>Loading FILE I, Gon &amp; Killua chapter 5.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-kbd1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-kbd1.png" width="224" alt="The puzzle keyboard at Ging's box (chapter 5)."></a><br><sub>The puzzle keyboard at Ging's box (chapter 5).</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-wrong.png" width="224" alt="A wrong answer at the box: ちがうって そんなんじゃなくてさ; try again."></a><br><sub>A wrong answer at the box: ちがうって そんなんじゃなくてさ; try again.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-wrong.png" width="224" alt="A wrong answer: ハズレよ。ザンネンでした."></a><br><sub>A wrong answer: ハズレよ。ザンネンでした.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s4-kbd.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s4-kbd.png" width="224" alt="Kurapika chapter 1: the cyber café PC, 使う &gt; 正しいパスワード入力."></a><br><sub>Kurapika chapter 1: the cyber café PC, 使う &gt; 正しいパスワード入力.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s4-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s4-wrong.png" width="224" alt="A wrong answer: ブー! もう1どもどって…"></a><br><sub>A wrong answer: ブー! もう1どもどって…</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s5-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s5-wrong.png" width="224" alt="A wrong answer: ブーー ふたたび、入力し直して下さい."></a><br><sub>A wrong answer: ブーー ふたたび、入力し直して下さい.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s6-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s6-wrong.png" width="224" alt="A wrong answer: Kurapika thinks he made a mistake; back to the map."></a><br><sub>A wrong answer: Kurapika thinks he made a mistake; back to the map.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-wrong.png" width="224" alt="A wrong keyword: キーワードがちがいます."></a><br><sub>A wrong keyword: キーワードがちがいます.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s9-wrong.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s9-wrong.png" width="224" alt="A wrong answer: それ、ちがうと思う."></a><br><sub>A wrong answer: それ、ちがうと思う.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s2-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s2-1.png" width="224" alt="No. S2-1 (ネン): ネン accepted: ピンポーン!, then the Nen mini-game."></a><br><sub>No. S2-1 (ネン): ネン accepted: ピンポーン!, then the Nen mini-game.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s2-3.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s2-3.png" width="224" alt="No. S2-3 (ハンタ－ライセンス): ハンターライセンス gets its own reply: there is no slot for a licence."></a><br><sub>No. S2-3 (ハンタ－ライセンス): ハンターライセンス gets its own reply: there is no slot for a licence.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s4-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s4-1.png" width="224" alt="No. S4-1 (ENTER): ENTER accepted: パスワードをカクニンしました."></a><br><sub>No. S4-1 (ENTER): ENTER accepted: パスワードをカクニンしました.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s5-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s5-1.png" width="224" alt="No. S5-1 (FAKE): FAKE accepted (Kurapika chapter 2, cyber café): this is Sansho's address."></a><br><sub>No. S5-1 (FAKE): FAKE accepted (Kurapika chapter 2, cyber café): this is Sansho's address.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s6-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s6-1.png" width="224" alt="No. S6-1 (XYZ): XYZ accepted (Kurapika chapter 5, at the falls): Rorgo appears."></a><br><sub>No. S6-1 (XYZ): XYZ accepted (Kurapika chapter 5, at the falls): Rorgo appears.</sub></td></tr>
+<tr><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s9-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s9-1.png" width="224" alt="No. S9-1 (ハラヘリ): ハラヘリ accepted (Leorio chapter 3): the informant reveals himself."></a><br><sub>No. S9-1 (ハラヘリ): ハラヘリ accepted (Leorio chapter 3): the informant reveals himself.</sub></td><td valign="top"><a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s9-2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s9-2.png" width="224" alt="No. S9-2 (ハラキリ): ハラキリ gets its own reply: やっぱりマチガイってことにしておこう."></a><br><sub>No. S9-2 (ハラキリ): ハラキリ gets its own reply: やっぱりマチガイってことにしておこう.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `GONヘノKOBAKO` | Opens Ging's keepsake box (Gon & Killua route, chapter 4). The clue is 11 numbered hints on Whale Island. Both the Latin and the katakana spelling are accepted. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-1.png" width="224" alt="result"></a> |
+| 2 | `コ゛ンヘノコハ゛コ` | Opens Ging's keepsake box (Gon & Killua route, chapter 4). The clue is 11 numbered hints on Whale Island. Both the Latin and the katakana spelling are accepted. | Tested: typed in an emulator and accepted |  |
+| 3 | `DORE` | Password at the Dolle café (Hisoka route, chapter 5): a thug gives you POISON; the city name is the other key. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-1.png" width="224" alt="result"></a> |
+| 4 | `POISON` | Password at the Dolle café (Hisoka route, chapter 5): a thug gives you POISON; the city name is the other key. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-2.png" width="224" alt="result"></a> |
+| 5 | `コ゛ン` | A hunter's name typed at the hunter-site lookup (Hisoka route, chapter 4); the names are known from the story, not listed. | From the game code, not yet tested in play |  |
+
+**All 30 codes: [Hunter × Hunter: Sorezore no Ketsui passwords](Hunter-x-Hunter-Sorezore-no-Ketsui-Passwords)**
+
+## Save data
+
+The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an EEPROM on the cartridge, the console's built-in EEPROM.
+
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+
+- cartridge EEPROM 0x0-0x2b (44 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0x2c-0x33 (8 bytes) <-> RAM 0x05dc
+- cartridge EEPROM 0x34-0xc9 (150 bytes) <-> RAM 0x0546
+- cartridge EEPROM 0xca-0x131 (104 bytes) <-> RAM 0x0800
+
+No checksum over the save blocks was found.
+
+Save code (segment:offset): writes `4000:279b`, `4000:28eb`; reads `4000:2762`, `4000:2845`.
+
+**What the save holds:** 30 fields are mapped, including slot marker, game state, previous state, route, chapter, nen level, hp, stat c, scene kind, area index, area visited bits, event seg, event node, event arg and more.
+
+**Detailed map of the saved fields traced so far: [Hunter × Hunter: Sorezore no Ketsui save map](Hunter-x-Hunter-Sorezore-no-Ketsui-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: sound data (a set of twelve built-in instrument waveforms).
+
+<details><summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word | 0x342845 |
+| ws_eeprom_write_word | 0x3428eb |
+| ws_eeprom_write_unlock | 0x3427e9 |
+| sdk_ieep_registry_find | 0x3425e6 |
+| sdk_ieep_registry_pick_slot | 0x3426a8 |
+| sdk_ieep_registry_update_rank | 0x342611 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 376 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `042b` (held, 2 bytes), `042d` (held, 1 byte), `042e` (previous frame, 2 bytes), `0430` (previous frame, 1 byte), `0442` (held, 1 byte), `0443` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wsc/580697-hunter-x-hunter-sorezore-no-ketsui) [4](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

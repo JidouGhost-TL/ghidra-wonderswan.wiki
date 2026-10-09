@@ -1,0 +1,89 @@
+# Wizardry Scenario 1: Proving Grounds of the Mad Overlord
+
+**Japanese title:** ウィザードリィ シナリオ1 狂王の試練場（うぃざーどりぃ しなりお わん きょうおうのしれんじょう）
+
+<a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a>
+
+**Wizardry Scenario 1: Proving Grounds of the Mad Overlord** (Japanese: ウィザードリィ シナリオ1 狂王の試練場) is a WonderSwan Color game. **Release:** Japan: 1 March 2001. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`).
+
+**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Online connection error messages**: Player-facing error messages, in both Japanese and English, for the WonderGate mobile-phone adapter: "エラーコード" / "Error number", "データエラー" / "Data error", "そのたのアダプタエラー", "communication error", "The telephone is hung up", "No responce" and others (spelling as in the cartridge). They appear when an online connection fails; they are not a developer feature. (works on the unmodified game)
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| maze download: Caret-MAP text body to SRAM 0x40F2/0x40F4; gated extra maze; no ROM fallback. | yes | with moderate work |
+| net shopping | yes | with moderate work |
+| ranking submit | yes | easily |
+| stock download | yes | with moderate work |
+| telephone config: Dial-config menu screen; no network endpoint found. | no | easily |
+| wg session: wgb01 nph-srvccount/gettime/srvcinfo/session URLs in ROM (F build) | no | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X2, X4, Y1, Y4, A, B, START individually; X1, X3, Y2, Y3 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x14079d |
+| sdk_sound_update_channel_mask | 0x140771 |
+| sdk_sound_start_banked_voice | 0x140a33 |
+| sdk_sound_init | 0x140022 |
+| sdk_sound_stop_voice | 0x140ab0 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 27 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0144` (held, 2 bytes), `0146` (just pressed, 2 bytes), `0148` (auto-repeat, 2 bytes), `014a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details><summary>Text found in the ROM (17 strings: staff credits 2, debug messages 6, title and build text 1, library 8)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x124b49 | WANDER SWAN WIZ12000BANDAI/STING |
+| 0x139c59 | BANDAI 2001 |
+| 0x139c86 | MUSEUM |
+| 0x139c8d | WONDER GATE |
+| 0x13b74e | http://www2.sting.co.jp/cgi-bin/wg/wiz.cgi? |
+| 0x144194 | http://wgb01.channel.or.jp/service/charge/nph-srvccount |
+| 0x1441dd | http://wgb01.channel.or.jp/service/charge/nph-gettime |
+| 0x144213 | http://wgb01.channel.or.jp/service/charge/nph-srvcinfo |
+| 0x14425b | http://wgb01.channel.or.jp/service/charge/nph-session |
+| 0x14460a | User-Agent: SWAN/1.0 |
+| 0x1763a6 | \エラーコード ~ |
+| 0x1763b8 | Error number ~ |
+| 0x176557 | \データエラー |
+| 0x176567 | Data error |
+| 0x1767c4 | \そのたのアダプタエラー |
+| 0x176842 | communication error |
+| 0x176fa1 | http://www2.sting.co.jp/wg/ |
+
+</details>

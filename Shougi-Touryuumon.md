@@ -1,0 +1,137 @@
+# Shougi Touryuumon
+
+**Japanese title:** 将棋登龍門（しょうぎとうりゅうもん）
+
+<a href="images/shougi-touryuumon/title-menus/f000574.png"><img src="images/shougi-touryuumon/title-menus/f000574.png" width="224" alt="Shougi Touryuumon screenshot"></a>
+
+**Shougi Touryuumon** (Japanese: 将棋登龍門) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`).
+
+**What's documented here:** scene select menu, system, pad and sound check that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/shougi-touryuumon/opening/f000050.png"><img src="images/shougi-touryuumon/opening/f000050.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000254.png"><img src="images/shougi-touryuumon/title-menus/f000254.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000574.png"><img src="images/shougi-touryuumon/title-menus/f000574.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000732.png"><img src="images/shougi-touryuumon/title-menus/f000732.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000830.png"><img src="images/shougi-touryuumon/title-menus/f000830.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f001180.png"><img src="images/shougi-touryuumon/title-menus/f001180.png" width="224" alt="Shougi Touryuumon screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Shougi-Touryuumon-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `3ad194eb`, SHA-256 `5f88684bd930817a34616dc33bc258adf51bfc8b0e5c3275f69d7d81369257b8`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#scene-select-menu"><img src="images/shougi-touryuumon/debug/samplemaster-scene-list.png" width="224" alt="Scene select menu"><br><sub>Scene select menu</sub></a></td><td><a href="#system-pad-and-sound-check"><img src="images/shougi-touryuumon/debug/os-system-check-pad-sound.png" width="224" alt="System, pad and sound check"><br><sub>System, pad and sound check</sub></a></td></tr>
+</table>
+
+### Scene select menu
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in an emulator.
+
+A developer list titled "SampleMasterMode" (15 rows) that jumps straight to parts of the game: Shogi, HasamiShogi, Logo, Title, Menu, Menu2, Senpoo, SenpooDisplay, Level, TaisenG, Mairimashita, Ending, Continew, plus "OS->Return.Main" rows that go back to the system check.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (keep holding for about 5 seconds)
+2. At the save-data notice press START
+3. On the system check screen press START: the SampleMasterMode list appears
+4. Press X1/X3 to move the cursor
+5. Press START to run the row (A does nothing)
+
+**What you should see:** The "SampleMasterMode" list. Senpoo opens the 戦法の研究 (tactics study) screen, Menu2 the 本将棋 menu (COM対戦 初めから / 続きから / 通信対戦), and Title the title screen.
+
+**How to leave:** From the list, an "OS->Return.Main" row goes back to the system check. A launched scene runs as the normal game; no way back to the list from it was found.
+
+<table>
+<tr><td valign="top"><a href="images/shougi-touryuumon/debug/samplemaster-scene-list.png"><img src="images/shougi-touryuumon/debug/samplemaster-scene-list.png" width="224" alt="The scene select menu: Shogi, HasamiShogi, Logo, Title, Menu, Senpoo and more."></a><br><sub>The scene select menu: Shogi, HasamiShogi, Logo, Title, Menu, Senpoo and more.</sub></td><td valign="top"><a href="images/shougi-touryuumon/debug/samplemaster-list-continew.png"><img src="images/shougi-touryuumon/debug/samplemaster-list-continew.png" width="224" alt="The same list scrolled to Sys-&gt;Continew."></a><br><sub>The same list scrolled to Sys-&gt;Continew.</sub></td><td valign="top"><a href="images/shougi-touryuumon/debug/sm-senpoo-tactics-study.png"><img src="images/shougi-touryuumon/debug/sm-senpoo-tactics-study.png" width="224" alt="Sys-&gt;Senpoo: the tactics study screen (戦法の研究)."></a><br><sub>Sys-&gt;Senpoo: the tactics study screen (戦法の研究).</sub></td></tr>
+<tr><td valign="top"><a href="images/shougi-touryuumon/debug/sh-samplemaster-menu2.png"><img src="images/shougi-touryuumon/debug/sh-samplemaster-menu2.png" width="224" alt="START on Menu2 opens the 本将棋 menu (COM対戦 初めから / 続きから / 通信対戦)"></a><br><sub>START on Menu2 opens the 本将棋 menu (COM対戦 初めから / 続きから / 通信対戦)</sub></td></tr>
+</table>
+
+### System, pad and sound check
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in an emulator.
+
+A hidden hardware check screen from the game's underlying Sammy "Swan OS" framework. It shows a credit header ("Sammy Special Version / Swan OS level2.11") and live "pad check!!", "system check!!" and "sound check!!" sections (sound counters SD1P, SD2P, Seri, IPSR, IPSW).
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (keep holding for about 5 seconds)
+2. At the save-data notice press START
+3. The check screen appears; hold any buttons to see the pad check row change
+
+**What you should see:** The check screen with counters that update live; the pad check row shows the buttons held. Without START held the game goes to its normal title screen.
+
+**How to leave:** Press START to go on to the scene select list.
+
+<table>
+<tr><td valign="top"><a href="images/shougi-touryuumon/debug/os-system-check-pad-sound.png"><img src="images/shougi-touryuumon/debug/os-system-check-pad-sound.png" width="224" alt="The Swan OS system, pad and sound check screen shown when the button combination is held at power-on."></a><br><sub>The Swan OS system, pad and sound check screen shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/shougi-touryuumon/debug/no-hold-normal-title.png"><img src="images/shougi-touryuumon/debug/no-hold-normal-title.png" width="224" alt="Without the button combination the normal title screen appears."></a><br><sub>Without the button combination the normal title screen appears.</sub></td><td valign="top"><a href="images/shougi-touryuumon/debug/sh-system-check-pad.png"><img src="images/shougi-touryuumon/debug/sh-system-check-pad.png" width="224" alt="The system check with A+X1 held: the pad check row shows the buttons"></a><br><sub>The system check with A+X1 held: the pad check row shows the buttons</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **IP_MES test program**: Text naming an "IP_MES test program" is in the game data, but no code that uses it has been found nearby. What it tested is not known. (left in the code; no way in without a patch)
+- **Memory test program**: A leftover memory test that reports memory size and free bytes, probably meant to be started from the "Sys->memory()" entry of the developer scene list. That entry is not in the list this game shows, so it has not been reached. (left in the code; no way in without a patch)
+- **Error screen (SYSTEM HALT!!)**: The game's built-in crash screen: "SYSTEM HALT!! push A+B and START button for RESET System", shown when the game detects an internal memory error; A+B+START is the game's normal soft-reset combination. Found in the code; we could not trigger it in the emulator: it appeared only once, as a side effect of one of our test patches, and no way to cause it in normal play is known. (found in the code; we could not trigger it in the emulator)
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_set_scroll_shadow | 0x081090 |
+| _LMUL | 0x098f3e |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 280 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `159a` (held, 1 byte), `159b` (held, 1 byte), `159c` (held, 1 byte), `159d` (held, 1 byte), `159e` (held, 1 byte), `159f` (held, 1 byte), `15a0` (held, 1 byte), `15a1` (held, 1 byte), `15a2` (held, 1 byte), `15a3` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
+- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/wonderswan/576650-shogi-touryuumon).
+
+<details><summary>Text found in the ROM (28 strings: staff credits 1, debug messages 20, library 4, other 1, version 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x991b8 | Memory test program |
+| 0x991e8 | memory-size:%dbytes |
+| 0x99250 | entry memory:%dbytes |
+| 0x99266 | free memory:%dbytes |
+| 0x992be | Sammy Special Version |
+| 0x992e6 | Swan Shanghai Program |
+| 0x992fc | By SUNSOFT |
+| 0x99308 | Copyright 1998 SUCCESS/ |
+| 0x99320 | minisoft/switches95/ |
+| 0x99336 | FillSail/CHARA. |
+| 0x995f8 | Sys->Shogi |
+| 0x99604 | Sys->HasamiShogi |
+| 0x99620 | Sys->Title |
+| 0x99636 | Sys->Menu2 |
+| 0x99642 | Sys->Senpoo |
+| 0x9964e | Sys->SenpooDisplay |
+| 0x99662 | Sys->Level |
+| 0x9966e | OS->Return.Main |
+| 0x9967e | Sys->TaisenG |
+| 0x9968c | Sys->Mairimashita |
+| 0x996be | Sys->Ending |
+| 0x996ca | Sys->Continew |
+| 0x996f8 | OS->Return.BOM |
+| 0x99708 | Sys->memory() |
+| 0x99728 | max=%2d |
+| 0x9999e | VERSION 990905B |
+| 0x999ae | FREE PLAY |
+| 0x9a418 | IP_MES test program |
+
+</details>

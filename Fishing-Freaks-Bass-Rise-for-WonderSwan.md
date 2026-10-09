@@ -1,0 +1,73 @@
+# Fishing Freaks: Bass Rise for WonderSwan
+
+**Japanese title:** FISHING FREAKS Bass Rise for WonderSwan（ふぃっしんぐ ふりーくす ばす らいず ふぉー わんだーすわん）
+
+<a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a>
+
+**Fishing Freaks: Bass Rise for WonderSwan** (Japanese: FISHING FREAKS Bass Rise for WonderSwan) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Media Entertainment and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f8f077da30f227f3793e97c7f1d656559f08b9d4`).
+
+**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000048.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000048.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000264.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/opening/f000264.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f000392.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a> <a href="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/title-menus/f001960.png" width="144" alt="Fishing Freaks: Bass Rise for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Fishing-Freaks-Bass-Rise-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **DEBUG staff credit (not a debug feature)**: The only "DEBUG" text in the game is a job title in the staff roll, listed between staff names. There is no debug mode behind it. (removed; only traces are left)
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 354 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `f8f077da30f227f3793e97c7f1d656559f08b9d4`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://gamefaqs.gamespot.com/wonderswan/577017-fishing-freaks-bassrise-for-wonderswan/boxes/17189) [3](https://nerdbacon.com/fishing-freaks-bass-rise-wonderswan/) [4](https://gamefaqs.gamespot.com/wonderswan/577017-fishing-freaks-bassrise-for-wonderswan/data).
+
+<details><summary>Text found in the ROM (34 strings: staff credits 33, debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x41dfb | 株式会社メディアエンターテイメント |
+| 0x8933a | STAFF |
+| 0x8934b | PRODUCER |
+| 0x8935e | BEN ANDO |
+| 0x8936d | PRODUCT |
+| 0x89387 | MARKETING |
+| 0x893a7 | TOMONORI SAKAI |
+| 0x893be | PROGRAM |
+| 0x893cd | NAOKI HOSHIZAKI |
+| 0x893e0 | KAZUNORI UENO |
+| 0x893f6 | KEI TABEI |
+| 0x89407 | KAZUNORI AOE |
+| 0x8941d | GRAPHIC |
+| 0x8942d | YUUSUKE USUI |
+| 0x8943e | HIROSHI MATSUDA |
+| 0x89452 | ETSUKO YOSHIDA |
+| 0x89466 | LOGO DESIGN |
+| 0x89478 | SUPER GRAPHIC |
+| 0x8948c | DESIGN WORK |
+| 0x8949e | HIROSHI OHMORI |
+| 0x894b1 | TERUMI SHIGETA |
+| 0x894d8 | YUUJI SOBUE |
+| 0x894ea | AKIRA UEMATSU |
+| 0x89502 | DEBUG |
+| 0x89511 | YUUJI SASAKI |
+| 0x89523 | YURIE TAKEUCHI |
+| 0x89537 | SHINJI ODA |
+| 0x89549 | YASUHIKO FUJII |
+| 0x8955c | KAZUHIRO |
+| 0x89575 | TAKAZAWA |
+| 0x89582 | SPECIAL THANKS |
+| 0x89594 | HISAYA YABUSAKI |
+| 0x895a8 | KOUZO IGARASHI |
+| 0x895bb | DAISUKE OKABE |
+
+</details>

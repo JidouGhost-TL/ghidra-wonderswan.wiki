@@ -1,0 +1,114 @@
+# Vaitz Blade
+
+**Japanese title:** ヴァイツブレイド（ゔぁいつぶれいど）
+
+<a href="images/vaitz-blade/title-menus/f000534.png"><img src="images/vaitz-blade/title-menus/f000534.png" width="224" alt="Vaitz Blade screenshot"></a>
+
+**Vaitz Blade** (Japanese: ヴァイツブレイド) is a WonderSwan game. **Release:** Japan: 24 June 1999. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `cfb877f0988920c8fe4da5cdd7583197799df621`).
+
+**What's documented here:** developer scene select that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/vaitz-blade/opening/f000102.png"><img src="images/vaitz-blade/opening/f000102.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f000282.png"><img src="images/vaitz-blade/opening/f000282.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f000324.png"><img src="images/vaitz-blade/opening/f000324.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f001426.png"><img src="images/vaitz-blade/opening/f001426.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f001456.png"><img src="images/vaitz-blade/opening/f001456.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f002176.png"><img src="images/vaitz-blade/opening/f002176.png" width="224" alt="Vaitz Blade screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Vaitz-Blade-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `8fc9e145`, SHA-256 `79684aebdba651a9e2698daac157cd34b9726bb7c177da22b613812f4af3359c`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-scene-select"><img src="images/vaitz-blade/debug/scene-select-map-select.png" width="224" alt="Developer scene select"><br><sub>Developer scene select</sub></a></td></tr>
+</table>
+
+### Developer scene select
+
+**Needs a patch:** [download scene-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/vaitz-blade/scene-select.ips) (28 bytes) · Tested in an emulator.
+
+A 22-entry developer menu (build date "99/05/22 18:57:10") that jumps to any part of the game: MAP SELECT, TRADE CENTER, GAME START, SHOOTING, ENDING, BABEL TOWER DEMO, ARENA, AUCTION, ITEM DEBUG, CLIFF DEMO, BABEL MAP DEMO, CHR LIST CHECK (character records), ITEM LIST CHECK (item records), FACE TEST (character faces), ITEM SHOP, INN, END ROLL, WAR DEMO, FILE SELECT, TITLE, CAB TEST and BATTLE DEBUG. MAP SELECT is a warp editor (map, event, flags, X and Y position, encounters, music, effects); CAB TEST opens a battle test menu (effect check, ability check and more) and BATTLE DEBUG a battle setup page. The same patch restores two other button codes: A+B+START runs the game at 7x speed, and A+B+Y4 jumps to another scene (not identified).
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console
+2. At the VAITZ BLADE title (PUSH ANY KEY) hold A+B and press Y2: the scene select opens on MAP SELECT
+3. Press X2/X4 to step through the entries (X4 from MAP SELECT goes straight to BATTLE DEBUG, twice to CAB TEST)
+4. Press A to enter the shown entry
+5. In MAP SELECT set the values, move down with X3 to ロード and press START to warp; in CAB TEST and BATTLE DEBUG press X1/X3 to pick a row and A to open it
+
+**What you should see:** The scene select shows the entry name (for example "MAP SELECT") with the build date. MAP SELECT lists マップ, イベント, フラグ, エックス, ワイ, エンカウント, おんがく, こうか and ロード; loading map 199 at X 34, Y 11 puts the player on that field map.
+
+**How to leave:** Inside any entry, hold A+B and press Y2 to return to the scene select.
+
+<table>
+<tr><td valign="top"><a href="images/vaitz-blade/debug/scene-select-map-select.png"><img src="images/vaitz-blade/debug/scene-select-map-select.png" width="224" alt="MAP SELECT at power-on with the build date."></a><br><sub>MAP SELECT at power-on with the build date.</sub></td><td valign="top"><a href="images/vaitz-blade/debug/map-select-debug.png"><img src="images/vaitz-blade/debug/map-select-debug.png" width="224" alt="The map select debug page: map, event, flags, X/Y, encounter, music and sound values."></a><br><sub>The map select debug page: map, event, flags, X/Y, encounter, music and sound values.</sub></td><td valign="top"><a href="images/vaitz-blade/debug/map-select-load-warp-field.png"><img src="images/vaitz-blade/debug/map-select-load-warp-field.png" width="224" alt="Loading the chosen map: the field with the player's unit."></a><br><sub>Loading the chosen map: the field with the player's unit.</sub></td></tr>
+<tr><td valign="top"><a href="images/vaitz-blade/debug/battle-debug-params.png"><img src="images/vaitz-blade/debug/battle-debug-params.png" width="224" alt="The battle debug parameters page."></a><br><sub>The battle debug parameters page.</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-scene-cab-label.png"><img src="images/vaitz-blade/debug/vb-scene-cab-label.png" width="224" alt="The scene select stepped to CAB TEST"></a><br><sub>The scene select stepped to CAB TEST</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-cab-test.png"><img src="images/vaitz-blade/debug/vb-cab-test.png" width="224" alt="CAB TEST menu: エフェクトかくにん, アビリティかくにん, せんとうよう パイピング, アイテムや パイピング, てきしこう かくにん"></a><br><sub>CAB TEST menu: エフェクトかくにん, アビリティかくにん, せんとうよう パイピング, アイテムや パイピング, てきしこう かくにん</sub></td></tr>
+<tr><td valign="top"><a href="images/vaitz-blade/debug/vb-cab-effect.png"><img src="images/vaitz-blade/debug/vb-cab-effect.png" width="224" alt="CAB TEST effect check: effect number and position, with the party's HP/AP boxes"></a><br><sub>CAB TEST effect check: effect number and position, with the party's HP/AP boxes</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-battle-debug-sub.png"><img src="images/vaitz-blade/debug/vb-battle-debug-sub.png" width="224" alt="BATTLE DEBUG: the first row せんとうへ opens the battle setup (formation, background, enemy party)"></a><br><sub>BATTLE DEBUG: the first row せんとうへ opens the battle setup (formation, background, enemy party)</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-chr-list.png"><img src="images/vaitz-blade/debug/vb-chr-list.png" width="224" alt="CHR LIST CHECK: a character record (name, strength, stamina, speed, magic, level, HP/AP, equipment, flags)"></a><br><sub>CHR LIST CHECK: a character record (name, strength, stamina, speed, magic, level, HP/AP, equipment, flags)</sub></td></tr>
+<tr><td valign="top"><a href="images/vaitz-blade/debug/vb-item-list.png"><img src="images/vaitz-blade/debug/vb-item-list.png" width="224" alt="ITEM LIST CHECK: an item record"></a><br><sub>ITEM LIST CHECK: an item record</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-face-test.png"><img src="images/vaitz-blade/debug/vb-face-test.png" width="224" alt="FACE TEST: a character face with its number"></a><br><sub>FACE TEST: a character face with its number</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-shooting.png"><img src="images/vaitz-blade/debug/vb-shooting.png" width="224" alt="SHOOTING starts the flying scene with Marsha's dialogue"></a><br><sub>SHOOTING starts the flying scene with Marsha's dialogue</sub></td></tr>
+<tr><td valign="top"><a href="images/vaitz-blade/debug/vb-end-roll.png"><img src="images/vaitz-blade/debug/vb-end-roll.png" width="224" alt="END ROLL plays the ending text (伝説によれば...)"></a><br><sub>END ROLL plays the ending text (伝説によれば...)</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-exit-to-select.png"><img src="images/vaitz-blade/debug/vb-exit-to-select.png" width="224" alt="A+B+Y2 inside an entry returns to the scene select"></a><br><sub>A+B+Y2 inside an entry returns to the scene select</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Link error message (not a debug feature)**: 通信エラーです。 is an ordinary message shown to players when a link-cable connection fails. It is not a developer feature. (works on the unmodified game)
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f13d2 |
+| sdk_sound_update_channel_mask | 0x3f13a6 |
+| sdk_sound_start_banked_voice | 0x3f1668 |
+| sdk_sound_init | 0x3f0c52 |
+| sdk_sound_stop_voice | 0x3f16e5 |
+| ws_eeprom_read_word_internal | 0x3f02ea |
+| ws_eeprom_write_word_internal | 0x3f0317 |
+| ws_eeprom_write_unlock | 0x3f0359 |
+| ws_eeprom_read_word | 0x3f03b6 |
+| ws_eeprom_write_word | 0x3f045c |
+| sdk_ieep_registry_find | 0x3f016e |
+| sdk_ieep_registry_pick_slot | 0x3f0230 |
+| sdk_ieep_registry_update_rank | 0x3f0199 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 341 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0153` (held, 2 bytes), `0155` (just pressed, 1 byte), `0156` (just pressed, 1 byte), `0157` (held, 1 byte), `0158` (held, 1 byte), `0159` (held, 1 byte), `015a` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `cfb877f0988920c8fe4da5cdd7583197799df621`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](http://gamefaqs.gamespot.com/wonderswan/576629-vaitz-blade/data).
+
+<details><summary>Text found in the ROM (12 strings: staff credits 9, debug messages 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x352700 | ITEM DEBUG |
+| 0x3527dd | BATTLE DEBUG |
+| 0x35318e | キャラクターデザイン |
+| 0x3531bb | ヴァイツデザイン |
+| 0x3531de | わたなべ　けんじ |
+| 0x3531f3 | グラフィック |
+| 0x35322f | 松嵜　しほ |
+| 0x3532fc | プログラム |
+| 0x35337d | ディレクション |
+| 0x3533f1 | サウンド |
+| 0x35340c | ぬかが　しんじ |
+| 0x3d7e01 | 通信エラーです。 |
+
+</details>

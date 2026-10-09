@@ -1,0 +1,52 @@
+# Inuyasha: Kagome no Sengoku Nikki
+
+**Japanese title:** 犬夜叉 〜かごめの戦国日記〜（いぬやしゃ かごめのせんごくにっき）
+
+<a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a>
+
+**Inuyasha: Kagome no Sengoku Nikki** (Japanese: 犬夜叉 〜かごめの戦国日記〜) is a WonderSwan Color game. **Release:** Japan: 2 November 2001. It was developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Inuyasha-Kagome-no-Sengoku-Nikki-Screenshots).
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+
+<details><summary>Library routines found in this ROM (8)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_init | 0x1e0201 |
+| ws_eeprom_write_unlock | 0x1e25f6 |
+| ws_eeprom_read_word | 0x1e2653 |
+| ws_eeprom_write_word | 0x1e26f9 |
+| sdk_ieep_registry_find | 0x1e23f4 |
+| sdk_ieep_registry_pick_slot | 0x1e24b6 |
+| sdk_ieep_registry_update_rank | 0x1e241f |
+| _LMUL | 0x1f832e |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 173 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0922` (changed, 1 byte), `0923` (changed, 1 byte), `0924` (held, 1 byte), `0925` (held, 1 byte), `0926` (held|changed, 1 byte), `0927` (held|changed, 1 byte), `10922` (changed, 1 byte), `10923` (changed, 1 byte), `10924` (held, 1 byte), `10925` (held, 1 byte), `10926` (held|changed, 1 byte), `10927` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2003 mapper; SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/games/company/7237-bandai) [3](https://vgmdb.net/org/2868?tab=products) [4](https://gdri.smspower.org/wiki/index.php?title=SIMS&).

@@ -1,0 +1,76 @@
+# Mobile WonderGate
+
+**Japanese title:** モバイルワンダーゲート（もばいるわんだーげーと） *(from one source; not confirmed by a second)*
+
+<a href="images/mobile-wondergate/title-menus/f000254.png"><img src="images/mobile-wondergate/title-menus/f000254.png" width="224" alt="Mobile WonderGate screenshot"></a>
+
+**Mobile WonderGate** (Japanese: モバイルワンダーゲート) is a WonderSwan game. **Release:** Japan: 14 July 2000. It was published by SCC?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (512 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`).
+
+**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/mobile-wondergate/opening/f000116.png"><img src="images/mobile-wondergate/opening/f000116.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000254.png"><img src="images/mobile-wondergate/title-menus/f000254.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000434.png"><img src="images/mobile-wondergate/title-menus/f000434.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000460.png"><img src="images/mobile-wondergate/title-menus/f000460.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000572.png"><img src="images/mobile-wondergate/title-menus/f000572.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f001824.png"><img src="images/mobile-wondergate/title-menus/f001824.png" width="224" alt="Mobile WonderGate screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Mobile-WonderGate-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Leftover buffer error message**: The text "DEBUG:BuffError" is still in the cartridge, next to the code that retries network data transfers, but nothing in the game points to it. It was most likely a developer error message that is no longer shown. (partly left in the code; no way in)
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| wg session: mopera BPL URL-auth (port 5555, bpl01/02) + POP3/SMTP mail; allow=0x10 | no | with moderate work |
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: an instruction our emulator could not decode. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 346 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://wonderswan.fandom.com/wiki/WonderGate) [3](https://vgcollect.com/item/63063) [4](https://www.wsx.wiki/game/mobile-wonder-gate).
+
+<details><summary>Text found in the ROM (29 strings: debug messages 8, library 13, other 3, ui 4, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x11584 | APPLICATION/WONDERGATE |
+| 0x117c1 | User-Agent: SWAN/1.0 |
+| 0x1c900 | www.mopera.ne.jp |
+| 0x1cc2c | quick.mopera.ne.jp |
+| 0x1cc3f | user.mopera.ne.jp |
+| 0x1cc63 | mainichin.mopera.ne.jp |
+| 0x1d085 | www.jp.msn.com |
+| 0x1d16e | Host: www.jp.msn.com/g/home.htm |
+| 0x1dab64 | DEBUG:BuffError |
+| 0x1dc287 | ﾉﾋ変換エラー |
+| 0x1dc2a2 | 変換エラー |
+| 0x1e6cf6 | %d SIPバージョン |
+| 0x1e76b5 | %d Close %d |
+| 0x1e777a | %d Write %d %d |
+| 0x1e7989 | %d Read %d %d |
+| 0x1e8007 | 005.通信または認証に失敗しました |
+| 0x1e80a3 | 099.その他のアダプタエラー |
+| 0x1e8186 | 999.その他のエラー |
+| 0x1eab5b | WonderSwan Web for WG |
+| 0x1f384b | アカウント送信失敗 |
+| 0x1f38f8 | LIST %d |
+| 0x1f60e6 | MIME-Version: 1.0 |
+| 0x1f6193 | X-Mailer: MobileWonderGate1.0 |
+| 0x1fca23 | [%dKB] |
+| 0x1fdf25 | POP3ユーザID |
+| 0x1fdf32 | POP3パスワード |
+| 0x1fdf41 | POP3サーバー名 |
+| 0x1fdf50 | SMTPサーバー名 |
+| 0x1fe186 | WonderGate 1.0.1_04302 |
+
+</details>

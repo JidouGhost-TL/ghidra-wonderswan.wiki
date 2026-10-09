@@ -1,0 +1,113 @@
+# Puzzle Bobble
+
+**Japanese title:** パズルボブル（ぱずるぼぶる）
+
+<a href="images/puzzle-bobble/title-menus/f000746.png"><img src="images/puzzle-bobble/title-menus/f000746.png" width="144" alt="Puzzle Bobble screenshot"></a>
+
+**Puzzle Bobble** (Japanese: パズルボブル) is a WonderSwan game. **Release:** Japan: 1 July 1999. It was probably developed by Yoshidayama Workshop and published by Sunsoft. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`).
+
+**What's documented here:** developer test menu, key check, sprite check that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/puzzle-bobble/opening/f000182.png"><img src="images/puzzle-bobble/opening/f000182.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f000340.png"><img src="images/puzzle-bobble/opening/f000340.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f000644.png"><img src="images/puzzle-bobble/opening/f000644.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f001444.png"><img src="images/puzzle-bobble/opening/f001444.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f001532.png"><img src="images/puzzle-bobble/opening/f001532.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f003840.png"><img src="images/puzzle-bobble/opening/f003840.png" width="144" alt="Puzzle Bobble screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Puzzle-Bobble-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `f504cd84`, SHA-256 `5d5e3f4f2eb02d184202b27de7b7d057cbb66fc9a0984f0bbcaaf6ad66aae6bc`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-test-menu"><img src="images/puzzle-bobble/debug/pb-test-mode-menu.png" width="224" alt="Developer test menu"><br><sub>Developer test menu</sub></a></td><td><a href="#key-check"><img src="images/puzzle-bobble/debug/pb-key-check-a-x1.png" width="224" alt="Key check"><br><sub>Key check</sub></a></td><td><a href="#sprite-check"><img src="images/puzzle-bobble/debug/pb-sprite-check-4.png" width="224" alt="Sprite check"><br><sub>Sprite check</sub></a></td></tr>
+</table>
+
+### Developer test menu
+
+**Needs a patch:** [download test-menu-restored.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/test-menu-restored.ips) (28 bytes) · Tested in an emulator.
+
+A TEST_MODE menu with ten rows: DISPLAY CHECK, SCREEN CHECK, SPRITE CHECK, SOUND CHECK, KEY CHECK, GAME CHECK, ANIM CHECK, VS CHECK, PLAYDEMO and ENDSEQ01 CHECK. The menu code is in the game but cannot be reached; the patch starts the game in it. SPRITE CHECK and KEY CHECK work (use the combined patch to have both); PLAYDEMO opens a replay sub-menu (MODE, STAGE, START, RAM CLEAR, EXIT); DISPLAY, SCREEN and SOUND have no working handler in the game, ANIM is empty, and GAME, VS and ENDSEQ01 do nothing.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically: TEST_MODE appears at once
+2. Tap Y4 to move down or Y2 to move up (the cursor wraps around)
+3. Press X4 to enter a row
+
+**What you should see:** The TEST_MODE list with an arrow cursor and "EXIT [START]" at the bottom.
+
+**How to leave:** There is no way from TEST_MODE into the game: switch the console off. Inside the checks, START (sprite check) or START+A+B (key check, PLAYDEMO) returns to the menu.
+
+<table>
+<tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-test-mode-menu.png"><img src="images/puzzle-bobble/debug/pb-test-mode-menu.png" width="224" alt="TEST_MODE (shown sideways): display, screen, sprite, sound, key, name, anim, game and ending checks."></a><br><sub>TEST_MODE (shown sideways): display, screen, sprite, sound, key, name, anim, game and ending checks.</sub></td><td valign="top"><a href="images/puzzle-bobble/debug/pb-playdemo.png"><img src="images/puzzle-bobble/debug/pb-playdemo.png" width="224" alt="PLAYDEMO opens a replay sub-menu (MODE REPLAY / STAGE / START / RAM CLEAR / EXIT)"></a><br><sub>PLAYDEMO opens a replay sub-menu (MODE REPLAY / STAGE / START / RAM CLEAR / EXIT)</sub></td></tr>
+</table>
+
+### Key check
+
+**Needs a patch:** [download key-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/key-check.ips) (35 bytes) · Tested in an emulator.
+
+The KEY CHECK screen of the test menu lists START, A, B, UP_1, DOWN_1, LEFT_1, RIGHT_1, UP_2, DOWN_2, LEFT_2 and RIGHT_2 and shows ON or OFF for each as you press the console's buttons.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically: TEST_MODE appears
+2. Press Y4 four times (KEY CHECK) and X4
+3. Hold any buttons
+
+**What you should see:** The button list with ON next to the held ones. The screen's own labels differ from the console: A shows as B and B shows as A; X1 = UP_1, X2 = RIGHT_1, Y3 = DOWN_2.
+
+**How to leave:** Hold START+A+B together: back to TEST_MODE.
+
+<table>
+<tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-test-mode-menu.png"><img src="images/puzzle-bobble/debug/pb-test-mode-menu.png" width="224" alt="TEST_MODE (shown sideways): display, screen, sprite, sound, key, name, anim, game and ending checks."></a><br><sub>TEST_MODE (shown sideways): display, screen, sprite, sound, key, name, anim, game and ending checks.</sub></td><td valign="top"><a href="images/puzzle-bobble/debug/pb-key-check-a-x1.png"><img src="images/puzzle-bobble/debug/pb-key-check-a-x1.png" width="224" alt="KEY CHECK: each button shows ON while pressed; START+A+B leaves."></a><br><sub>KEY CHECK: each button shows ON while pressed; START+A+B leaves.</sub></td><td valign="top"><a href="images/puzzle-bobble/debug/pb-key-check.png"><img src="images/puzzle-bobble/debug/pb-key-check.png" width="224" alt="KEY CHECK (Y4 four times, X4): all buttons OFF; EXIT [START+A+B]"></a><br><sub>KEY CHECK (Y4 four times, X4): all buttons OFF; EXIT [START+A+B]</sub></td></tr>
+<tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-key-check-y3.png"><img src="images/puzzle-bobble/debug/pb-key-check-y3.png" width="224" alt="Holding Y3 lights DOWN_2"></a><br><sub>Holding Y3 lights DOWN_2</sub></td></tr>
+</table>
+
+### Sprite check
+
+**Needs a patch:** [download sprite-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/sprite-check.ips) (35 bytes) · Tested in an emulator.
+
+The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at a time by SPR_NUM (lightning, CONTINUE?, the GAME OVER sign, a small character).
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically: TEST_MODE appears
+2. Press Y4 twice (SPRITE CHECK) and X4
+3. Press Y2 to step SPR_NUM up
+
+**What you should see:** A sprite drawn in the middle of the screen with its SPR_NUM, for example CONTINUE? at 0003 and GAME OVER at 0004.
+
+**How to leave:** Press START: back to TEST_MODE.
+
+<table>
+<tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-4.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-4.png" width="224" alt="SPRITE CHECK: a sprite chosen by number (SPR_NUM)."></a><br><sub>SPRITE CHECK: a sprite chosen by number (SPR_NUM).</sub></td><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-0.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-0.png" width="224" alt="SPRITE CHECK (Y4 twice, X4): SPR_NUM 0000, a lightning sprite"></a><br><sub>SPRITE CHECK (Y4 twice, X4): SPR_NUM 0000, a lightning sprite</sub></td><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-3.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-3.png" width="224" alt="Y2 steps SPR_NUM to 0003: the CONTINUE? picture"></a><br><sub>Y2 steps SPR_NUM to 0003: the CONTINUE? picture</sub></td></tr>
+<tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-5.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-5.png" width="224" alt="SPR_NUM 0005: a small character sprite"></a><br><sub>SPR_NUM 0005: a small character sprite</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x092c52 |
+| ws_eeprom_write_word_internal | 0x092c7f |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 247 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `10f6` (held, 2 bytes), `10f8` (previous frame, 2 bytes), `10fa` (other, 2 bytes), `129e` (previous frame, 1 byte), `129f` (previous frame, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

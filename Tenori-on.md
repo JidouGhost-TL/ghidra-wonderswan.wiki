@@ -1,0 +1,63 @@
+# Tenori-on
+
+**Japanese title:** TENORI-ON（てのりおん） *(from one source; not confirmed by a second)*
+
+<a href="images/tenori-on/title-menus/f000318.png"><img src="images/tenori-on/title-menus/f000318.png" width="224" alt="Tenori-on screenshot"></a>
+
+**Tenori-on** (Japanese: TENORI-ON) is a WonderSwan game. **Release:** Japan: release date unknown. It was developed by Toshio Iwai and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, English text ([retail ROM](Glossary#retail-rom) SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`).
+
+**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/tenori-on/opening/f000166.png"><img src="images/tenori-on/opening/f000166.png" width="224" alt="Tenori-on screenshot"></a> <a href="images/tenori-on/title-menus/f000318.png"><img src="images/tenori-on/title-menus/f000318.png" width="224" alt="Tenori-on screenshot"></a> <a href="images/tenori-on/title-menus/f002066.png"><img src="images/tenori-on/title-menus/f002066.png" width="224" alt="Tenori-on screenshot"></a> <a href="images/tenori-on/title-menus/f002222.png"><img src="images/tenori-on/title-menus/f002222.png" width="224" alt="Tenori-on screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Tenori-on-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **System error messages**: Tenori-on runs on the Freya operating system, and the operating system's own error messages are in the cartridge: "Line too long", "IL cannot exec", "Internal Error: proc_exit()" and similar, "*** OVER RUN", "*** FLASH WRITE ERROR", "*** TOO LARGE" and "CLOCK LOST". They are only printed when the system itself fails; they are not a game feature. (hidden in the unmodified game)
+- **Freya monitor console**: The operating system's developer console ("Welcome to Freya Monitor") is present in part. It talks to a computer over a serial cable, and nothing in the program lets the console be opened from the buttons, so it is not a game debug menu. (partly left in the code; no way in)
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: WonderWitch (FreyaOS) display setup routine, used by games made with WonderWitch.
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| freya_display_init | 0x07deb0 |
+| _LMUL | 0x006fcd |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 74 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0250` (held, 2 bytes), `0252` (other, 2 bytes), `0254` (held|other, 1 byte), `0255` (held|other, 1 byte), `0258` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 512 KB (4 Mbit), Bandai 2003 mapper; SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`.
+- **Sources** for the release date and developer: [1](https://web.archive.org/web/20160625150200/http://www.1up.com/features/31-homebrew-games-worth-playing?pager.offset=4) [2](https://en.wikipedia.org/wiki/Yamaha_Tenori-on) [3](https://talking-time.net/index.php?posts/50864/).
+
+<details><summary>Text found in the ROM (6 strings: debug messages 5, leftovers from the developers' tools 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x35d0 | init.rc:%d: %s |
+| 0x3e0c | Internal Error: proc_exit() failed |
+| 0x3e2f | Internal Error: proc_swap() |
+| 0x3e4b | Internal Error: proc_yield() |
+| 0x7fe27 | *** FLASH WRITE ERROR |
+| 0x7fe5a | Welcome to Freya Monitor |
+
+</details>

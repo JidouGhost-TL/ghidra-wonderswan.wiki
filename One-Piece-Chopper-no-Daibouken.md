@@ -1,0 +1,102 @@
+# One Piece: Chopper no Daibouken
+
+**Japanese title:** From TV animation ONE PIECE チョッパーの大冒険（ふろむ てぃーぶい あにめーしょん わんぴーす ちょっぱーのだいぼうけん） *(from one source; not confirmed by a second)*
+
+<a href="images/one-piece-chopper-no-daibouken/title-menus/f000436.png"><img src="images/one-piece-chopper-no-daibouken/title-menus/f000436.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a>
+
+**One Piece: Chopper no Daibouken** (Japanese: From TV animation ONE PIECE チョッパーの大冒険) is a WonderSwan Color game. **Release:** Japan: 16 October 2003. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`).
+
+**What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/one-piece-chopper-no-daibouken/opening/f000284.png"><img src="images/one-piece-chopper-no-daibouken/opening/f000284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f000354.png"><img src="images/one-piece-chopper-no-daibouken/opening/f000354.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f001284.png"><img src="images/one-piece-chopper-no-daibouken/opening/f001284.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f001790.png"><img src="images/one-piece-chopper-no-daibouken/opening/f001790.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f004044.png"><img src="images/one-piece-chopper-no-daibouken/opening/f004044.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a> <a href="images/one-piece-chopper-no-daibouken/opening/f004940.png"><img src="images/one-piece-chopper-no-daibouken/opening/f004940.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](One-Piece-Chopper-no-Daibouken-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `8e120b5a`, SHA-256 `d155676d0c1a6f8615e89d5319aed2fc6aae774d5d96618b24f67af2aadacd58`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="images/one-piece-chopper-no-daibouken/debug/debug-menu.png" width="224" alt="Developer debug menu"><br><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-chopper-no-daibouken/debug-menu.ips) (17 bytes) · Tested in an emulator.
+
+A complete developer menu titled "Debug Menu", stamped 2003/09/13, with the rows Game, Action, MiniGame, Boss, Option, Sound and SRAM. Game starts the normal game; Action opens a Scene Menu (scene, floor and companion) to start any stage; MiniGame lists the mini-games with their levels; Boss opens a Boss Select list that starts a boss fight; Option opens the in-game menu (items, mixing, settings); Sound opens a sound test for music and effects; SRAM erases all save data after a confirmation.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the Debug Menu appears at once
+2. Press X1 / X3 to move the cursor and A to open a row
+3. For a stage: choose Action; on the Scene Menu change SCENE, FLOOR and FELLOW with the X buttons, A opens the stage list, START starts the stage, B goes back
+4. For a mini-game: choose MiniGame, pick one and press A, then pick its level
+5. For a boss fight: choose Boss and pick a boss from Boss Select with A
+6. For sounds: choose Sound
+7. SRAM: X3 to はい and A erases every save
+
+**What you should see:** The Debug Menu list; Action shows the Scene Menu, MiniGame the MiniGame Select list, Boss shows Boss Select (Boss-lizard and others) and starts the chosen fight, Option the in-game menu with Chopper's status, Sound the Sound Test with BGM and SE numbers (its help line reads A Play, B Stop, X1/X3 cursor, X4 list, Y exit), SRAM the question SRAM全部消しまっせ！ and then 全消です！ after erasing.
+
+**How to leave:** Hold START+A+B (soft reset) to return to the Debug Menu from the Scene Menu, stages, boss fights, Option and SRAM screens; in MiniGame, B backs out one level at a time; in the Sound Test press Y (shown as "Y : EXIT").
+
+<table>
+<tr><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/debug-menu.png"><img src="images/one-piece-chopper-no-daibouken/debug/debug-menu.png" width="224" alt="Debug Menu at power-on: Game, Action, MiniGame, Boss, Option, Sound, SRAM, with the build date."></a><br><sub>Debug Menu at power-on: Game, Action, MiniGame, Boss, Option, Sound, SRAM, with the build date.</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/action-scene-menu.png"><img src="images/one-piece-chopper-no-daibouken/debug/action-scene-menu.png" width="224" alt="Action: the Scene Menu (scene, floor, fellow) before OK."></a><br><sub>Action: the Scene Menu (scene, floor, fellow) before OK.</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/boss-select.png"><img src="images/one-piece-chopper-no-daibouken/debug/boss-select.png" width="224" alt="Boss: Boss Select lists every boss fight."></a><br><sub>Boss: Boss Select lists every boss fight.</sub></td></tr>
+<tr><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/boss-fight-launched.png"><img src="images/one-piece-chopper-no-daibouken/debug/boss-fight-launched.png" width="224" alt="A boss fight launched from Boss Select."></a><br><sub>A boss fight launched from Boss Select.</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/sound-test.png"><img src="images/one-piece-chopper-no-daibouken/debug/sound-test.png" width="224" alt="Sound: the Sound Test (A play, B stop, Y exit)."></a><br><sub>Sound: the Sound Test (A play, B stop, Y exit).</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-minigame-select.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-minigame-select.png" width="224" alt="MiniGame row: the MiniGame Select list"></a><br><sub>MiniGame row: the MiniGame Select list</sub></td></tr>
+<tr><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-minigame-level.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-minigame-level.png" width="224" alt="A on a mini-game opens its level choice (Level 1 / 2); B backs out"></a><br><sub>A on a mini-game opens its level choice (Level 1 / 2); B backs out</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-option-menu.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-option-menu.png" width="224" alt="Option row: the in-game menu (アイテム / 調合 / 設定) with Chopper's status"></a><br><sub>Option row: the in-game menu (アイテム / 調合 / 設定) with Chopper's status</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-sram-confirm.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-sram-confirm.png" width="224" alt="SRAM row asks SRAM全部消しまっせ！ (erase all save data?) with はい / いいえ"></a><br><sub>SRAM row asks SRAM全部消しまっせ！ (erase all save data?) with はい / いいえ</sub></td></tr>
+<tr><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-sram-cleared.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-sram-cleared.png" width="224" alt="After はい and A: 全消です！ (all erased)"></a><br><sub>After はい and A: 全消です！ (all erased)</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-game-row.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-game-row.png" width="224" alt="Game row: the normal game opening starts"></a><br><sub>Game row: the normal game opening starts</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **ONEPIECE DEBUG TEAM credit (not a debug feature)**: The text "ONEPIECE DEBUG TEAM" is a staff credit for the testing team, not a hidden mode. (removed; only traces are left)
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f9d04 |
+| sdk_display_mono_fallback | 0x3f463b |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 509 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0322` (just pressed, 2 bytes), `0324` (just released, 2 bytes), `0326` (held, 2 bytes), `0328` (other, 2 bytes), `032a` (auto-repeat, 2 bytes), `032c` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://Gamefaqs.gamespot.com/wsc/918341-one-piece-chopper-no-daibouken/data).
+
+<details><summary>Text found in the ROM (10 strings: staff credits 6, debug messages 3, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3904d0 | Assert!"File:"Line:"0123456789ABCDEF AX: BX: CX: DX: SI: DI: BP: SP: ES: DS: SS: FL:U |
+| 0x390760 | Debug Menu" \| |
+| 0x3a0000 | WscActRpgChopperAdventure2003^^; |
+| 0x3f6fb8 | oPRODUCER |
+| 0x3f708b | pSCENARIO |
+| 0x3f70e6 | pPROGRAM |
+| 0x3f718f | qSOUND |
+| 0x3f7294 | rBY SHUEISHA |
+| 0x3f7311 | \|&sBY TOEI ANIMATION |
+| 0x3f737b | sONEPIECE DEBUG TEAM |
+
+</details>

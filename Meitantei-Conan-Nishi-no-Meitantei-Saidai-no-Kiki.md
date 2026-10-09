@@ -1,0 +1,72 @@
+# Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?
+
+**Japanese title:** 名探偵コナン 西の名探偵 最大の危機!?（めいたんていこなん にしのめいたんてい さいだいのきき）
+
+<a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a>
+
+**Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?** (Japanese: 名探偵コナン 西の名探偵 最大の危機!?) is a WonderSwan game. **Release:** Japan: 27 July 2000. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e5684789e81f9d739010db575022a12a448b5509`).
+
+**What's documented here:** hidden save transfer menu that work on the unmodified game; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `e226863b`, SHA-256 `183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#hidden-save-transfer-menu"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png" width="224" alt="Hidden save transfer menu"><br><sub>Hidden save transfer menu</sub></a></td></tr>
+</table>
+
+### Hidden save transfer menu
+
+**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+
+A hidden menu for copying the whole save memory to or from another console over a link cable: 全メモリ送信 (send all memory) and 全メモリ受信 (receive all memory). It works on the unmodified game with a large button combination at power-on; an optional patch opens it at every power-on.
+
+**How to get there**:
+
+1. Hold Y1+Y2+Y4+X1+X2+X3+X4+A+B while switching on (keep holding for about 3 seconds)
+2. Instead of the opening, a menu with 全メモリ送信 (send all memory) and 全メモリ受信 (receive all memory) appears
+3. Press X1/X3 to choose and press A
+4. Sending: the game shows 受信側の準備ができたら STARTを押してください; press START to begin
+5. Receiving: the game waits for the sending console
+
+**What you should see:** The send/receive menu in the text window; the sender's START prompt, or the receiver waiting.
+
+**How to leave:** While receiving, B cancels and the normal opening starts. The send prompt did not react to B in our test (12 seconds).
+
+<table>
+<tr><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-transfer-menu.png" width="224" alt="The transfer menu 全メモリ送信 / 全メモリ受信, shown instead of the opening"></a><br><sub>The transfer menu 全メモリ送信 / 全メモリ受信, shown instead of the opening</sub></td><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-send-prompt.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-send-prompt.png" width="224" alt="全メモリ送信: 受信側の準備ができたら STARTを押してください (press START when the receiver is ready)"></a><br><sub>全メモリ送信: 受信側の準備ができたら STARTを押してください (press START when the receiver is ready)</sub></td><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-receive-wait.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-receive-wait.png" width="224" alt="全メモリ受信: waiting for the sending console"></a><br><sub>全メモリ受信: waiting for the sending console</sub></td></tr>
+<tr><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-cancel-to-game.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/debug/conan-cancel-to-game.png" width="224" alt="B cancels the wait and the normal opening starts"></a><br><sub>B cancels the wait and the normal opening starts</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, Y1, Y2, Y3, Y4 individually; X1, X2, X4, A, B, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: ROM bank switching. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes), `0282` (held, 2 bytes), `0284` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `e5684789e81f9d739010db575022a12a448b5509`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.retrocollect.com/search?rows=200&page=25&sort=publisher).
+
+<details><summary>Text found in the ROM (1 strings: other 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x66fe | WONDERSWANCONAN2 |
+
+</details>

@@ -1,0 +1,201 @@
+# Arc the Lad: Kishin Fukkatsu
+
+**Japanese title:** アークザラッド 機神復活（あーくざらっど きしんふっかつ）
+
+<a href="images/arc-the-lad-kishin-fukkatsu/title-menus/f000950.png"><img src="images/arc-the-lad-kishin-fukkatsu/title-menus/f000950.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a>
+
+**Arc the Lad: Kishin Fukkatsu** (Japanese: アークザラッド 機神復活) is a WonderSwan Color game. **Release:** Japan: 4 July 2002. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`).
+
+**What's documented here:** developer debug menu (DEBUG MODE SELECT), battle setup (BATTLE DEBUG MODE), effect viewer (EFFECT DEBUG MODE), map and character warp (MAP & CHARA DEBUG MODE) and more that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/arc-the-lad-kishin-fukkatsu/opening/f000148.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f000148.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f000950.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f000950.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001076.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001076.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001648.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001648.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f001884.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f001884.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a> <a href="images/arc-the-lad-kishin-fukkatsu/opening/f002054.png"><img src="images/arc-the-lad-kishin-fukkatsu/opening/f002054.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Arc-the-Lad-Kishin-Fukkatsu-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `e2317345`, SHA-256 `72cb46a4e8212405cf290ac6843a93b81acea70d380439b60f5223a02004c837`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu-debug-mode-select"><img src="images/arc-the-lad-kishin-fukkatsu/debug/hub-debug-mode-select.png" width="224" alt="Developer debug menu (DEBUG MODE SELECT)"><br><sub>Developer debug menu (DEBUG MODE SELECT)</sub></a></td><td><a href="#battle-setup-battle-debug-mode"><img src="images/arc-the-lad-kishin-fukkatsu/debug/battle-debug.png" width="224" alt="Battle setup (BATTLE DEBUG MODE)"><br><sub>Battle setup (BATTLE DEBUG MODE)</sub></a></td><td><a href="#effect-viewer-effect-debug-mode"><img src="images/arc-the-lad-kishin-fukkatsu/debug/effect-debug.png" width="224" alt="Effect viewer (EFFECT DEBUG MODE)"><br><sub>Effect viewer (EFFECT DEBUG MODE)</sub></a></td><td><a href="#map-and-character-warp-map--chara-debug-mode"><img src="images/arc-the-lad-kishin-fukkatsu/debug/map-chara-debug.png" width="224" alt="Map and character warp (MAP & CHARA DEBUG MODE)"><br><sub>Map and character warp (MAP & CHARA DEBUG MODE)</sub></a></td></tr>
+<tr><td><a href="#sound-test-arcthelad-sound-debug-mode"><img src="images/arc-the-lad-kishin-fukkatsu/debug/sound-debug-clean-font.png" width="224" alt="Sound test (ARCTHELAD SOUND DEBUG MODE)"><br><sub>Sound test (ARCTHELAD SOUND DEBUG MODE)</sub></a></td><td><a href="#demo-player-vp-demo-debug-mode"><img src="images/arc-the-lad-kishin-fukkatsu/debug/vp-demo-debug.png" width="224" alt="Demo player (V&P DEMO DEBUG MODE)"><br><sub>Demo player (V&P DEMO DEBUG MODE)</sub></a></td></tr>
+</table>
+
+### Developer debug menu (DEBUG MODE SELECT)
+
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+
+A leftover developer hub titled "== DEBUG MODE SELECT ==" with the build date and time at the top. It picks one of seven modes by number: 00 AREAMAP (the normal game, world map), 01 MAP & CHARACTER, 02 EFFECT, 03 MESSAGE VIEW (empty, does nothing), 04 V&P DEMO, 05 SOUND and 06 BATTLE. X2 / X4 change MODE NO.; START enters the mode shown.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts straight in DEBUG MODE SELECT
+2. Press X2 (right) or X4 (left) to change MODE NO.
+3. Press START to enter the chosen mode
+
+**What you should see:** == DEBUG MODE SELECT == with MAKE DATE 02/03/08, MAKE TIME 17:27:22, "MODE NO. : 00", the mode name (AREAMAP) and "--- PRESS START ---".
+
+**How to leave:** Choose mode 00 AREAMAP and press START to go into the normal game.
+
+<table>
+<tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/hub-debug-mode-select.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/hub-debug-mode-select.png" width="224" alt="DEBUG MODE SELECT at power-on with the build date; X2/X4 change MODE NO., START enters the mode."></a><br><sub>DEBUG MODE SELECT at power-on with the build date; X2/X4 change MODE NO., START enters the mode.</sub></td></tr>
+</table>
+
+### Battle setup (BATTLE DEBUG MODE)
+
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+
+Starts any battle directly: choose the battle map, three party members with their levels, and a battle mode. Default shows MAP NOARISU NO MORI with ELC, LIEZA and SHU. X3 moves between rows and X2 / X4 change the value.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in DEBUG MODE SELECT
+2. Press X2 six times (MODE NO. 06, BATTLE) and press START
+3. Press X3 to move between MAP, MEMBER1-3 with LV and MODE; press X2 / X4 to change the value
+4. Press START to begin the battle
+
+**What you should see:** A battle starts on the chosen map with the chosen party (seen at NOARISU NO MORI).
+
+**How to leave:** On the setup screen: press X1 on the first row (the cursor wraps to EXIT) and press A to return to DEBUG MODE SELECT. Leaving a started battle was not tested.
+
+<table>
+<tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/battle-debug.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/battle-debug.png" width="224" alt="BATTLE DEBUG MODE: map, three party members with levels, and the battle mode."></a><br><sub>BATTLE DEBUG MODE: map, three party members with levels, and the battle mode.</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/battle-debug-battle-started.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/battle-debug-battle-started.png" width="224" alt="START on BATTLE DEBUG MODE: the battle begins on the chosen map."></a><br><sub>START on BATTLE DEBUG MODE: the battle begins on the chosen map.</sub></td></tr>
+</table>
+
+### Effect viewer (EFFECT DEBUG MODE)
+
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+
+A test screen for spell and battle effects: pick an effect number (EFCT NO., each with a name such as 0010 SLEEPWIND3, 0020 CONFUSION3, 0021 FORCERING1) plus the map and character to show it on, then play it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in DEBUG MODE SELECT
+2. Press X2 twice (MODE NO. 02, EFFECT) and press START
+3. Press X2 to step through EFCT NO.
+4. Press START ("PUSH START TO EFCT") to play the effect
+
+**What you should see:** The "== EFFECT DEBUG MODE ==" screen with EFCT NO., MAP TYPE, MAP NO., MAP X/Y, CHR TYPE, CHR NO. and EXIT; START plays the chosen effect on the NOARISU field map.
+
+**How to leave:** On the menu: press X1 on the first row (the cursor wraps to EXIT) and press A to return to DEBUG MODE SELECT. B, X4 and Y2 do not leave. No way back from a playing effect was found.
+
+<table>
+<tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/effect-debug.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/effect-debug.png" width="224" alt="EFFECT DEBUG MODE: effect number, map and character; START plays the effect."></a><br><sub>EFFECT DEBUG MODE: effect number, map and character; START plays the effect.</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-effect-select.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-effect-select.png" width="224" alt="EFCT NO. stepped with X2 to 0021 (FORCERING1)."></a><br><sub>EFCT NO. stepped with X2 to 0021 (FORCERING1).</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-effect-play.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-effect-play.png" width="224" alt="START plays the chosen effect on the NOARISU field map."></a><br><sub>START plays the chosen effect on the NOARISU field map.</sub></td></tr>
+</table>
+
+### Map and character warp (MAP & CHARA DEBUG MODE)
+
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+
+A warp screen: choose a map type and number, X/Y start position, the character and an action type, then jump straight onto that map. Example fields: MAP TYPE 02 - TOWN, MAP NO. 00 - RINO, CHR NO. 00 - ELC. X1 / X3 move the cursor; A raises the selected value by one and B lowers it (X2 / X4 do nothing here). Changing MAP TYPE or MAP NO. also sets MAP X/Y to that map's start point; unused map numbers are skipped.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in DEBUG MODE SELECT
+2. Press X2 once (MODE NO. 01, MAP & CHARACTER) and press START
+3. Move between MAP TYPE, MAP NO., MAP X, MAP Y, CHR TYPE, CHR NO. and ACT TYPE with X1 / X3
+4. Press A to raise or B to lower the selected value
+5. Press START ("PRESS START TO MAP")
+
+**What you should see:** You are placed on the chosen map; with the default values you appear in the town of RINO, with a coordinate readout on screen. A then opens the normal field menu.
+
+**How to leave:** Before warping: press X1 on the first row (the cursor wraps to EXIT) and press A to return to DEBUG MODE SELECT. After warping there is no recorded way back.
+
+<table>
+<tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/map-chara-debug.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/map-chara-debug.png" width="224" alt="MAP &amp; CHARA DEBUG MODE: map type, map number, X/Y position and character; START goes to the map."></a><br><sub>MAP &amp; CHARA DEBUG MODE: map type, map number, X/Y position and character; START goes to the map.</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/map-chara-warp-rino-town.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/map-chara-warp-rino-town.png" width="224" alt="START on MAP &amp; CHARA DEBUG MODE: the player stands in the town of Rino."></a><br><sub>START on MAP &amp; CHARA DEBUG MODE: the player stands in the town of Rino.</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-map-no-edited.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-map-no-edited.png" width="224" alt="MAP NO. raised with A to 03; MAP X/Y jump to that map's start point."></a><br><sub>MAP NO. raised with A to 03; MAP X/Y jump to that map's start point.</sub></td></tr>
+</table>
+
+### Sound test (ARCTHELAD SOUND DEBUG MODE)
+
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+
+A sound test with a BGM (music) number and an SE (sound effect) number. As the on-screen help "A:Y4<BGM>Y2 / B:X4<SE>X2" says: Y4 / Y2 change the BGM number and A plays it; X4 / X2 change the SE number and B plays it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in DEBUG MODE SELECT
+2. Press X2 five times (MODE NO. 05, SOUND) and press START
+3. Press Y4 / Y2 to change the BGM number and A to play it
+4. Press X4 / X2 to change the SE number and B to play it
+
+**What you should see:** ARCTHELAD SOUND DEBUG MODE with B G M and S E counters.
+
+**How to leave:** No way back: START and START+A+B do nothing. Switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/sound-debug-clean-font.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/sound-debug-clean-font.png" width="224" alt="ARCTHELAD SOUND DEBUG MODE: BGM and SE numbers; A plays music, B plays sound effects."></a><br><sub>ARCTHELAD SOUND DEBUG MODE: BGM and SE numbers; A plays music, B plays sound effects.</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-sound-values.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-sound-values.png" width="224" alt="BGM set to 003 with Y4 (A plays) and SE set to 002 with X4 (B plays)."></a><br><sub>BGM set to 003 with Y4 (A plays) and SE set to 002 with X4 (B plays).</sub></td></tr>
+</table>
+
+### Demo player (V&P DEMO DEBUG MODE)
+
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+
+A screen that selects a story demo by number (DEMO NO.) and plays it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in DEBUG MODE SELECT
+2. Press X2 four times (MODE NO. 04, V&P DEMO) and press START
+3. Press X2 to change DEMO NO.
+4. Press START to play the demo
+
+**What you should see:** The "== V&P DEMO DEBUG MODE ==" screen with DEMO NO. and EXIT. Demo 0027 plays a scripted battle scene with Lieza that runs on to the battle command ring.
+
+**How to leave:** On the menu: press X1 on the first row (the cursor wraps to EXIT) and press A to return to DEBUG MODE SELECT.
+
+<table>
+<tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/vp-demo-debug.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/vp-demo-debug.png" width="224" alt="V&amp;P DEMO DEBUG MODE: pick a demo number; START plays it."></a><br><sub>V&amp;P DEMO DEBUG MODE: pick a demo number; START plays it.</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-no.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-no.png" width="224" alt="DEMO NO. changed to 0027 with X2."></a><br><sub>DEMO NO. changed to 0027 with X2.</sub></td><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-play.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-play.png" width="224" alt="START plays the demo: Lieza's unit with its status window."></a><br><sub>START plays the demo: Lieza's unit with its status window.</sub></td></tr>
+<tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-ring.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-ring.png" width="224" alt="The demo runs on to the battle command ring."></a><br><sub>The demo runs on to the battle command ring.</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Unused battle data block**: A block of battle data that is thought to belong to the battle debug mode. It has no menu or trigger of its own. (partly left in the code; no way in)
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x7f983a |
+| sdk_display_mono_fallback | 0x7f0054 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 241 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00c0` (just pressed, 1 byte), `00c1` (just pressed, 1 byte), `015c` (held, 2 bytes), `015e` (previous frame, 2 bytes), `0160` (just pressed, 2 bytes), `0162` (just released, 2 bytes), `0164` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details><summary>Text found in the ROM (8 strings: debug messages 7, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x519cc1 | DEATH_FAIL |
+| 0x7a018c | == MAP & CHARA DEBUG MODE == |
+| 0x7a2d43 | == EFFECT DEBUG MODE == |
+| 0x7d0139 | == V&P DEMO DEBUG MODE == |
+| 0x7d0616 | == BATTLE DEBUG MODE == |
+| 0x7d721f | ARCTHELAD SOUND DEBUG MODE |
+| 0x7f4903 | MAKE DATE:02/03/08 |
+| 0x7f4939 | == DEBUG MODE SELECT == |
+
+</details>

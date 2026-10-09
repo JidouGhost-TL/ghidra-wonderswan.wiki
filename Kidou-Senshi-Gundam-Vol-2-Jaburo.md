@@ -1,0 +1,82 @@
+# Kidou Senshi Gundam Vol. 2: Jaburo
+
+**Japanese title:** 機動戦士ガンダムVol.2 JABURO（きどうせんしがんだむ ぼりゅーむつー じゃぶろー）
+
+<a href="images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f000482.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f000482.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a>
+
+**Kidou Senshi Gundam Vol. 2: Jaburo** (Japanese: 機動戦士ガンダムVol.2 JABURO) is a WonderSwan Color game. **Release:** Japan: 16 August 2001. It was developed by Digitalware and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`).
+
+**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001022.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001202.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001506.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f001838.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002204.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a> <a href="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/opening/f002574.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 31 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-2-Jaburo-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **WonderGate error message (not a debug feature)**: Not a debug feature: the message 認証に失敗しました。 (authentication failed) is one of the game's ordinary error messages for the WonderGate mobile-network adapter, next to messages such as 圏外です and 応答がありません. (works on the unmodified game)
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| side story viewing: Dialogue-confirmed Sayla/Kai side stories; endpoint absent from ROM; F-stack orphaned | yes | not without data we do not have |
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details><summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x7fd151 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 201 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details><summary>Text found in the ROM (24 strings: staff credits 22, debug messages 1, library 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7b2aa4 | User-Agent: SWAN/1.0 |
+| 0x7e8b0a | ■制作■ |
+| 0x7e8b13 | アロワナ株式会社 |
+| 0x7e8b27 | ■デザイン・シナリオ構成■ |
+| 0x7e8b50 | ■スクリプト協力■ |
+| 0x7e8b71 | ■開発■ |
+| 0x7e8b7a | デジタルウェア株式会社 |
+| 0x7e8b94 | ■開発ディレクション■ |
+| 0x7e8bbb | ■企画・ゲームデザイン■ |
+| 0x7e8be0 | ■プログラム■ |
+| 0x7e8c05 | ■グラフィック■ |
+| 0x7e8c7e | ■作画協力■ |
+| 0x7e8cec | ■絵コンテ・原画協力■ |
+| 0x7e8d03 | 宮島　英和（有限会社 |
+| 0x7e8d35 | ■サウンド制作■ |
+| 0x7e8d46 | 有限会社ライトリンク・ |
+| 0x7e8d5d | ミュージック▼ |
+| 0x7e8e24 | 青柳　みずほ |
+| 0x7e8e97 | ■制作協力■ |
+| 0x7e8ea4 | 株式会社サンライズ▼ |
+| 0x7e8f16 | ■ディレクター■ |
+| 0x7e8f34 | ■プロデューサー■ |
+| 0x7e8f6a | 株式会社バンダイ＃ |
+| 0x7ea3fe | 認証に失敗しました。 |
+
+</details>

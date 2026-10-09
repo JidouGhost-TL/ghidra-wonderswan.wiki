@@ -1,0 +1,17 @@
+# Digimon Tamers: Digimon Medley: screenshots
+
+Part of [Digimon Tamers: Digimon Medley](Digimon-Tamers-Digimon-Medley); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (2)
+
+<table>
+<tr><td><a href="images/digimon-tamers-digimon-medley/opening/f000062.png"><img src="images/digimon-tamers-digimon-medley/opening/f000062.png" width="224" alt="Frame 62 after power-on, no buttons pressed"></a><br><sub>Frame 62 after power-on, no buttons pressed</sub></td><td><a href="images/digimon-tamers-digimon-medley/title-menus/f000276.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f000276.png" width="224" alt="Frame 276 after power-on, no buttons pressed"></a><br><sub>Frame 276 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (6)
+
+<table>
+<tr><td><a href="images/digimon-tamers-digimon-medley/opening/f000062.png"><img src="images/digimon-tamers-digimon-medley/opening/f000062.png" width="224" alt="Frame 62 after power-on, no buttons pressed yet"></a><br><sub>Frame 62 after power-on, no buttons pressed yet</sub></td><td><a href="images/digimon-tamers-digimon-medley/title-menus/f000276.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f000276.png" width="224" alt="Frame 276 after pressing START"></a><br><sub>Frame 276 after pressing START</sub></td><td><a href="images/digimon-tamers-digimon-medley/title-menus/f000464.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f000464.png" width="224" alt="Frame 464 after pressing START, A"></a><br><sub>Frame 464 after pressing START, A</sub></td></tr>
+<tr><td><a href="images/digimon-tamers-digimon-medley/title-menus/f000706.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f000706.png" width="224" alt="Frame 706 after pressing START, A, A, B"></a><br><sub>Frame 706 after pressing START, A, A, B</sub></td><td><a href="images/digimon-tamers-digimon-medley/title-menus/f001272.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f001272.png" width="224" alt="Frame 1,272 after pressing START, A, A, B, B, X3, A"></a><br><sub>Frame 1,272 after pressing START, A, A, B, B, X3, A</sub></td><td><a href="images/digimon-tamers-digimon-medley/title-menus/f001342.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f001342.png" width="224" alt="Frame 1,342 after pressing START, A, A, B, B, X3, A"></a><br><sub>Frame 1,342 after pressing START, A, A, B, B, X3, A</sub></td></tr>
+</table>
+

@@ -1,0 +1,18 @@
+# beatmania for WonderSwan: screenshots
+
+Part of [beatmania for WonderSwan](beatmania-for-WonderSwan); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (3)
+
+<table>
+<tr><td><a href="images/beatmania-for-wonderswan/opening/f000036.png"><img src="images/beatmania-for-wonderswan/opening/f000036.png" width="224" alt="Frame 36 after power-on, no buttons pressed"></a><br><sub>Frame 36 after power-on, no buttons pressed</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="Frame 216 after power-on, no buttons pressed"></a><br><sub>Frame 216 after power-on, no buttons pressed</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Frame 428 after power-on, no buttons pressed"></a><br><sub>Frame 428 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (7)
+
+<table>
+<tr><td><a href="images/beatmania-for-wonderswan/opening/f000036.png"><img src="images/beatmania-for-wonderswan/opening/f000036.png" width="224" alt="Frame 36 after power-on, no buttons pressed yet"></a><br><sub>Frame 36 after power-on, no buttons pressed yet</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="Frame 216 after pressing A"></a><br><sub>Frame 216 after pressing A</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Frame 336 after pressing A, START"></a><br><sub>Frame 336 after pressing A, START</sub></td></tr>
+<tr><td><a href="images/beatmania-for-wonderswan/title-menus/f000482.png"><img src="images/beatmania-for-wonderswan/title-menus/f000482.png" width="144" alt="Frame 482 after pressing A, START, START"></a><br><sub>Frame 482 after pressing A, START, START</sub></td><td><a href="images/beatmania-for-wonderswan/title-menus/f000914.png"><img src="images/beatmania-for-wonderswan/title-menus/f000914.png" width="144" alt="Frame 914 after pressing A, START, START, B, B, X3"></a><br><sub>Frame 914 after pressing A, START, START, B, B, X3</sub></td><td><a href="images/beatmania-for-wonderswan/title-menus/f001010.png"><img src="images/beatmania-for-wonderswan/title-menus/f001010.png" width="144" alt="Frame 1,010 after pressing A, START, START, B, B, X3"></a><br><sub>Frame 1,010 after pressing A, START, START, B, B, X3</sub></td></tr>
+<tr><td><a href="images/beatmania-for-wonderswan/title-menus/f002388.png"><img src="images/beatmania-for-wonderswan/title-menus/f002388.png" width="144" alt="Frame 2,388 after pressing A, START, START, B, B, X3, START, A, START, A, START, A, B, X3"></a><br><sub>Frame 2,388 after pressing A, START, START, B, B, X3, START, A, START, A, START, A, B, X3</sub></td></tr>
+</table>
+

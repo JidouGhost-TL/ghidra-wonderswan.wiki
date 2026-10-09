@@ -1,0 +1,116 @@
+# Shanghai Pocket
+
+**Japanese title:** 上海Pocket（しゃんはい ぽけっと）
+
+<a href="images/shanghai-pocket/title-menus/f000538.png"><img src="images/shanghai-pocket/title-menus/f000538.png" width="224" alt="Shanghai Pocket screenshot"></a>
+
+**Shanghai Pocket** (Japanese: 上海Pocket) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Sunsoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`).
+
+**What's documented here:** system check screen, scene select menu that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/shanghai-pocket/opening/f000048.png"><img src="images/shanghai-pocket/opening/f000048.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000208.png"><img src="images/shanghai-pocket/title-menus/f000208.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000414.png"><img src="images/shanghai-pocket/title-menus/f000414.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000538.png"><img src="images/shanghai-pocket/title-menus/f000538.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f001002.png"><img src="images/shanghai-pocket/title-menus/f001002.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f001364.png"><img src="images/shanghai-pocket/title-menus/f001364.png" width="224" alt="Shanghai Pocket screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Shanghai-Pocket-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `1c489351`, SHA-256 `1472cbd6d8084d45b18aa4600cf4cbfe73f131a07c17e49e86eb4213fba16fda`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#system-check-screen"><img src="images/shanghai-pocket/debug/os-system-check.png" width="224" alt="System check screen"><br><sub>System check screen</sub></a></td><td><a href="#scene-select-menu"><img src="images/shanghai-pocket/debug/samplemaster-scene-menu.png" width="224" alt="Scene select menu"><br><sub>Scene select menu</sub></a></td></tr>
+</table>
+
+### System check screen
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in an emulator.
+
+A hidden hardware check screen from the game's underlying Sammy "Swan OS" framework. It shows a credit header ("Sammy Special Version / Swan OS level2.11 / Swan Shanghai Program / By SUNSOFT") and three live sections: pad check (the buttons you hold show in this row), system check (timer and counter values) and sound check.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console
+2. Keep holding for about five seconds, until the check screen appears
+
+**What you should see:** A dotted screen headed "Sammy Special Version" with the "pad check!!", "system check!!" and "sound check!!" sections and counters that update live. Without START held the game starts normally.
+
+**How to leave:** Press START to go on to the scene select menu (below). From there, OS.Return->Main or switching the console off are the only ways out.
+
+<table>
+<tr><td valign="top"><a href="images/shanghai-pocket/debug/os-system-check.png"><img src="images/shanghai-pocket/debug/os-system-check.png" width="224" alt="The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on."></a><br><sub>The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/shanghai-pocket/debug/no-hold-normal-boot.png"><img src="images/shanghai-pocket/debug/no-hold-normal-boot.png" width="224" alt="Without the button combination the game boots normally: the save-data message, then START returns to the game."></a><br><sub>Without the button combination the game boots normally: the save-data message, then START returns to the game.</sub></td></tr>
+</table>
+
+### Scene select menu
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in an emulator.
+
+A developer list titled "SampleMasterMode" that jumps straight to any part of the game: Title, MainMenu, ShangHaiMode, StageSelectAndMode, StageClearGraphics, ChallengeMode, ChallengeGame, ChallengeClear, KongKongMode, KongKongRanking, GoldRushMode, GoldRushRanking, Configuretion, "Sample->Level Selecter" and "OS.Return->Main". X1 / X3 move the cursor and START runs the highlighted entry.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console, for about five seconds
+2. On the system check screen press START
+3. Move the cursor with X1 (up) and X3 (down); it starts on KongKongMode
+4. Press START to run the highlighted entry
+
+**What you should see:** The "@->SampleMasterMode" list. KongKongMode starts a two-player Kong Kong game; ChallengeMode shows the CHALLENGE rank table and A starts STAGE01; Sample->Level Selecter shows レベル (level) and カタチ (layout) pickers. StageClearGraphics did nothing in our test.
+
+**How to leave:** In Sample->Level Selecter, START returns to the list. Other modes have no recorded way back to the list: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/shanghai-pocket/debug/samplemaster-scene-menu.png"><img src="images/shanghai-pocket/debug/samplemaster-scene-menu.png" width="224" alt="The scene select menu: Title, MainMenu, ShanghaiMode, KongKongMode, GoldRushMode and more."></a><br><sub>The scene select menu: Title, MainMenu, ShanghaiMode, KongKongMode, GoldRushMode and more.</sub></td><td valign="top"><a href="images/shanghai-pocket/debug/sm-kongkong-mode-launched.png"><img src="images/shanghai-pocket/debug/sm-kongkong-mode-launched.png" width="224" alt="KongKongMode launched from the scene select."></a><br><sub>KongKongMode launched from the scene select.</sub></td><td valign="top"><a href="images/shanghai-pocket/debug/sg-level-selecter.png"><img src="images/shanghai-pocket/debug/sg-level-selecter.png" width="224" alt="Sample-&gt;Level Selecter: レベル 0-9 and カタチ 1-12 pickers; START returns to the list."></a><br><sub>Sample-&gt;Level Selecter: レベル 0-9 and カタチ 1-12 pickers; START returns to the list.</sub></td></tr>
+<tr><td valign="top"><a href="images/shanghai-pocket/debug/sg-challenge-mode.png"><img src="images/shanghai-pocket/debug/sg-challenge-mode.png" width="224" alt="ChallengeMode started from the list: the CHALLENGE rank table."></a><br><sub>ChallengeMode started from the list: the CHALLENGE rank table.</sub></td><td valign="top"><a href="images/shanghai-pocket/debug/sg-challenge-stage01.png"><img src="images/shanghai-pocket/debug/sg-challenge-stage01.png" width="224" alt="A on the CHALLENGE screen starts STAGE01."></a><br><sub>A on the CHALLENGE screen starts STAGE01.</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_set_scroll_shadow | 0x00139c |
+| _LMUL | 0x018eac |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 178 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `07e0` (held, 1 byte), `07e1` (held, 1 byte), `07e2` (held, 1 byte), `07e3` (held, 1 byte), `07e4` (held, 1 byte), `07e5` (held, 1 byte), `07e6` (held, 1 byte), `07e7` (held, 1 byte), `07e8` (held, 1 byte), `07e9` (held, 1 byte), `07ee` (held, 1 byte), `07ef` (held, 1 byte), `07f0` (held, 1 byte), `07f1` (held, 1 byte), `0e80` (held, 1 byte), `0e81` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
+- **ROM:** 512 KB (4 Mbit), Bandai 2001 mapper; SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧).
+
+<details><summary>Text found in the ROM (17 strings: copyright notices 3, staff credits 3, debug messages 5, library 4, version 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x2017e | Sammy Special Version |
+| 0x201a6 | Swan Shanghai Program |
+| 0x201bc | By SUNSOFT |
+| 0x201c8 | Copyright 1998 SUCCESS/ |
+| 0x201e0 | minisoft/switches95/ |
+| 0x201f6 | FillSail/CHARA. |
+| 0x20554 | Sample->Level Selecter |
+| 0x2056c | OS.Return->Main |
+| 0x2057c | OS.Return->BOM |
+| 0x2058c | Sample->Think |
+| 0x205d2 | max=%2d |
+| 0x377d9 | trademark and |
+| 0x37819 | trademark of |
+| 0x37838 | Activision,Inc. |
+| 0x37852 | (C)1999.All rights reserved. |
+| 0x37896 | WONDER SWAN version |
+| 0x378b6 | designed by SUNSOFT. |
+
+</details>

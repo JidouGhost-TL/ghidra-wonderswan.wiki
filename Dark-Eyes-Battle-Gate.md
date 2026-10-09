@@ -1,0 +1,131 @@
+# Dark Eyes: Battle Gate
+
+**Japanese title:** ダークアイズ 〜バトルゲート〜（だーくあいず ばとるげーと）
+
+<a href="images/dark-eyes-battle-gate/title-menus/f000538.png"><img src="images/dark-eyes-battle-gate/title-menus/f000538.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a>
+
+**Dark Eyes: Battle Gate** (Japanese: ダークアイズ 〜バトルゲート〜) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Nextech and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c2188171dc0f78fb6a13bbb55b4e85bdf7b82fd5`).
+
+**What's documented here:** 1 password with their effects; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/dark-eyes-battle-gate/opening/f000156.png"><img src="images/dark-eyes-battle-gate/opening/f000156.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f000546.png"><img src="images/dark-eyes-battle-gate/opening/f000546.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001108.png"><img src="images/dark-eyes-battle-gate/opening/f001108.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001612.png"><img src="images/dark-eyes-battle-gate/opening/f001612.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001674.png"><img src="images/dark-eyes-battle-gate/opening/f001674.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a> <a href="images/dark-eyes-battle-gate/opening/f001886.png"><img src="images/dark-eyes-battle-gate/opening/f001886.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Dark-Eyes-Battle-Gate-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Online login error messages (not a debug feature)**: Not a developer menu: the normal numbered error messages for the game's WonderGate online service, such as [051] to [053] "認証に失敗しました" (login failed) plus messages for battery, no connection, busy line, redial limit, out of range and no answer. (works on the unmodified game)
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### Secret name for the hero
+
+1 code: 1 tested: typed in an emulator and accepted.
+
+**Where to enter:**
+
+1. Switch on the console; press START to skip the intro, then START at PRESS START BUTTON
+2. Choose 始めから and press A
+3. Press A on the scenario question (オーガル, the default)
+4. The hero name keyboard appears: type the name there
+
+**Keyboard:** Kana keyboard, 13 columns by 5 rows, with small kana, ゛ and ゜; X1-X4 move the cursor, A types the selected character, the ◢ key at the bottom right ends the name.
+
+**Confirming:** Press A on ◢. A matching name is accepted without any message and quietly sets a hidden flag; the game carries on into the opening. Names on the game's banned-word list (about 199 words) are rejected with an error message.
+
+<table>
+<tr><td valign="top"><a href="images/dark-eyes-battle-gate/passwords/de-pw-title.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-title.png" width="224" alt="Title menu: 始めから / 続きから / 対戦"></a><br><sub>Title menu: 始めから / 続きから / 対戦</sub></td><td valign="top"><a href="images/dark-eyes-battle-gate/passwords/de-pw-scenario.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-scenario.png" width="224" alt="Scenario choice (オーガル / インファン); A picks オーガル"></a><br><sub>Scenario choice (オーガル / インファン); A picks オーガル</sub></td><td valign="top"><a href="images/dark-eyes-battle-gate/title-menus/f001372.png"><img src="images/dark-eyes-battle-gate/title-menus/f001372.png" width="224" alt="The hero name keyboard: X1-X4 move, A types, the ◢ key ends"></a><br><sub>The hero name keyboard: X1-X4 move, A types, the ◢ key ends</sub></td></tr>
+<tr><td valign="top"><a href="images/dark-eyes-battle-gate/passwords/de-pw-control.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-control.png" width="224" alt="For comparison: ナリシモヤマシ (one character short) is not matched; same opening"></a><br><sub>For comparison: ナリシモヤマシ (one character short) is not matched; same opening</sub></td><td valign="top"><a href="images/dark-eyes-battle-gate/passwords/de-pw-1-typed.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-1-typed.png" width="224" alt="No. 1 (ﾅﾘｼﾓﾔﾏｼﾏ): The secret name ナリシモヤマシマ typed, cursor on the end key"></a><br><sub>No. 1 (ﾅﾘｼﾓﾔﾏｼﾏ): The secret name ナリシモヤマシマ typed, cursor on the end key</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `ﾅﾘｼﾓﾔﾏｼﾏ` | Accepted: sets a hidden flag in the save. Nothing visible changed in the opening when we tried it; what the flag does is not known. | Tested: typed in an emulator and accepted | <a href="images/dark-eyes-battle-gate/passwords/de-pw-1-ingame.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-1-ingame.png" width="224" alt="result"></a> |
+
+### Online login password (WonderGate)
+
+No working codes are known yet; the entry screen was found in the game code.
+
+**Where to enter:**
+
+1. At the title menu press X2 twice to 対戦 and press A
+2. This needs save data: on a new cartridge the game answers セーブデータがありません
+3. With a save, the WonderGate menu (マッチング実行 / パスワード入力) should appear; choose パスワード入力 (not reached in our tests)
+
+**Keyboard:** not recorded
+
+**Confirming:** not recorded
+
+<table>
+<tr><td valign="top"><a href="images/dark-eyes-battle-gate/passwords/de-pw-vs-nosave.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-vs-nosave.png" width="224" alt="対戦 on a new cartridge: セーブデータがありません (no save data), so the online menu does not open"></a><br><sub>対戦 on a new cartridge: セーブデータがありません (no save data), so the online menu does not open</sub></td></tr>
+</table>
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| account mgmt: account.cgi SID token (CRC32+base64); 0x5B1BB/0x5B356 | yes | with moderate work |
+| auth login | yes | with moderate work |
+| battle match: reqmatch.cgi poll + match.cgi to MTCH-HOST; 0x5C1EE/0x5C32a/0x5C495/0x5C5d6; needs live opponent | yes | only with a lot of work |
+| mercenary download: downmrcnry.cgi hire by MID (cap 2); 0x5BC4B/0x5BCEE | yes | with moderate work |
+| mercenary list: listmrcnry.cgi class/lvl filter; 0x5B920/0x5B9E8; entry wire layout partial | yes | with moderate work |
+| mercenary upload: upmrcnry.cgi merc stats to server, MID back; 0x5B415/0x5B80C | yes | with moderate work |
+| world state: worldinfo.cgi 0x3C0B body to sram:0x6278; 0x5BDFC/0x5C013; body format unknown | yes | only with a lot of work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)).
+
+<details><summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x3f0017 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 583 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `01a4` (held, 2 bytes), `01a6` (just pressed, 2 bytes), `01a8` (held, 2 bytes), `01aa` (auto-repeat, 2 bytes), `01ac` (held, 2 bytes), `01af` (held, 2 bytes), `01b1` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `c2188171dc0f78fb6a13bbb55b4e85bdf7b82fd5`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details><summary>Text found in the ROM (16 strings: copyright notices 1, staff credits 10, debug messages 3, library 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x200020 | （Ｃ）2001 NEXTECH CORPORATION |
+| 0x22002b | DARK EYES |
+| 0x2200ec | GAME DESIGN |
+| 0x22017c | SCENARIO |
+| 0x220214 | PLANNING |
+| 0x2202d4 | PROGRAMING |
+| 0x2204da | GRAPHIC DESIGN |
+| 0x22069c | DIRECTOR |
+| 0x22078f | PRODUCER |
+| 0x220818 | THANKS TO |
+| 0x220b0d | EXECUTIVE PRODUCER |
+| 0x3592c1 | User-Agent: SWAN/1.0 |
+| 0x3592d7 | Content-Type: application/x-www-form-urlencoded |
+| 0x3597ab | [051] 認証に失敗しました |
+| 0x3597c4 | [052] 認証に失敗しました |
+| 0x3597dd | [053] 認証に失敗しました |
+
+</details>

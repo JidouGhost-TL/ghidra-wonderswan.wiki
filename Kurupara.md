@@ -1,0 +1,113 @@
+# Kurupara
+
+**Japanese title:** くるパラ（くるぱら）
+
+<a href="images/kurupara/title-menus/f000738.png"><img src="images/kurupara/title-menus/f000738.png" width="144" alt="Kurupara screenshot"></a>
+
+**Kurupara** (Japanese: くるパラ) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed and published by Tom Create. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9942d1b7d1c00126b9891e560e6a3e264f8fdc2e`).
+
+**What's documented here:** hidden save reset that work on the unmodified game; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/kurupara/opening/f000140.png"><img src="images/kurupara/opening/f000140.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000592.png"><img src="images/kurupara/opening/f000592.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/title-menus/f000738.png"><img src="images/kurupara/title-menus/f000738.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000910.png"><img src="images/kurupara/opening/f000910.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f003280.png"><img src="images/kurupara/opening/f003280.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f005268.png"><img src="images/kurupara/opening/f005268.png" width="144" alt="Kurupara screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Kurupara-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `274719f5`, SHA-256 `0dc591fb4cf6a499dbbdf9c4cbeae38f526132839c9f0e390564310309759d8b`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#hidden-save-reset"><img src="images/kurupara/debug/kuru-after-clear.png" width="144" alt="Hidden save reset"><br><sub>Hidden save reset</sub></a></td></tr>
+</table>
+
+### Hidden save reset
+
+**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+
+A hidden button combination at power-on that erases the game's save data on the cartridge, with no confirmation screen. It works on the unmodified game. There is nothing to see on screen: the boot looks normal, but the save is gone (we checked by comparing the save memory before and after). An optional patch runs the same erase at every power-on.
+
+**How to get there**:
+
+1. Hold Y1+X3 while switching on (keep holding for about 3 seconds)
+
+**What you should see:** No sign on screen: the Tom Create logo and the normal title appear as usual, but the save data has been erased.
+
+**How to leave:** Nothing to leave; the game starts normally after the erase.
+
+<table>
+<tr><td valign="top"><a href="images/kurupara/debug/kuru-after-clear.png"><img src="images/kurupara/debug/kuru-after-clear.png" width="144" alt="The normal title after holding Y1+X3 at power-on; the erase itself shows nothing"></a><br><sub>The normal title after holding Y1+X3 at power-on; the erase itself shows nothing</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y4, A, B, START individually; X1, X2, Y3 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f078e |
+| sdk_sound_update_channel_mask | 0x1f0762 |
+| sdk_sound_start_banked_voice | 0x1f0a24 |
+| sdk_sound_init | 0x1f0022 |
+| sdk_sound_stop_voice | 0x1f0aa1 |
+| ws_eeprom_read_word_internal | 0x152fda |
+| ws_eeprom_write_word_internal | 0x153007 |
+| ws_eeprom_read_word | 0x1530a5 |
+| ws_eeprom_write_word | 0x15314b |
+| ws_eeprom_write_unlock | 0x153049 |
+| sdk_ieep_registry_find | 0x152e5e |
+| sdk_ieep_registry_pick_slot | 0x152f20 |
+| sdk_ieep_registry_update_rank | 0x152e89 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 260 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `03a2` (held, 2 bytes), `03a4` (held|pressed, 1 byte), `03a5` (held|pressed, 1 byte), `03a6` (held, 1 byte), `03a7` (held, 1 byte), `03a8` (held, 1 byte), `03a9` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `9942d1b7d1c00126b9891e560e6a3e264f8fdc2e`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://kotaku.com/games/kurupara) [4](https://www.giantbomb.com/profile/mento/blog/anyway-heres-wonderswan-part-six/277820/).
+
+<details><summary>Text found in the ROM (25 strings: staff credits 25)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x188e17 | きかく |
+| 0x188e1e | 　いけだ　まさる |
+| 0x188e2f | 　おおわき　ゆうじ |
+| 0x188e48 | プログラム |
+| 0x188e53 | 　うえだ　よしひと |
+| 0x188e66 | 　おおうら　ひろと |
+| 0x188e85 | グラフィック |
+| 0x188e92 | 　おおやま　しゅうへい |
+| 0x188ea9 | 　さいとう　もとい |
+| 0x188ebc | 　たかはし　あき |
+| 0x188ed3 | サウンド |
+| 0x188edc | 　かさい　りょう |
+| 0x188f13 | 　よしだ　あいり |
+| 0x188f3b | 　はらだ　うな |
+| 0x188f55 | 　なかせ　あすか |
+| 0x188f82 | 　ますだ　なおき |
+| 0x188fa8 | 　かつら　かずまさ |
+| 0x188fc6 | 　せた　いっけい |
+| 0x188ff4 | 　いがり　ともゆき |
+| 0x189007 | 　いいおか　てつや |
+| 0x18902d | 　さとう　みきはる |
+| 0x189059 | 　まつだ　としあき |
+| 0x18906c | 　ささき　のりひこ |
+| 0x189085 | プロデューサー |
+| 0x189094 | 　むとう　ひとし |
+
+</details>

@@ -1,0 +1,147 @@
+# Wonder Classic
+
+**Japanese title:** ナムコワンダークラシック（なむこわんだーくらしっく） *(from one source; not confirmed by a second)*
+
+<a href="images/wonder-classic/title-menus/f000806.png"><img src="images/wonder-classic/title-menus/f000806.png" width="144" alt="Wonder Classic screenshot"></a>
+
+**Wonder Classic** (Japanese: ナムコワンダークラシック) is a WonderSwan Color game. **Release:** Japan: 18 January 2001. It was developed by Yoshidayama Workshop and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`).
+
+**What's documented here:** developer debug menu, debug game settings, colour / black-and-white switch, save data reset that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/wonder-classic/opening/f000094.png"><img src="images/wonder-classic/opening/f000094.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f000432.png"><img src="images/wonder-classic/opening/f000432.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f000662.png"><img src="images/wonder-classic/opening/f000662.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/title-menus/f000806.png"><img src="images/wonder-classic/title-menus/f000806.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f000952.png"><img src="images/wonder-classic/opening/f000952.png" width="144" alt="Wonder Classic screenshot"></a> <a href="images/wonder-classic/opening/f001132.png"><img src="images/wonder-classic/opening/f001132.png" width="144" alt="Wonder Classic screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](Wonder-Classic-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `12f10b27`, SHA-256 `ac3bd2bc8742c074e8cd6a4fac5607bec6d9da7e7dbbe9492035256d1754fc73`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="images/wonder-classic/debug/wc-debug-menu.png" width="144" alt="Developer debug menu"><br><sub>Developer debug menu</sub></a></td><td><a href="#debug-game-settings"><img src="images/wonder-classic/debug/wc-chara-edit.png" width="144" alt="Debug game settings"><br><sub>Debug game settings</sub></a></td><td><a href="#colour--black-and-white-switch"><img src="images/wonder-classic/debug/screen-67337dd3a5.png" width="144" alt="Colour / black-and-white switch"><br><sub>Colour / black-and-white switch</sub></a></td><td><a href="#save-data-reset"><img src="images/wonder-classic/debug/screen-d7377ff888.png" width="144" alt="Save data reset"><br><sub>Save data reset</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+A "DEBUG_MENU" screen (version "VER 10_01") left in the golf game with the settings RAND, COLOR (or MONO), SRAM_INIT, CHARA, COURSE, NEO, CLUB, BALL, GLOBE and SHOES. It sets starting values for the game and then goes on to the title screen.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically: DEBUG_MENU appears at once with the cursor on COLOR
+2. Press Y2 / Y4 to move the cursor up / down
+3. Press Y3 / Y1 to raise / lower a value, or to switch it
+4. Press X3 to accept
+
+**What you should see:** The "DEBUG_MENU" list with a number next to each setting and "VER 10_01" at the bottom.
+
+**How to leave:** Press X3 on any row other than SRAM_INIT: the game's normal main menu starts (in black and white if COLOR was switched to MONO). Switching the console off and on comes back to DEBUG_MENU.
+
+<table>
+<tr><td valign="top"><a href="images/wonder-classic/debug/wc-debug-menu.png"><img src="images/wonder-classic/debug/wc-debug-menu.png" width="144" alt="DEBUG_MENU: RAND, COLOR, SRAM_INIT, CHARA, COURSE, NEO, CLUB, BALL, GLOBE, SHOES."></a><br><sub>DEBUG_MENU: RAND, COLOR, SRAM_INIT, CHARA, COURSE, NEO, CLUB, BALL, GLOBE, SHOES.</sub></td></tr>
+</table>
+
+### Debug game settings
+
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+The number settings on the debug menu. RAND, CHARA and COURSE were changed and seen to change on screen; CHARA sets how many golfers are enabled (not which golfer you play). What NEO, CLUB, BALL, GLOBE and SHOES (equipment) and the other values do in play has not been checked.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically: DEBUG_MENU appears at once with the cursor on COLOR
+2. Press Y2 once to reach RAND and Y3 to raise it
+3. Press Y4 three times (past COLOR and SRAM_INIT) to reach CHARA and Y3 to raise it; Y4 once more for COURSE
+4. NEO, CLUB, BALL, GLOBE and SHOES further down change the same way
+5. Press X3 to go on to the game with these settings
+
+**What you should see:** The value next to the setting changes (RAND 0000 to 0001, CHARA 0002 to 0003, COURSE 0001 to 0002 in our test).
+
+**How to leave:** Press X3 on any row other than SRAM_INIT: the normal main menu starts. Switching the console off and on comes back to DEBUG_MENU.
+
+<table>
+<tr><td valign="top"><a href="images/wonder-classic/debug/wc-debug-menu.png"><img src="images/wonder-classic/debug/wc-debug-menu.png" width="144" alt="DEBUG_MENU: RAND, COLOR, SRAM_INIT, CHARA, COURSE, NEO, CLUB, BALL, GLOBE, SHOES."></a><br><sub>DEBUG_MENU: RAND, COLOR, SRAM_INIT, CHARA, COURSE, NEO, CLUB, BALL, GLOBE, SHOES.</sub></td><td valign="top"><a href="images/wonder-classic/debug/wc-chara-edit.png"><img src="images/wonder-classic/debug/wc-chara-edit.png" width="144" alt="DEBUG_MENU with RAND and CHARA changed."></a><br><sub>DEBUG_MENU with RAND and CHARA changed.</sub></td><td valign="top"><a href="images/wonder-classic/debug/wc-rand-edit.png"><img src="images/wonder-classic/debug/wc-rand-edit.png" width="144" alt="RAND raised from 0000 to 0001 with Y3"></a><br><sub>RAND raised from 0000 to 0001 with Y3</sub></td></tr>
+<tr><td valign="top"><a href="images/wonder-classic/debug/wc-course-edit.png"><img src="images/wonder-classic/debug/wc-course-edit.png" width="144" alt="COURSE raised from 0001 to 0002"></a><br><sub>COURSE raised from 0001 to 0002</sub></td></tr>
+</table>
+
+### Colour / black-and-white switch
+
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+The COLOR line of the debug menu switches the game between colour and black-and-white display (COLOR or MONO). Accepting with MONO set makes the game continue in black and white.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically: DEBUG_MENU appears at once with the cursor on COLOR
+2. Press Y3 to switch COLOR to MONO
+3. Press X3 on that row
+
+**What you should see:** The line changes to MONO and the game's main menu then appears in black and white (with COLOR, X3 leaves in colour).
+
+**How to leave:** This is the normal game from here; switch the console off and on to return to DEBUG_MENU.
+
+<table>
+<tr><td valign="top"><a href="images/wonder-classic/debug/screen-67337dd3a5.png"><img src="images/wonder-classic/debug/screen-67337dd3a5.png" width="144" alt="The COLOR row switched to MONO."></a><br><sub>The COLOR row switched to MONO.</sub></td><td valign="top"><a href="images/wonder-classic/debug/screen-8168549e97.png"><img src="images/wonder-classic/debug/screen-8168549e97.png" width="144" alt="Leaving the debug menu: the game's main menu."></a><br><sub>Leaving the debug menu: the game's main menu.</sub></td><td valign="top"><a href="images/wonder-classic/debug/wc-mono-toggle.png"><img src="images/wonder-classic/debug/wc-mono-toggle.png" width="144" alt="Y3 on the COLOR row switches it to MONO"></a><br><sub>Y3 on the COLOR row switches it to MONO</sub></td></tr>
+<tr><td valign="top"><a href="images/wonder-classic/debug/wc-mono-title.png"><img src="images/wonder-classic/debug/wc-mono-title.png" width="144" alt="X3 on MONO leaves the menu: the game's main menu runs in black and white"></a><br><sub>X3 on MONO leaves the menu: the game's main menu runs in black and white</sub></td><td valign="top"><a href="images/wonder-classic/debug/wc-color-title.png"><img src="images/wonder-classic/debug/wc-color-title.png" width="144" alt="For comparison, X3 on COLOR leaves to the same main menu in colour"></a><br><sub>For comparison, X3 on COLOR leaves to the same main menu in colour</sub></td></tr>
+</table>
+
+### Save data reset
+
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+The SRAM_INIT line of the debug menu runs the game's own save-data setup, putting the saved data back to its starting state (it rebuilds the save rather than blanking it). Debug values changed before it, such as CHARA, go back to their defaults.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically: DEBUG_MENU appears at once with the cursor on COLOR
+2. Press Y4 once to reach SRAM_INIT
+3. Press X3
+
+**What you should see:** The save data is set up again and CHARA and COURSE go back to 0002 and 0001; the menu stays on screen. Warning: this resets the saved game.
+
+**How to leave:** Move to any other row (for example Y2 to COLOR) and press X3: the normal main menu starts.
+
+<table>
+<tr><td valign="top"><a href="images/wonder-classic/debug/screen-d7377ff888.png"><img src="images/wonder-classic/debug/screen-d7377ff888.png" width="144" alt="DEBUG_MENU with CHARA changed to 3."></a><br><sub>DEBUG_MENU with CHARA changed to 3.</sub></td><td valign="top"><a href="images/wonder-classic/debug/screen-0706f5d040.png"><img src="images/wonder-classic/debug/screen-0706f5d040.png" width="144" alt="The cursor on SRAM_INIT, which resets the save data."></a><br><sub>The cursor on SRAM_INIT, which resets the save data.</sub></td><td valign="top"><a href="images/wonder-classic/debug/wc-sram-init-before.png"><img src="images/wonder-classic/debug/wc-sram-init-before.png" width="144" alt="Cursor on SRAM_INIT with CHARA 0003 and COURSE 0002 changed"></a><br><sub>Cursor on SRAM_INIT with CHARA 0003 and COURSE 0002 changed</sub></td></tr>
+<tr><td valign="top"><a href="images/wonder-classic/debug/wc-sram-init-after.png"><img src="images/wonder-classic/debug/wc-sram-init-after.png" width="144" alt="After X3 on SRAM_INIT the save is set up again and CHARA / COURSE are back to 0002 / 0001"></a><br><sub>After X3 on SRAM_INIT the save is set up again and CHARA / COURSE are back to 0002 / 0001</sub></td></tr>
+</table>
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| charge session: Billable multi-step gettime/srvcinfo/session/kakin with server sid/aid tokens. | yes | only with a lot of work |
+| ranking content: nclassic fetch incl. port 10000; paths appended at runtime; SRAM staged. | yes | only with a lot of work |
+| wg session: wgb01 host + path in ROM (F-candidate build) | no | with moderate work |
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: sound data (a set of twelve built-in instrument waveforms).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 88 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://Www.giantbomb.com/wonder-classic/3030-6512/news/) [4](https://gamefaqs.gamespot.com/wsc/579973-wonder-classic) [5](https://www.gamesdatabase.org/game/bandai-wonderswan-color/wonder-classic).
+
+<details><summary>Text found in the ROM (8 strings: debug messages 1, library 6, other 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3a00bd | http://nclassic.wgg.channel.or.jp:10000/ |
+| 0x3a00e6 | http://nclassic.wgg.channel.or.jp/ |
+| 0x3a0193 | User-Agent: SWAN/1.0 |
+| 0x3a01fd | http://www.gwp3d.com/chater.asis |
+| 0x3a0a02 | http://wgb01.channel.or.jp/ |
+| 0x3a0a6c | Host: wgb01.channel.or.jp |
+| 0x3a0b45 | Host: nclassic.wgg.channel.or.jp |
+| 0x3c3020 | DEBUG_MENU |
+
+</details>

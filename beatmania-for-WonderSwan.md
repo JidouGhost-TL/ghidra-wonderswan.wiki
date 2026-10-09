@@ -1,0 +1,115 @@
+# beatmania for WonderSwan
+
+**Japanese title:** beatmania for WonderSwan（びーとまにあ ふぉー わんだーすわん）
+
+<a href="images/beatmania-for-wonderswan/title-menus/f000482.png"><img src="images/beatmania-for-wonderswan/title-menus/f000482.png" width="144" alt="beatmania for WonderSwan screenshot"></a>
+
+**beatmania for WonderSwan** (Japanese: beatmania for WonderSwan) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was probably developed and published by Konami. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`).
+
+**What's documented here:** save reset button combo, unlock button combos (songs / progress), A+B link-cable role setting found in the code, which we could not trigger in the emulator; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/beatmania-for-wonderswan/opening/f000036.png"><img src="images/beatmania-for-wonderswan/opening/f000036.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000482.png"><img src="images/beatmania-for-wonderswan/title-menus/f000482.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000914.png"><img src="images/beatmania-for-wonderswan/title-menus/f000914.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f001010.png"><img src="images/beatmania-for-wonderswan/title-menus/f001010.png" width="144" alt="beatmania for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](beatmania-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+These are in the unmodified game, but we could not trigger them in the emulator; the steps are what the game code expects. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Save reset button combo
+
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in the emulator.
+
+A hidden power-on button hold that makes the game skip its normal saved-data check and set up the save memory from scratch, as on a brand-new cartridge. Expect it to clear existing save data. There is no screen of its own. Found in the code, and our own code-analysis emulator took this path with the buttons held; we could not trigger it in the reference emulator, which cannot hold buttons at the exact moment the console starts.
+
+**How to get there**:
+
+1. Hold START only (not A or B)
+2. While holding START also hold X1+X2+X3+X4
+3. Switch on the console and keep holding
+
+**What you should see:** Nothing on screen: the game starts as normal, but with fresh save data.
+
+**How to leave:** Not needed; the game continues its normal start-up.
+
+### Unlock button combos (songs / progress)
+
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in the emulator.
+
+Two hidden power-on button holds, probably a developer shortcut (it could also be a deliberate cheat). START+A with Y1+Y3 unlocks all songs; START+A with Y2+Y4 marks the game progress as complete. Both write into the existing save, so they need a save already on the cartridge (on an empty save the fresh-save set-up that follows clears them again). Found in the code, and our own code-analysis emulator took these paths; we could not trigger them in the reference emulator, which cannot hold buttons at the exact moment the console starts.
+
+**How to get there**:
+
+1. Make sure the cartridge already has a save
+2. For all songs: hold START+A (not B) and also Y1+Y3
+3. For complete progress: hold START+A (not B) and also Y2+Y4
+4. Switch on the console and keep holding
+
+**What you should see:** The song list or progress should show everything unlocked; not seen on screen yet.
+
+**How to leave:** Not needed; the game continues its normal start-up.
+
+### A+B link-cable role setting
+
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in the emulator.
+
+Not a debug mode: holding A+B while the game restarts during a link-cable handshake makes this unit take the other link role. It belongs to two-player cable play. The setting it checks is only set by the link-cable receive routine, which then restarts the game, so it cannot be tried with one console. We tried with a save edited to carry that setting: the game clears it at start-up before checking A+B.
+
+**How to get there**:
+
+1. Only during a link-cable connection with a second console: when the game restarts on the link handshake, hold A+B
+
+**What you should see:** This unit takes a different link role; no visible result recorded.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Random text in music data (not a feature)**: A run of random-looking letters inside the music chart or graphics data. It is a coincidence in the data, not a hidden message or menu. (removed; only traces are left)
+- **Unused button-reading routines**: Two small routines that read the X3 and X4 buttons but are never called by the game. No visible feature is attached to them. (left in the code; no way in without a patch)
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details><summary>Library routines found in this ROM (8)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0xfffae2 |
+| ws_eeprom_write_word_internal | 0xfffb0f |
+| ws_eeprom_read_word | 0xfffbad |
+| ws_eeprom_write_word | 0xfffc53 |
+| ws_eeprom_write_unlock | 0xfffb51 |
+| sdk_ieep_registry_find | 0xfff966 |
+| sdk_ieep_registry_pick_slot | 0xfffa28 |
+| sdk_ieep_registry_update_rank | 0xfff991 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 283 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0012` (prev|other, 1 byte), `0013` (held, 1 byte), `0014` (other, 1 byte), `0015` (latched, 1 byte), `0016` (other, 1 byte), `0017` (held, 1 byte), `0504` (held, 1 byte), `0c5e` (prev|other, 1 byte), `0c5f` (held, 1 byte), `0c60` (other, 1 byte), `0c61` (held, 1 byte), `0c62` (other, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 16 MB (128 Mbit), Bandai 2001 mapper; SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x8a7936 | H,6.E6MCKCJbHWZR\3aR@RMMH8JMJO.s.W:GJJ |
+
+</details>

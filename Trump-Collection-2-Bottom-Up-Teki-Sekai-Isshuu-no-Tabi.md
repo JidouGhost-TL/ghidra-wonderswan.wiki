@@ -1,0 +1,57 @@
+# Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi
+
+**Japanese title:** トランプコレクション2 ボトムアップ的世界一周の旅（とらんぷこれくしょん つー ぼとむあっぷてき せかいいっしゅうのたび） *(from one source; not confirmed by a second)*
+
+<a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/title-menus/f000546.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/title-menus/f000546.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a>
+
+**Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi** (Japanese: トランプコレクション2 ボトムアップ的世界一周の旅) is a WonderSwan game. **Release:** Japan: 28 September 2000. It was probably developed and published by Bottom Up. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000112.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000112.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000292.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f000292.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f001140.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f001140.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f002670.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f002670.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f003458.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f003458.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a> <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f004246.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/opening/f004246.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Trump-Collection-2-Bottom-Up-Teki-Sekai-Isshuu-no-Tabi-Screenshots).
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x09079e |
+| sdk_sound_update_channel_mask | 0x090772 |
+| sdk_sound_start_banked_voice | 0x090a34 |
+| sdk_sound_init | 0x090022 |
+| sdk_sound_stop_voice | 0x090ab1 |
+| ws_eeprom_read_word_internal | 0x080e52 |
+| ws_eeprom_write_word_internal | 0x080e7f |
+| ws_eeprom_write_unlock | 0x080ec1 |
+| ws_eeprom_read_word | 0x080f1e |
+| ws_eeprom_write_word | 0x080fc4 |
+| sdk_ieep_registry_find | 0x080cd6 |
+| sdk_ieep_registry_pick_slot | 0x080d98 |
+| sdk_ieep_registry_update_rank | 0x080d01 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 494 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00a2` (held, 2 bytes), `00a4` (just pressed, 2 bytes), `00a6` (auto-repeat, 2 bytes), `00b0` (previous frame, 2 bytes), `1803` (previous frame, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

@@ -1,0 +1,81 @@
+# Final Lap Special
+
+**Japanese title:** ファイナルラップスペシャル（ふぁいなるらっぷすぺしゃる）
+
+<a href="images/final-lap-special/title-menus/f000796.png"><img src="images/final-lap-special/title-menus/f000796.png" width="224" alt="Final Lap Special screenshot"></a>
+
+**Final Lap Special** (Japanese: ファイナルラップスペシャル) is a WonderSwan Color game. **Release:** Japan: 15 November 2001. It was probably developed by Soft Machine and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`).
+
+**What's documented here:** build date screen that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/final-lap-special/opening/f000120.png"><img src="images/final-lap-special/opening/f000120.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/opening/f000300.png"><img src="images/final-lap-special/opening/f000300.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/opening/f000420.png"><img src="images/final-lap-special/opening/f000420.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000674.png"><img src="images/final-lap-special/title-menus/f000674.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000796.png"><img src="images/final-lap-special/title-menus/f000796.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000972.png"><img src="images/final-lap-special/title-menus/f000972.png" width="224" alt="Final Lap Special screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 12 pictures: [screenshot gallery](Final-Lap-Special-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `b07e6a56`, SHA-256 `0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#build-date-screen"><img src="images/final-lap-special/debug/fl-build-date.png" width="224" alt="Build date screen"><br><sub>Build date screen</sub></a></td></tr>
+</table>
+
+### Build date screen
+
+**Needs a patch:** [download build-check-v3.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-special/build-check-v3.ips) (24 bytes) · Tested in an emulator.
+
+A leftover developer start-up check from a separate, unused part of the program. It loads a font and prints the date and time the game was built. It is not an interactive menu: A, START and the other buttons do nothing.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console
+
+**What you should see:** A black screen with the line "MAKE DATE 2001-10-19-10:43" at the bottom. It stays there.
+
+**How to leave:** No way back: switch the console off, and use the unpatched game to play.
+
+<table>
+<tr><td valign="top"><a href="images/final-lap-special/debug/fl-build-date.png"><img src="images/final-lap-special/debug/fl-build-date.png" width="224" alt="The build date screen: MAKE DATE 2001-10-19-10:43."></a><br><sub>The build date screen: MAKE DATE 2001-10-19-10:43.</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y3, A, B, START individually; Y1, Y2, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f079a |
+| sdk_sound_update_channel_mask | 0x3f076e |
+| sdk_sound_start_banked_voice | 0x3f0a30 |
+| sdk_sound_init | 0x3f0022 |
+| sdk_sound_stop_voice | 0x3f0aad |
+| ws_eeprom_read_word_internal | 0x3e2efa |
+| ws_eeprom_write_word_internal | 0x3e2f27 |
+| ws_eeprom_read_word | 0x3e2fc5 |
+| ws_eeprom_read_word | 0x341810 |
+| ws_eeprom_write_word | 0x3e306b |
+| ws_eeprom_write_word | 0x3418b6 |
+| ws_eeprom_write_unlock | 0x3e2f69 |
+| ws_eeprom_write_unlock | 0x3417b4 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 308 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `c034` (held, 1 byte), `c035` (held, 1 byte), `c056` (held, 2 bytes), `c058` (just pressed, 2 bytes), `c05a` (auto-repeat, 2 bytes), `ed14` (previous frame, 2 bytes), `ed16` (held, 2 bytes), `ed18` (just pressed, 2 bytes), `ed1a` (just released, 2 bytes), `ed1c` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://giantbomb.com/wiki/Games/Final_Lap_Special_GT_And_Formula_Machine).

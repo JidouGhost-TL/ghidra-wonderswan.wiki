@@ -1,0 +1,19 @@
+# Nice On: screenshots
+
+Part of [Nice On](Nice-On); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (2)
+
+<table>
+<tr><td><a href="images/nice-on/opening/f000124.png"><img src="images/nice-on/opening/f000124.png" width="224" alt="Frame 124 after power-on, no buttons pressed"></a><br><sub>Frame 124 after power-on, no buttons pressed</sub></td><td><a href="images/nice-on/opening/f000478.png"><img src="images/nice-on/opening/f000478.png" width="224" alt="Frame 478 after power-on, no buttons pressed"></a><br><sub>Frame 478 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (10)
+
+<table>
+<tr><td><a href="images/nice-on/opening/f000124.png"><img src="images/nice-on/opening/f000124.png" width="224" alt="Frame 124 after power-on, no buttons pressed yet"></a><br><sub>Frame 124 after power-on, no buttons pressed yet</sub></td><td><a href="images/nice-on/title-menus/f000304.png"><img src="images/nice-on/title-menus/f000304.png" width="224" alt="Frame 304 after pressing START"></a><br><sub>Frame 304 after pressing START</sub></td><td><a href="images/nice-on/opening/f000478.png"><img src="images/nice-on/opening/f000478.png" width="224" alt="Frame 478 after pressing START"></a><br><sub>Frame 478 after pressing START</sub></td></tr>
+<tr><td><a href="images/nice-on/title-menus/f000916.png"><img src="images/nice-on/title-menus/f000916.png" width="224" alt="Frame 916 after pressing START, A, START"></a><br><sub>Frame 916 after pressing START, A, START</sub></td><td><a href="images/nice-on/title-menus/f000942.png"><img src="images/nice-on/title-menus/f000942.png" width="224" alt="Frame 942 after pressing START, A, START"></a><br><sub>Frame 942 after pressing START, A, START</sub></td><td><a href="images/nice-on/title-menus/f001036.png"><img src="images/nice-on/title-menus/f001036.png" width="224" alt="Frame 1,036 after pressing START, A, START, A"></a><br><sub>Frame 1,036 after pressing START, A, START, A</sub></td></tr>
+<tr><td><a href="images/nice-on/title-menus/f001128.png"><img src="images/nice-on/title-menus/f001128.png" width="224" alt="Frame 1,128 after pressing START, A, START, A, A"></a><br><sub>Frame 1,128 after pressing START, A, START, A, A</sub></td><td><a href="images/nice-on/title-menus/f001406.png"><img src="images/nice-on/title-menus/f001406.png" width="224" alt="Frame 1,406 after pressing START, A, START, A, A, B, B, X3"></a><br><sub>Frame 1,406 after pressing START, A, START, A, A, B, B, X3</sub></td><td><a href="images/nice-on/title-menus/f001500.png"><img src="images/nice-on/title-menus/f001500.png" width="224" alt="Frame 1,500 after pressing START, A, START, A, A, B, B, X3, A"></a><br><sub>Frame 1,500 after pressing START, A, START, A, A, B, B, X3, A</sub></td></tr>
+<tr><td><a href="images/nice-on/title-menus/f002056.png"><img src="images/nice-on/title-menus/f002056.png" width="224" alt="Frame 2,056 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 2,056 after pressing START, A, START, A, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
+</table>
+

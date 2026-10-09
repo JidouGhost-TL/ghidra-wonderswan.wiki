@@ -1,0 +1,37 @@
+# Nobunaga no Yabou for WonderSwan
+
+**Japanese title:** 信長の野望 for ワンダースワン（のぶながのやぼう ふぉー わんだーすわん）
+
+<a href="images/nobunaga-no-yabou-for-wonderswan/title-menus/f000430.png"><img src="images/nobunaga-no-yabou-for-wonderswan/title-menus/f000430.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a>
+
+**Nobunaga no Yabou for WonderSwan** (Japanese: 信長の野望 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed and published by Koei. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Nobunaga-no-Yabou-for-WonderSwan-Screenshots).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 998 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://kotaku.com/games/nobunaga-no-yabou-for-wonderswan).
+
+<details><summary>Text found in the ROM (2 strings: title and build text 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xae2f8 | LICENSED BY BANDAI |
+| 0xae413 | WONDER SWAN |
+
+</details>

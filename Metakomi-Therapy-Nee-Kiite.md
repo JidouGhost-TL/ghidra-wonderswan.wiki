@@ -1,0 +1,87 @@
+# Metakomi Therapy: Nee Kiite!
+
+**Japanese title:** メタコミセラピー ねぇ聞いて!（めたこみせらぴー ねえきいて）
+
+<a href="images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a>
+
+**Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
+
+**What's documented here:** animation test, secret information viewer that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/metakomi-therapy-nee-kiite/opening/f019518.png"><img src="images/metakomi-therapy-nee-kiite/opening/f019518.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000042.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000042.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000412.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000412.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f001162.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001162.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f001530.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001530.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Metakomi-Therapy-Nee-Kiite-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `a3ead689`, SHA-256 `8ca9b4aad6ebfa247c134157f1f2b21fb0c43c7a517101c5d31b434671fe3d57`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#animation-test"><img src="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png" width="224" alt="Animation test"><br><sub>Animation test</sub></a></td><td><a href="#secret-information-viewer"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png" width="224" alt="Secret information viewer"><br><sub>Secret information viewer</sub></a></td></tr>
+</table>
+
+### Animation test
+
+**Needs a patch:** [download animation-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/animation-viewer.ips) (14 bytes) · Tested in an emulator.
+
+A leftover developer screen headed "ANIM TEST MODE" with a NO. counter that plays the game's character animations one by one. The original screen code is still in the game; the patch only makes the game start in it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the game starts directly in the ANIM TEST MODE screen (NO.0000)
+2. Press X2 / X4 to raise or lower the animation number by 1; X3 adds 10 and X1 takes 10 away (it stops at 0)
+3. Press A to play the selected animation
+
+**What you should see:** The "ANIM TEST MODE" heading and a NO. counter at the top left with the selected character animation drawn below (for example a seated pose at NO.0011).
+
+**How to leave:** Press B. With the combined patch, B opens the secret information viewer below.
+
+<table>
+<tr><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png" width="224" alt="ANIM TEST MODE: an animation with its number (NO.0011)."></a><br><sub>ANIM TEST MODE: an animation with its number (NO.0011).</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-empty.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-empty.png" width="224" alt="ANIM TEST MODE right after switching on (NO.0000)"></a><br><sub>ANIM TEST MODE right after switching on (NO.0000)</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0001.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0001.png" width="224" alt="X2 sets NO.0001 and A plays animation 1"></a><br><sub>X2 sets NO.0001 and A plays animation 1</sub></td></tr>
+</table>
+
+### Secret information viewer
+
+**Needs a patch:** [download secret-information.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/secret-information.ips) (14 bytes) · Tested in an emulator.
+
+A hidden read-only screen that lists the saved records as columns of numbers, with an alternate view headed "!!秘密情報". It only displays data; it does not edit or save anything.
+
+**How to get there** (with the patch applied):
+
+1. With the combined patch: switch on the console (ANIM TEST MODE appears) and press B; with the secret-information patch the game starts directly in this screen
+2. Press X1 / X3 to move between fields (the rows scroll) and X2 / X4 to move between records
+3. Press A to switch to the alternate view
+
+**What you should see:** Eight columns of numbers with row numbers 0-15 down the right side (all zero on a fresh save); A switches to the alternate view with the "!!秘密情報" (secret information) heading.
+
+**How to leave:** Press B to return to the game's normal screen.
+
+<table>
+<tr><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png" width="224" alt="The secret information viewer: a grid of stored values."></a><br><sub>The secret information viewer: a grid of stored values.</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png" width="224" alt="The secret information viewer page headed 秘密情報."></a><br><sub>The secret information viewer page headed 秘密情報.</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png" width="224" alt="X3 moves the field cursor; the rows scroll to 1-16"></a><br><sub>X3 moves the field cursor; the rows scroll to 1-16</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 139 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0109` (held, 2 bytes), `010b` (just pressed, 2 bytes), `010d` (auto-repeat, 2 bytes), `010f` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://gamefaqs.gamespot.com/company/72529-media-entertainment).
+
+<details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1ef9d0 | ANIM TEST MODE |
+
+</details>

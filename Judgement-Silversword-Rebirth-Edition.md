@@ -1,0 +1,83 @@
+# Judgement Silversword: Rebirth Edition
+
+**Japanese title:** JUDGEMENT SILVERSWORD -Rebirth Edition-（じゃっじめんと しるばーそーど りばーす えでぃしょん）
+
+<a href="images/judgement-silversword-rebirth-edition/title-menus/f000202.png"><img src="images/judgement-silversword-rebirth-edition/title-menus/f000202.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot"></a>
+
+**Judgement Silversword: Rebirth Edition** (Japanese: JUDGEMENT SILVERSWORD -Rebirth Edition-) is a WonderSwan Color game. **Release:** Japan: 2 February 2004. It was developed by M-KAI and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, revision 4321 ([retail ROM](Glossary#retail-rom) SHA-1 `1dc66ac8ac21eb651723428657c9b18cb80d9ee0`).
+
+**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/judgement-silversword-rebirth-edition/title-menus/f000202.png"><img src="images/judgement-silversword-rebirth-edition/title-menus/f000202.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot"></a> <a href="images/judgement-silversword-rebirth-edition/title-menus/f000044.png"><img src="images/judgement-silversword-rebirth-edition/title-menus/f000044.png" width="224" alt="Judgement Silversword: Rebirth Edition screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 3 pictures: [screenshot gallery](Judgement-Silversword-Rebirth-Edition-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Developer options menu (unreached)**: The game contains the text of a hidden menu with the items PAUSE, BGM TEST, SE TEST, VOICE TEST, SHIPS, STAGE, GOD MODE, DEBUG-SHOT, INFORMATION, DEFAULT SETTING and EXIT. The code that shows this menu has not been found, so it is not known how it was opened or whether it still works. (left in the code; no way in without a patch)
+- **Save error messages (not a debug feature)**: Error messages for failures while writing save data to the cartridge's flash memory, such as *** FLASH WRITE ERROR and *** TIMEOUT, plus a TEST FLASH # message. They belong to the normal save code. Found in the code; we could not trigger them in the emulator: only a failing flash chip shows them, and saved data cannot cause it. (found in the code; we could not trigger it in the emulator)
+- **Internal error messages (not a debug feature)**: Error messages from the game's built-in script system, for example Internal Error: proc_exit and IL cannot exec. They appear only if the game's scripts fail. (works on the unmodified game)
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: WonderWitch (FreyaOS) display setup routine, used by games made with WonderWitch.
+
+<details><summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| freya_display_init | 0x1fdeb2 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 155 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0250` (held, 2 bytes), `0252` (other, 2 bytes), `0254` (held|other, 1 byte), `0255` (held|other, 1 byte), `0258` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 2 MB (4 Mbit), Bandai 2003 mapper; SHA-1 `1dc66ac8ac21eb651723428657c9b18cb80d9ee0`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://en.wikipedia.org/wiki/Judgement_Silversword) [3](https://www.timeextension.com/games/wonderswan/judgement_silversword_-rebirth_edition-) [4](https://www.eurogamer.net/inside-qute-natsuki-chronciles-and-the-wonderswan-dev-contest-that-started-it-all).
+
+<details><summary>Text found in the ROM (26 strings: staff credits 14, debug messages 7, library 2, other 2, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x18379a | init.rc:%d: %s |
+| 0x18400a | Internal Error: proc_exit() failed |
+| 0x18402d | Internal Error: proc_swap() |
+| 0x184049 | Internal Error: proc_yield() |
+| 0x1931c3 | FREE PLAY |
+| 0x1931cd | CREDITS %d |
+| 0x193ba0 | TIME %2d |
+| 0x193c31 | DEBUG-SHOT |
+| 0x193dc3 | KEY CONFIG |
+| 0x193dda | DEFAULT |
+| 0x193de7 | RANKING ON |
+| 0x193df2 | RANKING OFF |
+| 0x193e41 | MYCHAR |
+| 0x193e8c | M-KAI PRESENTS |
+| 0x193e9b | YAKUSOKU |
+| 0x193eb6 | GENERAL |
+| 0x193ebe | RANKING |
+| 0x193ec6 | SET UP |
+| 0x193ed3 | SPECIAL |
+| 0x193ee0 | NORMAL |
+| 0x193eec | G-XACALIA |
+| 0x193ef6 | S-AIXRK |
+| 0x1e0eca | SoundIL version 0.9 |
+| 0x1e1196 | [Original SoundDriver for WonderSwan Version 1.0 Copyright(C) Ikuo Komiyama 1999,2000] |
+| 0x1ffe2b | *** FLASH WRITE ERROR |
+| 0x1ffe7b | Ver 1.3.2A |
+
+</details>

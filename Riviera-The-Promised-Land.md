@@ -1,0 +1,43 @@
+# Riviera: The Promised Land
+
+**Japanese title:** Riviera 〜約束の地リヴィエラ〜（りゔぃえら やくそくのちりゔぃえら）
+
+<a href="images/riviera-the-promised-land/title-menus/f000782.png"><img src="images/riviera-the-promised-land/title-menus/f000782.png" width="224" alt="Riviera: The Promised Land screenshot"></a>
+
+**Riviera: The Promised Land** (Japanese: Riviera 〜約束の地リヴィエラ〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `862e59fc9322b1177cfff86d405f288fa904788c`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/riviera-the-promised-land/opening/f000556.png"><img src="images/riviera-the-promised-land/opening/f000556.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f000736.png"><img src="images/riviera-the-promised-land/opening/f000736.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f001004.png"><img src="images/riviera-the-promised-land/opening/f001004.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f002174.png"><img src="images/riviera-the-promised-land/opening/f002174.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f003746.png"><img src="images/riviera-the-promised-land/opening/f003746.png" width="224" alt="Riviera: The Promised Land screenshot"></a> <a href="images/riviera-the-promised-land/opening/f005210.png"><img src="images/riviera-the-promised-land/opening/f005210.png" width="224" alt="Riviera: The Promised Land screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Riviera-The-Promised-Land-Screenshots).
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 30 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `02ce` (held, 2 bytes), `02d0` (just pressed, 2 bytes), `02d2` (auto-repeat, 2 bytes), `02d4` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `862e59fc9322b1177cfff86d405f288fa904788c`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles).
+
+<details><summary>Text found in the ROM (1 strings: title and build text 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x7243ec | WANDER SWAN RIVI2002BANDAI/STING |
+
+</details>

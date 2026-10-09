@@ -1,0 +1,68 @@
+# Raku Jongg
+
+**Japanese title:** 落雀（らくじゃん）
+
+<a href="images/raku-jongg/title-menus/f000466.png"><img src="images/raku-jongg/title-menus/f000466.png" width="224" alt="Raku Jongg screenshot"></a>
+
+**Raku Jongg** (Japanese: 落雀) is a WonderSwan Color game. **Release:** Japan: 31 May 2001. It was developed by Enterbrain and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`).
+
+**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/raku-jongg/opening/f000496.png"><img src="images/raku-jongg/opening/f000496.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f005018.png"><img src="images/raku-jongg/opening/f005018.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f006612.png"><img src="images/raku-jongg/opening/f006612.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f009092.png"><img src="images/raku-jongg/opening/f009092.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f011702.png"><img src="images/raku-jongg/opening/f011702.png" width="224" alt="Raku Jongg screenshot"></a> <a href="images/raku-jongg/opening/f012226.png"><img src="images/raku-jongg/opening/f012226.png" width="224" alt="Raku Jongg screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Raku-Jongg-Screenshots).
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| score ranking: 3-class score POST + list query; reply-list grammar open | yes | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y2, Y3, A, B individually; Y1, Y4, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+
+<details><summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_write_unlock | 0x0b7c86 |
+| ws_eeprom_read_word | 0x0b7ce3 |
+| ws_eeprom_write_word | 0x0b7d89 |
+| sdk_ieep_registry_find | 0x0b7a84 |
+| sdk_ieep_registry_pick_slot | 0x0b7b46 |
+| sdk_ieep_registry_update_rank | 0x0b7aaf |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 68 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0114` (previous frame, 2 bytes), `0116` (held, 2 bytes), `0118` (just pressed, 2 bytes), `011a` (just released, 2 bytes), `011c` (auto-repeat, 2 bytes), `1dc8` (just pressed, 1 byte), `1dc9` (just pressed, 1 byte), `1dca` (held, 1 byte), `1dcb` (held, 1 byte), `1dcc` (just pressed, 1 byte), `1dcd` (just pressed, 1 byte), `1dce` (held, 1 byte), `1dcf` (held, 1 byte), `1f88` (just pressed, 1 byte), `1f89` (just pressed, 1 byte), `1f8a` (held, 1 byte), `1f8b` (held, 1 byte), `1f8c` (just pressed, 1 byte), `1f8d` (just pressed, 1 byte), `1f8e` (held, 1 byte), `1f8f` (held, 1 byte), `c163` (held, 1 byte); bit values (hex): 1=Y2, 2=Y3, 4=Y4, 8=Y1, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/63048/raku-jongg/releases/wonderswan-color/) [4](https://gamefaqs.gamespot.com/wsc/582060-raku-jongg).
+
+<details><summary>Text found in the ROM (4 strings: library 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xef6fa | User-Agent: SWAN/1.0 |
+| 0xef724 | Content-Type: application/x-www-form-urlencoded |
+| 0xef759 | http://rakujang.wgg.channel.or.jp/swan-ranking |
+| 0xef788 | rakujang.wgg.channel.or.jp |
+
+</details>

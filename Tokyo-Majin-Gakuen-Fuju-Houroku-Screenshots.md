@@ -1,0 +1,24 @@
+# Tokyo Majin Gakuen: Fuju Houroku: screenshots
+
+Part of [Tokyo Majin Gakuen: Fuju Houroku](Tokyo-Majin-Gakuen-Fuju-Houroku); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (4)
+
+<table>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Frame 280 after power-on, no buttons pressed"></a><br><sub>Frame 280 after power-on, no buttons pressed</sub></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000350.png" width="144" alt="Frame 350 after power-on, no buttons pressed"></a><br><sub>Frame 350 after power-on, no buttons pressed</sub></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f000614.png" width="144" alt="Frame 614 after power-on, no buttons pressed"></a><br><sub>Frame 614 after power-on, no buttons pressed</sub></td></tr>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/opening/f001278.png" width="144" alt="Frame 1,278 after power-on, no buttons pressed"></a><br><sub>Frame 1,278 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (2)
+
+<table>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Frame 80 after power-on, no buttons pressed yet"></a><br><sub>Frame 80 after power-on, no buttons pressed yet</sub></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f002948.png" width="144" alt="Frame 2,948 after pressing A, START, A, START, A, START, A, START, A, START, A, START, A, B, B, X3"></a><br><sub>Frame 2,948 after pressing A, START, A, START, A, START, A, START, A, START, A, START, A, B, B, X3</sub></td></tr>
+</table>
+
+## Debug and hidden features (4)
+
+<table>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle-intro.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/scene1-debug-task-battle.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

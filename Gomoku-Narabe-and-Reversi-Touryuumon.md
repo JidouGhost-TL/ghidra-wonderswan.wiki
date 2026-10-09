@@ -1,0 +1,157 @@
+# Gomoku Narabe & Reversi Touryuumon
+
+**Japanese title:** 五目並べ&リバーシ 登龍門（ごもくならべ あんど りばーし とうりゅうもん）
+
+<a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000434.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000434.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a>
+
+**Gomoku Narabe & Reversi Touryuumon** (Japanese: 五目並べ&リバーシ 登龍門) is a WonderSwan game. **Release:** Japan: 13 January 2000. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`).
+
+**What's documented here:** message system test, system check screen, developer console list that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/gomoku-narabe-and-reversi-touryuumon/opening/f000048.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/opening/f000048.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a> <a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000254.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000254.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a> <a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000434.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000434.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a> <a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000614.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000614.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a> <a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000884.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000884.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a> <a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f002162.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f002162.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Gomoku-Narabe-and-Reversi-Touryuumon-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#message-system-test"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-ipmes-test-program.png" width="224" alt="Message system test"><br><sub>Message system test</sub></a></td><td><a href="#system-check-screen"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/os-system-check.png" width="224" alt="System check screen"><br><sub>System check screen</sub></a></td><td><a href="#developer-console-list"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/samplemaster-console-menu.png" width="224" alt="Developer console list"><br><sub>Developer console list</sub></a></td></tr>
+</table>
+
+### Message system test
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+
+A framework test screen titled "IP_MES test program level1.00", showing an entry list with used/free/max counts and the prompt "Initialize RIGHT+LEFT+A button push". Holding X2+X4+A (right + left + A) runs the initialise: an "Ipmes Init." line appears at the top.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (keep holding for about 2 seconds)
+2. Press START at the save notice
+3. Press START on the system check screen
+4. Press X1 four times (the cursor wraps to the bottom of the list) to reach Sys->ipmes()
+5. Press START
+
+**What you should see:** The IP_MES test program screen; with X2+X4+A held, the Ipmes Init. line.
+
+**How to leave:** Press START to return to the list.
+
+<table>
+<tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-ipmes-test-program.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-ipmes-test-program.png" width="224" alt="Sys-&gt;ipmes(): the IP_MES message system test."></a><br><sub>Sys-&gt;ipmes(): the IP_MES message system test.</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-ipmes-init.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-ipmes-init.png" width="224" alt="X2+X4+A held in the IP_MES test program prints the Ipmes Init. line"></a><br><sub>X2+X4+A held in the IP_MES test program prints the Ipmes Init. line</sub></td></tr>
+</table>
+
+### System check screen
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+
+A leftover check screen from the software framework the game is built on, headed "Sammy Special Version" and "Swan OS level2.12". It shows a pad check, a system check (timers and counters) and a sound check.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (keep holding for about 2 seconds)
+2. A notice that the save data was set up appears: press START
+3. The system check screen appears
+
+**What you should see:** A dense text screen with pad check, system check and sound check sections. Without START held, the game starts normally.
+
+**How to leave:** Press START to go on to the developer console list
+
+<table>
+<tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/os-system-check.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/os-system-check.png" width="224" alt="The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on."></a><br><sub>The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/no-hold-normal-title.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/no-hold-normal-title.png" width="224" alt="Without the button combination the normal title screen appears."></a><br><sub>Without the button combination the normal title screen appears.</sub></td></tr>
+</table>
+
+### Developer console list
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+
+A developer list headed "Alpha->SampleMasterMode" from the game's software framework. Its rows run parts of the game directly: Sys->Sleep, Title, Menu (the game menu), Ending (the reversi ending and staff roll), Ending2 (staff roll only), several Return.Main rows, Return.BOM (a system halt screen), Sys->ipmes (a message-system test), debug (a dump of 16 memory values), console (a "SW8000EX Console" login prompt) and memory (a memory test program).
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on (keep holding for about 2 seconds)
+2. Press START at the save notice
+3. Press START on the system check screen: the list appears
+4. Press X3/X1 to move the cursor (X1 on the top row wraps to the last row)
+5. Press START to run a row
+
+**What you should see:** The chosen part runs: for example Ending2 plays the staff roll, debug shows 16 numbered hex values, memory opens the Memory test program, and Return.BOM shows "SystemHalt!! or StackOverFlow!! Push A+B and START button for RESET System".
+
+**How to leave:** From the IP_MES and Memory test programs, START returns to the list. Title, Menu and Sleep go on into the normal game. The console row shows a login prompt we could not leave (its own hint says L+R and A, which the WonderSwan does not have); switch the console off. On the halt screen press A+B+START to reset, as it says.
+
+<table>
+<tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/samplemaster-console-menu.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/samplemaster-console-menu.png" width="224" alt="The developer console list: Alpha-&gt;SampleMasterMode, Sys-&gt;logo() ... Sys-&gt;debug()."></a><br><sub>The developer console list: Alpha-&gt;SampleMasterMode, Sys-&gt;logo() ... Sys-&gt;debug().</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-menu-game.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-menu-game.png" width="224" alt="Sys-&gt;Menu(): the game's own main menu."></a><br><sub>Sys-&gt;Menu(): the game's own main menu.</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-ending-reversi.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-ending-reversi.png" width="224" alt="Sys-&gt;Ending(): the reversi ending (リバーシの達人です!)."></a><br><sub>Sys-&gt;Ending(): the reversi ending (リバーシの達人です!).</sub></td></tr>
+<tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-ending2-staffroll.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-ending2-staffroll.png" width="224" alt="Sys-&gt;Ending2(): the staff roll."></a><br><sub>Sys-&gt;Ending2(): the staff roll.</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-debug-word-dump.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-debug-word-dump.png" width="224" alt="Sys-&gt;debug(): a page of memory words."></a><br><sub>Sys-&gt;debug(): a page of memory words.</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-bom-systemhalt.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/sm-bom-systemhalt.png" width="224" alt="OS-&gt;Return.BOM: the SystemHalt!! or StackOverFlow!! screen; A+B+START resets."></a><br><sub>OS-&gt;Return.BOM: the SystemHalt!! or StackOverFlow!! screen; A+B+START resets.</sub></td></tr>
+<tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-list-tail.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-list-tail.png" width="224" alt="The end of the developer list (Sys-&gt;ipmes, debug, console, memory); X1 on the top row wraps here"></a><br><sub>The end of the developer list (Sys-&gt;ipmes, debug, console, memory); X1 on the top row wraps here</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-login.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-login.png" width="224" alt="The console row: SW8000EX Console Ver 1.00b with a login: prompt"></a><br><sub>The console row: SW8000EX Console Ver 1.00b with a login: prompt</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-memory-test.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-memory-test.png" width="224" alt="The memory row: the Memory test program (memory size, SRAM address, free and entry memory)"></a><br><sub>The memory row: the Memory test program (memory size, SRAM address, free and entry memory)</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Framework memory test text (no way in)**: Text left by the software framework for memory and message tests (memory sizes, entry and free counts). It is only copied in bulk with other data; nothing in the game prints it. (removed; only traces are left)
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_set_scroll_shadow | 0x081743 |
+| _LMUL | 0x08c56d |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 152 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0f5a` (held, 1 byte), `0f5b` (held, 1 byte), `0f5c` (held, 1 byte), `0f5d` (held, 1 byte), `0f5e` (held, 1 byte), `0f5f` (held, 1 byte), `0f60` (held, 1 byte), `0f61` (held, 1 byte), `0f62` (held, 1 byte), `0f63` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
+- **Code run from RAM:** the game copies code into RAM and runs it there ([RAM](Glossary#addresses-c0002837-0x0500-0x32078a) 0x000b0-0x00407).
+- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576661-gomokunarabe-and-reversi-touryuumon).
+
+<details><summary>Text found in the ROM (26 strings: debug messages 18, library 4, other 1, leftovers from the developers' tools 1, version 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x9f106 | Memory test program |
+| 0x9f136 | memory-size:%dbytes |
+| 0x9f19e | entry memory:%dbytes |
+| 0x9f1b4 | free memory:%dbytes |
+| 0x9f226 | IP_MES test program |
+| 0x9f272 | %d:%d.%d.%d.%d:%d:%d |
+| 0x9f3c0 | VERSION 000026A |
+| 0x9f3d0 | FREE PLAY |
+| 0xa2aac | SW8000EX Console Ver 1.00b |
+| 0xa2ac8 | Copyright 1999 By minisoft/ |
+| 0xa2b4f | Sammy Special Version |
+| 0xa2bc6 | Copyright 1998 SUCCESS/ |
+| 0xa2be6 | minisoft/switches95/ |
+| 0xa2c06 | FillSail/CHARA. |
+| 0xa2de8 | Alpha->SampleMasterMode |
+| 0xa2e00 | OS->Return.Main |
+| 0xa2e10 | OS->Return.BOM |
+| 0xa2e20 | Sys->ipmes() |
+| 0xa2e2e | Sys->debug() |
+| 0xa2e3c | Sys->console() |
+| 0xa2e4c | Sys->memory() |
+| 0xa2e5a | Sys->logo() |
+| 0xa2e66 | Sys->Title() |
+| 0xa2e74 | Sys->Menu() |
+| 0xa2e80 | Sys->Ending() |
+| 0xa2e8e | Sys->Ending2() |
+
+</details>

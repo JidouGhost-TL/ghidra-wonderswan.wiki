@@ -1,0 +1,150 @@
+# Makaimura for WonderSwan
+
+**Japanese title:** 魔界村 for ワンダースワン（まかいむら ふぉー わんだーすわん）
+
+<a href="images/makaimura-for-wonderswan/title-menus/f000240.png"><img src="images/makaimura-for-wonderswan/title-menus/f000240.png" width="224" alt="Makaimura for WonderSwan screenshot"></a>
+
+**Makaimura for WonderSwan** (Japanese: 魔界村 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was developed by Team OX and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`).
+
+**What's documented here:** stage select that you can open with a patch from this page; 49 passwords with their effects; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/makaimura-for-wonderswan/opening/f000002.png"><img src="images/makaimura-for-wonderswan/opening/f000002.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f000376.png"><img src="images/makaimura-for-wonderswan/opening/f000376.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f001276.png"><img src="images/makaimura-for-wonderswan/opening/f001276.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f021950.png"><img src="images/makaimura-for-wonderswan/opening/f021950.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/title-menus/f000240.png"><img src="images/makaimura-for-wonderswan/title-menus/f000240.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/title-menus/f000336.png"><img src="images/makaimura-for-wonderswan/title-menus/f000336.png" width="224" alt="Makaimura for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Makaimura-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `00b31fbb`, SHA-256 `ac0c793b30d2de19ff6504d5a205e33f42aeeac724e7c284b48f48fbfbe53ed8`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#stage-select"><img src="images/makaimura-for-wonderswan/debug/maka-stage-select-areaB.png" width="224" alt="Stage select"><br><sub>Stage select</sub></a></td></tr>
+</table>
+
+### Stage select
+
+**Needs a patch:** [download stage-unlock.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/makaimura-for-wonderswan/stage-unlock.ips) (15 bytes) · Tested in an emulator.
+
+A hidden stage and area select in the Option menu (rows STAGE, AREA, GO!, EXIT). 
+
+On the unmodified game it only opens when a flag in your save data is set (what sets it is not confirmed; the TIPS code No. 10 in the Library describes a one-stage select entered on the same EXIT row); the patch removes that check, the button code stays the same. 
+
+X1 / X3 move between rows, X2 / X4 change the stage or area. The stage numbers use a Gothic-style font.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; at PRESS START BUTTON press START
+2. In the title menu (CONTINUE / NEW GAME / LIBRARY / OPTION / EXIT) press X3 three times to OPTION and press A
+3. On the OPTION screen press X3 three times to the EXIT row
+4. Hold Y2 and Y4 together for about three seconds: the selector replaces the OPTION screen
+5. Press X2 / X4 to change STAGE; press X3, then X2 / X4 to change AREA
+6. Press X3 to GO! and press A
+
+**What you should see:** The STAGE / AREA / GO! / EXIT selector; GO! starts the chosen stage and area (for example stage 2, area B is a cave, with TIME 3:00).
+
+**How to leave:** Choose EXIT in the selector (not tested).
+
+<table>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-stage-select-areaB.png"><img src="images/makaimura-for-wonderswan/debug/maka-stage-select-areaB.png" width="224" alt="The hidden stage select: STAGE and AREA values, GO! starts the chosen stage."></a><br><sub>The hidden stage select: STAGE and AREA values, GO! starts the chosen stage.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/debug/screen-f35dc068e8.png"><img src="images/makaimura-for-wonderswan/debug/screen-f35dc068e8.png" width="224" alt="GO! on the stage select: the chosen stage (stage 2, part B) starts."></a><br><sub>GO! on the stage select: the chosen stage (stage 2, part B) starts.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-option-exit.png"><img src="images/makaimura-for-wonderswan/debug/maka-option-exit.png" width="224" alt="The OPTION screen with the cursor on EXIT, where Y2+Y4 is held."></a><br><sub>The OPTION screen with the cursor on EXIT, where Y2+Y4 is held.</sub></td></tr>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-stage-select.png"><img src="images/makaimura-for-wonderswan/debug/maka-stage-select.png" width="224" alt="Holding Y2+Y4 opens the STAGE / AREA / GO! / EXIT selector."></a><br><sub>Holding Y2+Y4 opens the STAGE / AREA / GO! / EXIT selector.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-stage-select-stage2.png"><img src="images/makaimura-for-wonderswan/debug/maka-stage-select-stage2.png" width="224" alt="X2 changes STAGE (the numbers use a Gothic-style font)."></a><br><sub>X2 changes STAGE (the numbers use a Gothic-style font).</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-stage-select-go.png"><img src="images/makaimura-for-wonderswan/debug/maka-stage-select-go.png" width="224" alt="X3 moves the cursor to GO!."></a><br><sub>X3 moves the cursor to GO!.</sub></td></tr>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-stage-select-cave.png"><img src="images/makaimura-for-wonderswan/debug/maka-stage-select-cave.png" width="224" alt="A on GO! starts the chosen stage: the cave area, TIME 3:00."></a><br><sub>A on GO! starts the chosen stage: the cave area, TIME 3:00.</sub></td></tr>
+</table>
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### TIPS codes in the Library
+
+49 codes: 49 tested: typed in an emulator and accepted.
+
+**Where to enter:**
+
+1. Switch on the console; press START through the intro and at PRESS START BUTTON
+2. In the title menu press X3 twice to LIBRARY and press A
+3. In the book selector press X2 once (from アーサー履歴 to TIPS) and press A
+4. In the コマンド一覧 (command list) press X3 to the slot whose number matches the code (NO001 to NO049) and press A
+5. At パスワードを入力しますか? (enter a password?) press A on YES
+6. Type the 8-character code
+
+**Keyboard:** Three rows of keys: A-M, N-Z and 1234567890; X1-X4 move the cursor (change rows at the left-hand column), A enters the letter under the cursor. Codes are 8 characters. Each code only works in its own slot number.
+
+**Confirming:** The game checks the code as soon as the 8th character is typed. An accepted code opens a コマンド解説 (command explanation) page that describes a button command, when to use it and the code; you then enter that command while the game is paused (No. 10 is entered on the Option menu's EXIT row instead). A wrong code, or a code in the wrong slot, shows パスワードがちがいます! with RETRY / CANCEL.
+
+<table>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-menu.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-menu.png" width="224" alt="Title menu: X3 twice to LIBRARY, then A."></a><br><sub>Title menu: X3 twice to LIBRARY, then A.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-tips.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-tips.png" width="224" alt="The Library book selector: X2 to TIPS, then A."></a><br><sub>The Library book selector: X2 to TIPS, then A.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-list.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-list.png" width="224" alt="The コマンド一覧 list of slots NO001-NO049."></a><br><sub>The コマンド一覧 list of slots NO001-NO049.</sub></td></tr>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-prompt.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-prompt.png" width="224" alt="パスワードを入力しますか? (enter a password?): A on YES."></a><br><sub>パスワードを入力しますか? (enter a password?): A on YES.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-keyboard.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-keyboard.png" width="224" alt="The PASSWORD keyboard: rows A-M, N-Z and digits."></a><br><sub>The PASSWORD keyboard: rows A-M, N-Z and digits.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-wrong.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-wrong.png" width="224" alt="Code 2 typed into slot 1: パスワードがちがいます! (wrong password) with RETRY / CANCEL."></a><br><sub>Code 2 typed into slot 1: パスワードがちがいます! (wrong password) with RETRY / CANCEL.</sub></td></tr>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-1-typed.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-1-typed.png" width="224" alt="No. 01 (IPGGGAER): Typed into slot NO001."></a><br><sub>No. 01 (IPGGGAER): Typed into slot NO001.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-9-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-9-page.png" width="224" alt="No. 09 (OKEW6LDG): Arthur puts on armour."></a><br><sub>No. 09 (OKEW6LDG): Arthur puts on armour.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-10-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-10-page.png" width="224" alt="No. 10 (DPSRJINH): Stage select, entered on the Option menu's EXIT row."></a><br><sub>No. 10 (DPSRJINH): Stage select, entered on the Option menu's EXIT row.</sub></td></tr>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-11-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-11-page.png" width="224" alt="No. 11 (DOTRXHDN): Invincible, bosses included."></a><br><sub>No. 11 (DOTRXHDN): Invincible, bosses included.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-13-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-13-page.png" width="224" alt="No. 13 (YYERKGTY): No enemies (the boss still appears)."></a><br><sub>No. 13 (YYERKGTY): No enemies (the boss still appears).</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-15-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-15-page.png" width="224" alt="No. 15 (BOGGRHRF): Female Arthur."></a><br><sub>No. 15 (BOGGRHRF): Female Arthur.</sub></td></tr>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-17-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-17-page.png" width="224" alt="No. 17 (8QHOTHE5): The remaining time drops by 10 seconds."></a><br><sub>No. 17 (8QHOTHE5): The remaining time drops by 10 seconds.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-18-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-18-page.png" width="224" alt="No. 18 (WZZDRFRH): Arthur does not sink in water, even in armour."></a><br><sub>No. 18 (WZZDRFRH): Arthur does not sink in water, even in armour.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-20-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-20-page.png" width="224" alt="No. 20 (SPMRGFDB): The timer stops."></a><br><sub>No. 20 (SPMRGFDB): The timer stops.</sub></td></tr>
+<tr><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-21-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-21-page.png" width="224" alt="No. 21 (KANRYBBZ): Plays the stage 1 music."></a><br><sub>No. 21 (KANRYBBZ): Plays the stage 1 music.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-34-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-34-page.png" width="224" alt="No. 34 (SDPWEAGR): いつでも即死できる (instant death at any time)."></a><br><sub>No. 34 (SDPWEAGR): いつでも即死できる (instant death at any time).</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 01 | `IPGGGAER` | Command: one extra life (player stock +1), once per game. | Tested: typed in an emulator and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-1-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-1-page.png" width="224" alt="result"></a> |
+| 02 | `0DRTAERG` | Command: shows the treasure chests on screen. | Tested: typed in an emulator and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-2-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-2-page.png" width="224" alt="result"></a> |
+| 03 | `0D9ZIFJG` | Command: your weapon becomes the powered-up spear. | Tested: typed in an emulator and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-3-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-3-page.png" width="224" alt="result"></a> |
+| 04 | `3LDIFDGG` | Command: powered-up knife. | Tested: typed in an emulator and accepted |  |
+| 05 | `VLEFRJPP` | Command: powered-up torch. | Tested: typed in an emulator and accepted |  |
+
+**All 49 codes: [Makaimura for WonderSwan passwords](Makaimura-for-WonderSwan-Passwords)**
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 92 fields are mapped; their meanings are not named yet.
+
+**Detailed map of the saved fields traced so far: [Makaimura for WonderSwan save map](Makaimura-for-WonderSwan-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4 individually; A, B, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (early 1999 build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1936bd |
+| sdk_sound_update_channel_mask | 0x193691 |
+| sdk_sound_start_banked_voice | 0x193953 |
+| sdk_sound_init | 0x192f42 |
+| sdk_sound_stop_voice | 0x1939d0 |
+| ws_eeprom_read_word_internal | 0x141c02 |
+| ws_eeprom_write_word_internal | 0x141c2f |
+| ws_eeprom_write_unlock | 0x141c61 |
+| ws_eeprom_read_word | 0x141c90 |
+| ws_eeprom_write_word | 0x141cf2 |
+| sdk_ieep_registry_find | 0x141a86 |
+| sdk_ieep_registry_pick_slot | 0x141b48 |
+| sdk_ieep_registry_update_rank | 0x141ab1 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 885 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `1e39` (held, 2 bytes), `1e3b` (just pressed, 2 bytes), `1e3d` (held, 2 bytes), `1e5e` (held, 1 byte), `1e60` (held, 1 byte), `1e6d` (held, 1 byte), `1e6e` (held, 1 byte), `1e6f` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gdri.smspower.org/wiki/index.php?title=Team_OX).
+
+<details><summary>Text found in the ROM (2 strings: leftovers from the developers' tools 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0xa99e4 | INFOISFT> |
+| 0xa99f0 | File created by GoldWave. GoldWave copyright (C) Chris Craig |
+
+</details>

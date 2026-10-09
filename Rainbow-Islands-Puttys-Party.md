@@ -1,0 +1,111 @@
+# Rainbow Islands: Putty's Party
+
+**Japanese title:** レインボーアイランド 〜パティーズ☆パーティ〜（れいんぼーあいらんど ぱてぃーず ぱーてぃ）
+
+<a href="images/rainbow-islands-puttys-party/title-menus/f000640.png"><img src="images/rainbow-islands-puttys-party/title-menus/f000640.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a>
+
+**Rainbow Islands: Putty's Party** (Japanese: レインボーアイランド 〜パティーズ☆パーティ〜) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Digitalware and published by Megahouse. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`).
+
+**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/rainbow-islands-puttys-party/opening/f000096.png"><img src="images/rainbow-islands-puttys-party/opening/f000096.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f000490.png"><img src="images/rainbow-islands-puttys-party/opening/f000490.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f000822.png"><img src="images/rainbow-islands-puttys-party/opening/f000822.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f000914.png"><img src="images/rainbow-islands-puttys-party/opening/f000914.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f002656.png"><img src="images/rainbow-islands-puttys-party/opening/f002656.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a> <a href="images/rainbow-islands-puttys-party/opening/f002682.png"><img src="images/rainbow-islands-puttys-party/opening/f002682.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Rainbow-Islands-Puttys-Party-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **WonderGate error messages**: A table of error messages headed "ワンダーゲートエラーコード" (WonderGate error code), used when the game's WonderGate (mobile phone link) connection fails. It is part of the finished game's normal error handling, not a developer tool. (works on the unmodified game)
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| gettime check: POST nph-gettime as connectivity check; time value unused; billing dead | yes | easily |
+| item lottery: Success-gated item/illust grant, content ROM-resident (inferred) | no | easily |
+| wg session: wgb01 host in ROM (S-prime build) | no | with moderate work |
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details><summary>Library routines found in this ROM (6)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x1e84c2 |
+| ws_eeprom_write_word_internal | 0x1e84ef |
+| ws_eeprom_write_unlock | 0x1e8531 |
+| ws_eeprom_read_word | 0x1e858e |
+| ws_eeprom_write_word | 0x1e8634 |
+| wg_socket_create | 0x1fb512 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 66 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details><summary>Text found in the ROM (46 strings: staff credits 41, debug messages 1, library 3, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1064e0 | ＜きかく＞ |
+| 0x1064eb | 　株式会社　メガハウス▼ |
+| 0x10651a | 株式会社　タイトー |
+| 0x106553 | ＜スタッフ＞▼ |
+| 0x106582 | プロデューサー＞ |
+| 0x106599 | むらかみ　かつし▼ |
+| 0x1065b1 | ＜プロデューサー＞ |
+| 0x1065ca | すずき　つねよし▼ |
+| 0x1065e4 | ＜ディレクター＞ |
+| 0x1065fb | かなふさ　しんや▼ |
+| 0x10662e | よしえ　としお |
+| 0x106641 | ながまつや　やすひろ▼ |
+| 0x10668f | おおづの　まさあき▼ |
+| 0x1066c6 | にご　まやこ |
+| 0x1066df | えのもと　あつこ▼ |
+| 0x106710 | ぶんか　ほうそう |
+| 0x106745 | ＜せいさく＞ |
+| 0x106756 | 企画室　アロワナ |
+| 0x106783 | 　＜キャラクターデザイン＞ |
+| 0x1067a4 | かいぞく・さんた |
+| 0x1067dd | ごとう　よしあき |
+| 0x1067f5 | ＜パッケージ・ |
+| 0x10680c | マニュアルデザイン＞ |
+| 0x106827 | よしい　かおる▼ |
+| 0x106858 | かみお　けんいち |
+| 0x10686f | やまもと　まき▼ |
+| 0x106889 | ＜かいはつ＞ |
+| 0x106896 | 　デジタルウェア　株式会社▼ |
+| 0x1068ba | ＜プログラム＞ |
+| 0x1068cd | いがり　けんいちろう▼ |
+| 0x1068eb | ＜グラフィック＞ |
+| 0x106902 | かとう　たかあき▼ |
+| 0x106935 | おおたき　けいじ |
+| 0x10694c | せきぐち　ひろし▼ |
+| 0x106964 | ＜サウンドせいさく＞ |
+| 0x106979 | ライトリンク・ミュージック▼ |
+| 0x1069b6 | にしかわ　ひろし |
+| 0x1069cd | ほさか　もとみ▼ |
+| 0x1069df | 　＜ドライバーせいさく＞ |
+| 0x1069fe | ほんだ　ひさし▼ |
+| 0x106a10 | ＜ゲートつうしんプログラム＞ |
+| 0x14c2e0 | Rbw0508_Ver1.00 |
+| 0x1f51f6 | ワンダーゲートエラーコード |
+| 0x1fbb82 | wgb01.channel.or.jp |
+| 0x1fbb96 | wgg01.channel.or.jp |
+| 0x1fbd4a | User-Agent: SWAN/1.0 |
+
+</details>

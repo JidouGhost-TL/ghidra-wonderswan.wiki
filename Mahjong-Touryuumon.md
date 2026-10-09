@@ -1,0 +1,123 @@
+# Mahjong Touryuumon
+
+**Japanese title:** 麻雀登龍門（まーじゃんとうりゅうもん）
+
+<a href="images/mahjong-touryuumon/title-menus/f000244.png"><img src="images/mahjong-touryuumon/title-menus/f000244.png" width="224" alt="Mahjong Touryuumon screenshot"></a>
+
+**Mahjong Touryuumon** (Japanese: 麻雀登龍門) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Chat Noir and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `281079b22cb213ee4dda5c304b5b5be028130929`).
+
+**What's documented here:** system check screen, scene select list (@sample) that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/mahjong-touryuumon/opening/f000064.png"><img src="images/mahjong-touryuumon/opening/f000064.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f000424.png"><img src="images/mahjong-touryuumon/opening/f000424.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f001144.png"><img src="images/mahjong-touryuumon/opening/f001144.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f003484.png"><img src="images/mahjong-touryuumon/opening/f003484.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f011764.png"><img src="images/mahjong-touryuumon/opening/f011764.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/title-menus/f000244.png"><img src="images/mahjong-touryuumon/title-menus/f000244.png" width="224" alt="Mahjong Touryuumon screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Mahjong-Touryuumon-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `e7e7fd4c`, SHA-256 `ecd13e1f7f5ced7bf549967a3d6d392f3603a92a3d6e6a2585c52da72aea4b13`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#system-check-screen"><img src="images/mahjong-touryuumon/debug/os-system-check.png" width="224" alt="System check screen"><br><sub>System check screen</sub></a></td><td><a href="#scene-select-list-sample"><img src="images/mahjong-touryuumon/debug/sample-scene-menu.png" width="224" alt="Scene select list (@sample)"><br><sub>Scene select list (@sample)</sub></a></td></tr>
+</table>
+
+### System check screen
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+
+A developer check screen from the game's underlying system software (it reads Sammy Special Version, Swan OS level 2.10 and a 1998 copyright line). It shows live values under pad check!!, system check!! and sound check!!. The released game is never built in the mode that shows it; the patch shows it when START is held at power-on.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console, for about two seconds (without START the game starts normally)
+
+**What you should see:** The system check screen with the pad check!!, system check!! and sound check!! sections.
+
+**How to leave:** Press START to go on to the @sample scene list.
+
+<table>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/debug/os-system-check.png"><img src="images/mahjong-touryuumon/debug/os-system-check.png" width="224" alt="The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on."></a><br><sub>The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on.</sub></td></tr>
+</table>
+
+### Scene select list (@sample)
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+
+A developer list, headed @sample, that starts any of the game's screens directly. Left column: TITLE, MENU, BG, BG2-BG5, LINE, TENJIKU, TENSUU, TONAMENT, FREE_T, NAMEIN, Ending, Taisenkiroku; right column: Rule setup, Taisen mode, Option mode, Logo Display, File Mode, MAIN return and BOM return. X3 moves down one row (after Taisenkiroku it continues at the top of the right column); START runs the row. It follows the system check screen once the patch is applied.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console, for about two seconds
+2. On the system check screen press START
+3. Press X3 to move down the list
+4. Press START to run the chosen screen
+
+**What you should see:** The chosen screen starts: TITLE, MENU (game mode select), BG (background pieces), TENJIKU (four seats with 25000-point score boxes), TENSUU (score screen), NAMEIN (name entry), Ending (staff credits), Taisenkiroku (free-play records), Rule setup, Option mode (BGM/SE) and File Mode (three save slots) were seen working. LINE shows scrambled tiles; Logo Display showed no change. START on the @sample heading itself starts the normal game (Sammy logo, title).
+
+**How to leave:** From BG, Ending and Taisenkiroku, B (or the end of the credits) returns to the list. Rule setup, Option mode and File Mode stay on their screens: press START+A+B to reset (the game restarts at the Sammy logo).
+
+<table>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/debug/sample-scene-menu.png"><img src="images/mahjong-touryuumon/debug/sample-scene-menu.png" width="224" alt="The @sample scene select list: TITLE, MENU, BG, LINE, TENJIKU, TENSUU, TONAMENT, NAMEIN and more."></a><br><sub>The @sample scene select list: TITLE, MENU, BG, LINE, TENJIKU, TENSUU, TONAMENT, NAMEIN and more.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/debug/sm-menu-scene.png"><img src="images/mahjong-touryuumon/debug/sm-menu-scene.png" width="224" alt="MENU: the game mode select screen."></a><br><sub>MENU: the game mode select screen.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/debug/sm-tensuu-score-scene.png"><img src="images/mahjong-touryuumon/debug/sm-tensuu-score-scene.png" width="224" alt="TENSUU: the score scene with four players."></a><br><sub>TENSUU: the score scene with four players.</sub></td></tr>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/debug/sm-namein-scene.png"><img src="images/mahjong-touryuumon/debug/sm-namein-scene.png" width="224" alt="NAMEIN: the name entry screen."></a><br><sub>NAMEIN: the name entry screen.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/debug/mj-sm-bg.png"><img src="images/mahjong-touryuumon/debug/mj-sm-bg.png" width="224" alt="BG: tiled background pieces of a portrait."></a><br><sub>BG: tiled background pieces of a portrait.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/debug/mj-sm-tenjiku.png"><img src="images/mahjong-touryuumon/debug/mj-sm-tenjiku.png" width="224" alt="TENJIKU: the four seats 北/東/南/西 with 25000-point score boxes."></a><br><sub>TENJIKU: the four seats 北/東/南/西 with 25000-point score boxes.</sub></td></tr>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/debug/mj-sm-ending.png"><img src="images/mahjong-touryuumon/debug/mj-sm-ending.png" width="224" alt="Ending: the staff credits."></a><br><sub>Ending: the staff credits.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/debug/pre-halt-record-screen-f650.png"><img src="images/mahjong-touryuumon/debug/pre-halt-record-screen-f650.png" width="224" alt="Taisenkiroku: the フリー対局モード記録 (free-play records) screen."></a><br><sub>Taisenkiroku: the フリー対局モード記録 (free-play records) screen.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/debug/mj-sm-rule.png"><img src="images/mahjong-touryuumon/debug/mj-sm-rule.png" width="224" alt="Rule setup: the ルール設定 rule screen."></a><br><sub>Rule setup: the ルール設定 rule screen.</sub></td></tr>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/debug/mj-sm-option.png"><img src="images/mahjong-touryuumon/debug/mj-sm-option.png" width="224" alt="Option mode: the オプション screen with BGM and SE."></a><br><sub>Option mode: the オプション screen with BGM and SE.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/title-menus/f000396.png"><img src="images/mahjong-touryuumon/title-menus/f000396.png" width="224" alt="File Mode: three save slots, all NO DATA."></a><br><sub>File Mode: three save slots, all NO DATA.</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Save data error and system halt screen (not a debug feature)**: An error path of the released game: when the save data fails its check at start-up, the game stops on a SYSTEM HALT!! screen. Not a hidden developer feature, but an error screen most players never see. It was seen once during random play in an emulator, after a records screen. We could not trigger it again on purpose: save memory filled with junk data starts normally (title screen, NO DATA file slots), so which saved values cause it is not known. (found in the code; we could not trigger it in the emulator)
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `48b9:06b4`, `5093:012b`, `5477:0514`, `5477:0556`, `5477:05bf`, `5477:062e`; reads not found.
+
+**What the save holds:** 36 fields are mapped; their meanings are not named yet.
+
+**Detailed map of the saved fields traced so far: [Mahjong Touryuumon save map](Mahjong-Touryuumon-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_set_scroll_shadow | 0x048616 |
+| _LMUL | 0x059dea |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 161 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `14f2` (held, 1 byte), `14f3` (held, 1 byte), `20fc` (held, 1 byte), `20fd` (held, 1 byte), `20fe` (held, 1 byte), `20ff` (held, 1 byte), `2100` (held, 1 byte), `2101` (held, 1 byte), `2102` (held, 1 byte), `2103` (held, 1 byte), `2104` (held, 1 byte), `2105` (held, 1 byte), `210a` (held, 1 byte), `210b` (held, 1 byte), `210c` (held, 1 byte), `210d` (held, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 10=Y1, 20=Y2, 40=Y3, 80=Y4.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `281079b22cb213ee4dda5c304b5b5be028130929`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576613-mahjong-touryuumon).
+
+<details><summary>Text found in the ROM (6 strings: copyright notices 1, debug messages 1, library 3, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x60138 | Sammy Special Version |
+| 0x60176 | Copyright 1998 SUCCESS/ |
+| 0x6018e | minisoft/switches95/ |
+| 0x601a4 | FillSail/CHARA. |
+| 0x60a12 | DATA check error! |
+| 0x60a4c | Copyright (c) 1995 Chatnoir, Inc. |
+
+</details>

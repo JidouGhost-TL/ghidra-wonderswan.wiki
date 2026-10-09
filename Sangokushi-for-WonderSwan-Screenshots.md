@@ -1,0 +1,18 @@
+# Sangokushi for WonderSwan: screenshots
+
+Part of [Sangokushi for WonderSwan](Sangokushi-for-WonderSwan); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (6)
+
+<table>
+<tr><td><a href="images/sangokushi-for-wonderswan/opening/f000072.png"><img src="images/sangokushi-for-wonderswan/opening/f000072.png" width="224" alt="Frame 72 after power-on, no buttons pressed"></a><br><sub>Frame 72 after power-on, no buttons pressed</sub></td><td><a href="images/sangokushi-for-wonderswan/opening/f000734.png"><img src="images/sangokushi-for-wonderswan/opening/f000734.png" width="224" alt="Frame 734 after power-on, no buttons pressed"></a><br><sub>Frame 734 after power-on, no buttons pressed</sub></td><td><a href="images/sangokushi-for-wonderswan/opening/f000914.png"><img src="images/sangokushi-for-wonderswan/opening/f000914.png" width="224" alt="Frame 914 after power-on, no buttons pressed"></a><br><sub>Frame 914 after power-on, no buttons pressed</sub></td></tr>
+<tr><td><a href="images/sangokushi-for-wonderswan/opening/f001460.png"><img src="images/sangokushi-for-wonderswan/opening/f001460.png" width="224" alt="Frame 1,460 after power-on, no buttons pressed"></a><br><sub>Frame 1,460 after power-on, no buttons pressed</sub></td><td><a href="images/sangokushi-for-wonderswan/opening/f001640.png"><img src="images/sangokushi-for-wonderswan/opening/f001640.png" width="224" alt="Frame 1,640 after power-on, no buttons pressed"></a><br><sub>Frame 1,640 after power-on, no buttons pressed</sub></td><td><a href="images/sangokushi-for-wonderswan/opening/f002058.png"><img src="images/sangokushi-for-wonderswan/opening/f002058.png" width="224" alt="Frame 2,058 after power-on, no buttons pressed"></a><br><sub>Frame 2,058 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (6)
+
+<table>
+<tr><td><a href="images/sangokushi-for-wonderswan/opening/f000072.png"><img src="images/sangokushi-for-wonderswan/opening/f000072.png" width="224" alt="Frame 72 after power-on, no buttons pressed yet"></a><br><sub>Frame 72 after power-on, no buttons pressed yet</sub></td><td><a href="images/sangokushi-for-wonderswan/title-menus/f000178.png"><img src="images/sangokushi-for-wonderswan/title-menus/f000178.png" width="224" alt="Frame 178 after pressing START"></a><br><sub>Frame 178 after pressing START</sub></td><td><a href="images/sangokushi-for-wonderswan/title-menus/f000458.png"><img src="images/sangokushi-for-wonderswan/title-menus/f000458.png" width="224" alt="Frame 458 after pressing START, A, START"></a><br><sub>Frame 458 after pressing START, A, START</sub></td></tr>
+<tr><td><a href="images/sangokushi-for-wonderswan/title-menus/f000514.png"><img src="images/sangokushi-for-wonderswan/title-menus/f000514.png" width="224" alt="Frame 514 after pressing START, A, START"></a><br><sub>Frame 514 after pressing START, A, START</sub></td><td><a href="images/sangokushi-for-wonderswan/title-menus/f000614.png"><img src="images/sangokushi-for-wonderswan/title-menus/f000614.png" width="224" alt="Frame 614 after pressing START, A, START, A"></a><br><sub>Frame 614 after pressing START, A, START, A</sub></td><td><a href="images/sangokushi-for-wonderswan/title-menus/f001818.png"><img src="images/sangokushi-for-wonderswan/title-menus/f001818.png" width="224" alt="Frame 1,818 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START, A"></a><br><sub>Frame 1,818 after pressing START, A, START, A, B, B, X3, A, B, X3, A, START, A</sub></td></tr>
+</table>
+

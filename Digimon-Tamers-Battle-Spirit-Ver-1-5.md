@@ -1,0 +1,127 @@
+# Digimon Tamers: Battle Spirit Ver. 1.5
+
+**Japanese title:** デジモンテイマーズ バトルスピリットVer.1.5（でじもんていまーず ばとるすぴりっと ばーじょん いってんご）
+
+<a href="images/digimon-tamers-battle-spirit-ver-1-5/title-menus/f000916.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/title-menus/f000916.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a>
+
+**Digimon Tamers: Battle Spirit Ver. 1.5** (Japanese: デジモンテイマーズ バトルスピリットVer.1.5) is a WonderSwan Color game. **Release:** Japan: 27 April 2002. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3f39ff494a3d8dd9d55a2e7cf86b47f1c8e8a156`).
+
+**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/digimon-tamers-battle-spirit-ver-1-5/opening/f000060.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/opening/f000060.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a> <a href="images/digimon-tamers-battle-spirit-ver-1-5/opening/f000358.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/opening/f000358.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a> <a href="images/digimon-tamers-battle-spirit-ver-1-5/opening/f001050.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/opening/f001050.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a> <a href="images/digimon-tamers-battle-spirit-ver-1-5/opening/f001410.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/opening/f001410.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a> <a href="images/digimon-tamers-battle-spirit-ver-1-5/opening/f002310.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/opening/f002310.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a> <a href="images/digimon-tamers-battle-spirit-ver-1-5/opening/f002850.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/opening/f002850.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Digimon-Tamers-Battle-Spirit-Ver-1-5-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Leftover "DEBUG FONT" / "TEST MESSAGE" labels**: The labels "TEST MESSAGE" and "DEBUG FONT" plus a small character list remain in the game, probably from a font test. No code that uses them has been found. (partly left in the code; no way in)
+- **Colour-only warning screen (not a debug screen)**: Not a debug feature: an unused-looking routine that prints "THIS CARTRIDGE / CAN ONLY BE USED WITH / WONDER SWAN COLOR" and stops. On a colour console it returns at once, so it can only matter on an original black-and-white WonderSwan. (works on the unmodified game)
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 180 fields are mapped; their meanings are not named yet.
+
+**Detailed map of the saved fields traced so far: [Digimon Tamers: Battle Spirit Ver. 1.5 save map](Digimon-Tamers-Battle-Spirit-Ver-1-5-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details><summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x7547df |
+| sdk_sound_update_channel_mask | 0x7547b3 |
+| sdk_sound_init | 0x753fa1 |
+| sdk_display_mono_fallback | 0x750044 |
+| ws_eeprom_write_word_internal | 0x7555bc |
+| ws_eeprom_write_unlock | 0x7555fe |
+| ws_eeprom_read_word | 0x75565b |
+| ws_eeprom_write_word | 0x755701 |
+| sdk_ieep_registry_find | 0x755413 |
+| sdk_ieep_registry_pick_slot | 0x7554d5 |
+| sdk_ieep_registry_update_rank | 0x75543e |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 48 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0114` (just pressed, 1 byte), `0115` (just pressed, 1 byte), `3114` (just pressed, 1 byte), `3115` (just pressed, 1 byte), `3852` (held, 1 byte), `3853` (held, 1 byte), `3854` (held, 1 byte), `3855` (held, 1 byte), `3858` (just pressed, 1 byte), `3859` (just pressed, 1 byte), `385a` (just released, 1 byte), `385b` (just released, 1 byte), `385c` (just pressed, 1 byte), `385d` (just pressed, 1 byte), `f852` (previous frame, 2 bytes), `f854` (held, 2 bytes), `f858` (just pressed, 2 bytes), `f85a` (just released, 2 bytes), `f85c` (just pressed, 1 byte), `f85d` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B.
+- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `3f39ff494a3d8dd9d55a2e7cf86b47f1c8e8a156`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details><summary>Text found in the ROM (50 strings: staff credits 47, debug messages 1, title and build text 1, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x43f1ed | DEBUG FONT |
+| 0x750896 | WONDER SWAN COLOR |
+| 0x75dc5d | ORIGINAL |
+| 0x75dc66 | PLANNING |
+| 0x75dc8c | ADVICE |
+| 0x75dcb5 | PRODUCER |
+| 0x75dcbe | DIMPS |
+| 0x75dcdb | PROGRAM |
+| 0x75dd03 | SPECIAL THANKS |
+| 0x75dd1e | SOUND |
+| 0x75dd68 | BANDAI |
+| 0x75dd6f | CARDDAS |
+| 0x75de5c | TOSHIMITSU SAKAIRI |
+| 0x75de79 | AKIHIRO YOKOI |
+| 0x75de8a | EIJI UTSU |
+| 0x75de94 | KENJI WATANABE |
+| 0x75dea3 | MAKOTO KITAGAWARA |
+| 0x75deb6 | NAOSUKE TAKAHASHI |
+| 0x75dec8 | MITSURU KATO |
+| 0x75ded5 | BY DIMPS |
+| 0x75dede | SEIGO ITO |
+| 0x75dee8 | SATOSHI YOSHIOKA |
+| 0x75defa | MASAHARU OHMORI |
+| 0x75df0b | TAKAYUKI SAKAMOTO |
+| 0x75df1f | YUTAKA FUJIMOTO |
+| 0x75df30 | YOSHIYUKI TANAKA |
+| 0x75df42 | SABUROTA YOTSUTANI |
+| 0x75df57 | CHINAMI ISHIZAKI |
+| 0x75df68 | AYUMI TSUZAKI |
+| 0x75df78 | KAORI WATAMOTO |
+| 0x75df88 | KENJIRO MORITA |
+| 0x75df97 | TOSHIYA TAKAGI |
+| 0x75dfa7 | MAIKO AOSHIMA |
+| 0x75dfb7 | SHOUKO AISAKA |
+| 0x75dfc6 | HIRONOBU INAGAKI |
+| 0x75dfd9 | KENJI YAMAZAKI |
+| 0x75dfe8 | HIROYUKI KAWANO |
+| 0x75dffa | KENJI YAMAMOTO |
+| 0x75e00b | OFFICE TWO-ONE INC. |
+| 0x75e01f | TAKESHI AOKI |
+| 0x75e02c | MIKIO KANBAYASHI |
+| 0x75e03e | TAKAHIRO SASANOI |
+| 0x75e052 | NAOMI AIKOU |
+| 0x75e061 | SANAE HONMA |
+| 0x75e06e | AKITOSHI KANEKO |
+| 0x75e07e | STUDIO STAT |
+| 0x75e08a | TOEI ANIMATION |
+| 0x75e09d | HIROMI SEKI |
+| 0x75e17e | BY BANDAI |
+| 0x785e2a | DIMPS Ver0.72 |
+
+</details>

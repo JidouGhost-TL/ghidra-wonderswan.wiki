@@ -1,0 +1,18 @@
+# Blue Wing Blitz: screenshots
+
+Part of [Blue Wing Blitz](Blue-Wing-Blitz); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (2)
+
+<table>
+<tr><td><a href="images/blue-wing-blitz/opening/f000182.png"><img src="images/blue-wing-blitz/opening/f000182.png" width="224" alt="Frame 182 after power-on, no buttons pressed"></a><br><sub>Frame 182 after power-on, no buttons pressed</sub></td><td><a href="images/blue-wing-blitz/title-menus/f000238.png"><img src="images/blue-wing-blitz/title-menus/f000238.png" width="224" alt="Frame 238 after power-on, no buttons pressed"></a><br><sub>Frame 238 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (7)
+
+<table>
+<tr><td><a href="images/blue-wing-blitz/title-menus/f000238.png"><img src="images/blue-wing-blitz/title-menus/f000238.png" width="224" alt="Frame 238 after power-on, no buttons pressed yet"></a><br><sub>Frame 238 after power-on, no buttons pressed yet</sub></td><td><a href="images/blue-wing-blitz/title-menus/f000412.png"><img src="images/blue-wing-blitz/title-menus/f000412.png" width="224" alt="Frame 412 after pressing A"></a><br><sub>Frame 412 after pressing A</sub></td><td><a href="images/blue-wing-blitz/title-menus/f000744.png"><img src="images/blue-wing-blitz/title-menus/f000744.png" width="224" alt="Frame 744 after pressing A, START, A"></a><br><sub>Frame 744 after pressing A, START, A</sub></td></tr>
+<tr><td><a href="images/blue-wing-blitz/title-menus/f000998.png"><img src="images/blue-wing-blitz/title-menus/f000998.png" width="224" alt="Frame 998 after pressing A, START, A, START, A"></a><br><sub>Frame 998 after pressing A, START, A, START, A</sub></td><td><a href="images/blue-wing-blitz/title-menus/f001076.png"><img src="images/blue-wing-blitz/title-menus/f001076.png" width="224" alt="Frame 1,076 after pressing A, START, A, START, A"></a><br><sub>Frame 1,076 after pressing A, START, A, START, A</sub></td><td><a href="images/blue-wing-blitz/title-menus/f001956.png"><img src="images/blue-wing-blitz/title-menus/f001956.png" width="224" alt="Frame 1,956 after pressing A, START, A, START, A, B, B, X3, START, A"></a><br><sub>Frame 1,956 after pressing A, START, A, START, A, B, B, X3, START, A</sub></td></tr>
+<tr><td><a href="images/blue-wing-blitz/title-menus/f002522.png"><img src="images/blue-wing-blitz/title-menus/f002522.png" width="224" alt="Frame 2,522 after pressing A, START, A, START, A, B, B, X3, START, A, B, X3, START, A"></a><br><sub>Frame 2,522 after pressing A, START, A, START, A, B, B, X3, START, A, B, X3, START, A</sub></td></tr>
+</table>
+

@@ -1,0 +1,126 @@
+# One Piece: Niji no Shima Densetsu
+
+**Japanese title:** From TV animation ONE PIECE 〜虹の島伝説〜（ふろむ てぃーぶい あにめーしょん わんぴーす にじのしまでんせつ）
+
+<a href="images/one-piece-niji-no-shima-densetsu/title-menus/f000746.png"><img src="images/one-piece-niji-no-shima-densetsu/title-menus/f000746.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a>
+
+**One Piece: Niji no Shima Densetsu** (Japanese: From TV animation ONE PIECE 〜虹の島伝説〜) is a WonderSwan Color game. **Release:** Japan: 13 September 2001. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`).
+
+**What's documented here:** all-flags button code, background viewer, character picture viewer that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/one-piece-niji-no-shima-densetsu/opening/f000062.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f000062.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f000328.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f000328.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001472.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001472.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001752.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001752.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001780.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001780.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f002374.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f002374.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](One-Piece-Niji-no-Shima-Densetsu-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `427056c4`, SHA-256 `8bb774a83a26af2b73c19e65f93776e5d77040f89956cf40fd0f04566ad965c3`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#all-flags-button-code"><img src="images/one-piece-niji-no-shima-densetsu/debug/screen-6d49ec83a6.png" width="224" alt="All-flags button code"><br><sub>All-flags button code</sub></a></td><td><a href="#background-viewer"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-island.png" width="224" alt="Background viewer"><br><sub>Background viewer</sub></a></td><td><a href="#character-picture-viewer"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-portrait.png" width="224" alt="Character picture viewer"><br><sub>Character picture viewer</sub></a></td></tr>
+</table>
+
+### All-flags button code
+
+**Needs a patch:** [download unlock-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/unlock-combo.ips) (14 bytes) · Tested in an emulator.
+
+A developer button code on the in-game START menu that switches on 64 of the game's progress flags at once. The unmodified game has the code but ignores it because a developer switch is off; the patch turns that switch on. Nothing on screen shows that it worked: the menu, logbook, status and crest pages look exactly the same as without the code. In an emulator the game's memory showed all 64 flags set (the same input on the unpatched game sets none). What the flags change later in the story or the collections was not checked.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; press A to skip the intro and START at PUSH START
+2. Press A on the logbook screen, enter a name (A, then START)
+3. Press A through the opening scenes until you control the character in the first room
+4. Press START to open the in-game menu
+5. Hold Y1+Y2+Y3+Y4 together and press START
+
+**What you should see:** Nothing visible changes; the 64 progress flags are now set in the game's memory.
+
+**How to leave:** Close the menu as usual; the game continues.
+
+<table>
+<tr><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/screen-6d49ec83a6.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/screen-6d49ec83a6.png" width="224" alt="The ship's log menu after the all-flags button code (no visible change on screen)."></a><br><sub>The ship's log menu after the all-flags button code (no visible change on screen).</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-start-menu.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-start-menu.png" width="224" alt="The in-game START menu right after the code: nothing changes on screen."></a><br><sub>The in-game START menu right after the code: nothing changes on screen.</sub></td></tr>
+</table>
+
+### Background viewer
+
+**Needs a patch:** [download background-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/background-viewer.ips) (14 bytes) · Tested in an emulator.
+
+A developer picture browser that shows the game's 90 background pictures one by one, such as sea charts, the island town, a whale-shaped bay and a castle. A shows the next picture, B the previous one.
+
+**How to get there** (with the patch applied):
+
+1. Hold B while switching on the console, and keep holding it
+2. Press A to skip the intro, then START at PUSH START, still holding B until a picture appears
+3. Press A for the next picture, B for the previous one
+
+**What you should see:** Full-screen backgrounds from the game, starting with a sea-chart parchment and changing with A and B. If B is released too early you get the normal logbook screen instead.
+
+**How to leave:** No way back: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-island.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-island.png" width="224" alt="The background viewer showing an island map."></a><br><sub>The background viewer showing an island map.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/screen-c3b4b18ba6.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/screen-c3b4b18ba6.png" width="224" alt="The background viewer, a later background (a castle courtyard)."></a><br><sub>The background viewer, a later background (a castle courtyard).</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-first.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-first.png" width="224" alt="Holding B through start-up: the background viewer opens on a sea-chart parchment."></a><br><sub>Holding B through start-up: the background viewer opens on a sea-chart parchment.</sub></td></tr>
+<tr><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-next.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-next.png" width="224" alt="A: the next background."></a><br><sub>A: the next background.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-whale.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-bg-whale.png" width="224" alt="A whale-shaped bay map."></a><br><sub>A whale-shaped bay map.</sub></td></tr>
+</table>
+
+### Character picture viewer
+
+**Needs a patch:** [download character-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/character-viewer.ips) (14 bytes) · Tested in an emulator.
+
+A developer browser for the game's 52 character cut-in pictures. A shows the next picture, B the previous one.
+
+**How to get there** (with the patch applied):
+
+1. Hold Y3 while switching on the console, and keep holding it
+2. Press A to skip the intro, then START at PUSH START, still holding Y3 until a picture appears
+3. Press A for the next picture, B for the previous one
+
+**What you should see:** Character pictures from the game, starting with crew silhouettes and changing with A and B.
+
+**How to leave:** No way back: switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-portrait.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-portrait.png" width="224" alt="The character picture viewer showing a story picture."></a><br><sub>The character picture viewer showing a story picture.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/screen-2fb31bbaef.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/screen-2fb31bbaef.png" width="224" alt="The character picture viewer, a later picture (Luffy)."></a><br><sub>The character picture viewer, a later picture (Luffy).</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-first.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-first.png" width="224" alt="Holding Y3 through start-up: the character viewer opens on its first picture."></a><br><sub>Holding Y3 through start-up: the character viewer opens on its first picture.</sub></td></tr>
+<tr><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-crew.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-crew.png" width="224" alt="A: the crew group picture."></a><br><sub>A: the crew group picture.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-wave.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-wave.png" width="224" alt="The ship in the waves."></a><br><sub>The ship in the waves.</sub></td><td valign="top"><a href="images/one-piece-niji-no-shima-densetsu/debug/opn-char-surf.png"><img src="images/one-piece-niji-no-shima-densetsu/debug/opn-char-surf.png" width="224" alt="A later picture: the surfboard scene."></a><br><sub>A later picture: the surfboard scene.</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x34078e |
+| sdk_sound_update_channel_mask | 0x340762 |
+| sdk_sound_init | 0x340022 |
+| sdk_sound_stop_voice | 0x340aa9 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `02e8` (held, 2 bytes), `02ea` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.retrocollect.com/releases/16942/from-tv-animation-one-piece-niji-no-shima-densetsu) [4](https://thegamesdb.net/game.php?id=27709) [5](https://wlistdb.com/game/one-piece-niji-no-shima-densetsu--1) [6](https://gamesdb.launchbox-app.com/games/details/27928-from-tv-animation-one-piece-niji-no-shima-densetsu).
+
+<details><summary>Text found in the ROM (1 strings: staff credits 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3004b5 | TOMCATSYSTEM ONEPIECEQRSV |
+
+</details>

@@ -1,0 +1,44 @@
+# Moero!! Pro Yakyuu Rookies
+
+**Japanese title:** 燃えろ!!プロ野球 ルーキーズ（もえろ ぷろやきゅう るーきーず）
+
+<a href="images/moero-pro-yakyuu-rookies/title-menus/f000044.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000044.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a>
+
+**Moero!! Pro Yakyuu Rookies** (Japanese: 燃えろ!!プロ野球 ルーキーズ) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was probably developed by TOSE and published by Jaleco. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e88e659cc04fc08a04b8c881f62fe086c5cdab06`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/moero-pro-yakyuu-rookies/title-menus/f000044.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000044.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f000152.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000152.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f003070.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f003070.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Moero-Pro-Yakyuu-Rookies-Screenshots).
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks START individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0e4a70 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 53 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `013e` (held, 2 bytes), `0140` (just pressed, 1 byte), `0141` (just pressed, 1 byte), `0142` (held, 1 byte), `0143` (held, 1 byte), `0148` (held, 1 byte), `0149` (held, 1 byte), `0184` (held, 2 bytes), `0186` (held, 1 byte), `0187` (held, 1 byte), `0190` (just pressed, 1 byte), `0191` (just pressed, 1 byte), `019b` (held, 1 byte), `019c` (held, 1 byte), `01b5` (held, 1 byte), `01ba` (held, 1 byte), `01bb` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `e88e659cc04fc08a04b8c881f62fe086c5cdab06`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

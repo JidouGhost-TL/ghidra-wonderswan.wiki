@@ -1,0 +1,122 @@
+# Chou Aniki: Otoko no Tamafuda
+
+**Japanese title:** 超兄貴 男の魂札（ちょうあにき おとこのたまふだ）
+
+<a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a>
+
+**Chou Aniki: Otoko no Tamafuda** (Japanese: 超兄貴 男の魂札) is a WonderSwan game. **Release:** Japan: 10 February 2000. It was developed by C.P. Brain and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`).
+
+**What's documented here:** fight test (闘う！テスト), sound test (サウンドテスト) that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/chou-aniki-otoko-no-tamafuda/opening/f000060.png"><img src="images/chou-aniki-otoko-no-tamafuda/opening/f000060.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/opening/f001918.png"><img src="images/chou-aniki-otoko-no-tamafuda/opening/f001918.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/opening/f002060.png"><img src="images/chou-aniki-otoko-no-tamafuda/opening/f002060.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f001244.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f001244.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f001596.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f001596.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Chou-Aniki-Otoko-no-Tamafuda-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `7fff2520`, SHA-256 `137ab3729e16935f7190f99d74ec5cb46f864410aa78fbbf35d65248459d82c6`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#fight-test-闘うテスト"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-row.png" width="224" alt="Fight test (闘う！テスト)"><br><sub>Fight test (闘う！テスト)</sub></a></td><td><a href="#sound-test-サウンドテスト"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-row.png" width="224" alt="Sound test (サウンドテスト)"><br><sub>Sound test (サウンドテスト)</sub></a></td></tr>
+</table>
+
+### Fight test (闘う！テスト)
+
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in an emulator.
+
+A hidden entry "闘う！テスト" (fight test) on the GAME MODE SELECT screen. It opens an enemy selector headed "敵を選んでよぉ～～ん" with an enemy portrait and name; after you accept, a VS screen appears and a card fight against that enemy starts. The retail game hides the entry behind a condition that has not been worked out; the patch (it unlocks both hidden entries) makes it selectable.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; the patched game skips the opening and goes to ゲームモードセレクト (GAME MODE SELECT)
+2. Press X3 four times: the description box reads 闘う！テスト
+3. Press A to open the enemy selector
+4. Press X2/X4 to choose an enemy portrait
+5. Press A to accept
+
+**What you should see:** The enemy selector with a portrait and name (for example サブー, then リーリン after X2); after A, the VS screen, then the card fight starts with the first-move toss (A flips the geta) and the card draw.
+
+**How to leave:** On the enemy selector, B returns to GAME MODE SELECT. Leaving a fight once it has started was not tested.
+
+<table>
+<tr><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-row.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-row.png" width="224" alt="The hidden 5th entry selected: the description box reads 闘う！テスト"></a><br><sub>The hidden 5th entry selected: the description box reads 闘う！テスト</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-select.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-select.png" width="224" alt="Enemy selector 敵を選んでよぉ～～ん with the first enemy, サブー"></a><br><sub>Enemy selector 敵を選んでよぉ～～ん with the first enemy, サブー</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-select-2.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-select-2.png" width="224" alt="X2 shows the next enemy, リーリン"></a><br><sub>X2 shows the next enemy, リーリン</sub></td></tr>
+<tr><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-vs.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-vs.png" width="224" alt="A accepts: the VS screen"></a><br><sub>A accepts: the VS screen</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-toss.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-toss.png" width="224" alt="The card fight begins with the first-move toss (A flips the geta)"></a><br><sub>The card fight begins with the first-move toss (A flips the geta)</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-draw.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-draw.png" width="224" alt="The card fight in progress: drawing from the deck"></a><br><sub>The card fight in progress: drawing from the deck</sub></td></tr>
+</table>
+
+### Sound test (サウンドテスト)
+
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in an emulator.
+
+A hidden entry "サウンドテスト" on the GAME MODE SELECT screen. It opens a small window with a BGM (music) number and an SE (sound effect) number and plays the chosen piece with the game's own player. The hidden entries have no button of their own on the screen; only the description box text changes when the cursor reaches them. The retail game hides them behind a condition that has not been worked out; the patch (it unlocks both hidden entries) makes them selectable.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; the patched game skips the opening and goes to ゲームモードセレクト (GAME MODE SELECT)
+2. Press X3 three times: the description box reads サウンドテスト
+3. Press A: the BGM/SE window opens
+4. Press X1/X3 to choose the BGM or SE line and X2/X4 to change the number
+5. Press A to play it
+
+**What you should see:** A window in place of the description box showing BGM and SE with their numbers; the chosen music plays (BGM 2 was played in our test).
+
+**How to leave:** Press X4 to close the window and return to GAME MODE SELECT (B does not close it).
+
+<table>
+<tr><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-row.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-row.png" width="224" alt="GAME MODE SELECT with the hidden 4th entry selected: the description box reads サウンドテスト"></a><br><sub>GAME MODE SELECT with the hidden 4th entry selected: the description box reads サウンドテスト</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-window.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-window.png" width="224" alt="A opens the sound test window: BGM 1 and SE 1"></a><br><sub>A opens the sound test window: BGM 1 and SE 1</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-bgm2.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-bgm2.png" width="224" alt="BGM number raised to 2 with X2 and played with A"></a><br><sub>BGM number raised to 2 with X2 and played with A</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Link error message 通信エラー (not a debug feature)**: Not a debug feature: the normal "通信エラー" message the game shows when a link-cable connection fails. (works on the unmodified game)
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (3)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f07a1 |
+| sdk_sound_update_channel_mask | 0x0f0775 |
+| sdk_sound_init | 0x0f0022 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 348 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details><summary>Text found in the ROM (17 strings: staff credits 15, debug messages 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x2049f | サウンドテスト |
+| 0x2070b | 通信エラー |
+| 0x326cf | （プロデューサー） |
+| 0x32758 | （ハイテクの担当なの） |
+| 0x3278d | ●兄貴、心のサウンド● |
+| 0x327cd | ●バンダイ様の化身！● |
+| 0x327f6 | （凄い白鳥・事業部） |
+| 0x32858 | ●企画構成＆製作主幹● |
+| 0x328f5 | ●プログラム● |
+| 0x32930 | ●シナリオ構築● |
+| 0x329ac | ●チーフ・デザイナー● |
+| 0x329e3 | 高杉　よしみ～♪ |
+| 0x32a06 | ●サウンドクリエイター● |
+| 0x32a62 | ●妄想担当の有象無象● |
+| 0x32ac0 | ●ソフト開発● |
+| 0x32ad3 | （株）Ｃ．Ｐ．ＢＲＡＩＮ |
+| 0x4a940 | CP.BRAIN |
+
+</details>

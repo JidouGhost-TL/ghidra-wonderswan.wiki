@@ -1,0 +1,73 @@
+# Side Pocket for WonderSwan
+
+**Japanese title:** サイドポケット for ワンダースワン（さいどぽけっと ふぉー わんだーすわん）
+
+<a href="images/side-pocket-for-wonderswan/title-menus/f000956.png"><img src="images/side-pocket-for-wonderswan/title-menus/f000956.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a>
+
+**Side Pocket for WonderSwan** (Japanese: サイドポケット for ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 November 1999. It was probably developed and published by Data East. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4a756dab81e0101475dc2e5494270f3df7dac1e6`).
+
+**What's documented here:** sound test that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/side-pocket-for-wonderswan/opening/f022578.png"><img src="images/side-pocket-for-wonderswan/opening/f022578.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f000956.png"><img src="images/side-pocket-for-wonderswan/title-menus/f000956.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f001186.png"><img src="images/side-pocket-for-wonderswan/title-menus/f001186.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f001778.png"><img src="images/side-pocket-for-wonderswan/title-menus/f001778.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f001948.png"><img src="images/side-pocket-for-wonderswan/title-menus/f001948.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a> <a href="images/side-pocket-for-wonderswan/title-menus/f002204.png"><img src="images/side-pocket-for-wonderswan/title-menus/f002204.png" width="224" alt="Side Pocket for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Side-Pocket-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `8655269e`, SHA-256 `91ec6ae70d59e6f7c9de1018ed44ec3f06e3d8a9bf15c6b0b6b07c5088d2d072`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#sound-test"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test.png" width="224" alt="Sound test"><br><sub>Sound test</sub></a></td></tr>
+</table>
+
+### Sound test
+
+**Needs a patch:** [download sound-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/side-pocket-for-wonderswan/sound-test.ips) (14 bytes) · Tested in an emulator.
+
+A plain "SOUND NO." screen left in the game that plays its music and sound numbers 0 to 19. Y1-Y4 switch sound-channel settings; nothing changes on screen and what they do to the sound has not been checked.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: SOUND NO. 0000 appears at once
+2. Press X1 to raise the number or X3 to lower it (0 to 19)
+3. Press A to play the selected number and B to stop it
+
+**What you should see:** The screen shows "SOUND NO. 0002" (or the chosen number) and the chosen sound plays.
+
+**How to leave:** No exit: B, START and START+A+B do nothing; switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/side-pocket-for-wonderswan/debug/sp-sound-test.png"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test.png" width="224" alt="SOUND NO. 0000 at power-on"></a><br><sub>SOUND NO. 0000 at power-on</sub></td><td valign="top"><a href="images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png" width="224" alt="X1 twice: SOUND NO. 0002 (A plays it)"></a><br><sub>X1 twice: SOUND NO. 0002 (A plays it)</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f079e |
+| sdk_sound_update_channel_mask | 0x0f0772 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0c91 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 147 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0084` (held, 2 bytes), `0086` (just pressed, 2 bytes), `0088` (held, 2 bytes), `008a` (auto-repeat, 1 byte), `008b` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `4a756dab81e0101475dc2e5494270f3df7dac1e6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

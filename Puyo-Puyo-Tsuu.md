@@ -1,0 +1,114 @@
+# Puyo Puyo Tsuu
+
+**Japanese title:** ぷよぷよ通（ぷよぷよつう）
+
+<a href="images/puyo-puyo-tsuu/title-menus/f000292.png"><img src="images/puyo-puyo-tsuu/title-menus/f000292.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a>
+
+**Puyo Puyo Tsuu** (Japanese: ぷよぷよ通) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Compile and published by Bandai. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`).
+
+**What's documented here:** input test, hidden option menu, sound test that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/puyo-puyo-tsuu/opening/f000046.png"><img src="images/puyo-puyo-tsuu/opening/f000046.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000092.png"><img src="images/puyo-puyo-tsuu/opening/f000092.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/title-menus/f000292.png"><img src="images/puyo-puyo-tsuu/title-menus/f000292.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000472.png"><img src="images/puyo-puyo-tsuu/opening/f000472.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000638.png"><img src="images/puyo-puyo-tsuu/opening/f000638.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a> <a href="images/puyo-puyo-tsuu/opening/f000818.png"><img src="images/puyo-puyo-tsuu/opening/f000818.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Puyo-Puyo-Tsuu-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `5a41a7ba`, SHA-256 `fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#input-test"><img src="images/puyo-puyo-tsuu/debug/puyo-input-right.png" width="224" alt="Input test"><br><sub>Input test</sub></a></td><td><a href="#hidden-option-menu"><img src="images/puyo-puyo-tsuu/debug/screen-378fa95506.png" width="224" alt="Hidden option menu"><br><sub>Hidden option menu</sub></a></td><td><a href="#sound-test"><img src="images/puyo-puyo-tsuu/debug/puyo-sound-test.png" width="224" alt="Sound test"><br><sub>Sound test</sub></a></td></tr>
+</table>
+
+### Input test
+
+**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in an emulator.
+
+An INPUT TEST screen inside the hidden option menu. It lists UP, DOWN, LEFT, RIGHT, START, TRG-A and TRG-B and shows ON next to each button while it is held, plus a COMU STATUS line for the link cable.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in OPTION MODE
+2. Press X3 four times to I/O TEST and press A
+3. Press X3 to INPUT TEST and press A
+4. Hold any button
+
+**What you should see:** Each button shows ON while held (for example RIGHT : ON while X2 is held, TRG-A : ON while A is held); COMU STATUS reads NG with no link partner.
+
+**How to leave:** Press START+A+B together (as the screen says, "START+A+Bで おわり"): you return to the I/O TEST menu.
+
+<table>
+<tr><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-input-right.png"><img src="images/puyo-puyo-tsuu/debug/puyo-input-right.png" width="224" alt="INPUT TEST: each button shows ON while pressed; START+A+B leaves."></a><br><sub>INPUT TEST: each button shows ON while pressed; START+A+B leaves.</sub></td><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-input-test.png"><img src="images/puyo-puyo-tsuu/debug/puyo-input-test.png" width="224" alt="INPUT TEST with no button held; START+A+B quits."></a><br><sub>INPUT TEST with no button held; START+A+B quits.</sub></td><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-input-a.png"><img src="images/puyo-puyo-tsuu/debug/puyo-input-a.png" width="224" alt="A held: TRG-A : ON."></a><br><sub>A held: TRG-A : ON.</sub></td></tr>
+</table>
+
+### Hidden option menu
+
+**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in an emulator.
+
+A hidden OPTION MODE menu with EXIT, VS.COM (computer strength), NUMBER OF SETS, KEY ASSIGNMENT, I/O TEST (input test, sound test and more) and GAME SETTING (rule settings such as MARGIN, RULE HENKA, SOUSAI, TOKOTON ITEM/HARD and CUSTOM). The code is complete in the game; the patch points the game's start-up at it. X1 / X3 choose a row, X2 / X4 change a setting, A opens a sub-menu.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in OPTION MODE
+2. Press X1 / X3 to choose a row and X2 / X4 to change a setting
+3. I/O TEST: press X3 four times and press A
+4. GAME SETTING: press X3 five times and press A
+
+**What you should see:** OPTION MODE with EXIT, VS.COM NORMAL, NUMBER OF SETS :2, KEY ASSIGNMENT, I/O TEST and GAME SETTING. I/O TEST opens a sub-menu with INPUT TEST, SOUND TEST and more; GAME SETTING opens the rule settings.
+
+**How to leave:** Choose EXIT and press A: the game goes on to its normal mode-select screen. In a sub-menu, EXIT + A goes back to OPTION MODE.
+
+<table>
+<tr><td valign="top"><a href="images/puyo-puyo-tsuu/debug/screen-378fa95506.png"><img src="images/puyo-puyo-tsuu/debug/screen-378fa95506.png" width="224" alt="The hidden OPTION MODE menu with KEY ASSIGNMENT, I/O TEST and GAME SETTING."></a><br><sub>The hidden OPTION MODE menu with KEY ASSIGNMENT, I/O TEST and GAME SETTING.</sub></td><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-option-mode.png"><img src="images/puyo-puyo-tsuu/debug/puyo-option-mode.png" width="224" alt="OPTION MODE right after power-on."></a><br><sub>OPTION MODE right after power-on.</sub></td><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-io-test.png"><img src="images/puyo-puyo-tsuu/debug/puyo-io-test.png" width="224" alt="The I/O TEST sub-menu (INPUT TEST, SOUND TEST and more)."></a><br><sub>The I/O TEST sub-menu (INPUT TEST, SOUND TEST and more).</sub></td></tr>
+<tr><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-game-setting.png"><img src="images/puyo-puyo-tsuu/debug/puyo-game-setting.png" width="224" alt="The GAME SETTING sub-menu (MARGIN, RULE HENKA, SOUSAI, TOKOTON, CUSTOM)."></a><br><sub>The GAME SETTING sub-menu (MARGIN, RULE HENKA, SOUSAI, TOKOTON, CUSTOM).</sub></td><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-exit.png"><img src="images/puyo-puyo-tsuu/debug/puyo-exit.png" width="224" alt="EXIT + A leaves to the game's normal mode-select screen."></a><br><sub>EXIT + A leaves to the game's normal mode-select screen.</sub></td></tr>
+</table>
+
+### Sound test
+
+**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in an emulator.
+
+The SOUND TEST row of the hidden I/O TEST menu plays music and sounds by number.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the patched game starts in OPTION MODE
+2. Press X3 four times to I/O TEST and press A
+3. Press X3 twice to SOUND TEST
+4. Press X2 / X4 to change the number
+5. Press A to play it
+
+**What you should see:** SOUND TEST with the chosen number (for example 2) and the sound plays.
+
+**How to leave:** Press X1 to EXIT on the I/O TEST menu and press A: you return to OPTION MODE.
+
+<table>
+<tr><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-sound-test.png"><img src="images/puyo-puyo-tsuu/debug/puyo-sound-test.png" width="224" alt="I/O TEST: INPUT TEST and SOUND TEST."></a><br><sub>I/O TEST: INPUT TEST and SOUND TEST.</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: sound driver data (volume lookup table plus eight vibrato patterns).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 428 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `01e9` (held, 2 bytes), `01eb` (previous frame, 2 bytes), `01ed` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576614-puyo-puyo-tsuu).
+
+<details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x57d88 | L;SOUND TEST : |
+
+</details>

@@ -1,0 +1,70 @@
+# Terrors 2
+
+**Japanese title:** TERRORS2（てらーず つー）
+
+<a href="images/terrors-2/title-menus/f000134.png"><img src="images/terrors-2/title-menus/f000134.png" width="224" alt="Terrors 2 screenshot"></a>
+
+**Terrors 2** (Japanese: TERRORS2) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Megas and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`).
+
+**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/terrors-2/title-menus/f000134.png"><img src="images/terrors-2/title-menus/f000134.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000314.png"><img src="images/terrors-2/title-menus/f000314.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000578.png"><img src="images/terrors-2/title-menus/f000578.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f002690.png"><img src="images/terrors-2/title-menus/f002690.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003406.png"><img src="images/terrors-2/title-menus/f003406.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003736.png"><img src="images/terrors-2/title-menus/f003736.png" width="224" alt="Terrors 2 screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 7 pictures: [screenshot gallery](Terrors-2-Screenshots).
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| server time sync | no | easily |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, B, START individually; X1, X2, A are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Other: shared game-engine routine (smoothly moves the screen scroll between two positions over time).
+
+<details><summary>Library routines found in this ROM (8)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| wg_init | 0x34e50f |
+| wg_deinit | 0x34e575 |
+| wg_get_status | 0x34e5e8 |
+| wg_check_pdc | 0x34e66a |
+| wg_dial | 0x34e6f7 |
+| wg_hangup | 0x34e751 |
+| wg_gethostbyname | 0x34e782 |
+| wg_socket_connect | 0x34e890 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 136 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0443` (just pressed, 2 bytes), `0445` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/31746/terrors-2/credits/) [4](https://gamefaqs.gamespot.com/wsc/579972-terrors-2).
+
+<details><summary>Text found in the ROM (4 strings: library 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x34eb55 | terrors2.wgg.channel.or.jp |
+| 0x34eb70 | GET /cgi-bin/accsess.cgi?T2=www.sign-eight.co.jp HTTP/1.1 |
+| 0x34ebab | Host: terrors2.wgg.channel.or.jp |
+| 0x34ebcd | User-Agent: SWAN/1.0 |
+
+</details>

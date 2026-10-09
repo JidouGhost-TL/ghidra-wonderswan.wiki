@@ -1,0 +1,157 @@
+# Mobile Suit Gundam MSVS
+
+**Japanese title:** Mobile Suit GUNDAM MSVS（もびるすーつ がんだむ えむえすばーさす）
+
+<a href="images/mobile-suit-gundam-msvs/title-menus/f001044.png"><img src="images/mobile-suit-gundam-msvs/title-menus/f001044.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a>
+
+**Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
+
+**What's documented here:** full option menu with developer rows, ending test, graphics test that you can open with a patch from this page; sound test that work on the unmodified game; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/mobile-suit-gundam-msvs/opening/f000064.png"><img src="images/mobile-suit-gundam-msvs/opening/f000064.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000758.png"><img src="images/mobile-suit-gundam-msvs/opening/f000758.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000904.png"><img src="images/mobile-suit-gundam-msvs/opening/f000904.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001048.png"><img src="images/mobile-suit-gundam-msvs/opening/f001048.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001192.png"><img src="images/mobile-suit-gundam-msvs/opening/f001192.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001626.png"><img src="images/mobile-suit-gundam-msvs/opening/f001626.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Mobile-Suit-Gundam-MSVS-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#full-option-menu-with-developer-rows"><img src="images/mobile-suit-gundam-msvs/debug/msvs-option-select.png" width="144" alt="Full option menu with developer rows"><br><sub>Full option menu with developer rows</sub></a></td><td><a href="#ending-test"><img src="images/mobile-suit-gundam-msvs/debug/msvs-ending-credits.png" width="144" alt="Ending test"><br><sub>Ending test</sub></a></td><td><a href="#graphics-test"><img src="images/mobile-suit-gundam-msvs/debug/msvs-graphics-nopic.png" width="144" alt="Graphics test"><br><sub>Graphics test</sub></a></td><td><a href="#sound-test"><img src="images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png" width="144" alt="Sound test"><br><sub>Sound test</sub></a></td></tr>
+</table>
+
+### Full option menu with developer rows
+
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in an emulator.
+
+The OPTION SELECT screen can show six rows: SAVE and EXIT, DATA ALL CLEAR, SOUND TEST, ENDING TEST, STAGE SELECT and GRAPHICS TEST. The last three are hidden until the save reaches certain progress levels; the patch lowers those three level checks so every row shows. The game is played with the console held vertically.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically)
+2. The game starts at OPTION SELECT with all six rows
+3. Press Y4 / Y2 to move to the next / previous row (Y4 on the last row wraps to the top)
+4. Press X3 to enter a row
+
+**What you should see:** OPTION SELECT with SAVE and EXIT, DATA ALL CLEAR, SOUND TEST, ENDING TEST, STAGE SELECT and GRAPHICS TEST listed.
+
+**How to leave:** X4 backs out of a row; SAVE and EXIT leaves to the ordinary menus.
+
+<table>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-option-select.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-option-select.png" width="144" alt="OPTION SELECT at power-on with all six rows"></a><br><sub>OPTION SELECT at power-on with all six rows</sub></td></tr>
+</table>
+
+### Ending test
+
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in an emulator.
+
+The ENDING TEST row of the option menu plays the game's staff roll straight away.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically): OPTION SELECT appears
+2. Press Y4 three times to ENDING TEST
+3. Press X3
+
+**What you should see:** The staff credits scroll over a space background (for example "Executive Producer TAKASHI SHOJI").
+
+**How to leave:** No button skips it (X4, B, START and A tried). After about 2 minutes 40 seconds the staff roll ends and the game returns to OPTION SELECT.
+
+<table>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-ending-credits.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-ending-credits.png" width="144" alt="ENDING TEST starts the staff roll"></a><br><sub>ENDING TEST starts the staff roll</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-ending-credits-2.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-ending-credits-2.png" width="144" alt="The staff roll continues (Main Director / Director)"></a><br><sub>The staff roll continues (Main Director / Director)</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-ending-last.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-ending-last.png" width="144" alt="The last credits page"></a><br><sub>The last credits page</sub></td></tr>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-ending-return.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-ending-return.png" width="144" alt="When the staff roll ends, the game returns to OPTION SELECT"></a><br><sub>When the staff roll ends, the game returns to OPTION SELECT</sub></td></tr>
+</table>
+
+### Graphics test
+
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in an emulator.
+
+A viewer for the game's robot, tank and option artwork. CHAR GR NUM picks the picture group (0 shows NO PICTURE) and CHAR SEG NUM the picture; A switches which of the two numbers you edit.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically): OPTION SELECT appears
+2. Press Y4 five times to GRAPHICS TEST and press X3
+3. Press Y3 (or Y1) to change the number
+4. Press A to switch between the CHAR SEG NUM and CHAR GR NUM fields
+
+**What you should see:** A robot or tank picture with CHAR SEG NUM and CHAR GR NUM underneath; groups 1-4 each show a different picture.
+
+**How to leave:** Press X4 to return to OPTION SELECT.
+
+<table>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-graphics-nopic.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-graphics-nopic.png" width="144" alt="GRAPHICS TEST: CHAR GR NUM 0 shows NO PICTURE"></a><br><sub>GRAPHICS TEST: CHAR GR NUM 0 shows NO PICTURE</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-graphics-1.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-graphics-1.png" width="144" alt="CHAR GR NUM 1: mobile suit picture"></a><br><sub>CHAR GR NUM 1: mobile suit picture</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-graphics-3.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-graphics-3.png" width="144" alt="CHAR GR NUM 3: tank picture"></a><br><sub>CHAR GR NUM 3: tank picture</sub></td></tr>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-graphics-4.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-graphics-4.png" width="144" alt="CHAR GR NUM 4: a second tank picture"></a><br><sub>CHAR GR NUM 4: a second tank picture</sub></td></tr>
+</table>
+
+### Sound test
+
+**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+
+A SOUND TEST screen with a BGM (music) number and an SE (sound effect) number. It is an ordinary row of the game's option menu; no patch is needed (the combined patch also lists it on its option screen).
+
+**How to get there**:
+
+1. Switch on the console (hold it vertically) and press START at PUSH START
+2. On the title menu press Y4 twice to オプション and press X3
+3. In OPTION SELECT press Y4 twice to SOUND TEST and press X3
+4. Press Y4/Y2 to switch between BGM and SE, Y3 to raise the number, X3 to play it
+
+**What you should see:** SOUND TEST with the BGM and SE numbers; the chosen music or sound effect plays.
+
+**How to leave:** Press X4 to return to OPTION SELECT.
+
+<table>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-sound-test.png" width="144" alt="SOUND TEST: BGM 0, SE 0"></a><br><sub>SOUND TEST: BGM 0, SE 0</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-sound-test-set.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-sound-test-set.png" width="144" alt="BGM 1 played, then SE set to 1 and played"></a><br><sub>BGM 1 played, then SE set to 1 and played</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-retail-option.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-retail-option.png" width="144" alt="Unmodified game: OPTION SELECT from the title menu has only SAVE and EXIT, DATA ALL CLEAR and SOUND TEST"></a><br><sub>Unmodified game: OPTION SELECT from the title menu has only SAVE and EXIT, DATA ALL CLEAR and SOUND TEST</sub></td></tr>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png" width="144" alt="Unmodified game: SOUND TEST opened from the option menu"></a><br><sub>Unmodified game: SOUND TEST opened from the option menu</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, A, B individually; X1, X2, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+
+<details><summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| ws_eeprom_read_word_internal | 0x1d2af2 |
+| ws_eeprom_write_word_internal | 0x1d2b1f |
+| ws_eeprom_write_unlock | 0x1d2b61 |
+| ws_eeprom_read_word | 0x1d2bbe |
+| ws_eeprom_write_word | 0x1d2c64 |
+| sdk_ieep_registry_find | 0x1d2976 |
+| sdk_ieep_registry_pick_slot | 0x1d2a38 |
+| sdk_ieep_registry_update_rank | 0x1d29a1 |
+| _LMUL | 0x1ff008 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 373 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a64` (changed, 1 byte), `0a65` (changed, 1 byte), `0a66` (held, 1 byte), `0a67` (held, 1 byte), `0a68` (held|changed, 1 byte), `0a69` (held|changed, 1 byte), `10a64` (changed, 1 byte), `10a65` (changed, 1 byte), `10a66` (held, 1 byte), `10a67` (held, 1 byte), `10a68` (held|changed, 1 byte), `10a69` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details><summary>Text found in the ROM (6 strings: staff credits 6)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1cbef6 | ####TOSHIAKI#### |
+| 0x1cbf32 | ####TATSUSHI#### |
+| 0x1cbf46 | ####HASHIMOTO### |
+| 0x1cbfbe | ##SOTSU#AGENCY## |
+| 0x1cc00e | ##SUNRISE#INC.## |
+| 0x1cc04a | ####SHINDOSHA### |
+
+</details>

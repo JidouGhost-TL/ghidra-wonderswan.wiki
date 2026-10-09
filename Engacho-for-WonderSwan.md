@@ -1,0 +1,99 @@
+# Engacho! for WonderSwan
+
+**Japanese title:** Engacho! for ワンダースワン（えんがちょ ふぉー わんだーすわん）
+
+<a href="images/engacho-for-wonderswan/title-menus/f000574.png"><img src="images/engacho-for-wonderswan/title-menus/f000574.png" width="224" alt="Engacho! for WonderSwan screenshot"></a>
+
+**Engacho! for WonderSwan** (Japanese: Engacho! for ワンダースワン) is a WonderSwan game. **Release:** Japan: 28 October 1999. It was developed and published by Nihon Application. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`).
+
+**What's documented here:** sound test (Game Option) that work on the unmodified game; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/engacho-for-wonderswan/opening/f000058.png"><img src="images/engacho-for-wonderswan/opening/f000058.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f000734.png"><img src="images/engacho-for-wonderswan/opening/f000734.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f001010.png"><img src="images/engacho-for-wonderswan/opening/f001010.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f002304.png"><img src="images/engacho-for-wonderswan/opening/f002304.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f002444.png"><img src="images/engacho-for-wonderswan/opening/f002444.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f004604.png"><img src="images/engacho-for-wonderswan/opening/f004604.png" width="224" alt="Engacho! for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Engacho-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#sound-test-game-option"><img src="images/engacho-for-wonderswan/debug/en-main-menu.png" width="224" alt="Sound test (Game Option)"><br><sub>Sound test (Game Option)</sub></a></td></tr>
+</table>
+
+### Sound test (Game Option)
+
+**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+
+The game's own Game Option screen has a BGM test row ("BGMテスト") that plays any music track; tracks are shown by name (タイトル, ...). It is an ordinary option screen on the unmodified game, not a hidden developer menu.
+
+**How to get there**:
+
+1. Switch on the console; when the Engacho! title is shown press START
+2. On the main menu press X3 five times to OPTION and press A
+3. In Game Option press X3 three times to the BGMテスト row
+4. Press X2/X4 to change the track
+5. Press A to play it
+
+**What you should see:** The track name changes with X2/X4 and the chosen music plays.
+
+**How to leave:** Press B to return to the main menu.
+
+<table>
+<tr><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-main-menu.png"><img src="images/engacho-for-wonderswan/debug/en-main-menu.png" width="224" alt="Main menu after START on the title; OPTION is the last-but-one row"></a><br><sub>Main menu after START on the title; OPTION is the last-but-one row</sub></td><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-game-option.png"><img src="images/engacho-for-wonderswan/debug/en-game-option.png" width="224" alt="Game Option with the cursor on the BGMテスト row (first track: タイトル)"></a><br><sub>Game Option with the cursor on the BGMテスト row (first track: タイトル)</sub></td><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-bgm-2.png"><img src="images/engacho-for-wonderswan/debug/en-bgm-2.png" width="224" alt="X2 steps to the next track name; A plays it"></a><br><sub>X2 steps to the next track name; A plays it</sub></td></tr>
+<tr><td valign="top"><a href="images/engacho-for-wonderswan/debug/en-bgm-4.png"><img src="images/engacho-for-wonderswan/debug/en-bgm-4.png" width="224" alt="A later track after more X2 presses"></a><br><sub>A later track after more X2 presses</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f677f |
+| sdk_sound_update_channel_mask | 0x0f6753 |
+| sdk_sound_start_banked_voice | 0x0f6a15 |
+| sdk_sound_init | 0x0f6004 |
+| sdk_sound_stop_voice | 0x0f6a92 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 220 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0244` (held, 2 bytes), `0248` (held, 2 bytes), `024a` (latched, 2 bytes), `024c` (auto-repeat, 2 bytes), `025e` (auto-repeat, 1 byte), `025f` (auto-repeat, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details><summary>Text found in the ROM (15 strings: staff credits 15)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x8b896 | -STAFF- |
+| 0x8b8b6 | Exective Producer |
+| 0x8b8fe | Producer |
+| 0x8b93a | Character Design |
+| 0x8b99d | Character Voice |
+| 0x8b9d5 | Theme Music Lyric & Music |
+| 0x8ba1b | Theme Music Arrange |
+| 0x8ba59 | Artist Management |
+| 0x8bab7 | Music & Sound Effects |
+| 0x8bad4 | manual of errors artists |
+| 0x8bb56 | Main Program |
+| 0x8bb98 | Graphic Design |
+| 0x8bc12 | Planning & Map Design |
+| 0x8bc30 | & Map Edit Program |
+| 0x8bc70 | Prototype Program On PC |
+
+</details>

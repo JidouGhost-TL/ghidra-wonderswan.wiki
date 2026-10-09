@@ -1,0 +1,78 @@
+# Magical Drop for WonderSwan
+
+**Japanese title:** マジカルドロップ for ワンダースワン（まじかるどろっぷ ふぉー わんだーすわん）
+
+<a href="images/magical-drop-for-wonderswan/title-menus/f000426.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000426.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a>
+
+**Magical Drop for WonderSwan** (Japanese: マジカルドロップ for ワンダースワン) is a WonderSwan game. **Release:** Japan: 14 October 1999. It was developed by Gai Brain and published by Data East. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`).
+
+**What's documented here:** font test screen (LOGO TEST), screen line counter test that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/magical-drop-for-wonderswan/opening/f022480.png"><img src="images/magical-drop-for-wonderswan/opening/f022480.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f000032.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000032.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f000426.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000426.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f000816.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000816.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a> <a href="images/magical-drop-for-wonderswan/title-menus/f005964.png"><img src="images/magical-drop-for-wonderswan/title-menus/f005964.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Magical-Drop-for-WonderSwan-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#font-test-screen-logo-test"><img src="images/magical-drop-for-wonderswan/debug/md-logo-test.png" width="144" alt="Font test screen (LOGO TEST)"><br><sub>Font test screen (LOGO TEST)</sub></a></td><td><a href="#screen-line-counter-test"><img src="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png" width="144" alt="Screen line counter test"><br><sub>Screen line counter test</sub></a></td></tr>
+</table>
+
+### Font test screen (LOGO TEST)
+
+**Needs a patch:** [download logo-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/logo-test.ips) (14 bytes) · Tested in an emulator.
+
+A leftover test screen labelled LOGO TEST that draws the game's character set (letters, digits and symbols) as a grid. The game skips it at power-on; the patch (1 byte) shows it first. The text appears sideways because it uses the game's rotated letters.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console (hold it vertically)
+2. The LOGO TEST screen appears at once; no buttons act on it
+
+**What you should see:** A grey screen with LOGO TEST and the character set printed sideways.
+
+**How to leave:** Press START to go on to the normal title screen.
+
+<table>
+<tr><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/md-logo-test.png"><img src="images/magical-drop-for-wonderswan/debug/md-logo-test.png" width="144" alt="LOGO TEST at power-on: the character set as a grid (the game is played vertically)"></a><br><sub>LOGO TEST at power-on: the character set as a grid (the game is played vertically)</sub></td><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/md-logo-exit.png"><img src="images/magical-drop-for-wonderswan/debug/md-logo-exit.png" width="144" alt="START leaves LOGO TEST for the normal title screen"></a><br><sub>START leaves LOGO TEST for the normal title screen</sub></td></tr>
+</table>
+
+### Screen line counter test
+
+**Needs a patch:** [download beam-test-final.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/beam-test-final.ips) (27 bytes) · Tested in an emulator.
+
+A small leftover test routine that reads the console's current screen drawing line several times and prints the readings as hexadecimal numbers along the edge of the LOGO TEST grid. Nothing in the game calls it; the patch (4 bytes) runs it once when the LOGO TEST screen opens. It takes one set of readings and does not keep updating.
+
+**How to get there** (with the patch applied):
+
+1. Power on; the LOGO TEST screen appears with the readings already drawn
+
+**What you should see:** The LOGO TEST character grid with a row of hexadecimal numbers along its edge.
+
+**How to leave:** Press START to go on to the normal title screen.
+
+<table>
+<tr><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png"><img src="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png" width="144" alt="The screen line counter test: a row of changing numbers."></a><br><sub>The screen line counter test: a row of changing numbers.</sub></td><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png"><img src="images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png" width="144" alt="Leaving the test returns to the title screen."></a><br><sub>Leaving the test returns to the title screen.</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 4 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `1900` (held, 2 bytes), `1902` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](http://gdri.smspower.org/wiki/index.php?title=Gai_Brain&oldid=8111).

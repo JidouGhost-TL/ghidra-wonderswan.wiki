@@ -1,0 +1,84 @@
+# Digital Monster: D-Project
+
+**Japanese title:** デジタルモンスター ディープロジェクト（でじたるもんすたー でぃーぷろじぇくと）
+
+<a href="images/digital-monster-d-project/title-menus/f000100.png"><img src="images/digital-monster-d-project/title-menus/f000100.png" width="224" alt="Digital Monster: D-Project screenshot"></a>
+
+**Digital Monster: D-Project** (Japanese: デジタルモンスター ディープロジェクト) is a WonderSwan Color game. **Release:** Japan: 3 August 2002. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/digital-monster-d-project/title-menus/f000100.png"><img src="images/digital-monster-d-project/title-menus/f000100.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000732.png"><img src="images/digital-monster-d-project/opening/f000732.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000780.png"><img src="images/digital-monster-d-project/opening/f000780.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f003660.png"><img src="images/digital-monster-d-project/opening/f003660.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f004362.png"><img src="images/digital-monster-d-project/opening/f004362.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f005082.png"><img src="images/digital-monster-d-project/opening/f005082.png" width="224" alt="Digital Monster: D-Project screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Digital-Monster-D-Project-Screenshots).
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X3, A, B, START individually; X2, X4, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 94 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `072e` (held, 2 bytes), `0730` (just pressed, 2 bytes), `0732` (auto-repeat, 1 byte), `0734` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details><summary>Text found in the ROM (42 strings: staff credits 41, title and build text 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x320b3d | DEGITAL MONSTER 2002BANDAI/STINGSRAM 0628 |
+| 0x366790 | スタッフ |
+| 0x366799 | プロデューサー |
+| 0x3667a8 | さかいり　としみつ |
+| 0x3667bb | いそがい　たけお |
+| 0x3667cc | きかくげんあん |
+| 0x3667e2 | よこい　あきひろ |
+| 0x3667f3 | ゲームデザイン |
+| 0x366802 | うつ　えいじ |
+| 0x36680f | おおた　こうたろう |
+| 0x366822 | キャラクターデザイン |
+| 0x366837 | わたなべ　けんじ |
+| 0x366848 | プランニングアドバイス |
+| 0x36685f | きたがわら　まこと |
+| 0x366872 | たかはし　なおすけ |
+| 0x366885 | パッケージデザイン |
+| 0x3668a5 | かいはつ |
+| 0x3668ae | スティング |
+| 0x3668b9 | システムデザイン |
+| 0x3668ca | やすい　ひかる |
+| 0x3668d9 | とみた　よしひさ |
+| 0x3668ea | プログラム |
+| 0x3668f5 | ひら　けんじろう |
+| 0x366906 | みやうち　さとし |
+| 0x366917 | きむら　としあき |
+| 0x366928 | いしかわ　まさのり |
+| 0x36693b | グラフィックデザイン |
+| 0x366950 | こうもと　しんいちろう |
+| 0x366974 | きたむら　あつや |
+| 0x366985 | かわぐち　えりこ |
+| 0x366996 | だんでぃ　だん |
+| 0x3669a5 | サウンド |
+| 0x3669ae | なみき　まなぶ |
+| 0x3669bd | さこだ　としあき |
+| 0x3669ce | サウンドドライバ |
+| 0x3669df | さんとう　たけし |
+| 0x366a03 | ほんま　さなえ |
+| 0x366a12 | うめだ　まさし |
+| 0x366a21 | かんばやし　みきお |
+| 0x366a34 | ささのい　たかひろ |
+| 0x366a47 | やすこ　たいき |
+| 0x366a72 | スタジオスタット |
+
+</details>

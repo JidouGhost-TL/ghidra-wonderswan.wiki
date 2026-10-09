@@ -1,0 +1,131 @@
+# Kinnikuman Nisei: Choujin Seisenshi
+
+**Japanese title:** キン肉マンII世 超人聖戦史（きんにくまんにせい ちょうじんせいせんし）
+
+<a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a>
+
+**Kinnikuman Nisei: Choujin Seisenshi** (Japanese: キン肉マンII世 超人聖戦史) is a WonderSwan Color game. **Release:** Japan: 30 January 2003. It was probably developed and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`).
+
+**What's documented here:** developer debug mode select, sound test (NIKU NIKU SOUND DEBUG MODE), story scene jump (SCENARIO DEBUG) that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f000362.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f000362.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f000470.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f000470.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f022530.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f022530.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f000182.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f000182.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001536.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001536.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Kinnikuman-Nisei-Choujin-Seisenshi-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `6142fd9d`, SHA-256 `00d67e247b416ae31fc6b414da4069b9393a57dab1fc769c59a28494e6050958`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-mode-select"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/debug-mode-select.png" width="224" alt="Developer debug mode select"><br><sub>Developer debug mode select</sub></a></td><td><a href="#sound-test-niku-niku-sound-debug-mode"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/niku-sound-debug-mode.png" width="224" alt="Sound test (NIKU NIKU SOUND DEBUG MODE)"><br><sub>Sound test (NIKU NIKU SOUND DEBUG MODE)</sub></a></td><td><a href="#story-scene-jump-scenario-debug"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-debug-logic-no.png" width="224" alt="Story scene jump (SCENARIO DEBUG)"><br><sub>Story scene jump (SCENARIO DEBUG)</sub></a></td></tr>
+</table>
+
+### Developer debug mode select
+
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in an emulator.
+
+A developer menu titled == DEBUG MODE SELECT == with the build date 02/11/28. MODE NO. picks one of three modes: 00 SOUND (sound test), 01 BATTLE and 02 SCENARIO (story scene jump). The released game never opens it; the patch opens it when START is held at power-on. BATTLE mode does not work even with the patch (its code is missing from the game and the screen comes out garbled).
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on and let go at once (if START is held longer, mode 00 is entered straight away)
+2. == DEBUG MODE SELECT == appears
+3. Press X2 or X4 to change MODE NO. (00 SOUND, 01 BATTLE, 02 SCENARIO)
+4. Press START to enter the chosen mode
+
+**What you should see:** The == DEBUG MODE SELECT == screen with MAKE DATE 02/11/28, MODE NO. : 00 and SOUND, and --- PRESS START ---.
+
+**How to leave:** No way back to the normal game was found: switch the console off and on.
+
+<table>
+<tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/debug-mode-select.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/debug-mode-select.png" width="224" alt="== DEBUG MODE SELECT == after holding START at power-on: MODE NO. 00 is SOUND; START enters it."></a><br><sub>== DEBUG MODE SELECT == after holding START at power-on: MODE NO. 00 is SOUND; START enters it.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/mode1-battle-fails.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/mode1-battle-fails.png" width="224" alt="MODE NO. 01 (BATTLE): START does not start a battle in this build."></a><br><sub>MODE NO. 01 (BATTLE): START does not start a battle in this build.</sub></td></tr>
+</table>
+
+### Sound test (NIKU NIKU SOUND DEBUG MODE)
+
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in an emulator.
+
+A sound test titled NIKU NIKU SOUND DEBUG MODE with BGM (music) and SE (sound effect) numbers. Its on-screen key guide reads A:Y4<BGM>Y2 / B:X4<SE>X2. In our test Y4 raised the BGM number by 1 and Y2 lowered it, A played the music; X1 raised the SE number by 10 and B played the sound effect (X2 did not raise it from 000). The patch reconnects this mode to the debug mode select.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on and let go at once
+2. With MODE NO. at 00 (SOUND), press START
+3. Press Y4/Y2 to change the BGM number and A to play it
+4. Press X1 to change the SE number and B to play it
+
+**What you should see:** The NIKU NIKU SOUND DEBUG MODE screen with BGM and SE numbers; the SE number changes with input.
+
+**How to leave:** No exit was found (START, A+B and START+A+B do nothing): switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/debug-mode-select.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/debug-mode-select.png" width="224" alt="== DEBUG MODE SELECT == after holding START at power-on: MODE NO. 00 is SOUND; START enters it."></a><br><sub>== DEBUG MODE SELECT == after holding START at power-on: MODE NO. 00 is SOUND; START enters it.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/niku-sound-debug-mode.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/niku-sound-debug-mode.png" width="224" alt="NIKU NIKU SOUND DEBUG MODE: BGM and SE numbers; A plays music, B plays sound effects."></a><br><sub>NIKU NIKU SOUND DEBUG MODE: BGM and SE numbers; A plays music, B plays sound effects.</sub></td></tr>
+</table>
+
+### Story scene jump (SCENARIO DEBUG)
+
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in an emulator.
+
+A developer screen titled == SCENARIO DEBUG == that runs any story scene by its LOGIC NO. (starting at 50), placing you at that scene's location. The patch reconnects this mode to the debug mode select.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on and let go at once
+2. Press X2 twice to set MODE NO. to 02 (SCENARIO) and press START: SCENARIO DEBUG shows LOGIC NO. 50
+3. Press X2/X4 to change LOGIC NO.
+4. Press A to run that story scene
+
+**What you should see:** The chosen story scene plays at its location: 50 opens at Hercules Factory, 51 the graduation scene at ヘラクレス・ファクトリー (ファクトリー卒業 おめでとう!), 52 Mihari Park. The story then carries on as a normal game.
+
+**How to leave:** No way back to the scene list: switch the console off and on.
+
+<table>
+<tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-debug-logic-no.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-debug-logic-no.png" width="224" alt="SCENARIO DEBUG: LOGIC NO. picks a story scene; A runs it."></a><br><sub>SCENARIO DEBUG: LOGIC NO. picks a story scene; A runs it.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-50-launched-kin2.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-50-launched-kin2.png" width="224" alt="LOGIC NO. 50: the story scene at the Hercules Factory plays."></a><br><sub>LOGIC NO. 50: the story scene at the Hercules Factory plays.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-52-launched.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-52-launched.png" width="224" alt="LOGIC NO. 52: the story scene at Mihari Park plays."></a><br><sub>LOGIC NO. 52: the story scene at Mihari Park plays.</sub></td></tr>
+<tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51.png" width="224" alt="SCENARIO DEBUG with LOGIC NO. raised from 50 to 51 by X2"></a><br><sub>SCENARIO DEBUG with LOGIC NO. raised from 50 to 51 by X2</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-run.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-run.png" width="224" alt="A runs story scene 51: the ヘラクレス・ファクトリー location card"></a><br><sub>A runs story scene 51: the ヘラクレス・ファクトリー location card</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-talk.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-talk.png" width="224" alt="Scene 51 continues into its dialogue (ファクトリー卒業 おめでとう!)"></a><br><sub>Scene 51 continues into its dialogue (ファクトリー卒業 おめでとう!)</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks A individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, B, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3fc80a |
+| sdk_display_mono_fallback | 0x3f3094 |
+| ws_eeprom_read_word | 0x3facdc |
+| ws_eeprom_write_word | 0x3fad82 |
+| ws_eeprom_write_unlock | 0x3fac80 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 165 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `015c` (held, 2 bytes), `015e` (previous frame, 2 bytes), `0160` (just pressed, 2 bytes), `0162` (just released, 2 bytes), `0164` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/583474-kinnikuman-nisei-choujin-seisenshi).
+
+<details><summary>Text found in the ROM (4 strings: debug messages 3, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3fd634 | MAKE DATE:02/11/28 |
+| 0x3fd66a | == DEBUG MODE SELECT == |
+| 0x3fd991 | NIKU NIKU SOUND DEBUG MODE |
+| 0x3fedac | == SCENARIO DEBUG == |
+
+</details>

@@ -1,0 +1,145 @@
+# Gransta Chronicle
+
+**Japanese title:** グランスタ クロニクル（ぐらんすた くろにくる） *(from one source; not confirmed by a second)*
+
+<a href="images/gransta-chronicle/title-menus/f000468.png"><img src="images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot"></a>
+
+**Gransta Chronicle** (Japanese: グランスタ クロニクル) is a WonderSwan Color game. **Release:** Japan: 13 June 2002. It was developed and published by Megatron. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`).
+
+**What's documented here:** save-reset prompt at power-on that work on the unmodified game; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/gransta-chronicle/opening/f000108.png"><img src="images/gransta-chronicle/opening/f000108.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/title-menus/f000468.png"><img src="images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000560.png"><img src="images/gransta-chronicle/opening/f000560.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000740.png"><img src="images/gransta-chronicle/opening/f000740.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001460.png"><img src="images/gransta-chronicle/opening/f001460.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001568.png"><img src="images/gransta-chronicle/opening/f001568.png" width="224" alt="Gransta Chronicle screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Gransta-Chronicle-Screenshots).
+
+## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#save-reset-prompt-at-power-on"><img src="images/gransta-chronicle/debug/holdall-boot-f20.png" width="224" alt="Save-reset prompt at power-on"><br><sub>Save-reset prompt at power-on</sub></a></td></tr>
+</table>
+
+### Save-reset prompt at power-on
+
+**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+
+Holding all eight direction buttons (X1-X4 and Y1-Y4) while switching on makes the game skip its normal start and ask whether to initialise the save memory (SRAM), with a second confirmation before anything is erased. This works on the unmodified game. Holding A, B or START as well stops the prompt from appearing. In the prompt X2 and X4 move between はい (yes) and いいえ (no); A confirms.
+
+**How to get there**:
+
+1. Hold X1, X2, X3, X4 and Y1, Y2, Y3, Y4 together (not A, B or START)
+2. Switch on the console and keep holding them for about two seconds
+3. The prompt SRAM DATAをしょきかさせますか? appears with はい and いいえ
+4. To erase: with the cursor on はい press A, then pick はい again in the second confirmation and press A
+5. To keep your save: press X2 to move to いいえ and press A
+
+**What you should see:** A black screen with SRAM DATAをしょきかさせますか? and はい / いいえ instead of the MEGATRON logo. はい twice erases the save and shows SRAM しょきかに せいこういたしました (SRAM initialised).
+
+**How to leave:** Choose いいえ and press A: nothing is erased and the normal start-up continues (MEGATRON logo, intro, title).
+
+<table>
+<tr><td valign="top"><a href="images/gransta-chronicle/debug/holdall-boot-f20.png"><img src="images/gransta-chronicle/debug/holdall-boot-f20.png" width="224" alt="The prompt asking whether to reset the save data (SRAM DATAをしょきかさせますか?)."></a><br><sub>The prompt asking whether to reset the save data (SRAM DATAをしょきかさせますか?).</sub></td><td valign="top"><a href="images/gransta-chronicle/debug/gc-sram-init-no-cursor.png"><img src="images/gransta-chronicle/debug/gc-sram-init-no-cursor.png" width="224" alt="The save-reset prompt with the cursor moved to いいえ (no) by X2."></a><br><sub>The save-reset prompt with the cursor moved to いいえ (no) by X2.</sub></td><td valign="top"><a href="images/gransta-chronicle/debug/gc-sram-init-confirm.png"><img src="images/gransta-chronicle/debug/gc-sram-init-confirm.png" width="224" alt="After A on はい: the second confirmation warns that the save data will be erased."></a><br><sub>After A on はい: the second confirmation warns that the save data will be erased.</sub></td></tr>
+<tr><td valign="top"><a href="images/gransta-chronicle/debug/gc-sram-init-done.png"><img src="images/gransta-chronicle/debug/gc-sram-init-done.png" width="224" alt="After はい again: SRAM しょきかに せいこういたしました (save memory initialised)."></a><br><sub>After はい again: SRAM しょきかに せいこういたしました (save memory initialised).</sub></td><td valign="top"><a href="images/gransta-chronicle/debug/gc-sram-init-no-title.png"><img src="images/gransta-chronicle/debug/gc-sram-init-no-title.png" width="224" alt="Answering いいえ skips the erase and the normal start-up continues."></a><br><sub>Answering いいえ skips the erase and the normal start-up continues.</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Leftover developer file names (not a feature)**: The game contains a few file names from the developers' tools (character, item and skill data files and a camel character script). They are not used and do nothing. (removed; only traces are left)
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x7d7f21 |
+| sdk_sound_update_channel_mask | 0x7d7ef5 |
+| sdk_sound_init | 0x7d77b2 |
+| sdk_sound_stop_voice | 0x7d8232 |
+| sdk_display_mono_fallback | 0x7e08e2 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 706 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0e0a` (held, 2 bytes), `0e0c` (held, 1 byte), `0e0e` (held, 1 byte), `0e12` (auto-repeat, 2 bytes), `0e14` (auto-repeat, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
+- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://Gamefaqs.gamespot.com/wsc/566544-gransta-chronicle/data) [4](https://Gamefaqs.gamespot.com/wsc/566544-gransta-chronicle) [5](http://www.hardcoregaming101.net/korea/part2/games-other9.htm).
+
+<details><summary>Text found in the ROM (54 strings: staff credits 50, debug messages 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x18126 | character.dat |
+| 0x18142 | item.dat |
+| 0x1815e | skill.dat |
+| 0x7fd0cf | CREDIT |
+| 0x7fd0e2 | PRODUCER |
+| 0x7fd0f4 | DALSOO LEE |
+| 0x7fd10b | DIRECTOR |
+| 0x7fd11c | JUNHEOK PARK |
+| 0x7fd132 | MAIN PROGRAMMER |
+| 0x7fd14c | PALADANG |
+| 0x7fd15e | SUB PROGRAMMER |
+| 0x7fd176 | JINYONG LEE |
+| 0x7fd18a | HOYOUNG SONG |
+| 0x7fd19f | KYEONGKYU KIM |
+| 0x7fd1b7 | LEAD GRAPHIC |
+| 0x7fd1ce | KIDO LEE |
+| 0x7fd1e3 | GRAPHIC |
+| 0x7fd1f3 | YONGHEE KIM |
+| 0x7fd207 | MINCHUL SUNG |
+| 0x7fd21b | IHNYOUNG CHOI |
+| 0x7fd231 | SOONSEK KIM |
+| 0x7fd24a | MUSIC |
+| 0x7fd258 | DAEYONG KWON |
+| 0x7fd272 | DESIGN |
+| 0x7fd283 | HOMEROOM |
+| 0x7fd296 | MR.TAMURA |
+| 0x7fd2a9 | SPECIAL THANKS |
+| 0x7fd2c1 | MR.OOSHITA |
+| 0x7fd2d5 | MR.NAKAMURA |
+| 0x7fd2e9 | MR.KOBAYASHI |
+| 0x7fd300 | MR.AOKI |
+| 0x7fd311 | MR.TANAKA |
+| 0x7fd324 | MR.SAWADA |
+| 0x7fd337 | MR.MORITA |
+| 0x7fd34a | JUNIL LEE |
+| 0x7fd35c | JUNGUNG LEE |
+| 0x7fd370 | CHANKYU PARK |
+| 0x7fd384 | YOUNGTAE JUNG |
+| 0x7fd39a | CHAEYEON AHN |
+| 0x7fd3b1 | LEMONA |
+| 0x7fd3c1 | TERROR UN |
+| 0x7fd3d4 | HWASUN LEE |
+| 0x7fd3e9 | NAYOUTA |
+| 0x7fd3fb | KIRANG |
+| 0x7fd409 | BYUCSAN JJIGAE |
+| 0x7fd421 | KANGSOOK KI |
+| 0x7fd436 | JANGSU MOK |
+| 0x7fd44b | MANDUCI |
+| 0x7fd474 | BANDAI |
+| 0x7fd47e | AND ALL MEGATRON CREWS |
+| 0x7fd49f | PRESENTED BY |
+| 0x7fd4b2 | MEGATRON CO.LTD. |
+| 0x7fd4c9 | OMEGA MICOTT INC. |
+| 0xdf436 | \npc_camel.s |
+
+</details>

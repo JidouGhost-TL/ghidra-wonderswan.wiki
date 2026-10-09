@@ -1,0 +1,235 @@
+# Pocket Fighter
+
+**Japanese title:** ポケットファイター（ぽけっとふぁいたー）
+
+<a href="images/pocket-fighter/title-menus/f000090.png"><img src="images/pocket-fighter/title-menus/f000090.png" width="224" alt="Pocket Fighter screenshot"></a>
+
+**Pocket Fighter** (Japanese: ポケットファイター) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed by Soft Machine and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fb8d0f4e58a4192989ec71eb6e392d182aaa3eec`).
+
+**What's documented here:** event test, EXTRA menu (all extras unlocked), sound test, training mode that you can open with a patch from this page; how its code entry works; its online (WonderGate) features; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/pocket-fighter/title-menus/f000090.png"><img src="images/pocket-fighter/title-menus/f000090.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f000386.png"><img src="images/pocket-fighter/opening/f000386.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f001356.png"><img src="images/pocket-fighter/opening/f001356.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002298.png"><img src="images/pocket-fighter/opening/f002298.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002514.png"><img src="images/pocket-fighter/opening/f002514.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f003594.png"><img src="images/pocket-fighter/opening/f003594.png" width="224" alt="Pocket Fighter screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Pocket-Fighter-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `35361250`, SHA-256 `b47c8692ed9ab0c1ee598ae32126d30daef7f8bc8948c33d6919dd4c7505905e`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#event-test"><img src="images/pocket-fighter/debug/pf-event-test.png" width="224" alt="Event test"><br><sub>Event test</sub></a></td><td><a href="#extra-menu-all-extras-unlocked"><img src="images/pocket-fighter/debug/extra-menu-nothing-f10200.png" width="224" alt="EXTRA menu (all extras unlocked)"><br><sub>EXTRA menu (all extras unlocked)</sub></a></td><td><a href="#sound-test"><img src="images/pocket-fighter/debug/pf-sound-test.png" width="224" alt="Sound test"><br><sub>Sound test</sub></a></td><td><a href="#training-mode"><img src="images/pocket-fighter/debug/pf-training-setup.png" width="224" alt="Training mode"><br><sub>Training mode</sub></a></td></tr>
+</table>
+
+### Event test
+
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+
+An EVENT TEST screen in the EXTRA menu that replays the game's story scenes: OPNING DEMO, FINAL DEMO, ENDING DEMO and STAFF ROLL, each with a number.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; when the POCKET FIGHTER logo is on screen press START (PRESS START BUTTON title), then START again for the three-icon menu
+2. Press A on the centre POCKET FIGHTER icon: BATTLE SELECT opens
+3. Press X3 three times to OPTION and press A
+4. In OPTION MODE press X3 three times to EXTRA and press A
+5. In EXTRA MENU press X3 twice to EVENT TEST and press A
+6. Press X1/X3 to choose the event and X2/X4 to set its number
+7. Press A to play it; A advances the dialogue
+
+**What you should see:** The EVENT TEST list over the title artwork; OPNING DEMO 01 plays the opening dialogue with Ken, FINAL DEMO its own dialogue scene.
+
+**How to leave:** Press START to leave ("PRESS START TO EXIT").
+
+<table>
+<tr><td valign="top"><a href="images/pocket-fighter/debug/pf-event-test.png"><img src="images/pocket-fighter/debug/pf-event-test.png" width="224" alt="EVENT TEST list with OPNING DEMO set to 01"></a><br><sub>EVENT TEST list with OPNING DEMO set to 01</sub></td><td valign="top"><a href="images/pocket-fighter/debug/pf-event-opening.png"><img src="images/pocket-fighter/debug/pf-event-opening.png" width="224" alt="A plays the chosen event: the opening dialogue with Ken"></a><br><sub>A plays the chosen event: the opening dialogue with Ken</sub></td></tr>
+</table>
+
+### EXTRA menu (all extras unlocked)
+
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+
+The EXTRA MENU in the options holds six extras: TRAINING MODE, SOUND TEST, EVENT TEST, RESET MODE (five save-reset switches: digital card, personal score and point, official score and character), COMMAND LIST (the move list of each fighter) and PASSWORD FIGHTER (AUTO 1 / AUTO 2 code grids and SETUP CHARACTER). In a new game every row reads NOTHING until it is unlocked through play; the patch skips both unlock checks so all six show and can be chosen.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; when the POCKET FIGHTER logo is on screen press START (PRESS START BUTTON title), then START again for the three-icon menu
+2. Press A on the centre POCKET FIGHTER icon: BATTLE SELECT opens
+3. Press X3 three times to OPTION and press A
+4. In OPTION MODE press X3 three times to EXTRA and press A
+5. EXTRA MENU: press X1/X3 to pick an extra (the cursor wraps) and A to open it
+
+**What you should see:** EXTRA MENU listing TRAINING MODE, SOUND TEST, EVENT TEST, RESET MODE, COMMAND LIST and PASSWORD FIGHTER. Without the patch, a new game shows six rows of NOTHING.
+
+**How to leave:** Press START ("PRESS START TO EXIT") to return to OPTION MODE. Inside RESET MODE, B goes back to EXTRA MENU; in COMMAND LIST (X2/X4 change the fighter) and PASSWORD FIGHTER, START goes back.
+
+<table>
+<tr><td valign="top"><a href="images/pocket-fighter/debug/extra-menu-nothing-f10200.png"><img src="images/pocket-fighter/debug/extra-menu-nothing-f10200.png" width="224" alt="The EXTRA menu on a fresh unmodified game: every item reads NOTHING until earned."></a><br><sub>The EXTRA menu on a fresh unmodified game: every item reads NOTHING until earned.</sub></td><td valign="top"><a href="images/pocket-fighter/debug/pf-extra-menu.png"><img src="images/pocket-fighter/debug/pf-extra-menu.png" width="224" alt="EXTRA MENU with all six extras unlocked by the patch"></a><br><sub>EXTRA MENU with all six extras unlocked by the patch</sub></td><td valign="top"><a href="images/pocket-fighter/debug/pf-reset-mode.png"><img src="images/pocket-fighter/debug/pf-reset-mode.png" width="224" alt="RESET MODE: five save-reset switches, all set to NO"></a><br><sub>RESET MODE: five save-reset switches, all set to NO</sub></td></tr>
+<tr><td valign="top"><a href="images/pocket-fighter/debug/pf-command-list.png"><img src="images/pocket-fighter/debug/pf-command-list.png" width="224" alt="COMMAND LIST: Ryu's special and super move inputs"></a><br><sub>COMMAND LIST: Ryu's special and super move inputs</sub></td><td valign="top"><a href="images/pocket-fighter/debug/pf-command-list-2.png"><img src="images/pocket-fighter/debug/pf-command-list-2.png" width="224" alt="COMMAND LIST after X2: the next fighter"></a><br><sub>COMMAND LIST after X2: the next fighter</sub></td><td valign="top"><a href="images/pocket-fighter/debug/pf-password-fighter.png"><img src="images/pocket-fighter/debug/pf-password-fighter.png" width="224" alt="PASSWORD FIGHTER page: AUTO 1 / AUTO 2 code grids and SETUP CHARACTER"></a><br><sub>PASSWORD FIGHTER page: AUTO 1 / AUTO 2 code grids and SETUP CHARACTER</sub></td></tr>
+</table>
+
+### Sound test
+
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+
+A SOUND TEST screen in the EXTRA menu with four groups: SCENE BGM, STAGE BGM, SE (sound effects) and ENDING BGM, each with its own number.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; when the POCKET FIGHTER logo is on screen press START (PRESS START BUTTON title), then START again for the three-icon menu
+2. Press A on the centre POCKET FIGHTER icon: BATTLE SELECT opens
+3. Press X3 three times to OPTION and press A
+4. In OPTION MODE press X3 three times to EXTRA and press A
+5. In EXTRA MENU press X3 once to SOUND TEST and press A
+6. Press X1/X3 to choose the group and X2/X4 to change the number
+7. Press A to play
+
+**What you should see:** SOUND TEST with SCENE BGM, STAGE BGM, SE and ENDING BGM and a number beside each; the chosen piece plays.
+
+**How to leave:** Press START to return to EXTRA MENU.
+
+<table>
+<tr><td valign="top"><a href="images/pocket-fighter/debug/pf-sound-test.png"><img src="images/pocket-fighter/debug/pf-sound-test.png" width="224" alt="SOUND TEST: SCENE BGM, STAGE BGM and SE set to 01, ENDING BGM below"></a><br><sub>SOUND TEST: SCENE BGM, STAGE BGM and SE set to 01, ENDING BGM below</sub></td></tr>
+</table>
+
+### Training mode
+
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+
+A practice mode from the EXTRA menu. A settings page sets the stage, your fighter and gauges, and the computer fighter's character, action, guard and recovery (UKEMI); then you fight freely. It is an ordinary unlockable extra.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console; when the POCKET FIGHTER logo is on screen press START (PRESS START BUTTON title), then START again for the three-icon menu
+2. Press A on the centre POCKET FIGHTER icon: BATTLE SELECT opens
+3. Press X3 three times to OPTION and press A
+4. In OPTION MODE press X3 three times to EXTRA and press A
+5. In EXTRA MENU press A on TRAINING MODE (the first row): the settings page opens
+6. Press X1/X3 to pick a row and X2/X4 to change its value
+7. Press A to start
+
+**What you should see:** A VS screen, then a practice fight (with the default settings: Ryu against Ryu).
+
+**How to leave:** Press START to pause, press X3 to GAMEを終了 and A: you return to the settings page; START there returns to EXTRA MENU.
+
+<table>
+<tr><td valign="top"><a href="images/pocket-fighter/debug/pf-training-setup.png"><img src="images/pocket-fighter/debug/pf-training-setup.png" width="224" alt="TRAINING MODE settings page"></a><br><sub>TRAINING MODE settings page</sub></td><td valign="top"><a href="images/pocket-fighter/debug/pf-training-vs.png"><img src="images/pocket-fighter/debug/pf-training-vs.png" width="224" alt="A on the settings page: the VS screen (Ryu against Ryu)"></a><br><sub>A on the settings page: the VS screen (Ryu against Ryu)</sub></td><td valign="top"><a href="images/pocket-fighter/debug/pf-training-fight.png"><img src="images/pocket-fighter/debug/pf-training-fight.png" width="224" alt="The practice fight after ROUND 1 / FIGHT"></a><br><sub>The practice fight after ROUND 1 / FIGHT</sub></td></tr>
+<tr><td valign="top"><a href="images/pocket-fighter/debug/pf-training-pause.png"><img src="images/pocket-fighter/debug/pf-training-pause.png" width="224" alt="START pauses: GAMEを再開 (resume) / GAMEを終了 (quit to the settings page)"></a><br><sub>START pauses: GAMEを再開 (resume) / GAMEを終了 (quit to the settings page)</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Adapter error messages (not a debug feature)**: Japanese error messages about a WonderSwan adapter fault, part of the finished game's normal error handling rather than a developer tool. (works on the unmodified game)
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### Password Fighter
+
+No working codes are known yet; the entry screen was found in the game code.
+
+**Where to enter:**
+
+1. Switch on the console; when the POCKET FIGHTER logo is on screen press START (PRESS START BUTTON title), then START again for the three-icon menu
+2. Press A on the centre POCKET FIGHTER icon: BATTLE SELECT opens
+3. Press X3 three times to OPTION and press A
+4. In OPTION MODE press X3 three times to EXTRA and press A
+5. In EXTRA MENU choose PASSWORD FIGHTER (the sixth row) and press A
+
+**Keyboard:** 45 symbols: A-Z ! ? / - @ space 0-9 . ,
+
+**Confirming:** not recorded
+
+<table>
+<tr><td valign="top"><a href="images/pocket-fighter/passwords/pf-pw-option.png"><img src="images/pocket-fighter/passwords/pf-pw-option.png" width="224" alt="Unmodified game: OPTION MODE, where EXTRA is the fourth item"></a><br><sub>Unmodified game: OPTION MODE, where EXTRA is the fourth item</sub></td><td valign="top"><a href="images/pocket-fighter/passwords/pf-pw-extra-locked.png"><img src="images/pocket-fighter/passwords/pf-pw-extra-locked.png" width="224" alt="Unmodified game with no progress: all six EXTRA rows read NOTHING"></a><br><sub>Unmodified game with no progress: all six EXTRA rows read NOTHING</sub></td></tr>
+</table>
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| charge session: nph-session/srvcinfo/srvccount flow; carrier billing unreproducible | yes | only with a lot of work |
+| dial config: Phone number edit/save-to-cartridge; local only | no | easily |
+| score ranking | yes | with moderate work |
+| wg session: wgb01 nph-srvccount/gettime/srvcinfo/session via R transact; token crypto game-side | no | with moderate work |
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (22)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f079d |
+| sdk_sound_update_channel_mask | 0x1f0771 |
+| sdk_sound_start_banked_voice | 0x1f0a33 |
+| sdk_sound_init | 0x1f0022 |
+| sdk_sound_stop_voice | 0x1f0ab0 |
+| ws_eeprom_read_word_internal | 0x16fee2 |
+| ws_eeprom_write_word_internal | 0x16ff0f |
+| wg_init | 0x1ef1aa |
+| wg_dial | 0x1ef392 |
+| wg_hangup | 0x1ef535 |
+| wg_deinit | 0x1ef5de |
+| wg_transact | 0x1ef680 |
+| wg_wait | 0x1eec2f |
+| wg_serial_init | 0x1eec7e |
+| wg_header_socket | 0x1eed04 |
+| wg_socket_create | 0x1eed4d |
+| wg_socket_connect | 0x1eedad |
+| wg_socket_close | 0x1eee75 |
+| wg_socket_read | 0x1eeec2 |
+| wg_socket_write | 0x1eefda |
+| wg_gethostbyname | 0x1ef0a3 |
+| wg_header_generic | 0x1ef179 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 622 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code run from RAM:** the game copies code into RAM and runs it there ([RAM](Glossary#addresses-c0002837-0x0500-0x32078a) 0x00120-0x002ad).
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `fb8d0f4e58a4192989ec71eb6e392d182aaa3eec`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-).
+
+<details><summary>Text found in the ROM (23 strings: staff credits 14, debug messages 3, library 6)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x1df38e | PRODUCER TOSHIHIRO SUZUKI ASSISTANT SHUN SATOU |
+| 0x1df3f6 | DEVELOPMENT BY SOFT MACHINE |
+| 0x1df451 | PLANNING HIDENORI OHGISHI MUNEKAZU MATSUYOSHI NAOKI MURATA |
+| 0x1df4c8 | PROGRAM KAZUYA YAMADA MICHINORI NARITA MUNEKAZU MATSUYOSHI SYOICHI HORISHITA YOUKOU TAMURA |
+| 0x1df577 | GRAPHIC HAJIME NARA NAOKI MURATA NORIAKI NAKAMURA ATUSHI MEGURO HIROSHI ABE |
+| 0x1df61a | SOUND NORIHIKO TOGASHI |
+| 0x1df659 | PUBLICITY MASASHI UMEDA HIROSHI SHIMADA TUYOSHI SATOU TAKAHIRO SASANOI NAOMI AIKOU |
+| 0x1df705 | TEST PLAY STUDIO STAT |
+| 0x1df743 | SPECIAL THANKS CAPCOM |
+| 0x1df786 | YOSHIKI OKAMOTO NORITAKA FUNAMIZU TAKASHI KITAHARA |
+| 0x1df7e6 | TAKASHI SADO NAOTO OHTA KATSUHIRO EGUCHI JUN NISHINO |
+| 0x1df85c | JUNICHI NAGAI YUKA FUJIWARA |
+| 0x1df8fc | SPECIAL THANKS BANDAI NOBUYUKI TANAKA YOSHIYASU HORIUCHI YUSUKE SASAKI |
+| 0x1df980 | PRESENTED BY BANDAI |
+| 0x8f87a | ﾞｶ憘~~『エラー００１』ｒ　アダプタがせつぞくされていないかｒ　アダプタのでんちがありません。ｅ『エラー００２』ｒ　アダプタのデンチざんりょうがｒ　すくなくなりました。つづけますか？ｒ |
+| 0xbfcbb | User-Agent: SWAN/1.0 |
+| 0xbfcf0 | http://wgb01.channel.or.jp/service/charge/nph-srvccount HTTP/1.1 |
+| 0xbfd4a | http://wgb01.channel.or.jp/service/charge/nph-gettime HTTP/1.1 |
+| 0xbfda1 | http://wgb01.channel.or.jp/service/charge/nph-srvcinfo HTTP/1.1 |
+| 0xbfdfa | http://wgb01.channel.or.jp/service/charge/nph-session HTTP/1.1 |
+| 0xbfebb | Content-Type: application/x-www-form-urlencoded |
+| 0xdfc23 | SOUND TEST SOUND SCENE BGM STAGE BGM SE ENDING BGM PRESS START TO EXIT ^ |
+| 0xffbf5 | EXTRA MENU TRAINING MODE SOUND TEST EVENT TEST RESET MODE COMMAND LIST PASSWORD FIGHTER PRESS START TO EXIT NOTHING |
+
+</details>

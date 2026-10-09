@@ -1,0 +1,75 @@
+# Buffers Evolution
+
+**Japanese title:** BUFFERS EVOLUTION（ばっふぁーず えぼりゅーしょん）
+
+<a href="images/buffers-evolution/title-menus/f000916.png"><img src="images/buffers-evolution/title-menus/f000916.png" width="224" alt="Buffers Evolution screenshot"></a>
+
+**Buffers Evolution** (Japanese: BUFFERS EVOLUTION) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was developed by Koto Laboratory and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `35eea568f756bacf533bb9aaad7e3239ba00e411`).
+
+**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/buffers-evolution/opening/f000066.png"><img src="images/buffers-evolution/opening/f000066.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f000144.png"><img src="images/buffers-evolution/opening/f000144.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f000554.png"><img src="images/buffers-evolution/opening/f000554.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f000890.png"><img src="images/buffers-evolution/opening/f000890.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f001014.png"><img src="images/buffers-evolution/opening/f001014.png" width="224" alt="Buffers Evolution screenshot"></a> <a href="images/buffers-evolution/opening/f001554.png"><img src="images/buffers-evolution/opening/f001554.png" width="224" alt="Buffers Evolution screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Buffers-Evolution-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Unused second-player START flag**: A leftover second input-reading routine, probably from a two-player or link mode. If it were active and START were held, it would set an internal flag, but nothing in the game reads that flag, so no visible effect is known. (left in the code; no way in without a patch)
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| contest ranking: National ranking upload (BFEVSND) + contest download (BFEVREC) in one POST; stepper 0x7795C; result scene 237 | yes | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y3, Y4, A, B, START individually; Y1, Y2 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable)).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (9)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x380918 |
+| ws_eeprom_read_word_internal | 0x374291 |
+| ws_eeprom_write_unlock | 0x37446a |
+| wg_receive_keep_last | 0x37895d |
+| wg_header_socket | 0x37898d |
+| wg_socket_create | 0x3789bf |
+| wg_socket_connect | 0x3789de |
+| wg_socket_read_line | 0x378b43 |
+| wg_header_generic | 0x378cdd |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 250 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `002c` (held, 2 bytes), `002e` (just pressed, 2 bytes), `0030` (previous frame, 2 bytes), `0032` (just pressed, 1 byte), `0033` (just pressed, 1 byte), `0044` (latched, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `35eea568f756bacf533bb9aaad7e3239ba00e411`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele) [4](https://en.wikipedia.org/wiki/Buffers_Evolution) [5](https://web.archive.org/web/20170109022455/http://www.koto.co.jp/products/game.html).
+
+<details><summary>Text found in the ROM (3 strings: library 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3782a1 | POST http://wgg01.channel.or.jp/service/buffersevolution HTTP/1.0 |
+| 0x3782e4 | User-Agent: SWAN/1.0 |
+| 0x378ef8 | wgg01.channel.or.jp |
+
+</details>

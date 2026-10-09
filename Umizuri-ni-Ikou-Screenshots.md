@@ -1,0 +1,26 @@
+# Umizuri ni Ikou!: screenshots
+
+Part of [Umizuri ni Ikou!](Umizuri-ni-Ikou); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (2)
+
+<table>
+<tr><td><a href="images/umizuri-ni-ikou/opening/f000032.png"><img src="images/umizuri-ni-ikou/opening/f000032.png" width="224" alt="Frame 32 after power-on, no buttons pressed"></a><br><sub>Frame 32 after power-on, no buttons pressed</sub></td><td><a href="images/umizuri-ni-ikou/opening/f000156.png"><img src="images/umizuri-ni-ikou/opening/f000156.png" width="224" alt="Frame 156 after power-on, no buttons pressed"></a><br><sub>Frame 156 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (9)
+
+<table>
+<tr><td><a href="images/umizuri-ni-ikou/opening/f000032.png"><img src="images/umizuri-ni-ikou/opening/f000032.png" width="224" alt="Frame 32 after power-on, no buttons pressed yet"></a><br><sub>Frame 32 after power-on, no buttons pressed yet</sub></td><td><a href="images/umizuri-ni-ikou/opening/f000156.png"><img src="images/umizuri-ni-ikou/opening/f000156.png" width="224" alt="Frame 156 after pressing START"></a><br><sub>Frame 156 after pressing START</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f000406.png"><img src="images/umizuri-ni-ikou/title-menus/f000406.png" width="224" alt="Frame 406 after pressing START, A, START"></a><br><sub>Frame 406 after pressing START, A, START</sub></td></tr>
+<tr><td><a href="images/umizuri-ni-ikou/title-menus/f000434.png"><img src="images/umizuri-ni-ikou/title-menus/f000434.png" width="224" alt="Frame 434 after pressing START, A, START"></a><br><sub>Frame 434 after pressing START, A, START</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f000622.png"><img src="images/umizuri-ni-ikou/title-menus/f000622.png" width="224" alt="Frame 622 after pressing START, A, START, A"></a><br><sub>Frame 622 after pressing START, A, START, A</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f000650.png"><img src="images/umizuri-ni-ikou/title-menus/f000650.png" width="224" alt="Frame 650 after pressing START, A, START, A"></a><br><sub>Frame 650 after pressing START, A, START, A</sub></td></tr>
+<tr><td><a href="images/umizuri-ni-ikou/title-menus/f000774.png"><img src="images/umizuri-ni-ikou/title-menus/f000774.png" width="224" alt="Frame 774 after pressing START, A, START, A, B"></a><br><sub>Frame 774 after pressing START, A, START, A, B</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f001558.png"><img src="images/umizuri-ni-ikou/title-menus/f001558.png" width="224" alt="Frame 1,558 after pressing START, A, START, A, B, B, X3, A"></a><br><sub>Frame 1,558 after pressing START, A, START, A, B, B, X3, A</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f001590.png"><img src="images/umizuri-ni-ikou/title-menus/f001590.png" width="224" alt="Frame 1,590 after pressing START, A, START, A, B, B, X3, A, B"></a><br><sub>Frame 1,590 after pressing START, A, START, A, B, B, X3, A, B</sub></td></tr>
+</table>
+
+## Password results (7)
+
+<table>
+<tr><td><a href="images/umizuri-ni-ikou/passwords/all.png"><img src="images/umizuri-ni-ikou/passwords/all.png" width="448" alt="Password results"></a><br><sub>Password results</sub></td><td><a href="images/umizuri-ni-ikou/passwords/uz-pw-menu.png"><img src="images/umizuri-ni-ikou/passwords/uz-pw-menu.png" width="224" alt="Password results"></a><br><sub>Password results</sub></td><td><a href="images/umizuri-ni-ikou/passwords/uz-pw-keyboard.png"><img src="images/umizuri-ni-ikou/passwords/uz-pw-keyboard.png" width="224" alt="Password results"></a><br><sub>Password results</sub></td></tr>
+<tr><td><a href="images/umizuri-ni-ikou/passwords/uz-pw-1-typed.png"><img src="images/umizuri-ni-ikou/passwords/uz-pw-1-typed.png" width="224" alt="Password results"></a><br><sub>Password results</sub></td><td><a href="images/umizuri-ni-ikou/title-menus/f000650.png"><img src="images/umizuri-ni-ikou/title-menus/f000650.png" width="224" alt="Password results"></a><br><sub>Password results</sub></td><td><a href="images/umizuri-ni-ikou/passwords/uz-pw-1-msg.png"><img src="images/umizuri-ni-ikou/passwords/uz-pw-1-msg.png" width="224" alt="Password results"></a><br><sub>Password results</sub></td></tr>
+<tr><td><a href="images/umizuri-ni-ikou/passwords/uz-pw-wrong.png"><img src="images/umizuri-ni-ikou/passwords/uz-pw-wrong.png" width="224" alt="Password results"></a><br><sub>Password results</sub></td></tr>
+</table>
+

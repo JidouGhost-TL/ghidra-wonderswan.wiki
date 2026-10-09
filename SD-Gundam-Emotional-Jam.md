@@ -1,0 +1,164 @@
+# SD Gundam: Emotional Jam
+
+**Japanese title:** SDガンダム エモーショナルジャム（えすでぃーがんだむ えもーしょなるじゃむ）
+
+<a href="images/sd-gundam-emotional-jam/title-menus/f000674.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000674.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a>
+
+**SD Gundam: Emotional Jam** (Japanese: SDガンダム エモーショナルジャム) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`).
+
+**What's documented here:** developer debug menu, battle setup, map viewers, sound test and more that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/sd-gundam-emotional-jam/opening/f000182.png"><img src="images/sd-gundam-emotional-jam/opening/f000182.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a> <a href="images/sd-gundam-emotional-jam/title-menus/f000674.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000674.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a> <a href="images/sd-gundam-emotional-jam/title-menus/f000752.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000752.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](SD-Gundam-Emotional-Jam-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `ae83f873`, SHA-256 `abf1d29c1e1ea37e21757911e4c062c206b4c609368b323bc0ee51e005f3b432`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="images/sd-gundam-emotional-jam/debug/ej-dev-menu.png" width="224" alt="Developer debug menu"><br><sub>Developer debug menu</sub></a></td><td><a href="#battle-setup"><img src="images/sd-gundam-emotional-jam/debug/screen-0dd5375ec4.png" width="224" alt="Battle setup"><br><sub>Battle setup</sub></a></td><td><a href="#map-viewers"><img src="images/sd-gundam-emotional-jam/debug/screen-2099583f23.png" width="224" alt="Map viewers"><br><sub>Map viewers</sub></a></td><td><a href="#sound-test"><img src="images/sd-gundam-emotional-jam/debug/ej-se-test.png" width="224" alt="Sound test"><br><sub>Sound test</sub></a></td></tr>
+<tr><td><a href="#debug-mode-select-story-scenes"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-select.png" width="224" alt="Debug mode select (story scenes)"><br><sub>Debug mode select (story scenes)</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+
+An eight-row developer menu: GAME MODE, an unnamed row (------), MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE and BATTLE MODE, each with a number beside it. X1 / X3 choose a row, X2 / X4 change its number, A enters it. GAME MODE opens a field map with a unit on it; A on the unnamed row does nothing. The menu is complete in the game; the patch changes one start-up value so the game opens in it.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears at once, with the cursor on BATTLE MODE
+2. Press X1 / X3 to choose a row (from BATTLE MODE: X1 once = TELOP MODE, three times = BGM TEST, four = SUB MAP, five = MAIN MAP, seven = GAME MODE)
+3. Press X2 / X4 to change its number
+4. Press A to enter or play
+
+**What you should see:** The eight rows with two-digit numbers on the left and a bracket cursor.
+
+**How to leave:** To reach the normal game: choose TELOP MODE, press A, keep TITLE selected and press A. None of the sub-screens has a way back to this menu (START and B do nothing there): switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-dev-menu.png"><img src="images/sd-gundam-emotional-jam/debug/ej-dev-menu.png" width="224" alt="The developer menu: GAME MODE, MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE, BATTLE MODE."></a><br><sub>The developer menu: GAME MODE, MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE, BATTLE MODE.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-game-mode.png"><img src="images/sd-gundam-emotional-jam/debug/ej-game-mode.png" width="224" alt="GAME MODE + A: a field map with a unit and a selection frame."></a><br><sub>GAME MODE + A: a field map with a unit and a selection frame.</sub></td></tr>
+</table>
+
+### Battle setup
+
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+
+The BATTLE MODE row of the developer menu opens a battle setup sheet with two sides, each with MS (mobile suit), PILOT, COMMAND, BG (background) and LEVEL, plus SCENARIO, EVENT, TURN and HOUI rows. X1 / X3 move between rows (X1 from MS wraps to HOUI). On the MS row, X2 opens an information window for the suit (for example God Gundam with its attacks). A starts the battle as set up.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. Press A
+3. Press X1 / X3 to move between rows
+4. Press A to start the battle
+
+**What you should see:** The setup sheet listing MS, PILOT, COMMAND, BG and LEVEL for both sides (for example ガンダムマックスター), then the battle with its command window and pilot portrait.
+
+**How to leave:** B during the battle returns to the setup sheet. There is no way from the sheet back to the developer menu (START, B and Y4 do nothing): switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/screen-0dd5375ec4.png"><img src="images/sd-gundam-emotional-jam/debug/screen-0dd5375ec4.png" width="224" alt="Battle setup: mobile suit, pilot, command, background and level for each side."></a><br><sub>Battle setup: mobile suit, pilot, command, background and level for each side.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-battle-setup.png"><img src="images/sd-gundam-emotional-jam/debug/ej-battle-setup.png" width="224" alt="The BATTLE MODE setup sheet for both sides."></a><br><sub>The BATTLE MODE setup sheet for both sides.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-battle-launched.png"><img src="images/sd-gundam-emotional-jam/debug/ej-battle-launched.png" width="224" alt="A starts the battle: command window with the pilot portrait. B goes back to the sheet."></a><br><sub>A starts the battle: command window with the pilot portrait. B goes back to the sheet.</sub></td></tr>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-battle-ms-popup.png"><img src="images/sd-gundam-emotional-jam/debug/ej-battle-ms-popup.png" width="224" alt="X2 on the MS row: information window for the suit (God Gundam and its attacks)."></a><br><sub>X2 on the MS row: information window for the suit (God Gundam and its attacks).</sub></td></tr>
+</table>
+
+### Map viewers
+
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+
+The MAIN MAP and SUB MAP rows of the developer menu show a chosen map by number, with a coordinate box on screen. Inside a map, X2 scrolls the view and A switches to a darker palette. It does not start the game on that map.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. For SUB MAP press X1 four times; for MAIN MAP press X1 five times
+3. Press X2 / X4 to set the map number
+4. Press A to open it
+5. Inside the map press X2 to scroll and A to change the palette
+
+**What you should see:** The chosen map with its number and a coordinate box (for example SUB MAP 01 shows map 021, MAIN MAP 02 shows map 057).
+
+**How to leave:** No way back: START does not leave. Switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/screen-2099583f23.png"><img src="images/sd-gundam-emotional-jam/debug/screen-2099583f23.png" width="224" alt="The map viewer showing a chosen map number."></a><br><sub>The map viewer showing a chosen map number.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-sub-map.png"><img src="images/sd-gundam-emotional-jam/debug/ej-sub-map.png" width="224" alt="SUB MAP 01 opens map 021 with the coordinate box."></a><br><sub>SUB MAP 01 opens map 021 with the coordinate box.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-sub-map-scroll.png"><img src="images/sd-gundam-emotional-jam/debug/ej-sub-map-scroll.png" width="224" alt="Inside the map: X2 scrolls, A switches to the darker palette."></a><br><sub>Inside the map: X2 scrolls, A switches to the darker palette.</sub></td></tr>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-main-map.png"><img src="images/sd-gundam-emotional-jam/debug/ej-main-map.png" width="224" alt="MAIN MAP 02 opens map 057."></a><br><sub>MAIN MAP 02 opens map 057.</sub></td></tr>
+</table>
+
+### Sound test
+
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+
+The BGM TEST (music) and SE TEST (sound effects) rows of the developer menu play a sound by number.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. Press X1 three times for BGM TEST (then X3 once more for SE TEST)
+3. Press X2 / X4 to set the number
+4. Press A to play
+
+**What you should see:** The number beside BGM TEST or SE TEST changes and the sound plays.
+
+**How to leave:** You stay in the developer menu.
+
+<table>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-se-test.png"><img src="images/sd-gundam-emotional-jam/debug/ej-se-test.png" width="224" alt="The developer menu with BGM TEST and SE TEST numbers."></a><br><sub>The developer menu with BGM TEST and SE TEST numbers.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-bgm-test.png"><img src="images/sd-gundam-emotional-jam/debug/ej-bgm-test.png" width="224" alt="BGM TEST set to 01 and played with A."></a><br><sub>BGM TEST set to 01 and played with A.</sub></td></tr>
+</table>
+
+### Debug mode select (story scenes)
+
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+
+The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the hint "[PUSH A ... RUN]". X3 / X1 step through the choices TITLE, SCENARIO, START1-1, START1-2, START1-3 and more; A runs the chosen one. TITLE goes to the normal title menu, SCENARIO plays the opening narration, START1-1 a scrolling story text.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the developer menu appears with the cursor on BATTLE MODE
+2. Press X1 once (TELOP MODE) and press A
+3. Press X3 / X1 to change the choice
+4. Press A to run it
+
+**What you should see:** DEBUG MODE with SELECT, UP / DOWN arrows and TITLE in the box; running TITLE goes to the normal title menu, SCENARIO shows the opening narration over a colony picture.
+
+**How to leave:** Choose TITLE and press A to go to the normal title menu.
+
+<table>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-select.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-select.png" width="224" alt="DEBUG MODE select: UP/DOWN choose a mode, A runs it."></a><br><sub>DEBUG MODE select: UP/DOWN choose a mode, A runs it.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-title.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-title.png" width="224" alt="A on TITLE: the normal title menu."></a><br><sub>A on TITLE: the normal title menu.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-start11.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-start11.png" width="224" alt="X3 steps the choice: TITLE, SCENARIO, START1-1 ..."></a><br><sub>X3 steps the choice: TITLE, SCENARIO, START1-1 ...</sub></td></tr>
+<tr><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-scenario.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-scenario.png" width="224" alt="SCENARIO: the opening narration over a colony picture."></a><br><sub>SCENARIO: the opening narration over a colony picture.</sub></td><td valign="top"><a href="images/sd-gundam-emotional-jam/debug/ej-telop-start11-run.png"><img src="images/sd-gundam-emotional-jam/debug/ej-telop-start11-run.png" width="224" alt="START1-1: a scrolling story text."></a><br><sub>START1-1: a scrolling story text.</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks Y1, Y2, Y3, Y4, A, B individually; X1, X2, X3, X4, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1db491 |
+| sdk_sound_update_channel_mask | 0x1db465 |
+| sdk_sound_start_banked_voice | 0x1db727 |
+| sdk_sound_init | 0x1dad11 |
+| sdk_sound_stop_voice | 0x1db7a4 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 89 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0053` (held, 1 byte), `0055` (held, 1 byte), `0057` (held, 1 byte), `051e` (held, 1 byte), `0608` (held, 2 bytes), `0613` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=Y1, 20=Y2, 40=Y3, 80=Y4.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/company/73060-tom-create).

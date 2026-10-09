@@ -1,0 +1,101 @@
+# Neon Genesis Evangelion: Shito Ikusei
+
+**Japanese title:** 新世紀エヴァンゲリオン シト育成（しんせいきえゔぁんげりおん しといくせい）
+
+<a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a>
+
+**Neon Genesis Evangelion: Shito Ikusei** (Japanese: 新世紀エヴァンゲリオン シト育成) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was probably developed by Soft Machine and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ae31488cee1c91f383efbe3083b4abec092dda36`).
+
+**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/neon-genesis-evangelion-shito-ikusei/opening/f000058.png"><img src="images/neon-genesis-evangelion-shito-ikusei/opening/f000058.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/opening/f000568.png"><img src="images/neon-genesis-evangelion-shito-ikusei/opening/f000568.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/opening/f001078.png"><img src="images/neon-genesis-evangelion-shito-ikusei/opening/f001078.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000418.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000418.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a> <a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000506.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000506.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Neon-Genesis-Evangelion-Shito-Ikusei-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `bf8d9212`, SHA-256 `f638c48c81400a067697b6e21dfdb4551d2e68ec8a9c0e8d185bb15b024cc892`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/debug-select.png" width="224" alt="Developer debug menu"><br><sub>Developer debug menu</sub></a></td></tr>
+</table>
+
+### Developer debug menu
+
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/neon-genesis-evangelion-shito-ikusei/debug.ips) (57 bytes) · Tested in an emulator.
+
+A hidden "Debug Select" menu with five choices shown one at a time: Adv Test (an "Evs Map Select" list that starts a chosen event map with its scripted scene), Normal Game, EventCutTest (a viewer for the event still pictures, numbered SN000 and up), Sound Test (music numbered bgm01 and up) and Ending Select (pick an ending, such as ICSEA, and watch it). 
+
+The menu is complete in the game but nothing calls it; the patch adds a call during start-up. In Debug Select, X1 and X3 change the choice and A opens it.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console, for about five seconds
+2. The Debug Select screen appears
+3. Press X3 or X1 to change the choice: Adv Test, Normal Game, EventCutTest, Sound Test, Ending Select
+4. Press A to open it
+5. Adv Test: pick an event map and press A; the map's scene plays and you can then walk around the map
+6. EventCutTest: shows the still picture SN000
+7. Sound Test: X2 / X4 pick the music number, A plays it
+8. Ending Select: pick an ending (for example ICSEA) and press A to watch it
+
+**What you should see:** Debug Select with the current choice on a dark bar. Adv Test starts story scenes (for example a conversation with Makoto); EventCutTest shows a full-screen still with its SN number; Sound Test plays the chosen bgm; Ending Select plays the chosen ending (数時間後, then Fuyutsuki's dialogue for ICSEA).
+
+**How to leave:** EventCutTest and Sound Test: press START to return to Debug Select (B does nothing). Normal Game continues to the normal title screen. Adv Test and Ending Select have no way back (B, START and button combinations were tried): switch the console off. Without START held at power-on the patched game starts normally.
+
+<table>
+<tr><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/debug-select.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/debug-select.png" width="224" alt="Debug Select, the developer menu, with Adv Test highlighted."></a><br><sub>Debug Select, the developer menu, with Adv Test highlighted.</sub></td><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/adv-test-evs-map-select.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/adv-test-evs-map-select.png" width="224" alt="Adv Test: Evs Map Select lists the event maps (EVS_M050)."></a><br><sub>Adv Test: Evs Map Select lists the event maps (EVS_M050).</sub></td><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/adv-test-event-running.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/adv-test-event-running.png" width="224" alt="An event from Adv Test running: Makoto talks in front of the shop."></a><br><sub>An event from Adv Test running: Makoto talks in front of the shop.</sub></td></tr>
+<tr><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/eventcuttest-sn000.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/eventcuttest-sn000.png" width="224" alt="Event cut test: event picture number sn000."></a><br><sub>Event cut test: event picture number sn000.</sub></td><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/sound-test.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/sound-test.png" width="224" alt="Sound Test: the music number (bgm01)."></a><br><sub>Sound Test: the music number (bgm01).</sub></td><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/ending-select-icsea.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/ending-select-icsea.png" width="224" alt="Ending Select with the ending ICSEA chosen."></a><br><sub>Ending Select with the ending ICSEA chosen.</sub></td></tr>
+<tr><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/ending-playing.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/ending-playing.png" width="224" alt="The chosen ending playing: Fuyutsuki speaks."></a><br><sub>The chosen ending playing: Fuyutsuki speaks.</sub></td><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/normal-game-continues-boot.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/normal-game-continues-boot.png" width="224" alt="Leaving the debug menu: the normal title screen and game follow."></a><br><sub>Leaving the debug menu: the normal title screen and game follow.</sub></td><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/ev-adv-test-field.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/ev-adv-test-field.png" width="224" alt="Adv Test after the map's scene: you can walk around the event map (no way back to the menu)."></a><br><sub>Adv Test after the map's scene: you can walk around the event map (no way back to the menu).</sub></td></tr>
+<tr><td valign="top"><a href="images/neon-genesis-evangelion-shito-ikusei/debug/ev-ending-dialogue.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/ev-ending-dialogue.png" width="224" alt="Ending Select with ICSEA: the ending plays (数時間後, then Fuyutsuki's dialogue)."></a><br><sub>Ending Select with ICSEA: the ending plays (数時間後, then Fuyutsuki's dialogue).</sub></td></tr>
+</table>
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 316 fields are mapped; their meanings are not named yet.
+
+**Detailed map of the saved fields traced so far: [Neon Genesis Evangelion: Shito Ikusei save map](Neon-Genesis-Evangelion-Shito-Ikusei-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1f079d |
+| sdk_sound_update_channel_mask | 0x1f0771 |
+| sdk_sound_start_banked_voice | 0x1f0a33 |
+| sdk_sound_init | 0x1f0022 |
+| sdk_sound_stop_voice | 0x1f0ab0 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 156 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0350` (held, 2 bytes), `0352` (just pressed, 2 bytes), `0354` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `ae31488cee1c91f383efbe3083b4abec092dda36`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.mobygames.com/game/228740/neon-genesis-evangelion-shito-ikusei/releases/) [4](https://gamefaqs.gamespot.com/company/78715-) [5](https://www.pricecharting.com/game/wonderswan/neon-genesis-evangelion-shito-ikusei).
+
+<details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x14cd2e | Debug Select |
+
+</details>

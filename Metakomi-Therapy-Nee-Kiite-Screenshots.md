@@ -1,0 +1,25 @@
+# Metakomi Therapy: Nee Kiite!: screenshots
+
+Part of [Metakomi Therapy: Nee Kiite!](Metakomi-Therapy-Nee-Kiite); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (1)
+
+<table>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/opening/f019518.png"><img src="images/metakomi-therapy-nee-kiite/opening/f019518.png" width="224" alt="Frame 19,518 after power-on, no buttons pressed"></a><br><sub>Frame 19,518 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (7)
+
+<table>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f000042.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000042.png" width="224" alt="Frame 42 after power-on, no buttons pressed yet"></a><br><sub>Frame 42 after power-on, no buttons pressed yet</sub></td><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f000412.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000412.png" width="224" alt="Frame 412 after pressing START"></a><br><sub>Frame 412 after pressing START</sub></td><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Frame 602 after pressing START, A"></a><br><sub>Frame 602 after pressing START, A</sub></td></tr>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f001162.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001162.png" width="224" alt="Frame 1,162 after pressing START, A, START"></a><br><sub>Frame 1,162 after pressing START, A, START</sub></td><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f001530.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001530.png" width="224" alt="Frame 1,530 after pressing START, A, START, A"></a><br><sub>Frame 1,530 after pressing START, A, START, A</sub></td><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f001900.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001900.png" width="224" alt="Frame 1,900 after pressing START, A, START, A, START"></a><br><sub>Frame 1,900 after pressing START, A, START, A, START</sub></td></tr>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/title-menus/f002260.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f002260.png" width="224" alt="Frame 2,260 after pressing START, A, START, A, START, A"></a><br><sub>Frame 2,260 after pressing START, A, START, A, START, A</sub></td></tr>
+</table>
+
+## Debug and hidden features (6)
+
+<table>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-empty.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-empty.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0001.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0001.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-anim-test-0011.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-scrolled.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png"><img src="images/metakomi-therapy-nee-kiite/debug/mk-secret-info-alt.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+</table>
+

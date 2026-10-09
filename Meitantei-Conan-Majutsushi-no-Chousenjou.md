@@ -1,0 +1,74 @@
+# Meitantei Conan: Majutsushi no Chousenjou!
+
+**Japanese title:** 名探偵コナン 魔術師の挑戦状!（めいたんていこなん まじゅつしのちょうせんじょう）
+
+<a href="images/meitantei-conan-majutsushi-no-chousenjou/title-menus/f000034.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/title-menus/f000034.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a>
+
+**Meitantei Conan: Majutsushi no Chousenjou!** (Japanese: 名探偵コナン 魔術師の挑戦状!) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`).
+
+**What's documented here:** hidden save erase screen (データ消去モード) that work on the unmodified game; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/meitantei-conan-majutsushi-no-chousenjou/opening/f000414.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/opening/f000414.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a> <a href="images/meitantei-conan-majutsushi-no-chousenjou/opening/f000710.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/opening/f000710.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a> <a href="images/meitantei-conan-majutsushi-no-chousenjou/opening/f001110.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/opening/f001110.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a> <a href="images/meitantei-conan-majutsushi-no-chousenjou/opening/f001480.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/opening/f001480.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a> <a href="images/meitantei-conan-majutsushi-no-chousenjou/opening/f002192.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/opening/f002192.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a> <a href="images/meitantei-conan-majutsushi-no-chousenjou/opening/f002222.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/opening/f002222.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 20 pictures: [screenshot gallery](Meitantei-Conan-Majutsushi-no-Chousenjou-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `92fbf7fb`, SHA-256 `9b33f0b32048eb534f439f2109043e409bbfc1a17906ecbbd0dcc24bc07afaa8`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#hidden-save-erase-screen-データ消去モード"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/screen-68fc6a2e2f.png" width="224" alt="Hidden save erase screen (データ消去モード)"><br><sub>Hidden save erase screen (データ消去モード)</sub></a></td></tr>
+</table>
+
+### Hidden save erase screen (データ消去モード)
+
+**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+
+A hidden maintenance screen, <データ消去モード>, that erases the game's save data after a はい/いいえ confirmation. It works on the unmodified game with a button combination at power-on; an optional patch shows the screen at every power-on without the combination.
+
+**How to get there**:
+
+1. Hold A+B while switching on
+2. The <データ消去モード> screen asks 消去しますか? with はい and いいえ (the cursor starts on いいえ); release the buttons
+3. Press X4 to pick はい (X2 goes back to いいえ), then press A
+
+**What you should see:** With はい the save data is erased and the screen shows -消去しました- (erased); it waits there for a button press.
+
+**How to leave:** Press A on -消去しました-: the normal game continues (opening story, then the title).
+
+<table>
+<tr><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/screen-68fc6a2e2f.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/screen-68fc6a2e2f.png" width="224" alt="The hidden data erase mode (データ消去モード): はい erases the cartridge's save data."></a><br><sub>The hidden data erase mode (データ消去モード): はい erases the cartridge's save data.</sub></td><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-cleared.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-cleared.png" width="224" alt="After はい: 消去しました (erased)."></a><br><sub>After はい: 消去しました (erased).</sub></td><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-prompt.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-prompt.png" width="224" alt="Holding A+B at power-on opens &lt;データ消去モード&gt;: erase the data? はい / いいえ (cursor on いいえ)"></a><br><sub>Holding A+B at power-on opens &lt;データ消去モード&gt;: erase the data? はい / いいえ (cursor on いいえ)</sub></td></tr>
+<tr><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png" width="224" alt="X4 moves the cursor to はい"></a><br><sub>X4 moves the cursor to はい</sub></td><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png" width="224" alt="A continues into the normal game (opening story, then the title)"></a><br><sub>A continues into the normal game (opening story, then the title)</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y2, Y4, A, B, START individually; X1, X2, Y1, Y3 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (4)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x08079d |
+| sdk_sound_update_channel_mask | 0x080771 |
+| sdk_sound_init | 0x080022 |
+| sdk_sound_stop_voice | 0x080ab6 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.retrocollect.com/search?rows=200&page=25&sort=publisher).

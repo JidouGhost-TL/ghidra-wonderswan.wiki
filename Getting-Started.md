@@ -1,0 +1,171 @@
+# Getting started
+
+This page walks through importing a cartridge, what the loader sets up for you, and what to expect
+from the first analysis run.
+
+## Some terms first
+
+- **Cartridge image / ROM**: the dumped contents of a game cartridge, usually a `.ws` (mono) or
+  `.wsc` (colour) file.
+- **Footer**: the last 16 bytes of every WonderSwan ROM. They hold a far jump to the start of the
+  program (the *reset vector*), the publisher, colour flag, ROM and save sizes, mapper and a checksum.
+- **Segment:offset**: the V30MZ, like the 8086, forms a 20-bit address from a 16-bit *segment* and a
+  16-bit *offset*: `linear = segment × 16 + offset`. Ghidra shows addresses as `F000:FFF0`.
+- **Bank / mapper**: the CPU can only see 1 MiB at once, but cartridges can be larger. The cartridge
+  *mapper* chip lets the program choose which 64 KiB *bank* of the ROM appears in a window of the
+  address space by writing to bank ports.
+- **Overlay**: a Ghidra memory block that sits "on top of" an address range, so the same addresses
+  can hold different bytes in different blocks. The extension uses overlays for ROM banks.
+
+## Importing a cartridge
+
+### In the Ghidra GUI
+
+1. **File → Import File** and pick the cartridge image.
+2. Ghidra selects the **WonderSwan Cartridge** format and the language **V30MZ:LE:16:default**.
+3. Optional: under **Options...** you can turn off *Map all ROM banks as data overlays* (see below).
+4. Click **OK**, open the program, and say **Yes** to auto-analysis.
+
+The loader recognises a cartridge by its footer (it must start with the far-jump byte `EA` and the
+file must be at least 64 KiB). The V30MZ language is the preferred choice when the footer checksum
+is correct; a homebrew image with a wrong checksum still loads, you just pick the language yourself.
+
+The loader also offers `x86:LE:16:Real Mode`. That exists only for comparison: it gets no
+WonderSwan-specific set-up and the analyzers do not run on it. Use V30MZ.
+
+### Headless
+
+Choose a cartridge image and an existing project directory. Replace angle-bracket placeholders before running the command. In this example, `GHIDRA_INSTALL_DIR` is the Ghidra installation selected during [Installation](Installation).
+
+```bash
+read -r -p "Cartridge image to import: " ROM_IMAGE
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" <project-dir> <project-name> \
+    -import "$ROM_IMAGE"
+```
+
+The loader and language are picked automatically. To be explicit, add
+`-loader WonderSwanLoader -processor "V30MZ:LE:16:default"`.
+
+## What the loader sets up
+
+### Memory map
+
+| Address | Block | What it is |
+|---|---|---|
+| `0000:0000` | `RAM` | Internal RAM: 64 KiB on a colour console, 16 KiB on a mono one. Zero-filled, labelled `IVT` (interrupt vector table), `TILES_2BPP`, `TILES_4BPP`, `PALETTES`. |
+| `1000:0000` | `SRAM` | The cartridge save-RAM window (which part is visible depends on bank port `C1`). No bytes at import time. |
+| `2000:0000` | `ROM0_WINDOW` | A switchable ROM bank window (port `C2`). No bytes at import time; see below. |
+| `3000:0000` | `ROM1_WINDOW` | A second switchable ROM bank window (port `C3`). |
+| `4000:0000` to `F000:FFFF` | `LIN_4000` ... `LIN_F000` | Twelve 64 KiB blocks: the top of the ROM, as the console maps it at power-on. Small ROMs repeat (mirror) here, as on hardware. |
+| `io:0000` to `io:00FF` | `IO` | The I/O ports, each labelled (`KEYPAD`, `BANK_ROM0`, `INT_STATUS`, ...) and typed as a byte or word. |
+
+The SRAM, ROM window and IO blocks are marked *volatile*, so the decompiler never assumes a value
+read from them stays the same.
+
+Images whose size is not a power of two are treated like the hardware does: padded at the start,
+so the footer stays at the very top of the address space.
+
+### ROM banks and overlays
+
+With *Map all ROM banks as data overlays* on (the default), every 64 KiB ROM bank that is not
+already visible in the `LIN_` blocks gets its own read-only overlay block named `ROM_xx`, where
+`xx` is the bank number in hex (bank `0x3A` becomes `ROM_3A`). You can **Go To** any ROM offset,
+add labels there and create references to it.
+
+These `ROM_xx` blocks are **data views**: they are not executable, so Ghidra's code-finding
+analyzers leave them alone and do not invent code in graphics or text.
+
+Code that the game actually runs from the bank windows gets separate **executable** overlays, named
+`ROM0_BANK_xxxx` (at `2000:0000`) and `ROM1_BANK_xxxx` (at `3000:0000`). Those are created by the
+[execution-evidence analyzer](Analyzers) for each bank it saw code running in, not by the loader.
+
+Turn the option off for a smaller import that shows only the `LIN_` blocks.
+
+### Entry point and registers
+
+- The reset vector from the footer becomes an **entry point** with a one-instruction function named
+  `reset`, so Ghidra's analysis disassembles from there.
+- The footer itself is typed as a `WSCartridgeFooter` structure at `F000:FFF0`, labelled
+  `cartridge_footer`.
+- The **`csval`** context register (the code segment the disassembler assumes; see
+  [Processor](Processor#the-code-segment-csval)) is set to the reset vector's segment.
+- `DS` and `SS` are assumed to be `0` over the ROM blocks, which is what most games use. The
+  analyzers replace this default where execution shows something else.
+
+### Cartridge facts
+
+The loader records what it found under **Edit → Program Options → WonderSwan**: `Color`, `Color
+source`, `Footer color flag`, `Publisher`, `Game ID`, `Version`, `ROM size code`, `Save code`,
+`Flags`, `Mapper code`, `Mapper` (2001 or 2003 family), `RTC`, `Flash`, `Checksum OK`, `Reset` and
+`Map data overlays`. Anything unknown or contradictory (an unknown mapper, an odd size code, a bad
+checksum) is reported in the import log rather than silently replaced by a default.
+
+**Color** decides which console the emulator and analyzers model. It is on when the footer's colour
+flag is set **or** the file name ends in `.wsc` (some colour games leave the footer flag at 0).
+
+Special cartridges:
+
+- **2003-family mapper** cartridges get the real-time clock and extended bank ports.
+- **WonderWitch** images (2003 family with the WonderWitch markers) load as flash cartridges.
+- A file ending in **`.pc2`** is treated as a Pocket Challenge V2 image.
+
+### An analysis default the loader changes
+
+The loader turns off Ghidra's **Non-Returning Functions - Discovered** analyzer for WonderSwan
+programs. On this code it tends to mark routines as "never returns" even though execution shows
+them returning, and then removes the real code that follows the call. You can turn it back on in
+Analysis Options if you want it.
+
+## The first analysis run
+
+With default settings, auto-analysis does the following on top of Ghidra's normal analyzers:
+
+1. **WonderSwan Execution Evidence** runs the cartridge in the built-in emulator for **1500
+   frames** with a scripted input (Start and A pressed periodically from frame 100, enough to get
+   past most title screens). It records every instruction that ran, the segment registers it ran
+   with, indirect jump and call targets, and interrupt entries. It then starts disassembly at all
+   of those addresses.
+2. Ghidra's own analyzers run as usual.
+3. **WonderSwan Execution Evidence (repair)** checks Ghidra's results against the same evidence,
+   recovers jump tables and code-pointer targets, and sets calling conventions.
+
+See [Analyzers](Analyzers) for the details and the options.
+
+### What to expect
+
+- **Time**: analysis time depends on the cartridge, the frame count and your computer. The bar at the
+  bottom right of the CodeBrowser shows `WonderSwan: emulating 1500 frames` while it runs.
+- **Coverage**: code the game runs in its boot, title and first menus is found reliably. Code that
+  runs later in the game (a specific level, a menu you never opened) is found only where
+  static analysis can reach it. You can add more evidence with a longer run or a reference trace;
+  see [Traces and coverage](Traces-and-coverage).
+- **Bookmarks**: the analyzers leave bookmarks in the **WSEvidence** category for things worth
+  knowing: code that ran in RAM (which cannot be disassembled at import time), cleared bad decodes,
+  phantom functions removed, and any rule that failed.
+- **Decompiler output**: port accesses appear by name (for example `KEYPAD`), and functions get the
+  `__wsasm` register convention (or `__lsic86` for code from the LSI C-86 compiler), so arguments
+  and return values in registers are shown as such.
+
+If the emulator stops with an error part-way, the evidence collected before the error is still used
+and an error bookmark at the program's first address explains what happened.
+
+### Recommended follow-up (headless)
+
+Run the two clean-up steps in a **separate** headless process after the analysis has been saved,
+because changes they make inside the analysis process are not kept. See
+[Scripts](Scripts#post-analysis-scripts):
+
+```sh
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" <project-dir> <project-name> \
+    -process "$PROGRAM_NAME" -noanalysis \
+    -postScript WSMergeRoutines.java evidence.jsonl \
+    -postScript WSJumpTableFinish.java evidence.jsonl
+```
+
+Set `PROGRAM_NAME` to the name shown in your Ghidra project. `evidence.jsonl` is the file you set as the analyzer's *Evidence report file*. Write that report during analysis: the switch-finishing script needs it. Without it, the merge script lacks the interrupt-handler safeguard and the switch-finishing script has no evidence to use.
+
+## Next steps
+
+- Learn the analyzer options: [Analyzers](Analyzers)
+- Run the emulator yourself, or step through code in the Debugger: [Emulator](Emulator)
+- View graphics: [Emulator → The asset viewer](Emulator#the-asset-viewer)

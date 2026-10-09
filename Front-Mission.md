@@ -1,0 +1,172 @@
+# Front Mission
+
+**Japanese title:** FRONT MISSION（ふろんと みっしょん）
+
+<a href="images/front-mission/title-menus/f000424.png"><img src="images/front-mission/title-menus/f000424.png" width="224" alt="Front Mission screenshot"></a>
+
+**Front Mission** (Japanese: FRONT MISSION) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Tom Create and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`).
+
+**What's documented here:** developer debug menu (scene select) that you can open with a patch from this page; debug quick-start code (Y4+X1+A) that work on the unmodified game; how its code entry works; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/front-mission/opening/f000032.png"><img src="images/front-mission/opening/f000032.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f000954.png"><img src="images/front-mission/opening/f000954.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f001906.png"><img src="images/front-mission/opening/f001906.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002404.png"><img src="images/front-mission/opening/f002404.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002606.png"><img src="images/front-mission/opening/f002606.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f003146.png"><img src="images/front-mission/opening/f003146.png" width="224" alt="Front Mission screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Front-Mission-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `2f9e2560`, SHA-256 `d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu-scene-select"><img src="images/front-mission/debug/fm-debug-menu.png" width="224" alt="Developer debug menu (scene select)"><br><sub>Developer debug menu (scene select)</sub></a></td><td><a href="#debug-quick-start-code-y4x1a"><img src="images/front-mission/debug/fm-arena-town.png" width="224" alt="Debug quick-start code (Y4+X1+A)"><br><sub>Debug quick-start code (Y4+X1+A)</sub></a></td></tr>
+</table>
+
+### Developer debug menu (scene select)
+
+**Needs a patch:** [download fm-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/front-mission/fm-debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+A developer menu titled "FM DEBUG MENU", stamped 02/06/05 14:27:18, with SCENE, BGM and SE rows. SCENE jumps straight to any numbered part of the game: for example 2 is a font test page, 41 is the bar talk screen, 111 is the game menu (NEW GAME / LOAD GAME). Many numbers open screens without the story data they expect, so some look garbled or stay black. The cursor cannot be moved off SCENE, so the BGM and SE rows look unused.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: FM DEBUG MENU appears at once
+2. On the SCENE row press X2 / X4 to change the number by 1, or Y2 / Y4 to change it by 10 (for the game menu: Y2 eleven times and X2 once, SCENE 00111)
+3. Press A to jump to that scene
+4. From the game menu (scene 111), the quick-start code below (hold Y4+X1, press A) starts the ready-made game in Arena Town
+
+**What you should see:** The chosen scene opens. Scene 2 shows the font character set (garbled); scene 41 shows the bar with a Talk/Exit menu (graphics partly garbled); scene 111 opens the GAME MENU.
+
+**How to leave:** Switch the console off and on again: it returns to the debug menu.
+
+<table>
+<tr><td valign="top"><a href="images/front-mission/debug/fm-debug-menu.png"><img src="images/front-mission/debug/fm-debug-menu.png" width="224" alt="FM DEBUG MENU at power-on: SCENE number, BGM and SE, with the build date."></a><br><sub>FM DEBUG MENU at power-on: SCENE number, BGM and SE, with the build date.</sub></td><td valign="top"><a href="images/front-mission/debug/scene2-font-test.png"><img src="images/front-mission/debug/scene2-font-test.png" width="224" alt="Scene 2: a font test page with every character of the game's font."></a><br><sub>Scene 2: a font test page with every character of the game's font.</sub></td><td valign="top"><a href="images/front-mission/debug/scene41-bar-talk.png"><img src="images/front-mission/debug/scene41-bar-talk.png" width="224" alt="Scene 41: the bar in town with its Talk / Exit menu."></a><br><sub>Scene 41: the bar in town with its Talk / Exit menu.</sub></td></tr>
+<tr><td valign="top"><a href="images/front-mission/debug/fm-scene-111.png"><img src="images/front-mission/debug/fm-scene-111.png" width="224" alt="FM DEBUG MENU with the scene number changed to 111."></a><br><sub>FM DEBUG MENU with the scene number changed to 111.</sub></td><td valign="top"><a href="images/front-mission/title-menus/f000554.png"><img src="images/front-mission/title-menus/f000554.png" width="224" alt="A on SCENE 00111 opens the GAME MENU (NEW GAME / LOAD GAME)"></a><br><sub>A on SCENE 00111 opens the GAME MENU (NEW GAME / LOAD GAME)</sub></td></tr>
+</table>
+
+### Debug quick-start code (Y4+X1+A)
+
+**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+
+A developer button code left in the unmodified game. Pressed on the game menu, it starts a ready-made new game straight in Arena Town, skipping the introduction and name entry; the party, three items and the unit records are filled in for you. A patch also exists that drops the Y4 part, so X1+A is enough.
+
+**How to get there**:
+
+1. Switch on the console
+2. While the SQUARESOFT logo and opening are still playing, tap A and START a few times: the GAME MENU (NEW GAME / LOAD GAME) appears
+3. Hold Y4+X1 together (the cursor jumps to LOAD GAME) and press A
+
+**What you should see:** A new game starts in Arena Town (the ARENATOWN menu with Colosseum and Exit), skipping the introduction and name entry. Choosing Colosseum leads on to the arena menu.
+
+**How to leave:** This is a normal game from here on; save or switch off as usual.
+
+<table>
+<tr><td valign="top"><a href="images/front-mission/debug/fm-arena-town.png"><img src="images/front-mission/debug/fm-arena-town.png" width="224" alt="The debug quick-start code puts you straight into the arena town (Colosseum / Exit)."></a><br><sub>The debug quick-start code puts you straight into the arena town (Colosseum / Exit).</sub></td><td valign="top"><a href="images/front-mission/debug/screen-5bfab95b41.png"><img src="images/front-mission/debug/screen-5bfab95b41.png" width="224" alt="The Colosseum game menu (Auto, Manual, InPut, Delete, View) reached from the quick start."></a><br><sub>The Colosseum game menu (Auto, Manual, InPut, Delete, View) reached from the quick start.</sub></td><td valign="top"><a href="images/front-mission/debug/fm-game-menu-combo.png"><img src="images/front-mission/debug/fm-game-menu-combo.png" width="224" alt="The GAME MENU while Y4+X1 are held (the cursor jumps to LOAD GAME); A now starts the ready-made game"></a><br><sub>The GAME MENU while Y4+X1 are held (the cursor jumps to LOAD GAME); A now starts the ready-made game</sub></td></tr>
+</table>
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### Versus-play password (Colosseum)
+
+No fixed codes are listed for this screen; we reached it in an emulator.
+
+**Where to enter:**
+
+1. Start a new game and play the opening and the first mission (A advances the text and confirms unit actions), through the story to the shop in Barinden
+2. Leave the shop: EDIT, Exit, SURE? YES, then SHOP, Exit
+3. On the town menu BARINDEN press X3 three times (Colosseum) and A
+4. In the COLOSSEUM menu press X3 (VS Play) and A
+5. In the GAME MENU press X3 twice (InPut, 機体データの登録 "register machine data") and A: the INPUT PASS WORD screen opens
+
+**Keyboard:** A 64-key grid: two rows of katakana and symbols, then letters and digits, plus End. X1-X4 move, A types the key, End finishes; Y1 inserts, Y3 jumps, Y2 / Y4 move the input position (shown on screen). The screen shows PW:.
+
+**Confirming:** Choose End. The password to give another player is shown on the town Status screen (PASSWORD, three lines); what the game does with a typed password was not tested.
+
+<table>
+<tr><td valign="top"><a href="images/front-mission/passwords/fm-pw-town.png"><img src="images/front-mission/passwords/fm-pw-town.png" width="224" alt="The town menu in Barinden, reached after the first mission and the shop"></a><br><sub>The town menu in Barinden, reached after the first mission and the shop</sub></td><td valign="top"><a href="images/front-mission/passwords/fm-pw-colosseum.png"><img src="images/front-mission/passwords/fm-pw-colosseum.png" width="224" alt="The COLOSSEUM menu with the cursor on VS Play (対戦プレー)"></a><br><sub>The COLOSSEUM menu with the cursor on VS Play (対戦プレー)</sub></td><td valign="top"><a href="images/front-mission/passwords/fm-pw-gamemenu.png"><img src="images/front-mission/passwords/fm-pw-gamemenu.png" width="224" alt="The VS Play GAME MENU: InPut (機体データの登録) opens the password screen"></a><br><sub>The VS Play GAME MENU: InPut (機体データの登録) opens the password screen</sub></td></tr>
+<tr><td valign="top"><a href="images/front-mission/passwords/fm-pw-entry.png"><img src="images/front-mission/passwords/fm-pw-entry.png" width="224" alt="The INPUT PASS WORD screen (PW:) with its keyboard"></a><br><sub>The INPUT PASS WORD screen (PW:) with its keyboard</sub></td><td valign="top"><a href="images/front-mission/passwords/fm-pw-status.png"><img src="images/front-mission/passwords/fm-pw-status.png" width="224" alt="The town Status screen shows your own PASSWORD (bottom, three lines)"></a><br><sub>The town Status screen shows your own PASSWORD (bottom, three lines)</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details><summary>Library routines found in this ROM (1)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_mono_fallback | 0x7411ed |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 432 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0251` (held, 2 bytes), `0253` (just pressed, 2 bytes), `0255` (other, 2 bytes), `0257` (held, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://en.wikipedia.org/wiki/Front_Mission_(video_game)) [3](https://vgmdb.net/release/455).
+
+<details><summary>Text found in the ROM (48 strings: staff credits 45, debug messages 2, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x187c1e | VER5B |
+| 0x74676b | FM DEBUG MENU |
+| 0x797bdb | DEBUG STATUS |
+| 0x7ce808 | Producer |
+| 0x7ce822 | TOSHIRO TSUCHIDA |
+| 0x7ce840 | SHINJI HASHIMOTO |
+| 0x7ce867 | Character Design |
+| 0x7ce885 | YOSHITAKA AMANO |
+| 0x7ce8af | Programmer |
+| 0x7ce8cb | MAMORU OYAMADA |
+| 0x7ce8f1 | Graphic Designer |
+| 0x7ce910 | TETSUYA NOMURA |
+| 0x7ce92e | YU-SUKE NAORA |
+| 0x7ce959 | Music |
+| 0x7ce973 | YOKO SHIMOMURA |
+| 0x7ce990 | NORIKO MATSUEDA |
+| 0x7ce9af | Sound Programmer |
+| 0x7ce9cf | MINORU AKAO |
+| 0x7ce9ee | Sound Effect |
+| 0x7cea0a | TERUAKI SUGAWARA |
+| 0x7cea35 | Director |
+| 0x7cea50 | HIDEO IWASAKI |
+| 0x7cea73 | WonderSwanColor Staff |
+| 0x7cea9c | Executive Producer |
+| 0x7ceabd | YOICHI WADA |
+| 0x7ceb01 | YUSUKE HIRATA |
+| 0x7ceb44 | KAZUHIKO YOSHIOKA |
+| 0x7ceb6d | Music Compose |
+| 0x7ceb89 | KAZUHIKO SAWAGUCHI |
+| 0x7ceec5 | YUKO FUJII |
+| 0x7ceee2 | MINAKO IKEDA |
+| 0x7ceefe | KENJI TAKAHASHI |
+| 0x7cef1d | DAIJIROU YUKI |
+| 0x7cef3a | SHINJI HIROKAWA |
+| 0x7cef79 | REIKO KONDO |
+| 0x7cef96 | HIROKO HAMADA |
+| 0x7cefae | WonderSwanColor Translation |
+| 0x7cefd0 | TOM CREATE CO., LTD. |
+| 0x7ceff2 | HITOSHI MUTO |
+| 0x7cf010 | MASARU IKEDA |
+| 0x7cf02e | HIROKI CHIBA |
+| 0x7cf04b | MIKIHARU SATO |
+| 0x7cf069 | YOSHIHITO UEDA |
+| 0x7cf088 | MOTOI SAITO |
+| 0x7cf0a6 | KOICHI SATO |
+| 0x7cf0c2 | TOSHIHIRO TANAKA |
+| 0x7cf0e0 | NORIHIKO SASAKI |
+| 0x7cf17a | STUDIO CLIPS |
+
+</details>

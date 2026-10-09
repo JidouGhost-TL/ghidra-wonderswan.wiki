@@ -1,0 +1,18 @@
+# O-chan no Oekaki Logic: screenshots
+
+Part of [O-chan no Oekaki Logic](O-chan-no-Oekaki-Logic); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (2)
+
+<table>
+<tr><td><a href="images/o-chan-no-oekaki-logic/opening/f000122.png"><img src="images/o-chan-no-oekaki-logic/opening/f000122.png" width="224" alt="Frame 122 after power-on, no buttons pressed"></a><br><sub>Frame 122 after power-on, no buttons pressed</sub></td><td><a href="images/o-chan-no-oekaki-logic/opening/f000434.png"><img src="images/o-chan-no-oekaki-logic/opening/f000434.png" width="224" alt="Frame 434 after power-on, no buttons pressed"></a><br><sub>Frame 434 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (9)
+
+<table>
+<tr><td><a href="images/o-chan-no-oekaki-logic/opening/f000122.png"><img src="images/o-chan-no-oekaki-logic/opening/f000122.png" width="224" alt="Frame 122 after power-on, no buttons pressed yet"></a><br><sub>Frame 122 after power-on, no buttons pressed yet</sub></td><td><a href="images/o-chan-no-oekaki-logic/title-menus/f000302.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000302.png" width="224" alt="Frame 302 after pressing START"></a><br><sub>Frame 302 after pressing START</sub></td><td><a href="images/o-chan-no-oekaki-logic/opening/f000434.png"><img src="images/o-chan-no-oekaki-logic/opening/f000434.png" width="224" alt="Frame 370 after pressing START"></a><br><sub>Frame 370 after pressing START</sub></td></tr>
+<tr><td><a href="images/o-chan-no-oekaki-logic/title-menus/f000618.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000618.png" width="224" alt="Frame 618 after pressing START, A, START"></a><br><sub>Frame 618 after pressing START, A, START</sub></td><td><a href="images/o-chan-no-oekaki-logic/title-menus/f000982.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f000982.png" width="224" alt="Frame 982 after pressing START, A, START, A"></a><br><sub>Frame 982 after pressing START, A, START, A</sub></td><td><a href="images/o-chan-no-oekaki-logic/title-menus/f001540.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f001540.png" width="224" alt="Frame 1,540 after pressing START, A, START, A, START"></a><br><sub>Frame 1,540 after pressing START, A, START, A, START</sub></td></tr>
+<tr><td><a href="images/o-chan-no-oekaki-logic/title-menus/f002086.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f002086.png" width="224" alt="Frame 2,086 after pressing START, A, START, A, START, A, START"></a><br><sub>Frame 2,086 after pressing START, A, START, A, START, A, START</sub></td><td><a href="images/o-chan-no-oekaki-logic/title-menus/f005178.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f005178.png" width="224" alt="Frame 5,178 after pressing START, A, START, A, START, A, START, A, START, B, B, X3, A, START, A"></a><br><sub>Frame 5,178 after pressing START, A, START, A, START, A, START, A, START, B, B, X3, A, START, A</sub></td><td><a href="images/o-chan-no-oekaki-logic/title-menus/f006182.png"><img src="images/o-chan-no-oekaki-logic/title-menus/f006182.png" width="224" alt="Frame 6,182 after pressing START, A, START, A, START, A, START, A, START, B, B, X3, A, START, A, START, A, START, B"></a><br><sub>Frame 6,182 after pressing START, A, START, A, START, A, START, A, START, B, B, X3, A, START, A, START, A, START, B</sub></td></tr>
+</table>
+

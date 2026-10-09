@@ -1,0 +1,111 @@
+# Digital Monster Card Game Ver. WonderSwan Color
+
+**Japanese title:** デジタルモンスター カードゲーム Ver. WonderSwanColor（でじたるもんすたー かーどげーむ ばーじょん わんだーすわんからー） *(from one source; not confirmed by a second)*
+
+<a href="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a>
+
+**Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
+
+**What's documented here:** developer debug menu (DEJIMON DEBUG MENU), memory dump screen (DUMP TEST) that you can open with a patch from this page; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/digital-monster-card-game-ver-wonderswan-color/opening/f000072.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/opening/f000072.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a> <a href="images/digital-monster-card-game-ver-wonderswan-color/opening/f000244.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/opening/f000244.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a> <a href="images/digital-monster-card-game-ver-wonderswan-color/opening/f000334.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/opening/f000334.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a> <a href="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a> <a href="images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a> <a href="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000834.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000834.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Digital-Monster-Card-Game-Ver-WonderSwan-Color-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `1e760c41`, SHA-256 `ce26d60a3fd3b7737c75e4f538543df2150de0336b81441f9f8855cdc8a284d6`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-debug-menu-dejimon-debug-menu"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="Developer debug menu (DEJIMON DEBUG MENU)"><br><sub>Developer debug menu (DEJIMON DEBUG MENU)</sub></a></td><td><a href="#memory-dump-screen-dump-test"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png" width="144" alt="Memory dump screen (DUMP TEST)"><br><sub>Memory dump screen (DUMP TEST)</sub></a></td></tr>
+</table>
+
+### Developer debug menu (DEJIMON DEBUG MENU)
+
+**Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+A developer menu shown on the vertical screen, with a build date stamp. SCENE jumps to any of the game's screens by number (for example 129 = the intro and title, 119 = the deck-name entry screen, 4 = a font test, 5 = DUMP TEST); BGM and SE pick music and sound effects; SE_CT and BGM_CT are counters. X1 and X3 move the cursor between rows, X2 and X4 raise and lower the value by 1, Y2 and Y4 by 10, and A on SCENE opens that scene.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and hold it vertically: DEJIMON DEBUG MENU appears at once, with the cursor on SCENE (set to 00129)
+2. Press X1 or X3 to move between rows; X2 / X4 change the value by 1, Y2 / Y4 by 10
+3. With the cursor on SCENE, press A to open that scene number
+
+**What you should see:** The DEJIMON DEBUG MENU list (SCENE, BGM, SE, SE_CT, BGM_CT); pressing A on SCENE opens the chosen screen, for example the title (129) or deck-name entry (119)
+
+**How to leave:** To start the normal game, leave SCENE at 00129 and press A: the opening and the normal title screen follow. A scene opened from the menu does not lead back to it; switch the console off to return
+
+<table>
+<tr><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date."></a><br><sub>DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date.</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu-bgm-changed.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu-bgm-changed.png" width="144" alt="The DEJIMON DEBUG MENU with the BGM number changed to 2."></a><br><sub>The DEJIMON DEBUG MENU with the BGM number changed to 2.</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/scene-set-119.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/scene-set-119.png" width="144" alt="SCENE set to 119 before pressing A."></a><br><sub>SCENE set to 119 before pressing A.</sub></td></tr>
+<tr><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/scene119-deck-name-entry.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/scene119-deck-name-entry.png" width="144" alt="Scene 119: the deck-name entry screen (デッキ名を入力してください)."></a><br><sub>Scene 119: the deck-name entry screen (デッキ名を入力してください).</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/opening/f000782.png" width="144" alt="Scene 129: the title screen."></a><br><sub>Scene 129: the title screen.</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/scene4-font-test.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/scene4-font-test.png" width="144" alt="Scene 4: a font test showing the game's character set."></a><br><sub>Scene 4: a font test showing the game's character set.</sub></td></tr>
+</table>
+
+### Memory dump screen (DUMP TEST)
+
+**Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in an emulator.
+
+A developer screen titled "DUMP TEST" that shows a grid of memory values in hexadecimal. It is opened from the debug menu as scene 5.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console and hold it vertically: DEJIMON DEBUG MENU appears, with the cursor on SCENE (00129)
+2. Press Y4 twelve times (SCENE 00009), then X4 four times (SCENE 00005)
+3. Press A
+
+**What you should see:** The "DUMP TEST" screen with rows of addresses and hexadecimal values
+
+**How to leave:** No way back found: A, B and START do nothing. Switch the console off.
+
+<table>
+<tr><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date."></a><br><sub>DEJIMON DEBUG MENU (shown sideways): SCENE, BGM, SE, SE_CT and BGM_CT with the build date.</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/scene5-dump-test.png" width="144" alt="Scene 5: DUMP TEST, a page of memory values."></a><br><sub>Scene 5: DUMP TEST, a page of memory values.</sub></td><td valign="top"><a href="images/digital-monster-card-game-ver-wonderswan-color/debug/dmc-scene-5.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dmc-scene-5.png" width="144" alt="SCENE set to 00005 in the debug menu, just before pressing A to open DUMP TEST"></a><br><sub>SCENE set to 00005 in the debug menu, just before pressing A to open DUMP TEST</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, X4, Y1, Y2, Y3, Y4, A, B individually; X2, START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details><summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x3f079a |
+| sdk_sound_update_channel_mask | 0x3f076e |
+| sdk_sound_start_banked_voice | 0x3f0a30 |
+| sdk_sound_init | 0x3f0022 |
+| sdk_sound_stop_voice | 0x3f0aad |
+| ws_eeprom_read_word_internal | 0x3502ea |
+| sdk_display_mono_fallback | 0x3e43b7 |
+| ws_eeprom_write_word_internal | 0x350317 |
+| ws_eeprom_read_word | 0x3503b5 |
+| ws_eeprom_write_word | 0x35045b |
+| ws_eeprom_write_unlock | 0x350359 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 502 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0451` (held, 2 bytes), `0453` (held, 1 byte), `0454` (held, 1 byte), `0455` (held, 1 byte), `0456` (held, 1 byte), `0457` (held, 1 byte), `0458` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
+
+<details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x3ee142 | DEJIMON DEBUG MENU |
+
+</details>

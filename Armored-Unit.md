@@ -1,0 +1,192 @@
+# Armored Unit
+
+**Japanese title:** Armored Unit（あーまーど ゆにっと）
+
+<a href="images/armored-unit/title-menus/f000944.png"><img src="images/armored-unit/title-menus/f000944.png" width="224" alt="Armored Unit screenshot"></a>
+
+**Armored Unit** (Japanese: Armored Unit) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`).
+
+**What's documented here:** developer menu tree (SampleMasterMode), message test (IP_MES test program), memory test program, hardware check screen (Swan OS system check) that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/armored-unit/opening/f000046.png"><img src="images/armored-unit/opening/f000046.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000256.png"><img src="images/armored-unit/title-menus/f000256.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000436.png"><img src="images/armored-unit/title-menus/f000436.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000944.png"><img src="images/armored-unit/title-menus/f000944.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001138.png"><img src="images/armored-unit/title-menus/f001138.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001212.png"><img src="images/armored-unit/title-menus/f001212.png" width="224" alt="Armored Unit screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Armored-Unit-Screenshots).
+
+## Hidden features and debug menus
+
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `04366d92`, SHA-256 `1f0c1b3785423297885dd3909232a49ac64784773ae09b9d91a56bf242bef86f`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#developer-menu-tree-samplemastermode"><img src="images/armored-unit/debug/os-system-check.png" width="224" alt="Developer menu tree (SampleMasterMode)"><br><sub>Developer menu tree (SampleMasterMode)</sub></a></td><td><a href="#message-test-ip_mes-test-program"><img src="images/armored-unit/debug/samplemaster-dev-menu-tree.png" width="224" alt="Message test (IP_MES test program)"><br><sub>Message test (IP_MES test program)</sub></a></td><td><a href="#memory-test-program"><img src="images/armored-unit/debug/sm-memory-test-program.png" width="224" alt="Memory test program"><br><sub>Memory test program</sub></a></td><td><a href="#hardware-check-screen-swan-os-system-check"><img src="images/armored-unit/debug/no-hold-normal-boot.png" width="224" alt="Hardware check screen (Swan OS system check)"><br><sub>Hardware check screen (Swan OS system check)</sub></a></td></tr>
+</table>
+
+### Developer menu tree (SampleMasterMode)
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+
+A text list of developer shortcuts headed "Alpha->SampleMasterMode": jumps to game parts (Debug->Logo, Title, Menu, Mgame, Tuneup, UnitSelect, StageSelect, Story, Ending), OS return entries (OS->Return.Main, OS->Return.BOM) and system tools (Sys->ipmes, debug, console, memory). The list scrolls; X1 / X3 move the cursor and A runs a row. The console entry opens a "SW8000EX Console Ver 1.00b" login prompt; Debug->Title jumps to the normal title screen; StageSelect only gives a white screen.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console
+2. On the check screen press START
+3. Press X3 to move down the list and A to open an entry (for example 15 times down for the console)
+
+**What you should see:** The SampleMasterMode list; the console entry shows the SW8000EX console login screen.
+
+**How to leave:** Press A on the top row (Alpha->SampleMasterMode): the normal start-up follows (Sammy logo, then the title).
+
+<table>
+<tr><td valign="top"><a href="images/armored-unit/debug/os-system-check.png"><img src="images/armored-unit/debug/os-system-check.png" width="224" alt="The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on."></a><br><sub>The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/armored-unit/debug/samplemaster-dev-menu-tree.png"><img src="images/armored-unit/debug/samplemaster-dev-menu-tree.png" width="224" alt="The developer menu tree: Alpha-&gt;SampleMasterMode, Debug-&gt;Logo() ... Ending(), OS-&gt; and Sys-&gt; entries."></a><br><sub>The developer menu tree: Alpha-&gt;SampleMasterMode, Debug-&gt;Logo() ... Ending(), OS-&gt; and Sys-&gt; entries.</sub></td><td valign="top"><a href="images/armored-unit/debug/sm-sw8000ex-console-login.png"><img src="images/armored-unit/debug/sm-sw8000ex-console-login.png" width="224" alt="Sys-&gt;console(): the SW8000EX Console login screen."></a><br><sub>Sys-&gt;console(): the SW8000EX Console login screen.</sub></td></tr>
+<tr><td valign="top"><a href="images/armored-unit/title-menus/f000256.png"><img src="images/armored-unit/title-menus/f000256.png" width="224" alt="A on the top row (Alpha-&gt;SampleMasterMode) leaves for the normal game: Sammy logo, then the title."></a><br><sub>A on the top row (Alpha-&gt;SampleMasterMode) leaves for the normal game: Sammy logo, then the title.</sub></td></tr>
+</table>
+
+### Message test (IP_MES test program)
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+
+A developer test program titled "IP_MES test program level1.00", opened from the developer menu tree. It shows an EntryList and an "Initialize" option (RIGHT+LEFT+A); what it tests in detail is not recorded.
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console
+2. On the check screen press START
+3. Press X3 13 times to reach Sys->ipmes()
+4. Press A
+
+**What you should see:** The "IP_MES test program level1.00" screen.
+
+**How to leave:** Press B to return to the SampleMasterMode list.
+
+<table>
+<tr><td valign="top"><a href="images/armored-unit/debug/os-system-check.png"><img src="images/armored-unit/debug/os-system-check.png" width="224" alt="The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on."></a><br><sub>The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/armored-unit/debug/samplemaster-dev-menu-tree.png"><img src="images/armored-unit/debug/samplemaster-dev-menu-tree.png" width="224" alt="The developer menu tree: Alpha-&gt;SampleMasterMode, Debug-&gt;Logo() ... Ending(), OS-&gt; and Sys-&gt; entries."></a><br><sub>The developer menu tree: Alpha-&gt;SampleMasterMode, Debug-&gt;Logo() ... Ending(), OS-&gt; and Sys-&gt; entries.</sub></td><td valign="top"><a href="images/armored-unit/debug/sm-ipmes-test-program.png"><img src="images/armored-unit/debug/sm-ipmes-test-program.png" width="224" alt="Sys-&gt;ipmes(): the IP_MES message test program."></a><br><sub>Sys-&gt;ipmes(): the IP_MES message test program.</sub></td></tr>
+</table>
+
+### Memory test program
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+
+A developer memory test titled "Memory test program level1.00" that shows the memory size (1024 bytes), the save RAM address (096Eh) and a list of memory blocks, with an "Initialize" option (RIGHT+LEFT+A).
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console
+2. On the check screen press START
+3. Press X3 16 times (the list scrolls) to reach Sys->memory()
+4. Press A
+
+**What you should see:** The "Memory test program level1.00" screen with memory-size and SRAM address lines.
+
+**How to leave:** Press B to return to the SampleMasterMode list.
+
+<table>
+<tr><td valign="top"><a href="images/armored-unit/debug/os-system-check.png"><img src="images/armored-unit/debug/os-system-check.png" width="224" alt="The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on."></a><br><sub>The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/armored-unit/debug/samplemaster-dev-menu-tree.png"><img src="images/armored-unit/debug/samplemaster-dev-menu-tree.png" width="224" alt="The developer menu tree: Alpha-&gt;SampleMasterMode, Debug-&gt;Logo() ... Ending(), OS-&gt; and Sys-&gt; entries."></a><br><sub>The developer menu tree: Alpha-&gt;SampleMasterMode, Debug-&gt;Logo() ... Ending(), OS-&gt; and Sys-&gt; entries.</sub></td><td valign="top"><a href="images/armored-unit/debug/sm-memory-test-program.png"><img src="images/armored-unit/debug/sm-memory-test-program.png" width="224" alt="The memory test program showing memory size, SRAM address and free memory."></a><br><sub>The memory test program showing memory size, SRAM address and free memory.</sub></td></tr>
+</table>
+
+### Hardware check screen (Swan OS system check)
+
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+
+A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Special Version" / "Swan OS level2.13". It has three live sections: "pad check!!" (button input), "system check!!" (counters) and "sound check!!".
+
+**How to get there** (with the patch applied):
+
+1. Hold START while switching on the console
+
+**What you should see:** The "Sammy Special Version" check screen with pad check, system check and sound check sections and running counters. Without holding START the game starts normally.
+
+**How to leave:** Press START to go on to the developer menu tree. To get to the normal game from there, press A on the top row (Alpha->SampleMasterMode): the game restarts with the Sammy logo and the title. OS->Return.Main in the menu tree comes back to this screen.
+
+<table>
+<tr><td valign="top"><a href="images/armored-unit/debug/os-system-check.png"><img src="images/armored-unit/debug/os-system-check.png" width="224" alt="The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on."></a><br><sub>The Swan OS system check screen (pad, system and sound checks) shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/armored-unit/debug/no-hold-normal-boot.png"><img src="images/armored-unit/debug/no-hold-normal-boot.png" width="224" alt="Without the button combination the game boots normally: the save-data message, then START returns to the game."></a><br><sub>Without the button combination the game boots normally: the save-data message, then START returns to the game.</sub></td></tr>
+</table>
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 231 fields are mapped; their meanings are not named yet.
+
+**Detailed map of the saved fields traced so far: [Armored Unit save map](Armored-Unit-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
+
+<details><summary>Library routines found in this ROM (2)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_display_set_scroll_shadow | 0x080f22 |
+| _LMUL | 0x09211e |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 265 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0952` (held, 1 byte), `0953` (held, 1 byte), `0954` (held, 1 byte), `0955` (held, 1 byte), `0956` (held, 1 byte), `0957` (held, 1 byte), `0958` (held, 1 byte), `0959` (held, 1 byte), `095a` (held, 1 byte), `095b` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
+- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wonderswan/576395-armored-unit/images?pid=576395&img=8) [4](https://gamefaqs.gamespot.com/wonderswan/576395-armored-unit).
+
+<details><summary>Text found in the ROM (44 strings: debug messages 22, library 4, other 1, leftovers from the developers' tools 15, version 2)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x9f1fc | max=%2d |
+| 0x9f212 | IP_MES test program |
+| 0x9f25e | %d:%d.%d.%d.%d:%d:%d |
+| 0x9f274 | - used:%d - free:%d - max:%d - |
+| 0x9f318 | VERSION 000105D |
+| 0x9f328 | FREE PLAY |
+| 0xa0750 | Memory test program |
+| 0xa0780 | memory-size:%dbytes |
+| 0xa07f9 | Sammy Special Version |
+| 0xa0870 | Copyright 1998 SUCCESS/ |
+| 0xa0890 | minisoft/switches95/ |
+| 0xa08b0 | FillSail/CHARA. |
+| 0xa0a92 | Alpha->SampleMasterMode |
+| 0xa0aaa | OS->Return.Main |
+| 0xa0aba | OS->Return.BOM |
+| 0xa0aca | Sys->ipmes() |
+| 0xa0ad8 | Sys->debug() |
+| 0xa0ae6 | Sys->console() |
+| 0xa0af6 | Sys->memory() |
+| 0xa0b0a | Debug->Logo() |
+| 0xa0b18 | Debug->Title() |
+| 0xa0b28 | Debug->Menu() |
+| 0xa0b36 | Debug->Mgame() |
+| 0xa0b46 | Debug->Tuneup() |
+| 0xa0b56 | Debug->UnitSelect() |
+| 0xa0b6a | Debug->StageSelect() |
+| 0xa0b80 | Debug->Story() |
+| 0xa0b90 | Debug->Ending() |
+| 0xa21a8 | SW8000EX Console Ver 1.00b |
+| 0xa21c4 | Copyright 1999 By minisoft/ |
+| 0xe4485 | Start Stop Length Name Class |
+| 0xe468a | 800AFH 80532H 00484H SWANMAIN_TEXT CODE |
+| 0xe4855 | 83853H 839BEH 0016CH DEBUG_TEXT CODE |
+| 0xe4888 | 839BFH 83CE9H 0032BH CONSOLE_TEXT CODE |
+| 0xe4b1f | 909D0H 90FC6H 005F7H SOUND_CODE CODE |
+| 0xe4beb | 91D27H 9211DH 003F7H SWAN_L_C_TEXT CODE |
+| 0xe5f33 | A2250H A2D3FH 00AF0H FILLSAIL FAR_DATA |
+| 0xe5f6a | A2D40H A377FH 00A40H SAMMYL FAR_DATA |
+| 0xe9b5a | Origin Group |
+| 0xe9bb6 | Address Publics by Value |
+| 0xe9bdb | 1000:0000 _8087_ |
+| 0xea268 | 800A:040D SWANmain_ |
+| 0xeb77f | 9211:000E _LMUL |
+| 0xec996 | Program entry point at 0000:0000 |
+
+</details>

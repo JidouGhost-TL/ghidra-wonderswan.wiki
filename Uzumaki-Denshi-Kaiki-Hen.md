@@ -1,0 +1,104 @@
+# Uzumaki: Denshi Kaiki Hen
+
+**Japanese title:** うずまき 〜電視怪奇篇〜（うずまき でんしかいきへん）
+
+<a href="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a>
+
+**Uzumaki: Denshi Kaiki Hen** (Japanese: うずまき 〜電視怪奇篇〜) is a WonderSwan game. **Release:** Japan: 3 February 2000. It was probably developed and published by Omega Micott. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `4c8166e0632bdb8c098d586a7b1522ed7b63b5f7`).
+
+**What's documented here:** save memory error screen that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/uzumaki-denshi-kaiki-hen/opening/f000152.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f000152.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f001082.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/opening/f001622.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f001622.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/opening/f022548.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f022548.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f000332.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a> <a href="images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png"><img src="images/uzumaki-denshi-kaiki-hen/title-menus/f000722.png" width="144" alt="Uzumaki: Denshi Kaiki Hen screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Uzumaki-Denshi-Kaiki-Hen-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#save-memory-error-screen"><img src="images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png" width="144" alt="Save memory error screen"><br><sub>Save memory error screen</sub></a></td></tr>
+</table>
+
+### Save memory error screen
+
+**Needs a patch:** [download r1-eeprom-init-error.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uzumaki-denshi-kaiki-hen/r1-eeprom-init-error.ips) (14 bytes) · Tested in an emulator.
+
+An English error screen, "EEPROM Init Error. Press Button to Continue.", shown at power-on when the cartridge's save memory cannot be set up. On a working cartridge it never appears; the patch forces the error so the screen can be seen.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console, held vertically
+
+**What you should see:** The screen shows "EEPROM Init Error." and "Press Button to Continue."
+
+**How to leave:** Press START: start-up continues to the Omega Micott logo and the intro (A did nothing in our test).
+
+<table>
+<tr><td valign="top"><a href="images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png"><img src="images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png" width="144" alt="EEPROM Init Error. Press Button to Continue. (shown sideways, as the game is played vertically)."></a><br><sub>EEPROM Init Error. Press Button to Continue. (shown sideways, as the game is played vertically).</sub></td><td valign="top"><a href="images/uzumaki-denshi-kaiki-hen/opening/f000152.png"><img src="images/uzumaki-denshi-kaiki-hen/opening/f000152.png" width="144" alt="After START on the error screen, start-up continues (Omega Micott logo, then the intro); vertical game, picture shown sideways"></a><br><sub>After START on the error screen, start-up continues (Omega Micott logo, then the intro); vertical game, picture shown sideways</sub></td></tr>
+</table>
+
+### Other leftovers in the code
+
+Found in the game code, but not reachable in the game and without a patch:
+
+- **Save memory read error message (not a debug feature)**: An "EEPROM Read Error" message the game prints if reading the save memory fails. Found in the code; we could not trigger it in the emulator: with random or blank (all 0xFF) save memory the game quietly sets the save up again, and the save routines report an error only when the game itself asks for an invalid chip or address, so bad save data cannot bring it up. (found in the code; we could not trigger it in the emulator)
+- **Save memory write error message (not a debug feature)**: An "EEPROM Write Error" message the game prints if writing to the save memory fails. Found in the code; we could not trigger it in the emulator: with random or blank (all 0xFF) save memory the game quietly sets the save up again, and the save routines report an error only when the game itself asks for an invalid chip or address, so bad save data cannot bring it up. (found in the code; we could not trigger it in the emulator)
+
+## Save data
+
+
+No checksum over the save blocks was found.
+
+**What the save holds:** 2 fields are mapped, including st0643_, st0645_.
+
+**Detailed map of the saved fields traced so far: [Uzumaki: Denshi Kaiki Hen save map](Uzumaki-Denshi-Kaiki-Hen-Save-map)**
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (10)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x140f9d |
+| sdk_sound_update_channel_mask | 0x140f71 |
+| sdk_sound_start_banked_voice | 0x141233 |
+| sdk_sound_init | 0x140822 |
+| sdk_sound_stop_voice | 0x1412b0 |
+| ws_eeprom_read_word_internal | 0x1402ea |
+| ws_eeprom_write_word_internal | 0x140317 |
+| ws_eeprom_write_unlock | 0x140359 |
+| ws_eeprom_read_word | 0x1403b6 |
+| ws_eeprom_write_word | 0x14045c |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 191 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0608` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `4c8166e0632bdb8c098d586a7b1522ed7b63b5f7`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details><summary>Text found in the ROM (3 strings: debug messages 3)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x145bb3 | EEPROM Init Error.\|Press Button to Continue. |
+| 0x145e73 | EEPROM Read Error |
+| 0x145eae | EEPROM Write Error |
+
+</details>

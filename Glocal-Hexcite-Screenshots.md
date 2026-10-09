@@ -1,0 +1,18 @@
+# Glocal Hexcite: screenshots
+
+Part of [Glocal Hexcite](Glocal-Hexcite); all games: [Home](Home). Emulator screenshots of the unmodified game (the debug set may show a patched game, see the game's page), shown at the console's size; click for 2x.
+
+## Power-on and attract mode (1)
+
+<table>
+<tr><td><a href="images/glocal-hexcite/opening/f000050.png"><img src="images/glocal-hexcite/opening/f000050.png" width="224" alt="Frame 50 after power-on, no buttons pressed"></a><br><sub>Frame 50 after power-on, no buttons pressed</sub></td></tr>
+</table>
+
+## Title screen and menus (7)
+
+<table>
+<tr><td><a href="images/glocal-hexcite/opening/f000050.png"><img src="images/glocal-hexcite/opening/f000050.png" width="224" alt="Frame 50 after power-on, no buttons pressed yet"></a><br><sub>Frame 50 after power-on, no buttons pressed yet</sub></td><td><a href="images/glocal-hexcite/title-menus/f000204.png"><img src="images/glocal-hexcite/title-menus/f000204.png" width="224" alt="Frame 204 after pressing START"></a><br><sub>Frame 204 after pressing START</sub></td><td><a href="images/glocal-hexcite/title-menus/f000274.png"><img src="images/glocal-hexcite/title-menus/f000274.png" width="224" alt="Frame 274 after pressing START"></a><br><sub>Frame 274 after pressing START</sub></td></tr>
+<tr><td><a href="images/glocal-hexcite/title-menus/f000448.png"><img src="images/glocal-hexcite/title-menus/f000448.png" width="224" alt="Frame 448 after pressing START, A"></a><br><sub>Frame 448 after pressing START, A</sub></td><td><a href="images/glocal-hexcite/title-menus/f000604.png"><img src="images/glocal-hexcite/title-menus/f000604.png" width="224" alt="Frame 604 after pressing START, A, A"></a><br><sub>Frame 604 after pressing START, A, A</sub></td><td><a href="images/glocal-hexcite/title-menus/f000802.png"><img src="images/glocal-hexcite/title-menus/f000802.png" width="224" alt="Frame 802 after pressing START, A, A, B"></a><br><sub>Frame 802 after pressing START, A, A, B</sub></td></tr>
+<tr><td><a href="images/glocal-hexcite/title-menus/f000970.png"><img src="images/glocal-hexcite/title-menus/f000970.png" width="224" alt="Frame 970 after pressing START, A, A, B, B"></a><br><sub>Frame 970 after pressing START, A, A, B, B</sub></td></tr>
+</table>
+

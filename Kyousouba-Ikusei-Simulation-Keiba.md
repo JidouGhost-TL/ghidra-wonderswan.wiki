@@ -1,0 +1,89 @@
+# Kyousouba Ikusei Simulation: Keiba
+
+**Japanese title:** 競走馬育成シミュレーション KEIBA（きょうそうばいくせいしみゅれーしょん けいば） *(from one source; not confirmed by a second)*
+
+<a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a>
+
+**Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
+
+**What's documented here:** 1 password with their effects; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/kyousouba-ikusei-simulation-keiba/opening/f000074.png"><img src="images/kyousouba-ikusei-simulation-keiba/opening/f000074.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/opening/f000256.png"><img src="images/kyousouba-ikusei-simulation-keiba/opening/f000256.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Kyousouba-Ikusei-Simulation-Keiba-Screenshots).
+
+## Passwords and codes
+
+Status labels are explained on the [Passwords](Passwords) page.
+
+### Secret horse name
+
+1 code: 1 tested: typed in an emulator and accepted.
+
+**Where to enter:**
+
+1. Switch on the console; at the title press START, then A on 始めから (new game), and A at the ranch-name prompt
+2. Type any ranch name (for example コ) and press START
+3. Press A through 元気な仔馬が生まれました and 仔馬の名前を決めてください (a foal is born; name it)
+4. On the foal name keyboard type ス ヘ ゛ テ ノ メ モ リ ケ ス and press START
+
+**Keyboard:** Katakana keyboard of 13 columns by 5 rows, laid out by column (ア カ サ ...): X2 / X4 move between columns, X1 / X3 move inside a column; A types, B deletes, START confirms. The voiced mark ゛ is its own key, at the top of the rightmost column. The name field shows at most 9 characters.
+
+**Confirming:** START. This name triggers the erase prompt; answer はい to erase. Any other name starts the horse's career; a name that matches one of the game's stored real horse names is refused and you are asked again.
+
+<table>
+<tr><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png" width="224" alt="Naming the foal (仔馬の名前): the screen where the secret horse name is typed."></a><br><sub>Naming the foal (仔馬の名前): the screen where the secret horse name is typed.</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-horsename.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-horsename.png" width="224" alt="The foal name keyboard (仔馬の名前): X1-X4 move, A types, B deletes, START confirms."></a><br><sub>The foal name keyboard (仔馬の名前): X1-X4 move, A types, B deletes, START confirms.</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-control.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-control.png" width="224" alt="For comparison: an ordinary name just starts the horse's career."></a><br><sub>For comparison: an ordinary name just starts the horse's career.</sub></td></tr>
+<tr><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-typed.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-typed.png" width="224" alt="No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): スベテノメモリケス typed (the voiced mark is its own key)."></a><br><sub>No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): スベテノメモリケス typed (the voiced mark is its own key).</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-wipe.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-wipe.png" width="224" alt="No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): After START: すべてのメモリを初期化します (initialise all memory)."></a><br><sub>No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): After START: すべてのメモリを初期化します (initialise all memory).</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-confirm.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-confirm.png" width="224" alt="No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): The よろしいですか はい / いいえ confirmation."></a><br><sub>No. 1 (ｽﾍﾞﾃﾉﾒﾓﾘｹｽ): The よろしいですか はい / いいえ confirmation.</sub></td></tr>
+</table>
+
+| # | Type this | What it does | Status | Picture |
+|---|---|---|---|---|
+| 1 | `ｽﾍﾞﾃﾉﾒﾓﾘｹｽ` | Erases all save data: the trainer says すべてのメモリを初期化します (initialise all memory) and warns that the save and versus data will be lost; answering はい erases them and asks you to switch the console off and on. | Tested: typed in an emulator and accepted | <a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png" width="224" alt="result"></a> |
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f078e |
+| sdk_sound_update_channel_mask | 0x0f0762 |
+| sdk_sound_start_banked_voice | 0x0f0a24 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0aa1 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 277 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `00de` (held, 2 bytes), `00e0` (just pressed, 2 bytes), `00e2` (held, 2 bytes), `00e4` (auto-repeat, 2 bytes), `00e6` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
+
+<details><summary>Text found in the ROM (8 strings: staff credits 8)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x45569 | #Gプロデューサー |
+| 0x4557a | ディレクター |
+| 0x45592 | プログラマー |
+| 0x4559f | グラフィック |
+| 0x455ac | サウンド |
+| 0x455be | パッケージ |
+| 0x455c9 | デザインワークス |
+| 0x4560a | ＢＥＣ．ＣＯ.,ＬＴＤ. |
+
+</details>

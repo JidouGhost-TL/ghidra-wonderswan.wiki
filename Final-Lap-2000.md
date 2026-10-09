@@ -1,0 +1,131 @@
+# Final Lap 2000
+
+**Japanese title:** ファイナルラップ2000（ふぁいなるらっぷ にせん）
+
+<a href="images/final-lap-2000/title-menus/f000698.png"><img src="images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot"></a>
+
+**Final Lap 2000** (Japanese: ファイナルラップ2000) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Soft Machine and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`).
+
+**What's documented here:** link/save-chip status screen that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/final-lap-2000/opening/f000088.png"><img src="images/final-lap-2000/opening/f000088.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f000268.png"><img src="images/final-lap-2000/opening/f000268.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000698.png"><img src="images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f001774.png"><img src="images/final-lap-2000/opening/f001774.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f002758.png"><img src="images/final-lap-2000/opening/f002758.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000878.png"><img src="images/final-lap-2000/title-menus/f000878.png" width="224" alt="Final Lap 2000 screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Final-Lap-2000-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `ce2f1a1d`, SHA-256 `33d1e3380de5edac1af72dc4cb7d6cabcebc40eec78c6dd656b452f9889672ce`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#linksave-chip-status-screen"><img src="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png" width="224" alt="Link/save-chip status screen"><br><sub>Link/save-chip status screen</sub></a></td></tr>
+</table>
+
+### Link/save-chip status screen
+
+**Needs a patch:** [download r1-debug-eep-rom-screen.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-2000/r1-debug-eep-rom-screen.ips) (16 bytes) · Tested in an emulator.
+
+A leftover developer screen titled "DEBUG EEP ROM". The game also holds the lines "STATUS MASTER", "STATUS SLAVE" and "STATUS NON CONNECT" next to it, so it was most likely used to check the link cable role and the save chip. Nothing in the unmodified game calls it; the patch makes the start-up code show it once.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the console: the "DEBUG EEP ROM" screen appears at once and stays
+
+**What you should see:** A plain screen that shows "DEBUG EEP ROM" with the line "1234" under it. It stays until you press START.
+
+**How to leave:** Press START: the normal opening and the FINAL LAP 2000 title (PRESS START BUTTON) follow. A and B do nothing.
+
+<table>
+<tr><td valign="top"><a href="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png"><img src="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png" width="224" alt="DEBUG EEP ROM with a number: the link/save-chip status screen."></a><br><sub>DEBUG EEP ROM with a number: the link/save-chip status screen.</sub></td><td valign="top"><a href="images/final-lap-2000/debug/debug-boot-continues-title.png"><img src="images/final-lap-2000/debug/debug-boot-continues-title.png" width="224" alt="The game continues past the status screen to its opening."></a><br><sub>The game continues past the status screen to its opening.</sub></td><td valign="top"><a href="images/final-lap-2000/debug/debug-boot-continues-course-select.png"><img src="images/final-lap-2000/debug/debug-boot-continues-course-select.png" width="224" alt="Then on to COURSE SELECT as normal."></a><br><sub>Then on to COURSE SELECT as normal.</sub></td></tr>
+</table>
+
+## Online features
+
+Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
+
+| Feature | Needs data from the server | Could it work again? |
+|---|---|---|
+| dial config: 15-digit editor to EEPROM slot 4; local only | no | easily |
+| initials entry: 3-char owner editor to 0x1C98; uploaded as owner= | no | easily |
+| rank rewards | no | easily |
+| ranking viewer: 16-row browser of IRAM/EEPROM-cached rankings; offline-capable | no | easily |
+| time ranking | yes | with moderate work |
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X2, X4, Y3, A, B, START individually; X1, X3, Y1, Y2, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (13)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x0f079e |
+| sdk_sound_update_channel_mask | 0x0f0772 |
+| sdk_sound_start_banked_voice | 0x0f0a34 |
+| sdk_sound_init | 0x0f0022 |
+| sdk_sound_stop_voice | 0x0f0ab1 |
+| ws_eeprom_read_word_internal | 0x04264a |
+| ws_eeprom_write_word_internal | 0x042677 |
+| ws_eeprom_write_unlock | 0x0426b9 |
+| ws_eeprom_read_word | 0x042716 |
+| ws_eeprom_write_word | 0x0427bc |
+| wg_header_socket | 0x049890 |
+| wg_socket_create | 0x0498d9 |
+| wg_gethostbyname | 0x049c2f |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 206 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0134` (held, 1 byte), `0135` (held, 1 byte), `0156` (held, 2 bytes), `0158` (just pressed, 2 bytes), `015a` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
+- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-).
+
+<details><summary>Text found in the ROM (31 strings: staff credits 26, debug messages 1, library 4)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x420d5 | DEBUG EEP ROM |
+| 0x47bc9 | (BANDAI) |
+| 0x47c18 | PRODUCER |
+| 0x47c54 | TAKEO ISOGAI |
+| 0x47cc6 | MARKETING |
+| 0x47d59 | TUYOSHI SATO |
+| 0x47d93 | TAKAHIRO SASANOI |
+| 0x47dcd | NAOMI AIKO |
+| 0x47e3f | SALES |
+| 0x47e98 | NAOKI TOYAMA |
+| 0x47ed2 | MASAHIRO NISHIDA |
+| 0x47f83 | (SOFT MACHINE) |
+| 0x4800f | DIRECTION |
+| 0x48068 | MUNEKAZU MATSUYOSHI |
+| 0x480a2 | NAOKI MURATA |
+| 0x48114 | PROGRAM |
+| 0x481df | TOOL PROGRAM |
+| 0x48238 | MICHINORI NARITA |
+| 0x482aa | GRAPHIC |
+| 0x48375 | PLANNING |
+| 0x4847a | SOUND |
+| 0x48562 | SPECIAL THANKS |
+| 0x485bb | NOBUYUKI TANAKA |
+| 0x485f5 | DORAGON SUZUKI |
+| 0x48b9d | SPECIAL TAHNKS |
+| 0x48bf6 | NAMCO |
+| 0x48d53 | PRESENTED BY BANDAI |
+| 0x4956e | User-Agent: SWAN/1.0 |
+| 0x49583 | 藍藍藍藍藍藍藍藍藍ﾜ鰭ttp://wgg01.channel.or.jp/service/swan-ranking/final-lap HTTP/1.1 |
+| 0x495f1 | Content-Type: application/x-www-form-urlencoded |
+| 0x496b5 | Location: http://wgg01.channel.or.jp/service/swan-ranking/final-lap2 |
+
+</details>

@@ -1,0 +1,125 @@
+# Battle Spirit: Digimon Frontier
+
+**Japanese title:** バトルスピリット デジモンフロンティア（ばとるすぴりっと でじもんふろんてぃあ） *(from one source; not confirmed by a second)*
+
+<a href="images/battle-spirit-digimon-frontier/title-menus/f000912.png"><img src="images/battle-spirit-digimon-frontier/title-menus/f000912.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a>
+
+**Battle Spirit: Digimon Frontier** (Japanese: バトルスピリット デジモンフロンティア) is a WonderSwan Color game. **Release:** Japan: 7 December 2002. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `fffb1aea34e0a96113cd10ba9de515000d27bfe6`).
+
+**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/battle-spirit-digimon-frontier/opening/f000060.png"><img src="images/battle-spirit-digimon-frontier/opening/f000060.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f000358.png"><img src="images/battle-spirit-digimon-frontier/opening/f000358.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001050.png"><img src="images/battle-spirit-digimon-frontier/opening/f001050.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001770.png"><img src="images/battle-spirit-digimon-frontier/opening/f001770.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f001896.png"><img src="images/battle-spirit-digimon-frontier/opening/f001896.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a> <a href="images/battle-spirit-digimon-frontier/opening/f002616.png"><img src="images/battle-spirit-digimon-frontier/opening/f002616.png" width="224" alt="Battle Spirit: Digimon Frontier screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Battle-Spirit-Digimon-Frontier-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Leftover "DEBUG FONT" / "TEST MESSAGE" labels**: Two leftover labels, "TEST MESSAGE" and "DEBUG FONT", stored among the link-play menu texts. No code that uses them has been found, and the game's slot for a developer screen holds only an empty stub, so no font test can be opened. (partly left in the code; no way in)
+- **TEST PLAY staff credit (not a debug feature)**: Not a test mode: "TEST PLAY" is a heading in the ending staff roll that credits the play testers, next to headings such as SPECIAL THANKS, ADVICE and PRESENTED. (works on the unmodified game)
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
+
+<details><summary>Library routines found in this ROM (8)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x35511b |
+| sdk_sound_update_channel_mask | 0x3550ef |
+| sdk_sound_init | 0x3548dd |
+| sdk_display_mono_fallback | 0x350044 |
+| ws_eeprom_write_word_internal | 0x355ec8 |
+| ws_eeprom_write_unlock | 0x355f0a |
+| ws_eeprom_read_word | 0x355f67 |
+| ws_eeprom_write_word | 0x35600d |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 402 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `3856` (held, 1 byte), `3857` (held, 1 byte), `3858` (held, 1 byte), `3859` (held, 1 byte), `385c` (just pressed, 1 byte), `385d` (just pressed, 1 byte), `385e` (just released, 1 byte), `385f` (just released, 1 byte), `3860` (just pressed, 1 byte), `3861` (just pressed, 1 byte), `f856` (previous frame, 2 bytes), `f858` (held, 2 bytes), `f85c` (just pressed, 2 bytes), `f85e` (just released, 2 bytes), `f860` (just pressed, 1 byte), `f861` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `fffb1aea34e0a96113cd10ba9de515000d27bfe6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
+
+<details><summary>Text found in the ROM (60 strings: staff credits 56, debug messages 2, title and build text 1, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x2a842d | DEBUG FONT |
+| 0x34f94a | DIMPS Ver0.72 |
+| 0x350b56 | WONDER SWAN COLOR |
+| 0x35967d | PRODUCER |
+| 0x359687 | ORIGINAL PLANNING |
+| 0x35969a | CHARACTER DESIGN |
+| 0x3596ac | PLANNING ADVICE |
+| 0x3596bd | PACKAGE MANUAL DESIGN |
+| 0x3596d4 | DEVELOPMENT |
+| 0x3596e1 | PRODUCER DIMPS |
+| 0x3596f1 | DIRECTOR |
+| 0x3596fb | PLANNING |
+| 0x359705 | PROGRAM |
+| 0x35970e | GRAPHIC DESIGN |
+| 0x35971e | SOUND DIMPS |
+| 0x35972b | ADVICE DIMPS |
+| 0x359739 | SPECIAL THANKS DIMPS |
+| 0x35974f | SOUND |
+| 0x35975c | PUBLICITY BANDAI |
+| 0x35976e | TEST PLAY |
+| 0x359779 | SPECIAL THANKS |
+| 0x35979c | NEC INTERCHANNEL LTD |
+| 0x3597b2 | SPECIAL THANKS BANDAI |
+| 0x3597c9 | ADVICE |
+| 0x3597d1 | PRESENTED |
+| 0x3597dc | TOSHIMITSU SAKAIRI |
+| 0x3597f5 | AKIHIRO YOKOI |
+| 0x359804 | EIJI UTSU |
+| 0x35980f | KENJI WATANABE |
+| 0x35981f | KOUTAROU NAGASHIMA |
+| 0x359833 | MAKOTO KITAGAWARA |
+| 0x359846 | MITSURU KATO |
+| 0x359854 | KOUTAROU OTA |
+| 0x359862 | BY DIMPS |
+| 0x35986c | SEIGO ITO |
+| 0x359877 | KENJIRO MORITA |
+| 0x359887 | KENJI AYUKAWA |
+| 0x359896 | RYUJI OKUMURA |
+| 0x3598a5 | TAKAYUKI SAKAMOTO |
+| 0x3598b8 | ATSUSHI KUROOKA |
+| 0x3598c9 | MASAHIKO FUJIOKA |
+| 0x3598db | SABUROUTA YOTSUTANI |
+| 0x3598f0 | CHINAMI ISHIZAKI |
+| 0x359912 | AYUMI TSUZAKI |
+| 0x359921 | KAORI AOYAMA |
+| 0x35992f | TOMOMI ASANO |
+| 0x35993d | IKKEI MANABE |
+| 0x35994b | TOSHIYA TAKAGI |
+| 0x35995b | SHINJI NOHARA |
+| 0x35996a | SADAKI MATSUMOTO |
+| 0x35997c | HIRONOBU INAGAKI |
+| 0x35998e | MASAHARU OOMORI |
+| 0x35999f | KATSUYA KURAMOTO |
+| 0x3599b1 | HIROYUKI KAWANO |
+| 0x3599c2 | KENJI YAMAMOTO |
+| 0x3599d2 | OFFICE TWO-ONE INC. |
+| 0x3599e7 | TAKESHI AOKI |
+| 0x3599f5 | SANAE HONMA |
+| 0x359a02 | STUDIO STAT |
+| 0x359a0f | TOUEI ANIMATION |
+
+</details>

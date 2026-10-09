@@ -1,0 +1,59 @@
+# Bakusou Dekotora Densetsu for WonderSwan
+
+**Japanese title:** 爆走デコトラ伝説 for ワンダースワン（ばくそうでことらでんせつ ふぉー わんだーすわん）
+
+<a href="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a>
+
+**Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000002.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000054.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000228.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/opening/f000408.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a> <a href="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 8 pictures: [screenshot gallery](Bakusou-Dekotora-Densetsu-for-WonderSwan-Screenshots).
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (3)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x1e8855 |
+| sdk_sound_update_channel_mask | 0x1e8829 |
+| sdk_sound_init | 0x1e816f |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 155 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576658-bakusou-dekotora-densetsu-for-wonderswan/data) [4](https://gamefaqs.gamespot.com/wonderswan/918386-wonderswan/faqs/5959) [5](https://www.gamespot.com/articles/wonderswan-hangs-in-there/1100-2460522/) [6](https://gamefaqs.gamespot.com/gbc/578107-bakusou-dekotora-densetsu-gb).
+
+<details><summary>Text found in the ROM (11 strings: staff credits 10, other 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x51ab4 | FOR WONDERSWAN |
+| 0x51acb | せいさくスタッフ |
+| 0x51ba2 | プロデューサー |
+| 0x51c48 | ゲーム デザイン |
+| 0x51c5c | イベントせいさく |
+| 0x51cdf | プログラム |
+| 0x51d3f | グラフィック デザイン |
+| 0x51e41 | サウンド エフェクト |
+| 0x5201b | かいはつ |
+| 0x520cf | ヒューマン |
+| 0x5213a | はつばい はんばいもと |
+
+</details>

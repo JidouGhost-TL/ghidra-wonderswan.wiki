@@ -1,0 +1,48 @@
+# Rockman & Forte: Mirai kara no Chousensha
+
+**Japanese title:** ロックマン&フォルテ 未来からの挑戦者（ろっくまん あんど ふぉるて みらいからのちょうせんしゃ）
+
+<a href="images/rockman-and-forte-mirai-kara-no-chousensha/title-menus/f000670.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/title-menus/f000670.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a>
+
+**Rockman & Forte: Mirai kara no Chousensha** (Japanese: ロックマン&フォルテ 未来からの挑戦者) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed by Lay-Up and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9f8829aa8ea523e8370cbb2acd2acce056bb7958`).
+
+**What's documented here:** screenshots and technical notes.
+
+No hidden features, passwords or save format are documented for this game yet.
+
+Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f000212.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f000212.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f001932.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f001932.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f002832.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f002832.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f003012.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f003012.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006242.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006242.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006422.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006422.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Rockman-and-Forte-Mirai-kara-no-Chousensha-Screenshots).
+
+## Controls
+
+The game reads Y1, Y2, Y3, Y4, A, B, START. Its code checks Y1, Y2, A, B, START individually; Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x14b8c1 |
+| sdk_sound_update_channel_mask | 0x14b895 |
+| sdk_sound_start_banked_voice | 0x14bb57 |
+| sdk_sound_init | 0x14b144 |
+| sdk_sound_stop_voice | 0x14bbd4 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 443 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0278` (held, 2 bytes), `027a` (just pressed, 2 bytes), `027c` (auto-repeat, 2 bytes), `027e` (auto-repeat, 2 bytes), `0284` (held, 2 bytes), `0286` (just pressed, 2 bytes), `0288` (auto-repeat, 2 bytes), `028a` (auto-repeat, 2 bytes); bit values (hex): 10=Y1, 20=Y2, 40=Y3, 80=Y4, 2000=START, 4000=A, 8000=B.
+- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `9f8829aa8ea523e8370cbb2acd2acce056bb7958`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/wonderswan/576651-rockman-and-forte-mirai-kara-no-chousensha/reviews/170340) [3](https://www.giantbomb.com/app.php/rockman-forte-mirai-kara-no-chousensha/3030-24425/) [4](https://en.wikipedia.org/wiki/Rockman_%26_Forte_Mirai_kara_no_Ch%C5%8Dsensha) [5](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

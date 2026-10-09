@@ -1,0 +1,84 @@
+# Inuyasha: Kagome no Yume Nikki
+
+**Japanese title:** 犬夜叉 〜かごめの夢日記〜（いぬやしゃ かごめのゆめにっき）
+
+<a href="images/inuyasha-kagome-no-yume-nikki/title-menus/f000786.png"><img src="images/inuyasha-kagome-no-yume-nikki/title-menus/f000786.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a>
+
+**Inuyasha: Kagome no Yume Nikki** (Japanese: 犬夜叉 〜かごめの夢日記〜) is a WonderSwan Color game. **Release:** Japan: 16 November 2002. It was developed by Tomcat System and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`).
+
+**What's documented here:** hidden save erase screen that work on the unmodified game; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/inuyasha-kagome-no-yume-nikki/opening/f000070.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f000070.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f000632.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f000632.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f001144.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f001144.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f001966.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f001966.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f002072.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f002072.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f002806.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f002806.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Inuyasha-Kagome-no-Yume-Nikki-Screenshots).
+
+## Hidden features and debug menus
+
+Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+<table>
+<tr><td><a href="#hidden-save-erase-screen"><img src="images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png" width="224" alt="Hidden save erase screen"><br><sub>Hidden save erase screen</sub></a></td></tr>
+</table>
+
+### Hidden save erase screen
+
+**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+
+A hidden maintenance screen, カートリッジ初期化 (initialise cartridge), that erases everything saved on the cartridge after a はい/いいえ (yes/no) confirmation. It works on the unmodified game with a button combination at power-on; an optional patch makes the confirmation appear at every power-on without the combination.
+
+**How to get there**:
+
+1. Hold Y1+Y2+Y3+Y4+A+B
+2. Switch on the console and keep holding them for about five seconds
+3. The カートリッジ初期化 confirmation appears with はい and いいえ (the cursor starts on いいえ)
+4. Release the buttons; press X1 to pick はい or X3 to pick いいえ, then press A
+
+**What you should see:** The カートリッジ初期化 prompt. With はい all saved data on the cartridge is erased; with いいえ nothing is erased. Either way the normal start-up (copyright screen, title) follows.
+
+**How to leave:** Choose いいえ and press A to continue without erasing.
+
+<table>
+<tr><td valign="top"><a href="images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png"><img src="images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png" width="224" alt="The hidden cartridge reset screen (カートリッジ初期化): はい erases everything."></a><br><sub>The hidden cartridge reset screen (カートリッジ初期化): はい erases everything.</sub></td><td valign="top"><a href="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-prompt.png"><img src="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-prompt.png" width="224" alt="Holding Y1-Y4+A+B at power-on: the カートリッジ初期化 (erase cartridge?) prompt, cursor on いいえ."></a><br><sub>Holding Y1-Y4+A+B at power-on: the カートリッジ初期化 (erase cartridge?) prompt, cursor on いいえ.</sub></td><td valign="top"><a href="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-yes.png"><img src="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-yes.png" width="224" alt="X1 moves the cursor to はい; A now erases the save."></a><br><sub>X1 moves the cursor to はい; A now erases the save.</sub></td></tr>
+</table>
+
+## Controls
+
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B individually; START are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
+
+<details><summary>Library routines found in this ROM (5)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x34078e |
+| sdk_sound_update_channel_mask | 0x340762 |
+| sdk_sound_start_banked_voice | 0x340a24 |
+| sdk_sound_init | 0x340022 |
+| sdk_sound_stop_voice | 0x340aa1 |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `03c2` (held, 2 bytes), `03c4` (just pressed, 2 bytes), `03c6` (held, 1 byte), `03c7` (held, 1 byte), `03c8` (just pressed, 1 byte), `03c9` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/582950-inuyasha-kagome-no-yume-nikki) [4](https://vgmdb.net/release/20990).
+
+<details><summary>Text found in the ROM (1 strings: version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x300ba4 | TOMCATSYSTEM2002 |
+
+</details>

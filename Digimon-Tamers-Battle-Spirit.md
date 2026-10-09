@@ -1,0 +1,117 @@
+# Digimon Tamers: Battle Spirit
+
+**Japanese title:** デジモンテイマーズ バトルスピリット（でじもんていまーず ばとるすぴりっと）
+
+<a href="images/digimon-tamers-battle-spirit/title-menus/f000912.png"><img src="images/digimon-tamers-battle-spirit/title-menus/f000912.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a>
+
+**Digimon Tamers: Battle Spirit** (Japanese: デジモンテイマーズ バトルスピリット) is a WonderSwan Color game. **Release:** Japan: 6 October 2001; Korea: release date unknown. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan and Korea, English and Japanese text ([retail ROM](Glossary#retail-rom) SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`).
+
+**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+
+## Screenshots
+
+<a href="images/digimon-tamers-battle-spirit/opening/f000060.png"><img src="images/digimon-tamers-battle-spirit/opening/f000060.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f000358.png"><img src="images/digimon-tamers-battle-spirit/opening/f000358.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f001050.png"><img src="images/digimon-tamers-battle-spirit/opening/f001050.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f001410.png"><img src="images/digimon-tamers-battle-spirit/opening/f001410.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f002130.png"><img src="images/digimon-tamers-battle-spirit/opening/f002130.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a> <a href="images/digimon-tamers-battle-spirit/opening/f002458.png"><img src="images/digimon-tamers-battle-spirit/opening/f002458.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a>
+
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Digimon-Tamers-Battle-Spirit-Screenshots).
+
+## Hidden features and debug menus
+
+Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+
+- **Developer scene jumper and link sync test**: Leftover developer screens with labels such as TEST MESSAGE, DEBUG FONT, COMPANY LOGO, PUSH A, TITLE DEMO, NAME ENTRY, ENDHING, PUSH B, SYNC WAIT, SYNC OK, SYNC FALSE and CANCEL: apparently a jumper to parts of the game, a link-cable sync tester and a font test. The code is still in the game but nothing calls it. (left in the code; no way in without a patch)
+
+## Controls
+
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+
+## Technical notes
+
+For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
+
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
+  - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
+  - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
+  - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
+
+<details><summary>Library routines found in this ROM (11)</summary>
+
+| Routine | ROM offset |
+|---|---|
+| sdk_sound_volume_slide | 0x39b32f |
+| sdk_sound_update_channel_mask | 0x39b303 |
+| sdk_sound_init | 0x39aaf1 |
+| sdk_display_mono_fallback | 0x396b74 |
+| ws_eeprom_write_word_internal | 0x39c0ec |
+| ws_eeprom_write_unlock | 0x39c12e |
+| ws_eeprom_read_word | 0x39c18b |
+| ws_eeprom_write_word | 0x39c231 |
+| sdk_ieep_registry_find | 0x39bf43 |
+| sdk_ieep_registry_pick_slot | 0x39c005 |
+| sdk_ieep_registry_update_rank | 0x39bf6e |
+
+</details>
+
+- **Code analysis:** our Ghidra analysis of this ROM currently identifies 47 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Button state in RAM:** `0114` (just pressed, 1 byte), `0115` (just pressed, 1 byte), `3114` (just pressed, 1 byte), `3115` (just pressed, 1 byte), `3852` (held, 1 byte), `3853` (held, 1 byte), `3854` (held, 1 byte), `3855` (held, 1 byte), `3858` (just pressed, 1 byte), `3859` (just pressed, 1 byte), `385a` (just released, 1 byte), `385b` (just released, 1 byte), `385c` (just pressed, 1 byte), `385d` (just pressed, 1 byte), `f852` (previous frame, 2 bytes), `f854` (held, 2 bytes), `f858` (just pressed, 2 bytes), `f85a` (just released, 2 bytes), `f85c` (just pressed, 1 byte), `f85d` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B.
+- **ROM:** 4 MB (32 Mbit), Bandai 2003 mapper; SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://www.famitsu.com/game/title/21469/page/1) [3](https://en.wikipedia.org/wiki/Digimon_Battle_Spirit).
+
+<details><summary>Text found in the ROM (50 strings: staff credits 47, debug messages 1, title and build text 1, version 1)</summary>
+
+| ROM offset | Text |
+|---|---|
+| 0x34842d | DEBUG FONT |
+| 0x3973c8 | WONDER SWAN COLOR |
+| 0x3a347d | ORIGINAL |
+| 0x3a3486 | PLANNING |
+| 0x3a34ac | ADVICE |
+| 0x3a34d5 | PRODUCER |
+| 0x3a34de | DIMPS |
+| 0x3a34fb | PROGRAM |
+| 0x3a3523 | SPECIAL THANKS |
+| 0x3a353e | SOUND |
+| 0x3a3588 | BANDAI |
+| 0x3a358f | CARDDAS |
+| 0x3a367c | TOSHIMITSU SAKAIRI |
+| 0x3a3699 | AKIHIRO YOKOI |
+| 0x3a36aa | EIJI UTSU |
+| 0x3a36b4 | KENJI WATANABE |
+| 0x3a36c3 | MAKOTO KITAGAWARA |
+| 0x3a36d6 | NAOSUKE TAKAHASHI |
+| 0x3a36e8 | MITSURU KATO |
+| 0x3a36f5 | BY DIMPS |
+| 0x3a36fe | SEIGO ITO |
+| 0x3a3708 | SATOSHI YOSHIOKA |
+| 0x3a371a | MASAHARU OHMORI |
+| 0x3a372b | TAKAYUKI SAKAMOTO |
+| 0x3a373e | YOSHIYUKI TANAKA |
+| 0x3a3750 | SABUROTA YOTSUTANI |
+| 0x3a3765 | CHINAMI ISHIZAKI |
+| 0x3a3776 | AYUMI TSUZAKI |
+| 0x3a3786 | KAORI WATAMOTO |
+| 0x3a3796 | KENJIRO MORITA |
+| 0x3a37a5 | TOSHIYA TAKAGI |
+| 0x3a37b5 | MAIKO AOSHIMA |
+| 0x3a37c4 | HIRONOBU INAGAKI |
+| 0x3a37d5 | HIROYUKI KAWANO |
+| 0x3a37e7 | KENJI YAMAMOTO |
+| 0x3a37f8 | OFFICE TWO-ONE INC. |
+| 0x3a380c | TAKESHI AOKI |
+| 0x3a3819 | MIKIO KANBAYASHI |
+| 0x3a382b | TAKAHIRO SASANOI |
+| 0x3a383f | NAOMI AIKOU |
+| 0x3a384d | TAIKI YASUKO |
+| 0x3a385e | SANAE HONMA |
+| 0x3a386b | AKITOSHI KANEKO |
+| 0x3a387b | STUDIO STAT |
+| 0x3a3887 | TOEI ANIMATION |
+| 0x3a389a | HIROMI SEKI |
+| 0x3a38a8 | ATSUNARI BABA |
+| 0x3a38b6 | HIROYUKI SAKURADA |
+| 0x3a3974 | BY BANDAI |
+| 0x3c5f5a | DIMPS Ver0.72 |
+
+</details>
