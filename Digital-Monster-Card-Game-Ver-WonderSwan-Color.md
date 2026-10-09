@@ -6,7 +6,7 @@
 
 **Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
 
-**What's documented here:** developer debug menu (DEJIMON DEBUG MENU), memory dump screen (DUMP TEST) that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu (DEJIMON DEBUG MENU), memory dump screen (DUMP TEST) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -67,10 +67,11 @@ A developer screen titled "DUMP TEST" that shows a grid of memory values in hexa
 
 ## Save data
 
+**Detailed save map:** [Digital Monster Card Game Ver. WonderSwan Color save map](Digital-Monster-Card-Game-Ver-WonderSwan-Color-Save-map): every field, where it sits and what it means.
 
-**Checksum:** None. Integrity rests on two marker words: 0x1452 at word 0 and 0x0710 at word 0x1a0 (byte 0x340); a wrong magic word triggers the new-cartridge screen plus a full rebuild (c000:1d7b -> 8000:edff), while a right magic with a wrong end marker shows the corrupt-data screen and also rebuilds (c000:1d4c). Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -80,11 +81,10 @@ A developer screen titled "DUMP TEST" that shows a grid of memory values in hexa
 - With no save (or a wiped cartridge) the game plays the first-time introduction instead.
 - The save lives in the cartridge's own memory chip, not in the console.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** None. Integrity rests on two marker words: 0x1452 at word 0 and 0x0710 at word 0x1a0 (byte 0x340); a wrong magic word triggers the new-cartridge screen plus a full rebuild (c000:1d7b -> 8000:edff), while a right magic with a wrong end marker shows the corrupt-data screen and also rebuilds (c000:1d4c). Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Digital Monster Card Game Ver. WonderSwan Color save map](Digital-Monster-Card-Game-Ver-WonderSwan-Color-Save-map)**
+**What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
 
 ## Controls
 

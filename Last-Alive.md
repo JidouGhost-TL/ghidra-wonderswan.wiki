@@ -6,7 +6,7 @@
 
 **Last Alive** (Japanese: LAST ALIVE) is a WonderSwan Color game. **Release:** Japan: 26 July 2001. It was probably developed by Daidalos and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Last Alive save map](Last-Alive-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- cartridge EEPROM 0x0-0x1ff (512 bytes) <-> RAM 0x0b3f
-
-**Checksum:** Each 16-byte group of the 512-byte save block ends with a 16-bit sum of the seven words before it (32 sums per copy, stored at group offset +0x0E). A mismatch in the first copy at word 0xA8 or earlier makes the loader restart from the backup copy; a later mismatch, or any backup mismatch, plus wrong magic words (0xDCA5/0x97FC), makes the loader discard the save and build a fresh one (no bookmark). Writer 4000:909F, verifier 4000:9173.
-
-**What the save holds:** 39 fields are mapped, including magic word, bookmark present, bookmarked scene, text speed, hint system, checksum (group 0), checksum (group 1), checksum (group 2), checksum (group 3), checksum (group 4), checksum (group 5), checksum (group 18), checksum words, backup copy and more.
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-alive/last-alive.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -35,11 +32,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load, turn the game on and pick Continue on the title menu; that entry appears only after a bookmark was made.
 - The erase-data entry on the same menu wipes the bookmark.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-alive/last-alive.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Last Alive save map](Last-Alive-Save-map)**
+- cartridge EEPROM 0x0-0x1ff (512 bytes) <-> RAM 0x0b3f
+
+**Checksum:** Each 16-byte group of the 512-byte save block ends with a 16-bit sum of the seven words before it (32 sums per copy, stored at group offset +0x0E). A mismatch in the first copy at word 0xA8 or earlier makes the loader restart from the backup copy; a later mismatch, or any backup mismatch, plus wrong magic words (0xDCA5/0x97FC), makes the loader discard the save and build a fresh one (no bookmark). Writer 4000:909F, verifier 4000:9173.
+
+**What the save holds:** 39 fields are mapped, including magic word, bookmark present, bookmarked scene, text speed, hint system, checksum (group 0), checksum (group 1), checksum (group 2), checksum (group 3), checksum (group 4), checksum (group 5), checksum (group 18), checksum words, backup copy and more.
 
 ## Online features
 

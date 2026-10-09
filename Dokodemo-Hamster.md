@@ -6,7 +6,7 @@
 
 **Dokodemo Hamster** (Japanese: どこでもハムスター) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was developed by Bec and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3d5a1ed77e721908eb1145aaedef17c0ee6355ae`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Dokodemo Hamster save map](Dokodemo-Hamster-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x326-0x394 (111 bytes) <-> RAM 0x0100
-
-**Checksum:** None. There is no checksum: the only protection is a 5-byte marker (2F 40 19 1F F7) at save offset 0x320, written from the game program on every save (8000:7025) and compared at the title screen (8000:6FEB). If the marker matches, the title cursor starts on Continue; if not, it starts on New game. Loading is a plain copy with no validation.
-
-**What the save holds:** 39 fields are mapped, including word table, word text, word meaning, save magic, word count, fullness, happiness, room dirt, clock, day, hamster name, tricks learned, seen letters, mail name and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dokodemo-hamster/dokodemo-hamster.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Choosing New game erases the save straight away, before you play.
 - Words you teach the hamster are kept at once, even if you do not save; everything else (clock, day, fullness, happiness, letters, tricks) is only kept when you save.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dokodemo-hamster/dokodemo-hamster.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Dokodemo Hamster save map](Dokodemo-Hamster-Save-map)**
+- SRAM 0x326-0x394 (111 bytes) <-> RAM 0x0100
+
+**Checksum:** None. There is no checksum: the only protection is a 5-byte marker (2F 40 19 1F F7) at save offset 0x320, written from the game program on every save (8000:7025) and compared at the title screen (8000:6FEB). If the marker matches, the title cursor starts on Continue; if not, it starts on New game. Loading is a plain copy with no validation.
+
+**What the save holds:** 39 fields are mapped, including word table, word text, word meaning, save magic, word count, fullness, happiness, room dirt, clock, day, hamster name, tricks learned, seen letters, mail name and more.
 
 ## Controls
 

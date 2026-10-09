@@ -6,7 +6,7 @@
 
 **D's Garage 21 Koubo Game: Tane o Maku Tori** (Japanese: D's Garage21 公募ゲーム たねをまく鳥) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed by Avit and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,14 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [D's Garage 21 Koubo Game: Tane o Maku Tori save map](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8fda`; reads not found.
 
 **What the save holds:** 11 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [D's Garage 21 Koubo Game: Tane o Maku Tori save map](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Save-map)**
 
 ## Online features
 

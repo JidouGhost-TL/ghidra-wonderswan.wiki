@@ -6,7 +6,7 @@
 
 **Hataraku Chocobo** (Japanese: はたらくチョコボ) is a WonderSwan Color game. **Release:** Japan: 21 September 2000. It was probably developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9bd63ed48926b27be70333fbe07da2ceed56328a`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,9 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
-The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+**Detailed save map:** [Hataraku Chocobo save map](Hataraku-Chocobo-Save-map): every field, where it sits and what it means.
 
-**What the save holds:** 37 fields are mapped, including format mark, zero, const, zero 33a, magic, checksum, slot, live window.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hataraku-chocobo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hataraku-chocobo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hataraku-chocobo/hataraku-chocobo.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,9 +33,9 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 - starts instead. The title screen also offers a data-erase option (with a
 - yes/no confirm) that resets the save to its fresh state.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hataraku-chocobo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hataraku-chocobo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
-**Detailed map of the saved fields traced so far: [Hataraku Chocobo save map](Hataraku-Chocobo-Save-map)**
+**What the save holds:** 37 fields are mapped, including format mark, zero, const, zero 33a, magic, checksum, slot, live window.
 
 ## Controls
 

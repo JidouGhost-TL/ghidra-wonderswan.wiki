@@ -6,7 +6,7 @@
 
 **Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?** (Japanese: 名探偵コナン 西の名探偵 最大の危機!?) is a WonderSwan game. **Release:** Japan: 27 July 2000. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e5684789e81f9d739010db575022a12a448b5509`).
 
-**What's documented here:** hidden save transfer menu that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** hidden save transfer menu that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -49,15 +49,11 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 ## Save data
 
+**Detailed save map:** [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? save map](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x2000-0x2b7b (2,940 bytes) <-> RAM 0x02a9
-- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
-
-**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at SRAM 0x63e0 plus the profile header at SRAM 0x2af0 not equal to 0xFFFF (boot check 2000:032a), with suspend validity being the same text at 0x63f0 (2000:6710); a mismatch boots into first-run registration. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -67,11 +63,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - An interrupted case is kept as a suspended game and can be resumed later.
 - Everything is loaded when the game is switched on; if no profile is saved, the game starts with the first-run registration again.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? save map](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Save-map)**
+- SRAM 0x2000-0x2b7b (2,940 bytes) <-> RAM 0x02a9
+- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
+
+**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at SRAM 0x63e0 plus the profile header at SRAM 0x2af0 not equal to 0xFFFF (boot check 2000:032a), with suspend validity being the same text at 0x63f0 (2000:6710); a mismatch boots into first-run registration. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
 
 ## Controls
 

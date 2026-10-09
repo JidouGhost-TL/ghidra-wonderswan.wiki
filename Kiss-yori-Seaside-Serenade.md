@@ -6,7 +6,7 @@
 
 **Kiss yori...: Seaside Serenade** (Japanese: KISSより… 〜Seaside Serenade〜) is a WonderSwan game. **Release:** Japan: 2 December 1999. It was probably developed and published by KID. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `9ef89b6fe68c5a06d34344e8c783ec24114ad959`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Kiss yori...: Seaside Serenade save map](Kiss-yori-Seaside-Serenade-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each 768-byte file is protected by a 16-bit sum of its 384 little-endian words stored in the header (files 1-4 at 0x1012/14/16/18, AUTO at 0x101A); the 32-byte profile and 36-byte shared block are each protected by an 8-bit byte sum (at 0x101C/0x101D). A file whose sum mismatches reports status 2 (bad sum) and is not offered for loading; a bad profile/shared sum reports status 4, a missing signature reformats the whole area (f000:0466 check, f000:0571/0685 writers, f000:030B formatter). Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 47 fields are mapped, including signature, slot-used bits, file checksum, AUTO file checksum, profile checksum, shared settings checksum, last file saved, file, AUTO file, file: copy of player profile, file: day number, file: place, file: player name, profile: player name.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kiss-yori-seaside-serenade/kiss-yori-seaside-serenade.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - The file list shows the player's name, the date and time of day (for example 7/22 朝) and the place.
 - To load, choose CONTINUE on the title screen (it only appears when a save exists) and pick a file. The システム menu also has a ロード entry.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kiss-yori-seaside-serenade/kiss-yori-seaside-serenade.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each 768-byte file is protected by a 16-bit sum of its 384 little-endian words stored in the header (files 1-4 at 0x1012/14/16/18, AUTO at 0x101A); the 32-byte profile and 36-byte shared block are each protected by an 8-bit byte sum (at 0x101C/0x101D). A file whose sum mismatches reports status 2 (bad sum) and is not offered for loading; a bad profile/shared sum reports status 4, a missing signature reformats the whole area (f000:0466 check, f000:0571/0685 writers, f000:030B formatter). Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Kiss yori...: Seaside Serenade save map](Kiss-yori-Seaside-Serenade-Save-map)**
+**What the save holds:** 47 fields are mapped, including signature, slot-used bits, file checksum, AUTO file checksum, profile checksum, shared settings checksum, last file saved, file, AUTO file, file: copy of player profile, file: day number, file: place, file: player name, profile: player name.
 
 ## Controls
 

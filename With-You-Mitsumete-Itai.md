@@ -6,7 +6,7 @@
 
 **With You: Mitsumete Itai** (Japanese: With You 〜みつめていたい〜) is a WonderSwan Color game. **Release:** Japan: 25 January 2001. It was probably developed by Cocktail Soft and published by Shall Luck. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6a4f4a03c367ccf00aa7462191c929a2736eb44b`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [With You: Mitsumete Itai save map](With-You-Mitsumete-Itai-Save-map): every field, where it sits and what it means.
 
-**Checksum:** None. The 2048-byte cart EEPROM holds raw 16-bit words with no checksum: the writer (f000:1d78/1cf4) stores the header and file bytes as-is and the readers (f000:1cba/1e18) load them back unchecked; the only validity tests are the "WY" magic at byte 0x20 and a non-zero first byte (chapter+1) per file, and a bad magic makes the game clear the header and report every file empty (f000:1c92). Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/with-you-mitsumete-itai/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/with-you-mitsumete-itai/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 53 fields are mapped, including header magic, last file used, file used / chapter, month, day, first name, last name, story variable (return point), story variable (date), scene number, script bank, script start, message counter, message speed and more.
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/with-you-mitsumete-itai/with-you-mitsumete-itai.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To load, pick continue on the title screen (or LOAD on the settings screen), choose a file and press A.
 - The message speed, page-wait and auto-advance settings are stored inside each file.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/with-you-mitsumete-itai/with-you-mitsumete-itai.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/with-you-mitsumete-itai/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/with-you-mitsumete-itai/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** None. The 2048-byte cart EEPROM holds raw 16-bit words with no checksum: the writer (f000:1d78/1cf4) stores the header and file bytes as-is and the readers (f000:1cba/1e18) load them back unchecked; the only validity tests are the "WY" magic at byte 0x20 and a non-zero first byte (chapter+1) per file, and a bad magic makes the game clear the header and report every file empty (f000:1c92). Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [With You: Mitsumete Itai save map](With-You-Mitsumete-Itai-Save-map)**
+**What the save holds:** 53 fields are mapped, including header magic, last file used, file used / chapter, month, day, first name, last name, story variable (return point), story variable (date), scene number, script bank, script start, message counter, message speed and more.
 
 ## Controls
 

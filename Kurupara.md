@@ -6,7 +6,7 @@
 
 **Kurupara** (Japanese: くるパラ) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed and published by Tom Create. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9942d1b7d1c00126b9891e560e6a3e264f8fdc2e`).
 
-**What's documented here:** hidden save reset that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** hidden save reset that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -44,9 +44,11 @@ A hidden button combination at power-on that erases the game's save data on the 
 
 ## Save data
 
-The cartridge header declares EEPROM on the cartridge (2 KB).
+**Detailed save map:** [Kurupara save map](Kurupara-Save-map): every field, where it sits and what it means.
 
-**What the save holds:** 18 fields are mapped, including magic, progress, rank name.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kurupara/kurupara.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -56,9 +58,9 @@ The cartridge header declares EEPROM on the cartridge (2 KB).
 - scores) and option settings are saved when they change. If the save data
 - is ever invalid, the game silently starts over with fresh defaults.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+The cartridge header declares EEPROM on the cartridge (2 KB).
 
-**Detailed map of the saved fields traced so far: [Kurupara save map](Kurupara-Save-map)**
+**What the save holds:** 18 fields are mapped, including magic, progress, rank name.
 
 ## Controls
 

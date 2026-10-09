@@ -6,7 +6,7 @@
 
 **Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen** (Japanese: スーパーロボット大戦COMPACT2 第3部:銀河決戦編) is a WonderSwan game. **Release:** Japan: 18 January 2001. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `d24d8cea57c5c487e877eaa523eefb0dd184556d`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,12 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen save map](Super-Robot-Taisen-Compact-2-Dai-3-bu-Ginga-Kessen-Hen-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each save slot carries a 16-bit checksum (plain sum of little-endian words, carry dropped) stored right after its 007B in-use marker; the sum covers the whole slot except its last 15 data bytes (d000:AF88). The entire save area 33EB-741A is protected the same way by two copies of an area sum at 33E9/7426 plus a 007B signature pair at 33E7/7424, all verified at power-on (d000:AE1E); any mismatch rebuilds the area with every slot marked empty (FFFF). The four clear-record blocks use a simpler plain word sum (c000:85EE), likewise over all but the last data byte.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:a608`; reads `d000:ab76`.
-
-**What the save holds:** 127 fields are mapped, including work memory, signature, area checksum, suspend: owner name, suspend: birth year, suspend: birth month, suspend: birth day, suspend: sex, suspend: blood type, suspend: marker, Data 1: money, Data 1: total turns, Data 1: owner name, Data 1: birth year and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -33,11 +32,12 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 - Continue (コンティニュー) resumes a battle that was suspended mid-fight; it only appears when a suspend save exists.
 - The save is checksummed; if the save memory is damaged the game clears all slots when powered on.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each save slot carries a 16-bit checksum (plain sum of little-endian words, carry dropped) stored right after its 007B in-use marker; the sum covers the whole slot except its last 15 data bytes (d000:AF88). The entire save area 33EB-741A is protected the same way by two copies of an area sum at 33E9/7426 plus a 007B signature pair at 33E7/7424, all verified at power-on (d000:AE1E); any mismatch rebuilds the area with every slot marked empty (FFFF). The four clear-record blocks use a simpler plain word sum (c000:85EE), likewise over all but the last data byte.
 
-**Detailed map of the saved fields traced so far: [Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen save map](Super-Robot-Taisen-Compact-2-Dai-3-bu-Ginga-Kessen-Hen-Save-map)**
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:a608`; reads `d000:ab76`.
+
+**What the save holds:** 127 fields are mapped, including work memory, signature, area checksum, suspend: owner name, suspend: birth year, suspend: birth month, suspend: birth day, suspend: sex, suspend: blood type, suspend: marker, Data 1: money, Data 1: total turns, Data 1: owner name, Data 1: birth year and more.
 
 ## Controls
 

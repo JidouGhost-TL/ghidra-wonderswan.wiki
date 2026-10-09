@@ -6,7 +6,7 @@
 
 **SD Gundam: Operation U.C.** (Japanese: SDガンダム オペレーションU.C.) is a WonderSwan Color game. **Release:** Japan: 16 February 2002. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `152c4d63b1b17f2c717a43efc75d718b614f9ddc`).
 
-**What's documented here:** save clear button combo that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** save clear button combo that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -45,10 +45,11 @@ A hidden start-up button combination that runs the game's own save-reset routine
 
 ## Save data
 
+**Detailed save map:** [SD Gundam: Operation U.C. save map](SD-Gundam-Operation-U-C-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each record starts with a little-endian 16-bit checksum equal to the sum of the little-endian words that follow it (15 words for the resume record, bytes 0x02-0x1F); a 16-byte signature check and a 2-of-3 copy vote also happen on load at 2000:1ac7. The system record uses the same algorithm, though it has only ever been seen blank. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-operation-u-c/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-operation-u-c/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 25 fields are mapped, including resume checksum, resume magic, resume scenario, resume chapter, resume step, resume lives, resume suit, resume copy, system magic, system copy.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-operation-u-c/sd-gundam-operation-u-c.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -59,11 +60,10 @@ A hidden start-up button combination that runs the game's own save-reset routine
 - Finishing a story records game-wide unlocks (extra menu entries) in a separate system record and clears the resume save.
 - Holding X1+X2+Y1+Y4 while switching on erases the save data.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-operation-u-c/sd-gundam-operation-u-c.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-operation-u-c/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-operation-u-c/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each record starts with a little-endian 16-bit checksum equal to the sum of the little-endian words that follow it (15 words for the resume record, bytes 0x02-0x1F); a 16-byte signature check and a 2-of-3 copy vote also happen on load at 2000:1ac7. The system record uses the same algorithm, though it has only ever been seen blank. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [SD Gundam: Operation U.C. save map](SD-Gundam-Operation-U-C-Save-map)**
+**What the save holds:** 25 fields are mapped, including resume checksum, resume magic, resume scenario, resume chapter, resume step, resume lives, resume suit, resume copy, system magic, system copy.
 
 ## Controls
 

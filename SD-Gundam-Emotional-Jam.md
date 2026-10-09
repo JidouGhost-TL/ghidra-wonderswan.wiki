@@ -6,7 +6,7 @@
 
 **SD Gundam: Emotional Jam** (Japanese: SDガンダム エモーショナルジャム) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`).
 
-**What's documented here:** developer debug menu, battle setup, map viewers, sound test and more that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu, battle setup, map viewers, sound test and more that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -136,6 +136,19 @@ The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the 
 
 ## Save data
 
+**Detailed save map:** [SD Gundam: Emotional Jam save map](SD-Gundam-Emotional-Jam-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-emotional-jam/sd-gundam-emotional-jam.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- This game saves to the cartridge's battery-backed memory, one save only.
+- To save during a battle: on your turn press START to open the map menu, choose セーブ (the last item), then はい. The current battle, turn count and funds are kept.
+- To load: on the title screen move to コンティニュー and press A; the game returns to the saved battle. With no save, コンティニュー does nothing.
+- Saving again overwrites the previous save.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -149,19 +162,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. Validity is a 10-byte magic 'ｺﾝﾃｨﾆｭｰ･OK' at SRAM 0x5E60, written last by the save routine (e000:cb17) and compared against ROM e000:cba1 by the checker (e000:caed), with a mismatch or blank memory making the title Continue option do nothing; a separate 20-byte format signature at 0x7FEC is checked at reset (e000:c920), and on mismatch the whole 32 KB is wiped and reformatted (e000:c960). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 51 fields are mapped, including live battle state, resume magic, resume screen, scenario number, funds side, income structures, income record7 trunc, turns left, battle state, unlock flags, format signature, not used.
-
-**How to save and load:**
-
-- This game saves to the cartridge's battery-backed memory, one save only.
-- To save during a battle: on your turn press START to open the map menu, choose セーブ (the last item), then はい. The current battle, turn count and funds are kept.
-- To load: on the title screen move to コンティニュー and press A; the game returns to the saved battle. With no save, コンティニュー does nothing.
-- Saving again overwrites the previous save.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-emotional-jam/sd-gundam-emotional-jam.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [SD Gundam: Emotional Jam save map](SD-Gundam-Emotional-Jam-Save-map)**
 
 ## Controls
 

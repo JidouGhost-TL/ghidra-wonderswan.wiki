@@ -6,7 +6,7 @@
 
 **Kosodate Quiz: Dokodemo My Angel** (Japanese: 子育てクイズ どこでもマイエンジェル) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Kosodate Quiz: Dokodemo My Angel save map](Kosodate-Quiz-Dokodemo-My-Angel-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each slot is protected by a 16-bit sum (plain wraparound addition) of the 142 little-endian words of the slot body, stored at slot offset 0x0E (link-play slots also add their 26-word extra block). The sum is computed at save time (code f000:c704) and recomputed and compared at load (f000:c812); on mismatch the game shows an error message (screen 0x12) and returns to the slot list instead of loading.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 44 fields are mapped, including slots home, magic, checksum, file id, age, family name, daughter name, birth day, birth month blood, hearts, hearts max, personality type, money, missed count and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kosodate-quiz-dokodemo-my-angel/kosodate-quiz-dokodemo-my-angel.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -30,11 +31,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To load, choose the home game mode, then CONTINUE; answer that you want to load and pick the slot. The same menu can delete a slot (it asks first).
 - A slot whose data does not add up is refused with an error message instead of loading.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kosodate-quiz-dokodemo-my-angel/kosodate-quiz-dokodemo-my-angel.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each slot is protected by a 16-bit sum (plain wraparound addition) of the 142 little-endian words of the slot body, stored at slot offset 0x0E (link-play slots also add their 26-word extra block). The sum is computed at save time (code f000:c704) and recomputed and compared at load (f000:c812); on mismatch the game shows an error message (screen 0x12) and returns to the slot list instead of loading.
 
-**Detailed map of the saved fields traced so far: [Kosodate Quiz: Dokodemo My Angel save map](Kosodate-Quiz-Dokodemo-My-Angel-Save-map)**
+**What the save holds:** 44 fields are mapped, including slots home, magic, checksum, file id, age, family name, daughter name, birth day, birth month blood, hearts, hearts max, personality type, money, missed count and more.
 
 ## Controls
 

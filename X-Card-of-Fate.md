@@ -6,7 +6,7 @@
 
 **X: Card of Fate** (Japanese: X CARD OF FATE) is a WonderSwan Color game. **Release:** Japan: 27 June 2002. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`).
 
-**What's documented here:** 258 passwords with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -58,6 +58,20 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
+**Detailed save map:** [X: Card of Fate save map](X-Card-of-Fate-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/x-card-of-fate/x-card-of-fate.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Save on the Tokyo ward map: press START ("START TO SAVE"), then A to answer yes to "セーブしますか?".
+- There is one save. It keeps the chosen character, which wards are finished, the map cursor, life points and all 14 character decks.
+- To continue, pick LOAD on the title menu (the cursor starts on LOAD when a save exists), check the character and card count shown, and press A.
+- The game continues on the Tokyo ward map.
+- Character decks are kept even when you start a new game.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -68,20 +82,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `5000:7ebc`; reads not found.
 
 **What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, ward occupants, player character, maximum life, current life, characters completed, events seen, card list of current character, deck, card slot: card number and more.
-
-**How to save and load:**
-
-- Save on the Tokyo ward map: press START ("START TO SAVE"), then A to answer yes to "セーブしますか?".
-- There is one save. It keeps the chosen character, which wards are finished, the map cursor, life points and all 14 character decks.
-- To continue, pick LOAD on the title menu (the cursor starts on LOAD when a save exists), check the character and card count shown, and press A.
-- The game continues on the Tokyo ward map.
-- Character decks are kept even when you start a new game.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/x-card-of-fate/x-card-of-fate.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [X: Card of Fate save map](X-Card-of-Fate-Save-map)**
 
 ## Controls
 

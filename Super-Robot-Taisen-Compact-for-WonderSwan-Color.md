@@ -6,7 +6,7 @@
 
 **Super Robot Taisen Compact for WonderSwan Color** (Japanese: スーパーロボット大戦COMPACT for WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 13 December 2001. It was probably developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bf212cecbbc51ee32ee2655a072f55e7bf70b9ec`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,16 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Super Robot Taisen Compact for WonderSwan Color save map](Super-Robot-Taisen-Compact-for-WonderSwan-Color-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x33eb-0x33ee (4 bytes) <-> RAM 0x0244
-
-**Checksum:** Each slot and the whole area are protected by a 16-bit sum of little-endian words (code d000:b3c2, with an identical second implementation at c000:7230): slot 0 covers 0x33EB-0x53BA with its sum at 0x53C2, slot 1 covers 0x53C4-0x63A3 (sum 0x63A7), slot 2 covers 0x63A9-0x7388 (sum 0x738C), the global sum covers 0x33EB-0x741A and lives at 0x33E9 with a mirror at 0x742C, and each of the four 35-byte records has a 17-word sum at mark+2 (code c000:7230). A slot loads only when its mark equals the format mark 0x7B at 0x33E7 and its stored sum matches (code d000:b362, c000:71ce for records); at power-on any bad mark, mirror mismatch or wrong global sum reformats the whole area and every save is lost (code d000:b258, called from e000:da36). Verified by recomputing it over real saves made by playing.
-
-Save code (segment:offset): writes `d000:a7aa`, `d000:aa24`; reads `d000:ad15`, `d000:afa0`.
-
-**What the save holds:** 45 fields are mapped, including live work area, magic, global checksum, funds, cursor col, mark, checksum, data, magic copy, global checksum copy, not used.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-for-wonderswan-color/super-robot-taisen-compact-for-wonderswan-color.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -39,11 +34,16 @@ Save code (segment:offset): writes `d000:a7aa`, `d000:aa24`; reads `d000:ad15`, 
 - If the save memory is damaged, the game wipes all saves at power-on and starts
 - fresh.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-for-wonderswan-color/super-robot-taisen-compact-for-wonderswan-color.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Super Robot Taisen Compact for WonderSwan Color save map](Super-Robot-Taisen-Compact-for-WonderSwan-Color-Save-map)**
+- SRAM 0x33eb-0x33ee (4 bytes) <-> RAM 0x0244
+
+**Checksum:** Each slot and the whole area are protected by a 16-bit sum of little-endian words (code d000:b3c2, with an identical second implementation at c000:7230): slot 0 covers 0x33EB-0x53BA with its sum at 0x53C2, slot 1 covers 0x53C4-0x63A3 (sum 0x63A7), slot 2 covers 0x63A9-0x7388 (sum 0x738C), the global sum covers 0x33EB-0x741A and lives at 0x33E9 with a mirror at 0x742C, and each of the four 35-byte records has a 17-word sum at mark+2 (code c000:7230). A slot loads only when its mark equals the format mark 0x7B at 0x33E7 and its stored sum matches (code d000:b362, c000:71ce for records); at power-on any bad mark, mirror mismatch or wrong global sum reformats the whole area and every save is lost (code d000:b258, called from e000:da36). Verified by recomputing it over real saves made by playing.
+
+Save code (segment:offset): writes `d000:a7aa`, `d000:aa24`; reads `d000:ad15`, `d000:afa0`.
+
+**What the save holds:** 45 fields are mapped, including live work area, magic, global checksum, funds, cursor col, mark, checksum, data, magic copy, global checksum copy, not used.
 
 ## Controls
 

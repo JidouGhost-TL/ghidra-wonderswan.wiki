@@ -6,7 +6,7 @@
 
 **Taikyoku Igo: Heisei Kiin** (Japanese: 対局囲碁 平成棋院) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Success and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (128 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `636395a62d16f31cac845fef1927dda3890d3f0c`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Taikyoku Igo: Heisei Kiin save map](Taikyoku-Igo-Heisei-Kiin-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x0-0xcad3 (51,924 bytes) <-> RAM 0xd
-
-**Checksum:** None. There is no checksum or CRC anywhere on the save path. The only protection is a 32-byte Shift-JIS resume key at cartridge SRAM 0x01E4 (written by 8000:0122 from ROM 8000:0145 when the player saves and quits); at power-on 8000:002B compares it with the ROM copy and wipes it to 0xFF either way, so a suspended game resumes exactly once and any mismatch boots as a new session.
-
-**What the save holds:** 60 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, board, size record ptr, black is computer, com level, board size index, handicap index and more.
+**Sample save file:** [cartridge SRAM (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - The suspend can be resumed only once: the game clears the marker as soon as it starts, so save again with save-and-quit before switching off if you want to continue later.
 - Settings, board, clocks and moves are all kept. Without a suspended match the game starts at the title screen as new.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Taikyoku Igo: Heisei Kiin save map](Taikyoku-Igo-Heisei-Kiin-Save-map)**
+- SRAM 0x0-0xcad3 (51,924 bytes) <-> RAM 0xd
+
+**Checksum:** None. There is no checksum or CRC anywhere on the save path. The only protection is a 32-byte Shift-JIS resume key at cartridge SRAM 0x01E4 (written by 8000:0122 from ROM 8000:0145 when the player saves and quits); at power-on 8000:002B compares it with the ROM copy and wipes it to 0xFF either way, so a suspended game resumes exactly once and any mismatch boots as a new session.
+
+**What the save holds:** 60 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, board, size record ptr, black is computer, com level, board size index, handicap index and more.
 
 ## Controls
 

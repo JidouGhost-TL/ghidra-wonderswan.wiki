@@ -6,7 +6,7 @@
 
 **Ultraman: Hikari no Kuni no Shisha** (Japanese: ウルトラマン 光の国の使者) is a WonderSwan Color game. **Release:** Japan: 21 June 2001. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -49,16 +49,11 @@ The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04
 
 ## Save data
 
+**Detailed save map:** [Ultraman: Hikari no Kuni no Shisha save map](Ultraman-Hikari-no-Kuni-no-Shisha-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x4062-0x4075 (20 bytes) <-> RAM 0x14027
-- SRAM 0x407e-0x40b4 (55 bytes) <-> RAM 0x14031
-- SRAM 0x40c8-0x40e7 (32 bytes) <-> RAM 0x14052
-
-**Checksum:** Each save block keeps a 2-byte check (low byte = 8-bit sum, high byte = 8-bit XOR) computed over the data bytes after the 4-byte header, stored u16le at the block start next to the 'UM' marker (checksum routine e000:0f00, stamped by the writer e000:0fa9, verified per copy by e000:0f6d). On mismatch the game repairs the bad copy from the good one (e000:0f1b) and, at boot, rewrites defaults when both copies fail (e000:0x1220). Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 29 fields are mapped, including settings block checksum, settings block marker, right button upper action, right button lower action, upper-left button group, lower-left button group, settings block copy, story block checksum, story block marker, play level setting, saved story play level, story continue stage, stages reached, per-stage event flags and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ultraman-hikari-no-kuni-no-shisha/ultraman-hikari-no-kuni-no-shisha.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -69,11 +64,16 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Option > Button Setup: punch<->kick and special<->move rows swap the assignments; choose the save row to keep them.
 - Everything is kept on the cartridge's battery-backed memory, each record stored twice so a damaged copy can be recovered.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ultraman-hikari-no-kuni-no-shisha/ultraman-hikari-no-kuni-no-shisha.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Ultraman: Hikari no Kuni no Shisha save map](Ultraman-Hikari-no-Kuni-no-Shisha-Save-map)**
+- SRAM 0x4062-0x4075 (20 bytes) <-> RAM 0x14027
+- SRAM 0x407e-0x40b4 (55 bytes) <-> RAM 0x14031
+- SRAM 0x40c8-0x40e7 (32 bytes) <-> RAM 0x14052
+
+**Checksum:** Each save block keeps a 2-byte check (low byte = 8-bit sum, high byte = 8-bit XOR) computed over the data bytes after the 4-byte header, stored u16le at the block start next to the 'UM' marker (checksum routine e000:0f00, stamped by the writer e000:0fa9, verified per copy by e000:0f6d). On mismatch the game repairs the bad copy from the good one (e000:0f1b) and, at boot, rewrites defaults when both copies fail (e000:0x1220). Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 29 fields are mapped, including settings block checksum, settings block marker, right button upper action, right button lower action, upper-left button group, lower-left button group, settings block copy, story block checksum, story block marker, play level setting, saved story play level, story continue stage, stages reached, per-stage event flags and more.
 
 ## Technical notes
 

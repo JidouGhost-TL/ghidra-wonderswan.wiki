@@ -6,7 +6,7 @@
 
 **Uzumaki: Denshi Kaiki Hen** (Japanese: うずまき 〜電視怪奇篇〜) is a WonderSwan game. **Release:** Japan: 3 February 2000. It was probably developed and published by Omega Micott. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `4c8166e0632bdb8c098d586a7b1522ed7b63b5f7`).
 
-**What's documented here:** save memory error screen that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** save memory error screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -51,15 +51,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Uzumaki: Denshi Kaiki Hen save map](Uzumaki-Denshi-Kaiki-Hen-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-denshi-kaiki-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-denshi-kaiki-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- cartridge EEPROM 0x4-0x15 (18 bytes) <-> RAM 0x0643
-- cartridge EEPROM 0x5e-0x5f (2 bytes) <-> RAM 0x0655
-
-**Checksum:** The story record is protected by a 16-bit word sum: the ten little-endian words at bytes 0x02-0x15 (magic "UZ" through story mark 6) are added with carry dropped and stored at bytes 0x16-0x17. The writer accumulates it at 4000:5c73 and the title menu rechecks it at 4000:5dc6; on mismatch the save is silently ignored and the cursor starts on New Game instead of Continue. The pages-read bits, bonus record and unused area are outside the checksum.
-
-**What the save holds:** 22 fields are mapped, including format mark, save magic, current page, read position, resume point, text speed, background brightness, checksum, pages read.
+**Sample save file:** [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-denshi-kaiki-hen/uzumaki-denshi-kaiki-hen.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -70,11 +66,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Reaching an ending unlocks the ??? item on the title menu.
 - Holding a button combination at power-on opens a prompt that can erase everything after two confirmations.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-denshi-kaiki-hen/uzumaki-denshi-kaiki-hen.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-denshi-kaiki-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-denshi-kaiki-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Uzumaki: Denshi Kaiki Hen save map](Uzumaki-Denshi-Kaiki-Hen-Save-map)**
+- cartridge EEPROM 0x4-0x15 (18 bytes) <-> RAM 0x0643
+- cartridge EEPROM 0x5e-0x5f (2 bytes) <-> RAM 0x0655
+
+**Checksum:** The story record is protected by a 16-bit word sum: the ten little-endian words at bytes 0x02-0x15 (magic "UZ" through story mark 6) are added with carry dropped and stored at bytes 0x16-0x17. The writer accumulates it at 4000:5c73 and the title menu rechecks it at 4000:5dc6; on mismatch the save is silently ignored and the cursor starts on New Game instead of Continue. The pages-read bits, bonus record and unused area are outside the checksum.
+
+**What the save holds:** 22 fields are mapped, including format mark, save magic, current page, read position, resume point, text speed, background brightness, checksum, pages read.
 
 ## Controls
 

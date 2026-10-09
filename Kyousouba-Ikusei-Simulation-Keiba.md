@@ -6,7 +6,7 @@
 
 **Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
 
-**What's documented here:** 1 password with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** 1 password with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -46,9 +46,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
-The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+**Detailed save map:** [Kyousouba Ikusei Simulation: Keiba save map](Kyousouba-Ikusei-Simulation-Keiba-Save-map): every field, where it sits and what it means.
 
-**What the save holds:** 72 fields are mapped, including header magic, checksum, save magic, funds high, funds, total prize, week counter, race class, horse name, horse age, weight raw, career weeks, fill 06BE, backup block and more.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kyousouba-ikusei-simulation-keiba/kyousouba-ikusei-simulation-keiba.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -57,9 +59,9 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 - If the save is missing or broken the game says so and starts over instead.
 - There is a single stable per cartridge; starting over erases it.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
-**Detailed map of the saved fields traced so far: [Kyousouba Ikusei Simulation: Keiba save map](Kyousouba-Ikusei-Simulation-Keiba-Save-map)**
+**What the save holds:** 72 fields are mapped, including header magic, checksum, save magic, funds high, funds, total prize, week counter, race class, horse name, horse age, weight raw, career weeks, fill 06BE, backup block and more.
 
 ## Controls
 

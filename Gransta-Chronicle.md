@@ -6,7 +6,7 @@
 
 **Gransta Chronicle** (Japanese: グランスタ クロニクル) is a WonderSwan Color game. **Release:** Japan: 13 June 2002. It was developed and published by Megatron. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`).
 
-**What's documented here:** save-reset prompt at power-on that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** save-reset prompt at power-on that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -55,6 +55,19 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Gransta Chronicle save map](Gransta-Chronicle-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gransta-chronicle/gransta-chronicle.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Save from the field: press START, choose the first entry (Save), then answer yes; the "saved" message confirms it.
+- There is one save. Saving again replaces it.
+- To load, choose CONTINUE on the title screen. CONTINUE can only be chosen when a valid save exists; otherwise the game starts with name entry.
+- The party data (characters, money, items) is also saved by itself whenever money changes (buying and selling) and after a link-cable exchange, but your place on the map is only kept by the menu save.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -65,19 +78,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the three save blocks ends with a 16-bit checksum stored little-endian right after the block: the sum of all block bytes plus 0xFF, masked to 16 bits (field block 4E22-6C35 summed at 6C36, event block 6C38-70E7 at 70E8, party block 70EA-7EF9 at 7EFA). On mismatch the title screen treats the save as absent (CONTINUE stays unavailable). Writers e000:10F8/2AB8/F980, checkers e000:1121/2AE1/F9A9 via e000:0FE2.
 
 **What the save holds:** 63 fields are mapped, including live game memory (not save data), save marker, field snapshot: overlap with event block, field snapshot checksum, event: script data segment, event block checksum, party size, party member 1: character number, party member 1: name, party member 1: level, party member 1: experience, party member 1: experience for next level, party member 1: base battle stats, party member 1: HP and more.
-
-**How to save and load:**
-
-- Save from the field: press START, choose the first entry (Save), then answer yes; the "saved" message confirms it.
-- There is one save. Saving again replaces it.
-- To load, choose CONTINUE on the title screen. CONTINUE can only be chosen when a valid save exists; otherwise the game starts with name entry.
-- The party data (characters, money, items) is also saved by itself whenever money changes (buying and selling) and after a link-cable exchange, but your place on the map is only kept by the menu save.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gransta-chronicle/gransta-chronicle.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Gransta Chronicle save map](Gransta-Chronicle-Save-map)**
 
 ## Controls
 

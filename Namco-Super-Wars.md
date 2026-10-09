@@ -6,7 +6,7 @@
 
 **Namco Super Wars** (Japanese: ナムコスーパーウォーズ) is a WonderSwan Color game. **Release:** Japan: 31 October 2002. It was probably developed by Gantan and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,13 +18,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Namco Super Wars save map](Namco-Super-Wars-Save-map): every field, where it sits and what it means.
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 71 fields are mapped, including save_gap0f, save_gap0fb, save_gap0ff, save_gap106a, save_gap10a, save_gap12c, save_gap131b, save_gap13a, save_gap13b, save_gap13bb, save_gap13ed, save_gap, save_gap144d, save_gap17d and more.
-
-**Detailed map of the saved fields traced so far: [Namco Super Wars save map](Namco-Super-Wars-Save-map)**
 
 ## Controls
 

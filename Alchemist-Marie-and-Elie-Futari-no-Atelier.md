@@ -6,7 +6,7 @@
 
 **Alchemist Marie & Elie: Futari no Atelier** (Japanese: マリー&エリー 〜ふたりのアトリエ〜) is a WonderSwan Color game. **Release:** Japan: 25 October 2001. It was developed by Gust and published by Hearty Robin. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99d9d7f951ae589059f34e76aea7489ae4cd79f1`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,6 +18,19 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Alchemist Marie & Elie: Futari no Atelier save map](Alchemist-Marie-and-Elie-Futari-no-Atelier-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/alchemist-marie-and-elie-futari-no-atelier/alchemist-marie-and-elie-futari-no-atelier.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Save from the workshop: open the command menu, choose System, then Save.
+- Pick one of three slots (Data 1-3); a used slot asks for confirmation. Each slot shows the date, money and number of accepted requests.
+- There is no automatic saving of game progress; only the shared extras/item-album record is updated by itself during play.
+- To load: at power-on press A on the title picture; if a save exists the menu gains a Continue item with the cursor on it. You can also load from System, then Load.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -27,19 +40,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each slot record carries an 8-bit wrapping sum of bytes 0x000-0x9A5 stored at 0x9A6, and the shared extras/album record uses the same sum over 0x000-0x403 stored at 0x404, followed by an unchecked constant 0x63 byte; both are written by c000:992d (sum core e000:14b8) and checked by c000:9960, which reports a missing "ME" magic, a bad sum, or OK. If copy A fails, the game tries copy B, then copy C, then a byte-wise majority vote across all three (c000:9e3e for slots, c000:a0b0 for the global record); bytes with no majority are erased, and a slot with no magic anywhere is simply treated as empty rather than corrupt.
 
 **What the save holds:** 50 fields are mapped, including slots copy A, slots copy B, slots copy C, slot magic, char mp max, char carried items, slot money, slot accepted requests, slot event flags, slot days left, slot request count, slot checksum, slot end marker, slot2 copy A and more.
-
-**How to save and load:**
-
-- Save from the workshop: open the command menu, choose System, then Save.
-- Pick one of three slots (Data 1-3); a used slot asks for confirmation. Each slot shows the date, money and number of accepted requests.
-- There is no automatic saving of game progress; only the shared extras/item-album record is updated by itself during play.
-- To load: at power-on press A on the title picture; if a save exists the menu gains a Continue item with the cursor on it. You can also load from System, then Load.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/alchemist-marie-and-elie-futari-no-atelier/alchemist-marie-and-elie-futari-no-atelier.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Alchemist Marie & Elie: Futari no Atelier save map](Alchemist-Marie-and-Elie-Futari-no-Atelier-Save-map)**
 
 ## Controls
 

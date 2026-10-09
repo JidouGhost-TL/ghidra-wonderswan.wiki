@@ -6,7 +6,7 @@
 
 **Gomoku Narabe & Reversi Touryuumon** (Japanese: 五目並べ&リバーシ 登龍門) is a WonderSwan game. **Release:** Japan: 13 January 2000. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`).
 
-**What's documented here:** message system test, system check screen, developer console list that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** message system test, system check screen, developer console list that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -98,10 +98,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Gomoku Narabe & Reversi Touryuumon save map](Gomoku-Narabe-and-Reversi-Touryuumon-Save-map): every field, where it sits and what it means.
 
-**Checksum:** None. The only protection is the 4-byte signature "MS" 01 03 at SRAM 0x7D00, compared against ROM a29b:000E by 8000:0802 at boot; on mismatch 8000:07E3 rewrites the signature and clears the option-valid flag, all four slot flags and both win counters, and the game shows a "save data initialised" message. The loaders (8000:60FB/7AB8) validate only the flag byte and the board[0]==3 marker.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 30 fields are mapped, including working memory, signature, background music, sound effects, cursor style, options saved, gomoku free match: game saved, gomoku free match: level, gomoku free match: side to move, gomoku free match: player colour, gomoku free match: rule set, gomoku free match: board, reversi free match: game saved, reversi free match: level and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gomoku-narabe-and-reversi-touryuumon/gomoku-narabe-and-reversi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -113,11 +114,10 @@ Found in the game code, but not reachable in the game and without a patch:
 - back. Finishing a free match clears its slot; the options screen settings
 - (music, sound effects, cursor) are kept too.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gomoku-narabe-and-reversi-touryuumon/gomoku-narabe-and-reversi-touryuumon.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** None. The only protection is the 4-byte signature "MS" 01 03 at SRAM 0x7D00, compared against ROM a29b:000E by 8000:0802 at boot; on mismatch 8000:07E3 rewrites the signature and clears the option-valid flag, all four slot flags and both win counters, and the game shows a "save data initialised" message. The loaders (8000:60FB/7AB8) validate only the flag byte and the board[0]==3 marker.
 
-**Detailed map of the saved fields traced so far: [Gomoku Narabe & Reversi Touryuumon save map](Gomoku-Narabe-and-Reversi-Touryuumon-Save-map)**
+**What the save holds:** 30 fields are mapped, including working memory, signature, background music, sound effects, cursor style, options saved, gomoku free match: game saved, gomoku free match: level, gomoku free match: side to move, gomoku free match: player colour, gomoku free match: rule set, gomoku free match: board, reversi free match: game saved, reversi free match: level and more.
 
 ## Controls
 

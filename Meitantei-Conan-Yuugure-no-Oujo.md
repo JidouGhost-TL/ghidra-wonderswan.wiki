@@ -6,7 +6,7 @@
 
 **Meitantei Conan: Yuugure no Oujo** (Japanese: 名探偵コナン 夕暮れの皇女) is a WonderSwan Color game. **Release:** Japan: 15 April 2001. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `36d8bc2ce7920d940943358d48f056f81055ab34`).
 
-**What's documented here:** hidden save transfer menu that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** hidden save transfer menu that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -49,16 +49,11 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 ## Save data
 
+**Detailed save map:** [Meitantei Conan: Yuugure no Oujo save map](Meitantei-Conan-Yuugure-no-Oujo-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x2af0-0x2b7b (140 bytes) <-> RAM 0x1920
-- SRAM 0x2000-0x2a13 (2,580 bytes) <-> RAM 0x1920
-- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
-
-**Checksum:** None. There is no checksum: at power-on (2000:0485) the game accepts the save when the 16-byte signature at 0x63E0 equals 'WONDERSWANCONAN3' (compared by 2000:43B2) and the own card status at 0x2AF0 is not FFFF; otherwise it plays the opening scene and re-initialises the save (2000:393F). The suspend snapshot at 0x6000 is validated the same way, by a second copy of the signature at 0x63F0 (2000:43E2/4382).
-
-**What the save holds:** 41 fields are mapped, including cast table, cast status, cast fields, profile slots, own status, own family name, own given name, own birth day, own birth month, own gender, own fav food, own fav colour, own fav sport, colour hw flag and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -69,11 +64,16 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load, switch on and press START at the title: with a save the game goes straight to the menu (シナリオ, コナン手帳, 灰原の部屋), and the scenario list shows your case files (FILE1 ...).
 - With empty memory the game instead starts the first-time setup and asks you to register your card.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Meitantei Conan: Yuugure no Oujo save map](Meitantei-Conan-Yuugure-no-Oujo-Save-map)**
+- SRAM 0x2af0-0x2b7b (140 bytes) <-> RAM 0x1920
+- SRAM 0x2000-0x2a13 (2,580 bytes) <-> RAM 0x1920
+- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
+
+**Checksum:** None. There is no checksum: at power-on (2000:0485) the game accepts the save when the 16-byte signature at 0x63E0 equals 'WONDERSWANCONAN3' (compared by 2000:43B2) and the own card status at 0x2AF0 is not FFFF; otherwise it plays the opening scene and re-initialises the save (2000:393F). The suspend snapshot at 0x6000 is validated the same way, by a second copy of the signature at 0x63F0 (2000:43E2/4382).
+
+**What the save holds:** 41 fields are mapped, including cast table, cast status, cast fields, profile slots, own status, own family name, own given name, own birth day, own birth month, own gender, own fav food, own fav colour, own fav sport, colour hw flag and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Digital Partner** (Japanese: デジタルパートナー) is a WonderSwan game. **Release:** Japan: 25 May 2000. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`).
 
-**What's documented here:** developer debug menu, battle test, sound test, ending launcher and more that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu, battle test, sound test, ending launcher and more that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -198,14 +198,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Digital Partner save map](Digital-Partner-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x6010-0x6155 (326 bytes) <-> RAM 0x0100
-
-**Checksum:** The save block is protected by a 16-bit byte-sum: the writer (4000:0348-035F) sums SRAM bytes 0x6000-0x6155 (344 bytes, magic included) and stores the total little-endian at 0x6156; the loader (4000:0308-0315) recomputes it after checking the "-DIGITALPARTNER-" magic. On a magic or checksum mismatch the continue option starts a new game instead (4000:185E sets mode 8). The character queues (0x0010) and album flags (0x7800) are not checksummed.
-
-**What the save holds:** 58 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-partner/digital-partner.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -215,11 +212,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - If the day had ended, continuing starts a new day with the clock back at 8:00.
 - Album unlock flags are kept in a separate area and survive starting a new game.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-partner/digital-partner.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Digital Partner save map](Digital-Partner-Save-map)**
+- SRAM 0x6010-0x6155 (326 bytes) <-> RAM 0x0100
+
+**Checksum:** The save block is protected by a 16-bit byte-sum: the writer (4000:0348-035F) sums SRAM bytes 0x6000-0x6155 (344 bytes, magic included) and stores the total little-endian at 0x6156; the loader (4000:0308-0315) recomputes it after checking the "-DIGITALPARTNER-" magic. On a magic or checksum mismatch the continue option starts a new game instead (4000:185E sets mode 8). The character queues (0x0010) and album flags (0x7800) are not checksummed.
+
+**What the save holds:** 58 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
 
 ## Controls
 

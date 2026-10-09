@@ -6,7 +6,7 @@
 
 **Uzumaki: Noroi Simulation** (Japanese: うずまき 〜呪いシミュレーション〜) is a WonderSwan game. **Release:** Japan: 4 March 2000. It was developed and published by Omega Micott. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`).
 
-**What's documented here:** save memory error screen that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** save memory error screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -51,6 +51,19 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Uzumaki: Noroi Simulation save map](Uzumaki-Noroi-Simulation-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-noroi-simulation/uzumaki-noroi-simulation.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Saving is manual. On the town map press A to open the command menu, scroll down to System, choose Save, pick one of the three slots and confirm.
+- A saved slot is labelled with its scenario number (for example "2. Scenario 1"); empty slots read "no data".
+- To load, choose Continue on the title screen and pick a slot. Continue only appears once a valid save exists.
+- The snail-raising mode keeps its own separate record, saved when you leave that mode.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -62,19 +75,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each story slot stores a 16-bit sum (mod 0x10000) of all 109 little-endian words of the slot with the checksum word itself treated as zero; the sum lives at slot offset +02 and a slot whose sum mismatches is treated as empty. The saver (4000:bc5b) stamps "UZ" at RAM 04e1, zeroes 04e3, sums words 04e1-05ba and stores the result at 04e3 before writing words to EEPROM address (slot+1)*0x100; the checker (4000:bce3) requires the "UZ" mark and equality of mark + words 2..108 against word 1, returning the scenario byte or 0xFFFF. The snail record uses the same sum over 23 words at 0004-0031, stored at +02 (saver 4000:bd3f, checker 4000:bdbd returning 1/0).
 
 **What the save holds:** 37 fields are mapped, including format mark, snail-raising record: mark, save slot n (n=1  3), slot mark, slot checksum, scenario, current location, lives, item table at scenario start, script base, not used.
-
-**How to save and load:**
-
-- Saving is manual. On the town map press A to open the command menu, scroll down to System, choose Save, pick one of the three slots and confirm.
-- A saved slot is labelled with its scenario number (for example "2. Scenario 1"); empty slots read "no data".
-- To load, choose Continue on the title screen and pick a slot. Continue only appears once a valid save exists.
-- The snail-raising mode keeps its own separate record, saved when you leave that mode.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-noroi-simulation/uzumaki-noroi-simulation.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Uzumaki: Noroi Simulation save map](Uzumaki-Noroi-Simulation-Save-map)**
 
 ## Controls
 

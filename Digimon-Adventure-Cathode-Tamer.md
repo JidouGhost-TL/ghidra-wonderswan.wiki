@@ -6,7 +6,7 @@
 
 **Digimon Adventure: Cathode Tamer** (Japanese: デジモンアドベンチャー カソードテイマー) is a WonderSwan game. **Release:** Japan: 20 January 2000. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0b54cc1d350ab92c42ce8214784389b994562bf6`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digimon Adventure: Cathode Tamer save map](Digimon-Adventure-Cathode-Tamer-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected poly 0x1021, init 0), computed by d000:0580 over the length field, the 2847 data bytes and the end marker (copy bytes 1..0xB22) and stored low byte first right after the end marker. Loading (d000:5474) rejects a copy with a wrong start marker (code 1), wrong end marker (2) or CRC mismatch (3), and the loader (d000:5741) falls back from copy 0 to copy 1, then to no-save behavior (title hides Continue; boot starts a new game). The same CRC routine also checks link-cable packets (d000:5aee/5cda).
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 52 fields are mapped, including game work memory, copy start marker, copy length, game tag, resume mode, battle points, Digimon list, record: in use, record: species, record: step counters, id-list count, Digimon count, event triggers, Digimon capacity and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-cathode-tamer/digimon-adventure-cathode-tamer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Continue puts you back on the map at the terminal where you saved.
 - はじめから (New Game) starts over with name entry.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-cathode-tamer/digimon-adventure-cathode-tamer.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected poly 0x1021, init 0), computed by d000:0580 over the length field, the 2847 data bytes and the end marker (copy bytes 1..0xB22) and stored low byte first right after the end marker. Loading (d000:5474) rejects a copy with a wrong start marker (code 1), wrong end marker (2) or CRC mismatch (3), and the loader (d000:5741) falls back from copy 0 to copy 1, then to no-save behavior (title hides Continue; boot starts a new game). The same CRC routine also checks link-cable packets (d000:5aee/5cda).
 
-**Detailed map of the saved fields traced so far: [Digimon Adventure: Cathode Tamer save map](Digimon-Adventure-Cathode-Tamer-Save-map)**
+**What the save holds:** 52 fields are mapped, including game work memory, copy start marker, copy length, game tag, resume mode, battle points, Digimon list, record: in use, record: species, record: step counters, id-list count, Digimon count, event triggers, Digimon capacity and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Digimon Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Hong Kong: release date unknown. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `5cc59ec1687fe83ec5fb048d3dfc37849747df34`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,12 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digimon Ver. WonderSwan save map](Digimon-Ver-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each of the two save copies ends with a 2-byte check value: a table CRC over the length field, the 859 data bytes and the end mark (copy+1 through copy+0x35e, 862 bytes), starting from 0, which equals CRC-16/KERMIT with its two bytes swapped, stored high byte first (code d000:051e/054a; tables in ROM at file offsets 0x1d055e and 0x1d065e). The checker (d000:6cb4) returns 0 when it matches, 1/2/3 for a bad start mark, end mark or check value. On mismatch the loader (d000:6c45) tries the backup copy, and if both fail the game starts over instead of loading.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:6b61`; reads `d000:6c45`.
-
-**What the save holds:** 69 fields are mapped, including work area (not save data), copy A: start mark, copy A: data length, copy A: game data, copy A: end mark, copy A: check value, copy B: start mark, copy B: data length, copy B: game data, copy B: end mark, copy B: check value, clock: sub-second, clock: seconds, clock: minutes and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-ver-wonderswan/digimon-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -33,11 +32,12 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 - If the main copy is damaged the game loads the backup copy instead; if both are damaged it starts a new game.
 - At the title screen there is also an option to erase the save data (it asks for confirmation first).
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-ver-wonderswan/digimon-ver-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each of the two save copies ends with a 2-byte check value: a table CRC over the length field, the 859 data bytes and the end mark (copy+1 through copy+0x35e, 862 bytes), starting from 0, which equals CRC-16/KERMIT with its two bytes swapped, stored high byte first (code d000:051e/054a; tables in ROM at file offsets 0x1d055e and 0x1d065e). The checker (d000:6cb4) returns 0 when it matches, 1/2/3 for a bad start mark, end mark or check value. On mismatch the loader (d000:6c45) tries the backup copy, and if both fail the game starts over instead of loading.
 
-**Detailed map of the saved fields traced so far: [Digimon Ver. WonderSwan save map](Digimon-Ver-WonderSwan-Save-map)**
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:6b61`; reads `d000:6c45`.
+
+**What the save holds:** 69 fields are mapped, including work area (not save data), copy A: start mark, copy A: data length, copy A: game data, copy A: end mark, copy A: check value, copy B: start mark, copy B: data length, copy B: game data, copy B: end mark, copy B: check value, clock: sub-second, clock: seconds, clock: minutes and more.
 
 ## Controls
 

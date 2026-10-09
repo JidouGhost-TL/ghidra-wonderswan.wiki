@@ -6,7 +6,7 @@
 
 **Mahjong Touryuumon** (Japanese: 麻雀登龍門) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Chat Noir and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `281079b22cb213ee4dda5c304b5b5be028130929`).
 
-**What's documented here:** system check screen, scene select list (@sample) that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** system check screen, scene select list (@sample) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -74,6 +74,20 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Mahjong Touryuumon save map](Mahjong-Touryuumon-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mahjong-touryuumon/mahjong-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- This game saves by itself: there is no save command. Everything is kept on the cartridge as soon as it changes.
+- A player file is created when you enter a name on the file screen after power-on (A on an empty "NO DATA" slot).
+- Match records, money, rule settings, unlocked opponents and the Option settings are updated during and after each game.
+- To load, choose your player file on the file screen at power-on and press A; B deletes a file.
+- The cartridge holds three player files; the Option settings (music, sound effects, match music) are shared by all three.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -87,20 +101,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `4000:102c`, `4000:0ff1`, `4000:f5e9`, `4000:587c`, `4000:f2db`, `4000:ee0a`; reads `4000:102c`, `4000:f938`, `4000:e53d`.
 
 **What the save holds:** 61 fields are mapped, including magic, opt bgm, opt se, opt match bgm, p1 name, p1 money, p1 games total, p1 in use, p1 rules free kuitan, p1 rules free sanrenkou, p1 rules free tsumo pinfu, p1 rules free ippatsu, p1 rules free south noten, p1 rules free dobon and more.
-
-**How to save and load:**
-
-- This game saves by itself: there is no save command. Everything is kept on the cartridge as soon as it changes.
-- A player file is created when you enter a name on the file screen after power-on (A on an empty "NO DATA" slot).
-- Match records, money, rule settings, unlocked opponents and the Option settings are updated during and after each game.
-- To load, choose your player file on the file screen at power-on and press A; B deletes a file.
-- The cartridge holds three player files; the Option settings (music, sound effects, match music) are shared by all three.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mahjong-touryuumon/mahjong-touryuumon.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Mahjong Touryuumon save map](Mahjong-Touryuumon-Save-map)**
 
 ## Controls
 

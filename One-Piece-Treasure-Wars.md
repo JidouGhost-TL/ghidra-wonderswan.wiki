@@ -6,7 +6,7 @@
 
 **One Piece: Treasure Wars** (Japanese: From TV animation ONE PIECE トレジャーウォーズ) is a WonderSwan Color game. **Release:** Japan: 3 January 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `55088795164170c24b243a1b572506f123064c0f`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [One Piece: Treasure Wars save map](One-Piece-Treasure-Wars-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x32-0x37 (6 bytes) <-> RAM 0x0a91
-
-**Checksum:** Each protected block starts with a check word holding the bitwise NOT of the 16-bit sum of every byte after it: the header word at 0x20 covers 0x22-0x95, and each slot word (0x96, 0x5A4, 0xAB2) covers the 0x50C bytes after it (writers 4000:030c/033a, verifiers 4000:02a4/02ce). An empty slot stores the correct value plus one (0x0000 for a zeroed body), so it always fails verification; a bad magic wipes and reformats the whole save at boot, a bad header check reformats too, and a bad slot check sends the continue menu back instead of loading.
-
-**What the save holds:** 125 fields are mapped, including magic, header check, header flags, header unlocks, slot0 check, slot0 game mode, slot0 sub state, slot0 script answer, slot0 turn count, slot0 acting rec, slot0 setting copy, slot0 char, slot0 charR turn order, slot0 charR pos x and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -35,11 +32,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load: on the main menu choose Continue (つづきから), answer YES to continue Story mode.
 - The game then asks whether to restart from the beginning of the saved island: YES loads the island-start copy, NO resumes the in-progress save.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [One Piece: Treasure Wars save map](One-Piece-Treasure-Wars-Save-map)**
+- SRAM 0x32-0x37 (6 bytes) <-> RAM 0x0a91
+
+**Checksum:** Each protected block starts with a check word holding the bitwise NOT of the 16-bit sum of every byte after it: the header word at 0x20 covers 0x22-0x95, and each slot word (0x96, 0x5A4, 0xAB2) covers the 0x50C bytes after it (writers 4000:030c/033a, verifiers 4000:02a4/02ce). An empty slot stores the correct value plus one (0x0000 for a zeroed body), so it always fails verification; a bad magic wipes and reformats the whole save at boot, a bad header check reformats too, and a bad slot check sends the continue menu back instead of loading.
+
+**What the save holds:** 125 fields are mapped, including magic, header check, header flags, header unlocks, slot0 check, slot0 game mode, slot0 sub state, slot0 script answer, slot0 turn count, slot0 acting rec, slot0 setting copy, slot0 char, slot0 charR turn order, slot0 charR pos x and more.
 
 ## Controls
 

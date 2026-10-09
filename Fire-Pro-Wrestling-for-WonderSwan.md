@@ -6,7 +6,7 @@
 
 **Fire Pro Wrestling for WonderSwan** (Japanese: ファイヤープロレスリング for ワンダースワン) is a WonderSwan game. **Release:** Japan: 31 August 2000. It was developed by Human Entertainment and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 5 ([retail ROM](Glossary#retail-rom) SHA-1 `fbb745b016cc710ff6f82ec3091a181415d8de61`).
 
-**What's documented here:** debug name codes (デバッグ１/２/３), music test that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** debug name codes (デバッグ１/２/３), music test that work on the unmodified game; partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -75,13 +75,13 @@ An ordinary row on the game's Option screen, "ミュージックテスト", for 
 
 ## Save data
 
+**Detailed save map:** [Fire Pro Wrestling for WonderSwan save map](Fire-Pro-Wrestling-for-WonderSwan-Save-map): every field, where it sits and what it means.
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 34 fields are mapped, including dyn_, dyn_1019e, dyn_101b, dyn_1062c, dyn_106b, dyn_106dc, dyn_131aa, dyn_131cc, dyn_131ee, dyn_132ba, dyn_132dc, dyn_132fe, dyn_1342b, dyn_1363b and more.
-
-**Detailed map of the saved fields traced so far: [Fire Pro Wrestling for WonderSwan save map](Fire-Pro-Wrestling-for-WonderSwan-Save-map)**
 
 ## Controls
 

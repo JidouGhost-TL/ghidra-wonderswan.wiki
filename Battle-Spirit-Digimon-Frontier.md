@@ -6,7 +6,7 @@
 
 **Battle Spirit: Digimon Frontier** (Japanese: バトルスピリット デジモンフロンティア) is a WonderSwan Color game. **Release:** Japan: 7 December 2002. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `fffb1aea34e0a96113cd10ba9de515000d27bfe6`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -25,14 +25,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Battle Spirit: Digimon Frontier save map](Battle-Spirit-Digimon-Frontier-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x78-0x147 (208 bytes) <-> RAM 0x0f930
-
-**Checksum:** None. No sum, CRC or hash is computed anywhere in the save or load path; a save is accepted when its first 8 bytes match "DIMPS Ve" (checked by the loader at 4000:F97B against the copy in the cartridge program, ROM file offset 0x34F94A), and any mismatch resets the whole block to defaults and writes it back. Every field is range-clamped by 4000:FB1D on each save instead, except match time and difficulty whose range checks are dead code.
-
-**What the save holds:** 26 fields are mapped, including work area low, work difficulty, work match time, magic, rank n kind, rank n name, rank n score, wins, match time, difficulty, work area high, console profile.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/battle-spirit-digimon-frontier/battle-spirit-digimon-frontier.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -43,11 +40,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - The second-to-last OPTION entry erases all stored data and restores the defaults.
 - The data lives in the cartridge's own battery-backed memory, not in the console.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/battle-spirit-digimon-frontier/battle-spirit-digimon-frontier.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Battle Spirit: Digimon Frontier save map](Battle-Spirit-Digimon-Frontier-Save-map)**
+- SRAM 0x78-0x147 (208 bytes) <-> RAM 0x0f930
+
+**Checksum:** None. No sum, CRC or hash is computed anywhere in the save or load path; a save is accepted when its first 8 bytes match "DIMPS Ve" (checked by the loader at 4000:F97B against the copy in the cartridge program, ROM file offset 0x34F94A), and any mismatch resets the whole block to defaults and writes it back. Every field is range-clamped by 4000:FB1D on each save instead, except match time and difficulty whose range checks are dead code.
+
+**What the save holds:** 26 fields are mapped, including work area low, work difficulty, work match time, magic, rank n kind, rank n name, rank n score, wins, match time, difficulty, work area high, console profile.
 
 ## Controls
 

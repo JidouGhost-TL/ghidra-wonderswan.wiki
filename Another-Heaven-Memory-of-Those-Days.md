@@ -6,7 +6,7 @@
 
 **Another Heaven: Memory of Those Days** (Japanese: アナザヘヴン〜memory of those days〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed and published by Omega Micott. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `caf4a8de853ded732b2a72619acf2784eeceafc7`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -25,15 +25,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Another Heaven: Memory of Those Days save map](Another-Heaven-Memory-of-Those-Days-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- cartridge EEPROM 0x4-0x23 (32 bytes) <-> RAM 0x0200
-- cartridge EEPROM 0x200-0x21f (32 bytes) <-> RAM 0x0222
-
-**Checksum:** Each 32-byte record (the shared "SY" settings at 0x004 and each "AH" slot at 0x200/0x400/0x600) stores a 16-bit sum of its 16 words with the check word itself (+2) counted as 0, written by 4200:800d/4200:7e77 and verified by 4200:8093/4200:7f0f; a slot with a bad marker or sum is listed as empty (0xffff), and bad settings at boot are replaced with defaults and re-saved. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 35 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/another-heaven-memory-of-those-days/another-heaven-memory-of-those-days.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -44,11 +40,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - If a note is damaged it shows as empty; if the whole memory is unformatted the game clears it on start-up.
 - Holding the erase button combination at power-on opens a screen that wipes all notes.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/another-heaven-memory-of-those-days/another-heaven-memory-of-those-days.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Another Heaven: Memory of Those Days save map](Another-Heaven-Memory-of-Those-Days-Save-map)**
+- cartridge EEPROM 0x4-0x23 (32 bytes) <-> RAM 0x0200
+- cartridge EEPROM 0x200-0x21f (32 bytes) <-> RAM 0x0222
+
+**Checksum:** Each 32-byte record (the shared "SY" settings at 0x004 and each "AH" slot at 0x200/0x400/0x600) stores a 16-bit sum of its 16 words with the check word itself (+2) counted as 0, written by 4200:800d/4200:7e77 and verified by 4200:8093/4200:7f0f; a slot with a bad marker or sum is listed as empty (0xffff), and bad settings at boot are replaced with defaults and re-saved. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 35 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
 
 ## Online features
 

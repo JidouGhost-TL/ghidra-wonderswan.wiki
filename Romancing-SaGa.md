@@ -6,7 +6,7 @@
 
 **Romancing SaGa** (Japanese: ロマンシング サ・ガ) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by Kan Navi and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `06fcc9aad3ae478db6eed27621af4f56a6488a67`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -24,14 +24,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Romancing SaGa save map](Romancing-SaGa-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x40-0xeeb (3,756 bytes) <-> RAM 0xc60e
-
-**Checksum:** Each of the 4 slots is protected by a 16-bit byte sum over its 0xEAC bytes, stored little-endian in the slot table (writer c000:02d2, checker c000:12e7). At power-on (c000:1257) and whenever the save/load list opens (c000:0428), a used slot whose sum mismatches is silently erased (filled with 0xCC, flag cleared); the header itself has no checksum, and a bad header signature reformats the whole save area instead.
-
-**What the save holds:** 65 fields are mapped, including signature, last slot, slot1 checksum, slot1 used, slot2 checksum, slot2 used, slot3 checksum, slot3 used, slot4 checksum, slot4 used, slots, y assign, opt sound, opt b button and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/romancing-saga/romancing-saga.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -41,11 +38,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load: at the title screen choose LOAD (only selectable when a save exists), pick a slot and answer Yes.
 - If a slot's data is damaged the game quietly empties that slot when it is powered on or the list is opened.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/romancing-saga/romancing-saga.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Romancing SaGa save map](Romancing-SaGa-Save-map)**
+- SRAM 0x40-0xeeb (3,756 bytes) <-> RAM 0xc60e
+
+**Checksum:** Each of the 4 slots is protected by a 16-bit byte sum over its 0xEAC bytes, stored little-endian in the slot table (writer c000:02d2, checker c000:12e7). At power-on (c000:1257) and whenever the save/load list opens (c000:0428), a used slot whose sum mismatches is silently erased (filled with 0xCC, flag cleared); the header itself has no checksum, and a bad header signature reformats the whole save area instead.
+
+**What the save holds:** 65 fields are mapped, including signature, last slot, slot1 checksum, slot1 used, slot2 checksum, slot2 used, slot3 checksum, slot3 used, slot4 checksum, slot4 used, slots, y assign, opt sound, opt b button and more.
 
 ## Controls
 

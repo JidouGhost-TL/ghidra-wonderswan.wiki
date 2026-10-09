@@ -6,7 +6,7 @@
 
 **Flash Koibito-kun** (Japanese: FLASH 恋人クン) is a WonderSwan Color game. **Release:** Japan: 28 December 2000. It was developed by Koto Laboratory and published by Kobunsha. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Flash Koibito-kun save map](Flash-Koibito-kun-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- cartridge EEPROM 0x0-0x1f (32 bytes) <-> RAM 0x0ad
-
-**Checksum:** The bytes at 0x0200 hold a 16-bit checksum: the sum (mod 0x10000) of the 256 little-endian words at 0x0000-0x01FF, kept correct after every write (delta-adjusted at 4000:cc65, or fully recomputed at 4000:ccbf). At power-on the game recomputes it (4000:cceb) and silently erases the whole game area (4000:ca1e) if it does not match.
-
-**What the save holds:** 17 fields are mapped, including stages reached (boy), stages reached (girl), last chosen hero, demo number, (inside boy stage-6 record) also RNG seed, checksum, console memory, not this game's save.
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/flash-koibito-kun/flash-koibito-kun.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -35,11 +32,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To continue, turn the game on: with a save it opens the DATA screen for your last hero instead of the opening story.
 - Leaving the title screen idle plays an attract demo (the game remembers which demo is next).
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/flash-koibito-kun/flash-koibito-kun.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Flash Koibito-kun save map](Flash-Koibito-kun-Save-map)**
+- cartridge EEPROM 0x0-0x1f (32 bytes) <-> RAM 0x0ad
+
+**Checksum:** The bytes at 0x0200 hold a 16-bit checksum: the sum (mod 0x10000) of the 256 little-endian words at 0x0000-0x01FF, kept correct after every write (delta-adjusted at 4000:cc65, or fully recomputed at 4000:ccbf). At power-on the game recomputes it (4000:cceb) and silently erases the whole game area (4000:ca1e) if it does not match.
+
+**What the save holds:** 17 fields are mapped, including stages reached (boy), stages reached (girl), last chosen hero, demo number, (inside boy stage-6 record) also RNG seed, checksum, console memory, not this game's save.
 
 ## Controls
 

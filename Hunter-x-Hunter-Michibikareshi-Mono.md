@@ -6,7 +6,7 @@
 
 **Hunter × Hunter: Michibikareshi Mono** (Japanese: HUNTER×HUNTER 〜導かれし者〜) is a WonderSwan Color game. **Release:** Japan: 23 August 2001. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`).
 
-**What's documented here:** developer options menu, developer options menu (hold-B version), control all battle slots (BATTL), nen mini-game: opponent frozen (MINI) and more that you can open with a patch from this page; 35 passwords with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer options menu, developer options menu (hold-B version), control all battle slots (BATTL), nen mini-game: opponent frozen (MINI) and more that you can open with a patch from this page; 35 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -214,6 +214,19 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
+**Detailed save map:** [Hunter × Hunter: Michibikareshi Mono save map](Hunter-x-Hunter-Michibikareshi-Mono-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-michibikareshi-mono/hunter-x-hunter-michibikareshi-mono.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game has four save files: AUTO SAVE and FILE I, II and III, kept on the cartridge.
+- AUTO SAVE is written by itself every time you come back to the city map (and at some story points), so it always holds your latest progress.
+- To save by hand: on the city map press START (the screen says START TO SAVE), choose FILE I, II or III with up/down and press A; an existing file asks before it is overwritten.
+- To load: on the title screen choose つづきから (Continue; the cursor starts there when a file exists), pick a file with up/down, press A and confirm ロードしますか? with A.
+
 The game's save code uses an EEPROM on the cartridge.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -228,19 +241,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `4000:8c39`; reads `4000:8bde`.
 
 **What the save holds:** 44 fields are mapped, including slot AUTO SAVE, slot FILE I, slot FILE II, slot FILE III, slot marker, game state at save time, month, day, hour, minute, time points left, location, event script segment, event script position and more.
-
-**How to save and load:**
-
-- The game has four save files: AUTO SAVE and FILE I, II and III, kept on the cartridge.
-- AUTO SAVE is written by itself every time you come back to the city map (and at some story points), so it always holds your latest progress.
-- To save by hand: on the city map press START (the screen says START TO SAVE), choose FILE I, II or III with up/down and press A; an existing file asks before it is overwritten.
-- To load: on the title screen choose つづきから (Continue; the cursor starts there when a file exists), pick a file with up/down, press A and confirm ロードしますか? with A.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-michibikareshi-mono/hunter-x-hunter-michibikareshi-mono.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Hunter × Hunter: Michibikareshi Mono save map](Hunter-x-Hunter-Michibikareshi-Mono-Save-map)**
 
 ## Controls
 

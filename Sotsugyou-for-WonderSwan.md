@@ -6,7 +6,7 @@
 
 **Sotsugyou for WonderSwan** (Japanese: 卒業 〜Graduation〜 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 16 December 1999. It was probably developed by Imageworks and published by Bandai Visual. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e461762566d529d1b103f119da50353902d180d7`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -24,10 +24,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Sotsugyou for WonderSwan save map](Sotsugyou-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each slot starts with a 16-bit check word equal to 1 plus the byte sum of the 0x56D bytes from slot+0x002 to slot+0x56E (computed by f000:188b, stored by the save writer f000:1832). A slot whose stored word differs from the recomputed sum is treated as empty and shown as unused on the slot list (f000:4ae7); the loader itself (f000:185e) does no checking. The gallery flags and new-game counter outside the slots are unprotected, and power-on only checks the "Graduation" signature, wiping all SRAM if it is missing (f000:1a56).
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 76 fields are mapped, including live checksum, signature, live state, slot, slot checksum, slot signature, slot people, person basic, person applied, person memory, person languages, person popularity, person refinement, person stamina and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sotsugyou-for-wonderswan/sotsugyou-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -36,11 +37,10 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To continue, choose the load option on the title menu and pick a filled slot.
 - The game does not save automatically; a game left unsaved is lost when the power is turned off.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sotsugyou-for-wonderswan/sotsugyou-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each slot starts with a 16-bit check word equal to 1 plus the byte sum of the 0x56D bytes from slot+0x002 to slot+0x56E (computed by f000:188b, stored by the save writer f000:1832). A slot whose stored word differs from the recomputed sum is treated as empty and shown as unused on the slot list (f000:4ae7); the loader itself (f000:185e) does no checking. The gallery flags and new-game counter outside the slots are unprotected, and power-on only checks the "Graduation" signature, wiping all SRAM if it is missing (f000:1a56).
 
-**Detailed map of the saved fields traced so far: [Sotsugyou for WonderSwan save map](Sotsugyou-for-WonderSwan-Save-map)**
+**What the save holds:** 76 fields are mapped, including live checksum, signature, live state, slot, slot checksum, slot signature, slot people, person basic, person applied, person memory, person languages, person popularity, person refinement, person stamina and more.
 
 ## Controls
 

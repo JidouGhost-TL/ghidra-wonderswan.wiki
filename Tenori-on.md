@@ -6,7 +6,7 @@
 
 **Tenori-on** (Japanese: TENORI-ON) is a WonderSwan game. **Release:** Japan: release date unknown. It was developed by Toshio Iwai and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, English text ([retail ROM](Glossary#retail-rom) SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -25,10 +25,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Tenori-on save map](Tenori-on-Save-map): every field, where it sits and what it means.
 
-**Checksum:** None. The save file has no checksum, magic, or version field: the writer (8000:4697) stores the grid and octave bytes as-is, and both the boot loader (8000:4139) and LOAD (8000:4820) copy them blindly without checking anything, so a corrupt byte would simply load as whatever value it holds. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 17 fields are mapped, including pattern file, note grid, octave, program memory, dir name, dir info, dir length, -.
+**Sample save file:** [cartridge SRAM (262,144 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tenori-on/tenori-on.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -38,11 +39,10 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - CLEAR wipes the current layer; EXIT closes the menu. Pressing B right after LOAD, CLEAR or SAVE undoes it.
 - Files stay on the cartridge when the power is off. The other layers, the tempo and the cursor are never saved.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (262,144 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tenori-on/tenori-on.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** None. The save file has no checksum, magic, or version field: the writer (8000:4697) stores the grid and octave bytes as-is, and both the boot loader (8000:4139) and LOAD (8000:4820) copy them blindly without checking anything, so a corrupt byte would simply load as whatever value it holds. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Tenori-on save map](Tenori-on-Save-map)**
+**What the save holds:** 17 fields are mapped, including pattern file, note grid, octave, program memory, dir name, dir info, dir length, -.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Final Fantasy IV** (Japanese: ファイナルファンタジーIV) is a WonderSwan Color game. **Release:** Japan: 29 March 2002. It was developed by Sting and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6d707e88c85d1b5ef708631e709668006a9ee244`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -61,14 +61,11 @@ The developers' start-up menu remains in the game, but normal play does not open
 
 ## Save data
 
+**Detailed save map:** [Final Fantasy IV save map](Final-Fantasy-IV-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x2250-0x2a56 (2,055 bytes) <-> RAM 0x1c8b
-
-**Checksum:** Each save is protected by a plain 32-bit sum of every byte in its area, stored low word first right after the data: each 2055-byte file at 2250+n*0x807 is summed into 797c+4n (2000:3407), and the whole suspend area 426c-797b is summed into 798c (2000:346e). At power-on the game recomputes both and writes ffffffff over any stored sum that does not match (2000:3540); a zero sum means the slot is empty and is skipped. Resuming a suspended game zeroes its checksum (4000:49a2), so a suspend works exactly once; loading a file zeroes it too (4000:440c).
-
-**What the save holds:** 61 fields are mapped, including signature, palette backup, suspend record (whole), play time minutes, play time hours, party formation, character records, character current HP, character max HP, character MP, character number, character level, character names, gil and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy-iv/final-fantasy-iv.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -78,11 +75,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load a save file: at the title choose load game (it appears once a save file exists).
 - If no save exists the title has no menu and a button press starts a new game.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy-iv/final-fantasy-iv.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Final Fantasy IV save map](Final-Fantasy-IV-Save-map)**
+- SRAM 0x2250-0x2a56 (2,055 bytes) <-> RAM 0x1c8b
+
+**Checksum:** Each save is protected by a plain 32-bit sum of every byte in its area, stored low word first right after the data: each 2055-byte file at 2250+n*0x807 is summed into 797c+4n (2000:3407), and the whole suspend area 426c-797b is summed into 798c (2000:346e). At power-on the game recomputes both and writes ffffffff over any stored sum that does not match (2000:3540); a zero sum means the slot is empty and is skipped. Resuming a suspended game zeroes its checksum (4000:49a2), so a suspend works exactly once; loading a file zeroes it too (4000:440c).
+
+**What the save holds:** 61 fields are mapped, including signature, palette backup, suspend record (whole), play time minutes, play time hours, party formation, character records, character current HP, character max HP, character MP, character number, character level, character names, gil and more.
 
 ## Controls
 

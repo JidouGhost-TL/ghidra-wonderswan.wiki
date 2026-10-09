@@ -6,7 +6,7 @@
 
 **Arc the Lad: Kishin Fukkatsu** (Japanese: アークザラッド 機神復活) is a WonderSwan Color game. **Release:** Japan: 4 July 2002. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`).
 
-**What's documented here:** developer debug menu (DEBUG MODE SELECT), battle setup (BATTLE DEBUG MODE), effect viewer (EFFECT DEBUG MODE), map and character warp (MAP & CHARA DEBUG MODE) and more that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu (DEBUG MODE SELECT), battle setup (BATTLE DEBUG MODE), effect viewer (EFFECT DEBUG MODE), map and character warp (MAP & CHARA DEBUG MODE) and more that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -160,14 +160,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Arc the Lad: Kishin Fukkatsu save map](Arc-the-Lad-Kishin-Fukkatsu-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x28-0x595 (1,390 bytes) <-> RAM 0x0800
-
-**Checksum:** Each save file and the suspend slot end with a plain 16-bit sum of all their bytes from the slot start (including the 8-byte marker) through the last data byte, stored little-endian in the 2 bytes right after the data (file 1: sum of 0020-0595 stored at 0596). It is computed at f000:32fa, written at f000:3255 and checked at f000:31f9; a file whose marker or sum mismatches is treated as empty. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 66 fields are mapped, including signature, file marker, location, window colour, party, item counts, money high, money low, play time: hours, play time: minutes, play time: seconds, play time: 1/76 s, party tile X, party tile Y and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/arc-the-lad-kishin-fukkatsu/arc-the-lad-kishin-fukkatsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -176,11 +173,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - The file list shows the place name, play time (hours:minutes) and the level, HP and MP of the party members.
 - To load, choose Load on the title screen (already selected when a save exists) and pick a file. Continue appears instead when only a suspended game exists.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/arc-the-lad-kishin-fukkatsu/arc-the-lad-kishin-fukkatsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Arc the Lad: Kishin Fukkatsu save map](Arc-the-Lad-Kishin-Fukkatsu-Save-map)**
+- SRAM 0x28-0x595 (1,390 bytes) <-> RAM 0x0800
+
+**Checksum:** Each save file and the suspend slot end with a plain 16-bit sum of all their bytes from the slot start (including the 8-byte marker) through the last data byte, stored little-endian in the 2 bytes right after the data (file 1: sum of 0020-0595 stored at 0596). It is computed at f000:32fa, written at f000:3255 and checked at f000:31f9; a file whose marker or sum mismatches is treated as empty. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 66 fields are mapped, including signature, file marker, location, window colour, party, item counts, money high, money low, play time: hours, play time: minutes, play time: seconds, play time: 1/76 s, party tile X, party tile Y and more.
 
 ## Controls
 

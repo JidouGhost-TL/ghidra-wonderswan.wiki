@@ -6,7 +6,7 @@
 
 **Digimon Tamers: Battle Spirit Ver. 1.5** (Japanese: デジモンテイマーズ バトルスピリットVer.1.5) is a WonderSwan Color game. **Release:** Japan: 27 April 2002. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3f39ff494a3d8dd9d55a2e7cf86b47f1c8e8a156`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -25,12 +25,12 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Digimon Tamers: Battle Spirit Ver. 1.5 save map](Digimon-Tamers-Battle-Spirit-Ver-1-5-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 180 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Digimon Tamers: Battle Spirit Ver. 1.5 save map](Digimon-Tamers-Battle-Spirit-Ver-1-5-Save-map)**
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Rockman EXE N1 Battle** (Japanese: ロックマンエグゼ N1バトル) is a WonderSwan Color game. **Release:** Japan: 8 August 2003. It was developed by Inti Creates and published by Capcom. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,20 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical n
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Rockman-EXE-N1-Battle-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Rockman EXE N1 Battle save map](Rockman-EXE-N1-Battle-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/rockman-exe-n1-battle/rockman-exe-n1-battle.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves to the cartridge when you choose to: open the PET menu and pick セーブ (Save), then confirm with A.
+- The save screen shows your Data Library count, number of battle chips and money before you confirm.
+- The game keeps two copies of the save, so a failed write does not lose the older copy.
+- To continue, start the game and press START at the title, then A; a saved game resumes at the PET menu.
+- Some system data is also written by itself the first time the game is switched on.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -29,20 +43,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save block carries a 16-bit sum of its payload bytes at header offset +4, after the INTI signature: the game save sums 0x466 bytes and the system data block sums 0xef0 bytes. The sum is computed when saving (2000:1188), checked at boot before use (2000:0db6, copy A then copy B, 3 tries each), and verified again over the RAM copy after loading (2000:144f); if both copies fail, the game behaves as if no save exists (new game / rebuilt system defaults).
 
 **What the save holds:** 58 fields are mapped, including game save, copy B, game save: signature, game save: checksum, game save: payload length, game save: format byte, game save: block number, game save: valid flag, program deck slots, chip folder, chip collection, money, play time ticks, system data, copy B, system data: header and more.
-
-**How to save and load:**
-
-- The game saves to the cartridge when you choose to: open the PET menu and pick セーブ (Save), then confirm with A.
-- The save screen shows your Data Library count, number of battle chips and money before you confirm.
-- The game keeps two copies of the save, so a failed write does not lose the older copy.
-- To continue, start the game and press START at the title, then A; a saved game resumes at the PET menu.
-- Some system data is also written by itself the first time the game is switched on.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/rockman-exe-n1-battle/rockman-exe-n1-battle.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Rockman EXE N1 Battle save map](Rockman-EXE-N1-Battle-Save-map)**
 
 ## Technical notes
 

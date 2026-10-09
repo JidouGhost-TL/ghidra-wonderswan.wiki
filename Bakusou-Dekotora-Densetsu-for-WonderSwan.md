@@ -6,7 +6,7 @@
 
 **Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Bakusou Dekotora Densetsu for WonderSwan save map](Bakusou-Dekotora-Densetsu-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x8-0xa7 (160 bytes) <-> RAM 0x03e0
-
-**Checksum:** The save is guarded by an 8-byte signature plus a checksum: the writer (2000:06ca) stores the letters DECOTORA at SRAM 0x0000 and the 16-bit sum of the 80 little-endian words at 0x0008-0x00a7 at 0x00a8. The loader (2000:0735, reached from title Continue via f000:d0ff) rejects the save unless the letters and the sum both match; on mismatch it copies nothing and Continue shows the no-save-data message. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 33 fields are mapped, including signature, current town, destination town, origin town, cargo kind of job, route leg, money (BP), player name, truck name, auto-save setting, loaded cargo, cargo kind, checksum.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/bakusou-dekotora-densetsu-for-wonderswan/bakusou-dekotora-densetsu-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -35,11 +32,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load: at the title press START, pick 全国制覇へ, then つづきからはじめる (Continue).
 - If the save is missing or damaged, Continue shows セーブデーターがありません (no save data).
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/bakusou-dekotora-densetsu-for-wonderswan/bakusou-dekotora-densetsu-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Bakusou Dekotora Densetsu for WonderSwan save map](Bakusou-Dekotora-Densetsu-for-WonderSwan-Save-map)**
+- SRAM 0x8-0xa7 (160 bytes) <-> RAM 0x03e0
+
+**Checksum:** The save is guarded by an 8-byte signature plus a checksum: the writer (2000:06ca) stores the letters DECOTORA at SRAM 0x0000 and the 16-bit sum of the 80 little-endian words at 0x0008-0x00a7 at 0x00a8. The loader (2000:0735, reached from title Continue via f000:d0ff) rejects the save unless the letters and the sum both match; on mismatch it copies nothing and Continue shows the no-save-data message. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 33 fields are mapped, including signature, current town, destination town, origin town, cargo kind of job, route leg, money (BP), player name, truck name, auto-save setting, loaded cargo, cargo kind, checksum.
 
 ## Technical notes
 

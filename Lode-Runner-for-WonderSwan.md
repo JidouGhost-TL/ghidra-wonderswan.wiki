@@ -6,7 +6,7 @@
 
 **Lode Runner for WonderSwan** (Japanese: ロードランナー for ワンダースワン) is a WonderSwan game. **Release:** Japan: 20 April 2000. It was probably developed by Aisystem Tokyo and published by Banpresto. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `847f51592f181aa68061900700149b86cdba651b`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,21 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Lode-Runner-for-WonderSwan-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Lode Runner for WonderSwan save map](Lode-Runner-for-WonderSwan-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/lode-runner-for-wonderswan/lode-runner-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- This game keeps its saved data on the cartridge (no battery: the data survives without power).
+- Stages you build in MAP EDIT are saved by choosing to save in the editor and picking MAP 1 or MAP 2 (two save spaces).
+- Saving over a space that already holds a map asks for confirmation first.
+- You can also pick one of 4 background tunes per map in the editor's Sound menu.
+- To load: title screen > MAP EDIT > continue (つづきから) > pick MAP 1 or MAP 2.
+- If the chosen space is empty the game shows "no map data to load".
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -31,21 +46,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `8000:6b2a`, `8000:6bd7`; reads `8000:6ad3`, `8000:6baa`, `8000:6bfd`.
 
 **What the save holds:** 18 fields are mapped, including MAP checksum, MAP valid marker, console owner data.
-
-**How to save and load:**
-
-- This game keeps its saved data on the cartridge (no battery: the data survives without power).
-- Stages you build in MAP EDIT are saved by choosing to save in the editor and picking MAP 1 or MAP 2 (two save spaces).
-- Saving over a space that already holds a map asks for confirmation first.
-- You can also pick one of 4 background tunes per map in the editor's Sound menu.
-- To load: title screen > MAP EDIT > continue (つづきから) > pick MAP 1 or MAP 2.
-- If the chosen space is empty the game shows "no map data to load".
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/lode-runner-for-wonderswan/lode-runner-for-wonderswan.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Lode Runner for WonderSwan save map](Lode-Runner-for-WonderSwan-Save-map)**
 
 ## Online features
 

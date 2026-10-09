@@ -6,7 +6,7 @@
 
 **Moero!! Pro Yakyuu Rookies** (Japanese: 燃えろ!!プロ野球 ルーキーズ) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was probably developed by TOSE and published by Jaleco. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e88e659cc04fc08a04b8c881f62fe086c5cdab06`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Moero!! Pro Yakyuu Rookies save map](Moero-Pro-Yakyuu-Rookies-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each of the 3 season slots starts with a 16-bit checksum word equal to the plain byte sum (mod 0x10000) of the 0x281 body bytes that follow it. A slot counts as used only if the recomputed sum matches the stored word and is nonzero; otherwise the slot shows NO DATA and cannot be loaded. Checksum code b000:e1fa (sum), title check c000:7c40, save-screen init 4000:266e, load-screen init 4000:28e6; the loader itself (b000:de6f) does not re-verify.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, wins, season day, same-opponent flag, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, batter: home runs, pitcher: earned run average and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/moero-pro-yakyuu-rookies/moero-pro-yakyuu-rookies.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - The slot then shows your team letter and the number of games played (for example "D team, 1 game").
 - To load: on the title menu choose Continue, then pick the slot on the "data load" list (empty slots show NO DATA).
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/moero-pro-yakyuu-rookies/moero-pro-yakyuu-rookies.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each of the 3 season slots starts with a 16-bit checksum word equal to the plain byte sum (mod 0x10000) of the 0x281 body bytes that follow it. A slot counts as used only if the recomputed sum matches the stored word and is nonzero; otherwise the slot shows NO DATA and cannot be loaded. Checksum code b000:e1fa (sum), title check c000:7c40, save-screen init 4000:266e, load-screen init 4000:28e6; the loader itself (b000:de6f) does not re-verify.
 
-**Detailed map of the saved fields traced so far: [Moero!! Pro Yakyuu Rookies save map](Moero-Pro-Yakyuu-Rookies-Save-map)**
+**What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, wins, season day, same-opponent flag, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, batter: home runs, pitcher: earned run average and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Ring Infinity** (Japanese: リング∞) is a WonderSwan game. **Release:** Japan: 10 August 2000. It was developed and published by Kadokawa Shoten. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9896d93c97381dc06b6f044de6c9bd112ca0c94b`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Ring Infinity save map](Ring-Infinity-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- cartridge EEPROM 0x0-0x19f (416 bytes) <-> RAM 0x0b97
-- cartridge EEPROM 0x1a0-0x33f (416 bytes) <-> RAM 0x0b97
-
-**Checksum:** Each 416-byte copy is 26 groups of 8 words and the 8th word of every group is the 16-bit sum of the 7 words before it; the loader (4000:801E, check at 4000:8052, writer 4000:7F4A) verifies every group, falls back to the backup copy when a bad group in the first copy lies before byte 0x150, and otherwise resets the save to defaults when any group or the F3 A1 1F 5F signature (checked at 4000:80D0) is wrong.
-
-**What the save holds:** 53 fields are mapped, including magic, bookmark flag, text speed, one-hand mode, checksum, save present flag, section history, section history length, checksum (all groups), backup copy, console owner data.
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ring-infinity/ring-infinity.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -37,11 +33,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Reaching an ending saves the play record automatically and clears the bookmark.
 - Delete Data on the title screen wipes the save.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ring-infinity/ring-infinity.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Ring Infinity save map](Ring-Infinity-Save-map)**
+- cartridge EEPROM 0x0-0x19f (416 bytes) <-> RAM 0x0b97
+- cartridge EEPROM 0x1a0-0x33f (416 bytes) <-> RAM 0x0b97
+
+**Checksum:** Each 416-byte copy is 26 groups of 8 words and the 8th word of every group is the 16-bit sum of the 7 words before it; the loader (4000:801E, check at 4000:8052, writer 4000:7F4A) verifies every group, falls back to the backup copy when a bad group in the first copy lies before byte 0x150, and otherwise resets the save to defaults when any group or the F3 A1 1F 5F signature (checked at 4000:80D0) is wrong.
+
+**What the save holds:** 53 fields are mapped, including magic, bookmark flag, text speed, one-hand mode, checksum, save present flag, section history, section history length, checksum (all groups), backup copy, console owner data.
 
 ## Online features
 

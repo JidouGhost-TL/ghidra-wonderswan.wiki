@@ -6,7 +6,7 @@
 
 **Wizardry Scenario 1: Proving Grounds of the Mad Overlord** (Japanese: ウィザードリィ シナリオ1 狂王の試練場) is a WonderSwan Color game. **Release:** Japan: 1 March 2001. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -24,10 +24,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Wizardry Scenario 1: Proving Grounds of the Mad Overlord save map](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Save-map): every field, where it sits and what it means.
 
-**Checksum:** The save is protected by a 32-bit plain sum: the unsigned sum of all 0x1190 bytes from 0x2FC2 to 0x4151 is stored little-endian at 0x4152 (computed in BX:AX by 2000:4D18, stored by 2000:4D3F after every roster or setting change; the backup copy carries its own sum at 0x54B2). At power-on 2000:4A60 checks two signatures (WANDER SWAN WIZ1 at 0x2FB2, 2000BANDAI/STING at 0x7FF0) plus this sum: if all pass, play continues; if the signatures pass but the sum fails, the backup is verified and copied back (2000:4D80); if a signature is bad, the whole 32 KiB is wiped and a fresh roster is generated.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 53 fields are mapped, including work area low, signature, roster, rec name, rec level, rec hp, rec hp max, rec ac base, rec ac mods, rec ac, rec stats, rec alignment, rec age, rec race and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/wizardry-scenario-1-proving-grounds-of-the-mad-overlord.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -37,11 +38,10 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To continue, switch on and choose START on the title menu; your characters are waiting in the castle.
 - The game also keeps a backup copy, made each time you choose START, and uses it if the main copy is damaged.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/wizardry-scenario-1-proving-grounds-of-the-mad-overlord.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** The save is protected by a 32-bit plain sum: the unsigned sum of all 0x1190 bytes from 0x2FC2 to 0x4151 is stored little-endian at 0x4152 (computed in BX:AX by 2000:4D18, stored by 2000:4D3F after every roster or setting change; the backup copy carries its own sum at 0x54B2). At power-on 2000:4A60 checks two signatures (WANDER SWAN WIZ1 at 0x2FB2, 2000BANDAI/STING at 0x7FF0) plus this sum: if all pass, play continues; if the signatures pass but the sum fails, the backup is verified and copied back (2000:4D80); if a signature is bad, the whole 32 KiB is wiped and a fresh roster is generated.
 
-**Detailed map of the saved fields traced so far: [Wizardry Scenario 1: Proving Grounds of the Mad Overlord save map](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Save-map)**
+**What the save holds:** 53 fields are mapped, including work area low, signature, roster, rec name, rec level, rec hp, rec hp max, rec ac base, rec ac mods, rec ac, rec stats, rec alignment, rec age, rec race and more.
 
 ## Online features
 

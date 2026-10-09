@@ -6,7 +6,7 @@
 
 **Morita Shougi for WonderSwan** (Japanese: 森田将棋 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed and published by Yuki Enterprise. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3ce41c90cfc1d53a89ade2c88e0b16cdc92c0268`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,12 +18,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Morita Shougi for WonderSwan save map](Morita-Shougi-for-WonderSwan-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 13 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Morita Shougi for WonderSwan save map](Morita-Shougi-for-WonderSwan-Save-map)**
 
 ## Controls
 

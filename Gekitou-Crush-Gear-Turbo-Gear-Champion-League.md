@@ -6,7 +6,7 @@
 
 **Gekitou! Crush Gear Turbo: Gear Champion League** (Japanese: 激闘!クラッシュギアTURBO ギアチャンピオンリーグ) is a WonderSwan Color game. **Release:** Japan: 10 August 2002. It was developed by Bandai and published by Wiz. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1bc1e831b9e2aefc59f2cac5f19f7d22be574fc1`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Gekitou! Crush Gear Turbo: Gear Champion League save map](Gekitou-Crush-Gear-Turbo-Gear-Champion-League-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x20-0x909 (2,282 bytes) <-> RAM 0xce02
-
-**Checksum:** Each 0x8EA-byte copy is protected by a 16-bit negated byte-sum: the check word equals minus the sum of the data bytes mod 0x10000, stored little-endian at copy+0xA9A (main 0x0ABA, backup 0x1556), computed by the routine at a000:0B6A. At power-on the game verifies the signature and both checks (a000:09D0) and restores a bad main copy from the backup (up to 4 tries); a bad backup is refreshed from a good main, and when neither copy checks out the game shows a message and wipes the save memory (a000:0B88 via a000:0BA4).
-
-**What the save holds:** 27 fields are mapped, including signature, main copy, event flags, money, month, check main, backup copy, check backup, not used.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gekitou-crush-gear-turbo-gear-champion-league/gekitou-crush-gear-turbo-gear-champion-league.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - The game never saves by itself; anything since your last save is lost when you switch off.
 - To load: on the title menu (Prologue / New Game / Load) choose Load; you continue at the club in the saved month.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gekitou-crush-gear-turbo-gear-champion-league/gekitou-crush-gear-turbo-gear-champion-league.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Gekitou! Crush Gear Turbo: Gear Champion League save map](Gekitou-Crush-Gear-Turbo-Gear-Champion-League-Save-map)**
+- SRAM 0x20-0x909 (2,282 bytes) <-> RAM 0xce02
+
+**Checksum:** Each 0x8EA-byte copy is protected by a 16-bit negated byte-sum: the check word equals minus the sum of the data bytes mod 0x10000, stored little-endian at copy+0xA9A (main 0x0ABA, backup 0x1556), computed by the routine at a000:0B6A. At power-on the game verifies the signature and both checks (a000:09D0) and restores a bad main copy from the backup (up to 4 tries); a bad backup is refreshed from a good main, and when neither copy checks out the game shows a message and wipes the save memory (a000:0B88 via a000:0BA4).
+
+**What the save holds:** 27 fields are mapped, including signature, main copy, event flags, money, month, check main, backup copy, check backup, not used.
 
 ## Controls
 

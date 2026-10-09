@@ -6,7 +6,7 @@
 
 **Inuyasha: Fuuun Emaki** (Japanese: 犬夜叉 〜風雲絵巻〜) is a WonderSwan Color game. **Release:** Japan: 27 July 2002. It was developed and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`).
 
-**What's documented here:** developer test program that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer test program that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -49,12 +49,11 @@ A complete developer test program left in the cartridge, dated 2002-06-24 on its
 
 ## Save data
 
+**Detailed save map:** [Inuyasha: Fuuun Emaki save map](Inuyasha-Fuuun-Emaki-Save-map): every field, where it sits and what it means.
 
-**Checksum:** The save block (SRAM 0x5000-0x545F) is protected by a 16-bit word sum plus 0x17EF stored at 0x503A: the writer (4000:834d) adds every saved word - flags masked to 0x30, progress words, per-character level/XP/equip/technique/bonus words, and per-map-point flags/X/Y/event/id - then adds 0x17EF; the loader (4000:84f8, check at 4000:869c) recomputes it, and on mismatch resets everything to new-game values, rewrites the save, and reports failure. Two saved words are excluded: the console-memory byte at 0x5038 and each map point's sprite handle (+8, always 0xFFFF). Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:834d`; reads `4000:84f8`.
-
-**What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char level (x5), char record +06  +0D (x5), char XP to next level (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/inuyasha-fuuun-emaki/inuyasha-fuuun-emaki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -64,11 +63,12 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 - Continue resumes on the chapter map; without a save the Story menu starts over.
 - One save only: each new save overwrites the previous one.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/inuyasha-fuuun-emaki/inuyasha-fuuun-emaki.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** The save block (SRAM 0x5000-0x545F) is protected by a 16-bit word sum plus 0x17EF stored at 0x503A: the writer (4000:834d) adds every saved word - flags masked to 0x30, progress words, per-character level/XP/equip/technique/bonus words, and per-map-point flags/X/Y/event/id - then adds 0x17EF; the loader (4000:84f8, check at 4000:869c) recomputes it, and on mismatch resets everything to new-game values, rewrites the save, and reports failure. Two saved words are excluded: the console-memory byte at 0x5038 and each map point's sprite handle (+8, always 0xFFFF). Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Inuyasha: Fuuun Emaki save map](Inuyasha-Fuuun-Emaki-Save-map)**
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:834d`; reads `4000:84f8`.
+
+**What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char level (x5), char record +06  +0D (x5), char XP to next level (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
 
 ## Controls
 

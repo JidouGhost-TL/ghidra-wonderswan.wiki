@@ -6,7 +6,7 @@
 
 **Terrors** (Japanese: TERRORS) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was probably developed by Megas and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `7148d750f12b5da9a0efd99f5a5a7ccadecbdf60`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,6 +18,19 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Terrors save map](Terrors-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors/terrors.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- During a story, press START to open the menu, move right to the bookmark item and confirm to save your place.
+- The game also saves by itself as the story moves on: when a scene changes and when a chapter ends.
+- The save holds three record books, each with six chapter pages; the game remembers which book and chapter you had open last.
+- To load: at the title, open the record book; it opens on the last chapter you played, and you can flip books and chapters with the arrows. A chapter with a saved place continues from the bookmark instead of starting over.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -28,19 +41,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Every block is protected by a plain 16-bit sum of its little-endian words (computed at 4000:7795): the 8-byte file header sums 3 words (stored at +6), each 14-byte book header sums 6 words (stored at +0xc), and each 0x126-byte chapter page has 7 blocks (6, 14, 8, 16, 16, 16 and 64 words) each followed by its own sum word. When loading, the game uses the first of the six copies whose sums are right (4000:79b8 for headers, 4000:7926 for book headers, 4000:786a for pages); if no copy is good it zeroes the header/book data or re-creates the book (4000:72e8), and at power-on any copy without magic 0x0114 is wiped (4000:7828).
 
 **What the save holds:** 34 fields are mapped, including copy, magic, last chapter, header sum, book, book header sum, chapter page, times started, in progress, block1 sum, story position, block2 sum, block3 sum, story flags and more.
-
-**How to save and load:**
-
-- During a story, press START to open the menu, move right to the bookmark item and confirm to save your place.
-- The game also saves by itself as the story moves on: when a scene changes and when a chapter ends.
-- The save holds three record books, each with six chapter pages; the game remembers which book and chapter you had open last.
-- To load: at the title, open the record book; it opens on the last chapter you played, and you can flip books and chapters with the arrows. A chapter with a saved place continues from the bookmark instead of starting over.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors/terrors.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Terrors save map](Terrors-Save-map)**
 
 ## Controls
 

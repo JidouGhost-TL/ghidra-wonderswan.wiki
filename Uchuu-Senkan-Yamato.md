@@ -6,7 +6,7 @@
 
 **Uchuu Senkan Yamato** (Japanese: 宇宙戦艦ヤマト) is a WonderSwan Color game. **Release:** Japan: 8 February 2001. It was published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`).
 
-**What's documented here:** developer debug menu, combat setup editor and combat demo, event debug mode, bonus sound and demo test and more that you can open with a patch from this page; how its code entry works; a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** developer debug menu, combat setup editor and combat demo, event debug mode, bonus sound and demo test and more that you can open with a patch from this page; how its code entry works; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -167,6 +167,19 @@ No working codes are known yet; the entry screen was found in the game code.
 
 ## Save data
 
+**Detailed save map:** [Uchuu Senkan Yamato save map](Uchuu-Senkan-Yamato-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uchuu-senkan-yamato/uchuu-senkan-yamato.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Saving is manual from the INTERMISSION menu between stages: pick save, choose FILE1 or FILE2, and confirm ("Done. Save complete." means it worked).
+- During a battle, the SYSTEM menu (START button) offers a suspend that stores a separate quick-resume record of the battle in progress.
+- There are two save files; each is also kept as a hidden backup copy that the game uses to repair the file at power-on if it is damaged.
+- To load: on the title menu pick Load and choose the file; if a suspend record exists the title offers Resume instead.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -176,19 +189,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each file record starts with a 16-bit check word: the low byte is the XOR of the 0x1A3 bytes after it and the high byte is their 8-bit sum (computed by c000:CA85); the suspend record uses the same scheme over 0xCEE bytes (c000:CE42). A record counts as valid only when the check word matches and the next 6 bytes read "YAMATO" (c000:CAC6/c000:CE5A). At power-on (c000:CD4F, called from reset 4000:4222) a file that fails is restored from its backup copy, a good file refreshes its backup, and a file whose backup fails too is erased.
 
 **What the save holds:** 51 fields are mapped, including file1 check, file1 magic, f1 stage, f1 turn, f1 units pct, f1 days left, f1 year, f1 month, f1 day, f1 materials, f1 crew, f1 lost, file, file1 backup and more.
-
-**How to save and load:**
-
-- Saving is manual from the INTERMISSION menu between stages: pick save, choose FILE1 or FILE2, and confirm ("Done. Save complete." means it worked).
-- During a battle, the SYSTEM menu (START button) offers a suspend that stores a separate quick-resume record of the battle in progress.
-- There are two save files; each is also kept as a hidden backup copy that the game uses to repair the file at power-on if it is damaged.
-- To load: on the title menu pick Load and choose the file; if a suspend record exists the title offers Resume instead.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uchuu-senkan-yamato/uchuu-senkan-yamato.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Uchuu Senkan Yamato save map](Uchuu-Senkan-Yamato-Save-map)**
 
 ## Online features
 

@@ -6,7 +6,7 @@
 
 **Memories Off Festa** (Japanese: Memories Off Festa) is a WonderSwan Color game. **Release:** Japan: 8 March 2001. It was probably developed and published by KID. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f47b4ab9197999bbec351750601baa20fbbd7177`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,20 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 32 pictures: [screenshot gallery](Memories-Off-Festa-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Memories Off Festa save map](Memories-Off-Festa-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/memories-off-festa/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/memories-off-festa/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/memories-off-festa/memories-off-festa.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves by itself; there is no save menu.
+- Story progress is saved automatically at the start of every chapter (after you pick a heroine and at each new chapter).
+- Unlocked album pictures, finished heroine routes and the last heroine picked are saved automatically too, and are loaded when the game starts.
+- To load your story: Story Mode, then "つづきから" (Continue). "はじめから" starts a new story (picking Continue with no story starts one too).
+- Two copies of each save are kept; if one is damaged the game uses the other.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -29,20 +43,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the two save blocks (5-byte story, 68-byte collection) plus its backup carries a 2-byte header: 8-bit sum then 8-bit XOR of the payload, written by the save routine (f000:2855) and rechecked on load (f000:2874); on mismatch the game falls back to the backup copy, and if both fail it treats the block as empty (range-checking code at ROM 0x1c81c8/0x1c821f also validates collection values). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 25 fields are mapped, including progress sum, progress xor, story chapter, heroine, last match result, progress backup check, progress backup, collection sum, collection xor, last heroine, collection backup check, collection backup, scratch hand check, not used.
-
-**How to save and load:**
-
-- The game saves by itself; there is no save menu.
-- Story progress is saved automatically at the start of every chapter (after you pick a heroine and at each new chapter).
-- Unlocked album pictures, finished heroine routes and the last heroine picked are saved automatically too, and are loaded when the game starts.
-- To load your story: Story Mode, then "つづきから" (Continue). "はじめから" starts a new story (picking Continue with no story starts one too).
-- Two copies of each save are kept; if one is damaged the game uses the other.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/memories-off-festa/memories-off-festa.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/memories-off-festa/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/memories-off-festa/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Memories Off Festa save map](Memories-Off-Festa-Save-map)**
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **One Piece: Niji no Shima Densetsu** (Japanese: From TV animation ONE PIECE 〜虹の島伝説〜) is a WonderSwan Color game. **Release:** Japan: 13 September 2001. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`).
 
-**What's documented here:** all-flags button code, background viewer, character picture viewer that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** all-flags button code, background viewer, character picture viewer that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -90,10 +90,11 @@ A developer browser for the game's 52 character cut-in pictures. A shows the nex
 
 ## Save data
 
+**Detailed save map:** [One Piece: Niji no Shima Densetsu save map](One-Piece-Niji-no-Shima-Densetsu-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each log copy checks itself with a 32-bit sum of its 243 little-endian data words (bytes +0x000..+0x1E5), stored bitwise-inverted as two words right after the data (~carry at +0x1E6, ~low half at +0x1E8); FFFF FFFF there instead marks a blank log. The checksum code is at 2000:2e16, verified by 2000:2e2d. Whenever the log list is shown, a bad copy A is repaired from copy B, else from copy C, and a log with all three copies bad is wiped to blank (2000:2ed0); SRAM as a whole is guarded only by the 'TOMCATSYSTEM ONEPIECE' signature at 0x7000, whose mismatch reformats the logs (2000:046d).
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 36 fields are mapped, including slots, chapter, map id, hero name, rank, fame, stamina, attack, defense, knockback, endurance, speed, techniques, player pos and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-niji-no-shima-densetsu/one-piece-niji-no-shima-densetsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -102,11 +103,10 @@ A developer browser for the game's 52 character cut-in pictures. A shows the nex
 - Loading: on the title screen press START, choose open (開く) in the logbook menu, then pick a log. The same menu can delete a log.
 - The game keeps three copies of every log and silently repairs a damaged copy from a good one whenever the list is shown.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-niji-no-shima-densetsu/one-piece-niji-no-shima-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each log copy checks itself with a 32-bit sum of its 243 little-endian data words (bytes +0x000..+0x1E5), stored bitwise-inverted as two words right after the data (~carry at +0x1E6, ~low half at +0x1E8); FFFF FFFF there instead marks a blank log. The checksum code is at 2000:2e16, verified by 2000:2e2d. Whenever the log list is shown, a bad copy A is repaired from copy B, else from copy C, and a log with all three copies bad is wiped to blank (2000:2ed0); SRAM as a whole is guarded only by the 'TOMCATSYSTEM ONEPIECE' signature at 0x7000, whose mismatch reformats the logs (2000:046d).
 
-**Detailed map of the saved fields traced so far: [One Piece: Niji no Shima Densetsu save map](One-Piece-Niji-no-Shima-Densetsu-Save-map)**
+**What the save holds:** 36 fields are mapped, including slots, chapter, map id, hero name, rank, fame, stamina, attack, defense, knockback, endurance, speed, techniques, player pos and more.
 
 ## Controls
 

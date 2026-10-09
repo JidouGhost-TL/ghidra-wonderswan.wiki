@@ -6,7 +6,7 @@
 
 **Kinnikuman Nisei: Dream Tag Match** (Japanese: キン肉マンII世 ドリームタッグマッチ) is a WonderSwan Color game. **Release:** Japan: 2 March 2002. It was developed by TOSE and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Kinnikuman Nisei: Dream Tag Match save map](Kinnikuman-Nisei-Dream-Tag-Match-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- cartridge EEPROM 0x4-0x4b (72 bytes) <-> RAM 0x0514
-
-**Checksum:** Checksum is a 16-bit wrapping sum (sum16) of the 19 little-endian words at EEPROM 0024-0049, stored at EEPROM 004a. Computed by F000:1d10, written by the save writer F000:1ed8, and checked at boot by the loader F000:1def together with the 32-byte text signature at 0004; if either check fails, RAM defaults are used (auto-save ON, everything else 0) and nothing is written back until the next save. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
+**Sample save file:** [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kinnikuman-nisei-dream-tag-match/kinnikuman-nisei-dream-tag-match.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -35,11 +32,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Story clear, tag match clear marks, the option settings and the link battle win/loss record are stored too.
 - OPTION > initialize (the second line) resets the save to a fresh start.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kinnikuman-nisei-dream-tag-match/kinnikuman-nisei-dream-tag-match.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Kinnikuman Nisei: Dream Tag Match save map](Kinnikuman-Nisei-Dream-Tag-Match-Save-map)**
+- cartridge EEPROM 0x4-0x4b (72 bytes) <-> RAM 0x0514
+
+**Checksum:** Checksum is a 16-bit wrapping sum (sum16) of the 19 little-endian words at EEPROM 0024-0049, stored at EEPROM 004a. Computed by F000:1d10, written by the save writer F000:1ed8, and checked at boot by the loader F000:1def together with the 32-byte text signature at 0004; if either check fails, RAM defaults are used (auto-save ON, everything else 0) and nothing is written back until the next save. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
 
 ## Controls
 

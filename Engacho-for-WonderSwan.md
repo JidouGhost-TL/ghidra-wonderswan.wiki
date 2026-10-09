@@ -6,7 +6,7 @@
 
 **Engacho! for WonderSwan** (Japanese: Engacho! for ワンダースワン) is a WonderSwan game. **Release:** Japan: 28 October 1999. It was developed and published by Nihon Application. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`).
 
-**What's documented here:** sound test (Game Option) that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** sound test (Game Option) that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -49,14 +49,11 @@ The game's own Game Option screen has a BGM test row ("BGMテスト") that plays
 
 ## Save data
 
+**Detailed save map:** [Engacho! for WonderSwan save map](Engacho-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- cartridge EEPROM 0x6-0x7d (120 bytes) <-> RAM 0x0b80
-
-**Checksum:** The 128-byte save ends with a 16-bit checksum at 0x7E (little-endian): the low byte is the sum (mod 256) of the low bytes of the 60 payload words (bytes 0x06-0x7D), and the high byte is the XOR of their high bytes; the writer is f000:0a68 (accumulate at 0aa1-0aa3) and the boot loader f000:0ac8 recomputes it (0af7-0af9) and compares it against stored word 63. On a mismatch, or if the NAC0YK magic at 0x00 is wrong, the loader returns failure and the game silently keeps the default settings and zero progress. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 14 fields are mapped, including magic, control style, match length, com level, sound test, checksum.
+**Sample save file:** [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/engacho-for-wonderswan/engacho-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -66,11 +63,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - "SAVEデータをクリア" on the Game Option screen resets everything to the defaults, which are stored when you leave the screen.
 - The save is loaded automatically at power-on. If it is damaged, the game quietly starts with the default settings and no progress.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/engacho-for-wonderswan/engacho-for-wonderswan.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Engacho! for WonderSwan save map](Engacho-for-WonderSwan-Save-map)**
+- cartridge EEPROM 0x6-0x7d (120 bytes) <-> RAM 0x0b80
+
+**Checksum:** The 128-byte save ends with a 16-bit checksum at 0x7E (little-endian): the low byte is the sum (mod 256) of the low bytes of the 60 payload words (bytes 0x06-0x7D), and the high byte is the XOR of their high bytes; the writer is f000:0a68 (accumulate at 0aa1-0aa3) and the boot loader f000:0ac8 recomputes it (0af7-0af9) and compares it against stored word 63. On a mismatch, or if the NAC0YK magic at 0x00 is wrong, the loader returns failure and the game silently keeps the default settings and zero progress. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 14 fields are mapped, including magic, control style, match length, com level, sound test, checksum.
 
 ## Controls
 

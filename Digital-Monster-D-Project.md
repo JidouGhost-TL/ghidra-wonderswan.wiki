@@ -6,7 +6,7 @@
 
 **Digital Monster: D-Project** (Japanese: デジタルモンスター ディープロジェクト) is a WonderSwan Color game. **Release:** Japan: 3 August 2002. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digital Monster: D-Project save map](Digital-Monster-D-Project-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x3b20-0x3f7b (1,116 bytes) <-> RAM 0x1fa4
-- SRAM 0x7000-0x745b (1,116 bytes) <-> RAM 0x1fa4
-
-**Checksum:** Each 1116-byte record is protected by a 32-bit sum of its bytes, stored little-endian right after the record (main sum at 0x3f7c, backup sum at 0x745c), where a stored sum of 0 means "no save". At power-on the game checks the two signatures, then the main sum (2000:09d2); if the main copy fails it checks the backup and copies it over the main copy before loading, and any failure wipes the whole chip and starts the opening story. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 48 fields are mapped, including console settings, work memory, signature, clock hour, clock minute, clock ticks, time of day, clock speed, current area, player x, player y, player facing, partner, Digimon slot 1: kind and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-d-project/digital-monster-d-project.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -36,11 +32,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - With no save (or a damaged one) there is no menu and the game plays its opening story instead.
 - There is one save file. The cartridge keeps a second copy, used automatically if the first one is damaged.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-d-project/digital-monster-d-project.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Digital Monster: D-Project save map](Digital-Monster-D-Project-Save-map)**
+- SRAM 0x3b20-0x3f7b (1,116 bytes) <-> RAM 0x1fa4
+- SRAM 0x7000-0x745b (1,116 bytes) <-> RAM 0x1fa4
+
+**Checksum:** Each 1116-byte record is protected by a 32-bit sum of its bytes, stored little-endian right after the record (main sum at 0x3f7c, backup sum at 0x745c), where a stored sum of 0 means "no save". At power-on the game checks the two signatures, then the main sum (2000:09d2); if the main copy fails it checks the backup and copies it over the main copy before loading, and any failure wipes the whole chip and starts the opening story. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 48 fields are mapped, including console settings, work memory, signature, clock hour, clock minute, clock ticks, time of day, clock speed, current area, player x, player y, player facing, partner, Digimon slot 1: kind and more.
 
 ## Controls
 

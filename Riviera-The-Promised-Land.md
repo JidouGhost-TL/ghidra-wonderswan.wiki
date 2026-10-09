@@ -6,7 +6,7 @@
 
 **Riviera: The Promised Land** (Japanese: Riviera 〜約束の地リヴィエラ〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `862e59fc9322b1177cfff86d405f288fa904788c`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,9 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
-The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
+**Detailed save map:** [Riviera: The Promised Land save map](Riviera-The-Promised-Land-Save-map): every field, where it sits and what it means.
 
-**What the save holds:** 40 fields are mapped, including magic, flags valid, flags last, slot0 data, slot0 checksum, slot1 data, slot1 checksum, slot2 data, slot2 checksum, play time, region3 data, region3 checksum, work mirror, work3 mirror and more.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/riviera-the-promised-land/riviera-the-promised-land.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -30,9 +32,9 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 - On the title screen, Continue opens the DATA list; empty slots show NO DATA.
 - Loading restores the game exactly as it was when you saved.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
-**Detailed map of the saved fields traced so far: [Riviera: The Promised Land save map](Riviera-The-Promised-Land-Save-map)**
+**What the save holds:** 40 fields are mapped, including magic, flags valid, flags last, slot0 data, slot0 checksum, slot1 data, slot1 checksum, slot2 data, slot2 checksum, play time, region3 data, region3 checksum, work mirror, work3 mirror and more.
 
 ## Controls
 

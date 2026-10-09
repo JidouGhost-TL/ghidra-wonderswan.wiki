@@ -6,7 +6,7 @@
 
 **Makai Toushi SaGa** (Japanese: 魔界塔士Sa・Ga) is a WonderSwan Color game. **Release:** Japan: 20 March 2002. It was probably developed by Aspect and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6b7a9b810c932974cbda4de7178cf0ea5a90e628`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Makai Toushi SaGa save map](Makai-Toushi-SaGa-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makai-toushi-saga/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makai-toushi-saga/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x3300-0x3300 (1 bytes) <-> RAM 0xd842
-
-**Checksum:** Each save file is protected by a 16-bit byte-sum checksum (sum of its 0x439 body bytes mod 0x10000, stored little-endian right after the body) plus a 2-byte marker 1B E4 at body offset 0x435, written by 4000:6A0C via 4000:6A48 and checked by 4000:69E1 called from the loader 4000:69A4. On mismatch or a bad marker the loader retries the backup copy 0xCB1 bytes later and reports the file empty (EMPTY) when both fail; erasing writes zeros with sum+1 so the check fails (4000:6A62/6A96). The single byte at 0x3300 (last file) has no checksum; values above 2 are treated as 0 (4000:6B04).
-
-**What the save holds:** 46 fields are mapped, including work area, last file, files, m1 name, m1 hp, m1 max hp, m1 hearts, m1 items, m, money, event bits ae, max floor, current floor, play time and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makai-toushi-saga/makai-toushi-saga.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -37,11 +34,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - empty files show EMPTY. Every file is stored twice: if the first copy is
 - damaged, the game silently uses the second one.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makai-toushi-saga/makai-toushi-saga.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makai-toushi-saga/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makai-toushi-saga/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Makai Toushi SaGa save map](Makai-Toushi-SaGa-Save-map)**
+- SRAM 0x3300-0x3300 (1 bytes) <-> RAM 0xd842
+
+**Checksum:** Each save file is protected by a 16-bit byte-sum checksum (sum of its 0x439 body bytes mod 0x10000, stored little-endian right after the body) plus a 2-byte marker 1B E4 at body offset 0x435, written by 4000:6A0C via 4000:6A48 and checked by 4000:69E1 called from the loader 4000:69A4. On mismatch or a bad marker the loader retries the backup copy 0xCB1 bytes later and reports the file empty (EMPTY) when both fail; erasing writes zeros with sum+1 so the check fails (4000:6A62/6A96). The single byte at 0x3300 (last file) has no checksum; values above 2 are treated as 0 (4000:6B04).
+
+**What the save holds:** 46 fields are mapped, including work area, last file, files, m1 name, m1 hp, m1 max hp, m1 hearts, m1 items, m, money, event bits ae, max floor, current floor, play time and more.
 
 ## Controls
 

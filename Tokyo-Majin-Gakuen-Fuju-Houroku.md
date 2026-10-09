@@ -6,7 +6,7 @@
 
 **Tokyo Majin Gakuen: Fuju Houroku** (Japanese: 東京魔人学園符咒封録) is a WonderSwan game. **Release:** Japan: 12 October 2000. It was probably developed by Shout! Design Works and published by Asmik Ace. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`).
 
-**What's documented here:** battle test that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** battle test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -54,12 +54,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Tokyo Majin Gakuen: Fuju Houroku save map](Tokyo-Majin-Gakuen-Fuju-Houroku-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each of the two redundant records (A at 0x1028, B at 0x1EA4, 3708 bytes each) ends with a 16-bit checksum word equal to the negated sum of the other 1853 little-endian words, so the word sum over a valid record is zero (writer 4000:34C5, loader 4000:354C). The save counts as present only when header bit0 at 0x1000 is set and a record sums to zero; the loader tries record A first, then record B, and clears the flag if both fail. A second checksum of the same style covers the late-game data areas (backup code 4000:3612, checker 4000:3659) but is never valid in this early save.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`; reads not found.
-
-**What the save holds:** 47 fields are mapped, including rng, progress flag, slot order, slot1 label, slot1 data, slot2 label, slot2 data, flag, progress, name, sys2 checksum, record a body, record a head, record a checksum and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tokyo-majin-gakuen-fuju-houroku/tokyo-majin-gakuen-fuju-houroku.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -67,9 +66,12 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 - Confirm the "Save?" prompt with Yes. The game keeps one slot only.
 - Loading happens from the title screen, which gains a Load option once a save exists.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**Detailed map of the saved fields traced so far: [Tokyo Majin Gakuen: Fuju Houroku save map](Tokyo-Majin-Gakuen-Fuju-Houroku-Save-map)**
+**Checksum:** Each of the two redundant records (A at 0x1028, B at 0x1EA4, 3708 bytes each) ends with a 16-bit checksum word equal to the negated sum of the other 1853 little-endian words, so the word sum over a valid record is zero (writer 4000:34C5, loader 4000:354C). The save counts as present only when header bit0 at 0x1000 is set and a record sums to zero; the loader tries record A first, then record B, and clears the flag if both fail. A second checksum of the same style covers the late-game data areas (backup code 4000:3612, checker 4000:3659) but is never valid in this early save.
+
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`; reads not found.
+
+**What the save holds:** 47 fields are mapped, including rng, progress flag, slot order, slot1 label, slot1 data, slot2 label, slot2 data, flag, progress, name, sys2 checksum, record a body, record a head, record a checksum and more.
 
 ## Controls
 

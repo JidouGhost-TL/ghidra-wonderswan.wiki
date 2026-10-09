@@ -6,7 +6,7 @@
 
 **Blue Wing Blitz** (Japanese: ブルーウィングブリッツ) is a WonderSwan Color game. **Release:** Japan: 5 July 2001. It was developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `02103fc5fc97c3a38834ced32a3cfe6523832535`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,19 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 9 pictures: [screenshot gallery](Blue-Wing-Blitz-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Blue Wing Blitz save map](Blue-Wing-Blitz-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/blue-wing-blitz/blue-wing-blitz.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves into the cartridge's battery memory.
+- At the start of every turn on the map a banner shows TURN nn/99 and SAVE -> PUSH START: press START there to save the mission as it stands.
+- There is one mission save; each new save replaces the old one.
+- To load, choose CONTINUE on the title screen (the cursor starts on it when a save exists); the map resumes at the saved turn.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -31,19 +44,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `f000:7df2`; reads `f000:7f83`.
 
 **What the save holds:** 47 fields are mapped, including work area (not save data), last save kind, unit index, units 10-63 (empty), turn number, save marker, checksum, not used.
-
-**How to save and load:**
-
-- The game saves into the cartridge's battery memory.
-- At the start of every turn on the map a banner shows TURN nn/99 and SAVE -> PUSH START: press START there to save the mission as it stands.
-- There is one mission save; each new save replaces the old one.
-- To load, choose CONTINUE on the title screen (the cursor starts on it when a save exists); the map resumes at the saved turn.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/blue-wing-blitz/blue-wing-blitz.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Blue Wing Blitz save map](Blue-Wing-Blitz-Save-map)**
 
 ## Controls
 

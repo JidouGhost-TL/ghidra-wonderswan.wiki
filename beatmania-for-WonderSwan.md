@@ -6,7 +6,7 @@
 
 **beatmania for WonderSwan** (Japanese: beatmania for WonderSwan) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was probably developed and published by Konami. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`).
 
-**What's documented here:** save reset button combo, unlock button combos (songs / progress), A+B link-cable role setting found in the code, which we could not trigger in the emulator; a map of the save data; screenshots and technical notes.
+**What's documented here:** save reset button combo, unlock button combos (songs / progress), A+B link-cable role setting found in the code, which we could not trigger in the emulator; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -76,10 +76,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [beatmania for WonderSwan save map](beatmania-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Checksum:** None. The only integrity check is the 4-byte magic "Beat" at SRAM 0x0002: at power-on (f000:ff00, reached from fff0:0000) the game keeps the save when the magic matches, and otherwise clears 0x0000-0x03FF, restores default rankings/unlocks and writes the magic; out-of-range values are clamped on load (7000:1774), never checksummed. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 60 fields are mapped, including magic, songs unlocked, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal, rank name and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/beatmania-for-wonderswan/beatmania-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -89,11 +90,10 @@ Found in the game code, but not reachable in the game and without a patch:
 - Rankings, unlocked songs and OPTION settings are also kept automatically.
 - The game reads the console owner name for ranking entries.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/beatmania-for-wonderswan/beatmania-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** None. The only integrity check is the 4-byte magic "Beat" at SRAM 0x0002: at power-on (f000:ff00, reached from fff0:0000) the game keeps the save when the magic matches, and otherwise clears 0x0000-0x03FF, restores default rankings/unlocks and writes the magic; out-of-range values are clamped on load (7000:1774), never checksummed. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [beatmania for WonderSwan save map](beatmania-for-WonderSwan-Save-map)**
+**What the save holds:** 60 fields are mapped, including magic, songs unlocked, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal, rank name and more.
 
 ## Controls
 

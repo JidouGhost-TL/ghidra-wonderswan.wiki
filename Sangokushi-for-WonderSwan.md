@@ -6,7 +6,7 @@
 
 **Sangokushi for WonderSwan** (Japanese: 三國志 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Koei. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d064b94f31b15564c9a3dbd3a68690244ea043ac`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Sangokushi for WonderSwan save map](Sangokushi-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x2120-0x2127 (8 bytes) <-> RAM 0x111c8
-
-**Checksum:** None. A slot is valid when its first 8 bytes match exactly (text "KOEI", publisher 4, game 2, format 0x10); the 3354 body bytes are never verified, so any body corruption still loads. The checker is at 9545:000e, the loader (check, then unconditional copy back) at 9545:016b, and a boot trace confirms only header and summary bytes are ever read before the file-select screen.
-
-**What the save holds:** 67 fields are mapped, including work area, slot, magic, maker code, game code, format code, provinces, gold, food, soldiers, land, flood control, people loyalty, population and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-for-wonderswan/sangokushi-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To continue after switching on: pass the title screen, then the game lists the three slots, each used slot with its stored year and month (dashes mean empty).
 - Saves live on the cartridge's battery-backed memory; there are three independent slots and no automatic saving.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-for-wonderswan/sangokushi-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Sangokushi for WonderSwan save map](Sangokushi-for-WonderSwan-Save-map)**
+- SRAM 0x2120-0x2127 (8 bytes) <-> RAM 0x111c8
+
+**Checksum:** None. A slot is valid when its first 8 bytes match exactly (text "KOEI", publisher 4, game 2, format 0x10); the 3354 body bytes are never verified, so any body corruption still loads. The checker is at 9545:000e, the loader (check, then unconditional copy back) at 9545:016b, and a boot trace confirms only header and summary bytes are ever read before the file-select screen.
+
+**What the save holds:** 67 fields are mapped, including work area, slot, magic, maker code, game code, format code, provinces, gold, food, soldiers, land, flood control, people loyalty, population and more.
 
 ## Technical notes
 

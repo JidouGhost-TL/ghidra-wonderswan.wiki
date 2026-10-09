@@ -6,7 +6,7 @@
 
 **Langrisser Millennium WS: The Last Century** (Japanese: ラングリッサーミレニアム WS 〜The Last Century〜) is a WonderSwan game. **Release:** Japan: 9 March 2000. It was developed by C.P. Brain and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Langrisser Millennium WS: The Last Century save map](Langrisser-Millennium-WS-The-Last-Century-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x4000-0x4cf7 (3,320 bytes) <-> RAM 0x0000
-
-**Checksum:** Each save file starts with the text LANG followed by its data and a 16-bit sum of all data bytes (signature not included), stored little-endian right after the data; slot 1 sums 3314 bytes, slots 2/3 sum 1773 bytes each. The whole save area is stored twice, and when the file list is opened a file whose sum fails is repaired from the other copy; if both copies fail the file is shown as empty (save 4000:006f/0095, check 4000:00b4/0100, list scan 4000:025b).
-
-**What the save holds:** 33 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally list, battle tally count, sortie record: mercenary type, sortie record: mercenary count, character record: level, slot checksum and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/langrisser-millennium-ws-the-last-century/langrisser-millennium-ws-the-last-century.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - The game keeps two copies of every save file and repairs a damaged copy from the other one when the list is opened.
 - The second and third save files hold a smaller between-scenarios record; the screen that writes them was not reached in this play-through.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/langrisser-millennium-ws-the-last-century/langrisser-millennium-ws-the-last-century.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Langrisser Millennium WS: The Last Century save map](Langrisser-Millennium-WS-The-Last-Century-Save-map)**
+- SRAM 0x4000-0x4cf7 (3,320 bytes) <-> RAM 0x0000
+
+**Checksum:** Each save file starts with the text LANG followed by its data and a 16-bit sum of all data bytes (signature not included), stored little-endian right after the data; slot 1 sums 3314 bytes, slots 2/3 sum 1773 bytes each. The whole save area is stored twice, and when the file list is opened a file whose sum fails is repaired from the other copy; if both copies fail the file is shown as empty (save 4000:006f/0095, check 4000:00b4/0100, list scan 4000:025b).
+
+**What the save holds:** 33 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally list, battle tally count, sortie record: mercenary type, sortie record: mercenary count, character record: level, slot checksum and more.
 
 ## Controls
 

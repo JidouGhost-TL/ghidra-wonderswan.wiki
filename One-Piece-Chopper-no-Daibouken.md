@@ -6,7 +6,7 @@
 
 **One Piece: Chopper no Daibouken** (Japanese: From TV animation ONE PIECE チョッパーの大冒険) is a WonderSwan Color game. **Release:** Japan: 16 October 2003. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -59,10 +59,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [One Piece: Chopper no Daibouken save map](One-Piece-Chopper-no-Daibouken-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each 0x23D-byte record carries a 16-bit byte sum at rec+0x20 over rec+0x22..rec+0x23C (0x21B bytes), computed by a000:0230 and compared on load (a000:01D0, a000:02C0); a 32-byte text mark "WscActRpgChopperAdventure2003^^;" at rec+0x00 must also match (a000:0244), and the magic is written last so an interrupted save stays invalid. On mismatch the loader falls back to the slot's backup copy, and only reports failure if both copies fail. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 73 fields are mapped, including slots 0, slot suspend, slot checkpoint, backups, last slot, rec+0x000 magic, rec+0x020 checksum, rec+0x022 play time, rec+0x027 level copy, rec+0x028 hp copy, rec+0x02a max hp copy, rec+0x02c money copy, rec+0x030 base max hp, rec+0x032 level and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -72,11 +73,10 @@ Found in the game code, but not reachable in the game and without a patch:
 - To load: on the title screen choose the continue-from-suspend option to see the stored place, level and HP, then answer the load question with yes.
 - With no saved data the title goes straight into a new game.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each 0x23D-byte record carries a 16-bit byte sum at rec+0x20 over rec+0x22..rec+0x23C (0x21B bytes), computed by a000:0230 and compared on load (a000:01D0, a000:02C0); a 32-byte text mark "WscActRpgChopperAdventure2003^^;" at rec+0x00 must also match (a000:0244), and the magic is written last so an interrupted save stays invalid. On mismatch the loader falls back to the slot's backup copy, and only reports failure if both copies fail. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [One Piece: Chopper no Daibouken save map](One-Piece-Chopper-no-Daibouken-Save-map)**
+**What the save holds:** 73 fields are mapped, including slots 0, slot suspend, slot checkpoint, backups, last slot, rec+0x000 magic, rec+0x020 checksum, rec+0x022 play time, rec+0x027 level copy, rec+0x028 hp copy, rec+0x02a max hp copy, rec+0x02c money copy, rec+0x030 base max hp, rec+0x032 level and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Digimon Adventure 02: D1 Tamers** (Japanese: デジモンアドベンチャー02 ディーワンテイマーズ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digimon Adventure 02: D1 Tamers save map](Digimon-Adventure-02-D1-Tamers-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x6000-0x6908 (2,313 bytes) <-> RAM 0x12670
-
-**Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0, no final xor) computed over copy+0x001 through copy+0x906 (length, body and 03 end marker), stored little-endian at copy+0x907, via the table routine at a000:2169/2195 (tables at a000:21A9/22A9). Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 71 fields are mapped, including work memory, start marker, body length, magic, party records, rec species, rec name, rec hp, rec hp max, rec d, rec d max, party count, species seen bits, formation and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-d1-tamers/digimon-adventure-02-d1-tamers.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - There is one save; it is stored twice on the cartridge battery memory so one damaged copy can be repaired.
 - To load: on the title screen press START, pick つづきから and press A; you return to where you saved.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-d1-tamers/digimon-adventure-02-d1-tamers.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Digimon Adventure 02: D1 Tamers save map](Digimon-Adventure-02-D1-Tamers-Save-map)**
+- SRAM 0x6000-0x6908 (2,313 bytes) <-> RAM 0x12670
+
+**Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0, no final xor) computed over copy+0x001 through copy+0x906 (length, body and 03 end marker), stored little-endian at copy+0x907, via the table routine at a000:2169/2195 (tables at a000:21A9/22A9). Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 71 fields are mapped, including work memory, start marker, body length, magic, party records, rec species, rec name, rec hp, rec hp max, rec d, rec d max, party count, species seen bits, formation and more.
 
 ## Online features
 

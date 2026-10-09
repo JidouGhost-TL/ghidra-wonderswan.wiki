@@ -6,7 +6,7 @@
 
 **Pocket no Naka no Doraemon** (Japanese: ポケットの中のDoraemon) is a WonderSwan Color game. **Release:** Japan: 24 May 2001. It was developed and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `57338999b949589c36ce116a30f433e9618685e4`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,19 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Pocket-no-Naka-no-Doraemon-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Pocket no Naka no Doraemon save map](Pocket-no-Naka-no-Doraemon-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pocket-no-naka-no-doraemon/pocket-no-naka-no-doraemon.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves by itself: the cartridge memory is updated automatically each time the story reaches a checkpoint. There is no save menu to use.
+- To load, choose つづきから (Continue) on the title screen; the story resumes from the last checkpoint.
+- はじめから (New game) starts over, and the first checkpoint replaces the old save.
+- The cartridge keeps a second, older copy from the start of the story; if the latest copy is damaged, Continue falls back to it.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -29,19 +42,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `d000:9dfb`; reads `d000:68ef`.
 
 **What the save holds:** 56 fields are mapped, including copy A chapter, copy B resume, magic, checksum, current scene, birthday, date text template, checkpoint, script position, meter, mood, checkpoint script position.
-
-**How to save and load:**
-
-- The game saves by itself: the cartridge memory is updated automatically each time the story reaches a checkpoint. There is no save menu to use.
-- To load, choose つづきから (Continue) on the title screen; the story resumes from the last checkpoint.
-- はじめから (New game) starts over, and the first checkpoint replaces the old save.
-- The cartridge keeps a second, older copy from the start of the story; if the latest copy is damaged, Continue falls back to it.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pocket-no-naka-no-doraemon/pocket-no-naka-no-doraemon.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Pocket no Naka no Doraemon save map](Pocket-no-Naka-no-Doraemon-Save-map)**
 
 ## Online features
 

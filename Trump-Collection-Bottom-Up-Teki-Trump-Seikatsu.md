@@ -6,7 +6,7 @@
 
 **Trump Collection: Bottom-Up Teki Trump Seikatsu** (Japanese: トランプコレクション ボトムアップ的トランプ生活) is a WonderSwan game. **Release:** Japan: 1 July 1999. It was probably developed and published by Bottom Up. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9313e6d7090e91cca0304dc450b2f2f87329ae7a`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,8 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Trump-Collection-Bottom-Up-Teki-Trump-Seikatsu-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Trump Collection: Bottom-Up Teki Trump Seikatsu save map](Trump-Collection-Bottom-Up-Teki-Trump-Seikatsu-Save-map): every field, where it sits and what it means.
 
 The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an [EEPROM](Glossary#eeprom) on the cartridge, the console's built-in EEPROM.
 
@@ -30,8 +32,6 @@ No checksum over the save blocks was found.
 Save code (segment:offset): writes `8000:5c8f`; reads `8000:59c7`, `8000:5a0a`, `8000:5c62`.
 
 **What the save holds:** 8 fields are mapped, including owner_gap008b(contains var_0098,var_0099,var_009a), ieep_00c, ieep_gap00ca.
-
-**Detailed map of the saved fields traced so far: [Trump Collection: Bottom-Up Teki Trump Seikatsu save map](Trump-Collection-Bottom-Up-Teki-Trump-Seikatsu-Save-map)**
 
 ## Controls
 

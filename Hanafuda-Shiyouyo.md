@@ -6,7 +6,7 @@
 
 **Hanafuda Shiyouyo** (Japanese: 花札しようよ) is a WonderSwan game. **Release:** Japan: 17 February 2000. It was developed by CyberDreams and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1eda3327eb9b5a5844a95ac789f71b669f4cb6a7`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Hanafuda Shiyouyo save map](Hanafuda-Shiyouyo-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each save block is protected by a signature (ALREADYSAVED plus a zero byte at the block start) and a check byte: the low 8 bits of the sum of (byte XOR its index) over the block, stored right after the blocks (koi-koi block at 0x4150 checked at 0x43ea, hana-awase block at 0x4289 checked at 0x43eb). The check routine is at 8000:81ab, called by the writers (8000:81cf/822d) and the title-screen validators (8000:828b/82e0). If either the signature or the check byte mismatches, that block is treated as no save and the title screen offers only a new game.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanafuda-shiyouyo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanafuda-shiyouyo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 55 fields are mapped, including work and scratch, koikoi signature, koikoi match length, koikoi moon viewing rule, koikoi dealer draw rule, koikoi character ids, koikoi random seed, koikoi month scores p, koikoi total p, koikoi dealer, koikoi last winner, koikoi month, koikoi year, koikoi end flag and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanafuda-shiyouyo/hanafuda-shiyouyo.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -30,11 +31,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To continue: on the title screen choose 1人であそぶ, then pick つづきから (it only appears when a saved match exists).
 - After the last month of a match no new save is made; leaving a finished match erases its save.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanafuda-shiyouyo/hanafuda-shiyouyo.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanafuda-shiyouyo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanafuda-shiyouyo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each save block is protected by a signature (ALREADYSAVED plus a zero byte at the block start) and a check byte: the low 8 bits of the sum of (byte XOR its index) over the block, stored right after the blocks (koi-koi block at 0x4150 checked at 0x43ea, hana-awase block at 0x4289 checked at 0x43eb). The check routine is at 8000:81ab, called by the writers (8000:81cf/822d) and the title-screen validators (8000:828b/82e0). If either the signature or the check byte mismatches, that block is treated as no save and the title screen offers only a new game.
 
-**Detailed map of the saved fields traced so far: [Hanafuda Shiyouyo save map](Hanafuda-Shiyouyo-Save-map)**
+**What the save holds:** 55 fields are mapped, including work and scratch, koikoi signature, koikoi match length, koikoi moon viewing rule, koikoi dealer draw rule, koikoi character ids, koikoi random seed, koikoi month scores p, koikoi total p, koikoi dealer, koikoi last winner, koikoi month, koikoi year, koikoi end flag and more.
 
 ## Technical notes
 

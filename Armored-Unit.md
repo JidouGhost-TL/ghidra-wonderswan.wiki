@@ -6,7 +6,7 @@
 
 **Armored Unit** (Japanese: Armored Unit) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`).
 
-**What's documented here:** developer menu tree (SampleMasterMode), message test (IP_MES test program), memory test program, hardware check screen (Swan OS system check) that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer menu tree (SampleMasterMode), message test (IP_MES test program), memory test program, hardware check screen (Swan OS system check) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -107,14 +107,11 @@ A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Specia
 
 ## Save data
 
+**Detailed save map:** [Armored Unit save map](Armored-Unit-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x1e00-0x1f5d (350 bytes) <-> RAM 0x11e00
-
-**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at save offset 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template and shows a "save data initialized" message. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 72 fields are mapped, including work memory, signature, signature version, BGM on, sound effects on, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/armored-unit/armored-unit.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -124,11 +121,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To continue, start the game, choose story mode and pick the unit; the unit screen shows its SAVE FILE number and stage.
 - BGM and sound-effect settings are kept too. Trial and duel results are never saved.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/armored-unit/armored-unit.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Armored Unit save map](Armored-Unit-Save-map)**
+- SRAM 0x1e00-0x1f5d (350 bytes) <-> RAM 0x11e00
+
+**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at save offset 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template and shows a "save data initialized" message. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 72 fields are mapped, including work memory, signature, signature version, BGM on, sound effects on, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Pro Mahjong Kiwame for WonderSwan** (Japanese: プロ麻雀 極 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Athena. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,21 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Pro-Mahjong-Kiwame-for-WonderSwan-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Pro Mahjong Kiwame for WonderSwan save map](Pro-Mahjong-Kiwame-for-WonderSwan-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pro-mahjong-kiwame-for-wonderswan/pro-mahjong-kiwame-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves by itself to the cartridge; there is no save menu.
+- Your name, level, records and the tip pages you have read are kept as soon as they change.
+- During a match the game stores the hand when it is dealt and then every turn you play, so you can switch off at any time.
+- To load: switch on, press A at the title, choose 対局 (match); if a hand was left unfinished the game shows the scores and offers 続きから (continue) or 始めから (start over).
+- Choosing 始めから deals a new hand; the unfinished one is then replaced.
+- A blank cartridge (or one without the save) asks for your name first.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -32,21 +47,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save is protected only by the two magic bytes "KW" at SRAM 0000: at power-on 4000:0102-0104 compares SRAM word 0 with 0x574B and, on mismatch, 4000:010c wipes SRAM 0000-1FFF and boots as a new player (no checksum, sum or CRC exists anywhere: the boot reads only the magic, then loads individual fields on demand).
 
 **What the save holds:** 76 fields are mapped, including magic, player name, player level, tip pages seen, turn counter, type A, match scores, type A, work memory (task slots), work memory (screen backup), work memory (sprite backup), suspend valid, type A, game step at suspend, opponents, seat order, match type and more.
-
-**How to save and load:**
-
-- The game saves by itself to the cartridge; there is no save menu.
-- Your name, level, records and the tip pages you have read are kept as soon as they change.
-- During a match the game stores the hand when it is dealt and then every turn you play, so you can switch off at any time.
-- To load: switch on, press A at the title, choose 対局 (match); if a hand was left unfinished the game shows the scores and offers 続きから (continue) or 始めから (start over).
-- Choosing 始めから deals a new hand; the unfinished one is then replaced.
-- A blank cartridge (or one without the save) asks for your name first.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pro-mahjong-kiwame-for-wonderswan/pro-mahjong-kiwame-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Pro Mahjong Kiwame for WonderSwan save map](Pro-Mahjong-Kiwame-for-WonderSwan-Save-map)**
 
 ## Controls
 

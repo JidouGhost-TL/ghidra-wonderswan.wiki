@@ -6,7 +6,7 @@
 
 **Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen** (Japanese: 格闘料理伝説ビストロレシピ 〜ワンダーバトル編〜) is a WonderSwan game. **Release:** Japan: 30 September 1999. It was probably developed by Red Entertainment and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b40fbc7b72921c9ac31330831c0f77e4133ec7d6`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen save map](Kakutou-Ryouri-Densetsu-Bistro-Recipe-Wonder-Battle-Hen-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x0-0x7ff (2,048 bytes) <-> RAM 0x10800
-
-**Checksum:** The 2 KB slot is protected by a 16-bit sum of its 1023 little-endian words (offsets 0x000-0x7FD), stored at 0x7FE, plus a format mark: 137 words counting 0..0x88 at 0x6EC. Both are written by the save routine (4000:07C6) and both must match for the loader (4000:076F) to accept the save; blank memory passes the sum but fails the mark, so a fresh cartridge offers no Continue option.
-
-**What the save holds:** 42 fields are mapped, including save slot, playtime ticks, playtime seconds, playtime minutes, playtime hours, map, player x, player y, player name, items, blank cards, foodon count, money, foodon party and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load: on the title screen choose Continue. A box shows your name, where you saved, your Foodon count and play time; answer yes to "Load?".
 - Saving again replaces the old save.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen save map](Kakutou-Ryouri-Densetsu-Bistro-Recipe-Wonder-Battle-Hen-Save-map)**
+- SRAM 0x0-0x7ff (2,048 bytes) <-> RAM 0x10800
+
+**Checksum:** The 2 KB slot is protected by a 16-bit sum of its 1023 little-endian words (offsets 0x000-0x7FD), stored at 0x7FE, plus a format mark: 137 words counting 0..0x88 at 0x6EC. Both are written by the save routine (4000:07C6) and both must match for the loader (4000:076F) to accept the save; blank memory passes the sum but fails the mark, so a fresh cartridge offers no Continue option.
+
+**What the save holds:** 42 fields are mapped, including save slot, playtime ticks, playtime seconds, playtime minutes, playtime hours, map, player x, player y, player name, items, blank cards, foodon count, money, foodon party and more.
 
 ## Technical notes
 

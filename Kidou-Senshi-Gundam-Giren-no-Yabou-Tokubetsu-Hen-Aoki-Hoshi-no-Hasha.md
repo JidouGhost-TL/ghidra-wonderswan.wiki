@@ -6,7 +6,7 @@
 
 **Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha** (Japanese: 機動戦士ガンダム ギレンの野望 特別編 蒼き星の覇者) is a WonderSwan Color game. **Release:** Japan: 2 May 2003. It was developed by Vanguard Works and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `20b671bc14a8ab6373deecc641479d09658ac21f`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha save map](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x1000-0x1003 (4 bytes) <-> RAM 0x16d6
-
-**Checksum:** Each save slot is protected by a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) computed over slot bytes 0 to 0x1BF1 and stored little-endian at slot offset 0x1BF2; the routine is at 9000:11d4 with its table at 9000:02ca. A slot counts as valid only when its signature is "WV" (9000:8312), its version word is 0 (9000:8344) and the CRC matches (9000:8376); anything else shows as NO DATA and cannot be loaded. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 52 fields are mapped, including live game tables (not the save itself), settings signature, slot signature, slot version, play time, AP, turn, commander, copy of live game tables, checksum, file.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -35,11 +32,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Inside a battle you can suspend from the START menu; CONTINUE on the title screen resumes it.
 - Game settings from the options menu are kept separately in the same memory.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha save map](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha-Save-map)**
+- SRAM 0x1000-0x1003 (4 bytes) <-> RAM 0x16d6
+
+**Checksum:** Each save slot is protected by a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) computed over slot bytes 0 to 0x1BF1 and stored little-endian at slot offset 0x1BF2; the routine is at 9000:11d4 with its table at 9000:02ca. A slot counts as valid only when its signature is "WV" (9000:8312), its version word is 0 (9000:8344) and the CRC matches (9000:8376); anything else shows as NO DATA and cannot be loaded. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 52 fields are mapped, including live game tables (not the save itself), settings signature, slot signature, slot version, play time, AP, turn, commander, copy of live game tables, checksum, file.
 
 ## Technical notes
 

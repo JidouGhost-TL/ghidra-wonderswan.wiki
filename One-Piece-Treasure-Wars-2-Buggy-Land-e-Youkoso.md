@@ -6,7 +6,7 @@
 
 **One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
 
-**What's documented here:** event script self-test that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** event script self-test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -48,14 +48,11 @@ A block of developer test messages for the game's event script system, left unus
 
 ## Save data
 
+**Detailed save map:** [One Piece: Treasure Wars 2: Buggy Land e Youkoso save map](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x32-0x4f (30 bytes) <-> RAM 0x0aaa
-
-**Checksum:** Each of the 5 blocks (header @0x20/0x9C, A0 @0xBC/0xABF, A1 @0xB7B/0xABF, B0 @0x163A/0xA89, B1 @0x20C3/0xA89) stores a u16 checksum equal to the bitwise NOT of the 16-bit-wrapping sum of every byte after it in the block. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 86 fields are mapped, including magic, header check, header sys spare, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 sysbits copy, slotA1 resume state, slotA1 board ff and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -64,11 +61,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - CONTINUE is offered iff the A1 in-use word != 0 (tested by 6000:245a -> 4000:02f8); loading re-verifies the checksum and refuses on mismatch.
 - Type-B slots are never written by this path (in-use test 4000:0472 unreferenced; B empty in all 92 saves).
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [One Piece: Treasure Wars 2: Buggy Land e Youkoso save map](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso-Save-map)**
+- SRAM 0x32-0x4f (30 bytes) <-> RAM 0x0aaa
+
+**Checksum:** Each of the 5 blocks (header @0x20/0x9C, A0 @0xBC/0xABF, A1 @0xB7B/0xABF, B0 @0x163A/0xA89, B1 @0x20C3/0xA89) stores a u16 checksum equal to the bitwise NOT of the 16-bit-wrapping sum of every byte after it in the block. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 86 fields are mapped, including magic, header check, header sys spare, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 sysbits copy, slotA1 resume state, slotA1 board ff and more.
 
 ## Controls
 

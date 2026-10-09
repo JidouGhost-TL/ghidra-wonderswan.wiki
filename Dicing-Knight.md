@@ -6,7 +6,7 @@
 
 **Dicing Knight.** (Japanese: Dicing Knight.) is a WonderSwan Color game. **Release:** Japan: 31 May 2004. It was developed by Platine Dispositif and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1e4d8e8b3d16083968055cc76b604da91fa0a132`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -26,14 +26,14 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Dicing Knight. save map](Dicing-Knight-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `fd90:1121`; reads not found.
 
 **What the save holds:** 1 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Dicing Knight. save map](Dicing-Knight-Save-map)**
 
 ## Controls
 

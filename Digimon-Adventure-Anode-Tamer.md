@@ -6,7 +6,7 @@
 
 **Digimon Adventure: Anode Tamer** (Japanese: デジモンアドベンチャー アノードテイマー) is a WonderSwan game. **Release:** Japan: 16 December 1999 (date not certain). It was developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9db54826c2887dea07aac774bd15e092596e37af`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digimon Adventure: Anode Tamer save map](Digimon-Adventure-Anode-Tamer-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each save copy is protected by a CRC-16/KERMIT (reflected poly 0x8408, start 0), computed by d000:0580/05ac with tables at d000:05c0/06c0 over the length field, the 2847 data bytes and the end marker (slot bytes 1..0xB22); the byte-swapped residue is stored high byte first right after the end marker. On load, d000:5538 rejects a copy whose start marker, end marker or CRC is wrong (codes 1/2/3), and d000:5805 falls back to the backup copy, then also requires the 16-byte ROM tag to match; with no good copy the title screen offers no Continue. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-anode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-anode-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 63 fields are mapped, including game work memory, slot0 start marker, slot0 length, game tag, resume mode, Digimon list, record: in use, record: species, record: DP, record: AP, record: VP, Digimon count, event triggers, Digimon capacity and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-anode-tamer/digimon-adventure-anode-tamer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -32,11 +33,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Continue puts you back on the map at the spot where you saved.
 - はじめから (New Game) starts over with name entry.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-anode-tamer/digimon-adventure-anode-tamer.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-anode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-anode-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each save copy is protected by a CRC-16/KERMIT (reflected poly 0x8408, start 0), computed by d000:0580/05ac with tables at d000:05c0/06c0 over the length field, the 2847 data bytes and the end marker (slot bytes 1..0xB22); the byte-swapped residue is stored high byte first right after the end marker. On load, d000:5538 rejects a copy whose start marker, end marker or CRC is wrong (codes 1/2/3), and d000:5805 falls back to the backup copy, then also requires the 16-byte ROM tag to match; with no good copy the title screen offers no Continue. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Digimon Adventure: Anode Tamer save map](Digimon-Adventure-Anode-Tamer-Save-map)**
+**What the save holds:** 63 fields are mapped, including game work memory, slot0 start marker, slot0 length, game tag, resume mode, Digimon list, record: in use, record: species, record: DP, record: AP, record: VP, Digimon count, event triggers, Digimon capacity and more.
 
 ## Controls
 

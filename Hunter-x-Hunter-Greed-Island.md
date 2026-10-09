@@ -6,7 +6,7 @@
 
 **Hunter × Hunter: Greed Island** (Japanese: HUNTER×HUNTER G・I) is a WonderSwan Color game. **Release:** Japan: 24 April 2003. It was developed by Access and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`).
 
-**What's documented here:** developer debug menu, debug Chrollo, debug puppet in Dorias, debug puppet in Rubicuta that you can open with a patch from this page; password screen, sound test, colour test pattern that work on the unmodified game; 251 passwords with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu, debug Chrollo, debug puppet in Dorias, debug puppet in Rubicuta that you can open with a patch from this page; password screen, sound test, colour test pattern that work on the unmodified game; 251 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -264,6 +264,19 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
+**Detailed save map:** [Hunter × Hunter: Greed Island save map](Hunter-x-Hunter-Greed-Island-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-greed-island/hunter-x-hunter-greed-island.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Press START during play to open the SAVE screen, pick 01 FILE, 02 FILE or 03 FILE with the D-pad, press A and answer Yes to the confirm question; a "saved" message confirms it.
+- The game also keeps an AUTO file that it writes by itself, silently, at some points of play (for example from the world map screen); it can be loaded like the other files.
+- To load, choose Load on the title screen, pick a file (its date, place, money and hunter title are shown on the right) and confirm the load question.
+- Every file is stored twice on the cartridge with a checksum, so a damaged copy is repaired from the other one when the game starts.
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -280,19 +293,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 0x364-byte slot copy is protected by a 16-bit sum of its 0x362 payload bytes, stored little-endian in the last 2 bytes (writer d000:2086; power-on/title checks f000:4160/d000:21f2; loader d000:1fdc). On mismatch the main copy is repaired from the backup (or vice versa); if both fail the slot is zeroed and reported damaged, and a failed save is erased by e000:4e9a/d000:2168. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 71 fields are mapped, including work area (not save data), last-saved byte, slot main copy (FILE 01), slot main copy (FILE 02), slot backup copy (FILE 01), slot backup copy (FILE 02), signature, program version, save layout version, month, day, areaBank, party[3], money and more.
-
-**How to save and load:**
-
-- Press START during play to open the SAVE screen, pick 01 FILE, 02 FILE or 03 FILE with the D-pad, press A and answer Yes to the confirm question; a "saved" message confirms it.
-- The game also keeps an AUTO file that it writes by itself, silently, at some points of play (for example from the world map screen); it can be loaded like the other files.
-- To load, choose Load on the title screen, pick a file (its date, place, money and hunter title are shown on the right) and confirm the load question.
-- Every file is stored twice on the cartridge with a checksum, so a damaged copy is repaired from the other one when the game starts.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-greed-island/hunter-x-hunter-greed-island.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Hunter × Hunter: Greed Island save map](Hunter-x-Hunter-Greed-Island-Save-map)**
 
 ## Controls
 

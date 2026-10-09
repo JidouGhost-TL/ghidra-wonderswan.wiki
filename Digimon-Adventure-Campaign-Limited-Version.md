@@ -6,7 +6,7 @@
 
 **Digimon Adventure (Campaign Limited Version)** (Japanese: デジモンアドベンチャー キャンペーン限定バージョン) is a WonderSwan game. **Release:** Japan: release date unknown. It was published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, limited campaign version ([retail ROM](Glossary#retail-rom) SHA-1 `9e04575d7d8e2439489b48c426d9bf342339f955`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digimon Adventure (Campaign Limited Version) save map](Digimon-Adventure-Campaign-Limited-Version-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0) computed over the length field, the 2847 data bytes and the end marker, stored low byte first right after the end marker. The writer (d000:5327) stores it and re-verifies the copy; the validator (d000:5474) returns 1/2/3/0 for bad start marker, bad end marker, CRC mismatch, or OK, and the loader (d000:5741) silently falls back to the backup copy when the first copy fails, treating the save as missing only when both copies fail.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 53 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, Digimon count, player X, copy end marker, copy checksum, copy (backup), not used.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-campaign-limited-version/digimon-adventure-campaign-limited-version.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Continue puts you back on the map next to the box where you saved, or restarts your card-battle chapter if you saved mid-battle.
 - はじめから (New Game) starts over.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-campaign-limited-version/digimon-adventure-campaign-limited-version.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0) computed over the length field, the 2847 data bytes and the end marker, stored low byte first right after the end marker. The writer (d000:5327) stores it and re-verifies the copy; the validator (d000:5474) returns 1/2/3/0 for bad start marker, bad end marker, CRC mismatch, or OK, and the loader (d000:5741) silently falls back to the backup copy when the first copy fails, treating the save as missing only when both copies fail.
 
-**Detailed map of the saved fields traced so far: [Digimon Adventure (Campaign Limited Version) save map](Digimon-Adventure-Campaign-Limited-Version-Save-map)**
+**What the save holds:** 53 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, Digimon count, player X, copy end marker, copy checksum, copy (backup), not used.
 
 ## Controls
 

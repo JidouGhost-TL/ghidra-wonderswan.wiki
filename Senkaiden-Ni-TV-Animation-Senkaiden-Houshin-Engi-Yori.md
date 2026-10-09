@@ -6,7 +6,7 @@
 
 **Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori** (Japanese: 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df9e831842072d9af613effbee7162229849de58`).
 
-**What's documented here:** 1 password with their effects; a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** 1 password with their effects; a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -46,14 +46,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
+**Detailed save map:** [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori save map](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x7a90-0x7f5e (1,231 bytes) <-> RAM 0x0000
-
-**Checksum:** The save is protected by a 15-byte magic marker ("000925190422" + 00 FF 00) at 0x5900 plus a 2-byte rolling checksum at 0x7FFE over bytes 0x5900-0x7FFD: start A=B=0, and for each byte do B=2*B, A+=byte, B+=A (all 8-bit math), storing A then B. Writer 6000:417f-4189, checker 6000:41f5-41ff (subtracts the stored word, valid when zero). If either check fails at boot (6000:0ef0) or on the title screen (5000:0758), the whole 32 KB is cleared and the game starts the opening story with no Continue option; the internal-EEPROM link record has its own 1-byte XOR check.
-
-**What the save holds:** 63 fields are mapped, including live magic, live game area (not the save itself), work memory (not saved), save magic, story flags, inventory item ids, inventory counts, key item ids, key item counts, character records, record: id, record: current HP, record: current EP, record: max HP and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -63,11 +60,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load, press START on the title screen: with a save present a menu appears with Continue already selected; press A to return to where you saved.
 - Without a save, START goes straight into the opening story. Saving also leaves a small progress note in the console's own memory for linked games to read.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori save map](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori-Save-map)**
+- SRAM 0x7a90-0x7f5e (1,231 bytes) <-> RAM 0x0000
+
+**Checksum:** The save is protected by a 15-byte magic marker ("000925190422" + 00 FF 00) at 0x5900 plus a 2-byte rolling checksum at 0x7FFE over bytes 0x5900-0x7FFD: start A=B=0, and for each byte do B=2*B, A+=byte, B+=A (all 8-bit math), storing A then B. Writer 6000:417f-4189, checker 6000:41f5-41ff (subtracts the stored word, valid when zero). If either check fails at boot (6000:0ef0) or on the title screen (5000:0758), the whole 32 KB is cleared and the game starts the opening story with no Continue option; the internal-EEPROM link record has its own 1-byte XOR check.
+
+**What the save holds:** 63 fields are mapped, including live magic, live game area (not the save itself), work memory (not saved), save magic, story flags, inventory item ids, inventory counts, key item ids, key item counts, character records, record: id, record: current HP, record: current EP, record: max HP and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Kaze no Klonoa: Moonlight Museum** (Japanese: 風のクロノア ムーンライトミュージアム) is a WonderSwan game. **Release:** Japan: 20 May 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,20 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](Kaze-no-Klonoa-Moonlight-Museum-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Kaze no Klonoa: Moonlight Museum save map](Kaze-no-Klonoa-Moonlight-Museum-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- There is no save command during play: entering a vision, touching a checkpoint, and losing a life all save automatically, so you can resume that vision later.
+- At the title screen, 'continue from the middle of the vision' appears when a vision is in progress and restarts it from the last checkpoint with the lives you had left. A game over removes that choice.
+- After clearing a vision the game offers its file-save screen: pick one of three files to keep your progress (unlocked visions, dream stones, lives, best times). Saving to a file clears the mid-vision resume.
+- From the title screen you can also open your files to keep playing one, or start a new game (picking an occupied file erases it first).
+- On a blank cartridge only 'new game' is offered.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -31,20 +45,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The loader (4000:F302) is a plain word copy with no verification: the only validity checks in the whole game are the 8-byte 'KLONOA ' signature at SRAM 0000 (compared at 4000:F2D5; a mismatch rewrites it and wipes 0008-01FF) and the FEFE markers at the head of each 64-byte block (tested at 4000:F3C5 for file slots and 4000:F3F4 for the mid-vision record). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 60 fields are mapped, including signature, mid-vision marker, lives, checkpoint lives, vision number, file slot, current-game marker, file number, progress, lives carried, beyond cartridge, shared-table ages, game key, not this game's.
-
-**How to save and load:**
-
-- There is no save command during play: entering a vision, touching a checkpoint, and losing a life all save automatically, so you can resume that vision later.
-- At the title screen, 'continue from the middle of the vision' appears when a vision is in progress and restarts it from the last checkpoint with the lives you had left. A game over removes that choice.
-- After clearing a vision the game offers its file-save screen: pick one of three files to keep your progress (unlocked visions, dream stones, lives, best times). Saving to a file clears the mid-vision resume.
-- From the title screen you can also open your files to keep playing one, or start a new game (picking an occupied file erases it first).
-- On a blank cartridge only 'new game' is offered.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Kaze no Klonoa: Moonlight Museum save map](Kaze-no-Klonoa-Moonlight-Museum-Save-map)**
 
 ## Controls
 

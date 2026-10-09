@@ -6,7 +6,7 @@
 
 **Tekken Card Challenge** (Japanese: 鉄拳 カードチャレンジ) is a WonderSwan game. **Release:** Japan: 17 June 1999. It was probably developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `96a9ce5e56dc0c9648027ad4454e6f35e88d9a07`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Tekken Card Challenge save map](Tekken-Card-Challenge-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each of the 23 save blocks carries its own check byte right after its data: the low 8 bits of (sum of the data bytes + 0x32), computed by f000:9a70 (options block: 3 bytes at 0x100, check at 0x103; adventure block: 29 bytes at 0x180, check at 0x19d; each of the 21 character records: 0x21 bytes, check in the last record byte). At boot, f000:9b60 (called from reset f000:00c9) rechecks every block and silently re-initialises any bad one to defaults, so a blank or corrupted SRAM is simply reformatted with no error message.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 25 fields are mapped, including header check byte, current adventure character, characters available, adventure check byte, character record: stage, character record: stars, character record: next map area, character record: level, character record: check byte, not used by the game.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tekken-card-challenge/tekken-card-challenge.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Each of the 21 characters has its own saved record. To continue, pick Adventure on the main menu and choose a character from the CHARACTER SELECT grid.
 - The erase-data option on the main menu wipes the whole save.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tekken-card-challenge/tekken-card-challenge.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each of the 23 save blocks carries its own check byte right after its data: the low 8 bits of (sum of the data bytes + 0x32), computed by f000:9a70 (options block: 3 bytes at 0x100, check at 0x103; adventure block: 29 bytes at 0x180, check at 0x19d; each of the 21 character records: 0x21 bytes, check in the last record byte). At boot, f000:9b60 (called from reset f000:00c9) rechecks every block and silently re-initialises any bad one to defaults, so a blank or corrupted SRAM is simply reformatted with no error message.
 
-**Detailed map of the saved fields traced so far: [Tekken Card Challenge save map](Tekken-Card-Challenge-Save-map)**
+**What the save holds:** 25 fields are mapped, including header check byte, current adventure character, characters available, adventure check byte, character record: stage, character record: stars, character record: next map area, character record: level, character record: check byte, not used by the game.
 
 ## Controls
 

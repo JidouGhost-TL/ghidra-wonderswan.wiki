@@ -6,7 +6,7 @@
 
 **Neon Genesis Evangelion: Shito Ikusei** (Japanese: 新世紀エヴァンゲリオン シト育成) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was probably developed by Soft Machine and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ae31488cee1c91f383efbe3083b4abec092dda36`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -56,10 +56,11 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 
 ## Save data
 
+**Detailed save map:** [Neon Genesis Evangelion: Shito Ikusei save map](Neon-Genesis-Evangelion-Shito-Ikusei-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each 0x461-byte save copy ends with a one-byte XOR checksum: XOR of bytes 0x000-0x45F, then XOR 0x04, stored at +0x460 (computed by the routine at 4000:2a8c). At the title screen the game verifies the first copy, falls back to the second copy if the first fails, and offers Continue only when at least one copy verifies (4000:284f/28c4); otherwise the menu has New Game only. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 51 fields are mapped, including work area, clock flags, clock subtick, clock ticks, clock seconds, clock minutes, clock hours, clock day, minute count, minutes meter d empty, hourly totals, save counter, check, backup copy.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/neon-genesis-evangelion-shito-ikusei/neon-genesis-evangelion-shito-ikusei.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -69,11 +70,10 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 - Choosing はじめから (New Game) erases the existing save.
 - The cartridge keeps two identical copies of the save; if one is damaged the other is used.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/neon-genesis-evangelion-shito-ikusei/neon-genesis-evangelion-shito-ikusei.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each 0x461-byte save copy ends with a one-byte XOR checksum: XOR of bytes 0x000-0x45F, then XOR 0x04, stored at +0x460 (computed by the routine at 4000:2a8c). At the title screen the game verifies the first copy, falls back to the second copy if the first fails, and offers Continue only when at least one copy verifies (4000:284f/28c4); otherwise the menu has New Game only. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Neon Genesis Evangelion: Shito Ikusei save map](Neon-Genesis-Evangelion-Shito-Ikusei-Save-map)**
+**What the save holds:** 51 fields are mapped, including work area, clock flags, clock subtick, clock ticks, clock seconds, clock minutes, clock hours, clock day, minute count, minutes meter d empty, hourly totals, save counter, check, backup copy.
 
 ## Controls
 

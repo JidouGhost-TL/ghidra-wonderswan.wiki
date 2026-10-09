@@ -6,7 +6,7 @@
 
 **Nihon Pro Mahjong Renmei Kounin: Tetsuman** (Japanese: 日本プロ麻雀連盟公認 徹萬) is a WonderSwan game. **Release:** Japan: 15 July 1999. It was developed by Chat Noir and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `4eefc5a51008c2ab33e8d04064ec9bdcbc03d036`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Nihon Pro Mahjong Renmei Kounin: Tetsuman save map](Nihon-Pro-Mahjong-Renmei-Kounin-Tetsuman-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each 0x1D4-byte record ends with marker 0x5200 plus a checksum word equal to minus the 16-bit sum of all other words, so the whole record adds to 0 mod 0x10000 (writer 4800:1d51, checker 4800:1cbb). At power-on the live copy must also sum to zero and the newest index (1 or 2) must point at a copy carrying the marker, or the game starts a new player instead of loading. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 69 fields are mapped, including record copy A, record copy B, newest copy index, working record, player name, player gender, opt bgm, opt alarm, opt tsumo, opt after riichi, opt warning, rule open tanyao, rule noten penalty, tickets and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/nihon-pro-mahjong-renmei-kounin-tetsuman/nihon-pro-mahjong-renmei-kounin-tetsuman.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Free-match rule tweaks apply to that match only and are not saved; your saved rules are the ones picked when the player was created.
 - データ消去 on the main menu erases the player and starts over at name entry.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/nihon-pro-mahjong-renmei-kounin-tetsuman/nihon-pro-mahjong-renmei-kounin-tetsuman.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each 0x1D4-byte record ends with marker 0x5200 plus a checksum word equal to minus the 16-bit sum of all other words, so the whole record adds to 0 mod 0x10000 (writer 4800:1d51, checker 4800:1cbb). At power-on the live copy must also sum to zero and the newest index (1 or 2) must point at a copy carrying the marker, or the game starts a new player instead of loading. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Nihon Pro Mahjong Renmei Kounin: Tetsuman save map](Nihon-Pro-Mahjong-Renmei-Kounin-Tetsuman-Save-map)**
+**What the save holds:** 69 fields are mapped, including record copy A, record copy B, newest copy index, working record, player name, player gender, opt bgm, opt alarm, opt tsumo, opt after riichi, opt warning, rule open tanyao, rule noten penalty, tickets and more.
 
 ## Controls
 

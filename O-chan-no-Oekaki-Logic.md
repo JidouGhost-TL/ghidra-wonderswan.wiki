@@ -6,7 +6,7 @@
 
 **O-chan no Oekaki Logic** (Japanese: おーちゃんのお絵かきロジック) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was probably developed and published by Sunsoft. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0f73d3112b1184f74e728cf1252ffbee6a146fa6`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,21 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](O-chan-no-Oekaki-Logic-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [O-chan no Oekaki Logic save map](O-chan-no-Oekaki-Logic-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/o-chan-no-oekaki-logic/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/o-chan-no-oekaki-logic/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/o-chan-no-oekaki-logic/o-chan-no-oekaki-logic.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves to the cartridge only when you choose to; there is no automatic save.
+- To keep an unfinished puzzle: press START, pick おしまいよ (quit), answer はい, then answer はい to せーぶする? (save?).
+- After solving a puzzle the game asks せーぶする? - answer はい to keep the cleared mark and your best time.
+- To load: on the start menu pick つづきから (continue); in the puzzle list pick とちゅうから (resume) to go back to the saved unfinished puzzle.
+- Logic puzzles and story mode each have their own unfinished-puzzle slot; cleared marks and best times are shared in one save.
+- Your option settings (music, sound, clue hints) are stored in the same save.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -34,21 +49,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save has no checksum or CRC. Integrity is an "OEKAKI" text marker at chip bytes 0x000/0x004/0x008: the save routine (8000:61ea) zeroes it first and rewrites it last (8000:6174), so an interrupted save stays invalid; the loader (8000:6596) and the title menu (8000:94dc) refuse the data unless the marker matches the ROM text.
 
 **What the save holds:** 24 fields are mapped, including magic, save exists flags, resume logic (bit 6), cleared puzzles, resume logic puzzle, resume logic time, resume logic grid, best times.
-
-**How to save and load:**
-
-- The game saves to the cartridge only when you choose to; there is no automatic save.
-- To keep an unfinished puzzle: press START, pick おしまいよ (quit), answer はい, then answer はい to せーぶする? (save?).
-- After solving a puzzle the game asks せーぶする? - answer はい to keep the cleared mark and your best time.
-- To load: on the start menu pick つづきから (continue); in the puzzle list pick とちゅうから (resume) to go back to the saved unfinished puzzle.
-- Logic puzzles and story mode each have their own unfinished-puzzle slot; cleared marks and best times are shared in one save.
-- Your option settings (music, sound, clue hints) are stored in the same save.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/o-chan-no-oekaki-logic/o-chan-no-oekaki-logic.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/o-chan-no-oekaki-logic/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/o-chan-no-oekaki-logic/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [O-chan no Oekaki Logic save map](O-chan-no-Oekaki-Logic-Save-map)**
 
 ## Controls
 

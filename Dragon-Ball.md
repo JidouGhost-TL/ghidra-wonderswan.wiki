@@ -6,7 +6,7 @@
 
 **Dragon Ball** (Japanese: ドラゴンボール) is a WonderSwan Color game. **Release:** Japan: 20 November 2003. It was probably developed by TOSE and published by Bandai. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`).
 
-**What's documented here:** 3 passwords with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** 3 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -68,6 +68,20 @@ No working codes are known yet; the entry screen was found in the game code.
 
 ## Save data
 
+**Detailed save map:** [Dragon Ball save map](Dragon-Ball-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dragon-ball/dragon-ball.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Dragon Ball keeps your progress as a 44-character password; it can also store that password in the WonderSwan's own built-in memory (not in the cartridge).
+- To save: on the map press START, choose the last menu item (save), then pick yes (the cursor starts on no, so press left first). A confirmation message shows it finished.
+- If a save already exists, the game asks whether to overwrite it.
+- To load: switch the game on and press START at the title screen; with a save present the game goes straight back to Goku on the map.
+- Only one save is kept. Other games share the same built-in memory, so they can overwrite it; writing down the password (menu item) is a safe backup.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -80,20 +94,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The save is protected by a plain 16-bit byte sum (u16le at 0x2e) over the 40 password bytes in slots 4-7 plus the 8 header bytes "WSDB" and chars 40-43 (writer f000:0628 via f000:06da, loader f000:054e). At load the game also requires the "WSDB" magic and the 0x0101 owner tags on slots 3-7 (f000:071b at power-on); a bad sum or missing magic means "no save" and the game stays on a new-game path. A second, inner check - an 8-bit hash of password chars 0-41 kept in chars 42-43 (d000:382e, ROM table at file 0x1ca773) - is verified only for hand-typed passwords, never on the memory load path.
 
 **What the save holds:** 48 fields are mapped, including slot age table, slots 1, slot3 owner, magic, password chars 40, checksum, slot4 owner, password chars 0, slot5 owner, password chars 10, slot6 owner, password chars 20, slot7 owner, password chars 30 and more.
-
-**How to save and load:**
-
-- Dragon Ball keeps your progress as a 44-character password; it can also store that password in the WonderSwan's own built-in memory (not in the cartridge).
-- To save: on the map press START, choose the last menu item (save), then pick yes (the cursor starts on no, so press left first). A confirmation message shows it finished.
-- If a save already exists, the game asks whether to overwrite it.
-- To load: switch the game on and press START at the title screen; with a save present the game goes straight back to Goku on the map.
-- Only one save is kept. Other games share the same built-in memory, so they can overwrite it; writing down the password (menu item) is a safe backup.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dragon-ball/dragon-ball.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Dragon Ball save map](Dragon-Ball-Save-map)**
 
 ## Controls
 

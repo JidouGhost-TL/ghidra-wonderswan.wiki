@@ -6,7 +6,7 @@
 
 **Gunpey EX** (Japanese: GUNPEY EX) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Koto Laboratory and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,20 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 5 pictures: [screenshot gallery](Gunpey-EX-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Gunpey EX save map](Gunpey-EX-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gunpey-ex/gunpey-ex.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- GunPey EX saves to the cartridge's built-in memory; there are no save slots.
+- Best records, unlocked backgrounds and each mode's current background are saved automatically.
+- To suspend a game: press START during play, choose SAVE, then YES. The game is stored for later.
+- To resume: choose CONTINUE on the title menu (it is greyed out when no game is stored).
+- A stored game can be resumed once; resuming it clears the stored game.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -35,20 +49,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 97 fields are mapped, including magic, endless best score, endless best panels, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, play counter copy, panel count and more.
-
-**How to save and load:**
-
-- GunPey EX saves to the cartridge's built-in memory; there are no save slots.
-- Best records, unlocked backgrounds and each mode's current background are saved automatically.
-- To suspend a game: press START during play, choose SAVE, then YES. The game is stored for later.
-- To resume: choose CONTINUE on the title menu (it is greyed out when no game is stored).
-- A stored game can be resumed once; resuming it clears the stored game.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gunpey-ex/gunpey-ex.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Gunpey EX save map](Gunpey-EX-Save-map)**
 
 ## Online features
 

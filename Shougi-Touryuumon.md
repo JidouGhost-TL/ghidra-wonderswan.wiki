@@ -6,7 +6,7 @@
 
 **Shougi Touryuumon** (Japanese: 将棋登龍門) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`).
 
-**What's documented here:** scene select menu, system, pad and sound check that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** scene select menu, system, pad and sound check that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -77,10 +77,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Shougi Touryuumon save map](Shougi-Touryuumon-Save-map): every field, where it sits and what it means.
 
-**Checksum:** None. The only protection is a 4-byte signature, "MS" 01 03, at 7E00, compared against the ROM copy at power-on by 8000:0EDF; a mismatch rewrites the signature (8000:0E44) and clears the saved-game flags (7E05, 7E79, 7EED+7EEE, 7F62). A saved game loads only when its slot flag equals 1 and the first board cell is not 0x9D (loader 8000:375A).
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 26 fields are mapped, including working memory, signature, standard shogi vs computer: game saved, standard shogi: computer level, standard shogi: player moves first/second, standard shogi: board, standard shogi: bottom side controller, standard shogi: top side controller, standard shogi: move count.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shougi-touryuumon/shougi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -90,11 +91,10 @@ Found in the game code, but not reachable in the game and without a patch:
 - Choosing "start from the beginning" or finishing the game deletes the saved game. Link-cable games are not saved.
 - Taking a move back (the mid-game menu option) re-saves the earlier position.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shougi-touryuumon/shougi-touryuumon.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** None. The only protection is a 4-byte signature, "MS" 01 03, at 7E00, compared against the ROM copy at power-on by 8000:0EDF; a mismatch rewrites the signature (8000:0E44) and clears the saved-game flags (7E05, 7E79, 7EED+7EEE, 7F62). A saved game loads only when its slot flag equals 1 and the first board cell is not 0x9D (loader 8000:375A).
 
-**Detailed map of the saved fields traced so far: [Shougi Touryuumon save map](Shougi-Touryuumon-Save-map)**
+**What the save holds:** 26 fields are mapped, including working memory, signature, standard shogi vs computer: game saved, standard shogi: computer level, standard shogi: player moves first/second, standard shogi: board, standard shogi: bottom side controller, standard shogi: top side controller, standard shogi: move count.
 
 ## Controls
 

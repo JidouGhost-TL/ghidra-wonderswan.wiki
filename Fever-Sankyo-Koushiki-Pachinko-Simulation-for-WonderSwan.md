@@ -6,7 +6,7 @@
 
 **Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan** (Japanese: FEVER SANKYO公式パチンコシミュレーション for ワンダースワン) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was developed by Bec and published by Interbec. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f26b0215c49e04cb8ef6f031b627dff6a49d2015`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,8 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Fever-Sankyo-Koushiki-Pachinko-Simulation-for-WonderSwan-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan save map](Fever-Sankyo-Koushiki-Pachinko-Simulation-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
 The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an EEPROM on the cartridge.
 
@@ -32,8 +34,6 @@ No checksum over the save blocks was found.
 Save code (segment:offset): writes `f000:0454`; reads `f000:03ae`.
 
 **What the save holds:** 19 fields are mapped, including r57a_gap057a, r58e_, ra7c_0a7c, ra7c_0a7e, ra7c_0a, ra7c_gap0a.
-
-**Detailed map of the saved fields traced so far: [Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan save map](Fever-Sankyo-Koushiki-Pachinko-Simulation-for-WonderSwan-Save-map)**
 
 ## Controls
 

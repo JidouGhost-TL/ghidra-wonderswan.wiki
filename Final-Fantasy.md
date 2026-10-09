@@ -6,7 +6,7 @@
 
 **Final Fantasy** (Japanese: ファイナルファンタジー) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `26628eb76c16880b6faf2e706778d91a60144078`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Final Fantasy save map](Final-Fantasy-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x1830-0x1baf (896 bytes) <-> RAM 0x3800
-
-**Checksum:** Each 0x300-byte slot (including its F1 mark) is protected by a 16-bit sum of its 0x180 little-endian words, stored at 0x1bb2 + 2n per slot (code f000:1211 sums, f000:132c checks); a slot whose sum mismatches is treated as corrupt (f000:1529 returns code 2). The suspend record has the same word-sum at 0x1bc2, and the header word at 0x1bb0 is only written when formatting - nothing ever checks it.
-
-**What the save holds:** 57 fields are mapped, including signature, cart id, slots, slot magic, map id, map pos b, chest flags, event flags, key items, inventory, gil, steps, time hours, time minutes and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy/final-fantasy.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -34,11 +31,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - There is no automatic save of your game progress.
 - To load: at the title choose ロードゲーム (it appears only when a save exists) and pick a slot; empty slots show EMPTY.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy/final-fantasy.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Final Fantasy save map](Final-Fantasy-Save-map)**
+- SRAM 0x1830-0x1baf (896 bytes) <-> RAM 0x3800
+
+**Checksum:** Each 0x300-byte slot (including its F1 mark) is protected by a 16-bit sum of its 0x180 little-endian words, stored at 0x1bb2 + 2n per slot (code f000:1211 sums, f000:132c checks); a slot whose sum mismatches is treated as corrupt (f000:1529 returns code 2). The suspend record has the same word-sum at 0x1bc2, and the header word at 0x1bb0 is only written when formatting - nothing ever checks it.
+
+**What the save holds:** 57 fields are mapped, including signature, cart id, slots, slot magic, map id, map pos b, chest flags, event flags, key items, inventory, gil, steps, time hours, time minutes and more.
 
 ## Controls
 

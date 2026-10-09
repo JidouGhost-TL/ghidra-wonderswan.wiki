@@ -6,7 +6,7 @@
 
 **Digimon Adventure 02: Tag Tamers** (Japanese: デジモンアドベンチャー02 タッグテイマーズ) is a WonderSwan game. **Release:** Japan: 3 August 2000. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `44a5502b70ea75926b87377e3f634c8093bc574a`).
 
-**What's documented here:** 4 passwords with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** 4 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -41,10 +41,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
+**Detailed save map:** [Digimon Adventure 02: Tag Tamers save map](Digimon-Adventure-02-Tag-Tamers-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each copy ends with a CRC-16/KERMIT (init 0, reflected poly 0x8408) computed over the length bytes, the data and the 03 end marker, stored high result byte first (code d000:04D8/0504, tables d000:0518/0618). On mismatch the checker d000:7EC6 reports code 3 and the loader d000:80B2 repairs the bad copy from the good one; if both copies are bad the save is rejected.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-tag-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-tag-tamers/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 86 fields are mapped, including game work memory, copy start marker, copy length, game tag, active tamer, Ryo Digimon party, record: in use, record: species, record: name, record: byte 1D, record: flags, record: step counter, Ken Digimon party, Ryo party count and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-tag-tamers/digimon-adventure-02-tag-tamers.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -54,11 +55,10 @@ Status labels are explained on the [Passwords](Passwords) page.
 - The cartridge keeps two identical copies; if one is damaged at power-on the game repairs it from the other.
 - To load, choose つづきから (Continue) on the title screen; you resume where you saved. はじめから starts over.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-tag-tamers/digimon-adventure-02-tag-tamers.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-tag-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-tag-tamers/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each copy ends with a CRC-16/KERMIT (init 0, reflected poly 0x8408) computed over the length bytes, the data and the 03 end marker, stored high result byte first (code d000:04D8/0504, tables d000:0518/0618). On mismatch the checker d000:7EC6 reports code 3 and the loader d000:80B2 repairs the bad copy from the good one; if both copies are bad the save is rejected.
 
-**Detailed map of the saved fields traced so far: [Digimon Adventure 02: Tag Tamers save map](Digimon-Adventure-02-Tag-Tamers-Save-map)**
+**What the save holds:** 86 fields are mapped, including game work memory, copy start marker, copy length, game tag, active tamer, Ryo Digimon party, record: in use, record: species, record: name, record: byte 1D, record: flags, record: step counter, Ken Digimon party, Ryo party count and more.
 
 ## Controls
 

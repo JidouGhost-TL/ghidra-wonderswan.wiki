@@ -6,7 +6,7 @@
 
 **Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
 
-**What's documented here:** animation test, secret information viewer that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** animation test, secret information viewer that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -66,15 +66,11 @@ A hidden read-only screen that lists the saved records as columns of numbers, wi
 
 ## Save data
 
+**Detailed save map:** [Metakomi Therapy: Nee Kiite! save map](Metakomi-Therapy-Nee-Kiite-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x8-0x8 (1 bytes) <-> RAM 0xd
-- SRAM 0x6f81-0x7fff (4,223 bytes) <-> RAM 0x02e1
-
-**Checksum:** None. The save has no checksum or hash: the only boot validation is the 8-byte signature "YOUYOU00" at SRAM 0000 (checked by e000:3b14; mismatch wipes and rebuilds the whole cartridge via e000:3b77).
-
-**What the save holds:** 23 fields are mapped, including signature, person count, story flags, flag 3: introduction finished, people list (names as shown), person records, record: family name, record: given name, record: called name, record: sex and blood type, record: birthday, record: relationships, record: profile answers, record: trailer and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -84,11 +80,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To continue, turn the game on and press START on the title screen: Youyou greets you as a returning visitor.
 - If the cartridge has no saved data, Youyou introduces itself as on a first meeting and the save is created from scratch.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Metakomi Therapy: Nee Kiite! save map](Metakomi-Therapy-Nee-Kiite-Save-map)**
+- SRAM 0x8-0x8 (1 bytes) <-> RAM 0xd
+- SRAM 0x6f81-0x7fff (4,223 bytes) <-> RAM 0x02e1
+
+**Checksum:** None. The save has no checksum or hash: the only boot validation is the 8-byte signature "YOUYOU00" at SRAM 0000 (checked by e000:3b14; mismatch wipes and rebuilds the whole cartridge via e000:3b77).
+
+**What the save holds:** 23 fields are mapped, including signature, person count, story flags, flag 3: introduction finished, people list (names as shown), person records, record: family name, record: given name, record: called name, record: sex and blood type, record: birthday, record: relationships, record: profile answers, record: trailer and more.
 
 ## Controls
 

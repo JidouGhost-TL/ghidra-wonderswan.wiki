@@ -6,7 +6,7 @@
 
 **XI [sai] Little** (Japanese: Xi［sai］Little) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by MBI and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -24,14 +24,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [XI [sai] Little save map](XI-sai-Little-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x3550-0x3a87 (1,336 bytes) <-> RAM 0x121b8
-
-**Checksum:** 16-bit sum of the 0x528 payload bytes at block offsets +0x10..+0x537, stored little-endian at offset +0x0e; written by f000:85f2-860b (twin f000:8d5a-8d73) and checked by f000:80ec-8105 (twin f000:8e0c-8e25). On mismatch the loader copies the backup block over the main block and retries; if the checksum still fails after 2 tries it shows a bad-data message and returns to the LOAD DATA? prompt, and if the title text is bad in both copies it boots with default records as if no save existed.
-
-**What the save holds:** 16 fields are mapped, including signature, checksum, endless ranking, time limited ranking, start level, unlocked level, backup copy.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/xi-sai-little/xi-sai-little.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -42,11 +39,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load: at the title screen press START; when LOAD DATA? appears, press A for YES (LOAD FINISHED is shown).
 - A second copy of the save is kept automatically and is used if the first one is damaged.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/xi-sai-little/xi-sai-little.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [XI [sai] Little save map](XI-sai-Little-Save-map)**
+- SRAM 0x3550-0x3a87 (1,336 bytes) <-> RAM 0x121b8
+
+**Checksum:** 16-bit sum of the 0x528 payload bytes at block offsets +0x10..+0x537, stored little-endian at offset +0x0e; written by f000:85f2-860b (twin f000:8d5a-8d73) and checked by f000:80ec-8105 (twin f000:8e0c-8e25). On mismatch the loader copies the backup block over the main block and retries; if the checksum still fails after 2 tries it shows a bad-data message and returns to the LOAD DATA? prompt, and if the title text is bad in both copies it boots with default records as if no save existed.
+
+**What the save holds:** 16 fields are mapped, including signature, checksum, endless ranking, time limited ranking, start level, unlocked level, backup copy.
 
 ## Controls
 

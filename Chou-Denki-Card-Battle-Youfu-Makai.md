@@ -6,7 +6,7 @@
 
 **Chou Denki Card Battle: Youfu Makai** (Japanese: KAPPA GAMES 超伝奇カードバトル「妖符魔界」菊地秀行) is a WonderSwan game. **Release:** Japan: 16 December 1999. It was probably developed and published by Kobunsha. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `c4436a59fd830ba6af2d63462f71e1ab1cfa3212`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,12 +18,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Chou Denki Card Battle: Youfu Makai save map](Chou-Denki-Card-Battle-Youfu-Makai-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 16 fields are mapped, including st0100_, st0100_gap, st0100_011d, st0100_011f, st1000_gap, st1006_gap, st100c_gap100c.
-
-**Detailed map of the saved fields traced so far: [Chou Denki Card Battle: Youfu Makai save map](Chou-Denki-Card-Battle-Youfu-Makai-Save-map)**
 
 ## Controls
 

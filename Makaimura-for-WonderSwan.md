@@ -6,7 +6,7 @@
 
 **Makaimura for WonderSwan** (Japanese: 魔界村 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was developed by Team OX and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`).
 
-**What's documented here:** stage select that you can open with a patch from this page; 49 passwords with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** stage select that you can open with a patch from this page; 49 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -95,10 +95,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
+**Detailed save map:** [Makaimura for WonderSwan save map](Makaimura-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Checksum:** None. The save has no checksum: the only boot-time integrity check is the 9-byte "MAKAIMURA" signature at SRAM 0x0000 (compared with ROM 4000:c970 by 4000:093b), plus range checks on area (0..17), weapon (0..7) and lives (0..8) in 4000:053f/4000:0653/d000:11ba; on a signature mismatch the game rewrites the signature and wipes all progress and records (4000:053f -> 4000:075f/078a/07ab), and out-of-range area/weapon/lives are silently reset to defaults. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 78 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint score, checkpoint lives, demon book seen, item book seen and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makaimura-for-wonderswan/makaimura-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -108,11 +109,10 @@ Status labels are explained on the [Passwords](Passwords) page.
 - If no game was ever started on the cartridge, CONTINUE simply starts a new game.
 - OPTION settings (level, number of players, button layout) and the LIBRARY books and records are kept on the cartridge too.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makaimura-for-wonderswan/makaimura-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** None. The save has no checksum: the only boot-time integrity check is the 9-byte "MAKAIMURA" signature at SRAM 0x0000 (compared with ROM 4000:c970 by 4000:093b), plus range checks on area (0..17), weapon (0..7) and lives (0..8) in 4000:053f/4000:0653/d000:11ba; on a signature mismatch the game rewrites the signature and wipes all progress and records (4000:053f -> 4000:075f/078a/07ab), and out-of-range area/weapon/lives are silently reset to defaults. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Makaimura for WonderSwan save map](Makaimura-for-WonderSwan-Save-map)**
+**What the save holds:** 78 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint score, checkpoint lives, demon book seen, item book seen and more.
 
 ## Controls
 

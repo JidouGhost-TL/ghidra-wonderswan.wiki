@@ -6,7 +6,7 @@
 
 **Hunter × Hunter: Sorezore no Ketsui** (Japanese: HUNTER×HUNTER 〜それぞれの決意〜) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`).
 
-**What's documented here:** developer options menu, developer options menu (hold-B version), scene viewer (SCLEEN) that you can open with a patch from this page; sound test that work on the unmodified game; 30 passwords with their effects; a map of the save data; screenshots and technical notes.
+**What's documented here:** developer options menu, developer options menu (hold-B version), scene viewer (SCLEEN) that you can open with a patch from this page; sound test that work on the unmodified game; 30 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -169,6 +169,20 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ## Save data
 
+**Detailed save map:** [Hunter × Hunter: Sorezore no Ketsui save map](Hunter-x-Hunter-Sorezore-no-Ketsui-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves to the cartridge by itself: the AUTO SAVE file is updated as the story advances and whenever you reach the area map.
+- To save by hand, press START on the area map ("START TO SAVE"), pick FILE I, II or III and press A; "saved!" confirms it. Saving over a used file asks first.
+- To load, press START on the title screen, choose AUTO SAVE or a file with the D-pad, press A, then A again to confirm. X on a file deletes it.
+- Each file shows its chapter, character pair, level and HP; an empty file shows NO FILE.
+- Cleared routes and levels are also kept in the console's own memory, where another Hunter x Hunter game can read them.
+
 The game's save code uses an EEPROM on the cartridge, the console's built-in EEPROM.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -182,20 +196,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. A cartridge slot is valid only when its first byte equals the slot number + 1 and its last word (slot+0xC8) equals 0xAA55; anything else shows as NO FILE and cannot be loaded (checked by 5000:70bc, written by 5000:7117); the block copies (4000:2060 write, 4000:2120 read) move 0x65 words with no accumulator, so no checksum is computed or stored. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 43 fields are mapped, including slot (AUTO SAVE), slot (FILE I), slot (FILE II), slot marker, game state, previous game state, route, chapter per route, level per route, HP per route, story script segment, story script position, node argument, text record and more.
-
-**How to save and load:**
-
-- The game saves to the cartridge by itself: the AUTO SAVE file is updated as the story advances and whenever you reach the area map.
-- To save by hand, press START on the area map ("START TO SAVE"), pick FILE I, II or III and press A; "saved!" confirms it. Saving over a used file asks first.
-- To load, press START on the title screen, choose AUTO SAVE or a file with the D-pad, press A, then A again to confirm. X on a file deletes it.
-- Each file shows its chapter, character pair, level and HP; an empty file shows NO FILE.
-- Cleared routes and levels are also kept in the console's own memory, where another Hunter x Hunter game can read them.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Hunter × Hunter: Sorezore no Ketsui save map](Hunter-x-Hunter-Sorezore-no-Ketsui-Save-map)**
 
 ## Controls
 

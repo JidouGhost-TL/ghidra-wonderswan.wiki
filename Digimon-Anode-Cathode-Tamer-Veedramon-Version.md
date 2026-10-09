@@ -6,7 +6,7 @@
 
 **Digimon Anode/Cathode Tamer: Veedramon Version** is a WonderSwan Color game. **Release:** Hong Kong: 18 September 2001 (date not certain). It was developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `7a6411cf8a4d91e8a4e0532779f11bdd25b92363`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digimon Anode/Cathode Tamer: Veedramon Version save map](Digimon-Anode-Cathode-Tamer-Veedramon-Version-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each of the two save copies is protected by a CRC-16/KERMIT (reflected poly 0x1021, init 0) over the length field, the 2847 data bytes and the 03 end marker, stored low byte first right after the end marker. The writer (d000:5703) computes it with the table routine d000:05f7 and re-validates the copy; the loader (d000:5850) rejects a copy whose start/end markers or CRC are wrong (codes 1/2/3) and falls back to the second copy. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-anode-cathode-tamer-veedramon-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-anode-cathode-tamer-veedramon-version/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 66 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, record: name, record: DP, record: AP, record: PP, record: SP, record: VP, record: steps in cycle and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-anode-cathode-tamer-veedramon-version/digimon-anode-cathode-tamer-veedramon-version.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -31,11 +32,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To load, choose CONTINUE on the title screen; it only appears when a save exists and starts with the cursor on it.
 - Continue puts you back on the map at the spot where you saved; starting a new game asks for the tamer name (default RYO).
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-anode-cathode-tamer-veedramon-version/digimon-anode-cathode-tamer-veedramon-version.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-anode-cathode-tamer-veedramon-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-anode-cathode-tamer-veedramon-version/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each of the two save copies is protected by a CRC-16/KERMIT (reflected poly 0x1021, init 0) over the length field, the 2847 data bytes and the 03 end marker, stored low byte first right after the end marker. The writer (d000:5703) computes it with the table routine d000:05f7 and re-validates the copy; the loader (d000:5850) rejects a copy whose start/end markers or CRC are wrong (codes 1/2/3) and falls back to the second copy. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Digimon Anode/Cathode Tamer: Veedramon Version save map](Digimon-Anode-Cathode-Tamer-Veedramon-Version-Save-map)**
+**What the save holds:** 66 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, record: name, record: DP, record: AP, record: PP, record: SP, record: VP, record: steps in cycle and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Shanghai Pocket** (Japanese: 上海Pocket) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Sunsoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`).
 
-**What's documented here:** system check screen, scene select menu that you can open with a patch from this page; a map of the save data; screenshots and technical notes.
+**What's documented here:** system check screen, scene select menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -67,14 +67,11 @@ A developer list titled "SampleMasterMode" that jumps straight to any part of th
 
 ## Save data
 
+**Detailed save map:** [Shanghai Pocket save map](Shanghai-Pocket-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x7e00-0x7f1f (288 bytes) <-> RAM 0x17e00
-
-**Checksum:** None. The save is protected only by the 4-byte signature "MS" 01 03 at SRAM 0x7e00: at power-on the boot check (9000:828c) compares those 4 bytes and, on any mismatch, reformats the whole 0x120-byte block from ROM defaults. Verified by recomputing it over real saves made by playing.
-
-**What the save holds:** 22 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: TIME, Shanghai: LEVEL, Shanghai: ROW1 tile design, Shanghai: ROW2 tile design, console owner data.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -83,11 +80,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - Cleared SHANGHAI zodiac boards, CHALLENGE progress with times and undos, and the KONG KONG and GOLD RUSH high scores are also kept automatically.
 - Just switch the game on to continue: the stored options and progress are used straight away.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Shanghai Pocket save map](Shanghai-Pocket-Save-map)**
+- SRAM 0x7e00-0x7f1f (288 bytes) <-> RAM 0x17e00
+
+**Checksum:** None. The save is protected only by the 4-byte signature "MS" 01 03 at SRAM 0x7e00: at power-on the boot check (9000:828c) compares those 4 bytes and, on any mismatch, reformats the whole 0x120-byte block from ROM defaults. Verified by recomputing it over real saves made by playing.
+
+**What the save holds:** 22 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: TIME, Shanghai: LEVEL, Shanghai: ROW1 tile design, Shanghai: ROW2 tile design, console owner data.
 
 ## Controls
 

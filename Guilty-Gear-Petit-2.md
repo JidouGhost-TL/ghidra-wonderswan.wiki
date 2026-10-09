@@ -6,7 +6,7 @@
 
 **Guilty Gear Petit 2** (Japanese: GUILTY GEAR PETIT2) is a WonderSwan Color game. **Release:** Japan: 27 September 2001. It was probably developed by Arc System Works and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f7aeab6724154f7ef6a389f9f18b7100045e1064`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,12 +18,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Guilty Gear Petit 2 save map](Guilty-Gear-Petit-2-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 2 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Guilty Gear Petit 2 save map](Guilty-Gear-Petit-2-Save-map)**
 
 ## Controls
 

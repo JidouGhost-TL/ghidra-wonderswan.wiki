@@ -6,7 +6,7 @@
 
 **Kidou Senshi Gundam Vol. 3: A Baoa Qu** (Japanese: 機動戦士ガンダムVol.3 A BAOA QU) is a WonderSwan Color game. **Release:** Japan: 25 May 2002. It was probably developed by Digitalware and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `35443e2ef8a20a0ad82da1274b2768c16239dd46`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -24,12 +24,12 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Kidou Senshi Gundam Vol. 3: A Baoa Qu save map](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 456 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Kidou Senshi Gundam Vol. 3: A Baoa Qu save map](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu-Save-map)**
 
 ## Online features
 

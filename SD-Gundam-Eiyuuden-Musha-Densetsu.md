@@ -6,7 +6,7 @@
 
 **SD Gundam Eiyuuden: Musha Densetsu** (Japanese: SDガンダム英雄伝 武者伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Bec and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d8097e25431f0ad5183b2479ee0837599677a300`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,19 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 11 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Musha-Densetsu-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [SD Gundam Eiyuuden: Musha Densetsu save map](SD-Gundam-Eiyuuden-Musha-Densetsu-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-eiyuuden-musha-densetsu/sd-gundam-eiyuuden-musha-densetsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Save from the field menu: press B to open MENU, choose SAVE, then press A on the travel-record prompt (do not switch off while it writes).
+- The game keeps one save, stored twice in the cartridge for safety; saving again overwrites both copies.
+- After saving, press A to keep playing.
+- To load: on the title menu move down toつづきから (Continue) and press A; you resume where you saved. With no valid save,つづきから cannot be selected.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -29,19 +42,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save copy is protected by a 16-bit byte sum (sum of all 0x424 + 0x658 = 2666 data bytes, markers excluded, mod 0x10000) stored little-endian right after the 'C' marker (slot 0 at 0x1777, slot 1 at 0x21F8), plus three marker bytes 'B'/'E'/'C' framing the two blocks. On mismatch (or a bad marker) the verify handler (d000:9136, event command 0x2C) jumps execution to its fail address instead of continuing, so the continue option cannot load that copy.
 
 **What the save holds:** 58 fields are mapped, including work memory low, live party block, slot0 marker B, slot0 world block, obj x, obj tile x, obj facing, slot0 marker E, slot0 party block, party members, unit records, unit hp, unit hp max, unit en and more.
-
-**How to save and load:**
-
-- Save from the field menu: press B to open MENU, choose SAVE, then press A on the travel-record prompt (do not switch off while it writes).
-- The game keeps one save, stored twice in the cartridge for safety; saving again overwrites both copies.
-- After saving, press A to keep playing.
-- To load: on the title menu move down toつづきから (Continue) and press A; you resume where you saved. With no valid save,つづきから cannot be selected.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-eiyuuden-musha-densetsu/sd-gundam-eiyuuden-musha-densetsu.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [SD Gundam Eiyuuden: Musha Densetsu save map](SD-Gundam-Eiyuuden-Musha-Densetsu-Save-map)**
 
 ## Controls
 

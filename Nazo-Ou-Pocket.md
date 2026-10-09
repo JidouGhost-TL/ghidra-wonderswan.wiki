@@ -6,7 +6,7 @@
 
 **Nazo-Ou Pocket** (Japanese: 謎王pocket) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was probably developed by Avit and published by Bandai Visual. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b358c65bae818c4b3de6bf668d16c311534036c2`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,6 +18,19 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Nazo-Ou Pocket save map](Nazo-Ou-Pocket-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/nazo-ou-pocket/nazo-ou-pocket.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Saving is done by hand: during play press START to open the status pages, flip with left/right to the page that asks セーブしますか？, move to セーブする and press A.
+- There is one save only; saving again replaces it. Nothing is saved automatically.
+- To load: on the title screen press START, choose 王国侵入モード, then choose 続世界 (continue) instead of 新世界 (new world); play resumes where the menu was opened.
+- The record of quiz questions already asked is kept even when you start a 新世界, so questions are not repeated in a new game.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -27,19 +40,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save has no checksum: the only protection is the marker word 0x0710 at byte 0x54 (word 0x2A), written by 4000:bf4b and checked by 4000:bff8 (up to 3 reads, carry = present), called from new-game setup (4000:6598) and continue (4000:65c2); on mismatch, continue takes the no-save path (RAM 0x702 = 4) and a new game starts with a blank question history. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 48 fields are mapped, including hp, hp max, player x, player y, play time, quiz sports, quiz arts, quiz science, quiz society, quiz literature history, magic.
-
-**How to save and load:**
-
-- Saving is done by hand: during play press START to open the status pages, flip with left/right to the page that asks セーブしますか？, move to セーブする and press A.
-- There is one save only; saving again replaces it. Nothing is saved automatically.
-- To load: on the title screen press START, choose 王国侵入モード, then choose 続世界 (continue) instead of 新世界 (new world); play resumes where the menu was opened.
-- The record of quiz questions already asked is kept even when you start a 新世界, so questions are not repeated in a new game.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/nazo-ou-pocket/nazo-ou-pocket.eeprom). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Nazo-Ou Pocket save map](Nazo-Ou-Pocket-Save-map)**
 
 ## Controls
 

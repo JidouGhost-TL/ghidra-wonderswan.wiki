@@ -6,7 +6,7 @@
 
 **Super Robot Taisen Compact** (Japanese: スーパーロボット大戦COMPACT) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e93d58ab5819992e54223f5d1c4d5aeb6983d6a3`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,6 +18,19 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Super Robot Taisen Compact save map](Super-Robot-Taisen-Compact-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact/super-robot-taisen-compact.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- During a battle map, open the map menu on an empty tile and choose セーブ, then はい: this keeps one mid-battle save.
+- On the title screen, コンティニュー resumes that mid-battle save on the map where you saved it.
+- The game also keeps three save files for between maps; ロード on the title screen loads one of them. スタート begins a new game.
+- If the save area is found damaged at power-on, the game wipes all saves.
+
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
@@ -28,19 +41,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `d000:9658`, `d000:98a8`; reads `d000:9b0c`, `d000:9d6c`.
 
 **What the save holds:** 75 fields are mapped, including live work area, format mark, global checksum, cursor y, cursor x, owner birth year, owner birth month, owner birth day, owner sex, owner blood type, map units, map units[] side acted, map units[] robot index, map units[] nosave and more.
-
-**How to save and load:**
-
-- During a battle map, open the map menu on an empty tile and choose セーブ, then はい: this keeps one mid-battle save.
-- On the title screen, コンティニュー resumes that mid-battle save on the map where you saved it.
-- The game also keeps three save files for between maps; ロード on the title screen loads one of them. スタート begins a new game.
-- If the save area is found damaged at power-on, the game wipes all saves.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact/super-robot-taisen-compact.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Super Robot Taisen Compact save map](Super-Robot-Taisen-Compact-Save-map)**
 
 ## Controls
 

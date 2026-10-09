@@ -6,7 +6,7 @@
 
 **Kidou Senshi Gundam SEED** (Japanese: 機動戦士ガンダムSEED) is a WonderSwan Color game. **Release:** Japan: 15 March 2003. It was developed by Arowana and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,18 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Kidou-Senshi-Gundam-SEED-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Kidou Senshi Gundam SEED save map](Kidou-Senshi-Gundam-SEED-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-seed/kidou-senshi-gundam-seed.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- Suspend: during a mission press START to pause, then press A; the game asks whether to suspend (ゲームを中断しますか?). Answer yes (はい) and it saves the mission as it is and switches itself off.
+- Resume: switch on and choose CONTINUE at the title (it is preselected when a suspend exists). A suspended mission can be resumed only once; after resuming, the suspend save is used up.
+- Story progress (mission reached, total score) is a separate small record that the game writes after missions and at the ending; choose LOAD at the title to carry on from it.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -37,18 +49,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save has no checksum: power-on validation (5000:eace, called once from 4000:0036) only compares the 4 signature bytes "SEED" plus the u16 version 0x0870, then copies the five flag bytes, and on any mismatch it just clears the flags; the story and suspend loaders (5000:ea7c, 5000:ec5d) are plain copy loops. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 24 fields are mapped, including signature, format version, story save present, suspended game present, story: total score, suspend: scene number, suspend: game work memory, suspend: work memory, suspend: colour palettes, suspend: tile graphics, suspend: object list, suspend: settings and milestones, suspend: total score.
-
-**How to save and load:**
-
-- Suspend: during a mission press START to pause, then press A; the game asks whether to suspend (ゲームを中断しますか?). Answer yes (はい) and it saves the mission as it is and switches itself off.
-- Resume: switch on and choose CONTINUE at the title (it is preselected when a suspend exists). A suspended mission can be resumed only once; after resuming, the suspend save is used up.
-- Story progress (mission reached, total score) is a separate small record that the game writes after missions and at the ending; choose LOAD at the title to carry on from it.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-seed/kidou-senshi-gundam-seed.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Kidou Senshi Gundam SEED save map](Kidou-Senshi-Gundam-SEED-Save-map)**
 
 ## Controls
 

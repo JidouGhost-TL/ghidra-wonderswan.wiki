@@ -6,7 +6,7 @@
 
 **Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
 
-**What's documented here:** full option menu with developer rows, ending test, graphics test that you can open with a patch from this page; sound test that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** full option menu with developer rows, ending test, graphics test that you can open with a patch from this page; sound test that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -118,14 +118,11 @@ Found in the game code, but not reachable in the game and without a patch:
 
 ## Save data
 
+**Detailed save map:** [Mobile Suit Gundam MSVS save map](Mobile-Suit-Gundam-MSVS-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x7000-0x72f9 (762 bytes) <-> RAM 0x1000
-
-**Checksum:** Each of the two save copies (at 0x7000 and 0x7800) ends with a CRC-16/KERMIT checksum (reflected polynomial 0x8408, start value 0) computed over the length, image and end marker (0x2F7 bytes) and stored low byte first. If a copy's start marker, end marker or checksum is wrong the game tries the other copy, and if both fail it starts fresh (code: writer f000:d20d, checker f000:d3bf, CRC d000:0543, boot d000:d3b7).
-
-**What the save holds:** 68 fields are mapped, including work memory, slotA start mark, slotA length, save image, ms deck1 type, ms deck1 specs a, ms deck1 specs b, ms deck1 part count, ms deck1 parts, ms deck2 type, ms deck2 specs a, ms deck2 specs b, ms deck2 part count, ms deck2 parts and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-suit-gundam-msvs/mobile-suit-gundam-msvs.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -134,11 +131,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - To load: just switch on. With a registered pilot the title menu has its battle modes enabled and Status works in the Standby Room.
 - Up to three pilots can be registered.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-suit-gundam-msvs/mobile-suit-gundam-msvs.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Mobile Suit Gundam MSVS save map](Mobile-Suit-Gundam-MSVS-Save-map)**
+- SRAM 0x7000-0x72f9 (762 bytes) <-> RAM 0x1000
+
+**Checksum:** Each of the two save copies (at 0x7000 and 0x7800) ends with a CRC-16/KERMIT checksum (reflected polynomial 0x8408, start value 0) computed over the length, image and end marker (0x2F7 bytes) and stored low byte first. If a copy's start marker, end marker or checksum is wrong the game tries the other copy, and if both fail it starts fresh (code: writer f000:d20d, checker f000:d3bf, CRC d000:0543, boot d000:d3b7).
+
+**What the save holds:** 68 fields are mapped, including work memory, slotA start mark, slotA length, save image, ms deck1 type, ms deck1 specs a, ms deck1 specs b, ms deck1 part count, ms deck1 parts, ms deck2 type, ms deck2 specs a, ms deck2 specs b, ms deck2 part count, ms deck2 parts and more.
 
 ## Controls
 

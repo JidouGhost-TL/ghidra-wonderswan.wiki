@@ -6,7 +6,7 @@
 
 **Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen** (Japanese: スーパーロボット大戦COMPACT2 第2部:宇宙激震編) is a WonderSwan game. **Release:** Japan: 14 September 2000. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `6014ac0b8978e710f26c9cc41180cdf788584743`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen save map](Super-Robot-Taisen-Compact-2-Dai-2-bu-Uchuu-Gekishin-Hen-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each slot ends with an in-use marker (007B, FFFF when empty, must equal the area signature) and a 16-bit sum of little-endian words computed in 16-byte strides: the battle save covers 33EB-53BA, Data slots their first FD0h bytes (d000:b0a6), clear records a plain 17-word sum (c000:4d5a). The whole area 33EB-741A is covered by a second stride sum stored twice (33E9, 7426) next to two signature copies (33E7, 7424). On any mismatch at start-up (d000:af3c) the game rebuilds the area with all slots empty.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 108 fields are mapped, including work memory, signature, area checksum, suspend: money, suspend: map turn, suspend: map cursor row, suspend: map cursor column, suspend: total turns, suspend: owner name, suspend: battle units, battle unit +13 HP, battle unit +15 energy, battle unit +17 max HP, battle unit +19 max energy and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -30,11 +31,10 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Between battles the game also has two numbered save slots (Data 1 and Data 2); load them with Load on the title menu.
 - When a part of the story is finished, a short clear record is kept for transfer to the next part.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each slot ends with an in-use marker (007B, FFFF when empty, must equal the area signature) and a 16-bit sum of little-endian words computed in 16-byte strides: the battle save covers 33EB-53BA, Data slots their first FD0h bytes (d000:b0a6), clear records a plain 17-word sum (c000:4d5a). The whole area 33EB-741A is covered by a second stride sum stored twice (33E9, 7426) next to two signature copies (33E7, 7424). On any mismatch at start-up (d000:af3c) the game rebuilds the area with all slots empty.
 
-**Detailed map of the saved fields traced so far: [Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen save map](Super-Robot-Taisen-Compact-2-Dai-2-bu-Uchuu-Gekishin-Hen-Save-map)**
+**What the save holds:** 108 fields are mapped, including work memory, signature, area checksum, suspend: money, suspend: map turn, suspend: map cursor row, suspend: map cursor column, suspend: total turns, suspend: owner name, suspend: battle units, battle unit +13 HP, battle unit +15 energy, battle unit +17 max HP, battle unit +19 max energy and more.
 
 ## Controls
 

@@ -6,7 +6,7 @@
 
 **Fishing Freaks: Bass Rise for WonderSwan** (Japanese: FISHING FREAKS Bass Rise for WonderSwan) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Media Entertainment and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f8f077da30f227f3793e97c7f1d656559f08b9d4`).
 
-**What's documented here:** a map of the save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -24,10 +24,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Save data
 
+**Detailed save map:** [Fishing Freaks: Bass Rise for WonderSwan save map](Fishing-Freaks-Bass-Rise-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Checksum:** Each of the two save copies is protected by an xor8 check byte stored right after its data (copy A at 0x5088, copy B at 0x52AD): the byte must equal the status byte XORed with all 0x223 data bytes (writer 4000:efcf seeds with constant 1; checker 4000:eeb8 recomputes both copies and returns one ok-bit per copy). Power-on (4000:ed67) only checks the BASSSAVE signature and that both status bytes are nonzero, wiping all SRAM otherwise; the xor is verified when loading (4000:ee08): if both copies fail it shows the corrupted-save message and refuses to load, otherwise it loads a passing copy whose status is 1. Verified by recomputing it over real saves made by playing.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fishing-freaks-bass-rise-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fishing-freaks-bass-rise-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-**What the save holds:** 57 fields are mapped, including work memory, magic, copy A status, player name, name tail, tackle box lures, tackle box colors, owned lure colors, equipped rod, equipped lure, equipped color, box cursor mode, box cursor slot, box counter and more.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/fishing-freaks-bass-rise-for-wonderswan/fishing-freaks-bass-rise-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -38,11 +39,10 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - With no save, データロード says there is no save data. A damaged save says the data is broken and asks you to pick New Game.
 - Multi-day contests save after each day; loading one takes you back into the contest.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/fishing-freaks-bass-rise-for-wonderswan/fishing-freaks-bass-rise-for-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fishing-freaks-bass-rise-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fishing-freaks-bass-rise-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Checksum:** Each of the two save copies is protected by an xor8 check byte stored right after its data (copy A at 0x5088, copy B at 0x52AD): the byte must equal the status byte XORed with all 0x223 data bytes (writer 4000:efcf seeds with constant 1; checker 4000:eeb8 recomputes both copies and returns one ok-bit per copy). Power-on (4000:ed67) only checks the BASSSAVE signature and that both status bytes are nonzero, wiping all SRAM otherwise; the xor is verified when loading (4000:ee08): if both copies fail it shows the corrupted-save message and refuses to load, otherwise it loads a passing copy whose status is 1. Verified by recomputing it over real saves made by playing.
 
-**Detailed map of the saved fields traced so far: [Fishing Freaks: Bass Rise for WonderSwan save map](Fishing-Freaks-Bass-Rise-for-WonderSwan-Save-map)**
+**What the save holds:** 57 fields are mapped, including work memory, magic, copy A status, player name, name tail, tackle box lures, tackle box colors, owned lure colors, equipped rod, equipped lure, equipped color, box cursor mode, box cursor slot, box counter and more.
 
 ## Technical notes
 

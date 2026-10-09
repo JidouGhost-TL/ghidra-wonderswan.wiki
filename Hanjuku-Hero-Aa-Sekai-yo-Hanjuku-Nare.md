@@ -6,7 +6,7 @@
 
 **Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!** (Japanese: 半熟英雄 ああ、世界よ半熟なれ…!!) is a WonderSwan Color game. **Release:** Japan: 14 February 2002. It was developed by Sting and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `2e3f221d6965f53b29586d2019ee81dec6d1ac30`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,20 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!! save map](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanjuku-hero-aa-sekai-yo-hanjuku-nare/hanjuku-hero-aa-sekai-yo-hanjuku-nare.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- On the map, press Y1 for the main menu, choose セーブ (Save), pick one of the
+- five files (セーブ1-5), move to うむッ! and confirm; the game reports
+- セーブが おわりましたぞ!! when done. Each file lists chapter, year, month, gold and lord name.
+- At the title screen, CONTINUE appears once a file exists; pick the file and confirm to load it.
+- A hidden backup copy of every file is kept and used to repair a damaged file automatically.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -31,20 +45,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `4000:c13a`; reads not found.
 
 **What the save holds:** 69 fields are mapped, including signature, last slot, slot checksums, slot status, scenario, year, month, ckpt year month, player name, gold, cc9e castle income, cca0 unit cost, cca2 castles, cca3 units and more.
-
-**How to save and load:**
-
-- On the map, press Y1 for the main menu, choose セーブ (Save), pick one of the
-- five files (セーブ1-5), move to うむッ! and confirm; the game reports
-- セーブが おわりましたぞ!! when done. Each file lists chapter, year, month, gold and lord name.
-- At the title screen, CONTINUE appears once a file exists; pick the file and confirm to load it.
-- A hidden backup copy of every file is kept and used to repair a damaged file automatically.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanjuku-hero-aa-sekai-yo-hanjuku-nare/hanjuku-hero-aa-sekai-yo-hanjuku-nare.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!! save map](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare-Save-map)**
 
 ## Controls
 

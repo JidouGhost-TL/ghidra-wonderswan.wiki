@@ -6,7 +6,7 @@
 
 **Wonder Stadium** (Japanese: ワンダースタジアム) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cb9454a8277bb2a7d5a6e3b4ddc84194fcbb1231`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,14 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Wonder Stadium save map](Wonder-Stadium-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:9bb3`, `d000:9bc1`, `d000:9bcf`, `d000:9bdd`, `d000:9beb`, `d000:9bf9`; reads not found.
 
 **What the save holds:** 87 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Wonder Stadium save map](Wonder-Stadium-Save-map)**
 
 ## Controls
 

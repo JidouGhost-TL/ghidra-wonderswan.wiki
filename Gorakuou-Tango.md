@@ -6,7 +6,7 @@
 
 **Gorakuou Tango!** (Japanese: 語楽王 TANGO!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was probably developed and published by Mebius. It saves to [EEPROM](Glossary#eeprom) on the cartridge (1 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`).
 
-**What's documented here:** staff roll at power-on (Y1+X1+A+B) that work on the unmodified game; a map of the save data; screenshots and technical notes.
+**What's documented here:** staff roll at power-on (Y1+X1+A+B) that work on the unmodified game; partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -47,14 +47,14 @@ A hidden shortcut in the unmodified game: holding a button combination while swi
 
 ## Save data
 
+**Detailed save map:** [Gorakuou Tango! save map](Gorakuou-Tango-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes not found; reads `4000:070f`.
 
 **What the save holds:** 16 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Gorakuou Tango! save map](Gorakuou-Tango-Save-map)**
 
 ## Controls
 

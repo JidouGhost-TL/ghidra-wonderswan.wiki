@@ -6,7 +6,7 @@
 
 **Harobots** (Japanese: Harobots 〜ハロボッツ〜) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Sunrise. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,12 +18,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Harobots save map](Harobots-Save-map): every field, where it sits and what it means.
+
 
 No checksum over the save blocks was found.
 
 **What the save holds:** 2 fields are mapped; their meanings are not named yet.
-
-**Detailed map of the saved fields traced so far: [Harobots save map](Harobots-Save-map)**
 
 ## Controls
 

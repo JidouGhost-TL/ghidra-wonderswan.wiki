@@ -6,7 +6,7 @@
 
 **Digital Monster Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 March 1999. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`).
 
-**What's documented here:** a map of the save data; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,14 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Save data
 
+**Detailed save map:** [Digital Monster Ver. WonderSwan save map](Digital-Monster-Ver-WonderSwan-Save-map): every field, where it sits and what it means.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
-- SRAM 0x7000-0x735f (864 bytes) <-> RAM 0x10b52
-
-**Checksum:** The save is one block at SRAM 7000-735F: byte 02, length 0x035A, 858 data bytes, byte 03, then a 2-byte CRC. The CRC is CRC-16/KERMIT (reflected polynomial 0x1021, start value 0) computed over the length, data and end marker (7001-735D) and stored low byte first at 735E; the game computes it with a 256-entry table routine (d000:051E, step d000:054A, tables at d000:055E and d000:065E), whose internal value is the byte-swapped standard value, written high byte first, which is the same two bytes on disk. The loader (d000:6854) rejects the save with error 1 (bad 02), 2 (bad 03) or 3 (bad CRC); on any error the game starts over as a new game with the opening (d000:26A8), leaving work flag 0EAE at 0.
-
-**What the save holds:** 52 fields are mapped, including work memory, start marker, data length, clock ticks, clock seconds, clock minutes, clock hours, hours played, flags 80-81 plus constant, record +1C birth hour, record +1D birth minute, end marker, checksum, hourly backup copy.
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **How to save and load:**
 
@@ -38,11 +35,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - A new game (no save, or a damaged save) shows the opening and starts the
 - clock at 12:00.
 
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-**Detailed map of the saved fields traced so far: [Digital Monster Ver. WonderSwan save map](Digital-Monster-Ver-WonderSwan-Save-map)**
+- SRAM 0x7000-0x735f (864 bytes) <-> RAM 0x10b52
+
+**Checksum:** The save is one block at SRAM 7000-735F: byte 02, length 0x035A, 858 data bytes, byte 03, then a 2-byte CRC. The CRC is CRC-16/KERMIT (reflected polynomial 0x1021, start value 0) computed over the length, data and end marker (7001-735D) and stored low byte first at 735E; the game computes it with a 256-entry table routine (d000:051E, step d000:054A, tables at d000:055E and d000:065E), whose internal value is the byte-swapped standard value, written high byte first, which is the same two bytes on disk. The loader (d000:6854) rejects the save with error 1 (bad 02), 2 (bad 03) or 3 (bad CRC); on any error the game starts over as a new game with the opening (d000:26A8), leaving work flag 0EAE at 0.
+
+**What the save holds:** 52 fields are mapped, including work memory, start marker, data length, clock ticks, clock seconds, clock minutes, clock hours, hours played, flags 80-81 plus constant, record +1C birth hour, record +1D birth minute, end marker, checksum, hourly backup copy.
 
 ## Controls
 

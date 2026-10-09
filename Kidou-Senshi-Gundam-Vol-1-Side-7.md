@@ -6,7 +6,7 @@
 
 **Kidou Senshi Gundam Vol. 1: Side 7** (Japanese: 機動戦士ガンダムVol.1 SIDE7) is a WonderSwan Color game. **Release:** Japan: 1 February 2001. It was developed by Digitalware and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `29e72e7f96f145a0ff56e447f577310df2ec463b`).
 
-**What's documented here:** a map of the save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,20 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Kidou-Senshi-Gundam-Vol-1-Side-7-Screenshots).
 
 ## Save data
+
+**Detailed save map:** [Kidou Senshi Gundam Vol. 1: Side 7 save map](Kidou-Senshi-Gundam-Vol-1-Side-7-Save-map): every field, where it sits and what it means.
+
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+
+**Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**How to save and load:**
+
+- The game saves only at SAVE POINT screens between story parts (after an episode's battle and result report).
+- At a SAVE POINT choose the save-data option; the other option continues without saving.
+- There is one save. Saving again overwrites it.
+- To load, press START at the title screen and choose CONTINUE (it only appears when a save exists).
+- After the whole game is cleared, the title menu gets an extra item, and a small record of your skill levels is also stored in the console's own memory.
 
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
@@ -29,20 +43,6 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. There is no stored checksum: integrity is the magic text "Gundam1_1116_17" at SRAM 0x20 (checked at power-on by d0a2:01F8; a mismatch wipes the save area), plus the loader range check f7c2:0443 (episode 1-12, furthest 1-13, three levels <=99, three totals <=9999; the kills compare is dead code that cannot fail), plus an identical 221-byte backup at 0x10D that f7c2:04FD restores from when the main copy fails (if both fail the block is zeroed). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 30 fields are mapped, including magic, save present, episode, furthest episode, bonus record ok, shooting level, melee level, reaction level, shooting total, melee total, reaction total, trust, kills, event flags and more.
-
-**How to save and load:**
-
-- The game saves only at SAVE POINT screens between story parts (after an episode's battle and result report).
-- At a SAVE POINT choose the save-data option; the other option continues without saving.
-- There is one save. Saving again overwrites it.
-- To load, press START at the title screen and choose CONTINUE (it only appears when a save exists).
-- After the whole game is cleared, the title menu gets an extra item, and a small record of your skill levels is also stored in the console's own memory.
-
-**Save file made by playing** (a real save, made the normal way and checked by switching the game off and on): [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.ieep). Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
-
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
-
-**Detailed map of the saved fields traced so far: [Kidou Senshi Gundam Vol. 1: Side 7 save map](Kidou-Senshi-Gundam-Vol-1-Side-7-Save-map)**
 
 ## Online features
 
