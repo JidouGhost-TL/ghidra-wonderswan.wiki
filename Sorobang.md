@@ -48,6 +48,11 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 **What the save holds:** 15 fields are mapped, including magic, rank tables, controls, block type, difficulty, sound select, sound test, bgm off, bgm seg, checksum, last mode, n/a.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

@@ -49,6 +49,11 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, wins, season day, same-opponent flag, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, batter: home runs, pitcher: earned run average and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks START individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B are read but no individual check for them was found.

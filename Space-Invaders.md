@@ -76,9 +76,9 @@ A "DEBUG MODE" page that replaces the normal pause screen once a button code is 
 Two players can play against each other with two consoles and a link cable.
 Modes: 2P対戦モード.
 Menu text: オリジナルモード/2P対戦モード/オプション設定.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
 
-**Tested with two consoles:** both sides of the link running in our own emulator (two emulated consoles connected by an emulated cable, not real hardware):
+Screenshots from the two-console test:
 
 <table>
 <tr><td valign="top"><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Console A: two-player link match"></a><br><sub>Console A: two-player link match</sub></td><td valign="top"><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Console B: the same match"></a><br><sub>Console B: the same match</sub></td></tr>

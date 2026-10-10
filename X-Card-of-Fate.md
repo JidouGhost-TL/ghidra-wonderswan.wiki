@@ -95,6 +95,11 @@ Save code (segment:offset): writes `5000:7ebc`; reads not found.
 
 **What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, ward occupants, player character, maximum life, current life, characters completed, events seen, card list of current character, deck, card slot: card number and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

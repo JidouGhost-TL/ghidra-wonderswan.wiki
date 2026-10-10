@@ -102,9 +102,9 @@ The SOUND TEST row of the hidden I/O TEST menu plays music and sounds by number.
 Two players can play against each other with two consoles and a link cable.
 Modes: 2P (ふたりで).
 Menu text: ひとりで あそぼうよ / (2P icon) / とことん.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
 
-**Tested with two consoles:** both sides of the link running in our own emulator (two emulated consoles connected by an emulated cable, not real hardware):
+Screenshots from the two-console test:
 
 <table>
 <tr><td valign="top"><a href="images/puyo-puyo-tsuu/link-play/consoleA.png"><img src="images/puyo-puyo-tsuu/link-play/consoleA.png" width="224" alt="Console A: two-player versus match over the link cable"></a><br><sub>Console A: two-player versus match over the link cable</sub></td><td valign="top"><a href="images/puyo-puyo-tsuu/link-play/consoleB.png"><img src="images/puyo-puyo-tsuu/link-play/consoleB.png" width="224" alt="Console B: the same match seen from the other side"></a><br><sub>Console B: the same match seen from the other side</sub></td></tr>

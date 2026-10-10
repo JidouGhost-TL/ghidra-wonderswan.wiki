@@ -53,7 +53,7 @@ Save code (segment:offset): writes `5000:32fb`; reads `5000:3373`.
 Two players can trade or exchange with two consoles and a link cable.
 Modes: 戦力の交換 via cable; 対戦.
 Menu text: ケーブルを使って 相手と戦力の交換ができます; 対戦用の部隊.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

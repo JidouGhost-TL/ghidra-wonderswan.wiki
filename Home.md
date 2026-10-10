@@ -34,7 +34,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 |---|---|---|---|---|
 | [Bakusou Dekotora Densetsu for WonderSwan](Bakusou-Dekotora-Densetsu-for-WonderSwan) | 爆走デコトラ伝説 for ワンダースワン | mono | 1999 | **Debug menus ×1** · **Save file + format** |
 | [Battle Spirit: Digimon Frontier](Battle-Spirit-Digimon-Frontier) | バトルスピリット デジモンフロンティア | Color | 2002 | **Save file + format** · **Link play** |
-| [beatmania for WonderSwan](beatmania-for-WonderSwan) | beatmania for WonderSwan | mono | 1999 | **Save file + format** |
+| [beatmania for WonderSwan](beatmania-for-WonderSwan) | beatmania for WonderSwan | mono | 1999 | **Save file + format** · **Link play** |
 | [Blue Wing Blitz](Blue-Wing-Blitz) | ブルーウィングブリッツ | Color | 2001 | **Save file + format** |
 | [Buffers Evolution](Buffers-Evolution) | BUFFERS EVOLUTION | mono | 1999 | **Online (WonderGate)** |
 
@@ -92,12 +92,12 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Final Fantasy](Final-Fantasy) | ファイナルファンタジー | Color | 2000 | **Debug menus ×1** · **Save file + format** |
 | [Final Fantasy II](Final-Fantasy-II) | ファイナルファンタジーII | Color | 2001 (uncertain) | technical notes |
 | [Final Fantasy IV](Final-Fantasy-IV) | ファイナルファンタジーIV | Color | 2002 | **Debug menus ×1** · **Save file + format** |
-| [Final Lap 2000](Final-Lap-2000) | ファイナルラップ2000 | mono | 2000 | **Debug menus ×1** · **Online (WonderGate)** |
+| [Final Lap 2000](Final-Lap-2000) | ファイナルラップ2000 | mono | 2000 | **Debug menus ×1** · **Online (WonderGate)** · **Link play** |
 | [Final Lap Special](Final-Lap-Special) | ファイナルラップスペシャル | Color | 2001 | **Debug menus ×1** · **Link play** |
 | [Fire Pro Wrestling for WonderSwan](Fire-Pro-Wrestling-for-WonderSwan) | ファイヤープロレスリング for ワンダースワン | mono | 2000 | **Hidden features ×2** · **Link play** |
 | [Fishing Freaks: Bass Rise for WonderSwan](Fishing-Freaks-Bass-Rise-for-WonderSwan) | FISHING FREAKS Bass Rise for WonderSwan | mono | 2000 | **Save file + format** · **Link play** |
 | [Flash Koibito-kun](Flash-Koibito-kun) | FLASH 恋人クン | Color | 2000 | **Save file + format** |
-| [Front Mission](Front-Mission) | FRONT MISSION | Color | 2002 | **Debug menus ×1** · **Hidden features ×1** · **Password entry** · **Save file + format** |
+| [Front Mission](Front-Mission) | FRONT MISSION | Color | 2002 | **Debug menus ×1** · **Hidden features ×1** · **Password entry** · **Save file + format** · **Link play** |
 
 ### G
 
@@ -111,9 +111,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Gomoku Narabe & Reversi Touryuumon](Gomoku-Narabe-and-Reversi-Touryuumon) | 五目並べ&リバーシ 登龍門 | mono | 2000 | **Debug menus ×3** · **Save file + format** · **Link play** |
 | [Gorakuou Tango!](Gorakuou-Tango) | 語楽王 TANGO! | mono | 1999 | **Hidden features ×1** |
 | [Gransta Chronicle](Gransta-Chronicle) | グランスタ クロニクル | Color | 2002 | **Hidden features ×1** · **Save file + format** |
-| [Guilty Gear Petit](Guilty-Gear-Petit) | GUILTY GEAR PETIT | Color | 2001 | technical notes |
+| [Guilty Gear Petit](Guilty-Gear-Petit) | GUILTY GEAR PETIT | Color | 2001 | **Link play** |
 | [Guilty Gear Petit 2](Guilty-Gear-Petit-2) | GUILTY GEAR PETIT2 | Color | 2001 | technical notes |
-| [Gunpey](Gunpey) | GUNPEY | mono | 1999 | **Debug menus ×3** |
+| [Gunpey](Gunpey) | GUNPEY | mono | 1999 | **Debug menus ×3** · **Link play** |
 | [Gunpey EX](Gunpey-EX) | GUNPEY EX | Color | 2000 | **Save file + format** · **Online (WonderGate)** |
 
 ### H
@@ -123,7 +123,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Hanafuda Shiyouyo](Hanafuda-Shiyouyo) | 花札しようよ | mono | 2000 | **Save file + format** |
 | [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare) | 半熟英雄 ああ、世界よ半熟なれ…!! | Color | 2002 | **Save file + format** |
 | [Harobots](Harobots) | Harobots 〜ハロボッツ〜 | mono | 1999 | **Link play** |
-| [Hataraku Chocobo](Hataraku-Chocobo) | はたらくチョコボ | Color | 2000 | **Save file + format** |
+| [Hataraku Chocobo](Hataraku-Chocobo) | はたらくチョコボ | Color | 2000 | **Save file + format** · **Link play** |
 | [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island) | HUNTER×HUNTER G・I | Color | 2003 | **Debug menus ×4** · **Hidden features ×3** · **Passwords ×251** · **Save file + format** |
 | [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono) | HUNTER×HUNTER 〜意志を継ぐ者〜 | mono | 2000 | **Debug menus ×1** · **Hidden features ×4** · **Passwords ×431** |
 | [Hunter × Hunter: Michibikareshi Mono](Hunter-x-Hunter-Michibikareshi-Mono) | HUNTER×HUNTER 〜導かれし者〜 | Color | 2001 | **Debug menus ×2** · **Passwords ×35** · **Save file + format** |
@@ -189,9 +189,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Metakomi Therapy: Nee Kiite!](Metakomi-Therapy-Nee-Kiite) | メタコミセラピー ねぇ聞いて! | mono | 2000 | **Debug menus ×2** · **Save file + format** · **Link play** |
 | [Mikeneko Holmes: Ghost Panic](Mikeneko-Holmes-Ghost-Panic) | 三毛猫ホームズ ゴーストパニック | Color | 2001 | **Debug menus ×1** |
 | [Mingle Magnet](Mingle-Magnet) | ミングルマグネット | mono | 1999 | technical notes |
-| [Mobile Suit Gundam MSVS](Mobile-Suit-Gundam-MSVS) | Mobile Suit GUNDAM MSVS | mono | 1999 | **Debug menus ×3** · **Hidden features ×1** · **Save file + format** |
+| [Mobile Suit Gundam MSVS](Mobile-Suit-Gundam-MSVS) | Mobile Suit GUNDAM MSVS | mono | 1999 | **Debug menus ×3** · **Hidden features ×1** · **Save file + format** · **Link play** |
 | [Mobile WonderGate](Mobile-WonderGate) | モバイルワンダーゲート | mono | 2000 | **Save file + format** · **Online (WonderGate)** |
-| [Moero!! Pro Yakyuu Rookies](Moero-Pro-Yakyuu-Rookies) | 燃えろ!!プロ野球 ルーキーズ | mono | 2000 | **Save file + format** |
+| [Moero!! Pro Yakyuu Rookies](Moero-Pro-Yakyuu-Rookies) | 燃えろ!!プロ野球 ルーキーズ | mono | 2000 | **Save file + format** · **Link play** |
 | [Morita Shougi for WonderSwan](Morita-Shougi-for-WonderSwan) | 森田将棋 for ワンダースワン | mono | 1999 | technical notes |
 | [Mr. Driller](Mr-Driller) | ミスタードリラー | Color | 2001 | technical notes |
 
@@ -270,7 +270,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Side Pocket for WonderSwan](Side-Pocket-for-WonderSwan) | サイドポケット for ワンダースワン | mono | 1999 | **Debug menus ×1** |
 | [Slither Link](Slither-Link) | スリザーリンク | mono | 2000 | technical notes |
 | [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World) | サッカーやろう! 〜Challenge The World〜 | mono | 1999 | **Hidden features ×1** |
-| [Sorobang](Sorobang) | そろばんぐ | Color | 2000 | **Hidden features ×1** · **Save file + format** |
+| [Sorobang](Sorobang) | そろばんぐ | Color | 2000 | **Hidden features ×1** · **Save file + format** · **Link play** |
 | [Sotsugyou for WonderSwan](Sotsugyou-for-WonderSwan) | 卒業 〜Graduation〜 for ワンダースワン | mono | 1999 | **Save file + format** |
 | [Space Invaders](Space-Invaders) | スペースインベーダー | mono | 1999 | **Hidden features ×2** · **Link play** |
 | [Star Hearts: Hoshi to Daichi no Shisha](Star-Hearts-Hoshi-to-Daichi-no-Shisha) | スターハーツ 〜星と大地の使者〜 | Color | 2001 | **Passwords ×1** · **Online (WonderGate)** · **Link play** |
@@ -334,5 +334,5 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
-| [X: Card of Fate](X-Card-of-Fate) | X CARD OF FATE | Color | 2002 | **Passwords ×258** · **Save file + format** |
+| [X: Card of Fate](X-Card-of-Fate) | X CARD OF FATE | Color | 2002 | **Passwords ×258** · **Save file + format** · **Link play** |
 | [XI [sai] Little](XI-sai-Little) | Xi［sai］Little | Color | 2001 | **Save file + format** |

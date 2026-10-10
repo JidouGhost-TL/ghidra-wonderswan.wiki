@@ -106,7 +106,7 @@ Save code (segment:offset): writes `4000:102c`, `4000:0ff1`, `4000:f5e9`, `4000:
 
 Two players can play against each other with two consoles and a link cable.
 Modes: versus link.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

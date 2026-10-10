@@ -91,7 +91,7 @@ The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at
 Two players can play against each other with two consoles and a link cable.
 Modes: VS.
 Menu text: VS/Records/History/Options.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
 
 ## Controls
 

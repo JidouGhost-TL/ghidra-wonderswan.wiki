@@ -18,6 +18,11 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](Guilty-Gear-Petit-Screenshots).
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

@@ -37,6 +37,7 @@ The extension is two Ghidra extensions that you install together:
 - **Execution-evidence analyzer**: runs the cartridge in the built-in emulator during auto-analysis and uses what actually ran to start disassembly in the right places. See [Analyzers](Analyzers).
 - **Repair analyzer**: re-checks Ghidra's results against that evidence, recovers jump tables and code-pointer targets, and sets sensible calling conventions. See [Analyzers](Analyzers#wonderswan-execution-evidence-repair).
 - **Headless emulator (`WSEmulate`)**: runs a cartridge for N frames and writes coverage, traces, RAM dumps, save files and screenshots. See [Emulator](Emulator).
+- **Link cable**: run two consoles connected by an emulated serial cable, or connect one console's serial port to another program over the network. See [Emulator](Emulator#linking-consoles-the-serial-port).
 - **Cycle-timed mode and console model choice**: optional cycle-based timing, and running a cartridge as a mono or colour console. See [Emulator](Emulator#environment-options).
 - **Debugger integration**: run a cartridge inside Ghidra's Debugger with a live screen, controller input and frame stepping. See [Emulator](Emulator#running-in-ghidras-debugger).
 - **Asset viewer**: view ROM or RAM bytes as tiles and tilemaps, and the emulator's VRAM, palettes and sprites; export PNG. See [Emulator](Emulator#the-asset-viewer).

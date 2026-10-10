@@ -49,11 +49,20 @@ An unset `csval` is 0. Clear the bad code, set `csval` to the right segment, and
 Both are the same memory location. Ghidra always prints addresses with a 64 KiB-aligned segment;
 the instructions use the real segment internally. See [Processor](Processor#the-code-segment-csval).
 
-**Why is there no code in `ROM_xx` blocks?**
+**Why is there no code in `ROM_xx` blocks, or in most `ROM0_BANK_xxxx` / `ROM1_BANK_xxxx` blocks?**
 Those blocks are read-only *data views* of ROM banks, deliberately not executable so analysis does
-not turn graphics or text into code. Code that runs from a bank window is placed in the executable
-`ROM0_BANK_xxxx` / `ROM1_BANK_xxxx` overlays instead. See
-[Getting started](Getting-Started#rom-banks-and-overlays).
+not turn graphics or text into code. A `ROM0_BANK_xxxx` / `ROM1_BANK_xxxx` view becomes executable,
+and gets code, only when the game is seen running that bank through that window, or when code
+selects the bank with a constant just before jumping into the window. See
+[Getting started](Getting-Started#rom-banks-and-overlays) and
+[Analyzers](Analyzers#rom-bank-views).
+
+**A long run of `00` or `FF` bytes shows up as a data array, and a function ends just before it.**
+That is intended. Long runs of one repeated byte that never executed are treated as fill, so
+nonsense instructions decoded from padding do not glue routines together. The bookmark (category
+`WSFillRun`) gives the byte and the run length. If the bytes really are code, more execution
+evidence (a longer run or an imported trace) turns them back into code. See
+[Analyzers](Analyzers#fill-runs).
 
 **A routine I know exists was not found.**
 The emulator only plays the beginning of the game. Options, in rising order of effort:
@@ -64,7 +73,9 @@ The emulator only plays the beginning of the game. Options, in rising order of e
 
 **Code that the game copies to RAM is missing.**
 RAM is empty when the cartridge is imported, so there is nothing to disassemble there. The analyzer
-bookmarks each place where code ran in RAM (*RAM code, no image yet*). To study such code, take a
+bookmarks each place where code ran in RAM (*RAM code, no image yet*). Code that analysis decoded
+in RAM or SRAM anyway is kept but marked `ram-code: unknown, no evidence`, because nothing shows
+which bytes really ran there. To study such code, take a
 RAM dump from the emulator (`ram.bin` or `ram_N.bin` from `WSEmulate`) and load it as a separate
 program or memory block.
 
@@ -99,6 +110,12 @@ fill (`eep=`) to what the other emulator uses, and use the same input script. Se
 
 **There is no sound.**
 Sound output is not emulated. See [Emulator](Emulator#limits).
+
+**The game waits for a link cable partner, or nothing arrives on the serial port.**
+A single console has no cable partner, so nothing is received. Run two consoles linked with
+[`WSLinkEmulate`](Scripts#wslinkemulate), or connect one console to another process or program with
+[`WSSerialEndpointRun`](Scripts#wsserialendpointrun). See
+[Emulator](Emulator#linking-consoles-the-serial-port).
 
 **In the Debugger, the WonderSwan screen stays empty.**
 Make sure **WonderSwan Concrete P-code Emulator** is selected under **Debugger → Configure

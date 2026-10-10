@@ -42,15 +42,21 @@ Applies to programs imported with the WonderSwan Cartridge loader using the V30M
 
 | Rule | What it does |
 |---|---|
+| C0 | Before any disassembly, ROM bytes that are not yet code get a default code segment: the 64 KiB-aligned segment of their block (for example `5000` for bytes in `5000:0000`-`5000:FFFF`). Code found later then resolves near jumps and calls in a plausible segment instead of segment 0. It is only a default: existing instructions and segment values observed in execution win. The loader applies it at import and both analyzers apply it again at their start. RAM and the `ROM_xx` data views get none. |
 | E1 | Every executed address is an instruction start; it is disassembled with the code segment (`CS`) observed there. |
 | E2 | Every call and interrupt target that was observed becomes a function entry. |
 | E3 | Every target an indirect (computed) jump was seen to take gets a reference, and the jump gets a jump-table override listing them. |
 | D1 | A function entry where only one non-zero `DS` (data segment) or `SS` value was seen gets that value as its assumed register value. |
-| B2 | Code that ran in the ROM bank windows (`2000:0000`, `3000:0000`) gets an executable overlay block per bank (`ROM0_BANK_xxxx`, `ROM1_BANK_xxxx`) and is disassembled there. |
-| B3 | A direct call or jump into a bank window whose target only ever ran under one bank is resolved to that bank's overlay. |
+| B2 | Code that ran in the ROM bank windows (`2000:0000`, `3000:0000`) is disassembled in that bank's view (`ROM0_BANK_xxxx`, `ROM1_BANK_xxxx`), which is made executable. |
+| B3 | A direct call or jump into a bank window is resolved to one bank's view when its target only ever ran under that bank, or when the code just before it selects the bank with a constant (writes a fixed value to the bank port with no other path joining in between). An automatic function that analysis had created at the empty window address instead is removed and bookmarked (category `WSBankEvidence`) with the resolved target. |
 | H1 | Code that ran in work RAM is **not** disassembled (at import time RAM is empty; the game copies code there at run time). Each such run is bookmarked *RAM code, no image yet*. |
 | S1 | Entries from the code seed file: rows of class `function` (or `code-strong` with start kind `prologue` / `after-terminator`) become functions; `code-strong`, `executed*` and `code` rows become instruction starts. Other classes, and rows that would conflict with existing code, are reported but not applied. |
 | A1 | See the *Classify decode artefacts* option above. |
+
+Executed instruction starts also outrank guesses: when a guessed decode overlaps an instruction
+that actually ran, the guess is cleared (bookmark *Speculative decode cleared; executed instruction
+begins at ...*) and the executed instruction is disassembled. Guessed indirect-jump targets that point
+into the middle of an executed instruction are removed.
 
 If the emulator stops with an error part-way through, the evidence gathered before the error is
 kept, the last few instructions that led into the error are dropped, and an error bookmark records
@@ -95,16 +101,18 @@ run the emulator again).
 |---|---|
 | N1 | Clears a "does not return" mark on a function when execution shows a call to it returning, and restores the code after the call. |
 | E1R | Re-disassembles executed code that later analysis removed. |
+| H2 | Code that analysis decoded in RAM or cartridge SRAM (below `2000:0000`) has no captured image of what ran there, so it is an unresolved hypothesis, not a mistake: it is kept, bookmarked `ram-code: unknown, no evidence` (category `ram-code`), its functions get the same tag, and the clean-up rules leave it alone instead of clearing or removing it. |
 | P1 | Removes "phantom" functions whose entry point has no bytes (for example in an empty bank window), and bookmarks the references that created them. |
 | E5 | Executed code that ended up outside any function is grouped and given functions. |
 | D2 | A near branch that appears to land in another segment is always a mis-decode (a near branch cannot change `CS`); unexecuted ones are re-disassembled with the right segment. |
 | A1 | Clears unexecuted runs that end in an invalid instruction (bytes are kept). |
+| (fill) | Long runs of one repeated byte that were never executed are turned into data, and function bodies are trimmed where they run into missing or invalid instructions. See [Banks, fill and function boundaries](#banks-fill-and-function-boundaries). |
 
 **Recovering more code**
 
 | Rule | What it does |
 |---|---|
-| J1 (and J1f to J1t) | Jump and call tables addressed through `CS`: finds the table base and index bound, stops at code, other tables, defined data or the end of the ROM, and checks that every observed target is included. Sites it cannot prove are quarantined: guessed references are removed rather than left wrong. |
+| J1 (and J1f to J1t) | Jump and call tables addressed through `CS`: finds the table base and index bound, stops at code, other tables, defined data or the end of the ROM, and checks that every observed target is included. Sites it cannot prove are quarantined: guessed references are removed rather than left wrong. Code that was decoded only from such guesses is cleared (never executed code, code still referenced and RAM code are kept), and an automatic function whose whole body was in that code is removed with it; functions you defined or imported stay. |
 | F1-F4 | Code-pointer variables: a pair of words holding a far pointer (or a single word for a near pointer) that the code jumps or calls through; constants stored into them become code; "setter" functions whose arguments are stored into such variables have their call-site constants followed; segment:offset values pushed before a far return become code. |
 | G1 | Dead code: bytes after an unconditional jump inside a function that decode cleanly and rejoin that function. Disassembled, no new function. |
 | U1 | Unreferenced functions: bytes after a return, jump or a run of fill bytes that decode into a complete, well-formed routine with enough supporting evidence. Tagged `WS_UNREFERENCED`; weaker candidates are only reported. |
@@ -139,14 +147,68 @@ rules K1/C1 (the calling convention).
   wrong decision.
 - **Calling convention**: turn off if you are applying your own conventions in bulk.
 
+## Banks, fill and function boundaries
+
+These rules keep the listing and the decompiler from following code that is not really there.
+
+### ROM bank views
+
+The CPU sees two switchable 64 KiB windows at `2000:0000` and `3000:0000`; which ROM bank appears in
+them depends on bank ports the game writes at run time. At import, the loader adds a **view of every
+ROM bank in both windows** (`ROM0_BANK_xxxx` at `2000:0000`, `ROM1_BANK_xxxx` at `3000:0000`, where
+`xxxx` is the bank number). The views start out as data: they are not executable, so Ghidra's own
+analyzers do not decode graphics or text in them. A view becomes executable only when
+
+- execution shows code running in that bank through that window (rule B2), or
+- a direct call or jump into the window is preceded by a constant bank selection (rule B3).
+
+The window blocks themselves (`ROM0_WINDOW`, `ROM1_WINDOW`) stay empty, because their contents depend
+on run time. A code/data log from Mesen marks ROM bytes, not which window they ran through; executed
+banks that no other evidence places get a view in the first window, bookmarked (category
+`WSBankEvidence`) as an analysis placement rather than an observed one.
+
+### Fill runs
+
+ROMs contain long runs of one repeated byte: padding between routines and at the end of banks.
+Decoded as code they produce long chains of nonsense instructions that pull functions together. A run
+of at least 64 identical `00` or `FF` bytes, or at least 256 of any other identical byte, in an
+executable block is treated as **data** when analysis reached it but no byte of it was executed and
+no function you defined or imported covers it:
+
+- its instructions are cleared and it becomes a byte array, bookmarked *Unexecuted fill byte xx, N
+  bytes; speculative flow stopped* (category `WSFillRun`);
+- an instruction that would fall through into it, or a direct jump into it, is marked so flow stops
+  there; guessed indirect-jump targets into it are removed;
+- a function that starts in it is removed, and a function that runs into it ends before it.
+
+An instruction that ends inside the run is kept whole. If later evidence (a longer run or an imported
+trace) shows the bytes executing, the classification is undone and the code is disassembled again.
+
+### Function boundaries
+
+For automatic functions that contain executed code, the body is cut where it runs into missing or
+invalid instructions; analysis never joins two pieces of code across undecodable bytes (bookmark
+category `WSFunctionBoundary`). In very large functions, growth also stops after 256 bytes in a row
+without execution evidence. Executed code left on the far side of such a cut gets its own function.
+This runs in the repair analyzer and again after [`WSMergeRoutines`](Scripts#wsmergeroutines).
+
+[`WSJumpTableFinish`](Scripts#wsjumptablefinish) then prepares the functions for the decompiler
+(bookmark category `WSDecompilerBoundary`): an executed address that another function jumps into is
+split into its own function, a direct jump to a separate executed function is shown as a tail call,
+and a switch statement that remained unproven is locked to the targets execution took, or treated as
+an opaque jump when none were seen. Functions and signatures you defined are not changed.
+
 ## The evidence report
 
 Set *Evidence report file* to a path, for example `evidence.jsonl`. Each line is one JSON object
 with a `rule` field and details of the decision (address, outcome, reason). The first analyzer
-writes the file, the repair analyzer appends to it and closes with a `phase2` summary line, and the
+overwrites the file, the repair analyzer appends to it and closes with a `phase2` summary line, and the
 post-analysis scripts [`WSMergeRoutines`](Scripts#wsmergeroutines) and
-[`WSJumpTableFinish`](Scripts#wsjumptablefinish) read it and append their own lines. Lines from an
-imported Mesen trace carry `"src":"mesen"`.
+[`WSJumpTableFinish`](Scripts#wsjumptablefinish) read it and append their own lines.
+[`WSImportTrace`](Scripts#wsimporttrace) overwrites its report file and
+[`WSSeedStatic`](Scripts#wsseedstatic) writes its own file, so copy a report before rerunning a step
+that overwrites it if a later script still needs it. Lines from an imported Mesen trace carry
+`"src":"mesen"`.
 
 It is the best place to look when you want to know *why* the extension created (or refused to
 create) something at an address.

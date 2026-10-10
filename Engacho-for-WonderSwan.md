@@ -77,7 +77,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Two players can play against each other with two consoles and a link cable.
 Modes: BATTLE (beside VS COM).
 Menu text: TRAINING/PUZZLE/VS COM/BATTLE.
-Inferred from the game's link code; not yet confirmed.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

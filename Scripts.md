@@ -25,6 +25,8 @@ Use the headless commands for scripts that require arguments. The examples below
 | Script | Category | Changes the program? | Purpose |
 |---|---|---|---|
 | [`WSEmulate`](#wsemulate) | WonderSwan | no | Run the emulator and write evidence, traces, RAM dumps, saves and screenshots. |
+| [`WSLinkEmulate`](#wslinkemulate) | WonderSwan | no | Run two consoles linked by an emulated serial cable. |
+| [`WSSerialEndpointRun`](#wsserialendpointrun) | WonderSwan | no | Run one console whose serial port is a raw byte stream over TCP. |
 | [`WSImportTrace`](#wsimporttrace) | WonderSwan | yes | Import Mesen 2 evidence into an analysed program. |
 | [`WSMergeRoutines`](#wsmergeroutines) | WonderSwan | yes | Post-analysis: merge routines that analysis split in two. |
 | [`WSJumpTableFinish`](#wsjumptablefinish) | WonderSwan | yes | Post-analysis: lock switch statements to their proven targets. |
@@ -32,7 +34,8 @@ Use the headless commands for scripts that require arguments. The examples below
 | [`WSAssetExport`](#wsassetexport) | WonderSwan | no | Run the emulator and export the screen, tiles, layers, palettes and sprites. |
 | [`WSRomTiles`](#wsromtiles) | WonderSwan | no | Render tiles from any ROM offset to a PNG. |
 | [`WSViewerSmoke`](#test-scripts) | WonderSwan | no | Self-test of the asset viewer. |
-| [`WSTableFixtures`, `WSDirectFixtures`](#test-scripts) | (none) | no | Self-tests of the static code rules on synthetic code. |
+| [`WSTableFixtures`, `WSDirectFixtures`, `WSBankFixtures`, `WSFillFixtures`](#test-scripts) | (none) | no | Self-tests of the static code, bank, fill and function-boundary rules on synthetic code. |
+| [`WSLinkTest`](#test-scripts) | WonderSwan | no | Self-test of the serial cable on a synthetic two-console program. |
 | [`V30MZDecodeDiff`](#v30mzdecodediff) | V30MZ | no | Compare the V30MZ decoder with another language. |
 | [`V30MZDecompileDemo`](#v30mzdecompiledemo) | V30MZ | no | Decompile selected functions of a memory image, with port labels. |
 
@@ -67,7 +70,7 @@ Output files:
 | `edges.tsv` | Observed computed (indirect) calls and jumps, software interrupts and hardware interrupt entries: from, to, target `CS`, kind and count. Direct branches are not listed; static analysis follows those itself. |
 | `trace.tsv` | Per-instruction register trace (by default the first 20000 steps; with `cyc=1` also cycle, line and cycle-in-line columns). |
 | `banks.json` | Bank register writes, the DMA log, the instruction count, run time and the error, if the run stopped on one. |
-| `irqlog.tsv` | Interrupts taken: step, level, line. |
+| `irqlog.tsv` | Interrupt requests inside the trace window: step, level, line, cycle within the line, and whether the request was latched. |
 | `ram.bin` | 64 KiB RAM image at the end. |
 | `shot_NNNNN.png`, `ports_NNNNN.bin`, `ram_NNNNN.bin` | Screenshot, I/O ports and RAM every `shotEvery` frames. |
 | `saves/` | Save hardware contents after the run. |
@@ -86,11 +89,129 @@ Example:
 If the emulator stops with an error, the script prints the last 64 instructions and still writes
 all files, with the error recorded in `banks.json`.
 
+## Link and serial
+
+Both scripts run cycle-timed and connect the console's serial port to a partner. Background on how
+the cable behaves is on the [Emulator page](Emulator#linking-consoles-the-serial-port). Neither
+changes the program, so use `-noanalysis -readOnly`.
+
+Input files for both use the same `from to buttons` lines as `WSEmulate`
+([format](Emulator#input)), with frame numbers counted from the start of the linked run. Unlike
+`WSEmulate`, there is **no default input**: without an input file no buttons are pressed. Save
+folders use the file names `cart.sram`, `cart.eeprom` and `internal.eeprom` as applicable, and are
+only read, never changed.
+
+### WSLinkEmulate
+
+Boots the current program as console **A** and a second cartridge file as console **B** in one
+process, connected by a serial cable. Each console has its own RAM, save memory, internal EEPROM,
+buttons and console model. The run is deterministic.
+
+```
+WSLinkEmulate.java <ROM-B> <outdir> [frames=1500] [shotEvery=100]
+                   [input-A|-] [input-B|-] [saves-A|-] [saves-B|-]
+                   [model-A=auto|mono|color] [model-B=auto|mono|color]
+```
+
+| Argument | Meaning |
+|---|---|
+| `ROM-B` | Cartridge file for console B. It is loaded with the WonderSwan Cartridge loader for this run; it does not need to be in the project. It can be the same cartridge as A. |
+| `outdir` | Output folder (created if missing). |
+| `frames` | Frames to run. A frame is 159 × 256 clocks on the shared clock. |
+| `shotEvery` | Screenshot of both consoles every N frames; `0` = none. |
+| `input-A`, `input-B` | Button script for each console; `-` = no buttons. |
+| `saves-A`, `saves-B` | Folder with save files to load into each console first; `-` = none. |
+| `model-A`, `model-B` | Console to emulate: `auto` (the cartridge's own setting), `mono` or `color`. |
+
+Output files:
+
+| File | Contents |
+|---|---|
+| `A/`, `B/` | Per console: `shot_NNNNN.png` every `shotEvery` frames, `final.png`, `ram.bin` (RAM at the end), `ports.bin` (I/O ports at the end), `saves/` (save memory after the run) and `coverage.tsv` (see below). |
+| `serial.tsv` | One line per byte: direction (`A>B` or `B>A`), frame, clock, value (hex), speed (baud) and result: `RECEIVED`, `OVERRUN` (the receiver had not read the previous byte), `DISABLED` (the receiver's port was off), `SPEED_MISMATCH`, or `CANCELLED` (the sender turned its port off while the byte was on the wire). |
+| `summary.txt` | Frames completed, clocks and instructions per console, bytes each way, bytes not received, run time and the error, if the run stopped on one. |
+
+Each console's `coverage.tsv` lists the ROM bytes that console executed, as ranges of ROM file
+offsets: `rom_start` (hex, inclusive), `rom_end` (hex, exclusive) and `first_frame` (the frame in
+which those bytes first ran). Operand bytes of executed instructions are included; RAM and padding
+are not.
+
+Example: two copies of the same cartridge, each with its own saves, for 3000 frames:
+
+```sh
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" proj myproject -process "$PROGRAM_NAME" -noanalysis -readOnly \
+  -postScript WSLinkEmulate.java "$ROM_IMAGE" out/link 3000 300 input-a.txt input-b.txt saves-a saves-b
+```
+
+Even when the run stops with an error, the output folders, `serial.tsv` and `summary.txt` are
+written.
+
+### WSSerialEndpointRun
+
+Runs the current program as one console whose serial port is a raw byte stream over a TCP network
+connection. Anything that speaks raw serial bytes can be the cable partner. The run is **not**
+deterministic: when bytes arrive depends on the partner.
+
+```
+WSSerialEndpointRun.java <endpoint> <outdir> [frames=1500] [shotEvery=100] [input|-] [saves|-]
+                         [model=auto|mono|color] [pacing=pull|wire] [timing=realtime|fast]
+```
+
+| Argument | Meaning |
+|---|---|
+| `endpoint` | `tcp:<host>:<port>` connects to a partner that is listening (retried for 60 seconds). `listen:[<host>:]<port>` waits up to 60 seconds for one partner to connect. Frames start once connected. |
+| `outdir` | Output folder (created if missing). |
+| `frames` | Frames to run. |
+| `shotEvery` | Screenshot every N frames; `0` = none. |
+| `input` | Button script; `-` = no buttons. |
+| `saves` | Folder with save files to load first; `-` = none. |
+| `model` | Console to emulate: `auto`, `mono` or `color`. |
+| `pacing` | How received bytes are handed to the console. `pull` (default): no faster than one byte time apart, and a byte waits while the previous one is unread, so bursts on the network cause no overrun. `wire`: at line speed, so an unread byte causes an overrun as on a real cable. |
+| `timing` | `realtime` (default) paces frames to wall-clock time, about 75.5 frames per second, for partners that run in real time. `fast` runs as fast as possible. |
+
+The connection carries the raw data bytes (8 data bits, no parity, 1 stop bit on the real wire) and
+no speed setting, so both ends must select the same speed. A byte is sent when its last bit would
+have left the console. Bytes that arrive while the console's port is disabled are dropped.
+
+Output files: `shot_NNNNN.png`, `final.png`, `ram.bin`, `saves/`, `summary.txt` (as for
+`WSLinkEmulate`, plus the endpoint, pacing and timing) and `serial.tsv` with `TX` lines (result
+`SENT`, or `CANCELLED` if the port was turned off while the byte was on the wire) and `RX` lines
+(`RECEIVED`, `OVERRUN` or `DISABLED`).
+
+Examples:
+
+- **Two consoles in separate processes** (or on two computers): run one with `listen:4300` and the
+  other with `tcp:<host>:4300`, where `<host>` is the first one's address.
+
+  ```sh
+  # first console
+  "$GHIDRA_INSTALL_DIR/support/analyzeHeadless" proj myproject -process "$PROGRAM_NAME" -noanalysis -readOnly \
+    -postScript WSSerialEndpointRun.java listen:4300 out/console-a 3000
+  # second console, in another terminal
+  "$GHIDRA_INSTALL_DIR/support/analyzeHeadless" proj2 myproject2 -process "$PROGRAM_NAME" -noanalysis -readOnly \
+    -postScript WSSerialEndpointRun.java tcp:127.0.0.1:4300 out/console-b 3000
+  ```
+
+  Ghidra locks a project while a process has it open, so give each process its own project with
+  the cartridge imported into it.
+- **A real console**: with a USB serial adapter connected to the console's EXT port, a generic
+  bridge such as `socat` can join the adapter and the network, for example
+  `socat TCP-LISTEN:4300,reuseaddr /dev/ttyACM0,raw,echo=0,b9600`, with `tcp:127.0.0.1:4300` as the
+  endpoint here. This has not yet been tested on hardware.
+- **A program that reads and writes serial bytes on its standard input and output**:
+  `socat TCP-LISTEN:4300,reuseaddr EXEC:<program>`, with `tcp:127.0.0.1:4300` as the endpoint.
+
+## Trace import
+
 ### WSImportTrace
 
-Imports Mesen 2 execution evidence into the current program and applies the same seeding rules
-the analyzer uses (executed code, call entries, computed-jump targets, bank overlays), then lets
-Ghidra analyse the new code. See [Traces and coverage](Traces-and-coverage).
+Imports Mesen 2 execution evidence into the current program and applies the same rules the
+analyzer uses (executed code, call entries, computed-jump targets, bank overlays), lets Ghidra
+analyse the new code, and then runs the repair steps that depend on execution evidence: executed
+code is restored, jumps into the bank windows are resolved, jump tables are re-checked, executed
+code outside every function gets a function, and unexecuted fill is fenced off as data (see
+[Analyzers](Analyzers#banks-fill-and-function-boundaries)). See
+[Traces and coverage](Traces-and-coverage).
 
 ```
 WSImportTrace.java <mesen-evidence-path> [<WSEmulate-dir> | -] [<report-file>]
@@ -154,7 +275,8 @@ Merges routines that analysis split into pieces:
 
 Real calls, computed branches, recursion and interrupt handlers prevent a merge. The evidence report
 supplies the interrupt handlers; with `-` the script runs without that safeguard and prints a
-warning. Its decisions are appended to the report.
+warning. After merging, function bodies are trimmed again where they run into missing or invalid
+instructions. Its decisions are appended to the report.
 
 ### WSJumpTableFinish
 
@@ -166,7 +288,16 @@ Run after `WSMergeRoutines`. At switch statements the repair analyzer could not 
 guessed references that later analysis re-created and locks the switch to the targets execution
 actually took (or leaves it as an opaque indirect jump if none were seen). It also re-locks
 recovered switches, and splits functions that analysis glued together out of separate switch cases.
-It needs the evidence report; with `-` it does nothing and says so.
+
+It then prepares function boundaries for the decompiler: unexecuted fill runs are fenced off as
+data again, function bodies are trimmed where they run into missing or invalid instructions, an
+executed entry that another function jumps into is split into its own function, a direct jump to a
+separate executed function is shown as a tail call, and switch statements that were left unproven
+are locked to the targets execution took. Switch settings that a split left pointing outside their
+function are removed, because they can make the decompiler fail. Bytes, user-defined functions and
+signatures are not changed. See [Analyzers](Analyzers#banks-fill-and-function-boundaries).
+
+It needs the evidence report for the switch locking; with `-` it skips that part and says so.
 
 ### WSSeedStatic
 
@@ -226,6 +357,15 @@ These are for checking an installation or for development; they do not change yo
 - **WSTableFixtures** and **WSDirectFixtures**: build small synthetic programs in memory with the
   current program's language and check the static table and direct-call rules on them. Run them on
   any V30MZ program; they print `PASS checks=N` or stop with the failed check.
+- **WSBankFixtures** and **WSFillFixtures**: the same kind of self-test for bank window placement,
+  executed instruction boundaries, function boundaries and fill runs.
+- **WSBankFixtures** prints `PASS checks=N`, **WSFillFixtures** `N checks PASS`; both stop with the
+  failed check otherwise.
+- **WSLinkTest**: checks the emulated serial cable on two consoles running small built-in test
+  programs, not the cartridge's code: byte timing at both speeds, status and interrupt flags,
+  full-duplex transfer, a receive interrupt waking a halted CPU, the line clock during DMA stalls,
+  and that a single console still never receives. Run it on an imported WonderSwan program with an output file as its argument; it
+  writes one `PASS` line per check group to that file and prints them.
 
 ## V30MZ scripts
 

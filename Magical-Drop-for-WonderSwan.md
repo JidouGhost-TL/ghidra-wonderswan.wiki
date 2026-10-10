@@ -66,7 +66,7 @@ A small leftover test routine that reads the console's current screen drawing li
 Two players can play against each other with two consoles and a link cable.
 Modes: たいせん.
 Menu text: ひたすら/.../たいせん.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

@@ -75,7 +75,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Two players can trade or exchange with two consoles and a link cable.
 Modes: つうしん copy (data via cable).
 Menu text: つうしんケーブルで、ワンダースワン...コピーできるぞ; つうしん成功だ 手に入った.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

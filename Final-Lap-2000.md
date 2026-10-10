@@ -42,6 +42,12 @@ A leftover developer screen titled "DEBUG EEP ROM". The game also holds the line
 <tr><td valign="top"><a href="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png"><img src="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png" width="224" alt="DEBUG EEP ROM with a number: the link/save-chip status screen."></a><br><sub>DEBUG EEP ROM with a number: the link/save-chip status screen.</sub></td><td valign="top"><a href="images/final-lap-2000/debug/debug-boot-continues-title.png"><img src="images/final-lap-2000/debug/debug-boot-continues-title.png" width="224" alt="The game continues past the status screen to its opening."></a><br><sub>The game continues past the status screen to its opening.</sub></td><td valign="top"><a href="images/final-lap-2000/debug/debug-boot-continues-course-select.png"><img src="images/final-lap-2000/debug/debug-boot-continues-course-select.png" width="224" alt="Then on to COURSE SELECT as normal."></a><br><sub>Then on to COURSE SELECT as normal.</sub></td></tr>
 </table>
 
+## Link play
+
+Data can be copied from one console to another with a link cable.
+Modes: WG time ranking; local link I/O.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

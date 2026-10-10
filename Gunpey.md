@@ -51,6 +51,11 @@ Found in the game code, but not reachable in the game and without a patch:
 - **Test mode** (left in the code; no way in without a patch)
 - **Test mode** (left in the code; no way in without a patch)
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, START individually; A, B are read but no individual check for them was found.

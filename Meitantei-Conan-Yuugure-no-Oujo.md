@@ -80,9 +80,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Data can be copied from one console to another with a link cable.
 Modes: hidden 全メモリ送信/全メモリ受信.
 Menu text: 全メモリ送信 / 全メモリ受信.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
 
-**Tested with two consoles:** both sides of the link running in our own emulator (two emulated consoles connected by an emulated cable, not real hardware):
+Screenshots from the two-console test:
 
 <table>
 <tr><td valign="top"><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Console A: sending the whole save memory"></a><br><sub>Console A: sending the whole save memory</sub></td><td valign="top"><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Console B: receiving it; afterwards its save is identical"></a><br><sub>Console B: receiving it; afterwards its save is identical</sub></td></tr>

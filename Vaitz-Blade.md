@@ -61,7 +61,7 @@ Found in the game code, but not reachable in the game and without a patch:
 Two players can trade or exchange with two consoles and a link cable.
 Modes: 通信でトレード, オークションに通信で参加.
 Menu text: 通信でトレードすれば; オークションに通信で参加.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
 
 ## Controls
 

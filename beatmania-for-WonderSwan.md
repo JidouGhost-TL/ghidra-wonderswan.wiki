@@ -95,6 +95,12 @@ Found in the game code, but not reachable in the game and without a patch:
 
 **What the save holds:** 60 fields are mapped, including magic, songs unlocked, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal, rank name and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: link restart (init-ab-linkmode).
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

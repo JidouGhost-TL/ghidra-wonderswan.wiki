@@ -54,7 +54,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 Two players can play against each other with two consoles and a link cable.
 Modes: 通信対戦.
 Menu text: マスター制覇/フリー対戦/通信対戦.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
 
 ## Controls
 

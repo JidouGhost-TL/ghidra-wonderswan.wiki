@@ -41,7 +41,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 Two players can trade or exchange with two consoles and a link cable.
 Modes: link/cable feature.
-Inferred from the game's link code; not yet confirmed.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

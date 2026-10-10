@@ -8,7 +8,7 @@ It is a diagnostic emulator for showing what code runs, with which segment
 registers, what is copied where by DMA, and who writes video memory. It has no sound output and no
 real-time display; it renders screenshots on request.
 
-You can use it in four ways:
+You can use it in five ways:
 
 | Where | How |
 |---|---|
@@ -16,6 +16,7 @@ You can use it in four ways:
 | Headless, from the command line | The [`WSEmulate`](Scripts#wsemulate) script. |
 | In Ghidra's Debugger | Breakpoints, stepping, a live screen and controller input. See below. |
 | In the asset viewer | Run a few hundred frames and view VRAM, palettes and sprites. See below. |
+| Linked over a serial cable | Two consoles in one run, or one console whose serial port talks to another program. See [Linking consoles](#linking-consoles-the-serial-port). |
 
 ## What is emulated
 
@@ -29,7 +30,10 @@ You can use it in four ways:
 - **Interrupt controller, line counter, line-match and VBlank interrupts, HBlank and VBlank timers.**
 - **DMA**: general-purpose DMA, and the sound DMA registers (transfers run in cycle-timed mode).
 - **Keypad**: the buttons are scripted (see *Input* below) or pressed live in the Debugger.
-- **Serial port (UART)**: bytes sent are collected instantly; nothing is ever received.
+- **Serial port (UART)**: in a linked run (see [Linking consoles](#linking-consoles-the-serial-port)) the
+  port is a timed UART: data port `B1` and control/status port `B3`, 9600 or 38400 baud, one-byte
+  send and receive buffers, overrun, and the send-ready and receive interrupts. A single console with
+  no link has no cable partner: bytes it sends are collected instantly and nothing is ever received.
 - **Save hardware**: the internal EEPROM, the cartridge EEPROM (the full serial command protocol),
   cartridge SRAM, the 2003 mapper's real-time clock (with a fixed, reproducible clock by default),
   WonderWitch-style flash, and the Pocket Challenge V2 ADPCM chip and timer.
@@ -50,7 +54,7 @@ sound DMA and the sound sweep and noise units by cycles. The slice setting is ig
 Use it when the exact moment something happens matters, for example raster effects or code that
 polls a timer.
 
-The analyzers and the Debugger use instruction-count timing.
+The analyzers and the Debugger use instruction-count timing. Linked runs are always cycle-timed.
 
 ## Console model: mono or colour
 
@@ -138,6 +142,49 @@ has them. Pass such a folder as *saves-dir* to start a later run from those save
 continue from a saved game. Sizes are checked; a file for hardware the cartridge does not have is an
 error. Every EEPROM operation, including refused ones, is listed in `eeprom.log`.
 
+## Linking consoles: the serial port
+
+The WonderSwan's EXT connector carries a serial port (a UART). Games use it for two-player play over
+a link cable, and some programs use it to transfer saves or talk to a computer. The emulator can
+connect that port in two ways. Both are headless scripts; see [Scripts](Scripts#link-and-serial)
+for every argument and output file.
+
+| Script | What is on the other end of the cable |
+|---|---|
+| [`WSLinkEmulate`](Scripts#wslinkemulate) | A second emulated console in the same run. The two cartridges can differ, and each console has its own RAM, save memory, internal EEPROM, buttons and console model. |
+| [`WSSerialEndpointRun`](Scripts#wsserialendpointrun) | Anything reachable over a network connection (TCP) that speaks raw serial bytes: another emulated console in a separate process or on another computer, a relay, or a bridge to a serial device or another program. |
+
+How the cable behaves:
+
+- Both kinds of run are **cycle-timed**: CPU instructions are charged in cycles on the console's
+  3.072 MHz clock, and the serial line advances with that clock, including while the CPU is stalled
+  by DMA.
+- A byte is sent as 8 data bits with a start and a stop bit, so it takes 3,200 clocks at 9600 baud or
+  800 clocks at 38400 baud, and arrives at the other end when its last bit has been sent.
+- Each side has a one-byte receive buffer. A byte that arrives while the previous one is still unread
+  is lost and sets the overrun flag. Bytes that arrive while the port is disabled are dropped. Between
+  two emulated consoles, a byte sent at a different speed than the receiver has selected is not
+  received either.
+- The send-ready and receive-ready interrupts follow the hardware: they stay requested as long as
+  their condition holds.
+- Every byte is logged in `serial.tsv` with its direction, frame, clock, value, speed and what
+  happened to it.
+
+**Two consoles in one run** (`WSLinkEmulate`) are fully deterministic: the same cartridges, inputs and
+saves give the same result every time. The two consoles share one clock and are interleaved
+instruction by instruction; a frame is 159 × 256 clocks for both, while each console keeps its own
+display timing.
+
+**A console on a network connection** (`WSSerialEndpointRun`) is not deterministic: when bytes arrive
+depends on the partner. The connection carries only the data bytes, not the speed, so both ends must
+select the same speed. Bytes leave at the end of their byte time, and received bytes are handed to
+the console no faster than one byte time apart. By default (*pull* pacing) a received byte also waits
+until the previous one has been read, so bursts on the network cause no overrun; *wire* pacing
+delivers at line speed, as a real cable would. Frames can be paced to real time (about 75.5 per
+second) for partners that run in real time.
+
+Save states cannot be taken of linked consoles; the final save memory of each console is written.
+
 ## Running in Ghidra's Debugger
 
 You can run a cartridge inside Ghidra's **Debugger** tool with breakpoints, instruction and frame
@@ -200,7 +247,10 @@ The headless equivalents are [`WSAssetExport`](Scripts#wsassetexport) and
 
 - **No sound output.** Sound registers are stored and the sound DMA runs, but no audio is produced.
 - **Timing** is instruction-count based unless you use cycle-timed mode.
-- **Nothing is received** on the serial port, and the real-time clock's alarm output is not modelled.
+- **Serial port**: a single console (in the analyzers, `WSEmulate`, the Debugger or the asset viewer)
+  has no cable partner, so nothing is ever received there; use a [linked run](#linking-consoles-the-serial-port)
+  for serial traffic. A linked run models complete bytes, not the individual bits on the wire.
+- The real-time clock's alarm output is not modelled.
 - **Screen renderer**: changes in the middle of a line, the 32-sprites-per-line limit, the
   one-frame delay of the sprite table copy, the LCD status icons and LCD colour response are not
   modelled. Treat screenshots as a diagnostic view, not a pixel-exact capture.

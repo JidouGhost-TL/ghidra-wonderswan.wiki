@@ -27,7 +27,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 Two players can play against each other with two consoles and a link cable.
 Modes: Multiplayer.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

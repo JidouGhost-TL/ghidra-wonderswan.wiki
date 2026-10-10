@@ -75,11 +75,15 @@ add labels there and create references to it.
 These `ROM_xx` blocks are **data views**: they are not executable, so Ghidra's code-finding
 analyzers leave them alone and do not invent code in graphics or text.
 
-Code that the game actually runs from the bank windows gets separate **executable** overlays, named
-`ROM0_BANK_xxxx` (at `2000:0000`) and `ROM1_BANK_xxxx` (at `3000:0000`). Those are created by the
-[execution-evidence analyzer](Analyzers) for each bank it saw code running in, not by the loader.
+Independently of that option, the loader also adds a view of every ROM bank as it appears in each
+switchable window: `ROM0_BANK_xxxx` at `2000:0000` and `ROM1_BANK_xxxx` at `3000:0000`, where `xxxx`
+is the bank number. These start out as data views too. The
+[execution-evidence analyzer](Analyzers#rom-bank-views) makes a view **executable** and disassembles it
+when the game is seen running code in that bank through that window, or when code selects the bank
+with a constant just before calling or jumping into the window. The `ROM0_WINDOW` and `ROM1_WINDOW`
+blocks themselves stay empty.
 
-Turn the option off for a smaller import that shows only the `LIN_` blocks.
+Turn the option off for a smaller import without the `ROM_xx` blocks.
 
 ### Entry point and registers
 
@@ -141,7 +145,11 @@ See [Analyzers](Analyzers) for the details and the options.
   see [Traces and coverage](Traces-and-coverage).
 - **Bookmarks**: the analyzers leave bookmarks in the **WSEvidence** category for things worth
   knowing: code that ran in RAM (which cannot be disassembled at import time), cleared bad decodes,
-  phantom functions removed, and any rule that failed.
+  phantom functions removed, and any rule that failed. Other categories mark RAM code kept as an
+  unresolved hypothesis (`ram-code`), runs of fill bytes turned into data (`WSFillRun`), guesses
+  cleared in favour of executed instructions (`WSExecutedAlignment`), function bodies cut at bad
+  instructions (`WSFunctionBoundary`, `WSDecompilerBoundary`) and bank placement decisions
+  (`WSBankEvidence`). See [Analyzers](Analyzers#banks-fill-and-function-boundaries).
 - **Decompiler output**: port accesses appear by name (for example `KEYPAD`), and functions get the
   `__wsasm` register convention (or `__lsic86` for code from the LSI C-86 compiler), so arguments
   and return values in registers are shown as such.

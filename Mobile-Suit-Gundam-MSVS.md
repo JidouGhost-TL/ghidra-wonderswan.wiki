@@ -140,6 +140,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 68 fields are mapped, including work memory, slotA start mark, slotA length, save image, ms deck1 type, ms deck1 specs a, ms deck1 specs b, ms deck1 part count, ms deck1 parts, ms deck2 type, ms deck2 specs a, ms deck2 specs b, ms deck2 part count, ms deck2 parts and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, A, B individually; X1, X2, START are read but no individual check for them was found.

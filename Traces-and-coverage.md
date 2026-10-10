@@ -15,8 +15,12 @@ Imported evidence feeds the same rules as the built-in emulator's evidence:
 - **More functions**: observed calls and interrupt entries become function entries (E2).
 - **Better switch statements**: observed targets of indirect jumps are added (E3) and are used to
   check recovered jump tables (J1).
-- **Bank-switched code**: code Mesen saw running in the ROM bank windows gets bank overlays (B2,
-  B3).
+- **Bank-switched code**: code Mesen saw running in the ROM bank windows is disassembled in that
+  bank's view (B2, B3).
+- **Safer clean-up**: bytes Mesen executed are protected from the clean-up rules, such as treating
+  long runs of one repeated byte as fill (see
+  [Analyzers](Analyzers#banks-fill-and-function-boundaries)). A run the analyzer had already
+  classified as fill is turned back into code when imported evidence shows it executing.
 
 A long play session recorded in Mesen can reach levels, menus and events the scripted 1500-frame
 run never sees, which is where the gain is largest.
@@ -102,7 +106,10 @@ If the path is wrong, a warning is logged and the built-in evidence is used alon
 ```
 
 See [`WSImportTrace`](Scripts#wsimporttrace). The optional `WSEmulate` folder supplies code-segment
-values for addresses the trace's per-instruction part did not cover. The report file is
+values for addresses the trace's per-instruction part did not cover. After Ghidra has analysed the
+new code, the script also runs the repair steps that depend on execution evidence (restoring
+executed code, resolving jumps into the bank windows, jump tables, functions for executed code and
+fill runs), so you do not need to re-run the repair analyzer. The report file is
 **overwritten**, so do not point it at your analysis report.
 
 ## How addresses are mapped
@@ -122,8 +129,13 @@ Safety rules, so imported evidence never invents code:
 - Code in cartridge SRAM is reported but not imported (Ghidra has no bytes for it).
 - From a `.cdl`, only **jump targets** and **subroutine entries** are used as starting points. Plain
   "code" bytes include instruction operands and would start disassembly in the middle of an
-  instruction. When a trace or coverage file is present too, a CDL entry must also have been
-  executed under the power-on mapping.
+  instruction; they only count as proof that those bytes executed. When a trace or coverage file is
+  present too, a CDL entry in the fixed ROM area must also have been executed under the power-on
+  mapping.
+- A `.cdl` records ROM bytes, not which bank window they ran through. Jump targets and subroutine
+  entries in a bank are used in that bank's window view once other evidence has made the view
+  executable. A bank the log shows executing that nothing else places gets a view in the first
+  window, bookmarked (category `WSBankEvidence`) as an analysis placement, not an observed one.
 - If the CDL's ROM checksum does not match the imported ROM, a warning says so (check that you
   recorded the same ROM revision).
 
@@ -136,3 +148,8 @@ rule `mesen` summarise what the import contributed and what was skipped and why.
 values seen) and the trace script writes `coverage.tsv`. Comparing the two shows where the built-in
 emulator and Mesen diverge for a given cartridge. Use the same input script and an *insns/frame*
 of (Mesen instruction count ÷ frames) for a fair comparison.
+
+A linked run with [`WSLinkEmulate`](Scripts#wslinkemulate) writes a `coverage.tsv` per console in a
+different format: ranges of ROM file offsets that console executed, each with the frame in which it
+first ran. Despite the shared name it is not the Mesen format above, so do not import it as a
+trace; it is a record for your own comparison.

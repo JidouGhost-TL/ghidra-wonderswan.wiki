@@ -37,6 +37,11 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 **What the save holds:** 37 fields are mapped, including format mark, zero, const, zero 33a, magic, checksum, slot, live window.
 
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

@@ -76,7 +76,7 @@ An ordinary SOUND TEST row on the game's own OPTION screen that plays any sound 
 Two players can play against each other with two consoles and a link cable.
 Modes: 2PLAYER MODE / DUEL.
 Menu text: 2PLAYER_MODE.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
 
 ## Controls
 
