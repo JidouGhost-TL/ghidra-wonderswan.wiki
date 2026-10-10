@@ -27,6 +27,13 @@ Part of [Mobile Suit Gundam MSVS](Mobile-Suit-Gundam-MSVS); all games: [Home](Ho
 <tr><td><a href="images/mobile-suit-gundam-msvs/playthrough/p010.png"><img src="images/mobile-suit-gundam-msvs/playthrough/p010.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td><a href="images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td><td><a href="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td></tr>
+<tr><td><a href="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png" width="144" alt="Mobile Suit Gundam MSVS"></a></td></tr>
+</table>
+
 ## Debug and hidden features (20)
 
 <table>

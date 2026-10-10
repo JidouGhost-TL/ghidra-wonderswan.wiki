@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sorobang/opening/f000092.png"><img src="images/sorobang/opening/f000092.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/opening/f000390.png"><img src="images/sorobang/opening/f000390.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f000648.png"><img src="images/sorobang/title-menus/f000648.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f000734.png"><img src="images/sorobang/title-menus/f000734.png" width="144" alt="Sorobang screenshot"></a> <a href="images/sorobang/title-menus/f003442.png"><img src="images/sorobang/title-menus/f003442.png" width="144" alt="Sorobang screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Sorobang-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Sorobang-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -52,6 +52,13 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 Two players can play against each other with two consoles and a link cable.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/sorobang/link-play/consoleA.png"><img src="images/sorobang/link-play/consoleA.png" width="288" alt="Console A: versus match in progress"></a><br><sub>Console A: versus match in progress</sub></td><td valign="top"><a href="images/sorobang/link-play/consoleB.png"><img src="images/sorobang/link-play/consoleB.png" width="288" alt="Console B: the same match"></a><br><sub>Console B: the same match</sub></td></tr>
+</table>
+
 
 ## Controls
 

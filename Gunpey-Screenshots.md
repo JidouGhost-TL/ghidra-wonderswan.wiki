@@ -42,6 +42,12 @@ Part of [Gunpey](Gunpey); all games: [Home](Home). Emulator screenshots of the u
 <tr><td><a href="images/gunpey/playthrough/p028.png"><img src="images/gunpey/playthrough/p028.png" width="144" alt="Gunpey"></a></td><td><a href="images/gunpey/playthrough/p029.png"><img src="images/gunpey/playthrough/p029.png" width="144" alt="Gunpey"></a></td><td><a href="images/gunpey/playthrough/p030.png"><img src="images/gunpey/playthrough/p030.png" width="144" alt="Gunpey"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/gunpey/link-play/consoleA.png"><img src="images/gunpey/link-play/consoleA.png" width="224" alt="Gunpey"></a></td><td><a href="images/gunpey/link-play/consoleB.png"><img src="images/gunpey/link-play/consoleB.png" width="224" alt="Gunpey"></a></td></tr>
+</table>
+
 ## Debug and hidden features (4)
 
 <table>

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/moero-pro-yakyuu-rookies/title-menus/f000044.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000044.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f000152.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f000152.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a> <a href="images/moero-pro-yakyuu-rookies/title-menus/f003070.png"><img src="images/moero-pro-yakyuu-rookies/title-menus/f003070.png" width="224" alt="Moero!! Pro Yakyuu Rookies screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Moero-Pro-Yakyuu-Rookies-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Moero-Pro-Yakyuu-Rookies-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -53,6 +53,14 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 Two players can play against each other with two consoles and a link cable.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA.png" width="224" alt="Console A: versus match introduction"></a><br><sub>Console A: versus match introduction</sub></td><td valign="top"><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA.png" width="224" alt="Console B: the same introduction"></a><br><sub>Console B: the same introduction</sub></td><td valign="top"><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png" width="224" alt="Console A: an at-bat in the linked match"></a><br><sub>Console A: an at-bat in the linked match</sub></td></tr>
+<tr><td valign="top"><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png" width="224" alt="Console B: the same pitch"></a><br><sub>Console B: the same pitch</sub></td></tr>
+</table>
+
 
 ## Controls
 

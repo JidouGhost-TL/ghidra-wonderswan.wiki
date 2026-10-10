@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/x-card-of-fate/opening/f000068.png"><img src="images/x-card-of-fate/opening/f000068.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/title-menus/f000566.png"><img src="images/x-card-of-fate/title-menus/f000566.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f000984.png"><img src="images/x-card-of-fate/opening/f000984.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f001690.png"><img src="images/x-card-of-fate/opening/f001690.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f002030.png"><img src="images/x-card-of-fate/opening/f002030.png" width="224" alt="X: Card of Fate screenshot"></a> <a href="images/x-card-of-fate/opening/f002210.png"><img src="images/x-card-of-fate/opening/f002210.png" width="224" alt="X: Card of Fate screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 79 pictures: [screenshot gallery](X-Card-of-Fate-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 81 pictures: [screenshot gallery](X-Card-of-Fate-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -99,6 +99,13 @@ Save code (segment:offset): writes `5000:7ebc`; reads not found.
 
 Two players can play against each other with two consoles and a link cable.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/x-card-of-fate/link-play/consoleA.png"><img src="images/x-card-of-fate/link-play/consoleA.png" width="224" alt="Console A: versus battle"></a><br><sub>Console A: versus battle</sub></td><td valign="top"><a href="images/x-card-of-fate/link-play/consoleB.png"><img src="images/x-card-of-fate/link-play/consoleB.png" width="224" alt="Console B: the same battle from the other side"></a><br><sub>Console B: the same battle from the other side</sub></td></tr>
+</table>
+
 
 ## Controls
 

@@ -34,6 +34,13 @@ Part of [Front Mission](Front-Mission); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/front-mission/playthrough/p022.png"><img src="images/front-mission/playthrough/p022.png" width="224" alt="Front Mission"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td><a href="images/front-mission/link-play/consoleA.png"><img src="images/front-mission/link-play/consoleA.png" width="224" alt="Front Mission"></a></td><td><a href="images/front-mission/link-play/consoleB.png"><img src="images/front-mission/link-play/consoleB.png" width="224" alt="Front Mission"></a></td><td><a href="images/front-mission/link-play/consoleA-2.png"><img src="images/front-mission/link-play/consoleA-2.png" width="224" alt="Front Mission"></a></td></tr>
+<tr><td><a href="images/front-mission/link-play/consoleB-2.png"><img src="images/front-mission/link-play/consoleB-2.png" width="224" alt="Front Mission"></a></td></tr>
+</table>
+
 ## Debug and hidden features (10)
 
 <table>

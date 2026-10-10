@@ -31,3 +31,9 @@ Part of [Nihon Pro Mahjong Renmei Kounin: Tetsuman](Nihon-Pro-Mahjong-Renmei-Kou
 <tr><td><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/playthrough/p028.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/playthrough/p028.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman"></a></td><td><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/playthrough/p029.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/playthrough/p029.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman"></a></td><td><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/playthrough/p030.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/playthrough/p030.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman"></a></td><td><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman"></a></td></tr>
+</table>
+

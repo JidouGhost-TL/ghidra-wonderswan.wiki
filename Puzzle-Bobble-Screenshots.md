@@ -30,6 +30,13 @@ Part of [Puzzle Bobble](Puzzle-Bobble); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/puzzle-bobble/playthrough/p016.png"><img src="images/puzzle-bobble/playthrough/p016.png" width="144" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/playthrough/p017.png"><img src="images/puzzle-bobble/playthrough/p017.png" width="144" alt="Puzzle Bobble"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td><a href="images/puzzle-bobble/link-play/consoleA.png"><img src="images/puzzle-bobble/link-play/consoleA.png" width="224" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/link-play/consoleB.png"><img src="images/puzzle-bobble/link-play/consoleB.png" width="224" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/link-play/consoleA-2.png"><img src="images/puzzle-bobble/link-play/consoleA-2.png" width="224" alt="Puzzle Bobble"></a></td></tr>
+<tr><td><a href="images/puzzle-bobble/link-play/consoleB-2.png"><img src="images/puzzle-bobble/link-play/consoleB-2.png" width="224" alt="Puzzle Bobble"></a></td></tr>
+</table>
+
 ## Debug and hidden features (10)
 
 <table>

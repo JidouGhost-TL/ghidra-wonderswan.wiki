@@ -29,6 +29,12 @@ Part of [Sorobang](Sorobang); all games: [Home](Home). Emulator screenshots of t
 <tr><td><a href="images/sorobang/playthrough/p025.png"><img src="images/sorobang/playthrough/p025.png" width="144" alt="Sorobang"></a></td><td><a href="images/sorobang/playthrough/p026.png"><img src="images/sorobang/playthrough/p026.png" width="144" alt="Sorobang"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/sorobang/link-play/consoleA.png"><img src="images/sorobang/link-play/consoleA.png" width="288" alt="Sorobang"></a></td><td><a href="images/sorobang/link-play/consoleB.png"><img src="images/sorobang/link-play/consoleB.png" width="288" alt="Sorobang"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

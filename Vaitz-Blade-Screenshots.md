@@ -33,6 +33,13 @@ Part of [Vaitz Blade](Vaitz-Blade); all games: [Home](Home). Emulator screenshot
 <tr><td><a href="images/vaitz-blade/playthrough/p028.png"><img src="images/vaitz-blade/playthrough/p028.png" width="224" alt="Vaitz Blade"></a></td><td><a href="images/vaitz-blade/playthrough/p029.png"><img src="images/vaitz-blade/playthrough/p029.png" width="224" alt="Vaitz Blade"></a></td><td><a href="images/vaitz-blade/playthrough/p030.png"><img src="images/vaitz-blade/playthrough/p030.png" width="224" alt="Vaitz Blade"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td><a href="images/vaitz-blade/link-play/consoleA.png"><img src="images/vaitz-blade/link-play/consoleA.png" width="224" alt="Vaitz Blade"></a></td><td><a href="images/vaitz-blade/link-play/consoleB.png"><img src="images/vaitz-blade/link-play/consoleB.png" width="224" alt="Vaitz Blade"></a></td><td><a href="images/vaitz-blade/link-play/consoleA-2.png"><img src="images/vaitz-blade/link-play/consoleA-2.png" width="224" alt="Vaitz Blade"></a></td></tr>
+<tr><td><a href="images/vaitz-blade/link-play/consoleA-2.png"><img src="images/vaitz-blade/link-play/consoleA-2.png" width="224" alt="Vaitz Blade"></a></td></tr>
+</table>
+
 ## Debug and hidden features (20)
 
 <table>

@@ -31,6 +31,13 @@ Part of [Final Lap 2000](Final-Lap-2000); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/final-lap-2000/playthrough/p025.png"><img src="images/final-lap-2000/playthrough/p025.png" width="224" alt="Final Lap 2000"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td><a href="images/final-lap-2000/link-play/consoleA.png"><img src="images/final-lap-2000/link-play/consoleA.png" width="224" alt="Final Lap 2000"></a></td><td><a href="images/final-lap-2000/link-play/consoleB.png"><img src="images/final-lap-2000/link-play/consoleB.png" width="224" alt="Final Lap 2000"></a></td><td><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Final Lap 2000"></a></td></tr>
+<tr><td><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Final Lap 2000"></a></td></tr>
+</table>
+
 ## Debug and hidden features (3)
 
 <table>

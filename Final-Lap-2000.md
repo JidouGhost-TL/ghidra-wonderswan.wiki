@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/final-lap-2000/opening/f000088.png"><img src="images/final-lap-2000/opening/f000088.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f000268.png"><img src="images/final-lap-2000/opening/f000268.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000698.png"><img src="images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f001774.png"><img src="images/final-lap-2000/opening/f001774.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f002758.png"><img src="images/final-lap-2000/opening/f002758.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000878.png"><img src="images/final-lap-2000/title-menus/f000878.png" width="224" alt="Final Lap 2000 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Final-Lap-2000-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Final-Lap-2000-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -47,6 +47,14 @@ A leftover developer screen titled "DEBUG EEP ROM". The game also holds the line
 Data can be copied from one console to another with a link cable.
 Modes: WG time ranking; local link I/O.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/final-lap-2000/link-play/consoleA.png"><img src="images/final-lap-2000/link-play/consoleA.png" width="224" alt="Console A: preparing the course exchange (the screen asks not to unplug the cable)"></a><br><sub>Console A: preparing the course exchange (the screen asks not to unplug the cable)</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleB.png"><img src="images/final-lap-2000/link-play/consoleB.png" width="224" alt="Console B: confirming the course to send"></a><br><sub>Console B: confirming the course to send</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Console A: exchange complete"></a><br><sub>Console A: exchange complete</sub></td></tr>
+<tr><td valign="top"><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Console B: exchange complete"></a><br><sub>Console B: exchange complete</sub></td></tr>
+</table>
+
 
 ## Online features
 

@@ -39,6 +39,12 @@ Part of [Golden Axe](Golden-Axe); all games: [Home](Home). Emulator screenshots 
 <tr><td><a href="images/golden-axe/playthrough/p028.png"><img src="images/golden-axe/playthrough/p028.png" width="224" alt="Golden Axe"></a></td><td><a href="images/golden-axe/playthrough/p029.png"><img src="images/golden-axe/playthrough/p029.png" width="224" alt="Golden Axe"></a></td><td><a href="images/golden-axe/playthrough/p030.png"><img src="images/golden-axe/playthrough/p030.png" width="224" alt="Golden Axe"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/golden-axe/link-play/consoleA.png"><img src="images/golden-axe/link-play/consoleA.png" width="224" alt="Golden Axe"></a></td><td><a href="images/golden-axe/link-play/consoleB.png"><img src="images/golden-axe/link-play/consoleB.png" width="224" alt="Golden Axe"></a></td></tr>
+</table>
+
 ## Debug and hidden features (9)
 
 <table>

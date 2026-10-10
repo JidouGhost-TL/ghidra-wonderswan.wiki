@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mobile-suit-gundam-msvs/opening/f000064.png"><img src="images/mobile-suit-gundam-msvs/opening/f000064.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000758.png"><img src="images/mobile-suit-gundam-msvs/opening/f000758.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000904.png"><img src="images/mobile-suit-gundam-msvs/opening/f000904.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001048.png"><img src="images/mobile-suit-gundam-msvs/opening/f001048.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001192.png"><img src="images/mobile-suit-gundam-msvs/opening/f001192.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001626.png"><img src="images/mobile-suit-gundam-msvs/opening/f001626.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Mobile-Suit-Gundam-MSVS-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Mobile-Suit-Gundam-MSVS-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -144,6 +144,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 Two players can play against each other with two consoles and a link cable.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Console A: versus setup, player 1 against player 2"></a><br><sub>Console A: versus setup, player 1 against player 2</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Console B: the same versus setup"></a><br><sub>Console B: the same versus setup</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png" width="144" alt="Console A: versus battle"></a><br><sub>Console A: versus battle</sub></td></tr>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png" width="144" alt="Console B: the same battle"></a><br><sub>Console B: the same battle</sub></td></tr>
+</table>
+
 
 ## Controls
 

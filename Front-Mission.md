@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/front-mission/opening/f000032.png"><img src="images/front-mission/opening/f000032.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f000954.png"><img src="images/front-mission/opening/f000954.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f001906.png"><img src="images/front-mission/opening/f001906.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002404.png"><img src="images/front-mission/opening/f002404.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f002606.png"><img src="images/front-mission/opening/f002606.png" width="224" alt="Front Mission screenshot"></a> <a href="images/front-mission/opening/f003146.png"><img src="images/front-mission/opening/f003146.png" width="224" alt="Front Mission screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 61 pictures: [screenshot gallery](Front-Mission-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 65 pictures: [screenshot gallery](Front-Mission-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -119,6 +119,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 Two players can trade or exchange with two consoles and a link cable.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/front-mission/link-play/consoleA.png"><img src="images/front-mission/link-play/consoleA.png" width="224" alt="Console A: waiting while the two consoles communicate"></a><br><sub>Console A: waiting while the two consoles communicate</sub></td><td valign="top"><a href="images/front-mission/link-play/consoleB.png"><img src="images/front-mission/link-play/consoleB.png" width="224" alt="Console B: confirming the machine to trade"></a><br><sub>Console B: confirming the machine to trade</sub></td><td valign="top"><a href="images/front-mission/link-play/consoleA-2.png"><img src="images/front-mission/link-play/consoleA-2.png" width="224" alt="Console A: exchange complete, showing the machine received"></a><br><sub>Console A: exchange complete, showing the machine received</sub></td></tr>
+<tr><td valign="top"><a href="images/front-mission/link-play/consoleB-2.png"><img src="images/front-mission/link-play/consoleB-2.png" width="224" alt="Console B: exchange complete, showing the machine received"></a><br><sub>Console B: exchange complete, showing the machine received</sub></td></tr>
+</table>
+
 
 ## Controls
 

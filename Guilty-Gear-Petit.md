@@ -16,12 +16,20 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/guilty-gear-petit/opening/f000052.png"><img src="images/guilty-gear-petit/opening/f000052.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f000520.png"><img src="images/guilty-gear-petit/opening/f000520.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/title-menus/f000202.png"><img src="images/guilty-gear-petit/title-menus/f000202.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f001756.png"><img src="images/guilty-gear-petit/opening/f001756.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f002476.png"><img src="images/guilty-gear-petit/opening/f002476.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f003078.png"><img src="images/guilty-gear-petit/opening/f003078.png" width="224" alt="Guilty Gear Petit screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](Guilty-Gear-Petit-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Guilty-Gear-Petit-Screenshots).
 
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleA.png"><img src="images/guilty-gear-petit/link-play/consoleA.png" width="224" alt="Console A: round lost"></a><br><sub>Console A: round lost</sub></td><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleB.png"><img src="images/guilty-gear-petit/link-play/consoleB.png" width="224" alt="Console B: round won (the same round)"></a><br><sub>Console B: round won (the same round)</sub></td><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleA-2.png"><img src="images/guilty-gear-petit/link-play/consoleA-2.png" width="224" alt="Console A: round two in progress"></a><br><sub>Console A: round two in progress</sub></td></tr>
+<tr><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleB-2.png"><img src="images/guilty-gear-petit/link-play/consoleB-2.png" width="224" alt="Console B: the same round"></a><br><sub>Console B: the same round</sub></td></tr>
+</table>
+
 
 ## Controls
 

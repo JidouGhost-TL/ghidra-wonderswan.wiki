@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/golden-axe/opening/f000624.png"><img src="images/golden-axe/opening/f000624.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f001344.png"><img src="images/golden-axe/opening/f001344.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f001704.png"><img src="images/golden-axe/opening/f001704.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f002244.png"><img src="images/golden-axe/opening/f002244.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f002558.png"><img src="images/golden-axe/opening/f002558.png" width="224" alt="Golden Axe screenshot"></a> <a href="images/golden-axe/opening/f002854.png"><img src="images/golden-axe/opening/f002854.png" width="224" alt="Golden Axe screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 74 pictures: [screenshot gallery](Golden-Axe-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 76 pictures: [screenshot gallery](Golden-Axe-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -77,6 +77,13 @@ Two players can play against each other with two consoles and a link cable.
 Modes: 2PLAYER MODE / DUEL.
 Menu text: 2PLAYER_MODE.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/golden-axe/link-play/consoleA.png"><img src="images/golden-axe/link-play/consoleA.png" width="224" alt="Console A: two-player fight over the link cable"></a><br><sub>Console A: two-player fight over the link cable</sub></td><td valign="top"><a href="images/golden-axe/link-play/consoleB.png"><img src="images/golden-axe/link-play/consoleB.png" width="224" alt="Console B: the same fight"></a><br><sub>Console B: the same fight</sub></td></tr>
+</table>
+
 
 ## Controls
 

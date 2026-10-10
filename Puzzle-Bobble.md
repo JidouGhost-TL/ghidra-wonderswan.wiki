@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/puzzle-bobble/opening/f000182.png"><img src="images/puzzle-bobble/opening/f000182.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f000340.png"><img src="images/puzzle-bobble/opening/f000340.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f000644.png"><img src="images/puzzle-bobble/opening/f000644.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f001444.png"><img src="images/puzzle-bobble/opening/f001444.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f001532.png"><img src="images/puzzle-bobble/opening/f001532.png" width="144" alt="Puzzle Bobble screenshot"></a> <a href="images/puzzle-bobble/opening/f003840.png"><img src="images/puzzle-bobble/opening/f003840.png" width="144" alt="Puzzle Bobble screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Puzzle-Bobble-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Puzzle-Bobble-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -92,6 +92,14 @@ Two players can play against each other with two consoles and a link cable.
 Modes: VS.
 Menu text: VS/Records/History/Options.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/puzzle-bobble/link-play/consoleA.png"><img src="images/puzzle-bobble/link-play/consoleA.png" width="224" alt="Console A: assigned player 1, waiting for the link"></a><br><sub>Console A: assigned player 1, waiting for the link</sub></td><td valign="top"><a href="images/puzzle-bobble/link-play/consoleB.png"><img src="images/puzzle-bobble/link-play/consoleB.png" width="224" alt="Console B: assigned player 2, waiting for the link"></a><br><sub>Console B: assigned player 2, waiting for the link</sub></td><td valign="top"><a href="images/puzzle-bobble/link-play/consoleA-2.png"><img src="images/puzzle-bobble/link-play/consoleA-2.png" width="224" alt="Console A: versus match in progress"></a><br><sub>Console A: versus match in progress</sub></td></tr>
+<tr><td valign="top"><a href="images/puzzle-bobble/link-play/consoleB-2.png"><img src="images/puzzle-bobble/link-play/consoleB-2.png" width="224" alt="Console B: the same match"></a><br><sub>Console B: the same match</sub></td></tr>
+</table>
+
 
 ## Controls
 

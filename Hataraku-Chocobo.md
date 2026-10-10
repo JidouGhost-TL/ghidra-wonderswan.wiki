@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/hataraku-chocobo/title-menus/f000120.png"><img src="images/hataraku-chocobo/title-menus/f000120.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f000300.png"><img src="images/hataraku-chocobo/title-menus/f000300.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f000546.png"><img src="images/hataraku-chocobo/title-menus/f000546.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f001266.png"><img src="images/hataraku-chocobo/title-menus/f001266.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f001910.png"><img src="images/hataraku-chocobo/title-menus/f001910.png" width="224" alt="Hataraku Chocobo screenshot"></a> <a href="images/hataraku-chocobo/title-menus/f002446.png"><img src="images/hataraku-chocobo/title-menus/f002446.png" width="224" alt="Hataraku Chocobo screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Hataraku-Chocobo-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](Hataraku-Chocobo-Screenshots).
 
 ## Save data
 
@@ -41,6 +41,13 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 Two players can trade or exchange with two consoles and a link cable.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/hataraku-chocobo/link-play/consoleA.png"><img src="images/hataraku-chocobo/link-play/consoleA.png" width="224" alt="Console A: exchange complete"></a><br><sub>Console A: exchange complete</sub></td><td valign="top"><a href="images/hataraku-chocobo/link-play/consoleA.png"><img src="images/hataraku-chocobo/link-play/consoleA.png" width="224" alt="Console B: exchange complete"></a><br><sub>Console B: exchange complete</sub></td></tr>
+</table>
+
 
 ## Controls
 

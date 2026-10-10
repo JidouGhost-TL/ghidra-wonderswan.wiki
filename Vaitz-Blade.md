@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/vaitz-blade/opening/f000102.png"><img src="images/vaitz-blade/opening/f000102.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f000282.png"><img src="images/vaitz-blade/opening/f000282.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f000324.png"><img src="images/vaitz-blade/opening/f000324.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f001426.png"><img src="images/vaitz-blade/opening/f001426.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f001456.png"><img src="images/vaitz-blade/opening/f001456.png" width="224" alt="Vaitz Blade screenshot"></a> <a href="images/vaitz-blade/opening/f002176.png"><img src="images/vaitz-blade/opening/f002176.png" width="224" alt="Vaitz Blade screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 66 pictures: [screenshot gallery](Vaitz-Blade-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 70 pictures: [screenshot gallery](Vaitz-Blade-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -62,6 +62,14 @@ Two players can trade or exchange with two consoles and a link cable.
 Modes: 通信でトレード, オークションに通信で参加.
 Menu text: 通信でトレードすれば; オークションに通信で参加.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/vaitz-blade/link-play/consoleA.png"><img src="images/vaitz-blade/link-play/consoleA.png" width="224" alt="Console A: trade confirmation"></a><br><sub>Console A: trade confirmation</sub></td><td valign="top"><a href="images/vaitz-blade/link-play/consoleB.png"><img src="images/vaitz-blade/link-play/consoleB.png" width="224" alt="Console B: trade confirmation"></a><br><sub>Console B: trade confirmation</sub></td><td valign="top"><a href="images/vaitz-blade/link-play/consoleA-2.png"><img src="images/vaitz-blade/link-play/consoleA-2.png" width="224" alt="Console A: trade completed"></a><br><sub>Console A: trade completed</sub></td></tr>
+<tr><td valign="top"><a href="images/vaitz-blade/link-play/consoleA-2.png"><img src="images/vaitz-blade/link-play/consoleA-2.png" width="224" alt="Console B: trade completed"></a><br><sub>Console B: trade completed</sub></td></tr>
+</table>
+
 
 ## Controls
 

@@ -24,6 +24,12 @@ Part of [beatmania for WonderSwan](beatmania-for-WonderSwan); all games: [Home](
 <tr><td><a href="images/beatmania-for-wonderswan/playthrough/p007.png"><img src="images/beatmania-for-wonderswan/playthrough/p007.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p008.png"><img src="images/beatmania-for-wonderswan/playthrough/p008.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p009.png"><img src="images/beatmania-for-wonderswan/playthrough/p009.png" width="144" alt="beatmania for WonderSwan"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="beatmania for WonderSwan"></a></td></tr>
+</table>
+
 ## Debug and hidden features (4)
 
 <table>

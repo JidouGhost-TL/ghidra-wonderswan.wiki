@@ -29,3 +29,10 @@ Part of [Moero!! Pro Yakyuu Rookies](Moero-Pro-Yakyuu-Rookies); all games: [Home
 <tr><td><a href="images/moero-pro-yakyuu-rookies/playthrough/p028.png"><img src="images/moero-pro-yakyuu-rookies/playthrough/p028.png" width="224" alt="Moero!! Pro Yakyuu Rookies"></a></td><td><a href="images/moero-pro-yakyuu-rookies/playthrough/p029.png"><img src="images/moero-pro-yakyuu-rookies/playthrough/p029.png" width="224" alt="Moero!! Pro Yakyuu Rookies"></a></td><td><a href="images/moero-pro-yakyuu-rookies/playthrough/p030.png"><img src="images/moero-pro-yakyuu-rookies/playthrough/p030.png" width="224" alt="Moero!! Pro Yakyuu Rookies"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA.png" width="224" alt="Moero!! Pro Yakyuu Rookies"></a></td><td><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA.png" width="224" alt="Moero!! Pro Yakyuu Rookies"></a></td><td><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png" width="224" alt="Moero!! Pro Yakyuu Rookies"></a></td></tr>
+<tr><td><a href="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png"><img src="images/moero-pro-yakyuu-rookies/link-play/consoleA-2.png" width="224" alt="Moero!! Pro Yakyuu Rookies"></a></td></tr>
+</table>
+

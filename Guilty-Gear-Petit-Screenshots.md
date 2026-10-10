@@ -35,3 +35,10 @@ Part of [Guilty Gear Petit](Guilty-Gear-Petit); all games: [Home](Home). Emulato
 <tr><td><a href="images/guilty-gear-petit/playthrough/p028.png"><img src="images/guilty-gear-petit/playthrough/p028.png" width="224" alt="Guilty Gear Petit"></a></td><td><a href="images/guilty-gear-petit/playthrough/p029.png"><img src="images/guilty-gear-petit/playthrough/p029.png" width="224" alt="Guilty Gear Petit"></a></td><td><a href="images/guilty-gear-petit/playthrough/p030.png"><img src="images/guilty-gear-petit/playthrough/p030.png" width="224" alt="Guilty Gear Petit"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td><a href="images/guilty-gear-petit/link-play/consoleA.png"><img src="images/guilty-gear-petit/link-play/consoleA.png" width="224" alt="Guilty Gear Petit"></a></td><td><a href="images/guilty-gear-petit/link-play/consoleB.png"><img src="images/guilty-gear-petit/link-play/consoleB.png" width="224" alt="Guilty Gear Petit"></a></td><td><a href="images/guilty-gear-petit/link-play/consoleA-2.png"><img src="images/guilty-gear-petit/link-play/consoleA-2.png" width="224" alt="Guilty Gear Petit"></a></td></tr>
+<tr><td><a href="images/guilty-gear-petit/link-play/consoleB-2.png"><img src="images/guilty-gear-petit/link-play/consoleB-2.png" width="224" alt="Guilty Gear Petit"></a></td></tr>
+</table>
+

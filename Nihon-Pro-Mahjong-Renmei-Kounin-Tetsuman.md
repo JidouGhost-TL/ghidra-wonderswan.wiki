@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/opening/f000078.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/opening/f000078.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman screenshot"></a> <a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000196.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000196.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman screenshot"></a> <a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000294.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000294.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman screenshot"></a> <a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000544.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000544.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman screenshot"></a> <a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000670.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f000670.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman screenshot"></a> <a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f001280.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/title-menus/f001280.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Nihon-Pro-Mahjong-Renmei-Kounin-Tetsuman-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Nihon-Pro-Mahjong-Renmei-Kounin-Tetsuman-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -55,6 +55,13 @@ Two players can play against each other with two consoles and a link cable.
 Modes: 通信対戦.
 Menu text: マスター制覇/フリー対戦/通信対戦.
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png" width="224" alt="Console A: linked mahjong match, own hand"></a><br><sub>Console A: linked mahjong match, own hand</sub></td><td valign="top"><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png" width="224" alt="Console B: the same match, own hand"></a><br><sub>Console B: the same match, own hand</sub></td></tr>
+</table>
+
 
 ## Controls
 

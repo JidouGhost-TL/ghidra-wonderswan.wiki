@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/beatmania-for-wonderswan/opening/f000036.png"><img src="images/beatmania-for-wonderswan/opening/f000036.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000482.png"><img src="images/beatmania-for-wonderswan/title-menus/f000482.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000914.png"><img src="images/beatmania-for-wonderswan/title-menus/f000914.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f001010.png"><img src="images/beatmania-for-wonderswan/title-menus/f001010.png" width="144" alt="beatmania for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](beatmania-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](beatmania-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -100,6 +100,13 @@ Found in the game code, but not reachable in the game and without a patch:
 Two players can play against each other with two consoles and a link cable.
 Modes: link restart (init-ab-linkmode).
 **Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: versus play in progress"></a><br><sub>Console A: versus play in progress</sub></td><td valign="top"><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="Console B: the same versus play"></a><br><sub>Console B: the same versus play</sub></td></tr>
+</table>
+
 
 ## Controls
 
