@@ -17,6 +17,6 @@ Part of [Judgement Silversword: Rebirth Edition](Judgement-Silversword-Rebirth-E
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/judgement-silversword-rebirth-edition/debug/r5c-judgement-frame0-snap1800.png"><img src="images/judgement-silversword-rebirth-edition/debug/r5c-judgement-frame0-snap1800.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/judgement-silversword-rebirth-edition/debug/screen-04601fcb20.png"><img src="images/judgement-silversword-rebirth-edition/debug/screen-04601fcb20.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

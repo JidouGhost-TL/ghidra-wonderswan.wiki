@@ -32,6 +32,6 @@ Part of [Nazo-Ou Pocket](Nazo-Ou-Pocket); all games: [Home](Home). Emulator scre
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/nazo-ou-pocket/debug/debug5m-hpcheat-shot_00700.png"><img src="images/nazo-ou-pocket/debug/debug5m-hpcheat-shot_00700.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/nazo-ou-pocket/debug/debug5m-hpctl-shot_00700.png"><img src="images/nazo-ou-pocket/debug/debug5m-hpctl-shot_00700.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/nazo-ou-pocket/debug/screen-765d7402cc.png"><img src="images/nazo-ou-pocket/debug/screen-765d7402cc.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/nazo-ou-pocket/debug/screen-d097a31f7b.png"><img src="images/nazo-ou-pocket/debug/screen-d097a31f7b.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

@@ -11,8 +11,9 @@ included: use cartridge dumps you are entitled to use.
 
 ## Who it is for
 
-- **ROM hackers** who need to find text routines, compression and graphics in a
-  WonderSwan game.
+- **ROM hackers studying code** who can use disassembly and the graphics viewer as a starting
+  point. These tools do not locate text or assets automatically; the wiki has no game-specific
+  translation, compression or graphics replacement workflow, and no decompressors ship.
 - **Reverse engineers and preservationists** who want readable decompiler output for V30MZ code.
 - **Homebrew developers** who want to inspect their own binaries, or study how the hardware is driven.
 
@@ -43,6 +44,17 @@ The extension is two Ghidra extensions that you install together:
 - **Asset viewer**: view ROM or RAM bytes as tiles and tilemaps, and the emulator's VRAM, palettes and sprites; export PNG. See [Emulator](Emulator#the-asset-viewer).
 - **Reference-trace import**: merge a trace or code/data log recorded in the Mesen 2 emulator into the same analysis. See [Traces and coverage](Traces-and-coverage).
 - **Scripts**: headless emulation, trace import, asset export, post-analysis clean-up and more. See [Scripts](Scripts).
+
+## Emulator checks
+
+The recorded WSCpuTest run checked the six menus separately and passed **48/48 individual tests**,
+including flags and many exhaustive CPU checks. A separate **Test All** regression reported
+**42 test groups, 0 failures**. These counts come from different procedures; 48 is the number of
+individual tests in the six-menu record, while 42 is the group count reported by Test All.
+The **ws-test-suite CPU tests** cover 80186 quirks, prefixes and interrupt timing; its
+EEPROM tests pass all rows for internal EEPROM (10/10), cartridge 1 Kbit (9/9) and cartridge
+16 Kbit (9/9). These are emulator test results, not a test of every game or of real hardware.
+The [Emulation](Emulation) page gives the method and limits of the short game-code comparisons.
 
 ## Pages
 

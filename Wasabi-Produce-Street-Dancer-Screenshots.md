@@ -37,6 +37,6 @@ Part of [Wasabi Produce: Street Dancer](Wasabi-Produce-Street-Dancer); all games
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/wasabi-produce-street-dancer/debug/r5c-consumer-watch-34-snap3000.png"><img src="images/wasabi-produce-street-dancer/debug/r5c-consumer-watch-34-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/wasabi-produce-street-dancer/debug/screen-6a77f4475f.png"><img src="images/wasabi-produce-street-dancer/debug/screen-6a77f4475f.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

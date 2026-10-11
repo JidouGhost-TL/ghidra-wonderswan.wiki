@@ -18,6 +18,10 @@ Checksums of a whole file. If your ROM's CRC32 and SHA-256 match the ones on the
 
 The game data as it is on the original cartridge, unmodified. Revisions (Rev 1, Rev 2 ...) are later production versions with small changes; a patch only fits the revision it was made for.
 
+## ROM size (MiB and Mbit)
+
+File sizes here use binary units: 1 KiB = 1,024 bytes, 1 MiB = 1,048,576 bytes and 1 Mbit = 1,048,576 bits. Mbit = bytes × 8 / 1,048,576, so 1 MiB is 8 Mbit. The cartridge footer has its own size declaration; if it differs from the measured file size, the page gives both. A footer mismatch alone does not establish whether a dump contains padding or a larger physical chip.
+
 ## SRAM
 
 Battery-backed memory on the cartridge where many games keep their saves. Emulators store it as a separate save file.
@@ -36,7 +40,7 @@ The console sees only part of a large ROM at a time; the game switches which par
 
 ## Checksum (in a save)
 
-A number the game stores next to the save and recomputes when loading; if they differ, the save is treated as broken. A "16-bit sum" adds up the bytes.
+A number the game stores next to the save and recomputes when loading; if they differ, the save is treated as broken. The 16-bit word sums documented here add little-endian words (low byte first) and keep the low 16 bits. A byte sum adds bytes instead; each save page gives its method.
 
 ## Frame
 
@@ -44,7 +48,7 @@ One screen refresh. The WonderSwan draws about 75.5 frames per second, so 1,500 
 
 ## Reference emulator, our emulator
 
-Our screenshots and timing come from Mesen 2, an accurate WonderSwan emulator, which we use as the reference. "Our emulator" is the one built into the ghidra-wonderswan extension for code analysis; the Emulation page compares the two.
+Most screenshots and the reference timing come from Mesen 2, an accurate WonderSwan emulator, which we use as the reference. "Our emulator" is the one built into the ghidra-wonderswan extension for code analysis; the Emulation page compares the two. Link-play pictures come from the extension's two-console emulator, as stated on those pages.
 
 ## Library code (SDK)
 
@@ -52,5 +56,29 @@ Code that appears byte-for-byte in many games from different developers, such as
 
 ## WonderGate
 
-Bandai's mobile-phone adapter for the WonderSwan (sold in Japan from 2001), used by some games for downloads, rankings and messages. The service has been shut down.
+Bandai's mobile-phone adapter for the WonderSwan, released in Japan on 14 July 2000 (see [Mobile WonderGate](Mobile-WonderGate)). Games released earlier can contain support for the planned adapter; an Online label describes the code, not the date the service became available. Used for downloads, rankings and messages. The original game services have been shut down; this wiki provides no replacement server.
+
+## Mapper (Bandai 2001 and 2003)
+
+The cartridge chip that selects ROM banks and save memory. 2001 and 2003 are chip names, not release years. Both provide bank switching; the 2003 also supports a real-time clock, flash control and larger ROM addressing. A chip capability does not mean every cartridge uses it. [Hardware reference](https://ws.nesdev.org/wiki/Mapper).
+
+## Tile and bpp
+
+A tile is an 8 × 8 pixel graphics block. Bits per pixel (bpp) determines how many colour indices a pixel can hold: 2bpp has four, 4bpp has sixteen. Planar formats store the bits in separate planes; packed formats put adjacent pixels in one byte. The original WonderSwan uses 2bpp; colour models also support 4bpp.
+
+## Tilemap
+
+A grid of tile references that builds a background screen. Each entry selects a tile, a palette and attributes such as horizontal or vertical flipping. It is separate from the tile pixels.
+
+## Palette
+
+The colours or shades assigned to a tile's pixel indices. The same tile can look different with another palette. Monochrome hardware uses shades; colour hardware supports RGB colours.
+
+## VRAM
+
+Video RAM: the live memory holding tiles, tilemaps, sprite records and colour palettes. On WonderSwan this uses internal work RAM rather than a separate video-memory chip. A VRAM picture is the current screen data, not necessarily an asset's location in the cartridge.
+
+## Bank-qualified addresses
+
+An address such as `2000:06ca` gives a CPU location (linear 0x206CA), but does not say which ROM bank is selected. Record the bank as well. In Ghidra, use [the bank view](Getting-Started#rom-banks-and-overlays) named `ROM0_BANK_xxxx`, replacing `xxxx` with the bank number in hexadecimal. Use the Memory Map to select that block, then navigate to linear address `0x206ca` in its address space: `0x06ca` bytes from the start of the block. `ROM1_BANK_xxxx` is the view at `3000:0000`. The bare CPU address can otherwise lead to an empty window or a different bank. If a page omits the bank, the ROM location is not fully identified.
 

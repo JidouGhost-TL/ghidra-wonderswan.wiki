@@ -2,9 +2,9 @@
 
 Part of [Final Fantasy IV](Final-Fantasy-IV#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy-iv/final-fantasy-iv.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (61 fields, 23 confirmed)
@@ -77,25 +77,27 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (17)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x12000-1200f | 16 | sram_signature1 | code 2000:2f30/2f69; boot-time reads | 2000:2f69 |
-| 0x17fe0-17fef | 16 | sram_signature2 | code 2000:2f4a/2f82 | 2000:2f69 |
-| 0x17fd0-17fd4 | 5 | sram_version_tag | code 2000:2f92 | 2000:2f69 |
-| 0x12250-1426b | 8220 | sram_file_records | code 2000:33ed/3495/3249 | 2000:33ed |
-| 0x1426c-14a72 | 2055 | sram_suspend_record | code 2000:33ed slot 4; suspend diffs | 2000:33ed,2000:6fd6 |
-| 0x14a73-16a16 | 8100 | sram_map_tiles | code 7000:0362, 5000:2845 | 7000:0362,5000:2845 |
-| 0x16a17-16a1a | 4 | sram_susp_sysflags | code 2000:3447/344e, 4000:495a/4961 | 2000:33ed |
-| 0x16a1b-16a22 | 8 | sram_susp_fxcounters | code 2000:3455, 4000:4968 | 2000:33ed |
-| 0x16a23-175b5 | 2963 | sram_field_objects | code 4000:0559, 4000:05c1, 7000:0267 | 4000:0524 |
-| 0x175b6-1797b | 966 | sram_susp_field_state | code 2000:3438, 4000:4985 | 2000:33ed,2000:6fd6 |
-| 0x1797c-1798b | 16 | sram_file_sums | code 2000:3407, 2000:354b | 2000:33ed,2000:3540 |
-| 0x1798c-1798f | 4 | sram_suspend_sum | recomputed on 7 saves; code 2000:346e, 4000:49a2, 4000:440c | 2000:346e,2000:3540,4000:4948,4000:43fe |
-| 0x17990 | 1 | sram_last_file | code 2000:3420/34a0 | 2000:33ed,2000:3495 |
-| 0x179a2 | 1 | sram_tempcopy_flag | code 2000:6ff6/700a | 2000:6fd6 |
-| 0x12010-1220f | 512 | sram_palette_backup | code 4000:0568, 4000:05e9, 7000:6874/68e4 | 4000:0524,7000:686b |
-| 0x12210-1224f | 64 | sram_work_2210 | code 4000:0602 | field engine |
-| 0x10000-100fe | 255 | sram_work_lo | diffs | many |
+| SRAM window 0x12000-1200f | 16 | sram_signature1 | code 2000:2f30/2f69; boot-time reads | 2000:2f69 |
+| SRAM window 0x17fe0-17fef | 16 | sram_signature2 | code 2000:2f4a/2f82 | 2000:2f69 |
+| SRAM window 0x17fd0-17fd4 | 5 | sram_version_tag | code 2000:2f92 | 2000:2f69 |
+| SRAM window 0x12250-1426b | 8220 | sram_file_records | code 2000:33ed/3495/3249 | 2000:33ed |
+| SRAM window 0x1426c-14a72 | 2055 | sram_suspend_record | code 2000:33ed slot 4; suspend diffs | 2000:33ed,2000:6fd6 |
+| SRAM window 0x14a73-16a16 | 8100 | sram_map_tiles | code 7000:0362, 5000:2845 | 7000:0362,5000:2845 |
+| SRAM window 0x16a17-16a1a | 4 | sram_susp_sysflags | code 2000:3447/344e, 4000:495a/4961 | 2000:33ed |
+| SRAM window 0x16a1b-16a22 | 8 | sram_susp_fxcounters | code 2000:3455, 4000:4968 | 2000:33ed |
+| SRAM window 0x16a23-175b5 | 2963 | sram_field_objects | code 4000:0559, 4000:05c1, 7000:0267 | 4000:0524 |
+| SRAM window 0x175b6-1797b | 966 | sram_susp_field_state | code 2000:3438, 4000:4985 | 2000:33ed,2000:6fd6 |
+| SRAM window 0x1797c-1798b | 16 | sram_file_sums | code 2000:3407, 2000:354b | 2000:33ed,2000:3540 |
+| SRAM window 0x1798c-1798f | 4 | sram_suspend_sum | recomputed on 7 saves; code 2000:346e, 4000:49a2, 4000:440c | 2000:346e,2000:3540,4000:4948,4000:43fe |
+| SRAM window 0x17990 | 1 | sram_last_file | code 2000:3420/34a0 | 2000:33ed,2000:3495 |
+| SRAM window 0x179a2 | 1 | sram_tempcopy_flag | code 2000:6ff6/700a | 2000:6fd6 |
+| SRAM window 0x12010-1220f | 512 | sram_palette_backup | code 4000:0568, 4000:05e9, 7000:6874/68e4 | 4000:0524,7000:686b |
+| SRAM window 0x12210-1224f | 64 | sram_work_2210 | code 4000:0602 | field engine |
+| SRAM window 0x10000-100fe | 255 | sram_work_lo | diffs | many |
 
 ## Game code that changes saved values (26)
 

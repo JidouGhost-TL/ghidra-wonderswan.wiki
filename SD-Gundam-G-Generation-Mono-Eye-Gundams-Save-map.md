@@ -2,9 +2,9 @@
 
 Part of [SD Gundam G Generation: Mono-Eye Gundams](SD-Gundam-G-Generation-Mono-Eye-Gundams#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-mono-eye-gundams/sd-gundam-g-generation-mono-eye-gundams.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (63 fields, 15 confirmed)
@@ -79,17 +79,19 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (9)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x13000 | 0x2 | sram_slot_magic | code 4c6c:18ec/4c6c:17d1 | 4c6c:18ec |
-| 0x13002 | 0x1 | sram_slot_valid | code 4c6c:1904/4c6c:17f2 | 4c6c:1904 |
-| 0x13003 | 0x1 | sram_slot_turn | code 4c6c:1998, list c000:0389; turn-1/turn-2 diff | 4c6c:1998 |
-| 0x13004 | 0x1 | sram_slot_area | code 4c6c:1998, list c000:02b7 | 4c6c:1998 |
-| 0x1300a | 0x4 | sram_slot_play_time | code 4c6c:191c, c000:0045; +330 frames over 4.4 s | 4c6c:191c |
-| 0x1300e | 0x4 | sram_slot_supply_points | code 4c6c:1998, c000:0402 | 4c6c:1998 |
-| 0x1301e | 0xd48 | sram_slot_units | code 4c6c:1b5e/4c6c:21b8 | 4c6c:1b5e |
-| 0x13d66 | 0x690 | sram_slot_table140 | code 4c6c:1cb8/4c6c:2394 | 4c6c:1cb8 |
-| 0x14aa2 | 0x2 | sram_slot_crc | code 4c6c:18d6/4c6c:1826; recomputed on all played files | 4c6c:18d6 |
+| SRAM window 0x13000 | 0x2 | sram_slot_magic | code 4c6c:18ec/4c6c:17d1 | 4c6c:18ec |
+| SRAM window 0x13002 | 0x1 | sram_slot_valid | code 4c6c:1904/4c6c:17f2 | 4c6c:1904 |
+| SRAM window 0x13003 | 0x1 | sram_slot_turn | code 4c6c:1998, list c000:0389; turn-1/turn-2 diff | 4c6c:1998 |
+| SRAM window 0x13004 | 0x1 | sram_slot_area | code 4c6c:1998, list c000:02b7 | 4c6c:1998 |
+| SRAM window 0x1300a | 0x4 | sram_slot_play_time | code 4c6c:191c, c000:0045; +330 frames over 4.4 s | 4c6c:191c |
+| SRAM window 0x1300e | 0x4 | sram_slot_supply_points | code 4c6c:1998, c000:0402 | 4c6c:1998 |
+| SRAM window 0x1301e | 0xd48 | sram_slot_units | code 4c6c:1b5e/4c6c:21b8 | 4c6c:1b5e |
+| SRAM window 0x13d66 | 0x690 | sram_slot_table140 | code 4c6c:1cb8/4c6c:2394 | 4c6c:1cb8 |
+| SRAM window 0x14aa2 | 0x2 | sram_slot_crc | code 4c6c:18d6/4c6c:1826; recomputed on all played files | 4c6c:18d6 |
 
 ## Game code that changes saved values (24)
 

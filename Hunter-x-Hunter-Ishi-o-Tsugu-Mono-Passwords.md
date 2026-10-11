@@ -6,7 +6,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 000 | `ゴン` | Opens the game's info page for this word (person) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png" width="144" alt="result"></a> |
+| 000 | `ゴン` | Opens the game's info page for this word (person) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png" width="144" alt="result"></a> |
 | 001 | `キルア` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 002 | `クラピカ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 003 | `レオリオ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
@@ -25,7 +25,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 016 | `カナリア` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 017 | `カラ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 018 | `カルト` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
-| 019 | `カワカミ` | A real-world reference (magazine, company or staff name); opens its info page. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-019.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-019.png" width="144" alt="result"></a> |
+| 019 | `カワカミ` | A real-world reference (magazine, company or staff name); opens its info page. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-019.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-019.png" width="144" alt="result"></a> |
 | 020 | `ギタラクル` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 021 | `ギド` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 022 | `キュウ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
@@ -70,13 +70,13 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 061 | `リンセン` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 062 | `イワレンコフ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 063 | `スクワラ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
-| 064 | `ゲンエイリョダン` | Opens the game's info page for this word (group) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-064.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-064.png" width="144" alt="result"></a> |
+| 064 | `ゲンエイリョダン` | Opens the game's info page for this word (group) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-064.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-064.png" width="144" alt="result"></a> |
 | 065 | `クートトウゾクダン` | Opens the game's info page for this word (group) | From the game code, not yet tested in play |  |
 | 066 | `ジョネス` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 067 | `シルバ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 068 | `ゼノ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 069 | `マチ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
-| 070 | `マジタニ` | Opens the game's info page for this word (bounty) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-070.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-070.png" width="144" alt="result"></a> |
+| 070 | `マジタニ` | Opens the game's info page for this word (bounty) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-070.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-070.png" width="144" alt="result"></a> |
 | 071 | `レルート` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 072 | `ベンドット` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 073 | `セドカン` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
@@ -132,9 +132,9 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 123 | `ナベリウス` | Opens the game's info page for this word (bounty) | From the game code, not yet tested in play |  |
 | 124 | `ミエザルモノ` | Opens the game's info page for this word (bounty) | From the game code, not yet tested in play |  |
 | 125 | `デカラビア` | Opens the game's info page for this word (bounty) | From the game code, not yet tested in play |  |
-| 126 | `8841－5567` | A tip-line number: searching it pays out a bounty (ごきょうりょくありがとうございました, 5005 Jenny transferred). | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-126.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-126.png" width="144" alt="result"></a> |
+| 126 | `8841－5567` | A tip-line number: searching it pays out a bounty (ごきょうりょくありがとうございました, 5005 Jenny transferred). | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-126.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-126.png" width="144" alt="result"></a> |
 | 127 | `ダンチョウ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
-| 128 | `ドーレ` | Opens the game's info page for this word (place) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-128.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-128.png" width="144" alt="result"></a> |
+| 128 | `ドーレ` | Opens the game's info page for this word (place) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-128.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-128.png" width="144" alt="result"></a> |
 | 129 | `クジラトウ` | Opens the game's info page for this word (place) | From the game code, not yet tested in play |  |
 | 130 | `スナカ` | Opens the game's info page for this word (place) | From the game code, not yet tested in play |  |
 | 131 | `マゼン` | Opens the game's info page for this word (place) | From the game code, not yet tested in play |  |
@@ -198,7 +198,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 189 | `サンクトサークル` | Opens the game's info page for this word (place) | From the game code, not yet tested in play |  |
 | 190 | `イボイボタニ` | Opens the game's info page for this word (place) | From the game code, not yet tested in play |  |
 | 191 | `エリシュトショカン` | Opens the game's info page for this word (place) | From the game code, not yet tested in play |  |
-| 192 | `ウミヅル` | Opens the game's info page for this word (beast) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-192.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-192.png" width="144" alt="result"></a> |
+| 192 | `ウミヅル` | Opens the game's info page for this word (beast) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-192.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-192.png" width="144" alt="result"></a> |
 | 193 | `キツネグマ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 194 | `キリコ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 195 | `キリヒトノセガメ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
@@ -212,7 +212,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 203 | `ジライタケ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 204 | `ジンメンザル` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 205 | `フタクビオオカミ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
-| 206 | `ヘビブナ` | Opens the game's info page for this word (plant) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-206.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-206.png" width="144" alt="result"></a> |
+| 206 | `ヘビブナ` | Opens the game's info page for this word (plant) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-206.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-206.png" width="144" alt="result"></a> |
 | 207 | `ホラガラス` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 208 | `マジュウ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 209 | `マダラリス` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
@@ -229,7 +229,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 220 | `マダライトヒル` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 221 | `クモ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
 | 222 | `ヒマイラ` | Opens the game's info page for this word (beast) | From the game code, not yet tested in play |  |
-| 256 | `ヒノメ` | Opens the game's info page for this word (treasure) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-256.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-256.png" width="144" alt="result"></a> |
+| 256 | `ヒノメ` | Opens the game's info page for this word (treasure) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-256.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-256.png" width="144" alt="result"></a> |
 | 257 | `インジャノショ` | Opens the game's info page for this word (treasure) | From the game code, not yet tested in play |  |
 | 258 | `エクスカリバー` | Opens the game's info page for this word (treasure) | From the game code, not yet tested in play |  |
 | 259 | `ムラサメ` | Opens the game's info page for this word (treasure) | From the game code, not yet tested in play |  |
@@ -241,7 +241,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 265 | `メテオニウム` | Opens the game's info page for this word (treasure) | From the game code, not yet tested in play |  |
 | 266 | `ホウジョウノセイハイ` | Opens the game's info page for this word (treasure) | From the game code, not yet tested in play |  |
 | 267 | `エルモスフレイム` | Opens the game's info page for this word (treasure) | From the game code, not yet tested in play |  |
-| 268 | `メルトシロップ` | Opens the game's info page for this word (food) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-268.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-268.png" width="144" alt="result"></a> |
+| 268 | `メルトシロップ` | Opens the game's info page for this word (food) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-268.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-268.png" width="144" alt="result"></a> |
 | 269 | `ショウネンジャンプ` | A real-world reference (magazine, company or staff name); opens its info page. | From the game code, not yet tested in play |  |
 | 270 | `ブイジャンプ` | A real-world reference (magazine, company or staff name); opens its info page. | From the game code, not yet tested in play |  |
 | 271 | `ゲッカンジャンプ` | A real-world reference (magazine, company or staff name); opens its info page. | From the game code, not yet tested in play |  |
@@ -254,7 +254,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 322 | `ヒトニイチゴ` | Opens the game's info page for this word (food) | From the game code, not yet tested in play |  |
 | 323 | `ブタノマルヤキ` | Opens the game's info page for this word (food) | From the game code, not yet tested in play |  |
 | 324 | `ユデタマゴ` | Opens the game's info page for this word (food) | From the game code, not yet tested in play |  |
-| 325 | `ケータイデンワ` | A computer or network term; opens its info page. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-325.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-325.png" width="144" alt="result"></a> |
+| 325 | `ケータイデンワ` | A computer or network term; opens its info page. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-325.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-325.png" width="144" alt="result"></a> |
 | 326 | `デンノウコード` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
 | 327 | `デンノウネット` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
 | 328 | `デンノウページ` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
@@ -270,7 +270,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 338 | `ロムカード` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
 | 339 | `トイランド` | A real-world reference (magazine, company or staff name); opens its info page. | From the game code, not yet tested in play |  |
 | 340 | `イキヅクリ` | Opens the game's info page for this word (food) | From the game code, not yet tested in play |  |
-| 341 | `エリクサ` | Opens the game's info page for this word (item) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-341.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-341.png" width="144" alt="result"></a> |
+| 341 | `エリクサ` | Opens the game's info page for this word (item) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-341.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-341.png" width="144" alt="result"></a> |
 | 342 | `サシミ` | Opens the game's info page for this word (food) | From the game code, not yet tested in play |  |
 | 343 | `スパコン` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
 | 344 | `メインフレーム` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
@@ -300,7 +300,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 368 | `メール` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
 | 369 | `ネンパシキ` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
 | 370 | `デンパシキ` | A computer or network term; opens its info page. | From the game code, not yet tested in play |  |
-| 371 | `ハンターモジ` | Opens the game's info page for this word (term) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-371.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-371.png" width="144" alt="result"></a> |
+| 371 | `ハンターモジ` | Opens the game's info page for this word (term) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-371.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-371.png" width="144" alt="result"></a> |
 | 372 | `ア` | Opens the game's info page for this word (term) | From the game code, not yet tested in play |  |
 | 373 | `カ` | Opens the game's info page for this word (term) | From the game code, not yet tested in play |  |
 | 374 | `サ` | Opens the game's info page for this word (term) | From the game code, not yet tested in play |  |
@@ -311,10 +311,10 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 379 | `ヤ` | Opens the game's info page for this word (term) | From the game code, not yet tested in play |  |
 | 380 | `ラ` | Opens the game's info page for this word (term) | From the game code, not yet tested in play |  |
 | 381 | `ワ` | Opens the game's info page for this word (term) | From the game code, not yet tested in play |  |
-| 384 | `イメージ` | Opens the game's info page for this word (Nen) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-384.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-384.png" width="144" alt="result"></a> |
+| 384 | `イメージ` | Opens the game's info page for this word (Nen) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-384.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-384.png" width="144" alt="result"></a> |
 | 385 | `イン` | Opens the game's info page for this word (Nen) | From the game code, not yet tested in play |  |
 | 386 | `オーラ` | Opens the game's info page for this word (Nen) | From the game code, not yet tested in play |  |
-| 387 | `オーラバースト` | Opens the game's info page for this word (technique) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-387.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-387.png" width="144" alt="result"></a> |
+| 387 | `オーラバースト` | Opens the game's info page for this word (technique) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-387.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-387.png" width="144" alt="result"></a> |
 | 388 | `キョウ` | Opens the game's info page for this word (Nen) | From the game code, not yet tested in play |  |
 | 389 | `ギョウ` | Opens the game's info page for this word (Nen) | From the game code, not yet tested in play |  |
 | 390 | `グ` | Opens the game's info page for this word (Nen) | From the game code, not yet tested in play |  |
@@ -340,7 +340,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 410 | `メモリ` | Opens the game's info page for this word (Nen) | From the game code, not yet tested in play |  |
 | 411 | `ムゲンヨントウリュウ` | Opens the game's info page for this word (technique) | From the game code, not yet tested in play |  |
 | 412 | `レン` | Opens the game's info page for this word (Nen) | From the game code, not yet tested in play |  |
-| 413 | `イセキハンター` | Opens the game's info page for this word (job) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-413.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-413.png" width="144" alt="result"></a> |
+| 413 | `イセキハンター` | Opens the game's info page for this word (job) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-413.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-413.png" width="144" alt="result"></a> |
 | 414 | `ガイド` | Opens the game's info page for this word (job) | From the game code, not yet tested in play |  |
 | 415 | `ケイヤクハンター` | Opens the game's info page for this word (job) | From the game code, not yet tested in play |  |
 | 416 | `ザイホウハンター` | Opens the game's info page for this word (job) | From the game code, not yet tested in play |  |
@@ -369,7 +369,7 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 439 | `インジュウ` | Opens the game's info page for this word (group) | From the game code, not yet tested in play |  |
 | 440 | `キャバクラ` | Opens the game's info page for this word (term) | From the game code, not yet tested in play |  |
 | 441 | `ニホンアニメ` | A real-world reference (magazine, company or staff name); opens its info page. | From the game code, not yet tested in play |  |
-| 442 | `ハンターシケン` | Opens the game's info page for this word (event) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-442.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-442.png" width="144" alt="result"></a> |
+| 442 | `ハンターシケン` | Opens the game's info page for this word (event) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-442.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-442.png" width="144" alt="result"></a> |
 | 443 | `バトルオリンピア` | Opens the game's info page for this word (event) | From the game code, not yet tested in play |  |
 | 444 | `トリプルクラス` | Opens the game's info page for this word (job) | From the game code, not yet tested in play |  |
 | 445 | `チェーンジェイル` | Opens the game's info page for this word (technique) | From the game code, not yet tested in play |  |
@@ -436,5 +436,5 @@ Part of [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#
 | 508 | `ハト` | One two-character piece of the ending password トオイキオクハトモニアリ; opens its info page. | From the game code, not yet tested in play |  |
 | 509 | `モニ` | One two-character piece of the ending password トオイキオクハトモニアリ; opens its info page. | From the game code, not yet tested in play |  |
 | 510 | `アリ` | One two-character piece of the ending password トオイキオクハトモニアリ; opens its info page. | From the game code, not yet tested in play |  |
-| 511 | `トオイキオクハトモニアリ` | The ending password, typed whole: トオイキオクハトモニアリ (12 characters). Registers the master code (マスターコードがトウロクされました), unlocks the protection (プロテクトをカイホウします) and plays a recorded message. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-511.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-511.png" width="144" alt="result"></a> |
+| 511 | `トオイキオクハトモニアリ` | The ending password, typed whole: トオイキオクハトモニアリ (12 characters). Registers the master code (マスターコードがトウロクされました), unlocks the protection (プロテクトをカイホウします) and plays a recorded message. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-511.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-511.png" width="144" alt="result"></a> |
 

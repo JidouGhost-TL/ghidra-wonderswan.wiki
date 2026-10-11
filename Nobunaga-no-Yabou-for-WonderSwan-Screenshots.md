@@ -29,6 +29,6 @@ Part of [Nobunaga no Yabou for WonderSwan](Nobunaga-no-Yabou-for-WonderSwan); al
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/nobunaga-no-yabou-for-wonderswan/debug/debug5m-ddf2-help-screen.png"><img src="images/nobunaga-no-yabou-for-wonderswan/debug/debug5m-ddf2-help-screen.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/nobunaga-no-yabou-for-wonderswan/debug/screen-f07d305bf7.png"><img src="images/nobunaga-no-yabou-for-wonderswan/debug/screen-f07d305bf7.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

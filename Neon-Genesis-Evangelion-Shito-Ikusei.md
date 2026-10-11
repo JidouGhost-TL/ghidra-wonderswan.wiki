@@ -4,7 +4,7 @@
 
 <a href="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png"><img src="images/neon-genesis-evangelion-shito-ikusei/title-menus/f000152.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei screenshot"></a>
 
-**Neon Genesis Evangelion: Shito Ikusei** (Japanese: 新世紀エヴァンゲリオン シト育成) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was probably developed by Soft Machine and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ae31488cee1c91f383efbe3083b4abec092dda36`).
+**Neon Genesis Evangelion: Shito Ikusei** (Japanese: 新世紀エヴァンゲリオン シト育成) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was probably developed by Soft Machine and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ae31488cee1c91f383efbe3083b4abec092dda36`).
 
 **What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Developer debug menu
 
-**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/neon-genesis-evangelion-shito-ikusei/debug.ips) (57 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/neon-genesis-evangelion-shito-ikusei/debug.ips) (57 bytes) · Tested in Mesen 2.
 
 A hidden "Debug Select" menu with five choices shown one at a time: Adv Test (an "Evs Map Select" list that starts a chosen event map with its scripted scene), Normal Game, EventCutTest (a viewer for the event still pictures, numbered SN000 and up), Sound Test (music numbered bgm01 and up) and Ending Select (pick an ending, such as ICSEA, and watch it). 
 
@@ -58,7 +58,7 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 
 **Detailed save map:** [Neon Genesis Evangelion: Shito Ikusei save map](Neon-Genesis-Evangelion-Shito-Ikusei-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/neon-genesis-evangelion-shito-ikusei/neon-genesis-evangelion-shito-ikusei.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -70,6 +70,7 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 - Choosing はじめから (New Game) erases the existing save.
 - The cartridge keeps two identical copies of the save; if one is damaged the other is used.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each 0x461-byte save copy ends with a one-byte XOR checksum: XOR of bytes 0x000-0x45F, then XOR 0x04, stored at +0x460 (computed by the routine at 4000:2a8c). At the title screen the game verifies the first copy, falls back to the second copy if the first fails, and offers Continue only when at least one copy verifies (4000:284f/28c4); otherwise the menu has New Game only. Verified by recomputing it over real saves made by playing.
 
@@ -83,7 +84,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -99,9 +100,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 156 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 156 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0350` (held, 2 bytes), `0352` (just pressed, 2 bytes), `0354` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `ae31488cee1c91f383efbe3083b4abec092dda36`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `ae31488cee1c91f383efbe3083b4abec092dda36`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.mobygames.com/game/228740/neon-genesis-evangelion-shito-ikusei/releases/) [4](https://gamefaqs.gamespot.com/company/78715-) [5](https://www.pricecharting.com/game/wonderswan/neon-genesis-evangelion-shito-ikusei).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

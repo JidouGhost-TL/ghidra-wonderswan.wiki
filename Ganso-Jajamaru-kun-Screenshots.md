@@ -38,6 +38,6 @@ Part of [Ganso Jajamaru-kun](Ganso-Jajamaru-kun); all games: [Home](Home). Emula
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/ganso-jajamaru-kun/debug/debug5m-scene11-menu-stage11.png"><img src="images/ganso-jajamaru-kun/debug/debug5m-scene11-menu-stage11.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/ganso-jajamaru-kun/debug/screen-7bf3d99083.png"><img src="images/ganso-jajamaru-kun/debug/screen-7bf3d99083.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

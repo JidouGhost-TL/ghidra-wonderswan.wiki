@@ -4,7 +4,7 @@
 
 <a href="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png"><img src="images/keiba-yosou-shien-soft-yosou-shinkaron/title-menus/f000640.png" width="224" alt="Keiba Yosou Shien Soft: Yosou Shinkaron screenshot"></a>
 
-**Keiba Yosou Shien Soft: Yosou Shinkaron** (Japanese: 競馬予想支援ソフト 予想進化論) is a WonderSwan game. **Release:** Japan: 14 September 1999. It was probably developed by Bec and published by Media Entertainment. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `12d26522665cb8ecb3178bc242d984deae438e5c`).
+**Keiba Yosou Shien Soft: Yosou Shinkaron** (Japanese: 競馬予想支援ソフト 予想進化論) is a WonderSwan game. **Release:** Japan: 14 September 1999. It was probably developed by Bec and published by Media Entertainment. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `12d26522665cb8ecb3178bc242d984deae438e5c`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Keiba Yosou Shien Soft: Yosou Shinkaron save map](Keiba-Yosou-Shien-Soft-Yosou-Shinkaron-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/keiba-yosou-shien-soft-yosou-shinkaron/keiba-yosou-shien-soft-yosou-shinkaron.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -34,9 +34,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x4-0x4 (1 bytes) <-> RAM 0x012d
+- SRAM 0x4-0x4 (1 bytes) <-> RAM 0x12d
 
 **Checksum:** The save is a 16-bit sum of bytes 0x0000-0x5FFD, stored little-endian at 0x5FFE, written by 8000:02B3 after every race/logic/slot save and checked at boot by 8000:0265 (after a magic-word check at 8000:0244); any mismatch wipes 0x0000-0x5FFF and restores the 9 sample races plus sample logic 0 (8000:0275). Verified by recomputing it over real saves made by playing.
 
@@ -52,8 +52,8 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 251 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 251 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `011c` (held, 2 bytes), `011e` (just pressed, 2 bytes), `0120` (auto-repeat, 2 bytes), `0122` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `12d26522665cb8ecb3178bc242d984deae438e5c`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `12d26522665cb8ecb3178bc242d984deae438e5c`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

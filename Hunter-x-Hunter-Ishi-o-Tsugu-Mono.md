@@ -4,7 +4,7 @@
 
 <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/title-menus/f000364.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/title-menus/f000364.png" width="224" alt="Hunter × Hunter: Ishi o Tsugu Mono screenshot"></a>
 
-**Hunter × Hunter: Ishi o Tsugu Mono** (Japanese: HUNTER×HUNTER 〜意志を継ぐ者〜) is a WonderSwan game. **Release:** Japan: 1 June 2000. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`).
+**Hunter × Hunter: Ishi o Tsugu Mono** (Japanese: HUNTER×HUNTER 〜意志を継ぐ者〜) is a WonderSwan game. **Release:** Japan: 1 June 2000. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`).
 
 **What's documented here:** sound test (MUSIC TEST) that you can open with a patch from this page; developer debug menu, unlock all keywords switch (KEYWORD), picture viewer, portrait viewer that work on the unmodified game; manual choice cursor switch (CURSOL) found in the code, which we could not trigger in the emulator; 431 passwords with their effects; partial notes on its save data; screenshots and technical notes.
 
@@ -27,7 +27,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Developer debug menu
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A hidden menu on the title screen with four rows: DEBUG (ON/OFF master switch; it enables the field viewers and must be ON before the other rows can be changed), MAP (the location the new game starts at, 0 to 238), CURSOL and KEYWORD. X1/X3 move between rows, X2/X4 change the value, START begins a new game with these settings.
 
@@ -49,7 +49,7 @@ A hidden menu on the title screen with four rows: DEBUG (ON/OFF master switch; i
 
 ### Manual choice cursor switch (CURSOL)
 
-**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in the emulator.
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in Mesen 2.
 
 A switch on the hidden debug menu labelled CURSOL. From the game code: when ON, choices in events that would normally be timed, automatic or random become ordinary choices where you move the cursor yourself. The switch itself works; we could not trigger its effect in the emulator: no such timed or random choice comes up in the first part of a new game, and we had no save at one.
 
@@ -67,7 +67,7 @@ A switch on the hidden debug menu labelled CURSOL. From the game code: when ON, 
 
 ### Unlock all keywords switch (KEYWORD)
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A switch on the hidden debug menu labelled KEYWORD. When ON, starting a new game marks every destination, keyword and record as already unlocked.
 
@@ -89,7 +89,7 @@ A switch on the hidden debug menu labelled KEYWORD. When ON, starting a new game
 
 ### Picture viewer
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A hidden viewer for the game's large event pictures, available on the field map when the debug menu's DEBUG switch is ON. It shows the 11 pictures one at a time; X2 and X4 step forward and back.
 
@@ -112,7 +112,7 @@ A hidden viewer for the game's large event pictures, available on the field map 
 
 ### Portrait viewer
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A second hidden viewer, opened from the picture viewer, that shows the character portraits used in conversations with their number printed in the window. X1 or X2 steps forward, X3 or X4 steps back.
 
@@ -136,7 +136,7 @@ A second hidden viewer, opened from the picture viewer, that shows the character
 
 ### Sound test (MUSIC TEST)
 
-**Needs a patch:** [download soundtest-trackselect.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-ishi-o-tsugu-mono/soundtest-trackselect.ips) (22 bytes) · Tested in an emulator.
+**Needs a patch:** [download soundtest-trackselect.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-ishi-o-tsugu-mono/soundtest-trackselect.ips) (22 bytes) · Tested in Mesen 2.
 
 A hidden MUSIC TEST screen with BGM 00-19 and SE 00-17. X1/X3 switch between music and sound effects, A plays, B stops. In the unmodified game X2/X4 do nothing, so only track 00 can be played; the patch restores track selection (X2 up, X4 down).
 
@@ -162,7 +162,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Keyword search (電脳ページ)
 
-431 codes: 413 from the game code, not yet tested in play; 18 tested: typed in an emulator and accepted.
+431 codes: 413 from the game code, not yet tested in play; 18 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -188,7 +188,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 000 | `ゴン` | Opens the game's info page for this word (person) | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png" width="144" alt="result"></a> |
+| 000 | `ゴン` | Opens the game's info page for this word (person) | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png"><img src="images/hunter-x-hunter-ishi-o-tsugu-mono/passwords/is-pw-kw-000.png" width="144" alt="result"></a> |
 | 001 | `キルア` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 002 | `クラピカ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
 | 003 | `レオリオ` | Opens the game's info page for this word (person) | From the game code, not yet tested in play |  |
@@ -202,9 +202,9 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an EEPROM on the cartridge, the console's built-in EEPROM.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0x19c (413 bytes) <-> RAM 0x0580
+- cartridge EEPROM 0x0-0x19c (413 bytes) <-> RAM 0x580
 
 No checksum over the save blocks was found.
 
@@ -220,7 +220,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: sound data (a set of twelve built-in instrument waveforms).
@@ -237,7 +237,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 332 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 332 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `041b` (held, 2 bytes), `041d` (held, 1 byte), `041e` (previous frame, 2 bytes), `0420` (previous frame, 1 byte), `0488` (held, 1 byte), `0489` (held, 1 byte), `048a` (held, 1 byte), `048b` (held|pressed, 1 byte), `048c` (held|pressed, 1 byte), `048d` (held|pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wonderswan/577850-hunter-x-hunter-ishi-o-tsugomono/data) [4](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

@@ -4,7 +4,7 @@
 
 <a href="images/namco-super-wars/title-menus/f000074.png"><img src="images/namco-super-wars/title-menus/f000074.png" width="224" alt="Namco Super Wars screenshot"></a>
 
-**Namco Super Wars** (Japanese: ナムコスーパーウォーズ) is a WonderSwan Color game. **Release:** Japan: 31 October 2002. It was probably developed by Gantan and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`).
+**Namco Super Wars** (Japanese: ナムコスーパーウォーズ) is a WonderSwan Color game. **Release:** Japan: 31 October 2002. It was probably developed by Gantan and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`).
 
 **What's documented here:** partial notes on its save data; screenshots and technical notes.
 
@@ -34,7 +34,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
 
@@ -46,9 +46,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 171 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 171 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `031c` (held, 2 bytes), `031e` (auto-repeat, 2 bytes), `0320` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://en.wikipedia.org/wiki/Namco_Super_Wars) [4](https://gamefaqs.gamespot.com/wsc/567633-namco-super-wars).
 
 <details><summary>Text found in the ROM (1 strings: staff credits 1)</summary>

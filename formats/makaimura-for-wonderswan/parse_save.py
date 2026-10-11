@@ -8,13 +8,15 @@ Reads a raw 32768-byte cartridge SRAM image (and, if a sibling .ieep file
 with the same basename exists, the 128-byte console internal EEPROM) and
 decodes every field from save.h into pretty-printed JSON.
 
-The game has no checksum: integrity = the 9-byte "MAKAIMURA" signature at
-0x0000 plus range checks (area 0..17, weapon 0..7, lives 0..8). There is
-nothing to fix, so --fix copies the input after validating it.
-
 Usage:
-  python3 parse_save.py <save.sram> [more files...]
-  python3 parse_save.py --fix <in.sram> <out.sram>
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import os
@@ -188,21 +190,17 @@ def parse_file(path: str) -> dict:
 
 
 def main(argv):
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
-            print("usage: parse_save.py --fix <in.sram> <out.sram>",
-                  file=sys.stderr)
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
             return 2
-        with open(argv[1 + 1], "rb") as f:
-            buf = f.read()
-        info = parse_sram(buf)  # validates layout/ranges
-        with open(argv[3], "wb") as f:
-            f.write(buf)
-        print(json.dumps({"in": argv[2], "out": argv[3],
-                          "valid": info["valid"],
-                          "note": "no checksums in this game; copied as-is"},
-                         indent=2))
-        return 0 if info["valid"] else 1
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         print(__doc__.strip().splitlines()[-3:], file=sys.stderr)
         print("usage: parse_save.py <save.sram> [more files...] | --fix <in> <out>",

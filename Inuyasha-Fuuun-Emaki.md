@@ -4,7 +4,7 @@
 
 <a href="images/inuyasha-fuuun-emaki/title-menus/f000600.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f000600.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a>
 
-**Inuyasha: Fuuun Emaki** (Japanese: 犬夜叉 〜風雲絵巻〜) is a WonderSwan Color game. **Release:** Japan: 27 July 2002. It was developed and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`).
+**Inuyasha: Fuuun Emaki** (Japanese: 犬夜叉 〜風雲絵巻〜) is a WonderSwan Color game. **Release:** Japan: 27 July 2002. It was developed and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`).
 
 **What's documented here:** developer test program that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Developer test program
 
-**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/inuyasha-fuuun-emaki/debug.ips) (50 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/inuyasha-fuuun-emaki/debug.ips) (50 bytes) · Tested in Mesen 2.
 
 A complete developer test program left in the cartridge, dated 2002-06-24 on its screen. Its menu offers Graphic Test (a viewer for player, enemy and effect sprites and their animations), Sound Test, Normal Game Start (pick a field, enemy type, enemy, player character and team option, then fight that battle), Battle Game Start (a two-player link battle) and Exit, plus a DebugFlag value whose bits switch on slow, sound all off, 2p pad emu, invincible and max magic. The released game never starts it; the patch makes the console start it when START is held at power-on.
 
@@ -51,7 +51,7 @@ A complete developer test program left in the cartridge, dated 2002-06-24 on its
 
 **Detailed save map:** [Inuyasha: Fuuun Emaki save map](Inuyasha-Fuuun-Emaki-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/inuyasha-fuuun-emaki/inuyasha-fuuun-emaki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -63,6 +63,7 @@ A complete developer test program left in the cartridge, dated 2002-06-24 on its
 - Continue resumes on the chapter map; without a save the Story menu starts over.
 - One save only: each new save overwrites the previous one.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** The save block (SRAM 0x5000-0x545F) is protected by a 16-bit word sum plus 0x17EF stored at 0x503A: the writer (4000:834d) adds every saved word - flags masked to 0x30, progress words, per-character level/XP/equip/technique/bonus words, and per-map-point flags/X/Y/event/id - then adds 0x17EF; the loader (4000:84f8, check at 4000:869c) recomputes it, and on mismatch resets everything to new-game values, rewrites the save, and reports failure. Two saved words are excluded: the console-memory byte at 0x5038 and each map point's sprite handle (+8, always 0xFFFF). Verified by recomputing it over real saves made by playing.
 
@@ -85,7 +86,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -109,10 +110,10 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 187 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 187 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `011a` (previous frame, 2 bytes), `011c` (held, 2 bytes), `011e` (just pressed, 2 bytes), `0120` (just released, 2 bytes), `0122` (auto-repeat, 2 bytes); bit values (hex): 1=Y2, 2=Y3, 4=Y4, 8=Y1, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **Code run from RAM:** the game copies code into RAM and runs it there (RAM 0x10000-0x10005).
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`.
+- **Execution recorded outside ROM:** SRAM window 0x10000-0x10005 (cartridge memory, not internal RAM code).
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/582259-inuyasha-fuuun-emaki).
 
 <details><summary>Text found in the ROM (2 strings: debug messages 2)</summary>

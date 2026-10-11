@@ -3,15 +3,15 @@
 # Save format of Shougi Touryuumon, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode a Shougi Touryuumon (WonderSwan) cartridge-SRAM image.
 
-Usage:
-    python3 parse_save.py <save.sram> [more.sram ...]
-    python3 parse_save.py --fix <in.sram> <out.sram>
+Standard library only, Python 3.11+.
 
-Decodes every field from save.h into pretty-printed JSON, plus
-"checksum_ok" per protected block and a global "valid" flag.
-The game has NO checksum: integrity is a 4-byte magic plus per-slot valid
-flags plus a 0x9D tombstone, so checksum_ok is always true and --fix copies
-the image unchanged (there is nothing to recompute).
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
 
 Standard library only, Python 3.11+.
 """
@@ -142,14 +142,16 @@ def decode_image(path):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        with open(argv[2], "rb") as f:
-            data = f.read()
-        # No checksum to recompute; the image is already self-consistent.
-        with open(argv[3], "wb") as f:
-            f.write(data)
-        print("no checksum in this title; copied %d bytes unchanged (%s -> %s)"
-              % (len(data), argv[2], argv[3]))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         print(__doc__.strip().splitlines()[0])

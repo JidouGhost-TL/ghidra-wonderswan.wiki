@@ -4,7 +4,7 @@
 
 <a href="images/digimon-tamers-battle-spirit-ver-1-5/title-menus/f000916.png"><img src="images/digimon-tamers-battle-spirit-ver-1-5/title-menus/f000916.png" width="224" alt="Digimon Tamers: Battle Spirit Ver. 1.5 screenshot"></a>
 
-**Digimon Tamers: Battle Spirit Ver. 1.5** (Japanese: デジモンテイマーズ バトルスピリットVer.1.5) is a WonderSwan Color game. **Release:** Japan: 27 April 2002. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3f39ff494a3d8dd9d55a2e7cf86b47f1c8e8a156`).
+**Digimon Tamers: Battle Spirit Ver. 1.5** (Japanese: デジモンテイマーズ バトルスピリットVer.1.5) is a WonderSwan Color game. **Release:** Japan: 27 April 2002. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3f39ff494a3d8dd9d55a2e7cf86b47f1c8e8a156`).
 
 **What's documented here:** partial notes on its save data; developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,15 +18,21 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **Leftover "DEBUG FONT" / "TEST MESSAGE" labels**: The labels "TEST MESSAGE" and "DEBUG FONT" plus a small character list remain in the game, probably from a font test. No code that uses them has been found. (partly left in the code; no way in)
-- **Colour-only warning screen (not a debug screen)**: Not a debug feature: an unused-looking routine that prints "THIS CARTRIDGE / CAN ONLY BE USED WITH / WONDER SWAN COLOR" and stops. On a colour console it returns at once, so it can only matter on an original black-and-white WonderSwan. (works on the unmodified game)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Leftover "DEBUG FONT" / "TEST MESSAGE" labels**: The labels "TEST MESSAGE" and "DEBUG FONT" plus a small character list remain in the game, probably from a font test. No code that uses them has been found. (not reachable yet; lead only)
+
+### Ruled-out leads
+
+- **Colour-only warning screen (not a debug screen):** Not a debug feature: an unused-looking routine that prints "THIS CARTRIDGE / CAN ONLY BE USED WITH / WONDER SWAN COLOR" and stops. On a colour console it returns at once, so it can only matter on an original black-and-white WonderSwan.
 
 ## Save data
 
 **Detailed save map:** [Digimon Tamers: Battle Spirit Ver. 1.5 save map](Digimon-Tamers-Battle-Spirit-Ver-1-5-Save-map): every field, where it sits and what it means.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
@@ -47,7 +53,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -71,9 +77,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 48 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 48 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0114` (just pressed, 1 byte), `0115` (just pressed, 1 byte), `3114` (just pressed, 1 byte), `3115` (just pressed, 1 byte), `3852` (held, 1 byte), `3853` (held, 1 byte), `3854` (held, 1 byte), `3855` (held, 1 byte), `3858` (just pressed, 1 byte), `3859` (just pressed, 1 byte), `385a` (just released, 1 byte), `385b` (just released, 1 byte), `385c` (just pressed, 1 byte), `385d` (just pressed, 1 byte), `f852` (previous frame, 2 bytes), `f854` (held, 2 bytes), `f858` (just pressed, 2 bytes), `f85a` (just released, 2 bytes), `f85c` (just pressed, 1 byte), `f85d` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `3f39ff494a3d8dd9d55a2e7cf86b47f1c8e8a156`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `3f39ff494a3d8dd9d55a2e7cf86b47f1c8e8a156`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (50 strings: staff credits 47, debug messages 1, title and build text 1, version 1)</summary>

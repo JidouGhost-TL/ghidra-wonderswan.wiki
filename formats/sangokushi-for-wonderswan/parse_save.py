@@ -4,13 +4,14 @@
 """Decode Sangokushi for WonderSwan cart-SRAM save images to JSON.
 
 Usage:
-  python3 parse_save.py <save file> [more files]   # decode to pretty JSON
-  python3 parse_save.py --fix <in> <out>            # rewrite checksum(s)
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
 
-This game has NO checksum: a slot is valid iff its 8-byte header matches
-(magic "KOEI", maker 4, game 2, format 0x10). So --fix only verifies headers
-(there is nothing to recompute) and copies the image unchanged.
-Stdlib only, Python 3.11+.
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -163,15 +164,16 @@ def decode_image(data):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        data = open(argv[1 + 1], "rb").read()
-        res = decode_image(data)
-        # Nothing to recompute (header-only validity); copy through unchanged.
-        open(argv[3], "wb").write(data)
-        print(json.dumps({"copied": True, "slots_valid":
-                          [s["valid"] for s in res["slots"]],
-                          "note": "no checksum in format; headers already valid or slot empty"},
-                         indent=2))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     files = [a for a in argv[1:] if not a.startswith("-")]
     if not files or any(a in ("-h", "--help") for a in argv[1:]):

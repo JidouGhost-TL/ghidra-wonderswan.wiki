@@ -4,9 +4,9 @@
 
 <a href="images/ganso-jajamaru-kun/title-menus/f000710.png"><img src="images/ganso-jajamaru-kun/title-menus/f000710.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a>
 
-**Ganso Jajamaru-kun** (Japanese: 元祖じゃじゃ丸くん) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was probably developed by TOSE and published by Jaleco. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`).
+**Ganso Jajamaru-kun** (Japanese: 元祖じゃじゃ丸くん) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was probably developed by TOSE and published by Jaleco. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`).
 
-**What's documented here:** stage select that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** hidden stage select that you can open with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `a193458c`, SHA-256 `f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Stage select
+### Hidden stage select
 
-**Needs a patch:** [download scene11-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ganso-jajamaru-kun/scene11-boot.ips) (16 bytes) · Not reachable yet.
+**Needs a patch:** [download scene11-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ganso-jajamaru-kun/scene11-boot.ips) (16 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+STAGE (01-25) / PLAYER (lives 01-99) select.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. X1/X3 row, X2/X4 change value, START starts the chosen stage
+
+**What you should see:** STAGE (01-25) / PLAYER (lives 01-99) select.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -36,7 +42,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -51,7 +57,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 102 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 102 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0106` (held, 2 bytes), `0108` (just pressed, 2 bytes), `010a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 512 KB (4 Mbit), Bandai 2001 mapper; SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`.
+- **ROM:** 512 KiB (4 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/company/12903-jaleco-entertainment) [4](https://Gamefaqs.gamespot.com/wonderswan/576620-ganso-jajamaru-kun).

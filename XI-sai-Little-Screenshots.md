@@ -26,6 +26,6 @@ Part of [XI [sai] Little](XI-sai-Little); all games: [Home](Home). Emulator scre
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/xi-sai-little/debug/r5c-consumer-watch-36-snap3000.png"><img src="images/xi-sai-little/debug/r5c-consumer-watch-36-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/xi-sai-little/debug/screen-3a83705f52.png"><img src="images/xi-sai-little/debug/screen-3a83705f52.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

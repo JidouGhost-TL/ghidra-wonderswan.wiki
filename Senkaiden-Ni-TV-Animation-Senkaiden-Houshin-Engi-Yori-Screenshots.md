@@ -43,6 +43,6 @@ Part of [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-review-28-snap1620.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-review-28-snap1620.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/debug/screen-07df1b7c9f.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/debug/screen-07df1b7c9f.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

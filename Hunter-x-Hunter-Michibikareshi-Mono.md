@@ -4,7 +4,7 @@
 
 <a href="images/hunter-x-hunter-michibikareshi-mono/title-menus/f000448.png"><img src="images/hunter-x-hunter-michibikareshi-mono/title-menus/f000448.png" width="224" alt="Hunter × Hunter: Michibikareshi Mono screenshot"></a>
 
-**Hunter × Hunter: Michibikareshi Mono** (Japanese: HUNTER×HUNTER 〜導かれし者〜) is a WonderSwan Color game. **Release:** Japan: 23 August 2001. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`).
+**Hunter × Hunter: Michibikareshi Mono** (Japanese: HUNTER×HUNTER 〜導かれし者〜) is a WonderSwan Color game. **Release:** Japan: 23 August 2001. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`).
 
 **What's documented here:** developer options menu, developer options menu (hold-B version), control all battle slots (BATTL), nen mini-game: opponent frozen (MINI) and more that you can open with a patch from this page; 35 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer options menu
 
-**Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · Tested in Mesen 2.
 
 A debug version of the OPTION screen. Instead of COLOR BAR, MINI GAME LEVEL and PASSWORD it lists SOUND (BGM/SE sound test: X2/X4 change the number, X3 moves to SE, A plays), BATTL and MINI (ON/OFF cheat switches), KEY and EVENT (editors for the game's story switches: X2/X4 step the switch number by 1, X1/X3 by 10, and the switch's OFF/ON state is shown) and SCLEEN (A shows colour bars, A again plays an event scene). X1/X3 move between rows, A enters a row, B leaves it. Debug mode also shows the hidden hunter/spider/Jenny point counters as numbers. The game disables it with a skipped check that set it when B was held at power-on; this patch forces it on, another patch restores the hold-B check (see below).
 
@@ -47,7 +47,7 @@ A debug version of the OPTION screen. Instead of COLOR BAR, MINI GAME LEVEL and 
 
 ### Developer options menu (hold-B version)
 
-**Needs a patch:** [download debug-bootcombo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-bootcombo.ips) (15 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-bootcombo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-bootcombo.ips) (15 bytes) · Tested in Mesen 2.
 
 The same debug OPTION screen as above, but this patch restores the game's own switch instead of forcing debug mode on: the game turns debug mode on only when B is held at power-on, so with this patch applied the game plays normally unless you hold B.
 
@@ -151,7 +151,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Bonus password screen
 
-16 codes: 16 tested: typed in an emulator and accepted.
+16 codes: 16 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -175,15 +175,15 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 1 | `ネンケ゛－ム` | Opens Wing's Nen training mini-game (ここでは念のしゅぎょうを行えます). The password is shown on the ノーマル・END card. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m1.png" width="224" alt="result"></a> |
-| 2 | `シタイハフェイク` | Unlocks the hunter point setup (ハンターポイントのセット). The phrase comes from Hisoka's email 「死体はフェイク♣」 in the story, not from an ending card. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m10.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m10.png" width="224" alt="result"></a> |
-| 3 | `キ゛ャラリ－` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11.png" width="224" alt="result"></a> |
-| 4 | `ハ゛トル` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in an emulator and accepted |  |
-| 5 | `ミニ` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in an emulator and accepted |  |
+| 1 | `ネンケ゛－ム` | Opens Wing's Nen training mini-game (ここでは念のしゅぎょうを行えます). The password is shown on the ノーマル・END card. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m1.png" width="224" alt="result"></a> |
+| 2 | `シタイハフェイク` | Unlocks the hunter point setup (ハンターポイントのセット). The phrase comes from Hisoka's email 「死体はフェイク♣」 in the story, not from an ending card. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m10.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m10.png" width="224" alt="result"></a> |
+| 3 | `キ゛ャラリ－` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-bonus-m11.png" width="224" alt="result"></a> |
+| 4 | `ハ゛トル` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in Mesen 2 and accepted |  |
+| 5 | `ミニ` | Accepted, but the game says this password is for the WonderSwan Color game それぞれの決意 and returns to the input. | Tested: typed in Mesen 2 and accepted |  |
 
 ### Name input on Hisoka's phone
 
-19 codes: 19 tested: typed in an emulator and accepted.
+19 codes: 19 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -204,11 +204,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 1 | `コ゛ン` | Calls Gon: he answers (はい。ゴン=フリークスです), Hisoka stays silent and hangs up. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-1.png" width="224" alt="result"></a> |
-| 2 | `シス゛ク` | No call: Hisoka remembers that Shizuku has no phone (ケータイもってなかったような気が). | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-10.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-10.png" width="224" alt="result"></a> |
-| 3 | `マチ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in an emulator and accepted |  |
-| 4 | `ヨシヒロトカ゛シ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in an emulator and accepted |  |
-| 5 | `タケウチシ゛ュンコ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in an emulator and accepted |  |
+| 1 | `コ゛ン` | Calls Gon: he answers (はい。ゴン=フリークスです), Hisoka stays silent and hangs up. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-1.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-1.png" width="224" alt="result"></a> |
+| 2 | `シス゛ク` | No call: Hisoka remembers that Shizuku has no phone (ケータイもってなかったような気が). | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-10.png"><img src="images/hunter-x-hunter-michibikareshi-mono/passwords/mi-pw-phone-m13-10.png" width="224" alt="result"></a> |
+| 3 | `マチ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in Mesen 2 and accepted |  |
+| 4 | `ヨシヒロトカ゛シ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in Mesen 2 and accepted |  |
+| 5 | `タケウチシ゛ュンコ` | One of the 19 names accepted when the game asks you to type a name directly in the Hisoka phone scene; what each name does is not recorded. | Tested: typed in Mesen 2 and accepted |  |
 
 **All 35 codes: [Hunter × Hunter: Michibikareshi Mono passwords](Hunter-x-Hunter-Michibikareshi-Mono-Passwords)**
 
@@ -216,7 +216,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Detailed save map:** [Hunter × Hunter: Michibikareshi Mono save map](Hunter-x-Hunter-Michibikareshi-Mono-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-michibikareshi-mono/hunter-x-hunter-michibikareshi-mono.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -229,14 +229,14 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0x13d (318 bytes) <-> RAM 0x0512
-- cartridge EEPROM 0x13e-0x27b (318 bytes) <-> RAM 0x0512
-- cartridge EEPROM 0x27c-0x3b9 (318 bytes) <-> RAM 0x0512
-- cartridge EEPROM 0x3ba-0x4f7 (318 bytes) <-> RAM 0x0512
+- cartridge EEPROM 0x0-0x13d (318 bytes) <-> RAM 0x512
+- cartridge EEPROM 0x13e-0x27b (318 bytes) <-> RAM 0x512
+- cartridge EEPROM 0x27c-0x3b9 (318 bytes) <-> RAM 0x512
+- cartridge EEPROM 0x3ba-0x4f7 (318 bytes) <-> RAM 0x512
 
-**Checksum:** None. A file counts as present when its first byte equals the slot number + 1 and the word at slot offset +0x13C equals 0x55AA; anything else (including a failed write, which the game rewrites as marker 0 / magic 0) is treated as no file and the load list shows NO FILE for it; the check lives at 4000:8bde (read via 4000:1bc6/21ef into RAM 08D0, two comparisons, result in RAM 0825) with no summation or checksum anywhere. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. A file counts as present when its first byte equals the slot number + 1 and the word at slot offset +0x13C equals 0x55AA; anything else (including a failed write, which the game rewrites as marker 0 / magic 0) is treated as no file and the load list shows NO FILE for it; the check lives at 4000:8bde (read via 4000:1bc6/21ef into RAM 08D0, two comparisons, result in RAM 0825) with no summation or checksum anywhere.
 
 Save code (segment:offset): writes `4000:8c39`; reads `4000:8bde`.
 
@@ -250,7 +250,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: sound data (a set of twelve built-in instrument waveforms).
@@ -268,7 +268,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 537 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 537 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `042b` (held, 2 bytes), `042d` (held, 1 byte), `042e` (previous frame, 2 bytes), `0430` (previous frame, 1 byte), `0442` (held, 1 byte), `0443` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wsc/563021-hunter-x-hunter-michibi-kareshi-mono/boxes/2739) [4](https://lutris.net/games/hunter-x-hunter-michibikareshi-mono/) [5](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

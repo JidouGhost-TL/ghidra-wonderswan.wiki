@@ -4,9 +4,9 @@
 
 <a href="images/tare-panda-no-gunpey/title-menus/f000034.png"><img src="images/tare-panda-no-gunpey/title-menus/f000034.png" width="224" alt="Tare Panda no Gunpey screenshot"></a>
 
-**Tare Panda no Gunpey** (Japanese: たれぱんだのぐんぺい) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was probably developed by Koto Laboratory and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`).
+**Tare Panda no Gunpey** (Japanese: たれぱんだのぐんぺい) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was probably developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`).
 
-**What's documented here:** test mode, sound test that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** developer debug menu, face viewer, pattern viewer, sound test that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,36 +20,67 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `a5643aa3`, SHA-256 `3803794554c0b53357b6a14a05e46c4afb85d21fa4fa37d37cbef0871d3f19d3`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Test mode
+### Developer debug menu
 
-**Needs a patch:** [download scene22-matrix16.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene22-matrix16.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download scene2-selector.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene2-selector.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 cursor, X3 enters
+
+**What you should see:** TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
 
 **How to leave:** not recorded; switching the console off always works.
 
-### Test mode (1)
+### Face viewer
 
-**Needs a patch:** [download scene1-matrix32.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene1-matrix32.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download scene22-matrix16.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene22-matrix16.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+8x16 face (icon) viewer.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 row, Y1/Y3 column, X4/X1 flags, X3 draws, START to DEBUG MODE
+
+**What you should see:** 8x16 face (icon) viewer.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Pattern viewer
+
+**Needs a patch:** [download scene1-matrix32.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene1-matrix32.ips) (14 bytes) · Tested in Mesen 2.
+
+8x32 pattern viewer.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y2/Y4 row, Y1/Y3 column, X4/X1 flags, X3 draws, START to DEBUG MODE
+
+**What you should see:** 8x32 pattern viewer.
 
 **How to leave:** not recorded; switching the console off always works.
 
 ### Sound test
 
-**Needs a patch:** [download scene0-sound.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene0-sound.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download scene0-sound.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene0-sound.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+SOUND TEST (BGM NO 0-23, SE NO 0-81).
+
+**How to get there** (with the patch applied):
+
+1. Switch on. Y1/Y3 change number, Y2/Y4 cursor, X3 plays, START to DEBUG MODE
+
+**What you should see:** SOUND TEST (BGM NO 0-23, SE NO 0-81).
 
 **How to leave:** not recorded; switching the console off always works.
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Test mode** (left in the code; no way in without a patch)
-- **Debug menu** (left in the code; no way in without a patch)
+- **Test mode** (not reachable yet; lead only)
 
 ## Online features
 
@@ -57,7 +88,6 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
-| dial config: 15-digit dial keypad persisted EEPROM words 0xF-0x17; empty defaults to ## | no | easily |
 | score ranking | yes | easily |
 
 ## Controls
@@ -68,7 +98,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -89,9 +119,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 764 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 764 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0136` (held, 2 bytes), `0138` (just pressed, 2 bytes), `013a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (3 strings: library 3)</summary>

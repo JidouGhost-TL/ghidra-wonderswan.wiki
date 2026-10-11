@@ -4,7 +4,7 @@
 
 <a href="images/sangokushi-for-wonderswan/title-menus/f000178.png"><img src="images/sangokushi-for-wonderswan/title-menus/f000178.png" width="224" alt="Sangokushi for WonderSwan screenshot"></a>
 
-**Sangokushi for WonderSwan** (Japanese: 三國志 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Koei. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d064b94f31b15564c9a3dbd3a68690244ea043ac`).
+**Sangokushi for WonderSwan** (Japanese: 三國志 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Koei. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d064b94f31b15564c9a3dbd3a68690244ea043ac`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Sangokushi for WonderSwan save map](Sangokushi-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-for-wonderswan/sangokushi-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,10 +31,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To continue after switching on: pass the title screen, then the game lists the three slots, each used slot with its stored year and month (dashes mean empty).
 - Saves live on the cartridge's battery-backed memory; there are three independent slots and no automatic saving.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x2120-0x2127 (8 bytes) <-> RAM 0x111c8
+- SRAM 0x2120-0x2127 (8 bytes) <-> SRAM window 0x111c8
 
 **Checksum:** None. A slot is valid when its first 8 bytes match exactly (text "KOEI", publisher 4, game 2, format 0x10); the 3354 body bytes are never verified, so any body corruption still loads. The checker is at 9545:000e, the loader (check, then unconditional copy back) at 9545:016b, and a boot trace confirms only header and summary bytes are ever read before the file-select screen.
 
@@ -44,7 +45,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1,375 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 512 KB (4 Mbit), Bandai 2001 mapper; SHA-1 `d064b94f31b15564c9a3dbd3a68690244ea043ac`.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 1,375 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 512 KiB (4 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `d064b94f31b15564c9a3dbd3a68690244ea043ac`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).

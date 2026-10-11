@@ -4,9 +4,9 @@
 
 <a href="images/digital-monster-d-project/title-menus/f000100.png"><img src="images/digital-monster-d-project/title-menus/f000100.png" width="224" alt="Digital Monster: D-Project screenshot"></a>
 
-**Digital Monster: D-Project** (Japanese: デジタルモンスター ディープロジェクト) is a WonderSwan Color game. **Release:** Japan: 3 August 2002. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`).
+**Digital Monster: D-Project** (Japanese: デジタルモンスター ディープロジェクト) is a WonderSwan Color game. **Release:** Japan: 3 August 2002. It was developed by Sting and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,20 +18,36 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `0e40829c`, SHA-256 `b8a4a641a896e205467b6c209aa5af604472e1779d1aed9888e3ecad84dbce33`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-- **Test mode** (left in the code; no way in without a patch)
-- **Debug menu** (left in the code; no way in without a patch)
-- **Stage select** (left in the code; no way in without a patch)
-- **Debug menu** (left in the code; no way in without a patch)
-- **Test mode** (left in the code; no way in without a patch)
-- **Sound test** (left in the code; no way in without a patch)
+### Developer debug menu
+
+**Needs a patch:** [download boot-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-d-project/boot-debug-menu.ips) (15 bytes) · Tested in Mesen 2.
+
+7-item developer menu (map, digitama maker, message check, battle, link, digimon, SRAM wipe; ROM 0821-A / SRAM 0628) with flag editor and sound test on page 2.
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the debug menu appears. X1/X3 cursor, A select, X2+X4 change page, A+B+Y1 reset
+
+**What you should see:** 7-item developer menu (map, digitama maker, message check, battle, link, digimon, SRAM wipe; ROM 0821-A / SRAM 0628) with flag editor and sound test on page 2.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Test mode** (2 leads) (not reachable yet; lead only)
+- **Debug menu** (not reachable yet; lead only)
+- **Stage select** (not reachable yet; lead only)
+- **Sound test** (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Digital Monster: D-Project save map](Digital-Monster-D-Project-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-d-project/digital-monster-d-project.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -43,8 +59,9 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - With no save (or a damaged one) there is no menu and the game plays its opening story instead.
 - There is one save file. The cartridge keeps a second copy, used automatically if the first one is damaged.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x3b20-0x3f7b (1,116 bytes) <-> RAM 0x1fa4
 - SRAM 0x7000-0x745b (1,116 bytes) <-> RAM 0x1fa4
@@ -62,18 +79,18 @@ Seen on screen in our own play of the game.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X3, A, B, START individually; X2, X4, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, A, B, START individually; X2, X4, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 94 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 94 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `072e` (held, 2 bytes), `0730` (just pressed, 2 bytes), `0732` (auto-repeat, 1 byte), `0734` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (42 strings: staff credits 41, title and build text 1)</summary>

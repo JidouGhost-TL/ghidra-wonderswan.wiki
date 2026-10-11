@@ -4,7 +4,7 @@
 
 <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a>
 
-**Wizardry Scenario 1: Proving Grounds of the Mad Overlord** (Japanese: ウィザードリィ シナリオ1 狂王の試練場) is a WonderSwan Color game. **Release:** Japan: 1 March 2001. It was developed by Sting and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`).
+**Wizardry Scenario 1: Proving Grounds of the Mad Overlord** (Japanese: ウィザードリィ シナリオ1 狂王の試練場) is a WonderSwan Color game. **Release:** Japan: 1 March 2001. It was developed by Sting and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,15 +18,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **Online connection error messages**: Player-facing error messages, in both Japanese and English, for the WonderGate mobile-phone adapter: "エラーコード" / "Error number", "データエラー" / "Data error", "そのたのアダプタエラー", "communication error", "The telephone is hung up", "No responce" and others (spelling as in the cartridge). They appear when an online connection fails; they are not a developer feature. (works on the unmodified game)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Online connection error messages**: Player-facing error messages, in both Japanese and English, for the WonderGate mobile-phone adapter: "エラーコード" / "Error number", "データエラー" / "Data error", "そのたのアダプタエラー", "communication error", "The telephone is hung up", "No responce" and others (spelling as in the cartridge). They appear when an online connection fails; they are not a developer feature. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Wizardry Scenario 1: Proving Grounds of the Mad Overlord save map](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/wizardry-scenario-1-proving-grounds-of-the-mad-overlord.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -38,6 +40,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To continue, switch on and choose START on the title menu; your characters are waiting in the castle.
 - The game also keeps a backup copy, made each time you choose START, and uses it if the main copy is damaged.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** The save is protected by a 32-bit plain sum: the unsigned sum of all 0x1190 bytes from 0x2FC2 to 0x4151 is stored little-endian at 0x4152 (computed in BX:AX by 2000:4D18, stored by 2000:4D3F after every roster or setting change; the backup copy carries its own sum at 0x54B2). At power-on 2000:4A60 checks two signatures (WANDER SWAN WIZ1 at 0x2FB2, 2000BANDAI/STING at 0x7FF0) plus this sum: if all pass, play continues; if the signatures pass but the sum fails, the backup is verified and copied back (2000:4D80); if a signature is bad, the whole 32 KiB is wiped and a fresh roster is generated.
 
@@ -60,8 +63,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | net shopping | yes | with moderate work |
 | ranking submit | yes | easily |
 | stock download | yes | with moderate work |
-| telephone config: Dial-config menu screen; no network endpoint found. | no | easily |
-| wg session: wgb01 nph-srvccount/gettime/srvcinfo/session URLs in ROM (F build) | no | with moderate work |
+| wg session: wgb01 nph-srvccount/gettime/srvcinfo/session URLs in ROM (F build) | partly | with moderate work |
 
 ## Controls
 
@@ -71,7 +73,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -87,9 +89,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 27 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 27 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0144` (held, 2 bytes), `0146` (just pressed, 2 bytes), `0148` (auto-repeat, 2 bytes), `014a` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (17 strings: staff credits 2, debug messages 6, title and build text 1, library 8)</summary>

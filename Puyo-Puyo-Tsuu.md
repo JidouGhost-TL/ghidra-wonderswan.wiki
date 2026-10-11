@@ -4,9 +4,9 @@
 
 <a href="images/puyo-puyo-tsuu/title-menus/f000292.png"><img src="images/puyo-puyo-tsuu/title-menus/f000292.png" width="224" alt="Puyo Puyo Tsuu screenshot"></a>
 
-**Puyo Puyo Tsuu** (Japanese: ぷよぷよ通) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Compile and published by Bandai. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`).
+**Puyo Puyo Tsuu** (Japanese: ぷよぷよ通) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Compile and published by Bandai. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`).
 
-**What's documented here:** input test, hidden option menu, sound test that you can open with a patch from this page; test mode that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** input test, hidden option menu, sound test that you can open with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,23 +18,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `5a41a7ba`, SHA-256 `fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `5a41a7ba`, SHA-256 `fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
 <table>
 <tr><td><a href="#input-test"><img src="images/puyo-puyo-tsuu/debug/puyo-input-right.png" width="224" alt="Input test"><br><sub>Input test</sub></a></td><td><a href="#hidden-option-menu"><img src="images/puyo-puyo-tsuu/debug/screen-378fa95506.png" width="224" alt="Hidden option menu"><br><sub>Hidden option menu</sub></a></td><td><a href="#sound-test"><img src="images/puyo-puyo-tsuu/debug/puyo-sound-test.png" width="224" alt="Sound test"><br><sub>Sound test</sub></a></td></tr>
 </table>
 
-### Test mode
-
-**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
-
-**How to get there:** route not recorded yet.
-
-**How to leave:** not recorded; switching the console off always works.
-
 ### Input test
 
-**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in an emulator.
+**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in Mesen 2.
 
 An INPUT TEST screen inside the hidden option menu. It lists UP, DOWN, LEFT, RIGHT, START, TRG-A and TRG-B and shows ON next to each button while it is held, plus a COMU STATUS line for the link cable.
 
@@ -55,7 +47,7 @@ An INPUT TEST screen inside the hidden option menu. It lists UP, DOWN, LEFT, RIG
 
 ### Hidden option menu
 
-**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in an emulator.
+**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in Mesen 2.
 
 A hidden OPTION MODE menu with EXIT, VS.COM (computer strength), NUMBER OF SETS, KEY ASSIGNMENT, I/O TEST (input test, sound test and more) and GAME SETTING (rule settings such as MARGIN, RULE HENKA, SOUSAI, TOKOTON ITEM/HARD and CUSTOM). The code is complete in the game; the patch points the game's start-up at it. X1 / X3 choose a row, X2 / X4 change a setting, A opens a sub-menu.
 
@@ -77,7 +69,7 @@ A hidden OPTION MODE menu with EXIT, VS.COM (computer strength), NUMBER OF SETS,
 
 ### Sound test
 
-**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in an emulator.
+**Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in Mesen 2.
 
 The SOUND TEST row of the hidden I/O TEST menu plays music and sounds by number.
 
@@ -97,12 +89,18 @@ The SOUND TEST row of the hidden I/O TEST menu plays music and sounds by number.
 <tr><td valign="top"><a href="images/puyo-puyo-tsuu/debug/puyo-sound-test.png"><img src="images/puyo-puyo-tsuu/debug/puyo-sound-test.png" width="224" alt="I/O TEST: INPUT TEST and SOUND TEST."></a><br><sub>I/O TEST: INPUT TEST and SOUND TEST.</sub></td></tr>
 </table>
 
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Test mode** (not reachable yet; lead only)
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.
 Modes: 2P (ふたりで).
 Menu text: ひとりで あそぼうよ / (2P icon) / とことん.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
@@ -119,12 +117,12 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: sound driver data (volume lookup table plus eight vibrato patterns).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 428 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 428 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `01e9` (held, 2 bytes), `01eb` (previous frame, 2 bytes), `01ed` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576614-puyo-puyo-tsuu).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

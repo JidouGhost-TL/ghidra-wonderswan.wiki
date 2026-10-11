@@ -4,9 +4,9 @@
 
 <a href="images/sotsugyou-for-wonderswan/title-menus/f000694.png"><img src="images/sotsugyou-for-wonderswan/title-menus/f000694.png" width="224" alt="Sotsugyou for WonderSwan screenshot"></a>
 
-**Sotsugyou for WonderSwan** (Japanese: 卒業 〜Graduation〜 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 16 December 1999. It was probably developed by Imageworks and published by Bandai Visual. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e461762566d529d1b103f119da50353902d180d7`).
+**Sotsugyou for WonderSwan** (Japanese: 卒業 〜Graduation〜 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 16 December 1999. It was probably developed by Imageworks and published by Bandai Visual. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e461762566d529d1b103f119da50353902d180d7`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Ruled-out leads
 
-- **Empty ending slot (not a debug feature)**: The game's file list has a placeholder named "DUMMY.DAT" where the 15th ending file would be, between the files for endings 14 and 16. It looks like an ending removed or never finished in this revision; it has no content and nothing to open. (removed; only traces are left)
+- **Empty ending slot (not a debug feature):** The game's file list has a placeholder named "DUMMY.DAT" where the 15th ending file would be, between the files for endings 14 and 16. It looks like an ending removed or never finished in this revision; it has no content and nothing to open.
 
 ## Save data
 
 **Detailed save map:** [Sotsugyou for WonderSwan save map](Sotsugyou-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sotsugyou-for-wonderswan/sotsugyou-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -37,6 +37,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To continue, choose the load option on the title menu and pick a filled slot.
 - The game does not save automatically; a game left unsaved is lost when the power is turned off.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each slot starts with a 16-bit check word equal to 1 plus the byte sum of the 0x56D bytes from slot+0x002 to slot+0x56E (computed by f000:188b, stored by the save writer f000:1832). A slot whose stored word differs from the recomputed sum is treated as empty and shown as unused on the slot list (f000:4ae7); the loader itself (f000:185e) does no checking. The gallery flags and new-game counter outside the slots are unprotected, and power-on only checks the "Graduation" signature, wiping all SRAM if it is missing (f000:1a56).
 
@@ -50,7 +51,7 @@ The game reads X1, X2, X3, X4, Y1, Y2, Y3, Y4.
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -63,9 +64,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 367 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 367 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `2b71` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `e461762566d529d1b103f119da50353902d180d7`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `e461762566d529d1b103f119da50353902d180d7`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/pc98/336323-sotsugyou-graduation/boxes) [3](https://gamefaqs.gamespot.com/wonderswan/576572-sotsugyou-graduation-for-wonderswan/data).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

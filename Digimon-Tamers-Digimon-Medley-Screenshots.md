@@ -28,6 +28,6 @@ Part of [Digimon Tamers: Digimon Medley](Digimon-Tamers-Digimon-Medley); all gam
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/digimon-tamers-digimon-medley/debug/debug5m-scene-menu.png"><img src="images/digimon-tamers-digimon-medley/debug/debug5m-scene-menu.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-tamers-digimon-medley/debug/debug5m-flag-scene.png"><img src="images/digimon-tamers-digimon-medley/debug/debug5m-flag-scene.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-tamers-digimon-medley/debug/screen-a0937a6eb5.png"><img src="images/digimon-tamers-digimon-medley/debug/screen-a0937a6eb5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-tamers-digimon-medley/debug/screen-15aa69c9b1.png"><img src="images/digimon-tamers-digimon-medley/debug/screen-15aa69c9b1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

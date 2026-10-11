@@ -24,7 +24,11 @@ from the first analysis run.
 1. **File → Import File** and pick the cartridge image.
 2. Ghidra selects the **WonderSwan Cartridge** format and the language **V30MZ:LE:16:default**.
 3. Optional: under **Options...** you can turn off *Map all ROM banks as data overlays* (see below).
-4. Click **OK**, open the program, and say **Yes** to auto-analysis.
+4. Click **OK**, open the program, and say **Yes** to show the auto-analysis options.
+5. Before starting analysis, expand **WonderSwan Execution Evidence** and set
+   **Evidence report file (JSON lines; empty = none)** to a report-file path, such as
+   `evidence.jsonl` in a directory you can write to. Keep that path for the later clean-up steps.
+6. Start analysis. The first analyzer writes the report and the repair analyzer appends to it.
 
 The loader recognises a cartridge by its footer (it must start with the far-jump byte `EA` and the
 file must be at least 64 KiB). The V30MZ language is the preferred choice when the footer checksum
@@ -37,10 +41,26 @@ WonderSwan-specific set-up and the analyzers do not run on it. Use V30MZ.
 
 Choose a cartridge image and an existing project directory. Replace angle-bracket placeholders before running the command. In this example, `GHIDRA_INSTALL_DIR` is the Ghidra installation selected during [Installation](Installation).
 
+First save the following pre-script as `SetReport.java` in the folder you pass with `-scriptPath`.
+It sets the report option **before analysis**, so the post-analysis scripts have the evidence they need.
+
+```java
+import ghidra.app.script.GhidraScript;
+public class SetReport extends GhidraScript {
+  @Override public void run() throws Exception {
+    setAnalysisOption(currentProgram,
+      "WonderSwan Execution Evidence.Evidence report file (JSON lines; empty = none)",
+      getScriptArgs()[0]);
+  }
+}
+```
+
 ```bash
 read -r -p "Cartridge image to import: " ROM_IMAGE
+REPORT_FILE="$PWD/evidence.jsonl"
 "$GHIDRA_INSTALL_DIR/support/analyzeHeadless" <project-dir> <project-name> \
-    -import "$ROM_IMAGE"
+    -import "$ROM_IMAGE" -scriptPath <scripts-dir> \
+    -preScript SetReport.java "$REPORT_FILE"
 ```
 
 The loader and language are picked automatically. To be explicit, add
@@ -75,7 +95,7 @@ add labels there and create references to it.
 These `ROM_xx` blocks are **data views**: they are not executable, so Ghidra's code-finding
 analyzers leave them alone and do not invent code in graphics or text.
 
-Independently of that option, the loader also adds a view of every ROM bank as it appears in each
+Independently of that loader option, the execution-evidence analyzer (rules B2/B2R) adds a view of every ROM bank as it appears in each
 switchable window: `ROM0_BANK_xxxx` at `2000:0000` and `ROM1_BANK_xxxx` at `3000:0000`, where `xxxx`
 is the bank number. These start out as data views too. The
 [execution-evidence analyzer](Analyzers#rom-bank-views) makes a view **executable** and disassembles it
@@ -166,11 +186,14 @@ because changes they make inside the analysis process are not kept. See
 ```sh
 "$GHIDRA_INSTALL_DIR/support/analyzeHeadless" <project-dir> <project-name> \
     -process "$PROGRAM_NAME" -noanalysis \
-    -postScript WSMergeRoutines.java evidence.jsonl \
-    -postScript WSJumpTableFinish.java evidence.jsonl
+    -postScript WSMergeRoutines.java "$REPORT_FILE" \
+    -postScript WSJumpTableFinish.java "$REPORT_FILE"
 ```
 
-Set `PROGRAM_NAME` to the name shown in your Ghidra project. `evidence.jsonl` is the file you set as the analyzer's *Evidence report file*. Write that report during analysis: the switch-finishing script needs it. Without it, the merge script lacks the interrupt-handler safeguard and the switch-finishing script has no evidence to use.
+Set `PROGRAM_NAME` to the name shown in your Ghidra project. Keep `REPORT_FILE` set to the same report
+path used during import (set it again if you opened a new shell). For a GUI import, set it to the
+path you chose in the analysis dialog. The switch-finishing script needs this report; without it,
+the merge script lacks the interrupt-handler safeguard and the switch-finishing script has no evidence to use.
 
 ## Next steps
 

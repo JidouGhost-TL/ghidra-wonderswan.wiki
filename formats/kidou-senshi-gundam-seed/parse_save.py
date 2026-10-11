@@ -3,13 +3,15 @@
 # Save format of Kidou Senshi Gundam SEED, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode a Kidou Senshi Gundam SEED SRAM image.
 
-Usage: python3 parse_save.py <save file> [more files] [--fix <in> <out>]
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
 
-Decodes the 32 KiB cartridge SRAM image into JSON: header, story record and
-suspend snapshot per save.h, plus "checksum_ok" (this game has no checksum, so
-it mirrors the signature/version check) and "valid" per file. --fix copies an
-edited image to a new file (nothing to recompute: there is no checksum).
-Standard library only.
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -92,13 +94,16 @@ def decode(path):
 
 
 def main(argv):
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
             print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
             return 2
-        data = open(argv[2], "rb").read()
-        open(argv[3], "wb").write(data)
-        print(f"copied {len(data)} bytes (no checksums in this format; nothing to fix)")
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         print(__doc__.strip().splitlines()[0], file=sys.stderr)

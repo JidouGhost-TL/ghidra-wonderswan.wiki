@@ -4,15 +4,21 @@
 
 """Decode the internal-EEPROM save of Trump Collection 2 (WonderSwan).
 
-Usage:
-  python3 parse_save.py <save file> [more files]
-  python3 parse_save.py --fix <in> <out>   # no-op: this format has no checksum
-
 The console's 128-byte internal EEPROM holds a shared 7-slot library:
 bytes 0x00-0x06 are one age byte per slot (0 = most recently written),
 bytes 0x0c-0x5f are 7 slots of 12 bytes (2-byte owner key + 10 data bytes).
 This game looks for the slot whose key is 0x0017 and accepts it when the
 first data byte (game marker) is 2. There is no checksum.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -99,11 +105,16 @@ def parse(buf, name=""):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        src, dst = argv[2], argv[3]
-        buf = open(src, "rb").read()
-        open(dst, "wb").write(buf)  # nothing to fix: format stores no check value
-        print("no checksums in this format; copied %d bytes unchanged" % len(buf))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     files = [a for a in argv[1:] if not a.startswith("-")]
     if not files or any(a in ("-h", "--help") for a in argv[1:]):

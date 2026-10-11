@@ -4,7 +4,7 @@
 
 <a href="images/engacho-for-wonderswan/title-menus/f000574.png"><img src="images/engacho-for-wonderswan/title-menus/f000574.png" width="224" alt="Engacho! for WonderSwan screenshot"></a>
 
-**Engacho! for WonderSwan** (Japanese: Engacho! for ワンダースワン) is a WonderSwan game. **Release:** Japan: 28 October 1999. It was developed and published by Nihon Application. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`).
+**Engacho! for WonderSwan** (Japanese: Engacho! for ワンダースワン) is a WonderSwan game. **Release:** Japan: 28 October 1999. It was developed and published by Nihon Application. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`).
 
 **What's documented here:** sound test (Game Option) that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Sound test (Game Option)
 
-**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 The game's own Game Option screen has a BGM test row ("BGMテスト") that plays any music track; tracks are shown by name (タイトル, ...). It is an ordinary option screen on the unmodified game, not a hidden developer menu.
 
@@ -51,7 +51,7 @@ The game's own Game Option screen has a BGM test row ("BGMテスト") that plays
 
 **Detailed save map:** [Engacho! for WonderSwan save map](Engacho-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/engacho-for-wonderswan/engacho-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -63,10 +63,11 @@ The game's own Game Option screen has a BGM test row ("BGMテスト") that plays
 - "SAVEデータをクリア" on the Game Option screen resets everything to the defaults, which are stored when you leave the screen.
 - The save is loaded automatically at power-on. If it is damaged, the game quietly starts with the default settings and no progress.
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x6-0x7d (120 bytes) <-> RAM 0x0b80
+- cartridge EEPROM 0x6-0x7d (120 bytes) <-> RAM 0xb80
 
 **Checksum:** The 128-byte save ends with a 16-bit checksum at 0x7E (little-endian): the low byte is the sum (mod 256) of the low bytes of the 60 payload words (bytes 0x06-0x7D), and the high byte is the XOR of their high bytes; the writer is f000:0a68 (accumulate at 0aa1-0aa3) and the boot loader f000:0ac8 recomputes it (0af7-0af9) and compares it against stored word 63. On a mismatch, or if the NAC0YK magic at 0x00 is wrong, the loader returns failure and the game silently keeps the default settings and zero progress. Verified by recomputing it over real saves made by playing.
 
@@ -87,7 +88,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -103,9 +104,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 220 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 220 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0244` (held, 2 bytes), `0248` (held, 2 bytes), `024a` (latched, 2 bytes), `024c` (auto-repeat, 2 bytes), `025e` (auto-repeat, 1 byte), `025f` (auto-repeat, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
 
 <details><summary>Text found in the ROM (15 strings: staff credits 15)</summary>

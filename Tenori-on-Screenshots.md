@@ -18,6 +18,6 @@ Part of [Tenori-on](Tenori-on); all games: [Home](Home). Emulator screenshots of
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/tenori-on/debug/r5c-consumer-watch-29-snap3000.png"><img src="images/tenori-on/debug/r5c-consumer-watch-29-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/tenori-on/debug/screen-f92e9b26b1.png"><img src="images/tenori-on/debug/screen-f92e9b26b1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

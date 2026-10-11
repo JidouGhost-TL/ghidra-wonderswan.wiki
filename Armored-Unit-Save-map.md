@@ -2,9 +2,9 @@
 
 Part of [Armored Unit](Armored-Unit#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/armored-unit/armored-unit.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (72 fields, 70 confirmed)
@@ -88,21 +88,23 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (13)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x11e00-11e03 | 4 | save_signature | code 9000:17b6 compare with ROM e42f:0000; valid in 218/219 saves | 9000:1783 |
-| 0x11e04 | 1 | opt_bgm_on | code 8000:008f gate; option row 0; play toggle flips only this byte | 8000:a696 (8000:ab09 on, 8000:abff off) |
-| 0x11e05 | 1 | opt_se_on | code 8000:009f gate; option row 1; play toggle flips only this byte | 8000:a696 (8000:aa98 on, 8000:ab92 off) |
-| 0x11e06 | 1 | ending_seen | code 9000:1657 sets 1; 8000:a5cc menu limit | 9000:1657 |
-| 0x11e07 | 1 | game_mode | code 8000:a101; play writes 3 on entering options | 8000:9fb9 (site 8000:a101), 8000:b134 (sites 8000:b2fc,b3e5) |
-| 0x11e08 | 1 | last_battle_won | code 8000:5223 set, 8000:d846/5010/a104 clear | 8000:4a18 (sites 8000:5223,8000:5010), 8000:d82a (site 8000:d846), 8000:9fb9 (site 8000:a104), 9000:01bd, 9000:1636, 8000:b305, 8000:b3ed |
-| 0x11e09 | 1 | cur_stage_or_result | code 8000:d843, 8000:500b; play GAME OVER 00->13 | 8000:d82a (site 8000:d843), 8000:4a18 (site 8000:500b), 9000:01b8, 9000:1631 |
-| 0x11e0a | 1 | active_file | code 8000:ca2d; play 00->01 on file creation | 8000:c874 (sites 8000:ca04,8000:ca2d,8000:cc26,8000:cdfb,8000:ce3d) |
-| 0x11e0b-11e34 | 42 | unit_unlock_flags | code 8000:bed3 base, 8000:518c/9000:162c set | 8000:4a18 (site 8000:518c), 9000:162c, 9000:1783 |
-| 0x11e35-11e3b | 7 | save_reserved | zero in template and all 219 saves; no code reference | 9000:1783 (template copy) |
-| 0x11e3c-11e58 | 29 | opponent_record | code 8000:d82a rebuild; play fill on stage start | 8000:d82a, 8000:cf48 (duel link), 9000:1783 |
-| 0x11e59-11f40 | 232 | file_records | code 8000:c874 creation; play type-0 and type-1 files | 8000:c874 (create/erase), 8000:4a18 (stage clear), 8000:b5ec (round flip) |
-| 0x11f41-11f5d | 29 | duel_guest_record | code 8000:c874 duel path via 8000:b6d1 (= 9) | 8000:c874, 9000:1783 |
+| SRAM window 0x11e00-11e03 | 4 | save_signature | code 9000:17b6 compare with ROM e42f:0000; valid in 218/219 saves | 9000:1783 |
+| SRAM window 0x11e04 | 1 | opt_bgm_on | code 8000:008f gate; option row 0; play toggle flips only this byte | 8000:a696 (8000:ab09 on, 8000:abff off) |
+| SRAM window 0x11e05 | 1 | opt_se_on | code 8000:009f gate; option row 1; play toggle flips only this byte | 8000:a696 (8000:aa98 on, 8000:ab92 off) |
+| SRAM window 0x11e06 | 1 | ending_seen | code 9000:1657 sets 1; 8000:a5cc menu limit | 9000:1657 |
+| SRAM window 0x11e07 | 1 | game_mode | code 8000:a101; play writes 3 on entering options | 8000:9fb9 (site 8000:a101), 8000:b134 (sites 8000:b2fc,b3e5) |
+| SRAM window 0x11e08 | 1 | last_battle_won | code 8000:5223 set, 8000:d846/5010/a104 clear | 8000:4a18 (sites 8000:5223,8000:5010), 8000:d82a (site 8000:d846), 8000:9fb9 (site 8000:a104), 9000:01bd, 9000:1636, 8000:b305, 8000:b3ed |
+| SRAM window 0x11e09 | 1 | cur_stage_or_result | code 8000:d843, 8000:500b; play GAME OVER 00->13 | 8000:d82a (site 8000:d843), 8000:4a18 (site 8000:500b), 9000:01b8, 9000:1631 |
+| SRAM window 0x11e0a | 1 | active_file | code 8000:ca2d; play 00->01 on file creation | 8000:c874 (sites 8000:ca04,8000:ca2d,8000:cc26,8000:cdfb,8000:ce3d) |
+| SRAM window 0x11e0b-11e34 | 42 | unit_unlock_flags | code 8000:bed3 base, 8000:518c/9000:162c set | 8000:4a18 (site 8000:518c), 9000:162c, 9000:1783 |
+| SRAM window 0x11e35-11e3b | 7 | save_reserved | zero in template and all 219 saves; no code reference | 9000:1783 (template copy) |
+| SRAM window 0x11e3c-11e58 | 29 | opponent_record | code 8000:d82a rebuild; play fill on stage start | 8000:d82a, 8000:cf48 (duel link), 9000:1783 |
+| SRAM window 0x11e59-11f40 | 232 | file_records | code 8000:c874 creation; play type-0 and type-1 files | 8000:c874 (create/erase), 8000:4a18 (stage clear), 8000:b5ec (round flip) |
+| SRAM window 0x11f41-11f5d | 29 | duel_guest_record | code 8000:c874 duel path via 8000:b6d1 (= 9) | 8000:c874, 9000:1783 |
 
 ## Game code that changes saved values (27)
 

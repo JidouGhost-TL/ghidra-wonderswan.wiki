@@ -32,12 +32,12 @@ Part of [Sorobang](Sorobang); all games: [Home](Home). Emulator screenshots of t
 ## Link play (two consoles) (2)
 
 <table>
-<tr><td><a href="images/sorobang/link-play/consoleA.png"><img src="images/sorobang/link-play/consoleA.png" width="288" alt="Sorobang"></a></td><td><a href="images/sorobang/link-play/consoleB.png"><img src="images/sorobang/link-play/consoleB.png" width="288" alt="Sorobang"></a></td></tr>
+<tr><td valign="top"><a href="images/sorobang/link-play/consoleA.png"><img src="images/sorobang/link-play/consoleA.png" width="288" alt="Console A: versus match in progress"></a><br><sub>Console A: versus match in progress</sub></td><td valign="top"><a href="images/sorobang/link-play/consoleB.png"><img src="images/sorobang/link-play/consoleB.png" width="288" alt="Console B: the same match"></a><br><sub>Console B: the same match</sub></td></tr>
 </table>
 
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/sorobang/debug/debug5m-R1-title-mono.png"><img src="images/sorobang/debug/debug5m-R1-title-mono.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/sorobang/debug/screen-0e95edfd84.png"><img src="images/sorobang/debug/screen-0e95edfd84.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

@@ -3,16 +3,22 @@
 # Save format of Digital Monster Card Game, Ver. WonderSwan Color, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Parse Digital Monster Card Game (WonderSwan Color) cart EEPROM saves.
 
-Usage:
-  python3 parse_save.py <save.eeprom> [more files]   pretty-printed JSON per file
-  python3 parse_save.py --fix <in.eeprom> <out.eeprom>  rewrite integrity markers
-
 The game keeps one 2KB file in the cartridge 93C86 EEPROM (16-bit words,
 little-endian). There is no checksum: validity = magic word 0x1452 at word 0
 and end marker 0x0710 at word 0x1a0 (byte 0x340). Internal (console) EEPROM
 is never touched by the game.
 
 Std library only, Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -138,24 +144,19 @@ def parse(path):
     return res
 
 
-def fix(in_path, out_path):
-    with open(in_path, "rb") as f:
-        d = bytearray(f.read())
-    if len(d) != SIZE:
-        # pad/truncate so the output is always a well-formed image
-        d = bytearray(d[:SIZE].ljust(SIZE, b"\0"))
-    struct.pack_into("<H", d, 0x000, MAGIC)
-    struct.pack_into("<H", d, 0x340, ENDMARK)
-    with open(out_path, "wb") as f:
-        f.write(bytes(d))
-    return out_path
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        out = fix(argv[2], argv[3])
-        print(json.dumps({"fixed": out, "magic": "0x%04x" % MAGIC,
-                          "end_marker": "0x%04x" % ENDMARK}, indent=2))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     args = [a for a in argv[1:] if not a.startswith("-")]
     if not args or any(a in ("-h", "--help") for a in argv[1:]):

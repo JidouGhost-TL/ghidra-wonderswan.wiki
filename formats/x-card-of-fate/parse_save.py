@@ -8,9 +8,14 @@ Save image is a byte copy of RAM 2000-27ff. No checksum: validity = signature
 "C of F X" at 0x7f6 plus word 0x55AA at 0x7fe (checked by 5000:8c84/5000:1e9c).
 
 Usage:
-  python3 parse_save.py <save.eeprom> [more files...]   -> pretty JSON per file
-  python3 parse_save.py --fix <in> <out>                 -> copy bytes (no
-      checksum exists, so --fix only re-stamps signature/valid marker)
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -100,19 +105,16 @@ def parse(data):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        data = bytearray(open(argv[2], "rb").read())
-        if len(data) < 2048:
-            data += bytes(2048 - len(data))
-        # No checksum exists; re-stamp the two validity markers.
-        data[0x7F6:0x7FE] = SIG
-        struct.pack_into("<H", data, 0x7FE, VALID_MARKER)
-        open(argv[3], "wb").write(bytes(data))
-        print(json.dumps({"wrote": argv[3], "valid": True,
-                          "checksum_ok": "N/A",
-                          "note": "no checksum in this game; "
-                                  "signature + valid marker re-stamped"},
-                         indent=2))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     files = [a for a in argv[1:] if not a.startswith("-")]
     if not files:

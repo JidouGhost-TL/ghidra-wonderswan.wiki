@@ -4,7 +4,7 @@
 
 <a href="images/last-stand/title-menus/f000948.png"><img src="images/last-stand/title-menus/f000948.png" width="224" alt="Last Stand screenshot"></a>
 
-**Last Stand** (Japanese: LAST STAND ラストスタンド) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Soft Machine and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`).
+**Last Stand** (Japanese: LAST STAND ラストスタンド) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Soft Machine and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`).
 
 **What's documented here:** developer settings menu (デバッグ設定), sound test (サウンドテスト) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer settings menu (デバッグ設定)
 
-**Needs a patch:** [download debug-script.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-stand/debug-script.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-script.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-stand/debug-script.ips) (14 bytes) · Tested in Mesen 2.
 
 A developer settings menu titled デバッグ設定 with the rows 設定おわり (done), シナリオ開始章 (starting chapter: chapters ① to ⑦, ラストバトルから or エンディング), てきのつよさ (enemy strength: ふつう or よわい), おんがく (music: ならす or ならさない) and サウンドテスト. The menu is still in the game but never shown; the patch (1 byte) makes the game start it instead of the title at every power-on.
 
@@ -47,7 +47,7 @@ A developer settings menu titled デバッグ設定 with the rows 設定おわ�
 
 ### Sound test (サウンドテスト)
 
-**Needs a patch:** [download debug-script.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-stand/debug-script.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-script.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-stand/debug-script.ips) (14 bytes) · Tested in Mesen 2.
 
 The サウンドテスト item of the developer settings menu lists the game's music by name over five pages (タイトル, オープニング, ロワ城 and more, then numbered entries 201-209), followed by sound-effect pages (SE00 with +0 to +4, SE05 with +5 to +9, and so on). 次のページ moves to the next page.
 
@@ -72,7 +72,7 @@ The サウンドテスト item of the developer settings menu lists the game's m
 
 **Detailed save map:** [Last Stand save map](Last-Stand-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-stand/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-stand/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-stand/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-stand/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-stand/last-stand.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -84,13 +84,14 @@ The サウンドテスト item of the developer settings menu lists the game's m
 - To load, choose 続きから (Continue) on the title screen and pick a file; play resumes at the start of the saved month.
 - If a file is damaged the game clears it when powered on and it then shows as Empty.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x2040-0x2cbf (3,200 bytes) <-> RAM 0x10980
-- SRAM 0x2cc0-0x2eff (576 bytes) <-> RAM 0x11680
-- SRAM 0x2f00-0x2f7f (128 bytes) <-> RAM 0x118c0
-- SRAM 0x2f80-0x2f87 (8 bytes) <-> RAM 0x10130
+- SRAM 0x2040-0x2cbf (3,200 bytes) <-> SRAM window 0x10980
+- SRAM 0x2cc0-0x2eff (576 bytes) <-> SRAM window 0x11680
+- SRAM 0x2f00-0x2f7f (128 bytes) <-> SRAM window 0x118c0
+- SRAM 0x2f80-0x2f87 (8 bytes) <-> SRAM window 0x10130
 
 **Checksum:** Each of the four 4 KiB save files ends with a random salt word and a checksum word: the checksum is the 16-bit sum of the 2047 little-endian words before it (salt included) plus 0x579d, written by the save code at 2000:fe3f and rechecked for all four files at power-on (2000:fe77); a file that fails is wiped to zero, given a fresh salt and checksum, and then shows as Empty.
 
@@ -100,11 +101,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`.
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-).
 
 <details><summary>Text found in the ROM (17 strings: staff credits 10, debug messages 7)</summary>

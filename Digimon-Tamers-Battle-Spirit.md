@@ -4,7 +4,7 @@
 
 <a href="images/digimon-tamers-battle-spirit/title-menus/f000912.png"><img src="images/digimon-tamers-battle-spirit/title-menus/f000912.png" width="224" alt="Digimon Tamers: Battle Spirit screenshot"></a>
 
-**Digimon Tamers: Battle Spirit** (Japanese: デジモンテイマーズ バトルスピリット) is a WonderSwan Color game. **Release:** Japan: 6 October 2001; Korea: release date unknown. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan and Korea, English and Japanese text ([retail ROM](Glossary#retail-rom) SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`).
+**Digimon Tamers: Battle Spirit** (Japanese: デジモンテイマーズ バトルスピリット) is a WonderSwan Color game. **Release:** Japan: 6 October 2001; Korea: release date unknown. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan and Korea, English and Japanese text ([retail ROM](Glossary#retail-rom) SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`).
 
 **What's documented here:** developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,9 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **Developer scene jumper and link sync test**: Leftover developer screens with labels such as TEST MESSAGE, DEBUG FONT, COMPANY LOGO, PUSH A, TITLE DEMO, NAME ENTRY, ENDHING, PUSH B, SYNC WAIT, SYNC OK, SYNC FALSE and CANCEL: apparently a jumper to parts of the game, a link-cable sync tester and a font test. The code is still in the game but nothing calls it. (left in the code; no way in without a patch)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer scene jumper and link sync test**: Leftover developer screens with labels such as TEST MESSAGE, DEBUG FONT, COMPANY LOGO, PUSH A, TITLE DEMO, NAME ENTRY, ENDHING, PUSH B, SYNC WAIT, SYNC OK, SYNC FALSE and CANCEL: apparently a jumper to parts of the game, a link-cable sync tester and a font test. The code is still in the game but nothing calls it. (not reachable yet; lead only)
 
 ## Link play
 
@@ -36,7 +38,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -60,9 +62,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 47 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 47 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0114` (just pressed, 1 byte), `0115` (just pressed, 1 byte), `3114` (just pressed, 1 byte), `3115` (just pressed, 1 byte), `3852` (held, 1 byte), `3853` (held, 1 byte), `3854` (held, 1 byte), `3855` (held, 1 byte), `3858` (just pressed, 1 byte), `3859` (just pressed, 1 byte), `385a` (just released, 1 byte), `385b` (just released, 1 byte), `385c` (just pressed, 1 byte), `385d` (just pressed, 1 byte), `f852` (previous frame, 2 bytes), `f854` (held, 2 bytes), `f858` (just pressed, 2 bytes), `f85a` (just released, 2 bytes), `f85c` (just pressed, 1 byte), `f85d` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2003 mapper; SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2003 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://www.famitsu.com/game/title/21469/page/1) [3](https://en.wikipedia.org/wiki/Digimon_Battle_Spirit).
 
 <details><summary>Text found in the ROM (50 strings: staff credits 47, debug messages 1, title and build text 1, version 1)</summary>

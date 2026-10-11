@@ -4,7 +4,7 @@
 
 <a href="images/golden-axe/title-menus/f000444.png"><img src="images/golden-axe/title-menus/f000444.png" width="224" alt="Golden Axe screenshot"></a>
 
-**Golden Axe** (Japanese: ゴールデンアックス) is a WonderSwan Color game. **Release:** Japan: 28 February 2002. It was probably developed and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `87661841ca63e99b04c0f6dc4ba3454c897e0c6d`).
+**Golden Axe** (Japanese: ゴールデンアックス) is a WonderSwan Color game. **Release:** Japan: 28 February 2002. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `87661841ca63e99b04c0f6dc4ba3454c897e0c6d`).
 
 **What's documented here:** hidden stage select that you can open with a patch from this page; sound test (Option menu) that work on the unmodified game; screenshots and technical notes.
 
@@ -26,17 +26,16 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Hidden stage select
 
-**Needs a patch:** [download stage-select-minimal.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/golden-axe/stage-select-minimal.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download stage-select-minimal.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/golden-axe/stage-select-minimal.ips) (14 bytes) · Tested in Mesen 2.
 
-A stage select left unused in the title screen code. It lists STAGE1 to STAGE6 and the bonus maps (ST1 BONUS ...) and starts the game at the chosen stage. The game never switches it on; the patch does.
+A stage select left unused in the title screen code. It lists STAGE1 to STAGE6 and the bonus maps (ST1 BONUS ...) and starts the game at the chosen stage. The linked minimal patch opens this selector at power-on; the PRESS START heading is unchanged.
 
 **How to get there** (with the patch applied):
 
-1. Switch on the console and wait at the title (the run waited about 30 seconds)
-2. Press START: the ARCADE / DUEL / BEGINNER / OPTION menu appears (with the combined patch the OPTION / SOUND TEST layer shows over the title first; press B to get to the menu)
-3. With the combined patch press X3 three times (OPTION) and A: SELECT STAGE opens; with the stage select patch the stage name shows on the title under PRESS START
-4. Press X2 / X4 to step the stage (STAGE1, ST1 BONUS, STAGE2 ...)
-5. Press A for SELECT PLAYER, A to pick a fighter, then A to page through the story text
+1. Apply the stage-select-minimal patch linked above and switch on the console
+2. On the title screen, press X2 / X4 to choose STAGE1 to STAGE6 or a bonus map (the heading still says PRESS START)
+3. Press A to choose the stage, then A to choose a player
+4. Advance the dialogue with A to start the selected stage
 
 **What you should see:** SELECT STAGE with the stage name; the game then starts at the chosen stage (STAGE2 was checked: the stage 2 HUD and terrain appear).
 
@@ -50,7 +49,7 @@ A stage select left unused in the title screen code. It lists STAGE1 to STAGE6 a
 
 ### Sound test (Option menu)
 
-**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 An ordinary SOUND TEST row on the game's own OPTION screen that plays any sound by number.
 
@@ -76,7 +75,7 @@ An ordinary SOUND TEST row on the game's own OPTION screen that plays any sound 
 Two players can play against each other with two consoles and a link cable.
 Modes: 2PLAYER MODE / DUEL.
 Menu text: 2PLAYER_MODE.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
@@ -93,7 +92,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
@@ -110,9 +109,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 202 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 202 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `03e2` (held, 1 byte), `03e3` (held, 1 byte), `03e4` (held, 1 byte), `03e5` (held, 1 byte), `130c` (held, 1 byte), `2000` (held, 2 bytes), `2004` (held, 1 byte), `2005` (held, 1 byte), `2006` (changed, 1 byte), `2007` (changed, 1 byte), `2008` (held|changed, 1 byte), `2009` (held|changed, 1 byte), `26d4` (changed, 1 byte), `26d5` (changed, 1 byte), `26d6` (held, 1 byte), `26d7` (held, 1 byte), `26d8` (held|changed, 1 byte), `26d9` (held|changed, 1 byte), `e6d4` (changed, 1 byte), `e6d5` (changed, 1 byte), `e6d6` (held, 1 byte), `e6d7` (held, 1 byte), `e6d8` (held|changed, 1 byte), `e6d9` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `87661841ca63e99b04c0f6dc4ba3454c897e0c6d`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `87661841ca63e99b04c0f6dc4ba3454c897e0c6d`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/boards/566157-golden-axe?filter=4) [4](https://strategywiki.org/w/index.php?title=Golden_Axe/Versions&).
 
 <details><summary>Text found in the ROM (1 strings: other 1)</summary>

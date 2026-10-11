@@ -4,9 +4,9 @@
 
 <a href="images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f000482.png"><img src="images/kidou-senshi-gundam-vol-2-jaburo/title-menus/f000482.png" width="224" alt="Kidou Senshi Gundam Vol. 2: Jaburo screenshot"></a>
 
-**Kidou Senshi Gundam Vol. 2: Jaburo** (Japanese: 機動戦士ガンダムVol.2 JABURO) is a WonderSwan Color game. **Release:** Japan: 16 August 2001. It was developed by Digitalware and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`).
+**Kidou Senshi Gundam Vol. 2: Jaburo** (Japanese: 機動戦士ガンダムVol.2 JABURO) is a WonderSwan Color game. **Release:** Japan: 16 August 2001. It was developed by Digitalware and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Ruled-out leads
 
-- **WonderGate error message (not a debug feature)**: Not a debug feature: the message 認証に失敗しました。 (authentication failed) is one of the game's ordinary error messages for the WonderGate mobile-network adapter, next to messages such as 圏外です and 応答がありません. (works on the unmodified game)
+- **WonderGate error message (not a debug feature):** Not a debug feature: the message 認証に失敗しました。 (authentication failed) is one of the game's ordinary error messages for the WonderGate mobile-network adapter, next to messages such as 圏外です and 応答がありません.
 
 ## Save data
 
 **Detailed save map:** [Kidou Senshi Gundam Vol. 2: Jaburo save map](Kidou-Senshi-Gundam-Vol-2-Jaburo-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-2-jaburo/kidou-senshi-gundam-vol-2-jaburo.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -37,12 +37,13 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To continue, pick Load on the title screen (the cursor starts on Load when a save exists).
 - Clearing the final episode also stores your totals in the console's shared memory so the next volume can grant a bonus.
 
+The game's save code uses battery-backed SRAM on the cartridge and the console's built-in EEPROM.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0xff-0x1cd (207 bytes) <-> RAM 0xc
 
-**Checksum:** None. There is no checksum: the 15-byte signature at SRAM 0x20 is compared with a ROM template at boot (b63c:01ca, mismatch wipes all of SRAM), and each 207-byte record is validated by six range checks in faad:021c (episode 13-30; furthest 12 or 16-31; three score totals at most 9999; the trust comparison always passes); a main record that fails is restored from the backup at 0xFF and rechecked, else only the main record is cleared (faad:030e). Verified by recomputing it over real saves made by playing.
+**Checksum:** None. There is no checksum: the 15-byte signature at SRAM 0x20 is compared with a ROM template at boot (b63c:01ca, mismatch wipes all of SRAM), and each 207-byte record is validated by six range checks in faad:021c (episode 13-30; furthest 12 or 16-31; three score totals at most 9999; the trust comparison always passes); a main record that fails is restored from the backup at 0xFF and rechecked, else only the main record is cleared (faad:030e).
 
 **What the save holds:** 23 fields are mapped, including signature, record in use, current episode, furthest episode, last mission result, previous-volume bonus, game cleared, clear data exported, score A, this episode, score A, total, score B, this episode, score B, total, score C, this episode, score C, total and more.
 
@@ -58,7 +59,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
 
@@ -70,8 +71,8 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 201 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`.
+- **Code analysis:** work in progress; 201 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
 
 <details><summary>Text found in the ROM (24 strings: staff credits 22, debug messages 1, library 1)</summary>

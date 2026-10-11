@@ -4,7 +4,7 @@
 
 <a href="images/ultraman-hikari-no-kuni-no-shisha/title-menus/f000720.png"><img src="images/ultraman-hikari-no-kuni-no-shisha/title-menus/f000720.png" width="224" alt="Ultraman: Hikari no Kuni no Shisha screenshot"></a>
 
-**Ultraman: Hikari no Kuni no Shisha** (Japanese: ウルトラマン 光の国の使者) is a WonderSwan Color game. **Release:** Japan: 21 June 2001. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`).
+**Ultraman: Hikari no Kuni no Shisha** (Japanese: ウルトラマン 光の国の使者) is a WonderSwan Color game. **Release:** Japan: 21 June 2001. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`).
 
 **What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Developer debug menu
 
-**Needs a patch:** [download ultraman-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ultraman-hikari-no-kuni-no-shisha/ultraman-debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download ultraman-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ultraman-hikari-no-kuni-no-shisha/ultraman-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04/10 15:45:36" (the same menu style as the Uchuu Senkan Yamato debug menu). X1 / X3 move between SCENE, BGM and SE; X2 / X4 change the number; A starts the scene or plays the sound. SCENE jumps to a part of the game: SCENE 12 opens a battle settings screen (stage, the two fighters CHR_ID1 and CHR_ID2 with their levels, status, trigger, technique and more) that then runs a battle; SCENE 14 is a demo player; SCENE 8 starts the normal game.
 
@@ -51,7 +51,7 @@ The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04
 
 **Detailed save map:** [Ultraman: Hikari no Kuni no Shisha save map](Ultraman-Hikari-no-Kuni-no-Shisha-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ultraman-hikari-no-kuni-no-shisha/ultraman-hikari-no-kuni-no-shisha.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -64,12 +64,13 @@ The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04
 - Option > Button Setup: punch<->kick and special<->move rows swap the assignments; choose the save row to keep them.
 - Everything is kept on the cartridge's battery-backed memory, each record stored twice so a damaged copy can be recovered.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x4062-0x4075 (20 bytes) <-> RAM 0x14027
-- SRAM 0x407e-0x40b4 (55 bytes) <-> RAM 0x14031
-- SRAM 0x40c8-0x40e7 (32 bytes) <-> RAM 0x14052
+- SRAM 0x4062-0x4075 (20 bytes) <-> SRAM window 0x14027
+- SRAM 0x407e-0x40b4 (55 bytes) <-> SRAM window 0x14031
+- SRAM 0x40c8-0x40e7 (32 bytes) <-> SRAM window 0x14052
 
 **Checksum:** Each save block keeps a 2-byte check (low byte = 8-bit sum, high byte = 8-bit XOR) computed over the data bytes after the 4-byte header, stored u16le at the block start next to the 'UM' marker (checksum routine e000:0f00, stamped by the writer e000:0fa9, verified per copy by e000:0f6d). On mismatch the game repairs the bad copy from the good one (e000:0f1b) and, at boot, rewrites defaults when both copies fail (e000:0x1220). Verified by recomputing it over real saves made by playing.
 
@@ -79,7 +80,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
@@ -97,8 +98,8 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 404 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`.
+- **Code analysis:** work in progress; 404 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://db.hfsplay.fr/systems/36345/games).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

@@ -2,9 +2,9 @@
 
 Part of [Shanghai Pocket](Shanghai-Pocket#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (22 fields, 9 confirmed)
@@ -38,16 +38,18 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (8)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x17e00 | 4 | save_signature | code 9000:828c; boot read trace | 9000:828c |
-| 0x17e04 | 0x48 | mode_options[4] | diffs test saves-a test save; code 8000:cccf | 8000:d180,9000:8059,9000:828c |
-| 0x17e4c | 12 | shanghai_layout_cleared[12] | code 8000:67b5 | 8000:67b5,9000:80a5 |
-| 0x17e58 | 2 | challenge_stage | code 8000:8304, 8000:900c, 8000:8107 | 8000:900c |
-| 0x17e5a | 100 | challenge_time[25] | code 8000:74e8 (inc+display), 8000:805c, 8000:8ef2 | 8000:74e8,8000:805c |
-| 0x17ebe | 50 | challenge_undos[25] | code 8000:79c8, 8000:805c, 8000:8ef2 | 8000:79c8,8000:805c |
-| 0x17ef0 | 0x18 | kongkong_scores | code 9000:67e4, 9000:69a3, 9000:685c | 9000:69a3,9000:685c |
-| 0x17f08 | 0x18 | goldrush_scores | code 9000:67e4, 9000:69a3, 9000:685c | 9000:69a3,9000:685c |
+| SRAM window 0x17e00 | 4 | save_signature | code 9000:828c; boot read trace | 9000:828c |
+| SRAM window 0x17e04 | 0x48 | mode_options[4] | diffs test saves-a test save; code 8000:cccf | 8000:d180,9000:8059,9000:828c |
+| SRAM window 0x17e4c | 12 | shanghai_layout_cleared[12] | code 8000:67b5 | 8000:67b5,9000:80a5 |
+| SRAM window 0x17e58 | 2 | challenge_stage | code 8000:8304, 8000:900c, 8000:8107 | 8000:900c |
+| SRAM window 0x17e5a | 100 | challenge_time[25] | code 8000:74e8 (inc+display), 8000:805c, 8000:8ef2 | 8000:74e8,8000:805c |
+| SRAM window 0x17ebe | 50 | challenge_undos[25] | code 8000:79c8, 8000:805c, 8000:8ef2 | 8000:79c8,8000:805c |
+| SRAM window 0x17ef0 | 0x18 | kongkong_scores | code 9000:67e4, 9000:69a3, 9000:685c | 9000:69a3,9000:685c |
+| SRAM window 0x17f08 | 0x18 | goldrush_scores | code 9000:67e4, 9000:69a3, 9000:685c | 9000:69a3,9000:685c |
 
 ## Game code that changes saved values (24)
 

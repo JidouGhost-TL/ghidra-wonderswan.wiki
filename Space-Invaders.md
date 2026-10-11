@@ -4,7 +4,7 @@
 
 <a href="images/space-invaders/title-menus/f000730.png"><img src="images/space-invaders/title-menus/f000730.png" width="224" alt="Space Invaders screenshot"></a>
 
-**Space Invaders** (Japanese: スペースインベーダー) is a WonderSwan game. **Release:** Japan: 13 May 1999. It was developed by Taito and published by Sunsoft. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `54dd6e3fe81a8a384a0ffdd7a39211a5de9174c7`).
+**Space Invaders** (Japanese: スペースインベーダー) is a WonderSwan game. **Release:** Japan: 13 May 1999. It was developed by Taito and published by Sunsoft. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `54dd6e3fe81a8a384a0ffdd7a39211a5de9174c7`).
 
 **What's documented here:** developer display codes, debug mode pause menu that work on the unmodified game; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in 
 
 ### Developer display codes
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 Three more button codes, entered on the same original-mode attract screen as the debug menu code. Code 2 adds a SHOT counter under ROUND in the side panel. Code 4 adds a 4-digit meter in the bottom right corner that shows the screen line the display is drawing (a timing aid for developers). Code 3 is accepted by the game, but in our test nothing changed on screen at the start of play.
 
@@ -49,7 +49,7 @@ Three more button codes, entered on the same original-mode attract screen as the
 
 ### Debug mode pause menu
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A "DEBUG MODE" page that replaces the normal pause screen once a button code is entered. NO DEATH makes you invincible (ON/OFF); the other lines set the timing and speed of your cannon (PLAYER TIME, PLAYER SPEED), your shots (BEAM TIME, BEAM SPEED), the invaders (INVADER TIME), their missiles (MISSILE TIME, MISSILE SPEED) and the UFO (UFO TIME, UFO SPEED). The code only works on the attract screen of the original mode, not on the score table shown right after power-on.
 
@@ -76,12 +76,12 @@ A "DEBUG MODE" page that replaces the normal pause screen once a button code is 
 Two players can play against each other with two consoles and a link cable.
 Modes: 2P対戦モード.
 Menu text: オリジナルモード/2P対戦モード/オプション設定.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
 <table>
-<tr><td valign="top"><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Console A: two-player link match"></a><br><sub>Console A: two-player link match</sub></td><td valign="top"><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Console B: the same match"></a><br><sub>Console B: the same match</sub></td></tr>
+<tr><td valign="top"><a href="images/space-invaders/link-play/consoleA.png"><img src="images/space-invaders/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: two-player link match"></a><br><sub>Both consoles show the same screen: two-player link match</sub></td></tr>
 </table>
 
 
@@ -93,10 +93,10 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 132 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 132 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0102` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `54dd6e3fe81a8a384a0ffdd7a39211a5de9174c7`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `54dd6e3fe81a8a384a0ffdd7a39211a5de9174c7`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (4 strings: copyright notices 2, debug messages 1, title and build text 1)</summary>

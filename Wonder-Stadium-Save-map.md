@@ -2,11 +2,13 @@
 
 Part of [Wonder Stadium](Wonder-Stadium#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 ## Saved fields (87)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
 | 0x0415 | 1 | sram_12c8 | - | 8 |
 | 0x0416 | 1 | sram_12c9 | - | 8 |
@@ -58,41 +60,41 @@ Every field the game saves, with the address it lives at in RAM while you play (
 | 0x047a-047b | 2 | sram_1305 | - | 15 |
 | 0x047c-047d | 2 | sram_1307 | - | 17 |
 | 0x047e | 1 | sram_1309 | - | 27 |
-| 0x10000-10011 | 18 | sram_0000 | - | 1 |
-| 0x10012-10013 | 2 | sram_0012 | - | 1 |
-| 0x10014-10015 | 2 | sram_0014 | - | 1 |
-| 0x10016-10017 | 2 | sram_0016 | - | 1 |
-| 0x10018-10165 | 334 | sram_0018 | - | 1 |
-| 0x10166 | 1 | sram_0166 | - | 1 |
-| 0x10167-10169 | 3 | sram_0167 | - | 1 |
-| 0x1016a | 1 | sram_016a | - | 1 |
-| 0x1016b | 1 | sram_016b | - | 0 |
-| 0x1016c-1016d | 2 | sram_016c | - | 1 |
-| 0x1016e | 1 | sram_016e | - | 1 |
-| 0x1016f-101a8 | 58 | sram_016f | - | 2 |
-| 0x10515 | 1 | sram_0515 | - | 1 |
-| 0x10882 | 1 | sram_0882 | - | 1 |
-| 0x10bef | 1 | sram_0bef | - | 1 |
-| 0x10f5a-10f5c | 3 | sram_0f5a | - | 0 |
-| 0x10f5d | 1 | sram_0f5d | - | 0 |
-| 0x112c8-11309 | 66 | sram_12c8 | - | 6 |
-| 0x1132f-11330 | 2 | sram_132f | - | 1 |
-| 0x11331-11484 | 340 | sram_1331 | - | 1 |
-| 0x11485 | 1 | sram_1485 | - | 1 |
-| 0x11486-11488 | 3 | sram_1486 | - | 1 |
-| 0x11489 | 1 | sram_1489 | - | 1 |
-| 0x1148a | 1 | sram_148a | - | 0 |
-| 0x1148b-1148c | 2 | sram_148b | - | 2 |
-| 0x1148d-1148e | 2 | sram_148d | - | 2 |
-| 0x1148f-114e4 | 86 | sram_148f | - | 1 |
-| 0x114e5-114e6 | 2 | sram_14e5 | - | 2 |
-| 0x114e7-114e8 | 2 | sram_14e7 | - | 2 |
-| 0x114e9-11519 | 49 | sram_14e9 | - | 1 |
-| 0x1151a-1151b | 2 | sram_151a | - | 1 |
-| 0x1151c-1159f | 132 | sram_151c | - | 1 |
-| 0x115ce | 1 | sram_15ce | - | 1 |
-| 0x115cf | 1 | sram_15cf | - | 1 |
-| 0x115d0 | 1 | sram_15d0 | - | 1 |
+| SRAM window 0x10000-10011 | 18 | sram_0000 | - | 1 |
+| SRAM window 0x10012-10013 | 2 | sram_0012 | - | 1 |
+| SRAM window 0x10014-10015 | 2 | sram_0014 | - | 1 |
+| SRAM window 0x10016-10017 | 2 | sram_0016 | - | 1 |
+| SRAM window 0x10018-10165 | 334 | sram_0018 | - | 1 |
+| SRAM window 0x10166 | 1 | sram_0166 | - | 1 |
+| SRAM window 0x10167-10169 | 3 | sram_0167 | - | 1 |
+| SRAM window 0x1016a | 1 | sram_016a | - | 1 |
+| SRAM window 0x1016b | 1 | sram_016b | - | 0 |
+| SRAM window 0x1016c-1016d | 2 | sram_016c | - | 1 |
+| SRAM window 0x1016e | 1 | sram_016e | - | 1 |
+| SRAM window 0x1016f-101a8 | 58 | sram_016f | - | 2 |
+| SRAM window 0x10515 | 1 | sram_0515 | - | 1 |
+| SRAM window 0x10882 | 1 | sram_0882 | - | 1 |
+| SRAM window 0x10bef | 1 | sram_0bef | - | 1 |
+| SRAM window 0x10f5a-10f5c | 3 | sram_0f5a | - | 0 |
+| SRAM window 0x10f5d | 1 | sram_0f5d | - | 0 |
+| SRAM window 0x112c8-11309 | 66 | sram_12c8 | - | 6 |
+| SRAM window 0x1132f-11330 | 2 | sram_132f | - | 1 |
+| SRAM window 0x11331-11484 | 340 | sram_1331 | - | 1 |
+| SRAM window 0x11485 | 1 | sram_1485 | - | 1 |
+| SRAM window 0x11486-11488 | 3 | sram_1486 | - | 1 |
+| SRAM window 0x11489 | 1 | sram_1489 | - | 1 |
+| SRAM window 0x1148a | 1 | sram_148a | - | 0 |
+| SRAM window 0x1148b-1148c | 2 | sram_148b | - | 2 |
+| SRAM window 0x1148d-1148e | 2 | sram_148d | - | 2 |
+| SRAM window 0x1148f-114e4 | 86 | sram_148f | - | 1 |
+| SRAM window 0x114e5-114e6 | 2 | sram_14e5 | - | 2 |
+| SRAM window 0x114e7-114e8 | 2 | sram_14e7 | - | 2 |
+| SRAM window 0x114e9-11519 | 49 | sram_14e9 | - | 1 |
+| SRAM window 0x1151a-1151b | 2 | sram_151a | - | 1 |
+| SRAM window 0x1151c-1159f | 132 | sram_151c | - | 1 |
+| SRAM window 0x115ce | 1 | sram_15ce | - | 1 |
+| SRAM window 0x115cf | 1 | sram_15cf | - | 1 |
+| SRAM window 0x115d0 | 1 | sram_15d0 | - | 1 |
 | 0x50000-50006 | 7 | sram_40000 | - | 1 |
 | 0x5000c-50016 | 11 | sram_4000c | - | 1 |
 

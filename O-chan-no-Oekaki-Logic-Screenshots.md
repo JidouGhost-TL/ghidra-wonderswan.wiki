@@ -27,6 +27,6 @@ Part of [O-chan no Oekaki Logic](O-chan-no-Oekaki-Logic); all games: [Home](Home
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/o-chan-no-oekaki-logic/debug/debug5m-cheat-shot_00500.png"><img src="images/o-chan-no-oekaki-logic/debug/debug5m-cheat-shot_00500.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/o-chan-no-oekaki-logic/debug/debug5m-debugmenu-row5-value.png"><img src="images/o-chan-no-oekaki-logic/debug/debug5m-debugmenu-row5-value.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/o-chan-no-oekaki-logic/debug/screen-5901d02103.png"><img src="images/o-chan-no-oekaki-logic/debug/screen-5901d02103.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/o-chan-no-oekaki-logic/debug/screen-83678b0a22.png"><img src="images/o-chan-no-oekaki-logic/debug/screen-83678b0a22.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

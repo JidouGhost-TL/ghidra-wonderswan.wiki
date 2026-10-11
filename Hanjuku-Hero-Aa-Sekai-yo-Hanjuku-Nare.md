@@ -4,7 +4,7 @@
 
 <a href="images/hanjuku-hero-aa-sekai-yo-hanjuku-nare/title-menus/f000570.png"><img src="images/hanjuku-hero-aa-sekai-yo-hanjuku-nare/title-menus/f000570.png" width="224" alt="Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!! screenshot"></a>
 
-**Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!** (Japanese: 半熟英雄 ああ、世界よ半熟なれ…!!) is a WonderSwan Color game. **Release:** Japan: 14 February 2002. It was developed by Sting and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `2e3f221d6965f53b29586d2019ee81dec6d1ac30`).
+**Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!** (Japanese: 半熟英雄 ああ、世界よ半熟なれ…!!) is a WonderSwan Color game. **Release:** Japan: 14 February 2002. It was developed by Sting and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `2e3f221d6965f53b29586d2019ee81dec6d1ac30`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!! save map](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanjuku-hero-aa-sekai-yo-hanjuku-nare/hanjuku-hero-aa-sekai-yo-hanjuku-nare.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,8 +32,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - At the title screen, CONTINUE appears once a file exists; pick the file and confirm to load it.
 - A hidden backup copy of every file is kept and used to repair a damaged file automatically.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x102c-0x105a (47 bytes) <-> RAM 0xcc4e
 - SRAM 0x105b-0x116a (272 bytes) <-> RAM 0xcc88
@@ -54,12 +55,12 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 158 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 158 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0134` (held, 2 bytes), `0136` (just pressed, 2 bytes), `0138` (held, 2 bytes), `013a` (just pressed, 2 bytes), `013c` (auto-repeat, 2 bytes), `013e` (held, 2 bytes), `0cdc` (held, 1 byte), `0cdd` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `2e3f221d6965f53b29586d2019ee81dec6d1ac30`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `2e3f221d6965f53b29586d2019ee81dec6d1ac30`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (3 strings: staff credits 2, version 1)</summary>

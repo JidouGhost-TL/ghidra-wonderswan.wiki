@@ -2,9 +2,9 @@
 
 Part of [Ultraman: Hikari no Kuni no Shisha](Ultraman-Hikari-no-Kuni-no-Shisha#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/ultraman-hikari-no-kuni-no-shisha/ultraman-hikari-no-kuni-no-shisha.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (29 fields, 24 confirmed)
@@ -45,18 +45,20 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (10)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x14062-1406f | 14 | sav_settings_a | code e000:0fa9 writes hdr+data; e000:0f1b validates; a test save ck 012d both copies | e000:0fa9 via e000:112a |
-| 0x14070-1407d | 14 | sav_settings_b | code e000:0f93 second call; e000:0f1b repair copy; identical in every state | e000:0fa9 via e000:112a; e000:0f1b repair |
-| 0x1407e-140a2 | 37 | sav_story_a | code e000:10d3 -> 0f93(0x21, 4031 -> 407e); test saves/a test save diff | e000:0fa9 via e000:10d3 |
-| 0x140a3-140c7 | 37 | sav_story_b | code e000:0f93; identical in every state | e000:0fa9 via e000:10d3; e000:0f1b repair |
-| 0x140c8-140db | 20 | sav_train_slot1_a | code e000:1185 slot table (param 0 -> 40c8); never filled in play | e000:0fa9 via e000:1185 |
-| 0x140dc-140ef | 20 | sav_train_slot1_b | code e000:0f93 | e000:0fa9 via e000:1185; e000:0f1b repair |
-| 0x140f0-14103 | 20 | sav_train_slot2_a | code e000:1185 (param 1 -> 40f0); diff test saves (1915,'UM',char 0,lv 1x5,exp 0,0,20,0,0) | e000:0fa9 via e000:1185 |
-| 0x14104-14117 | 20 | sav_train_slot2_b | diff a test save (+0x14 copy) | e000:0fa9 via e000:1185; e000:0f1b repair |
-| 0x14118-1412b | 20 | sav_train_slot3_a | code e000:1185 slot table (param 2 -> 4118); never filled in play | e000:0fa9 via e000:1185 |
-| 0x1412c-1413f | 20 | sav_train_slot3_b | code e000:0f93 | e000:0fa9 via e000:1185; e000:0f1b repair |
+| SRAM window 0x14062-1406f | 14 | sav_settings_a | code e000:0fa9 writes hdr+data; e000:0f1b validates; a test save ck 012d both copies | e000:0fa9 via e000:112a |
+| SRAM window 0x14070-1407d | 14 | sav_settings_b | code e000:0f93 second call; e000:0f1b repair copy; identical in every state | e000:0fa9 via e000:112a; e000:0f1b repair |
+| SRAM window 0x1407e-140a2 | 37 | sav_story_a | code e000:10d3 -> 0f93(0x21, 4031 -> 407e); test saves/a test save diff | e000:0fa9 via e000:10d3 |
+| SRAM window 0x140a3-140c7 | 37 | sav_story_b | code e000:0f93; identical in every state | e000:0fa9 via e000:10d3; e000:0f1b repair |
+| SRAM window 0x140c8-140db | 20 | sav_train_slot1_a | code e000:1185 slot table (param 0 -> 40c8); never filled in play | e000:0fa9 via e000:1185 |
+| SRAM window 0x140dc-140ef | 20 | sav_train_slot1_b | code e000:0f93 | e000:0fa9 via e000:1185; e000:0f1b repair |
+| SRAM window 0x140f0-14103 | 20 | sav_train_slot2_a | code e000:1185 (param 1 -> 40f0); diff test saves (1915,'UM',char 0,lv 1x5,exp 0,0,20,0,0) | e000:0fa9 via e000:1185 |
+| SRAM window 0x14104-14117 | 20 | sav_train_slot2_b | diff a test save (+0x14 copy) | e000:0fa9 via e000:1185; e000:0f1b repair |
+| SRAM window 0x14118-1412b | 20 | sav_train_slot3_a | code e000:1185 slot table (param 2 -> 4118); never filled in play | e000:0fa9 via e000:1185 |
+| SRAM window 0x1412c-1413f | 20 | sav_train_slot3_b | code e000:0f93 | e000:0fa9 via e000:1185; e000:0f1b repair |
 
 ## Game code that changes saved values (45)
 

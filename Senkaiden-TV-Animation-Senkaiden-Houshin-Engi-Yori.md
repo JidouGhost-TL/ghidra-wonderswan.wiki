@@ -4,7 +4,7 @@
 
 <a href="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000464.png"><img src="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000464.png" width="224" alt="Senkaiden: TV Animation Senkaiden Houshin Engi Yori screenshot"></a>
 
-**Senkaiden: TV Animation Senkaiden Houshin Engi Yori** (Japanese: 仙界伝 〜TVアニメーション仙界伝封神演義より〜) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fc8b0b9b7efeac54812e7ae54153b7ae0cb9c12f`).
+**Senkaiden: TV Animation Senkaiden Houshin Engi Yori** (Japanese: 仙界伝 〜TVアニメーション仙界伝封神演義より〜) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fc8b0b9b7efeac54812e7ae54153b7ae0cb9c12f`).
 
 **What's documented here:** developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,9 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **Debug mode message**: The message "デバッグモード中..." ("in debug mode...") sits among the battle messages, next to lines such as エラー発生！ and 敵が現れた！. It suggests the battle system once had a debug mode, but the setting that turns it on and the code that shows the message have not been found. (left in the code; no way in without a patch)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Debug mode message**: The message "デバッグモード中..." ("in debug mode...") sits among the battle messages, next to lines such as エラー発生！ and 敵が現れた！. It suggests the battle system once had a debug mode, but the setting that turns it on and the code that shows the message have not been found. (not reachable yet; lead only)
 
 ## Link play
 
@@ -37,7 +39,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -56,9 +58,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 335 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 335 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `00dc` (held, 2 bytes), `00de` (held, 1 byte), `00df` (held, 1 byte), `00e0` (previous frame, 2 bytes), `00e4` (just pressed, 2 bytes), `00e6` (just pressed, 1 byte), `00e7` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `fc8b0b9b7efeac54812e7ae54153b7ae0cb9c12f`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `fc8b0b9b7efeac54812e7ae54153b7ae0cb9c12f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.mobygames.com/game/229507/senkaiden-tv-animation-senkaiden-hoshin-engi-yori/credits/wonderswan/).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

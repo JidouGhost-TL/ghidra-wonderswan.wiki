@@ -4,7 +4,7 @@
 
 <a href="images/gunpey-ex/title-menus/f000224.png"><img src="images/gunpey-ex/title-menus/f000224.png" width="224" alt="Gunpey EX screenshot"></a>
 
-**Gunpey EX** (Japanese: GUNPEY EX) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Koto Laboratory and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`).
+**Gunpey EX** (Japanese: GUNPEY EX) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Gunpey EX save map](Gunpey-EX-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gunpey-ex/gunpey-ex.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,21 +32,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To resume: choose CONTINUE on the title menu (it is greyed out when no game is stored).
 - A stored game can be resumed once; resuming it clears the stored game.
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - cartridge EEPROM 0x10-0x17 (8 bytes) <-> RAM 0x12e4
 - cartridge EEPROM 0x30-0x37 (8 bytes) <-> RAM 0x12ec
 - cartridge EEPROM 0x50-0x57 (8 bytes) <-> RAM 0x12f4
 - cartridge EEPROM 0x70-0x77 (8 bytes) <-> RAM 0x12fa
 - cartridge EEPROM 0x90-0x97 (8 bytes) <-> RAM 0x1302
-- cartridge EEPROM 0xb0-0xb7 (8 bytes) <-> RAM 0x0ea6
-- cartridge EEPROM 0xd0-0xd1 (2 bytes) <-> RAM 0x0e6e
+- cartridge EEPROM 0xb0-0xb7 (8 bytes) <-> RAM 0xea6
+- cartridge EEPROM 0xd0-0xd1 (2 bytes) <-> RAM 0xe6e
 - cartridge EEPROM 0xd8-0x20f (312 bytes) <-> RAM 0x1158
-- cartridge EEPROM 0x210-0x22f (32 bytes) <-> RAM 0x0e46
-- cartridge EEPROM 0x230-0x237 (8 bytes) <-> RAM 0x0e46
+- cartridge EEPROM 0x210-0x22f (32 bytes) <-> RAM 0xe46
+- cartridge EEPROM 0x230-0x237 (8 bytes) <-> RAM 0xe46
 
-**Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a). Verified by recomputing it over real saves made by playing.
+**Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a).
 
 **What the save holds:** 97 fields are mapped, including magic, endless best score, endless best panels, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, play counter copy, panel count and more.
 
@@ -66,7 +67,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -88,9 +89,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 95 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 95 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0e12` (held, 2 bytes), `0e14` (just pressed, 2 bytes), `0e16` (auto-repeat, 2 bytes), `0e18` (latched, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=Y1, 20=Y2, 40=Y3, 80=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://ja.wikipedia.org/wiki/GUNPEY) [4](https://en.wikipedia.org/wiki/Gunpey) [5](https://gamefaqs.gamespot.com/wsc/579966-gunpey-ex) [6](https://www.giantbomb.com/gunpey-ex/3030-66605/releases/).
 
 <details><summary>Text found in the ROM (5 strings: library 3, other 1, version 1)</summary>

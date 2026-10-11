@@ -2,9 +2,9 @@
 
 Part of [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hanjuku-hero-aa-sekai-yo-hanjuku-nare/hanjuku-hero-aa-sekai-yo-hanjuku-nare.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (69 fields, 26 confirmed)
@@ -85,28 +85,30 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (20)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10000-1003f | 64 | sram_0000 | - | 3 |
-| 0x10040-10041 | 2 | sram_0040 | - | 3 |
-| 0x10042-10a3f | 2558 | sram_0042 | - | 4 |
-| 0x11000-1101f | 32 | sram_1000 | - | 2 |
-| 0x1792b | 1 | sram_792b | - | 2 |
-| 0x1792c | 1 | sram_792c | - | 1 |
-| 0x1792d-1792e | 2 | sram_792d | - | 6 |
-| 0x1792f | 1 | sram_792f | - | 2 |
-| 0x17930 | 1 | sram_7930 | - | 3 |
-| 0x17931-17932 | 2 | sram_7931 | - | 1 |
-| 0x17fd0-17fef | 32 | sram_7fd0 | - | 1 |
-| 0x11020 | 1 | sram_last_file | code 4000:c148, 4000:c1c8 write; 2000:d6ba reads; diff test saves | 4000:c13a,4000:c1bd |
-| 0x11021-1102a | 10 | sram_file_checksums | recomputed on test saves; code 4000:c1a4 | 4000:c13a |
+| SRAM window 0x10000-1003f | 64 | sram_0000 | - | 3 |
+| SRAM window 0x10040-10041 | 2 | sram_0040 | - | 3 |
+| SRAM window 0x10042-10a3f | 2558 | sram_0042 | - | 4 |
+| SRAM window 0x11000-1101f | 32 | sram_1000 | - | 2 |
+| SRAM window 0x1792b | 1 | sram_792b | - | 2 |
+| SRAM window 0x1792c | 1 | sram_792c | - | 1 |
+| SRAM window 0x1792d-1792e | 2 | sram_792d | - | 6 |
+| SRAM window 0x1792f | 1 | sram_792f | - | 2 |
+| SRAM window 0x17930 | 1 | sram_7930 | - | 3 |
+| SRAM window 0x17931-17932 | 2 | sram_7931 | - | 1 |
+| SRAM window 0x17fd0-17fef | 32 | sram_7fd0 | - | 1 |
+| SRAM window 0x11020 | 1 | sram_last_file | code 4000:c148, 4000:c1c8 write; 2000:d6ba reads; diff test saves | 4000:c13a,4000:c1bd |
+| SRAM window 0x11021-1102a | 10 | sram_file_checksums | recomputed on test saves; code 4000:c1a4 | 4000:c13a |
 | 0x1102b+a80*n | 1 | sram_file_status | code 4000:c153, c108; c261 test | 4000:c13a,4000:c0c0 |
-| 0x1102c-1105a | 47 | sram_file_campaign_a | code 4000:c160 MOVSB from cc4e | 4000:c13a |
-| 0x1105b-1116a | 272 | sram_file_campaign_b | code 4000:c16d MOVSB from cc88 | 4000:c13a |
-| 0x1116b-119aa | 2112 | sram_file_tables | code 4000:c17b MOVSB from d000 | 4000:c13a |
-| 0x119ab-11aaa | 256 | sram_file_castles | code 4000:c189 MOVSB from d840 | 4000:c13a |
-| 0x144ab-1791f | 13428 | sram_backup_files | code 4000:c1b6 (save), 4000:c0fa (restore) | 4000:c13a |
-| 0x1792b | 1 | resume_flag | code c275/c282 + callers 022c95/022d9e/4000:006a, cleared c26b | 2000:a705,4000:c250 |
+| SRAM window 0x1102c-1105a | 47 | sram_file_campaign_a | code 4000:c160 MOVSB from cc4e | 4000:c13a |
+| SRAM window 0x1105b-1116a | 272 | sram_file_campaign_b | code 4000:c16d MOVSB from cc88 | 4000:c13a |
+| SRAM window 0x1116b-119aa | 2112 | sram_file_tables | code 4000:c17b MOVSB from d000 | 4000:c13a |
+| SRAM window 0x119ab-11aaa | 256 | sram_file_castles | code 4000:c189 MOVSB from d840 | 4000:c13a |
+| SRAM window 0x144ab-1791f | 13428 | sram_backup_files | code 4000:c1b6 (save), 4000:c0fa (restore) | 4000:c13a |
+| SRAM window 0x1792b | 1 | resume_flag | code c275/c282 + callers 022c95/022d9e/4000:006a, cleared c26b | 2000:a705,4000:c250 |
 
 ## Game code that changes saved values (38)
 

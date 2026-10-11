@@ -3,9 +3,15 @@
 # Save format of Kidou Senshi Gundam Vol. 2: Jaburo, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode a Kidou Senshi Gundam Vol.2 (Jaburo) raw SRAM image to JSON.
 
-Usage: python3 parse_save.py <save file> [more files]
-       python3 parse_save.py --fix <in> <out>
-Stdlib only. See save.h for the layout, the save map page on the wiki for integrity.
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -110,33 +116,20 @@ def parse_file(path):
             "valid": False}
 
 
-def fix(in_path, out_path):
-    d = bytearray(open(in_path, "rb").read())
-    actions = []
-    if len(d) != SRAM_SIZE:
-        return {"in": in_path, "out": out_path,
-                "actions": ["not a 32768-byte SRAM image: byte copy only"]}
-    if bytes(d[0x20:0x20 + 15]) != SIG:
-        actions.append("signature broken: loader would wipe SRAM; left alone")
-    else:
-        main = parse_record(d, 0x30)
-        bak = parse_record(d, 0xFF)
-        if not main["checksum_ok"] and bak["checksum_ok"]:
-            d[0x30:0x30 + REC_LEN] = d[0xFF:0xFF + REC_LEN]
-            actions.append("main record failed checks; restored from backup")
-        elif not main["checksum_ok"]:
-            actions.append("main record failed checks; backup also bad: "
-                           "loader would clear the record")
-        else:
-            actions.append("main record passes checks; nothing to repair")
-    open(out_path, "wb").write(bytes(d))
-    return {"in": in_path, "out": out_path, "actions": actions}
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        print(json.dumps(fix(argv[2], argv[3]), indent=2))
-        return
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     files = [a for a in argv[1:] if not a.startswith("-")]
     if not files or any(a.startswith("-") for a in argv[1:]):
         sys.exit("usage: parse_save.py <save file> [more files] | "

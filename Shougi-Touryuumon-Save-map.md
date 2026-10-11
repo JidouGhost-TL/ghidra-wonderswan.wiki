@@ -2,9 +2,9 @@
 
 Part of [Shougi Touryuumon](Shougi-Touryuumon#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shougi-touryuumon/shougi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (26 fields, 9 confirmed)
@@ -42,19 +42,21 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (11)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x17e00 | 4 | save_signature | code 8000:0E44 write, 8000:0EDF check; first-boot write; power-on trace | 8000:0E44 |
-| 0x17e04 | 1 | save_reserved | code 8000:0E76 only; full-code sweep found no reader | 8000:0E76 |
-| 0x17e05 | 1 | slot0_saved | code; game-start write; verified continue on a real save | 8000:365F,8000:0E8A,8000:510C |
-| 0x17e06 | 115 | slot0_block | code 8000:362E/375A; game-start/move/take-back diffs; write-watch trace | 8000:362E |
-| 0x17e79 | 1 | slot1_saved | code; power-on menu read (read-only) | 8000:366A,8000:0E9E,8000:5113 |
-| 0x17e7a | 115 | slot1_block | code | 8000:362E |
-| 0x17eed | 1 | slot2_state | code; power-on menu read (read-only) | 8000:3675,8000:BD0C,8000:0EB2 |
-| 0x17eee | 1 | streak_stage | code INC/DEC/wrap/display/clear sites | 8000:5155,8000:729E-in-6e11,8000:BDCE,8000:BB58,8000:0EB2 |
-| 0x17eef | 115 | slot2_block | code | 8000:362E,8000:511A,8000:BDDE |
-| 0x17f62 | 1 | slot3_saved | code; power-on menu read (read-only) | 8000:3680,8000:0ECB,8000:5121 |
-| 0x17f63 | 115 | slot3_block | code | 8000:362E |
+| SRAM window 0x17e00 | 4 | save_signature | code 8000:0E44 write, 8000:0EDF check; first-boot write; power-on trace | 8000:0E44 |
+| SRAM window 0x17e04 | 1 | save_reserved | code 8000:0E76 only; full-code sweep found no reader | 8000:0E76 |
+| SRAM window 0x17e05 | 1 | slot0_saved | code; game-start write; verified continue on a real save | 8000:365F,8000:0E8A,8000:510C |
+| SRAM window 0x17e06 | 115 | slot0_block | code 8000:362E/375A; game-start/move/take-back diffs; write-watch trace | 8000:362E |
+| SRAM window 0x17e79 | 1 | slot1_saved | code; power-on menu read (read-only) | 8000:366A,8000:0E9E,8000:5113 |
+| SRAM window 0x17e7a | 115 | slot1_block | code | 8000:362E |
+| SRAM window 0x17eed | 1 | slot2_state | code; power-on menu read (read-only) | 8000:3675,8000:BD0C,8000:0EB2 |
+| SRAM window 0x17eee | 1 | streak_stage | code INC/DEC/wrap/display/clear sites | 8000:5155,8000:729E-in-6e11,8000:BDCE,8000:BB58,8000:0EB2 |
+| SRAM window 0x17eef | 115 | slot2_block | code | 8000:362E,8000:511A,8000:BDDE |
+| SRAM window 0x17f62 | 1 | slot3_saved | code; power-on menu read (read-only) | 8000:3680,8000:0ECB,8000:5121 |
+| SRAM window 0x17f63 | 115 | slot3_block | code | 8000:362E |
 
 ## Game code that changes saved values (29)
 

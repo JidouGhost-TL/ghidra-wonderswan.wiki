@@ -4,7 +4,7 @@
 
 <a href="images/sd-gundam-emotional-jam/title-menus/f000674.png"><img src="images/sd-gundam-emotional-jam/title-menus/f000674.png" width="224" alt="SD Gundam: Emotional Jam screenshot"></a>
 
-**SD Gundam: Emotional Jam** (Japanese: SDガンダム エモーショナルジャム) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`).
+**SD Gundam: Emotional Jam** (Japanese: SDガンダム エモーショナルジャム) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`).
 
 **What's documented here:** developer debug menu, battle setup, map viewers, sound test and more that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -27,7 +27,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug menu
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 An eight-row developer menu: GAME MODE, an unnamed row (------), MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE and BATTLE MODE, each with a number beside it. X1 / X3 choose a row, X2 / X4 change its number, A enters it. GAME MODE opens a field map with a unit on it; A on the unnamed row does nothing. The menu is complete in the game; the patch changes one start-up value so the game opens in it.
 
@@ -48,7 +48,7 @@ An eight-row developer menu: GAME MODE, an unnamed row (------), MAIN MAP, SUB M
 
 ### Battle setup
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The BATTLE MODE row of the developer menu opens a battle setup sheet with two sides, each with MS (mobile suit), PILOT, COMMAND, BG (background) and LEVEL, plus SCENARIO, EVENT, TURN and HOUI rows. X1 / X3 move between rows (X1 from MS wraps to HOUI). On the MS row, X2 opens an information window for the suit (for example God Gundam with its attacks). A starts the battle as set up.
 
@@ -70,7 +70,7 @@ The BATTLE MODE row of the developer menu opens a battle setup sheet with two si
 
 ### Map viewers
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The MAIN MAP and SUB MAP rows of the developer menu show a chosen map by number, with a coordinate box on screen. Inside a map, X2 scrolls the view and A switches to a darker palette. It does not start the game on that map.
 
@@ -93,7 +93,7 @@ The MAIN MAP and SUB MAP rows of the developer menu show a chosen map by number,
 
 ### Sound test
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The BGM TEST (music) and SE TEST (sound effects) rows of the developer menu play a sound by number.
 
@@ -114,7 +114,7 @@ The BGM TEST (music) and SE TEST (sound effects) rows of the developer menu play
 
 ### Debug mode select (story scenes)
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the hint "[PUSH A ... RUN]". X3 / X1 step through the choices TITLE, SCENARIO, START1-1, START1-2, START1-3 and more; A runs the chosen one. TITLE goes to the normal title menu, SCENARIO plays the opening narration, START1-1 a scrolling story text.
 
@@ -138,7 +138,7 @@ The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the 
 
 **Detailed save map:** [SD Gundam: Emotional Jam save map](SD-Gundam-Emotional-Jam-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-emotional-jam/sd-gundam-emotional-jam.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -149,17 +149,18 @@ The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the 
 - To load: on the title screen move to コンティニュー and press A; the game returns to the saved battle. With no save, コンティニュー does nothing.
 - Saving again overwrites the previous save.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x5e70-0x5e71 (2 bytes) <-> RAM 0x06f0
-- SRAM 0x5e80-0x5ead (46 bytes) <-> RAM 0x06c2
-- SRAM 0x5f00-0x5f7d (126 bytes) <-> RAM 0x0700
-- SRAM 0x6000-0x61ff (512 bytes) <-> RAM 0x0c00
-- SRAM 0x7c00-0x7cff (256 bytes) <-> RAM 0x0300
-- SRAM 0x7d00-0x7d00 (1 bytes) <-> RAM 0x06c6
+- SRAM 0x5e70-0x5e71 (2 bytes) <-> RAM 0x6f0
+- SRAM 0x5e80-0x5ead (46 bytes) <-> RAM 0x6c2
+- SRAM 0x5f00-0x5f7d (126 bytes) <-> RAM 0x700
+- SRAM 0x6000-0x61ff (512 bytes) <-> RAM 0xc00
+- SRAM 0x7c00-0x7cff (256 bytes) <-> RAM 0x300
+- SRAM 0x7d00-0x7d00 (1 bytes) <-> RAM 0x6c6
 
-**Checksum:** None. Validity is a 10-byte magic 'ｺﾝﾃｨﾆｭｰ･OK' at SRAM 0x5E60, written last by the save routine (e000:cb17) and compared against ROM e000:cba1 by the checker (e000:caed), with a mismatch or blank memory making the title Continue option do nothing; a separate 20-byte format signature at 0x7FEC is checked at reset (e000:c920), and on mismatch the whole 32 KB is wiped and reformatted (e000:c960). Verified by recomputing it over real saves made by playing.
+**Checksum:** None. Validity is a 10-byte magic 'ｺﾝﾃｨﾆｭｰ･OK' at SRAM 0x5E60, written last by the save routine (e000:cb17) and compared against ROM e000:cba1 by the checker (e000:caed), with a mismatch or blank memory making the title Continue option do nothing; a separate 20-byte format signature at 0x7FEC is checked at reset (e000:c920), and on mismatch the whole 32 KB is wiped and reformatted (e000:c960).
 
 **What the save holds:** 51 fields are mapped, including live battle state, resume magic, resume screen, scenario number, funds side, income structures, income record7 trunc, turns left, battle state, unlock flags, format signature, not used.
 
@@ -171,7 +172,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -187,7 +188,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 89 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 89 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0053` (held, 1 byte), `0055` (held, 1 byte), `0057` (held, 1 byte), `051e` (held, 1 byte), `0608` (held, 2 bytes), `0613` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=Y1, 20=Y2, 40=Y3, 80=Y4.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/company/73060-tom-create).

@@ -4,7 +4,7 @@
 
 <a href="images/kidou-senshi-gundam-seed/title-menus/f000264.png"><img src="images/kidou-senshi-gundam-seed/title-menus/f000264.png" width="224" alt="Kidou Senshi Gundam SEED screenshot"></a>
 
-**Kidou Senshi Gundam SEED** (Japanese: 機動戦士ガンダムSEED) is a WonderSwan Color game. **Release:** Japan: 15 March 2003. It was developed by Arowana and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`).
+**Kidou Senshi Gundam SEED** (Japanese: 機動戦士ガンダムSEED) is a WonderSwan Color game. **Release:** Japan: 15 March 2003. It was developed by Arowana and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Kidou Senshi Gundam SEED save map](Kidou-Senshi-Gundam-SEED-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-seed/kidou-senshi-gundam-seed.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -30,8 +30,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Resume: switch on and choose CONTINUE at the title (it is preselected when a suspend exists). A suspended mission can be resumed only once; after resuming, the suspend save is used up.
 - Story progress (mission reached, total score) is a separate small record that the game writes after missions and at the ending; choose LOAD at the title to carry on from it.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x0-0xa (11 bytes) <-> RAM 0xc5cc
 - SRAM 0xb-0x14 (10 bytes) <-> RAM 0xc652
@@ -39,14 +40,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x43e-0x4f2 (181 bytes) <-> RAM 0xdaf0
 - SRAM 0x4f3-0x6f2 (512 bytes) <-> RAM 0xfe00
 - SRAM 0x6f3-0x36f2 (12,288 bytes) <-> RAM 0x4000
-- SRAM 0x36f3-0x46f2 (4,096 bytes) <-> RAM 0x0800
+- SRAM 0x36f3-0x46f2 (4,096 bytes) <-> RAM 0x800
 - SRAM 0x46f3-0x48aa (440 bytes) <-> RAM 0xc412
 - SRAM 0x48ab-0x48af (5 bytes) <-> RAM 0xefe4
 - SRAM 0x48b0-0x48b0 (1 bytes) <-> RAM 0xda93
 - SRAM 0x48b1-0x48b1 (1 bytes) <-> RAM 0xdaa1
 - SRAM 0x48b2-0x48b5 (4 bytes) <-> RAM 0xf008
 
-**Checksum:** None. The save has no checksum: power-on validation (5000:eace, called once from 4000:0036) only compares the 4 signature bytes "SEED" plus the u16 version 0x0870, then copies the five flag bytes, and on any mismatch it just clears the flags; the story and suspend loaders (5000:ea7c, 5000:ec5d) are plain copy loops. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The save has no checksum: power-on validation (5000:eace, called once from 4000:0036) only compares the 4 signature bytes "SEED" plus the u16 version 0x0870, then copies the five flag bytes, and on any mismatch it just clears the flags; the story and suspend loaders (5000:ea7c, 5000:ec5d) are plain copy loops.
 
 **What the save holds:** 24 fields are mapped, including signature, format version, story save present, suspended game present, story: total score, suspend: scene number, suspend: game work memory, suspend: work memory, suspend: colour palettes, suspend: tile graphics, suspend: object list, suspend: settings and milestones, suspend: total score.
 
@@ -58,7 +59,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
 
@@ -70,9 +71,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 307 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 307 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `05db` (held, 1 byte), `05dc` (held, 1 byte), `05dd` (held, 1 byte), `c5d8` (held, 2 bytes), `c5da` (held, 1 byte), `c5db` (just pressed, 2 bytes), `c5dd` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (21 strings: staff credits 21)</summary>

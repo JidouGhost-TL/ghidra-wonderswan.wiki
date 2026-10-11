@@ -4,7 +4,7 @@
 
 <a href="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000282.png"><img src="images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/title-menus/f000282.png" width="224" alt="Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo screenshot"></a>
 
-**Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo** (Japanese: ボカン伝説 ブタもおだてりゃドロンボー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by Alpha Unit and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ad77d2e8429d5ed926d514d926050086f4edbeee`).
+**Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo** (Japanese: ボカン伝説 ブタもおだてりゃドロンボー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by Alpha Unit and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ad77d2e8429d5ed926d514d926050086f4edbeee`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo save map](Time-Bokan-Series-Bokan-Densetsu-Buta-mo-Odaterya-Doronboo-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,10 +31,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - The game keeps a second copy of the start point, written automatically when an episode begins.
 - To load, choose コンティニュー on the title menu; it shows the episode (1話 etc.) and is greyed out with no valid save.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x7400-0x79ad (1,454 bytes) <-> RAM 0x01c00
+- SRAM 0x7400-0x79ad (1,454 bytes) <-> RAM 0x1c00
 
 **Checksum:** Each of the two save copies (0x7400 player, 0x7a00 start point) holds three sections, and each section ends with the 8-byte text 99/12/21 (from ROM 2000:de28) plus a little-endian 16-bit sum of all data bytes including that text (header 0x4b bytes at 0x4b, section 2 0x36 bytes at 0x83, section 3 0x527 bytes at 0x5ac), written by 2000:de30/df19/df4e and verified by 2000:e0de; on mismatch the loaders (2000:dfac/dfed/e02e) skip the copy and run the inline fail branch instead of jumping, and the title (2000:dee3) greys out Continue.
 
@@ -48,8 +49,8 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0040` (held, 2 bytes), `0042` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `ad77d2e8429d5ed926d514d926050086f4edbeee`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `ad77d2e8429d5ed926d514d926050086f4edbeee`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

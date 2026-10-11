@@ -35,6 +35,6 @@ Part of [SD Gundam Eiyuuden: Musha Densetsu](SD-Gundam-Eiyuuden-Musha-Densetsu);
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/sd-gundam-eiyuuden-musha-densetsu/debug/debug5m-battle-test-shot_00800.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/debug/debug5m-battle-test-shot_00800.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/sd-gundam-eiyuuden-musha-densetsu/debug/screen-bc1eaa41ce.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/debug/screen-bc1eaa41ce.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

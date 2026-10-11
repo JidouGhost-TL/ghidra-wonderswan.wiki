@@ -4,9 +4,9 @@
 
 <a href="images/nobunaga-no-yabou-for-wonderswan/title-menus/f000430.png"><img src="images/nobunaga-no-yabou-for-wonderswan/title-menus/f000430.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a>
 
-**Nobunaga no Yabou for WonderSwan** (Japanese: 信長の野望 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed and published by Koei. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`).
+**Nobunaga no Yabou for WonderSwan** (Japanese: 信長の野望 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed and published by Koei. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`).
 
-**What's documented here:** developer leftover that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** unused help screen that you can open with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Developer leftover
+### Unused help screen
 
-**Needs a patch:** [download ddf2-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/nobunaga-no-yabou-for-wonderswan/ddf2-boot.ips) (15 bytes) · Not reachable yet.
+**Needs a patch:** [download ddf2-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/nobunaga-no-yabou-for-wonderswan/ddf2-boot.ips) (15 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Unused full-screen help page (market price / gold / rice / soldiers / weapons icons with labels).
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the help page appears after the logo. START dismisses it and the game continues normally
+
+**What you should see:** Unused full-screen help page (market price / gold / rice / soldiers / weapons icons with labels).
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -39,9 +45,9 @@ Found in the game's link code and menus; not yet seen working.
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 998 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 998 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://kotaku.com/games/nobunaga-no-yabou-for-wonderswan).
 
 <details><summary>Text found in the ROM (2 strings: title and build text 2)</summary>

@@ -2,9 +2,9 @@
 
 Part of [Neon Genesis Evangelion: Shito Ikusei](Neon-Genesis-Evangelion-Shito-Ikusei#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/neon-genesis-evangelion-shito-ikusei/neon-genesis-evangelion-shito-ikusei.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (51 fields, 16 confirmed)
@@ -67,238 +67,240 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (230)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10014 | 1 | sram_0014 | - | 1 |
-| 0x10114 | 1 | sram_0114 | - | 1 |
-| 0x10214 | 1 | sram_0214 | - | 1 |
-| 0x10314 | 1 | sram_0314 | - | 1 |
-| 0x10414 | 1 | sram_0414 | - | 1 |
-| 0x10514 | 1 | sram_0514 | - | 1 |
-| 0x10614 | 1 | sram_0614 | - | 1 |
-| 0x10714 | 1 | sram_0714 | - | 1 |
-| 0x10814 | 1 | sram_0814 | - | 1 |
-| 0x10900-10914 | 21 | sram_0900 | - | 16 |
-| 0x10a00-10a17 | 24 | sram_0a00 | - | 18 |
-| 0x10a20-10a2f | 16 | sram_0a20 | - | 42 |
-| 0x10a34-10a43 | 16 | sram_0a34 | - | 30 |
-| 0x10b00-10b17 | 24 | sram_0b00 | - | 35 |
-| 0x10b20-10b61 | 66 | sram_0b20 | - | 136 |
-| 0x10c00-10c61 | 98 | sram_0c00 | - | 150 |
-| 0x10c66-10c85 | 32 | sram_0c66 | - | 39 |
-| 0x10d00-10d61 | 98 | sram_0d00 | - | 175 |
-| 0x10d66-10d85 | 32 | sram_0d66 | - | 35 |
-| 0x10e00 | 1 | sram_0e00 | - | 3 |
-| 0x10e01 | 1 | sram_0e01 | - | 6 |
-| 0x10e02 | 1 | sram_0e02 | - | 4 |
-| 0x10e03 | 1 | sram_0e03 | - | 4 |
-| 0x10e04 | 1 | sram_0e04 | - | 5 |
-| 0x10e05 | 1 | sram_0e05 | - | 6 |
-| 0x10e06-10e07 | 2 | sram_0e06 | - | 2 |
-| 0x10e08 | 1 | sram_0e08 | - | 3 |
-| 0x10e09 | 1 | sram_0e09 | - | 2 |
-| 0x10e0a | 1 | sram_0e0a | - | 5 |
-| 0x10e0b | 1 | sram_0e0b | - | 2 |
-| 0x10e0c | 1 | sram_0e0c | - | 1 |
-| 0x10e0d | 1 | sram_0e0d | - | 3 |
-| 0x10e0e | 1 | sram_0e0e | - | 5 |
-| 0x10e0f-10e10 | 2 | sram_0e0f | - | 6 |
-| 0x10e11-10e12 | 2 | sram_0e11 | - | 7 |
-| 0x10e13-10e14 | 2 | sram_0e13 | - | 9 |
-| 0x10e15-10e16 | 2 | sram_0e15 | - | 12 |
-| 0x10e17 | 1 | sram_0e17 | - | 10 |
-| 0x10e18 | 1 | sram_0e18 | - | 1 |
-| 0x10e19 | 1 | sram_0e19 | - | 3 |
-| 0x10e1a-10e1c | 3 | sram_0e1a | - | 2 |
-| 0x10e1d-10e1e | 2 | sram_0e1d | - | 4 |
-| 0x10e1f | 1 | sram_0e1f | - | 1 |
-| 0x10e20-10e21 | 2 | sram_0e20 | - | 5 |
-| 0x10e22 | 1 | sram_0e22 | - | 4 |
-| 0x10e23 | 1 | sram_0e23 | - | 7 |
-| 0x10e24 | 1 | sram_0e24 | - | 3 |
-| 0x10e25 | 1 | sram_0e25 | - | 3 |
-| 0x10e26 | 1 | sram_0e26 | - | 1 |
-| 0x10e27 | 1 | sram_0e27 | - | 3 |
-| 0x10e28 | 1 | sram_0e28 | - | 3 |
-| 0x10e29 | 1 | sram_0e29 | - | 3 |
-| 0x10e2a | 1 | sram_0e2a | - | 2 |
-| 0x10e2b-10e2e | 4 | sram_0e2b | - | 5 |
-| 0x10e2f | 1 | sram_0e2f | - | 3 |
-| 0x10e30-10e31 | 2 | sram_0e30 | - | 15 |
-| 0x10e32-10e33 | 2 | sram_0e32 | - | 4 |
-| 0x10e34-10e41 | 14 | sram_0e34 | - | 33 |
-| 0x10e42 | 1 | sram_0e42 | - | 2 |
-| 0x10e43 | 1 | sram_0e43 | - | 3 |
-| 0x10e44-10e46 | 3 | sram_0e44 | - | 5 |
-| 0x10e47-10e48 | 2 | sram_0e47 | - | 5 |
-| 0x10e49-10e61 | 25 | sram_0e49 | - | 45 |
-| 0x10e66-10e85 | 32 | sram_0e66 | - | 38 |
-| 0x10f00-10f3b | 60 | sram_0f00 | - | 113 |
-| 0x11000-11001 | 2 | sram_1000 | - | 3 |
-| 0x11002-11003 | 2 | sram_1002 | - | 3 |
-| 0x11004-11005 | 2 | sram_1004 | - | 4 |
-| 0x11006-11011 | 12 | sram_1006 | - | 10 |
-| 0x11012-11013 | 2 | sram_1012 | - | 3 |
-| 0x11014-11015 | 2 | sram_1014 | - | 3 |
-| 0x11016-11017 | 2 | sram_1016 | - | 4 |
-| 0x11018-1101d | 6 | sram_1018 | - | 3 |
-| 0x1147f-11480 | 2 | sram_147f | - | 3 |
-| 0x11481-11488 | 8 | sram_1481 | - | 6 |
-| 0x11489-1148a | 2 | sram_1489 | - | 1 |
-| 0x1148b-1148c | 2 | sram_148b | - | 9 |
-| 0x1148d-1148e | 2 | sram_148d | - | 8 |
-| 0x1148f-11490 | 2 | sram_148f | - | 9 |
-| 0x11491-11492 | 2 | sram_1491 | - | 12 |
-| 0x11493-11494 | 2 | sram_1493 | - | 2 |
-| 0x11495-11496 | 2 | sram_1495 | - | 0 |
-| 0x11497-1149e | 8 | sram_1497 | - | 11 |
-| 0x1149f-114a0 | 2 | sram_149f | - | 7 |
-| 0x114a1-114a2 | 2 | sram_14a1 | - | 7 |
-| 0x114a7-114a8 | 2 | sram_14a7 | - | 12 |
-| 0x114a9-114aa | 2 | sram_14a9 | - | 2 |
-| 0x114ab-114ac | 2 | sram_14ab | - | 3 |
-| 0x114ad-114ae | 2 | sram_14ad | - | 3 |
-| 0x114af-114b0 | 2 | sram_14af | - | 1 |
-| 0x114b1-114b2 | 2 | sram_14b1 | - | 1 |
-| 0x114b3-114b4 | 2 | sram_14b3 | - | 1 |
-| 0x114b5-114b6 | 2 | sram_14b5 | - | 1 |
-| 0x114b7-114b8 | 2 | sram_14b7 | - | 1 |
-| 0x114b9-114ba | 2 | sram_14b9 | - | 1 |
-| 0x114bb-114bc | 2 | sram_14bb | - | 3 |
-| 0x114bd-114be | 2 | sram_14bd | - | 3 |
-| 0x114bf-114c0 | 2 | sram_14bf | - | 1 |
-| 0x114c1-114c2 | 2 | sram_14c1 | - | 7 |
-| 0x114c3-114c4 | 2 | sram_14c3 | - | 2 |
-| 0x114c5-114c6 | 2 | sram_14c5 | - | 2 |
-| 0x114c7-114c8 | 2 | sram_14c7 | - | 2 |
-| 0x114d1-114d2 | 2 | sram_14d1 | - | 2 |
-| 0x114d3-114d4 | 2 | sram_14d3 | - | 2 |
-| 0x114d5-114d6 | 2 | sram_14d5 | - | 6 |
-| 0x114d7-114d8 | 2 | sram_14d7 | - | 8 |
-| 0x114d9-114da | 2 | sram_14d9 | - | 3 |
-| 0x114db-114dc | 2 | sram_14db | - | 3 |
-| 0x114dd-114de | 2 | sram_14dd | - | 2 |
-| 0x114df-114e0 | 2 | sram_14df | - | 2 |
-| 0x114e1-114e2 | 2 | sram_14e1 | - | 2 |
-| 0x114e3-114e4 | 2 | sram_14e3 | - | 2 |
-| 0x114e5-114e6 | 2 | sram_14e5 | - | 7 |
-| 0x114e7-114e8 | 2 | sram_14e7 | - | 7 |
-| 0x114e9-114ea | 2 | sram_14e9 | - | 3 |
-| 0x114eb-114ec | 2 | sram_14eb | - | 3 |
-| 0x114ed-114ee | 2 | sram_14ed | - | 3 |
-| 0x114ef-114f0 | 2 | sram_14ef | - | 3 |
-| 0x114f1-114f2 | 2 | sram_14f1 | - | 2 |
-| 0x114f3-114f4 | 2 | sram_14f3 | - | 2 |
-| 0x114f5-114f6 | 2 | sram_14f5 | - | 1 |
-| 0x114f7-114f8 | 2 | sram_14f7 | - | 1 |
-| 0x114f9-114fa | 2 | sram_14f9 | - | 1 |
-| 0x114fb-114fc | 2 | sram_14fb | - | 1 |
-| 0x11637-11638 | 2 | sram_1637 | - | 2 |
-| 0x11639 | 1 | sram_1639 | - | 2 |
-| 0x1163a | 1 | sram_163a | - | 1 |
-| 0x1163b-1163c | 2 | sram_163b | - | 2 |
-| 0x1163d-1163e | 2 | sram_163d | - | 1 |
-| 0x1163f-11640 | 2 | sram_163f | - | 2 |
-| 0x11641-11642 | 2 | sram_1641 | - | 1 |
-| 0x11643-11644 | 2 | sram_1643 | - | 2 |
-| 0x11645-11646 | 2 | sram_1645 | - | 1 |
-| 0x11647-11648 | 2 | sram_1647 | - | 2 |
-| 0x11649-1164a | 2 | sram_1649 | - | 1 |
-| 0x1164b-1164c | 2 | sram_164b | - | 2 |
-| 0x1164d-1164e | 2 | sram_164d | - | 1 |
-| 0x1164f-11650 | 2 | sram_164f | - | 2 |
-| 0x11651-11652 | 2 | sram_1651 | - | 1 |
-| 0x11653-11654 | 2 | sram_1653 | - | 2 |
-| 0x11655-11656 | 2 | sram_1655 | - | 1 |
-| 0x11657-11658 | 2 | sram_1657 | - | 2 |
-| 0x11659-1165a | 2 | sram_1659 | - | 1 |
-| 0x1165b-1165c | 2 | sram_165b | - | 2 |
-| 0x1165d-1165e | 2 | sram_165d | - | 1 |
-| 0x1165f-11660 | 2 | sram_165f | - | 1 |
-| 0x11695-11696 | 2 | sram_1695 | - | 29 |
-| 0x11697-11698 | 2 | sram_1697 | - | 29 |
-| 0x11699-1169a | 2 | sram_1699 | - | 2 |
-| 0x1169b-1169c | 2 | sram_169b | - | 2 |
-| 0x1169d-1169e | 2 | sram_169d | - | 2 |
-| 0x1169f-116a0 | 2 | sram_169f | - | 2 |
-| 0x116a1-116a2 | 2 | sram_16a1 | - | 2 |
-| 0x116a3-116a4 | 2 | sram_16a3 | - | 13 |
-| 0x116a5-116a6 | 2 | sram_16a5 | - | 4 |
-| 0x116a7-116ac | 6 | sram_16a7 | - | 3 |
-| 0x116ad-116ae | 2 | sram_16ad | - | 2 |
-| 0x116af-116b0 | 2 | sram_16af | - | 4 |
-| 0x116b1-116b8 | 8 | sram_16b1 | - | 4 |
-| 0x116b9-116ba | 2 | sram_16b9 | - | 2 |
-| 0x116bb-116bc | 2 | sram_16bb | - | 3 |
-| 0x116bd-116be | 2 | sram_16bd | - | 2 |
-| 0x116bf-116c0 | 2 | sram_16bf | - | 2 |
-| 0x116c1-116c2 | 2 | sram_16c1 | - | 4 |
-| 0x116c3-116c4 | 2 | sram_16c3 | - | 4 |
-| 0x116c5-116c6 | 2 | sram_16c5 | - | 1 |
-| 0x116cb-116d0 | 6 | sram_16cb | - | 3 |
-| 0x116d5-116da | 6 | sram_16d5 | - | 3 |
-| 0x116df-116e4 | 6 | sram_16df | - | 3 |
-| 0x116e9-116ee | 6 | sram_16e9 | - | 3 |
-| 0x116f3-116f8 | 6 | sram_16f3 | - | 3 |
-| 0x116fd-11702 | 6 | sram_16fd | - | 4 |
-| 0x11707-1170a | 4 | sram_1707 | - | 4 |
-| 0x1175b-1175c | 2 | sram_175b | - | 3 |
-| 0x1175d-1175e | 2 | sram_175d | - | 2 |
-| 0x1175f-11760 | 2 | sram_175f | - | 1 |
-| 0x11761-11762 | 2 | sram_1761 | - | 1 |
-| 0x11763-118b0 | 334 | sram_1763 | - | 1 |
-| 0x118b1-118b2 | 2 | sram_18b1 | - | 1 |
-| 0x118b3-11930 | 126 | sram_18b3 | - | 1 |
-| 0x11931-11932 | 2 | sram_1931 | - | 2 |
-| 0x11933-11934 | 2 | sram_1933 | - | 2 |
-| 0x11935-11936 | 2 | sram_1935 | - | 1 |
-| 0x16000-16001 | 2 | save_kind | code 4000:2900/28f1/2909 store 1/4/5 before the shared copy; diff: 1 in all 11 natural saves | 4000:2934 |
-| 0x16002-16003 | 2 | resume_scene | code 4000:28f7 (copy of the live scene id); diff: 0 in all saves | 4000:2934 |
-| 0x16004-16005 | 2 | clock_flags | code 4000:33cf-344a, 4000:3916-396e; diff: 0 in all saves | 4000:2934 |
-| 0x16006-16007 | 2 | clock_speed | code 4000:2951 (default), 4000:da7d (from table by menu index), 4000:33db (use); diff: 0x38 in all saves | 4000:2934 |
-| 0x16008-16009 | 2 | clock_subtick | code 4000:33d8-33e7; diff: varies across saves | 4000:2934 |
-| 0x1600a-1600b | 2 | clock_ticks | code 4000:33ec, 4000:3468; diff: save-to-save deltas equal elapsed game seconds exactly (e.g. +2443 over 40 min 43 s) | 4000:2934 |
-| 0x1600c-1600d | 2 | clock_seconds | code 4000:33f0-33fc; diff | 4000:2934 |
-| 0x1600e-1600f | 2 | clock_minutes | code 4000:3407-3413, display 4000:3453; diff matches the on-screen clock (44 at 09:44, 51 at 09:51, 10/11/13 at 10:xx) | 4000:2934 |
-| 0x16010-16011 | 2 | clock_hours | code 4000:341e-342a, display 4000:345c, range check 4000:38f7; diff: 9 then 10, matching the screen | 4000:2934 |
-| 0x16012-16013 | 2 | clock_day | code 4000:3430 (increment), 4000:3972 (event table index); diff: 1 in all saves | 4000:2934 |
-| 0x16014-1601f | 12 | attr_words | code 4000:296c-2985 (init), 4000:ecb4 (record staging), 4000:f002 (work struct), 4000:be3d (display struct); diff: constant | 4000:2934 |
-| 0x16020-16021 | 2 | event_select | code 4000:ee04 (dispatch), 4000:caed/cece (menu cursors), 4000:47c4/484f (mirror), 4000:3a33/3a7e (eval input); diff: 0 in all saves | 4000:2934 |
-| 0x16022-16023 | 2 | growth_stage | code reads at 4000:35f0/36a1/36db/37b3/3b5a/47f0 used as table index; diff: 0 in all saves | 4000:2934 |
-| 0x16024-16025 | 2 | condition_flags | code 4000:3723 3771 359d 36cf 3871 4297; diff: 0 in all saves | 4000:2934 |
-| 0x16026-16027 | 2 | selected_item | code 4000:4748 then item_table(si) at 4000:4781/478b; diff: 0 | 4000:2934 |
-| 0x16028-16029 | 2 | modifier_flags | code 4000:34a5-3514, 4000:36e6; written 4000:3332 33c6; diff: 0 | 4000:2934 |
-| 0x1602a-1602b | 2 | meter_d | code 4000:36d5-3705 (decay), 4000:384c (+0x200); diff: a new save verifies +0x200 and -25/min exactly over 2 minutes | 4000:2934 |
-| 0x1602c-1602d | 2 | counter_2c | code 4000:373f 4000:38f3 4000:387f-tail; diff: 0 | 4000:2934 |
-| 0x1602e-1602f | 2 | random_2e | code 4000:378f 4000:387b; diff: 0 | 4000:2934 |
-| 0x16030-16031 | 2 | action_count | code 4000:384f 4000:3812 4000:3710; diff: 0,1,2,3,4 across saves | 4000:2934 |
-| 0x16032-16033 | 2 | minute_count_180 | code 4000:3719-372b; diff: tracks the clock (40/41/44/51/70/71/75); a new save verifies the +2 rate | 4000:2934 |
-| 0x16034-16035 | 2 | minutes_meter_d_empty | code 4000:368b-368f, 4000:36d5; diff: exact (3 at 09:44, 10 at 09:51, 29/30 at 10:10/10:11 after meter_d hit 0 at 09:41) | 4000:2934 |
-| 0x16036-16037 | 2 | stat_1 | code 4000:387f-38a3; diff: 0 | 4000:2934 |
-| 0x16038-16039 | 2 | stat_2 | code 4000:38a6-38c6; diff: 0 | 4000:2934 |
-| 0x1603a-1603b | 2 | stat_3 | code 4000:38c9-38e9; diff: 0 | 4000:2934 |
-| 0x1603c-1603d | 2 | meter_a | code 4000:34c6-34ff; diff: 0x3200 decaying to 0x2c03 at -21/min | 4000:2934 |
-| 0x1603e-1603f | 2 | meter_b | code 4000:3502-353d; diff: same values as meter_a | 4000:2934 |
-| 0x16040-16041 | 2 | meter_c | code 4000:34a2-34c3, 3816, 3854; diff: +42/min verified exactly over 1/2/3/7/19-minute spans | 4000:2934 |
-| 0x16042-16043 | 2 | mode_a | code 4000:29c7, 4000:34c6; diff: 2 | 4000:2934 |
-| 0x16044-16045 | 2 | mode_b | code 4000:29cc, 4000:3502; diff: 2 | 4000:2934 |
-| 0x16046-1604b | 6 | hourly_totals | code 4000:3549-355e; diff: 0 until the 10:10 save, then 0x2d/0x2d/0x09 (the meters' high bytes) | 4000:2934 |
-| 0x1604c-1604d | 2 | eval_kind | code 4000:39b8/39c5/3a33/3a54/3b2c; diff: 0 (no evaluation reached in these saves) | 4000:2934 |
-| 0x1604e-1604f | 2 | eval_result | code 4000:39b8-3ae0 (compute), 4000:4795/482a (compare, gated to 25-30); diff: 0 | 4000:2934 |
-| 0x16050-16057 | 8 | flags_50 | code 4000:7cc1 7cd5 7d10; diff: 0 | 4000:2934 |
-| 0x16058-1608f | 56 | entry_states | code 4000:3301-3342, 7f98-8020; diff: 0 | 4000:2934 |
-| 0x16090-160bf | 48 | item_table | code 4000:2a4c, 4000:4781-478b, 7da5-7e3f; diff: byte0 0x84, rest 0 | 4000:2934 |
-| 0x160c0-160cb | 12 | entry_rolls | code 4000:3329, 33bd, 8012 (init), 4000:8fc6/9002 (roll-once use); diff: 0 | 4000:2934 |
-| 0x160cc-160cd | 2 | event_flags_cc | code 4000:7c37 7c4e 7c65, 331e/3358; diff: 0 | 4000:2934 |
-| 0x160ce-160cf | 2 | growth_type | code 4000:2a61, 4000:387f, 7d2d/7d4a; diff: 3 | 4000:2934 |
-| 0x160d0-160d3 | 4 | script_select | code 4000:7fce/7fdc (set), 4000:7f86-7fad (test), 4000:3310/3316/7ffb/8025 (reset); diff: 0xFF, 0 | 4000:2934 |
-| 0x160d4-160d7 | 4 | seen_flags | code 4000:ee31/ee5c, 80e1; diff: 0 | 4000:2934 |
-| 0x160d8-160d9 | 2 | script_counter | code 4000:80fc (compare), 4000:8277 (set), 4000:f4fe (+1); diff: 0 | 4000:2934 |
-| 0x160da-160db | 2 | ending_counter | code 4000:ee37-ee60, 8117, 8285 (script-settable); diff: 0 | 4000:2934 |
-| 0x160dc-160dd | 2 | run_count | code 4000:2d93 2dae 2c26; diff: 1 | 4000:2934 |
-| 0x160de-1645d | 896 | records | code 4000:2871-288a (scan), 4000:e7cb (pointer tables), 4000:edb7/edf2 (insert from staging buffer SRAM 15df), 4000:eca0 (stage from stats/attrs); diff: all zero in every save | 4000:2934 |
-| 0x1645e-1645f | 2 | save_counter | code 4000:2918-291c; source +1 each frame at 4000:0276; diff: strictly rising across saves | 4000:2934 |
-| 0x16460 | 1 | check | code 4000:2a8c, compared at 4000:2855/2861 and 4000:28ca/28d6; recomputed and proven on all 97 valid save images (11 distinct blocks) | 4000:2934 |
+| SRAM window 0x10014 | 1 | sram_0014 | - | 1 |
+| SRAM window 0x10114 | 1 | sram_0114 | - | 1 |
+| SRAM window 0x10214 | 1 | sram_0214 | - | 1 |
+| SRAM window 0x10314 | 1 | sram_0314 | - | 1 |
+| SRAM window 0x10414 | 1 | sram_0414 | - | 1 |
+| SRAM window 0x10514 | 1 | sram_0514 | - | 1 |
+| SRAM window 0x10614 | 1 | sram_0614 | - | 1 |
+| SRAM window 0x10714 | 1 | sram_0714 | - | 1 |
+| SRAM window 0x10814 | 1 | sram_0814 | - | 1 |
+| SRAM window 0x10900-10914 | 21 | sram_0900 | - | 16 |
+| SRAM window 0x10a00-10a17 | 24 | sram_0a00 | - | 18 |
+| SRAM window 0x10a20-10a2f | 16 | sram_0a20 | - | 42 |
+| SRAM window 0x10a34-10a43 | 16 | sram_0a34 | - | 30 |
+| SRAM window 0x10b00-10b17 | 24 | sram_0b00 | - | 35 |
+| SRAM window 0x10b20-10b61 | 66 | sram_0b20 | - | 136 |
+| SRAM window 0x10c00-10c61 | 98 | sram_0c00 | - | 150 |
+| SRAM window 0x10c66-10c85 | 32 | sram_0c66 | - | 39 |
+| SRAM window 0x10d00-10d61 | 98 | sram_0d00 | - | 175 |
+| SRAM window 0x10d66-10d85 | 32 | sram_0d66 | - | 35 |
+| SRAM window 0x10e00 | 1 | sram_0e00 | - | 3 |
+| SRAM window 0x10e01 | 1 | sram_0e01 | - | 6 |
+| SRAM window 0x10e02 | 1 | sram_0e02 | - | 4 |
+| SRAM window 0x10e03 | 1 | sram_0e03 | - | 4 |
+| SRAM window 0x10e04 | 1 | sram_0e04 | - | 5 |
+| SRAM window 0x10e05 | 1 | sram_0e05 | - | 6 |
+| SRAM window 0x10e06-10e07 | 2 | sram_0e06 | - | 2 |
+| SRAM window 0x10e08 | 1 | sram_0e08 | - | 3 |
+| SRAM window 0x10e09 | 1 | sram_0e09 | - | 2 |
+| SRAM window 0x10e0a | 1 | sram_0e0a | - | 5 |
+| SRAM window 0x10e0b | 1 | sram_0e0b | - | 2 |
+| SRAM window 0x10e0c | 1 | sram_0e0c | - | 1 |
+| SRAM window 0x10e0d | 1 | sram_0e0d | - | 3 |
+| SRAM window 0x10e0e | 1 | sram_0e0e | - | 5 |
+| SRAM window 0x10e0f-10e10 | 2 | sram_0e0f | - | 6 |
+| SRAM window 0x10e11-10e12 | 2 | sram_0e11 | - | 7 |
+| SRAM window 0x10e13-10e14 | 2 | sram_0e13 | - | 9 |
+| SRAM window 0x10e15-10e16 | 2 | sram_0e15 | - | 12 |
+| SRAM window 0x10e17 | 1 | sram_0e17 | - | 10 |
+| SRAM window 0x10e18 | 1 | sram_0e18 | - | 1 |
+| SRAM window 0x10e19 | 1 | sram_0e19 | - | 3 |
+| SRAM window 0x10e1a-10e1c | 3 | sram_0e1a | - | 2 |
+| SRAM window 0x10e1d-10e1e | 2 | sram_0e1d | - | 4 |
+| SRAM window 0x10e1f | 1 | sram_0e1f | - | 1 |
+| SRAM window 0x10e20-10e21 | 2 | sram_0e20 | - | 5 |
+| SRAM window 0x10e22 | 1 | sram_0e22 | - | 4 |
+| SRAM window 0x10e23 | 1 | sram_0e23 | - | 7 |
+| SRAM window 0x10e24 | 1 | sram_0e24 | - | 3 |
+| SRAM window 0x10e25 | 1 | sram_0e25 | - | 3 |
+| SRAM window 0x10e26 | 1 | sram_0e26 | - | 1 |
+| SRAM window 0x10e27 | 1 | sram_0e27 | - | 3 |
+| SRAM window 0x10e28 | 1 | sram_0e28 | - | 3 |
+| SRAM window 0x10e29 | 1 | sram_0e29 | - | 3 |
+| SRAM window 0x10e2a | 1 | sram_0e2a | - | 2 |
+| SRAM window 0x10e2b-10e2e | 4 | sram_0e2b | - | 5 |
+| SRAM window 0x10e2f | 1 | sram_0e2f | - | 3 |
+| SRAM window 0x10e30-10e31 | 2 | sram_0e30 | - | 15 |
+| SRAM window 0x10e32-10e33 | 2 | sram_0e32 | - | 4 |
+| SRAM window 0x10e34-10e41 | 14 | sram_0e34 | - | 33 |
+| SRAM window 0x10e42 | 1 | sram_0e42 | - | 2 |
+| SRAM window 0x10e43 | 1 | sram_0e43 | - | 3 |
+| SRAM window 0x10e44-10e46 | 3 | sram_0e44 | - | 5 |
+| SRAM window 0x10e47-10e48 | 2 | sram_0e47 | - | 5 |
+| SRAM window 0x10e49-10e61 | 25 | sram_0e49 | - | 45 |
+| SRAM window 0x10e66-10e85 | 32 | sram_0e66 | - | 38 |
+| SRAM window 0x10f00-10f3b | 60 | sram_0f00 | - | 113 |
+| SRAM window 0x11000-11001 | 2 | sram_1000 | - | 3 |
+| SRAM window 0x11002-11003 | 2 | sram_1002 | - | 3 |
+| SRAM window 0x11004-11005 | 2 | sram_1004 | - | 4 |
+| SRAM window 0x11006-11011 | 12 | sram_1006 | - | 10 |
+| SRAM window 0x11012-11013 | 2 | sram_1012 | - | 3 |
+| SRAM window 0x11014-11015 | 2 | sram_1014 | - | 3 |
+| SRAM window 0x11016-11017 | 2 | sram_1016 | - | 4 |
+| SRAM window 0x11018-1101d | 6 | sram_1018 | - | 3 |
+| SRAM window 0x1147f-11480 | 2 | sram_147f | - | 3 |
+| SRAM window 0x11481-11488 | 8 | sram_1481 | - | 6 |
+| SRAM window 0x11489-1148a | 2 | sram_1489 | - | 1 |
+| SRAM window 0x1148b-1148c | 2 | sram_148b | - | 9 |
+| SRAM window 0x1148d-1148e | 2 | sram_148d | - | 8 |
+| SRAM window 0x1148f-11490 | 2 | sram_148f | - | 9 |
+| SRAM window 0x11491-11492 | 2 | sram_1491 | - | 12 |
+| SRAM window 0x11493-11494 | 2 | sram_1493 | - | 2 |
+| SRAM window 0x11495-11496 | 2 | sram_1495 | - | 0 |
+| SRAM window 0x11497-1149e | 8 | sram_1497 | - | 11 |
+| SRAM window 0x1149f-114a0 | 2 | sram_149f | - | 7 |
+| SRAM window 0x114a1-114a2 | 2 | sram_14a1 | - | 7 |
+| SRAM window 0x114a7-114a8 | 2 | sram_14a7 | - | 12 |
+| SRAM window 0x114a9-114aa | 2 | sram_14a9 | - | 2 |
+| SRAM window 0x114ab-114ac | 2 | sram_14ab | - | 3 |
+| SRAM window 0x114ad-114ae | 2 | sram_14ad | - | 3 |
+| SRAM window 0x114af-114b0 | 2 | sram_14af | - | 1 |
+| SRAM window 0x114b1-114b2 | 2 | sram_14b1 | - | 1 |
+| SRAM window 0x114b3-114b4 | 2 | sram_14b3 | - | 1 |
+| SRAM window 0x114b5-114b6 | 2 | sram_14b5 | - | 1 |
+| SRAM window 0x114b7-114b8 | 2 | sram_14b7 | - | 1 |
+| SRAM window 0x114b9-114ba | 2 | sram_14b9 | - | 1 |
+| SRAM window 0x114bb-114bc | 2 | sram_14bb | - | 3 |
+| SRAM window 0x114bd-114be | 2 | sram_14bd | - | 3 |
+| SRAM window 0x114bf-114c0 | 2 | sram_14bf | - | 1 |
+| SRAM window 0x114c1-114c2 | 2 | sram_14c1 | - | 7 |
+| SRAM window 0x114c3-114c4 | 2 | sram_14c3 | - | 2 |
+| SRAM window 0x114c5-114c6 | 2 | sram_14c5 | - | 2 |
+| SRAM window 0x114c7-114c8 | 2 | sram_14c7 | - | 2 |
+| SRAM window 0x114d1-114d2 | 2 | sram_14d1 | - | 2 |
+| SRAM window 0x114d3-114d4 | 2 | sram_14d3 | - | 2 |
+| SRAM window 0x114d5-114d6 | 2 | sram_14d5 | - | 6 |
+| SRAM window 0x114d7-114d8 | 2 | sram_14d7 | - | 8 |
+| SRAM window 0x114d9-114da | 2 | sram_14d9 | - | 3 |
+| SRAM window 0x114db-114dc | 2 | sram_14db | - | 3 |
+| SRAM window 0x114dd-114de | 2 | sram_14dd | - | 2 |
+| SRAM window 0x114df-114e0 | 2 | sram_14df | - | 2 |
+| SRAM window 0x114e1-114e2 | 2 | sram_14e1 | - | 2 |
+| SRAM window 0x114e3-114e4 | 2 | sram_14e3 | - | 2 |
+| SRAM window 0x114e5-114e6 | 2 | sram_14e5 | - | 7 |
+| SRAM window 0x114e7-114e8 | 2 | sram_14e7 | - | 7 |
+| SRAM window 0x114e9-114ea | 2 | sram_14e9 | - | 3 |
+| SRAM window 0x114eb-114ec | 2 | sram_14eb | - | 3 |
+| SRAM window 0x114ed-114ee | 2 | sram_14ed | - | 3 |
+| SRAM window 0x114ef-114f0 | 2 | sram_14ef | - | 3 |
+| SRAM window 0x114f1-114f2 | 2 | sram_14f1 | - | 2 |
+| SRAM window 0x114f3-114f4 | 2 | sram_14f3 | - | 2 |
+| SRAM window 0x114f5-114f6 | 2 | sram_14f5 | - | 1 |
+| SRAM window 0x114f7-114f8 | 2 | sram_14f7 | - | 1 |
+| SRAM window 0x114f9-114fa | 2 | sram_14f9 | - | 1 |
+| SRAM window 0x114fb-114fc | 2 | sram_14fb | - | 1 |
+| SRAM window 0x11637-11638 | 2 | sram_1637 | - | 2 |
+| SRAM window 0x11639 | 1 | sram_1639 | - | 2 |
+| SRAM window 0x1163a | 1 | sram_163a | - | 1 |
+| SRAM window 0x1163b-1163c | 2 | sram_163b | - | 2 |
+| SRAM window 0x1163d-1163e | 2 | sram_163d | - | 1 |
+| SRAM window 0x1163f-11640 | 2 | sram_163f | - | 2 |
+| SRAM window 0x11641-11642 | 2 | sram_1641 | - | 1 |
+| SRAM window 0x11643-11644 | 2 | sram_1643 | - | 2 |
+| SRAM window 0x11645-11646 | 2 | sram_1645 | - | 1 |
+| SRAM window 0x11647-11648 | 2 | sram_1647 | - | 2 |
+| SRAM window 0x11649-1164a | 2 | sram_1649 | - | 1 |
+| SRAM window 0x1164b-1164c | 2 | sram_164b | - | 2 |
+| SRAM window 0x1164d-1164e | 2 | sram_164d | - | 1 |
+| SRAM window 0x1164f-11650 | 2 | sram_164f | - | 2 |
+| SRAM window 0x11651-11652 | 2 | sram_1651 | - | 1 |
+| SRAM window 0x11653-11654 | 2 | sram_1653 | - | 2 |
+| SRAM window 0x11655-11656 | 2 | sram_1655 | - | 1 |
+| SRAM window 0x11657-11658 | 2 | sram_1657 | - | 2 |
+| SRAM window 0x11659-1165a | 2 | sram_1659 | - | 1 |
+| SRAM window 0x1165b-1165c | 2 | sram_165b | - | 2 |
+| SRAM window 0x1165d-1165e | 2 | sram_165d | - | 1 |
+| SRAM window 0x1165f-11660 | 2 | sram_165f | - | 1 |
+| SRAM window 0x11695-11696 | 2 | sram_1695 | - | 29 |
+| SRAM window 0x11697-11698 | 2 | sram_1697 | - | 29 |
+| SRAM window 0x11699-1169a | 2 | sram_1699 | - | 2 |
+| SRAM window 0x1169b-1169c | 2 | sram_169b | - | 2 |
+| SRAM window 0x1169d-1169e | 2 | sram_169d | - | 2 |
+| SRAM window 0x1169f-116a0 | 2 | sram_169f | - | 2 |
+| SRAM window 0x116a1-116a2 | 2 | sram_16a1 | - | 2 |
+| SRAM window 0x116a3-116a4 | 2 | sram_16a3 | - | 13 |
+| SRAM window 0x116a5-116a6 | 2 | sram_16a5 | - | 4 |
+| SRAM window 0x116a7-116ac | 6 | sram_16a7 | - | 3 |
+| SRAM window 0x116ad-116ae | 2 | sram_16ad | - | 2 |
+| SRAM window 0x116af-116b0 | 2 | sram_16af | - | 4 |
+| SRAM window 0x116b1-116b8 | 8 | sram_16b1 | - | 4 |
+| SRAM window 0x116b9-116ba | 2 | sram_16b9 | - | 2 |
+| SRAM window 0x116bb-116bc | 2 | sram_16bb | - | 3 |
+| SRAM window 0x116bd-116be | 2 | sram_16bd | - | 2 |
+| SRAM window 0x116bf-116c0 | 2 | sram_16bf | - | 2 |
+| SRAM window 0x116c1-116c2 | 2 | sram_16c1 | - | 4 |
+| SRAM window 0x116c3-116c4 | 2 | sram_16c3 | - | 4 |
+| SRAM window 0x116c5-116c6 | 2 | sram_16c5 | - | 1 |
+| SRAM window 0x116cb-116d0 | 6 | sram_16cb | - | 3 |
+| SRAM window 0x116d5-116da | 6 | sram_16d5 | - | 3 |
+| SRAM window 0x116df-116e4 | 6 | sram_16df | - | 3 |
+| SRAM window 0x116e9-116ee | 6 | sram_16e9 | - | 3 |
+| SRAM window 0x116f3-116f8 | 6 | sram_16f3 | - | 3 |
+| SRAM window 0x116fd-11702 | 6 | sram_16fd | - | 4 |
+| SRAM window 0x11707-1170a | 4 | sram_1707 | - | 4 |
+| SRAM window 0x1175b-1175c | 2 | sram_175b | - | 3 |
+| SRAM window 0x1175d-1175e | 2 | sram_175d | - | 2 |
+| SRAM window 0x1175f-11760 | 2 | sram_175f | - | 1 |
+| SRAM window 0x11761-11762 | 2 | sram_1761 | - | 1 |
+| SRAM window 0x11763-118b0 | 334 | sram_1763 | - | 1 |
+| SRAM window 0x118b1-118b2 | 2 | sram_18b1 | - | 1 |
+| SRAM window 0x118b3-11930 | 126 | sram_18b3 | - | 1 |
+| SRAM window 0x11931-11932 | 2 | sram_1931 | - | 2 |
+| SRAM window 0x11933-11934 | 2 | sram_1933 | - | 2 |
+| SRAM window 0x11935-11936 | 2 | sram_1935 | - | 1 |
+| SRAM window 0x16000-16001 | 2 | save_kind | code 4000:2900/28f1/2909 store 1/4/5 before the shared copy; diff: 1 in all 11 natural saves | 4000:2934 |
+| SRAM window 0x16002-16003 | 2 | resume_scene | code 4000:28f7 (copy of the live scene id); diff: 0 in all saves | 4000:2934 |
+| SRAM window 0x16004-16005 | 2 | clock_flags | code 4000:33cf-344a, 4000:3916-396e; diff: 0 in all saves | 4000:2934 |
+| SRAM window 0x16006-16007 | 2 | clock_speed | code 4000:2951 (default), 4000:da7d (from table by menu index), 4000:33db (use); diff: 0x38 in all saves | 4000:2934 |
+| SRAM window 0x16008-16009 | 2 | clock_subtick | code 4000:33d8-33e7; diff: varies across saves | 4000:2934 |
+| SRAM window 0x1600a-1600b | 2 | clock_ticks | code 4000:33ec, 4000:3468; diff: save-to-save deltas equal elapsed game seconds exactly (e.g. +2443 over 40 min 43 s) | 4000:2934 |
+| SRAM window 0x1600c-1600d | 2 | clock_seconds | code 4000:33f0-33fc; diff | 4000:2934 |
+| SRAM window 0x1600e-1600f | 2 | clock_minutes | code 4000:3407-3413, display 4000:3453; diff matches the on-screen clock (44 at 09:44, 51 at 09:51, 10/11/13 at 10:xx) | 4000:2934 |
+| SRAM window 0x16010-16011 | 2 | clock_hours | code 4000:341e-342a, display 4000:345c, range check 4000:38f7; diff: 9 then 10, matching the screen | 4000:2934 |
+| SRAM window 0x16012-16013 | 2 | clock_day | code 4000:3430 (increment), 4000:3972 (event table index); diff: 1 in all saves | 4000:2934 |
+| SRAM window 0x16014-1601f | 12 | attr_words | code 4000:296c-2985 (init), 4000:ecb4 (record staging), 4000:f002 (work struct), 4000:be3d (display struct); diff: constant | 4000:2934 |
+| SRAM window 0x16020-16021 | 2 | event_select | code 4000:ee04 (dispatch), 4000:caed/cece (menu cursors), 4000:47c4/484f (mirror), 4000:3a33/3a7e (eval input); diff: 0 in all saves | 4000:2934 |
+| SRAM window 0x16022-16023 | 2 | growth_stage | code reads at 4000:35f0/36a1/36db/37b3/3b5a/47f0 used as table index; diff: 0 in all saves | 4000:2934 |
+| SRAM window 0x16024-16025 | 2 | condition_flags | code 4000:3723 3771 359d 36cf 3871 4297; diff: 0 in all saves | 4000:2934 |
+| SRAM window 0x16026-16027 | 2 | selected_item | code 4000:4748 then item_table(si) at 4000:4781/478b; diff: 0 | 4000:2934 |
+| SRAM window 0x16028-16029 | 2 | modifier_flags | code 4000:34a5-3514, 4000:36e6; written 4000:3332 33c6; diff: 0 | 4000:2934 |
+| SRAM window 0x1602a-1602b | 2 | meter_d | code 4000:36d5-3705 (decay), 4000:384c (+0x200); diff: a new save verifies +0x200 and -25/min exactly over 2 minutes | 4000:2934 |
+| SRAM window 0x1602c-1602d | 2 | counter_2c | code 4000:373f 4000:38f3 4000:387f-tail; diff: 0 | 4000:2934 |
+| SRAM window 0x1602e-1602f | 2 | random_2e | code 4000:378f 4000:387b; diff: 0 | 4000:2934 |
+| SRAM window 0x16030-16031 | 2 | action_count | code 4000:384f 4000:3812 4000:3710; diff: 0,1,2,3,4 across saves | 4000:2934 |
+| SRAM window 0x16032-16033 | 2 | minute_count_180 | code 4000:3719-372b; diff: tracks the clock (40/41/44/51/70/71/75); a new save verifies the +2 rate | 4000:2934 |
+| SRAM window 0x16034-16035 | 2 | minutes_meter_d_empty | code 4000:368b-368f, 4000:36d5; diff: exact (3 at 09:44, 10 at 09:51, 29/30 at 10:10/10:11 after meter_d hit 0 at 09:41) | 4000:2934 |
+| SRAM window 0x16036-16037 | 2 | stat_1 | code 4000:387f-38a3; diff: 0 | 4000:2934 |
+| SRAM window 0x16038-16039 | 2 | stat_2 | code 4000:38a6-38c6; diff: 0 | 4000:2934 |
+| SRAM window 0x1603a-1603b | 2 | stat_3 | code 4000:38c9-38e9; diff: 0 | 4000:2934 |
+| SRAM window 0x1603c-1603d | 2 | meter_a | code 4000:34c6-34ff; diff: 0x3200 decaying to 0x2c03 at -21/min | 4000:2934 |
+| SRAM window 0x1603e-1603f | 2 | meter_b | code 4000:3502-353d; diff: same values as meter_a | 4000:2934 |
+| SRAM window 0x16040-16041 | 2 | meter_c | code 4000:34a2-34c3, 3816, 3854; diff: +42/min verified exactly over 1/2/3/7/19-minute spans | 4000:2934 |
+| SRAM window 0x16042-16043 | 2 | mode_a | code 4000:29c7, 4000:34c6; diff: 2 | 4000:2934 |
+| SRAM window 0x16044-16045 | 2 | mode_b | code 4000:29cc, 4000:3502; diff: 2 | 4000:2934 |
+| SRAM window 0x16046-1604b | 6 | hourly_totals | code 4000:3549-355e; diff: 0 until the 10:10 save, then 0x2d/0x2d/0x09 (the meters' high bytes) | 4000:2934 |
+| SRAM window 0x1604c-1604d | 2 | eval_kind | code 4000:39b8/39c5/3a33/3a54/3b2c; diff: 0 (no evaluation reached in these saves) | 4000:2934 |
+| SRAM window 0x1604e-1604f | 2 | eval_result | code 4000:39b8-3ae0 (compute), 4000:4795/482a (compare, gated to 25-30); diff: 0 | 4000:2934 |
+| SRAM window 0x16050-16057 | 8 | flags_50 | code 4000:7cc1 7cd5 7d10; diff: 0 | 4000:2934 |
+| SRAM window 0x16058-1608f | 56 | entry_states | code 4000:3301-3342, 7f98-8020; diff: 0 | 4000:2934 |
+| SRAM window 0x16090-160bf | 48 | item_table | code 4000:2a4c, 4000:4781-478b, 7da5-7e3f; diff: byte0 0x84, rest 0 | 4000:2934 |
+| SRAM window 0x160c0-160cb | 12 | entry_rolls | code 4000:3329, 33bd, 8012 (init), 4000:8fc6/9002 (roll-once use); diff: 0 | 4000:2934 |
+| SRAM window 0x160cc-160cd | 2 | event_flags_cc | code 4000:7c37 7c4e 7c65, 331e/3358; diff: 0 | 4000:2934 |
+| SRAM window 0x160ce-160cf | 2 | growth_type | code 4000:2a61, 4000:387f, 7d2d/7d4a; diff: 3 | 4000:2934 |
+| SRAM window 0x160d0-160d3 | 4 | script_select | code 4000:7fce/7fdc (set), 4000:7f86-7fad (test), 4000:3310/3316/7ffb/8025 (reset); diff: 0xFF, 0 | 4000:2934 |
+| SRAM window 0x160d4-160d7 | 4 | seen_flags | code 4000:ee31/ee5c, 80e1; diff: 0 | 4000:2934 |
+| SRAM window 0x160d8-160d9 | 2 | script_counter | code 4000:80fc (compare), 4000:8277 (set), 4000:f4fe (+1); diff: 0 | 4000:2934 |
+| SRAM window 0x160da-160db | 2 | ending_counter | code 4000:ee37-ee60, 8117, 8285 (script-settable); diff: 0 | 4000:2934 |
+| SRAM window 0x160dc-160dd | 2 | run_count | code 4000:2d93 2dae 2c26; diff: 1 | 4000:2934 |
+| SRAM window 0x160de-1645d | 896 | records | code 4000:2871-288a (scan), 4000:e7cb (pointer tables), 4000:edb7/edf2 (insert from staging buffer SRAM 15df), 4000:eca0 (stage from stats/attrs); diff: all zero in every save | 4000:2934 |
+| SRAM window 0x1645e-1645f | 2 | save_counter | code 4000:2918-291c; source +1 each frame at 4000:0276; diff: strictly rising across saves | 4000:2934 |
+| SRAM window 0x16460 | 1 | check | code 4000:2a8c, compared at 4000:2855/2861 and 4000:28ca/28d6; recomputed and proven on all 97 valid save images (11 distinct blocks) | 4000:2934 |
 
 ## Game code that changes saved values (183)
 

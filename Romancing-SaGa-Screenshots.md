@@ -31,7 +31,7 @@ Part of [Romancing SaGa](Romancing-SaGa); all games: [Home](Home). Emulator scre
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/romancing-saga/debug/r5c-consumer-watch-21-snap3000.png"><img src="images/romancing-saga/debug/r5c-consumer-watch-21-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/romancing-saga/debug/screen-cc215220e7.png"><img src="images/romancing-saga/debug/screen-cc215220e7.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 
 ## Other screens reached by automated play (11)

@@ -33,8 +33,8 @@ Part of [Puzzle Bobble](Puzzle-Bobble); all games: [Home](Home). Emulator screen
 ## Link play (two consoles) (4)
 
 <table>
-<tr><td><a href="images/puzzle-bobble/link-play/consoleA.png"><img src="images/puzzle-bobble/link-play/consoleA.png" width="224" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/link-play/consoleB.png"><img src="images/puzzle-bobble/link-play/consoleB.png" width="224" alt="Puzzle Bobble"></a></td><td><a href="images/puzzle-bobble/link-play/consoleA-2.png"><img src="images/puzzle-bobble/link-play/consoleA-2.png" width="224" alt="Puzzle Bobble"></a></td></tr>
-<tr><td><a href="images/puzzle-bobble/link-play/consoleB-2.png"><img src="images/puzzle-bobble/link-play/consoleB-2.png" width="224" alt="Puzzle Bobble"></a></td></tr>
+<tr><td valign="top"><a href="images/puzzle-bobble/link-play/consoleA.png"><img src="images/puzzle-bobble/link-play/consoleA.png" width="224" alt="Console A: assigned player 1, waiting for the link"></a><br><sub>Console A: assigned player 1, waiting for the link</sub></td><td valign="top"><a href="images/puzzle-bobble/link-play/consoleB.png"><img src="images/puzzle-bobble/link-play/consoleB.png" width="224" alt="Console B: assigned player 2, waiting for the link"></a><br><sub>Console B: assigned player 2, waiting for the link</sub></td><td valign="top"><a href="images/puzzle-bobble/link-play/consoleA-2.png"><img src="images/puzzle-bobble/link-play/consoleA-2.png" width="224" alt="Console A: versus match in progress"></a><br><sub>Console A: versus match in progress</sub></td></tr>
+<tr><td valign="top"><a href="images/puzzle-bobble/link-play/consoleB-2.png"><img src="images/puzzle-bobble/link-play/consoleB-2.png" width="224" alt="Console B: the same match"></a><br><sub>Console B: the same match</sub></td></tr>
 </table>
 
 ## Debug and hidden features (10)

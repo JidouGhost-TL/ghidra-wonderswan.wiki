@@ -34,6 +34,6 @@ Part of [Kurupara](Kurupara); all games: [Home](Home). Emulator screenshots of t
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/kurupara/debug/kuru-after-clear.png"><img src="images/kurupara/debug/kuru-after-clear.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kurupara/debug/r5c-kuru-seed-keys-snap600.png"><img src="images/kurupara/debug/r5c-kuru-seed-keys-snap600.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/kurupara/debug/kuru-after-clear.png"><img src="images/kurupara/debug/kuru-after-clear.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kurupara/debug/screen-01f97c8156.png"><img src="images/kurupara/debug/screen-01f97c8156.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

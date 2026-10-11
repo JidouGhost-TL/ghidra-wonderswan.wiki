@@ -24,6 +24,6 @@ Part of [Tetris](Tetris); all games: [Home](Home). Emulator screenshots of the u
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/tetris/debug/debug5m-mono-boot-a-held-title-1100.png"><img src="images/tetris/debug/debug5m-mono-boot-a-held-title-1100.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/tetris/debug/screen-4c1fead93d.png"><img src="images/tetris/debug/screen-4c1fead93d.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

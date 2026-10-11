@@ -4,7 +4,7 @@
 
 <a href="images/arc-the-lad-kishin-fukkatsu/title-menus/f000950.png"><img src="images/arc-the-lad-kishin-fukkatsu/title-menus/f000950.png" width="224" alt="Arc the Lad: Kishin Fukkatsu screenshot"></a>
 
-**Arc the Lad: Kishin Fukkatsu** (Japanese: アークザラッド 機神復活) is a WonderSwan Color game. **Release:** Japan: 4 July 2002. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`).
+**Arc the Lad: Kishin Fukkatsu** (Japanese: アークザラッド 機神復活) is a WonderSwan Color game. **Release:** Japan: 4 July 2002. It was probably developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`).
 
 **What's documented here:** developer debug menu (DEBUG MODE SELECT), battle setup (BATTLE DEBUG MODE), effect viewer (EFFECT DEBUG MODE), map and character warp (MAP & CHARA DEBUG MODE) and more that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -27,7 +27,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug menu (DEBUG MODE SELECT)
 
-**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
 A leftover developer hub titled "== DEBUG MODE SELECT ==" with the build date and time at the top. It picks one of seven modes by number: 00 AREAMAP (the normal game, world map), 01 MAP & CHARACTER, 02 EFFECT, 03 MESSAGE VIEW (empty, does nothing), 04 V&P DEMO, 05 SOUND and 06 BATTLE. X2 / X4 change MODE NO.; START enters the mode shown.
 
@@ -47,7 +47,7 @@ A leftover developer hub titled "== DEBUG MODE SELECT ==" with the build date an
 
 ### Battle setup (BATTLE DEBUG MODE)
 
-**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
 Starts any battle directly: choose the battle map, three party members with their levels, and a battle mode. Default shows MAP NOARISU NO MORI with ELC, LIEZA and SHU. X3 moves between rows and X2 / X4 change the value.
 
@@ -68,7 +68,7 @@ Starts any battle directly: choose the battle map, three party members with thei
 
 ### Effect viewer (EFFECT DEBUG MODE)
 
-**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
 A test screen for spell and battle effects: pick an effect number (EFCT NO., each with a name such as 0010 SLEEPWIND3, 0020 CONFUSION3, 0021 FORCERING1) plus the map and character to show it on, then play it.
 
@@ -89,7 +89,7 @@ A test screen for spell and battle effects: pick an effect number (EFCT NO., eac
 
 ### Map and character warp (MAP & CHARA DEBUG MODE)
 
-**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
 A warp screen: choose a map type and number, X/Y start position, the character and an action type, then jump straight onto that map. Example fields: MAP TYPE 02 - TOWN, MAP NO. 00 - RINO, CHR NO. 00 - ELC. X1 / X3 move the cursor; A raises the selected value by one and B lowers it (X2 / X4 do nothing here). Changing MAP TYPE or MAP NO. also sets MAP X/Y to that map's start point; unused map numbers are skipped.
 
@@ -111,7 +111,7 @@ A warp screen: choose a map type and number, X/Y start position, the character a
 
 ### Sound test (ARCTHELAD SOUND DEBUG MODE)
 
-**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
 A sound test with a BGM (music) number and an SE (sound effect) number. As the on-screen help "A:Y4<BGM>Y2 / B:X4<SE>X2" says: Y4 / Y2 change the BGM number and A plays it; X4 / X2 change the SE number and B plays it.
 
@@ -132,7 +132,7 @@ A sound test with a BGM (music) number and an SE (sound effect) number. As the o
 
 ### Demo player (V&P DEMO DEBUG MODE)
 
-**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
 A screen that selects a story demo by number (DEMO NO.) and plays it.
 
@@ -152,17 +152,17 @@ A screen that selects a story demo by number (DEMO NO.) and plays it.
 <tr><td valign="top"><a href="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-ring.png"><img src="images/arc-the-lad-kishin-fukkatsu/debug/arc-vp-demo-ring.png" width="224" alt="The demo runs on to the battle command ring."></a><br><sub>The demo runs on to the battle command ring.</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Unused battle data block**: A block of battle data that is thought to belong to the battle debug mode. It has no menu or trigger of its own. (partly left in the code; no way in)
+- **Unused battle data block**: A block of battle data that is thought to belong to the battle debug mode. It has no menu or trigger of its own. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Arc the Lad: Kishin Fukkatsu save map](Arc-the-Lad-Kishin-Fukkatsu-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/arc-the-lad-kishin-fukkatsu/arc-the-lad-kishin-fukkatsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -173,10 +173,11 @@ Found in the game code, but not reachable in the game and without a patch:
 - The file list shows the place name, play time (hours:minutes) and the level, HP and MP of the party members.
 - To load, choose Load on the title screen (already selected when a save exists) and pick a file. Continue appears instead when only a suspended game exists.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x28-0x595 (1,390 bytes) <-> RAM 0x0800
+- SRAM 0x28-0x595 (1,390 bytes) <-> RAM 0x800
 
 **Checksum:** Each save file and the suspend slot end with a plain 16-bit sum of all their bytes from the slot start (including the 8-byte marker) through the last data byte, stored little-endian in the 2 bytes right after the data (file 1: sum of 0020-0595 stored at 0596). It is computed at f000:32fa, written at f000:3255 and checked at f000:31f9; a file whose marker or sum mismatches is treated as empty. Verified by recomputing it over real saves made by playing.
 
@@ -190,7 +191,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
@@ -204,9 +205,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 241 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 241 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `00c0` (just pressed, 1 byte), `00c1` (just pressed, 1 byte), `015c` (held, 2 bytes), `015e` (previous frame, 2 bytes), `0160` (just pressed, 2 bytes), `0162` (just released, 2 bytes), `0164` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
 
 <details><summary>Text found in the ROM (8 strings: debug messages 7, version 1)</summary>

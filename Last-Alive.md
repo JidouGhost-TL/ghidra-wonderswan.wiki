@@ -4,9 +4,9 @@
 
 <a href="images/last-alive/title-menus/f000608.png"><img src="images/last-alive/title-menus/f000608.png" width="224" alt="Last Alive screenshot"></a>
 
-**Last Alive** (Japanese: LAST ALIVE) is a WonderSwan Color game. **Release:** Japan: 26 July 2001. It was probably developed by Daidalos and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`).
+**Last Alive** (Japanese: LAST ALIVE) is a WonderSwan Color game. **Release:** Japan: 26 July 2001. It was probably developed by Daidalos and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** hidden island selector that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,16 +18,33 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-- **Stage select** (left in the code; no way in without a patch)
-- **Developer leftover** (left in the code; no way in without a patch)
+### Hidden island selector
+
+**Needs a patch:** [download b83menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-alive/b83menu.ips) (20 bytes) · Tested in Mesen 2.
+
+Island choice on the map screen: South, North and a third island; the third island starts a separate story opening.
+
+**How to get there** (with the patch applied):
+
+1. Go through the title (START, A) to the map; Y1 cycles islands, START/A confirms
+
+**What you should see:** Island choice on the map screen: South, North and a third island; the third island starts a separate story opening.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer leftover** (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Last Alive save map](Last-Alive-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-alive/last-alive.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -39,10 +56,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To load, turn the game on and pick Continue on the title menu; that entry appears only after a bookmark was made.
 - The erase-data entry on the same menu wipes the bookmark.
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0x1ff (512 bytes) <-> RAM 0x0b3f
+- cartridge EEPROM 0x0-0x1ff (512 bytes) <-> RAM 0xb3f
 
 **Checksum:** Each 16-byte group of the 512-byte save block ends with a 16-bit sum of the seven words before it (32 sums per copy, stored at group offset +0x0E). A mismatch in the first copy at word 0xA8 or earlier makes the loader restart from the backup copy; a later mismatch, or any backup mismatch, plus wrong magic words (0xDCA5/0x97FC), makes the loader discard the save and build a fresh one (no bookmark). Writer 4000:909F, verifier 4000:9173.
 
@@ -54,22 +72,22 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
-| server time sync: One GET (Terrors-2 URL); body[8,9,10] seed mode/seconds; 12-min timer | no | easily |
+| server time sync: One GET (Terrors-2 URL); body[8,9,10] seed mode/seconds; 12-min timer | partly | easily |
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, B, START individually; X1, X2, A are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, B, START individually; X1, X2, A are read but no individual check for them was found.
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Other: shared game-engine routine (smoothly moves the screen scroll between two positions over time).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 126 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 126 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0443` (just pressed, 2 bytes), `0445` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles) [4](https://gamefaqs.gamespot.com/wsc/581510-last-alive).
 
 <details><summary>Text found in the ROM (4 strings: library 4)</summary>

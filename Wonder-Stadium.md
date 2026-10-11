@@ -4,7 +4,7 @@
 
 <a href="images/wonder-stadium/title-menus/f000794.png"><img src="images/wonder-stadium/title-menus/f000794.png" width="224" alt="Wonder Stadium screenshot"></a>
 
-**Wonder Stadium** (Japanese: ワンダースタジアム) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cb9454a8277bb2a7d5a6e3b4ddc84194fcbb1231`).
+**Wonder Stadium** (Japanese: ワンダースタジアム) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was probably developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cb9454a8277bb2a7d5a6e3b4ddc84194fcbb1231`).
 
 **What's documented here:** partial notes on its save data; screenshots and technical notes.
 
@@ -20,6 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Wonder Stadium save map](Wonder-Stadium-Save-map): every field, where it sits and what it means.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
@@ -35,7 +36,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -59,7 +60,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 203 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 203 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0136` (held, 2 bytes), `013a` (held, 1 byte), `013b` (held, 1 byte), `013c` (held|pressed, 1 byte), `013d` (held|pressed, 1 byte), `013e` (held, 2 bytes), `0140` (just pressed, 1 byte), `0141` (just pressed, 1 byte), `0154` (held, 1 byte), `0155` (held, 1 byte), `016b` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `cb9454a8277bb2a7d5a6e3b4ddc84194fcbb1231`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `cb9454a8277bb2a7d5a6e3b4ddc84194fcbb1231`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

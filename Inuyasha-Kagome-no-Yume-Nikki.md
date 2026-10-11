@@ -4,7 +4,7 @@
 
 <a href="images/inuyasha-kagome-no-yume-nikki/title-menus/f000786.png"><img src="images/inuyasha-kagome-no-yume-nikki/title-menus/f000786.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a>
 
-**Inuyasha: Kagome no Yume Nikki** (Japanese: 犬夜叉 〜かごめの夢日記〜) is a WonderSwan Color game. **Release:** Japan: 16 November 2002. It was developed by Tomcat System and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`).
+**Inuyasha: Kagome no Yume Nikki** (Japanese: 犬夜叉 〜かごめの夢日記〜) is a WonderSwan Color game. **Release:** Japan: 16 November 2002. It was developed by Tomcat System and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`).
 
 **What's documented here:** hidden save erase screen that work on the unmodified game; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Hidden save erase screen
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A hidden maintenance screen, カートリッジ初期化 (initialise cartridge), that erases everything saved on the cartridge after a はい/いいえ (yes/no) confirmation. It works on the unmodified game with a button combination at power-on; an optional patch makes the confirmation appear at every power-on without the combination.
 
@@ -53,7 +53,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -70,9 +70,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `03c2` (held, 2 bytes), `03c4` (just pressed, 2 bytes), `03c6` (held, 1 byte), `03c7` (held, 1 byte), `03c8` (just pressed, 1 byte), `03c9` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/582950-inuyasha-kagome-no-yume-nikki) [4](https://vgmdb.net/release/20990).
 
 <details><summary>Text found in the ROM (1 strings: version 1)</summary>

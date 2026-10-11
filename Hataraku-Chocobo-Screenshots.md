@@ -30,9 +30,9 @@ Part of [Hataraku Chocobo](Hataraku-Chocobo); all games: [Home](Home). Emulator 
 <tr><td><a href="images/hataraku-chocobo/playthrough/p025.png"><img src="images/hataraku-chocobo/playthrough/p025.png" width="224" alt="Hataraku Chocobo"></a></td><td><a href="images/hataraku-chocobo/playthrough/p026.png"><img src="images/hataraku-chocobo/playthrough/p026.png" width="224" alt="Hataraku Chocobo"></a></td></tr>
 </table>
 
-## Link play (two consoles) (2)
+## Link play (two consoles) (1)
 
 <table>
-<tr><td><a href="images/hataraku-chocobo/link-play/consoleA.png"><img src="images/hataraku-chocobo/link-play/consoleA.png" width="224" alt="Hataraku Chocobo"></a></td><td><a href="images/hataraku-chocobo/link-play/consoleA.png"><img src="images/hataraku-chocobo/link-play/consoleA.png" width="224" alt="Hataraku Chocobo"></a></td></tr>
+<tr><td valign="top"><a href="images/hataraku-chocobo/link-play/consoleA.png"><img src="images/hataraku-chocobo/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: exchange complete"></a><br><sub>Both consoles show the same screen: exchange complete</sub></td></tr>
 </table>
 

@@ -4,7 +4,7 @@
 
 <a href="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/title-menus/f000422.png"><img src="images/one-piece-treasure-wars-2-buggy-land-e-youkoso/title-menus/f000422.png" width="224" alt="One Piece: Treasure Wars 2: Buggy Land e Youkoso screenshot"></a>
 
-**One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
+**One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
 
 **What's documented here:** event script self-test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Event script self-test
 
-**Needs a patch:** [download script-selftest-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-treasure-wars-2-buggy-land-e-youkoso/script-selftest-v2.ips) (16 bytes) · Tested in an emulator.
+**Needs a patch:** [download script-selftest-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-treasure-wars-2-buggy-land-e-youkoso/script-selftest-v2.ips) (16 bytes) · Tested in Mesen 2.
 
 A block of developer test messages for the game's event script system, left unused in the game. It prints a page for each check: バンクジャンプせいこう (bank jump success), a text-display test that names an item (レッドピース, Red Piece), a flag jump test, then "flag was off", "setting the flag", "flag was on" and "resetting the flag", and starts over.
 
@@ -50,7 +50,7 @@ A block of developer test messages for the game's event script system, left unus
 
 **Detailed save map:** [One Piece: Treasure Wars 2: Buggy Land e Youkoso save map](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -61,10 +61,11 @@ A block of developer test messages for the game's event script system, left unus
 - CONTINUE is offered iff the A1 in-use word != 0 (tested by 6000:245a -> 4000:02f8); loading re-verifies the checksum and refuses on mismatch.
 - Type-B slots are never written by this path (in-use test 4000:0472 unreferenced; B empty in all 92 saves).
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x32-0x4f (30 bytes) <-> RAM 0x0aaa
+- SRAM 0x32-0x4f (30 bytes) <-> RAM 0xaaa
 
 **Checksum:** Each of the 5 blocks (header @0x20/0x9C, A0 @0xBC/0xABF, A1 @0xB7B/0xABF, B0 @0x163A/0xA89, B1 @0x20C3/0xA89) stores a u16 checksum equal to the bitwise NOT of the 16-bit-wrapping sum of every byte after it in the block. Verified by recomputing it over real saves made by playing.
 
@@ -85,7 +86,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -107,9 +108,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 538 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 538 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0129` (held, 2 bytes), `012d` (held, 2 bytes), `0131` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 8 MB (64 Mbit), Bandai 2003 mapper; SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2003 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles).
 
 <details><summary>Text found in the ROM (25 strings: staff credits 25)</summary>

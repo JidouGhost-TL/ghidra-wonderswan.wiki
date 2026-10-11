@@ -4,13 +4,18 @@
 # JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode a Taikyoku Igo - Heisei Kiin (WonderSwan) cartridge-SRAM image.
 
-Usage:
-  python3 parse_save.py <save file> [more files]   decode to pretty JSON
-  python3 parse_save.py --fix <in> <out>            copy <in> to <out> with a
-                                                    valid resume key written
-
 The game has no checksum; the 32-byte resume key at 0x1E4 is the only
 protection, so "checksum_ok" reports the key match.
+Standard library only, Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 import json
@@ -188,16 +193,17 @@ def decode_file(path):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        src, dst = argv[2], argv[3]
-        d = bytearray(open(src, "rb").read())
-        if len(d) != SRAM_SIZE:
-            sys.exit(f"--fix needs a {SRAM_SIZE}-byte SRAM image")
-        d[0x1E4:0x204] = KEY
-        open(dst, "wb").write(bytes(d))
-        print(json.dumps({"fixed": dst, "key_written": KEY_TEXT},
-                         ensure_ascii=False, indent=2))
-        return
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2 or argv[1].startswith("--"):
         sys.exit(__doc__)
     out = [decode_file(p) for p in argv[1:]]

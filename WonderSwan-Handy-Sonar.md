@@ -4,7 +4,7 @@
 
 <a href="images/wonderswan-handy-sonar/title-menus/f000182.png"><img src="images/wonderswan-handy-sonar/title-menus/f000182.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a>
 
-**WonderSwan Handy Sonar** (Japanese: ワンダースワンハンディーソナー) is a WonderSwan game. **Release:** Japan: 13 May 1999. It was probably developed and published by Bandai. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `a1691ef96097c409b56c77f1d4c731fbfb3f386b`).
+**WonderSwan Handy Sonar** (Japanese: ワンダースワンハンディーソナー) is a WonderSwan game. **Release:** Japan: 13 May 1999. It was probably developed and published by Bandai. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `a1691ef96097c409b56c77f1d4c731fbfb3f386b`).
 
 **What's documented here:** screenshots and technical notes.
 
@@ -26,7 +26,7 @@ The game reads X3, X4, Y1, Y2, Y3, Y4, START. Its code checks START individually
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -38,7 +38,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 129 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 129 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0155` (held|repeat, 1 byte), `0157` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X3, 20=X4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `a1691ef96097c409b56c77f1d4c731fbfb3f386b`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `a1691ef96097c409b56c77f1d4c731fbfb3f386b`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

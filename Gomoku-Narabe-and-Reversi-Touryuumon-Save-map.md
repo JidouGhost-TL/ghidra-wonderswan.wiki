@@ -2,9 +2,9 @@
 
 Part of [Gomoku Narabe & Reversi Touryuumon](Gomoku-Narabe-and-Reversi-Touryuumon#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gomoku-narabe-and-reversi-touryuumon/gomoku-narabe-and-reversi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (30 fields, 25 confirmed)
@@ -46,27 +46,29 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (19)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x17d00 | 4 | save_signature | code 8000:0743 write, 8000:0802 check, ROM a29b:000E bytes 4D 53 01 03; boot-time reads a test save | 8000:0743 |
-| 0x17d04 | 1 | opt_bgm_on | code 8000:B129, 8000:008F, 8000:5248; shot a test save; diff test saves | 8000:AD3E,8000:5241 |
-| 0x17d05 | 1 | opt_se_on | code 8000:B130, 8000:009F; diff test saves | 8000:AD3E,8000:5241 |
-| 0x17d06 | 1 | opt_cursor_style | code 8000:B121, 8000:6266 branches; diff test saves; shot a test save | 8000:AD3E,8000:5241 |
-| 0x17d07 | 1 | opt_saved | code 8000:B133, 8000:077B/0775; diff test saves | 8000:AD3E,8000:0775 |
-| 0x17d08 | 1 | gomoku_free_saved | code 8000:609F/60F4/078F; diffs test saves, test saves, test saves | 8000:6005,8000:60A9,8000:0789 |
-| 0x17d09 | 4 | gomoku_free_header | code 8000:606E-6082, 8000:61A0-61BC; test save: 00 01 01 01 | 8000:6005 |
-| 0x17d0d | 225 | gomoku_free_board | code 8000:6034-6068, 8000:6162-619D; diffs test saves, a test save pixel check | 8000:6005 |
-| 0x17dee | 1 | reversi_free_saved | code 8000:7A5C/7AB1/07A3; diff test saves | 8000:79C7,8000:7A66,8000:079D |
-| 0x17def | 3 | reversi_free_header | code 8000:7A31-7A3F, 8000:7B56-7B6A; test save: 00 00 00 | 8000:79C7 |
-| 0x17df2 | 64 | reversi_free_board | code 8000:79F2-7A2E, 8000:7B15-7B53; a test save save==work RAM, transpose to screen | 8000:79C7 |
-| 0x17e32 | 1 | gomoku_tour_active | code 8000:B51C/6098/07BC/5878; diff test saves | 8000:B47B,8000:6005,8000:07B1,8000:5A0D |
-| 0x17e33 | 4 | gomoku_tour_header | code 8000:606E-6082 tournament branch; test save: 00 00 00 02, test save: 00 01 01 02 | 8000:6005 |
-| 0x17e37 | 225 | gomoku_tour_board | code 8000:6034-6068, 8000:60EE/B50D/5878/613F; diffs test saves-a test save | 8000:6005,8000:60A9,8000:B47B |
-| 0x17f18 | 1 | gomoku_tour_wins | code 8000:7798 inc, 8000:B503/6C3A show; always 0 in tree | 8000:754D,8000:B47B,8000:07B1,8000:5A0D,8000:B735 |
-| 0x17f19 | 1 | reversi_tour_active | code 8000:B549/7A55/07D5/590D; never played | 8000:B47B,8000:79C7,8000:07CA,8000:5A0D |
-| 0x17f1a | 3 | reversi_tour_header | code 8000:7A31-7A3F tournament branch; never played | 8000:79C7 |
-| 0x17f1d | 64 | reversi_tour_board | code 8000:79F2-7A2E, 8000:7AAB/B53A/5914/7AFB; never played | 8000:79C7,8000:7A66,8000:B47B |
-| 0x17f5d | 1 | reversi_tour_wins | code 8000:99C7 inc, 8000:B530/8C53 show; always 0 in tree | 8000:99C7,8000:B47B,8000:07CA,8000:5A0D,8000:B73D |
+| SRAM window 0x17d00 | 4 | save_signature | code 8000:0743 write, 8000:0802 check, ROM a29b:000E bytes 4D 53 01 03; boot-time reads a test save | 8000:0743 |
+| SRAM window 0x17d04 | 1 | opt_bgm_on | code 8000:B129, 8000:008F, 8000:5248; shot a test save; diff test saves | 8000:AD3E,8000:5241 |
+| SRAM window 0x17d05 | 1 | opt_se_on | code 8000:B130, 8000:009F; diff test saves | 8000:AD3E,8000:5241 |
+| SRAM window 0x17d06 | 1 | opt_cursor_style | code 8000:B121, 8000:6266 branches; diff test saves; shot a test save | 8000:AD3E,8000:5241 |
+| SRAM window 0x17d07 | 1 | opt_saved | code 8000:B133, 8000:077B/0775; diff test saves | 8000:AD3E,8000:0775 |
+| SRAM window 0x17d08 | 1 | gomoku_free_saved | code 8000:609F/60F4/078F; diffs test saves, test saves, test saves | 8000:6005,8000:60A9,8000:0789 |
+| SRAM window 0x17d09 | 4 | gomoku_free_header | code 8000:606E-6082, 8000:61A0-61BC; test save: 00 01 01 01 | 8000:6005 |
+| SRAM window 0x17d0d | 225 | gomoku_free_board | code 8000:6034-6068, 8000:6162-619D; diffs test saves, a test save pixel check | 8000:6005 |
+| SRAM window 0x17dee | 1 | reversi_free_saved | code 8000:7A5C/7AB1/07A3; diff test saves | 8000:79C7,8000:7A66,8000:079D |
+| SRAM window 0x17def | 3 | reversi_free_header | code 8000:7A31-7A3F, 8000:7B56-7B6A; test save: 00 00 00 | 8000:79C7 |
+| SRAM window 0x17df2 | 64 | reversi_free_board | code 8000:79F2-7A2E, 8000:7B15-7B53; a test save save==work RAM, transpose to screen | 8000:79C7 |
+| SRAM window 0x17e32 | 1 | gomoku_tour_active | code 8000:B51C/6098/07BC/5878; diff test saves | 8000:B47B,8000:6005,8000:07B1,8000:5A0D |
+| SRAM window 0x17e33 | 4 | gomoku_tour_header | code 8000:606E-6082 tournament branch; test save: 00 00 00 02, test save: 00 01 01 02 | 8000:6005 |
+| SRAM window 0x17e37 | 225 | gomoku_tour_board | code 8000:6034-6068, 8000:60EE/B50D/5878/613F; diffs test saves-a test save | 8000:6005,8000:60A9,8000:B47B |
+| SRAM window 0x17f18 | 1 | gomoku_tour_wins | code 8000:7798 inc, 8000:B503/6C3A show; always 0 in tree | 8000:754D,8000:B47B,8000:07B1,8000:5A0D,8000:B735 |
+| SRAM window 0x17f19 | 1 | reversi_tour_active | code 8000:B549/7A55/07D5/590D; never played | 8000:B47B,8000:79C7,8000:07CA,8000:5A0D |
+| SRAM window 0x17f1a | 3 | reversi_tour_header | code 8000:7A31-7A3F tournament branch; never played | 8000:79C7 |
+| SRAM window 0x17f1d | 64 | reversi_tour_board | code 8000:79F2-7A2E, 8000:7AAB/B53A/5914/7AFB; never played | 8000:79C7,8000:7A66,8000:B47B |
+| SRAM window 0x17f5d | 1 | reversi_tour_wins | code 8000:99C7 inc, 8000:B530/8C53 show; always 0 in tree | 8000:99C7,8000:B47B,8000:07CA,8000:5A0D,8000:B73D |
 
 ## Game code that changes saved values (23)
 

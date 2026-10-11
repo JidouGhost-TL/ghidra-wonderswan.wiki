@@ -4,12 +4,14 @@
 """Decode Kaze no Klonoa - Moonlight Museum (WonderSwan) save images to JSON.
 
 Usage:
-  python3 parse_save.py <save file> [more files]   # .sram and/or .ieep
-  python3 parse_save.py --fix <in> <out>            # rewrite checksum(s)
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
 
-No checksums exist in this format (protection = signature + FEFE markers only),
-so --fix just copies the file through after validating it.
-Stdlib only, Python 3.11+.
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -201,15 +203,17 @@ def parse_file(path):
 
 
 def main(argv):
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
-            sys.exit("usage: parse_save.py --fix <in> <out>")
-        src, dst = argv[2], argv[3]
-        res = parse_file(src)  # validates
-        open(dst, "wb").write(open(src, "rb").read())
-        print(f"{src}: valid={res['valid']} checksum=none "
-              f"(nothing to rewrite; copied unchanged to {dst})")
-        return
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         sys.exit("usage: parse_save.py <save file> [more files] | --fix <in> <out>")
     results = [parse_file(p) for p in argv[1:]]

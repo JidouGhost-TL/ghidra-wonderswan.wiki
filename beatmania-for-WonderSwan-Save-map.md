@@ -2,9 +2,9 @@
 
 Part of [beatmania for WonderSwan](beatmania-for-WonderSwan#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/beatmania-for-wonderswan/beatmania-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (60 fields, 20 confirmed)
@@ -76,40 +76,42 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (32)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10002 | 4 | sram_magic | decompiled f000:ff00 (check + write); diff blank->first-start | f000:ff00 |
-| 0x10080 | 4 | sram_options | writer 7000:10a9 disassembled (option A); loader 7000:1774 decompiled (clamps); zero in all 186 saves | 7000:10a9,7000:1244,7000:124b,7000:1252 |
-| 0x10084 | 2 | sram_songs_unlocked | decompiled f000:ff00 (default 5), e000:6b46 (OR bit, PC 6d50); trace; diff | e000:6b46,f000:ff00 |
-| 0x10086 | 2 | sram_extras_unlocked | decompiled e000:6630 (OR 0x10/extra bits at clear), e000:69bd (expand); code e000:6781/6793 | e000:6630,e000:6781,e000:6793,f000:ff00(combo) |
-| 0x1008a | 1 | sram_extra_flag | decompiled e000:6630 (=1 at clear); code e000:6787; loader 7000:1774 | e000:6630,e000:6787,f000:ff00(combo) |
-| 0x1008b | 1 | sram_practice_progress | decompiled e000:6630 practice driver (=1 started, =2 full gauge); code e000:680d/6827; loader tests ==2 | e000:6630,e000:680d,e000:6827 |
-| 0x1008e | 3 | sram_clear_flags | decompiled e000:6630 game-over path (=1); code e000:6760/676e/6799 | e000:6630,e000:6760,e000:676e,e000:6799 |
-| 0x10091 | 1 | sram_link_clear | decompiled e000:6b46 (set when play_type == 2); zero in all saves | e000:6b46 |
-| 0x10092 | 1 | sram_continue_chosen | disassembled 7000:0a7a (MOV ES:[0x92],1 then sequencer); code 7000:0e58; zero in all saves | 7000:0a7a,7000:0e58,7000:0ea1,7000:0ee9 |
-| 0x10093 | 1 | sram_stage_in_progress | diff (0->1 start, 1->0 result); disassembled e000:6890 (=1); decompiled e000:6b46 (=0); trace PC 6d82 | e000:6890,e000:6b46,e000:6630 |
-| 0x10095 | 1 | sram_game_mode | diff (0->2 pick, 2->0 back-out); disassembled 7000:0e4e; decompiled e000:6630/6b46 (clears); verified save | 7000:0e4e,7000:0e97,7000:0edf,e000:6630,e000:6b46 |
-| 0x10096 | 1 | sram_course | decompiled e000:6ea7/6f81/7003/6630 (reads); code 7000:55d2; zero in all saves | 7000:55d2,7000:5450 |
-| 0x10097 | 1 | sram_play_type | disassembled e000:0065/007b (=1, =2 on link detect); decompiled e000:6630 (=0), e000:6b46/6f81 (==2 tests) | e000:0065,e000:007b,e000:6630 |
-| 0x10098 | 1 | sram_current_song | diff (0->1); disassembled 7000:544c; decompiled e000:6b46/6630 (reads) | 7000:544c,e000:6acf,e000:6ade |
-| 0x10099 | 1 | sram_current_stage | diff (0->1); decompiled e000:6b46 (read/inc), e000:6630 (++, practice); code 7000:5c45 | 7000:5c45,e000:6630,e000:6b46 |
-| 0x1009c | 2 | sram_songs_cleared_game | decompiled e000:6b46 (OR bit when gauge ok), e000:690e (reset); code e000:6d67 | e000:6b46,e000:690e |
-| 0x1009e | 4 | sram_stage_score | diff (=1948, screen 001948); decompiled e000:6b46 (BCD convert); trace PCs 6be5/6be9 | e000:6b46 |
-| 0x100a2 | 2 | sram_stage_notes | diff (=426, recomputed); decompiled e000:6b46; trace PC 6b8c | e000:6b46 |
-| 0x100a4 | 4 | sram_total_score | diff (=1948; 0 on retry); decompiled e000:6b46 (+= score + bonuses); disassembled e000:691f prelude; trace PCs 6bf4/6bf8 | e000:6b46,e000:691f |
-| 0x100a8 | 4 | sram_total_before_stage | decompiled e000:6b46 (copy); trace PCs 6b92/6b98 (same-value rewrite) | e000:6b46 |
-| 0x100ac | 1 | sram_grade | diff (=7, recomputed); decompiled e000:6b46 (7-total/50000); trace PC 6c81 | e000:6b46 |
-| 0x100ad | 1 | sram_ranking_place | decompiled e000:6ea7 (4-remaining); zero in all saves | e000:6ea7 |
-| 0x100ae | 0x12 | sram_game_totals | decompiled e000:6d83 (sums + formula); loader 7000:1774 (clamps); zero in all saves | e000:6d83 |
-| 0x100c0 | 8 | sram_stage_percents | diff (1,0,3,96, recomputed); decompiled e000:6b46; trace PCs 6cae/6cdb/6d08/6d35 | e000:6b46 |
-| 0x100c8 | 10 | sram_stage_songs | diff (stage1=song1); decompiled e000:6b46 (write), 7000:1774 (clamp <=13); trace PC 6b5d | e000:6b46 |
-| 0x100d4 | 0x50 | sram_stage_judgements | diff (3,1,14,408; 0,0,1,158); decompiled e000:6b46; trace PCs 6b68-6b86; RAM 0260 source byte-identical | e000:6b46 |
-| 0x1012c | 0xd8 | sram_rankings | decompiled e000:6ea7 (pick + insert), f000:ff00 (defaults from ROM), 7000:07d6 (display read) | e000:6ea7,f000:ff00 |
-| 0x10204 | 0xe | sram_song_flags | diff (songs 1-4); decompiled e000:6a14 (14-bit expand); loader reads 13 + 0x211 separately | e000:6a14 |
-| 0x10212 | 5 | sram_extra_flags | decompiled e000:69bd (expand of 0x86 OR 3); zero in all saves | e000:69bd |
-| 0x10217 | 4 | sram_entered_name | decompiled e000:6ea7 (override read); code 7000:4de2; zero in all saves | 7000:4de2 |
-| 0x1021b | 1 | sram_song_list_ready | diff (0->1 with flags, 1->0 on retry); decompiled e000:69bd (=1); loader 7000:1774 | e000:69bd,e000:697a,e000:69d4,e000:69ee |
-| 0x1021c | 1 | sram_ranking_category | diff (0->1); decompiled e000:7003 (write), e000:6ea7/6f81/6630 (reads) | e000:7003 |
+| SRAM window 0x10002 | 4 | sram_magic | decompiled f000:ff00 (check + write); diff blank->first-start | f000:ff00 |
+| SRAM window 0x10080 | 4 | sram_options | writer 7000:10a9 disassembled (option A); loader 7000:1774 decompiled (clamps); zero in all 186 saves | 7000:10a9,7000:1244,7000:124b,7000:1252 |
+| SRAM window 0x10084 | 2 | sram_songs_unlocked | decompiled f000:ff00 (default 5), e000:6b46 (OR bit, PC 6d50); trace; diff | e000:6b46,f000:ff00 |
+| SRAM window 0x10086 | 2 | sram_extras_unlocked | decompiled e000:6630 (OR 0x10/extra bits at clear), e000:69bd (expand); code e000:6781/6793 | e000:6630,e000:6781,e000:6793,f000:ff00(combo) |
+| SRAM window 0x1008a | 1 | sram_extra_flag | decompiled e000:6630 (=1 at clear); code e000:6787; loader 7000:1774 | e000:6630,e000:6787,f000:ff00(combo) |
+| SRAM window 0x1008b | 1 | sram_practice_progress | decompiled e000:6630 practice driver (=1 started, =2 full gauge); code e000:680d/6827; loader tests ==2 | e000:6630,e000:680d,e000:6827 |
+| SRAM window 0x1008e | 3 | sram_clear_flags | decompiled e000:6630 game-over path (=1); code e000:6760/676e/6799 | e000:6630,e000:6760,e000:676e,e000:6799 |
+| SRAM window 0x10091 | 1 | sram_link_clear | decompiled e000:6b46 (set when play_type == 2); zero in all saves | e000:6b46 |
+| SRAM window 0x10092 | 1 | sram_continue_chosen | disassembled 7000:0a7a (MOV ES:[0x92],1 then sequencer); code 7000:0e58; zero in all saves | 7000:0a7a,7000:0e58,7000:0ea1,7000:0ee9 |
+| SRAM window 0x10093 | 1 | sram_stage_in_progress | diff (0->1 start, 1->0 result); disassembled e000:6890 (=1); decompiled e000:6b46 (=0); trace PC 6d82 | e000:6890,e000:6b46,e000:6630 |
+| SRAM window 0x10095 | 1 | sram_game_mode | diff (0->2 pick, 2->0 back-out); disassembled 7000:0e4e; decompiled e000:6630/6b46 (clears); verified save | 7000:0e4e,7000:0e97,7000:0edf,e000:6630,e000:6b46 |
+| SRAM window 0x10096 | 1 | sram_course | decompiled e000:6ea7/6f81/7003/6630 (reads); code 7000:55d2; zero in all saves | 7000:55d2,7000:5450 |
+| SRAM window 0x10097 | 1 | sram_play_type | disassembled e000:0065/007b (=1, =2 on link detect); decompiled e000:6630 (=0), e000:6b46/6f81 (==2 tests) | e000:0065,e000:007b,e000:6630 |
+| SRAM window 0x10098 | 1 | sram_current_song | diff (0->1); disassembled 7000:544c; decompiled e000:6b46/6630 (reads) | 7000:544c,e000:6acf,e000:6ade |
+| SRAM window 0x10099 | 1 | sram_current_stage | diff (0->1); decompiled e000:6b46 (read/inc), e000:6630 (++, practice); code 7000:5c45 | 7000:5c45,e000:6630,e000:6b46 |
+| SRAM window 0x1009c | 2 | sram_songs_cleared_game | decompiled e000:6b46 (OR bit when gauge ok), e000:690e (reset); code e000:6d67 | e000:6b46,e000:690e |
+| SRAM window 0x1009e | 4 | sram_stage_score | diff (=1948, screen 001948); decompiled e000:6b46 (BCD convert); trace PCs 6be5/6be9 | e000:6b46 |
+| SRAM window 0x100a2 | 2 | sram_stage_notes | diff (=426, recomputed); decompiled e000:6b46; trace PC 6b8c | e000:6b46 |
+| SRAM window 0x100a4 | 4 | sram_total_score | diff (=1948; 0 on retry); decompiled e000:6b46 (+= score + bonuses); disassembled e000:691f prelude; trace PCs 6bf4/6bf8 | e000:6b46,e000:691f |
+| SRAM window 0x100a8 | 4 | sram_total_before_stage | decompiled e000:6b46 (copy); trace PCs 6b92/6b98 (same-value rewrite) | e000:6b46 |
+| SRAM window 0x100ac | 1 | sram_grade | diff (=7, recomputed); decompiled e000:6b46 (7-total/50000); trace PC 6c81 | e000:6b46 |
+| SRAM window 0x100ad | 1 | sram_ranking_place | decompiled e000:6ea7 (4-remaining); zero in all saves | e000:6ea7 |
+| SRAM window 0x100ae | 0x12 | sram_game_totals | decompiled e000:6d83 (sums + formula); loader 7000:1774 (clamps); zero in all saves | e000:6d83 |
+| SRAM window 0x100c0 | 8 | sram_stage_percents | diff (1,0,3,96, recomputed); decompiled e000:6b46; trace PCs 6cae/6cdb/6d08/6d35 | e000:6b46 |
+| SRAM window 0x100c8 | 10 | sram_stage_songs | diff (stage1=song1); decompiled e000:6b46 (write), 7000:1774 (clamp <=13); trace PC 6b5d | e000:6b46 |
+| SRAM window 0x100d4 | 0x50 | sram_stage_judgements | diff (3,1,14,408; 0,0,1,158); decompiled e000:6b46; trace PCs 6b68-6b86; RAM 0260 source byte-identical | e000:6b46 |
+| SRAM window 0x1012c | 0xd8 | sram_rankings | decompiled e000:6ea7 (pick + insert), f000:ff00 (defaults from ROM), 7000:07d6 (display read) | e000:6ea7,f000:ff00 |
+| SRAM window 0x10204 | 0xe | sram_song_flags | diff (songs 1-4); decompiled e000:6a14 (14-bit expand); loader reads 13 + 0x211 separately | e000:6a14 |
+| SRAM window 0x10212 | 5 | sram_extra_flags | decompiled e000:69bd (expand of 0x86 OR 3); zero in all saves | e000:69bd |
+| SRAM window 0x10217 | 4 | sram_entered_name | decompiled e000:6ea7 (override read); code 7000:4de2; zero in all saves | 7000:4de2 |
+| SRAM window 0x1021b | 1 | sram_song_list_ready | diff (0->1 with flags, 1->0 on retry); decompiled e000:69bd (=1); loader 7000:1774 | e000:69bd,e000:697a,e000:69d4,e000:69ee |
+| SRAM window 0x1021c | 1 | sram_ranking_category | diff (0->1); decompiled e000:7003 (write), e000:6ea7/6f81/6630 (reads) | e000:7003 |
 
 ## Game code that changes saved values (29)
 

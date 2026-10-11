@@ -10,7 +10,7 @@ words 0x21-0x3FF are never used (the erase loops zero words 0x00-0x22).
 Layout (word address -> byte offset = word*2), from boot loader/init
 at ROM 5000:0000 and the runtime accessors (see the save map page on the wiki):
 
-  word 0x00  magic 0x1911 (byte 0x00=0x11, 0x01=0x19)
+word 0x00  magic 0x1911 (byte 0x00=0x11, 0x01=0x19)
   words 0x01-0x05  five option-derived constants (defaults 16/32/64/128/2)
   word 0x06  lo=[opt_cycle 0-5], hi=[opt_toggle 0/1]
   word 0x07  problem-collection progress: current problem number 1-80
@@ -27,8 +27,13 @@ progress<=80, word0x12<=18 and word0x1F<=18 (all SIGNED comparisons, JLE).
 Any failure re-initializes every word to defaults (5000:001B).
 
 Usage:
-  python3 parse_save.py <save.eeprom> [more ...]
-  python3 parse_save.py --fix <in.eeprom> <out.eeprom>   # copy; no checksum to fix
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 
@@ -130,23 +135,16 @@ def parse_image(data: bytes, name="<input>"):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        src, dst = argv[2], argv[3]
-        with open(src, "rb") as f:
-            data = f.read()
-        res = parse_image(data, src)
-        # No checksum exists to recompute; --fix copies valid images through
-        # and refuses to bless invalid ones (the game would re-init them).
-        if not res["valid"]:
-            print(json.dumps(res, indent=2, ensure_ascii=False))
-            print(f"--fix: {src} is INVALID "
-                  f"(the game would re-initialize it); not writing {dst}.",
-                  file=sys.stderr)
-            return 1
-        with open(dst, "wb") as f:
-            f.write(data)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        print(f"--fix: {src} valid (no checksum to update); copied to {dst}.")
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         print(__doc__.strip().splitlines()[-4:])

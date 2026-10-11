@@ -4,9 +4,9 @@
 
 <a href="images/final-fantasy/title-menus/f000420.png"><img src="images/final-fantasy/title-menus/f000420.png" width="224" alt="Final Fantasy screenshot"></a>
 
-**Final Fantasy** (Japanese: ファイナルファンタジー) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `26628eb76c16880b6faf2e706778d91a60144078`).
+**Final Fantasy** (Japanese: ファイナルファンタジー) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed and published by Square. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `26628eb76c16880b6faf2e706778d91a60144078`).
 
-**What's documented here:** developer leftover that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** hidden 15-puzzle that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Developer leftover
+### Hidden 15-puzzle
 
-**Needs a patch:** [download fae-at-afce.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-fantasy/fae-at-afce.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download fae-at-afce.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-fantasy/fae-at-afce.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+The hidden 15-puzzle prompt and sliding-tile game with timer.
+
+**How to get there** (with the patch applied):
+
+1. Press START on the field map; answer yes to the 15-puzzle prompt.
+
+**What you should see:** The hidden 15-puzzle prompt and sliding-tile game with timer.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -32,7 +38,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Detailed save map:** [Final Fantasy save map](Final-Fantasy-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy/final-fantasy.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -43,12 +49,14 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 - There is no automatic save of your game progress.
 - To load: at the title choose ロードゲーム (it appears only when a save exists) and pick a slot; empty slots show EMPTY.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
+- 8 slots at SRAM byte offset 0x0030 + n × 0x300, each 768 bytes; saved payload from RAM 0x600-0x8b9
 - SRAM 0x1830-0x1baf (896 bytes) <-> RAM 0x3800
 
-**Checksum:** Each 0x300-byte slot (including its F1 mark) is protected by a 16-bit sum of its 0x180 little-endian words, stored at 0x1bb2 + 2n per slot (code f000:1211 sums, f000:132c checks); a slot whose sum mismatches is treated as corrupt (f000:1529 returns code 2). The suspend record has the same word-sum at 0x1bc2, and the header word at 0x1bb0 is only written when formatting - nothing ever checks it.
+**Checksum:** Each 0x300-byte slot (including its F1 mark) is protected by a 16-bit sum of its 0x180 little-endian words, stored at 0x1bb2 + 2n per slot (code f000:1211 sums, f000:132c checks); a slot whose sum mismatches is treated as corrupt (f000:1529 returns code 2). The suspend record has the same word-sum at 0x1bc2, and the header word at 0x1bb0 is the format-time constant 0x0125, never updated or checked. A mismatch against the current save-area sum is normal.
 
 **What the save holds:** 57 fields are mapped, including signature, cart id, slots, slot magic, map id, map pos b, chest flags, event flags, key items, inventory, gil, steps, time hours, time minutes and more.
 
@@ -60,7 +68,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
@@ -74,10 +82,10 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 34 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 34 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `015c` (held, 2 bytes), `015e` (previous frame, 2 bytes), `0160` (just pressed, 2 bytes), `0162` (just released, 2 bytes), `0164` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `26628eb76c16880b6faf2e706778d91a60144078`.
-- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://www.mobygames.com/game/37334/final-fantasy/releases/) [4](https://www.suruga-ya.com/en/products?category=20109&keyword=&person_name=&series=FINAL%20FANTASY%20Series&maker=Square) [5](https://kotaku.com/games/final-fantasy--1?startIndex=150) [6](https://en.bdjogos.com.br/game.php?id=6915).
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `26628eb76c16880b6faf2e706778d91a60144078`.
+- **Sources** for the release date and developer: [1](https://www.mobygames.com/game/37334/final-fantasy/releases/) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [4](https://www.suruga-ya.com/en/products?category=20109&keyword=&person_name=&series=FINAL%20FANTASY%20Series&maker=Square) [5](https://kotaku.com/games/final-fantasy--1?startIndex=150) [6](https://en.bdjogos.com.br/game.php?id=6915).
 
 <details><summary>Text found in the ROM (1 strings: version 1)</summary>
 

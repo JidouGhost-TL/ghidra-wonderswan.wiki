@@ -38,6 +38,6 @@ Part of [Battle Spirit: Digimon Frontier](Battle-Spirit-Digimon-Frontier); all g
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/battle-spirit-digimon-frontier/debug/r5c-consumer-watch-01-snap3000.png"><img src="images/battle-spirit-digimon-frontier/debug/r5c-consumer-watch-01-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/battle-spirit-digimon-frontier/debug/screen-eaedfe548e.png"><img src="images/battle-spirit-digimon-frontier/debug/screen-eaedfe548e.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

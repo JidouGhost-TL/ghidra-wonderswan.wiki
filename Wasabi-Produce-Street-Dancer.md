@@ -4,9 +4,9 @@
 
 <a href="images/wasabi-produce-street-dancer/title-menus/f000770.png"><img src="images/wasabi-produce-street-dancer/title-menus/f000770.png" width="224" alt="Wasabi Produce: Street Dancer screenshot"></a>
 
-**Wasabi Produce: Street Dancer** (Japanese: wuz↑b?（ワサビ）プロデュース ストリートダンサー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by FortyFive and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `672cfc0e4547b2721d11b67476391b6e6cca81ae`).
+**Wasabi Produce: Street Dancer** (Japanese: wuz↑b?（ワサビ）プロデュース ストリートダンサー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by FortyFive and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `672cfc0e4547b2721d11b67476391b6e6cca81ae`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Ruled-out leads
 
-- **Path-like bytes (not a debug feature)**: Seven bytes in the cartridge read like the start of a folder path on a developer's PC, but they sit inside packed graphics or data, nothing in the program uses them, and they are almost certainly a coincidence. The game has no known debug feature. (removed; only traces are left)
+- **Path-like bytes (not a debug feature):** Seven bytes in the cartridge read like the start of a folder path on a developer's PC, but they sit inside packed graphics or data, nothing in the program uses them, and they are almost certainly a coincidence. The game has no known debug feature.
 
 ## Save data
 
 **Detailed save map:** [Wasabi Produce: Street Dancer save map](Wasabi-Produce-Street-Dancer-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wasabi-produce-street-dancer/wasabi-produce-street-dancer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -38,8 +38,9 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - REPLAY D-SAVE on the pause menu keeps one recorded dance with a name, to watch again later.
 - High scores (separate story and free-play lists per song), the LEVEL setting and unlocked dance moves are also kept automatically.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-**Checksum:** None. The save has no checksum or CRC: power-on validation is only the 5-byte signature "UCHI!" at SRAM 0x958 (checked by 4000:b730, called from boot code 4000:00dd); any mismatch wipes the whole save area to defaults via 4000:b764, which writes the signature last. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The save has no checksum or CRC: power-on validation is only the 5-byte signature "UCHI!" at SRAM 0x958 (checked by 4000:b730, called from boot code 4000:00dd); any mismatch wipes the whole save area to defaults via 4000:b764, which writes the signature last.
 
 **What the save holds:** 48 fields are mapped, including work memory, frame counter, signature, learned moves, level, score table, score, score dancer, score name, step data slots, slot used, slot rating, slot name, slot routine and more.
 
@@ -51,7 +52,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -67,9 +68,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 128 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 128 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0920` (held, 2 bytes), `0922` (just pressed, 2 bytes), `0924` (previous frame, 2 bytes), `0926` (pressed|repeat, 1 byte), `0927` (just pressed, 1 byte), `0928` (repeat|other, 2 bytes), `092a` (repeat|other, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `672cfc0e4547b2721d11b67476391b6e6cca81ae`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `672cfc0e4547b2721d11b67476391b6e6cca81ae`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

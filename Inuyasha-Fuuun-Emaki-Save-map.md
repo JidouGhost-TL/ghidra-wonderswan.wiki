@@ -2,9 +2,9 @@
 
 Part of [Inuyasha: Fuuun Emaki](Inuyasha-Fuuun-Emaki#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/inuyasha-fuuun-emaki/inuyasha-fuuun-emaki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (30 fields, 12 confirmed)
@@ -46,24 +46,26 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (16)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x15000-15001 | 2 | save_flags | code 4000:835b write, 4000:8503 load; diff new-game/story block; recomputed check | 4000:834d |
-| 0x15002-15005 | 4 | save_entry_flags | code 4000:838d/853a, 4000:8395/8542 | 4000:834d |
-| 0x15006-1502d | 40 | save_entry_counters | code 4000:839d-8435 / 4000:854a-85e5; diff (entry 16 = 1) | 4000:834d |
-| 0x1502e-1502f | 2 | save_return_mode | code 4000:8365/850f | 4000:834d |
-| 0x15030-15031 | 2 | save_map_layout | code 4000:836d/8517; diff 0 vs 0x1b | 4000:834d |
-| 0x15032-15033 | 2 | save_event_no | code 4000:8375/851f; diff 0 vs 0x0a | 4000:834d |
-| 0x15034-15035 | 2 | save_area_no | code 4000:837d/8527 | 4000:834d |
-| 0x15036-15037 | 2 | save_map_location | code 4000:8385/852f; map-move diff | 4000:834d |
-| 0x15038-15039 | 2 | save_console_byte | code 4000:843a/85e7; excluded from check | 4000:834d |
-| 0x1503a-1503b | 2 | save_checksum | code 4000:84ef write, 4000:869c verify; proven 155/155 | 4000:834d |
-| 0x1503c-150ff | 196 | save_reserved1 | code 4000:834d writes nothing here; all saves 0 | - |
-| 0x15100-151b3 | 180 | save_chars | code 4000:8449-84b0 / 85f6-865d | 4000:834d |
-| 0x151b4-1527f | 204 | save_reserved2 | code; all saves 0 | - |
-| 0x15280-1545f | 480 | save_map_points | code 4000:84bb-84e4 / 8668-8691; diff new-game/story | 4000:834d |
-| 0x10000-14fff | 20480 | sram_low | boot-time reads | many |
-| 0x15460-15fff | 2976 | sram_mid | boot-time reads | many |
+| SRAM window 0x15000-15001 | 2 | save_flags | code 4000:835b write, 4000:8503 load; diff new-game/story block; recomputed check | 4000:834d |
+| SRAM window 0x15002-15005 | 4 | save_entry_flags | code 4000:838d/853a, 4000:8395/8542 | 4000:834d |
+| SRAM window 0x15006-1502d | 40 | save_entry_counters | code 4000:839d-8435 / 4000:854a-85e5; diff (entry 16 = 1) | 4000:834d |
+| SRAM window 0x1502e-1502f | 2 | save_return_mode | code 4000:8365/850f | 4000:834d |
+| SRAM window 0x15030-15031 | 2 | save_map_layout | code 4000:836d/8517; diff 0 vs 0x1b | 4000:834d |
+| SRAM window 0x15032-15033 | 2 | save_event_no | code 4000:8375/851f; diff 0 vs 0x0a | 4000:834d |
+| SRAM window 0x15034-15035 | 2 | save_area_no | code 4000:837d/8527 | 4000:834d |
+| SRAM window 0x15036-15037 | 2 | save_map_location | code 4000:8385/852f; map-move diff | 4000:834d |
+| SRAM window 0x15038-15039 | 2 | save_console_byte | code 4000:843a/85e7; excluded from check | 4000:834d |
+| SRAM window 0x1503a-1503b | 2 | save_checksum | code 4000:84ef write, 4000:869c verify; proven 155/155 | 4000:834d |
+| SRAM window 0x1503c-150ff | 196 | save_reserved1 | code 4000:834d writes nothing here; all saves 0 | - |
+| SRAM window 0x15100-151b3 | 180 | save_chars | code 4000:8449-84b0 / 85f6-865d | 4000:834d |
+| SRAM window 0x151b4-1527f | 204 | save_reserved2 | code; all saves 0 | - |
+| SRAM window 0x15280-1545f | 480 | save_map_points | code 4000:84bb-84e4 / 8668-8691; diff new-game/story | 4000:834d |
+| SRAM window 0x10000-14fff | 20480 | sram_low | boot-time reads | many |
+| SRAM window 0x15460-15fff | 2976 | sram_mid | boot-time reads | many |
 
 ## Game code that changes saved values (69)
 

@@ -4,9 +4,9 @@
 
 <a href="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png"><img src="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot"></a>
 
-**SD Gundam Gashapon Senki: Episode One** (Japanese: SDガンダム ガシャポン戦記 Episode One) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e6899de5b53f73c8978e3330dca0f2daaf95f140`).
+**SD Gundam Gashapon Senki: Episode One** (Japanese: SDガンダム ガシャポン戦記 Episode One) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e6899de5b53f73c8978e3330dca0f2daaf95f140`).
 
-**What's documented here:** developer leftover that work on the unmodified game; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+### Unconfirmed leads
 
-### Developer leftover
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
-
-**How to get there:** route not recorded yet.
-
-**How to leave:** not recorded; switching the console off always works.
+- **Developer leftover** (not reachable yet; lead only)
 
 ## Online features
 
@@ -39,16 +35,16 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 ## Controls
 
-The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y3, Y4, A, B, START individually; Y1, Y2 are read but no individual check for them was found.
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y3, Y4, A, B, START individually; Y1, Y2 are read but no individual check for them was found.
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 314 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 314 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0134` (held, 1 byte), `0135` (held, 1 byte), `0138` (just pressed, 1 byte), `0139` (just pressed, 1 byte), `013c` (held, 2 bytes), `013e` (held, 1 byte), `013f` (held, 1 byte), `0140` (held, 2 bytes), `0144` (just pressed, 2 bytes), `0146` (just pressed, 1 byte), `0147` (just pressed, 1 byte), `0484` (held, 1 byte), `0485` (held, 1 byte), `0486` (just pressed, 1 byte), `0487` (just pressed, 1 byte), `0498` (held, 1 byte), `0499` (held, 1 byte), `049a` (just pressed, 1 byte), `049b` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `e6899de5b53f73c8978e3330dca0f2daaf95f140`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `e6899de5b53f73c8978e3330dca0f2daaf95f140`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.mobygames.com/company/8388/graphic-research-co-ltd/).
 
 <details><summary>Text found in the ROM (2 strings: library 2)</summary>

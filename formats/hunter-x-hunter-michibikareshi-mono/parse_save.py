@@ -8,8 +8,14 @@ each a copy of RAM 0x0512-0x064F. Validity = marker byte (slot+1) + magic 0x55AA
 No checksum. See save.h in this directory.
 
 Usage:
-  python3 parse_save.py <file> [more ...]   print JSON per file
-  python3 parse_save.py --fix <in> <out>     repair markers+magic, write copy
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -105,30 +111,19 @@ def parse_image(data: bytes, label: str) -> dict:
     }
 
 
-def fix_image(data: bytes) -> bytes:
-    """Return a copy with marker+magic repaired: slots holding any nonzero
-    byte get marker=slot+1 and magic 0x55AA; all-zero slots stay empty."""
-    if len(data) < SIZE:
-        raise ValueError("expected >= %d bytes, got %d" % (SIZE, len(data)))
-    buf = bytearray(data[:SIZE])
-    for i, b in enumerate(BASES):
-        slot = bytes(buf[b:b + SLOT_LEN])
-        if any(slot):
-            buf[b] = i + 1
-            struct.pack_into("<H", buf, b + 0x13C, MAGIC)
-        else:
-            buf[b] = 0
-            struct.pack_into("<H", buf, b + 0x13C, 0)
-    return bytes(buf)
 
 
 def main(argv: list) -> int:
-    if len(argv) == 4 and argv[1] == "--fix":
-        with open(argv[2], "rb") as f:
-            fixed = fix_image(f.read())
-        with open(argv[3], "wb") as f:
-            f.write(fixed)
-        print("wrote %s" % argv[3])
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1] in ("-h", "--help"):
         print(__doc__.strip().splitlines()[-3:])

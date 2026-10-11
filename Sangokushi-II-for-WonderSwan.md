@@ -4,7 +4,7 @@
 
 <a href="images/sangokushi-ii-for-wonderswan/title-menus/f001006.png"><img src="images/sangokushi-ii-for-wonderswan/title-menus/f001006.png" width="224" alt="Sangokushi II for WonderSwan screenshot"></a>
 
-**Sangokushi II for WonderSwan** (Japanese: 三國志II for ワンダースワン) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed and published by Koei. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3e7492478059d142a6a41b40219eba0c688a8e3f`).
+**Sangokushi II for WonderSwan** (Japanese: 三國志II for ワンダースワン) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed and published by Koei. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3e7492478059d142a6a41b40219eba0c688a8e3f`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,17 +18,19 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **Developer error message (ASSERT)**: The text "ASSERT! NO.%d" (with a number filled in) sits among the game's message texts. It was most likely a developer error message shown when an internal check failed. The code that would print it has not been found. (left in the code; no way in without a patch)
-- **Ending debug label**: The text "ending debug" sits next to the ending and staff credit texts, along with fill-in number and name formats. It was most likely a developer label or message used while testing the ending. The code that would print it has not been found. (left in the code; no way in without a patch)
-- **Number label text**: A short "No.%d" text (a number label) next to the ASSERT and ending debug texts, probably shared by them. Nothing uses it that has been found. (left in the code; no way in without a patch)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Developer error message (ASSERT)**: The text "ASSERT! NO.%d" (with a number filled in) sits among the game's message texts. It was most likely a developer error message shown when an internal check failed. The code that would print it has not been found. (not reachable yet; lead only)
+- **Ending debug label**: The text "ending debug" sits next to the ending and staff credit texts, along with fill-in number and name formats. It was most likely a developer label or message used while testing the ending. The code that would print it has not been found. (not reachable yet; lead only)
+- **Number label text**: A short "No.%d" text (a number label) next to the ASSERT and ending debug texts, probably shared by them. Nothing uses it that has been found. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Sangokushi II for WonderSwan save map](Sangokushi-II-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-ii-for-wonderswan/sangokushi-ii-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -39,6 +41,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To load, choose the top option on the title menu, "continue where you left off" (これまでのつづきをする), then pick a slot.
 - If a slot's data is damaged the game warns you and asks whether to load it anyway; if you say no, that slot is cleared.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** It is a 16-bit sum of the 0x1BCA data bytes starting at slot+8, stored little-endian at slot+6; computed at a9e1:02a5, written at a9e1:0346 and checked at bbfd:00c0. Verified by recomputing it over real saves made by playing.
 
@@ -52,10 +55,10 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1,242 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 1,242 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0006` (held, 1 byte), `0007` (held, 1 byte), `0008` (held, 1 byte), `0009` (held, 1 byte), `17a96` (held, 1 byte), `17a97` (held, 1 byte), `17a98` (held, 1 byte), `17a99` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `3e7492478059d142a6a41b40219eba0c688a8e3f`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `3e7492478059d142a6a41b40219eba0c688a8e3f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
 
 <details><summary>Text found in the ROM (4 strings: debug messages 3, title and build text 1)</summary>

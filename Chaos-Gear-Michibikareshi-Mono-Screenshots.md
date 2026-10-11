@@ -35,6 +35,6 @@ Part of [Chaos Gear: Michibikareshi Mono](Chaos-Gear-Michibikareshi-Mono); all g
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/chaos-gear-michibikareshi-mono/debug/r5c-consumer-watch-02-snap3000.png"><img src="images/chaos-gear-michibikareshi-mono/debug/r5c-consumer-watch-02-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/chaos-gear-michibikareshi-mono/debug/screen-51d7d048ff.png"><img src="images/chaos-gear-michibikareshi-mono/debug/screen-51d7d048ff.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

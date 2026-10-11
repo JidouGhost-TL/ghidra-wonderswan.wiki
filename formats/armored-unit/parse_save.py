@@ -10,7 +10,15 @@ flags) plus 10 records of 0x1d bytes (record 0 = current opponent, 1-8 =
 SAVE FILE1-8, 9 = duel guest). There is no checksum; the only integrity check
 is the 4-byte signature "MS" 01 03 at 0x1e00 (code 9000:17b6).
 
-Usage: python3 parse_save.py <save file> [more files] [--fix <in> <out>]
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import sys
@@ -123,25 +131,19 @@ def decode(data):
     return out
 
 
-def fix_image(data):
-    """Restore the 4-byte signature (the only integrity field)."""
-    img = bytearray(data)
-    if len(img) < BLOCK_OFF + 4:
-        raise ValueError("file too short")
-    img[BLOCK_OFF:BLOCK_OFF + 4] = SIG
-    return bytes(img)
 
 
 def main(argv):
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
             print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
             return 2
-        with open(argv[2], "rb") as f:
-            data = f.read()
-        with open(argv[3], "wb") as f:
-            f.write(fix_image(data))
-        print(f"wrote {argv[3]} (signature restored to MS 01 03)")
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     paths = [a for a in argv[1:] if not a.startswith("-")]
     if not paths or any(a.startswith("-") for a in argv[1:]):

@@ -4,7 +4,7 @@
 
 <a href="images/hunter-x-hunter-sorezore-no-ketsui/title-menus/f000428.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/title-menus/f000428.png" width="224" alt="Hunter × Hunter: Sorezore no Ketsui screenshot"></a>
 
-**Hunter × Hunter: Sorezore no Ketsui** (Japanese: HUNTER×HUNTER 〜それぞれの決意〜) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`).
+**Hunter × Hunter: Sorezore no Ketsui** (Japanese: HUNTER×HUNTER 〜それぞれの決意〜) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`).
 
 **What's documented here:** developer options menu, developer options menu (hold-B version), scene viewer (SCLEEN) that you can open with a patch from this page; sound test that work on the unmodified game; 30 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Developer options menu
 
-**Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in Mesen 2.
 
 A debug version of the OPTION screen with six rows: SOUND (sound test: X2/X4 change the music number, X3 moves to SE, A plays), BATTL and MINI (ON/OFF switches: BATTL lets you control the enemy side in battle, MINI disables the Nen mini-game opponent), KEY and EVENT (editors for the game's story switches: A enters, X2/X4 change the number by 1, X1/X3 by 10) and SCLEEN (scene viewer). X1/X3 move between rows, A enters a row, B leaves it. Debug mode also adds title shortcuts (Y1 opens the options screen directly) and extra choices on the route and area select screens. The game skips the check that turned it on when B was held at power-on; this patch forces debug mode on, another restores the hold-B check (see below).
 
@@ -46,7 +46,7 @@ A debug version of the OPTION screen with six rows: SOUND (sound test: X2/X4 cha
 
 ### Developer options menu (hold-B version)
 
-**Needs a patch:** [download debug-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-combo.ips) (15 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-combo.ips) (15 bytes) · Tested in Mesen 2.
 
 The same debug OPTION screen as above, but this patch restores the game's own switch instead of forcing debug mode on: the game turns debug mode on only when B is held at power-on, so with this patch applied the game plays normally unless you hold B.
 
@@ -62,7 +62,7 @@ The same debug OPTION screen as above, but this patch restores the game's own sw
 
 ### Scene viewer (SCLEEN)
 
-**Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in Mesen 2.
 
 The SCLEEN row of the debug options screen opens a viewer for the game's event scenes (backgrounds with character pictures); it can also show battle scenes.
 
@@ -83,7 +83,7 @@ The SCLEEN row of the debug options screen opens a viewer for the game's event s
 
 ### Sound test
 
-**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 The SOUND row of the normal OPTION screen plays the game's music (BGM) and sound effects (SE). It is part of the released game, no patch needed. A enters the row, X2/X4 change the number, X3 moves to SE, A plays.
 
@@ -108,7 +108,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Bonus (おまけ) password screen
 
-6 codes: 6 tested: typed in an emulator and accepted.
+6 codes: 6 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -129,15 +129,15 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 1 | `キャラ` | Shows the message キャラクター しょうかい (character introductions), then returns to the title. It is listed on the bonus screen, not shown at a route ending. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x1.png" width="224" alt="result"></a> |
-| 2 | `ハ゛トル` | Opens the Heavens Arena battle mode (天空闘技場) with a choice of fighter (ゴン / キルア / クラピカ / レオリオ / ヒソカ). Shown at the end of the Gon & Killua route. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x2.png" width="224" alt="result"></a> |
-| 3 | `ミニ` | Opens Wing's Nen training mini-game (念のしゅぎょう, だれがしゅぎょうしますか?). Shown at the end of the Leorio route. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x3.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x3.png" width="224" alt="result"></a> |
-| 4 | `キ－ON` | Turns all keywords on (message キーワードがすべてONになりました). It is not shown anywhere in the game. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x4.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x4.png" width="224" alt="result"></a> |
-| 5 | `キ゛ャラリ－` | Opens the scene gallery (ギャラリーです, ごらんになりますか? みない / みる). Shown at the end of the Kurapika route. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x5.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x5.png" width="224" alt="result"></a> |
+| 1 | `キャラ` | Shows the message キャラクター しょうかい (character introductions), then returns to the title. It is listed on the bonus screen, not shown at a route ending. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x1.png" width="224" alt="result"></a> |
+| 2 | `ハ゛トル` | Opens the Heavens Arena battle mode (天空闘技場) with a choice of fighter (ゴン / キルア / クラピカ / レオリオ / ヒソカ). Shown at the end of the Gon & Killua route. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x2.png" width="224" alt="result"></a> |
+| 3 | `ミニ` | Opens Wing's Nen training mini-game (念のしゅぎょう, だれがしゅぎょうしますか?). Shown at the end of the Leorio route. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x3.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x3.png" width="224" alt="result"></a> |
+| 4 | `キ－ON` | Turns all keywords on (message キーワードがすべてONになりました). It is not shown anywhere in the game. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x4.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x4.png" width="224" alt="result"></a> |
+| 5 | `キ゛ャラリ－` | Opens the scene gallery (ギャラリーです, ごらんになりますか? みない / みる). Shown at the end of the Kurapika route. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x5.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-omake-x5.png" width="224" alt="result"></a> |
 
 ### Story password puzzles (PASS INPUT)
 
-24 codes: 11 from the game code, not yet tested in play; 13 tested: typed in an emulator and accepted.
+24 codes: 11 from the game code, not yet tested in play; 13 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -159,10 +159,10 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 1 | `GONヘノKOBAKO` | Opens Ging's keepsake box (Gon & Killua route, chapter 4). The clue is 11 numbered hints on Whale Island. Both the Latin and the katakana spelling are accepted. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-1.png" width="224" alt="result"></a> |
-| 2 | `コ゛ンヘノコハ゛コ` | Opens Ging's keepsake box (Gon & Killua route, chapter 4). The clue is 11 numbered hints on Whale Island. Both the Latin and the katakana spelling are accepted. | Tested: typed in an emulator and accepted |  |
-| 3 | `DORE` | Password at the Dolle café (Hisoka route, chapter 5): a thug gives you POISON; the city name is the other key. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-1.png" width="224" alt="result"></a> |
-| 4 | `POISON` | Password at the Dolle café (Hisoka route, chapter 5): a thug gives you POISON; the city name is the other key. | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-2.png" width="224" alt="result"></a> |
+| 1 | `GONヘノKOBAKO` | Opens Ging's keepsake box (Gon & Killua route, chapter 4). The clue is 11 numbered hints on Whale Island. Both the Latin and the katakana spelling are accepted. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s1-1.png" width="224" alt="result"></a> |
+| 2 | `コ゛ンヘノコハ゛コ` | Opens Ging's keepsake box (Gon & Killua route, chapter 4). The clue is 11 numbered hints on Whale Island. Both the Latin and the katakana spelling are accepted. | Tested: typed in Mesen 2 and accepted |  |
+| 3 | `DORE` | Password at the Dolle café (Hisoka route, chapter 5): a thug gives you POISON; the city name is the other key. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-1.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-1.png" width="224" alt="result"></a> |
+| 4 | `POISON` | Password at the Dolle café (Hisoka route, chapter 5): a thug gives you POISON; the city name is the other key. | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-2.png"><img src="images/hunter-x-hunter-sorezore-no-ketsui/passwords/sz-pw-pi-s10-2.png" width="224" alt="result"></a> |
 | 5 | `コ゛ン` | A hunter's name typed at the hunter-site lookup (Hisoka route, chapter 4); the names are known from the story, not listed. | From the game code, not yet tested in play |  |
 
 **All 30 codes: [Hunter × Hunter: Sorezore no Ketsui passwords](Hunter-x-Hunter-Sorezore-no-Ketsui-Passwords)**
@@ -171,7 +171,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Detailed save map:** [Hunter × Hunter: Sorezore no Ketsui save map](Hunter-x-Hunter-Sorezore-no-Ketsui-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-sorezore-no-ketsui/hunter-x-hunter-sorezore-no-ketsui.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -183,17 +183,17 @@ Status labels are explained on the [Passwords](Passwords) page.
 - Each file shows its chapter, character pair, level and HP; an empty file shows NO FILE.
 - Cleared routes and levels are also kept in the console's own memory, where another Hunter x Hunter game can read them.
 
-The game's save code uses an EEPROM on the cartridge, the console's built-in EEPROM.
+The game's save code uses an EEPROM on the cartridge and the console's built-in EEPROM.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0xc9 (202 bytes) <-> RAM 0x0512
-- cartridge EEPROM 0xca-0x193 (202 bytes) <-> RAM 0x0512
-- cartridge EEPROM 0x194-0x25d (202 bytes) <-> RAM 0x0512
-- cartridge EEPROM 0x25e-0x327 (202 bytes) <-> RAM 0x0512
-- built-in EEPROM 0xc-0x15 (10 bytes) <-> RAM 0x0800
+- cartridge EEPROM 0x0-0xc9 (202 bytes) <-> RAM 0x512
+- cartridge EEPROM 0xca-0x193 (202 bytes) <-> RAM 0x512
+- cartridge EEPROM 0x194-0x25d (202 bytes) <-> RAM 0x512
+- cartridge EEPROM 0x25e-0x327 (202 bytes) <-> RAM 0x512
+- built-in EEPROM 0xc-0x15 (10 bytes) <-> RAM 0x800
 
-**Checksum:** None. A cartridge slot is valid only when its first byte equals the slot number + 1 and its last word (slot+0xC8) equals 0xAA55; anything else shows as NO FILE and cannot be loaded (checked by 5000:70bc, written by 5000:7117); the block copies (4000:2060 write, 4000:2120 read) move 0x65 words with no accumulator, so no checksum is computed or stored. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. A cartridge slot is valid only when its first byte equals the slot number + 1 and its last word (slot+0xC8) equals 0xAA55; anything else shows as NO FILE and cannot be loaded (checked by 5000:70bc, written by 5000:7117); the block copies (4000:2060 write, 4000:2120 read) move 0x65 words with no accumulator, so no checksum is computed or stored.
 
 **What the save holds:** 43 fields are mapped, including slot (AUTO SAVE), slot (FILE I), slot (FILE II), slot marker, game state, previous game state, route, chapter per route, level per route, HP per route, story script segment, story script position, node argument, text record and more.
 
@@ -205,7 +205,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: sound data (a set of twelve built-in instrument waveforms).
@@ -223,7 +223,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 376 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 376 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `042b` (held, 2 bytes), `042d` (held, 1 byte), `042e` (previous frame, 2 bytes), `0430` (previous frame, 1 byte), `0442` (held, 1 byte), `0443` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wsc/580697-hunter-x-hunter-sorezore-no-ketsui) [4](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

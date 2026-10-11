@@ -4,7 +4,7 @@
 
 <a href="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/title-menus/f000546.png"><img src="images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/title-menus/f000546.png" width="224" alt="Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi screenshot"></a>
 
-**Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi** (Japanese: トランプコレクション2 ボトムアップ的世界一周の旅) is a WonderSwan game. **Release:** Japan: 28 September 2000. It was probably developed and published by Bottom Up. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`).
+**Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi** (Japanese: トランプコレクション2 ボトムアップ的世界一周の旅) is a WonderSwan game. **Release:** Japan: 28 September 2000. It was probably developed and published by Bottom Up. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi save map](Trump-Collection-2-Bottom-Up-Teki-Sekai-Isshuu-no-Tabi-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -33,10 +33,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Without a save there is no such menu and a new game starts.
 - The first Trump Collection uses the same save place, so saving in one of the two games replaces the other's save.
 
+The game's save code uses the console's built-in EEPROM.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- built-in EEPROM 0xc-0x17 (12 bytes) <-> RAM 0x00c0
+- built-in EEPROM 0xc-0x17 (12 bytes) <-> RAM 0xc0
 
 **Checksum:** None. The save is protected only by the slot key 0x0017 and the game-marker byte 2: the loader (8000:0465, via 8000:0ca0/0cd6) accepts any slot whose key matches and whose marker is 2, with no check value anywhere in the 10-byte record. The only internal-EEPROM accesses are a word read (8000:0e52) and word write (8000:0e7f), and the load/save functions are called only from 8000:015e/0172, so no hidden checksum path exists.
 
@@ -50,7 +51,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -75,7 +76,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 494 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 494 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `00a2` (held, 2 bytes), `00a4` (just pressed, 2 bytes), `00a6` (auto-repeat, 2 bytes), `00b0` (previous frame, 2 bytes), `1803` (previous frame, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `b25ff8fc79168e439ba913a2cea6195094be9ac2`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

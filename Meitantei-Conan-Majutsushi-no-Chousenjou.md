@@ -4,7 +4,7 @@
 
 <a href="images/meitantei-conan-majutsushi-no-chousenjou/title-menus/f000034.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/title-menus/f000034.png" width="224" alt="Meitantei Conan: Majutsushi no Chousenjou! screenshot"></a>
 
-**Meitantei Conan: Majutsushi no Chousenjou!** (Japanese: 名探偵コナン 魔術師の挑戦状!) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`).
+**Meitantei Conan: Majutsushi no Chousenjou!** (Japanese: 名探偵コナン 魔術師の挑戦状!) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`).
 
 **What's documented here:** hidden save erase screen (データ消去モード) that work on the unmodified game; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Hidden save erase screen (データ消去モード)
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A hidden maintenance screen, <データ消去モード>, that erases the game's save data after a はい/いいえ confirmation. It works on the unmodified game with a button combination at power-on; an optional patch shows the screen at every power-on without the combination.
 
@@ -53,7 +53,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -68,7 +68,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.retrocollect.com/search?rows=200&page=25&sort=publisher).

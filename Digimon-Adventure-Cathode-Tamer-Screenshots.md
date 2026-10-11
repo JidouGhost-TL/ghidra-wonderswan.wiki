@@ -34,6 +34,6 @@ Part of [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer); all
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/digimon-adventure-cathode-tamer/debug/debug5m-scene15-evselect-village.png"><img src="images/digimon-adventure-cathode-tamer/debug/debug5m-scene15-evselect-village.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-adventure-cathode-tamer/debug/screen-4c7285b745.png"><img src="images/digimon-adventure-cathode-tamer/debug/screen-4c7285b745.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

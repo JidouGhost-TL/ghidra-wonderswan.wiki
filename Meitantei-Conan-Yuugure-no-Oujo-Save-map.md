@@ -2,9 +2,9 @@
 
 Part of [Meitantei Conan: Yuugure no Oujo](Meitantei-Conan-Yuugure-no-Oujo#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (41 fields, 19 confirmed)
@@ -57,25 +57,27 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (17)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10e00-11f7f | 4480 | sram_cast_table | diff on opening; identical to ROM 21D3D4 (bodies); code 2000:345E | 2000:345E,2000:3505 |
-| 0x12000-12a13 | 2580 | sram_friend_cards | code 2000:AB50/2000:AA7A/2000:A8B4; formatted 2000:C940 | 2000:AB50,2000:A8B4,2000:C940,2000:345E,2000:0CD9,2000:3411,2000:35BA |
-| 0x12af0-12af1 | 2 | sram_own_card_status | diff register + case start; boot read 2000:0494 | 2000:AB7E,2000:345E,2000:3411,2000:0CD9 |
-| 0x12af2-12b7b | 138 | sram_own_card | diff register; code 2000:AB50; text table 2000:1EB0 | 2000:AB50 |
-| 0x16000-162ff | 768 | sram_suspend_snapshot | code 2000:43FA/2000:4414 | 2000:43FA |
-| 0x16370-163ab | 60 | sram_best_records | code 2000:938C keeps max; reset 2000:4CB3 | 2000:938C,2000:4CB3 |
-| 0x163b0 | 1 | sram_colour_hw_flag | diff entering Color mode; code 2000:0111 | 2000:0111,2000:1445 |
-| 0x163b1-163b3 | 3 | sram_story_flags | code 2000:1445 | 2000:1445 |
-| 0x163b4-163bd | 10 | sram_case_files_open | diff case 1 opened; code 2000:0AB1; boot read 2000:0A51 | 2000:0AB1,2000:1445,2000:393F |
-| 0x163be-163bf | 2 | sram_minigame_flags | code 2000:8A2C,2000:8AE8,2000:8F64 test before listing | 2000:1445 |
-| 0x163d0-163db | 12 | sram_case_ranks | diff reset to 05; screen FILE1:F; code 2000:0353 keeps min | 2000:0353,2000:393F |
-| 0x163e0-163ef | 16 | sram_signature | diff; boot read 2000:43C8 | 2000:439A |
-| 0x163f0-163ff | 16 | sram_suspend_marker | code 2000:4382/2000:43E2; boot read 2000:43F8 | 2000:4382,2000:345E,2000:0CAC |
-| 0x16400-16429 | 42 | sram_stamp_grid | code 2000:CE22/2000:CE62/2000:CEFC/2000:D148 | 2000:CE22,2000:CEFC,2000:C95C |
-| 0x16600-179ff | 5120 | sram_calendar_marks | writer 2000:D4E1; natural stamp save; readers 2000:D55F/2000:E6A2 | 2000:D4E1,2000:C95C |
-| 0x17a00-17e3f | 1088 | sram_calendar_memos | writer 2000:E334; reader 2000:E49F | 2000:E334,2000:C95C |
-| 0x17ffd-17fff | 3 | sram_calendar_page | code 2000:DA29 (defaults 2001/April)/2000:DA6E | 2000:DA6E |
+| SRAM window 0x10e00-11f7f | 4480 | sram_cast_table | diff on opening; identical to ROM 21D3D4 (bodies); code 2000:345E | 2000:345E,2000:3505 |
+| SRAM window 0x12000-12a13 | 2580 | sram_friend_cards | code 2000:AB50/2000:AA7A/2000:A8B4; formatted 2000:C940 | 2000:AB50,2000:A8B4,2000:C940,2000:345E,2000:0CD9,2000:3411,2000:35BA |
+| SRAM window 0x12af0-12af1 | 2 | sram_own_card_status | diff register + case start; boot read 2000:0494 | 2000:AB7E,2000:345E,2000:3411,2000:0CD9 |
+| SRAM window 0x12af2-12b7b | 138 | sram_own_card | diff register; code 2000:AB50; text table 2000:1EB0 | 2000:AB50 |
+| SRAM window 0x16000-162ff | 768 | sram_suspend_snapshot | code 2000:43FA/2000:4414 | 2000:43FA |
+| SRAM window 0x16370-163ab | 60 | sram_best_records | code 2000:938C keeps max; reset 2000:4CB3 | 2000:938C,2000:4CB3 |
+| SRAM window 0x163b0 | 1 | sram_colour_hw_flag | diff entering Color mode; code 2000:0111 | 2000:0111,2000:1445 |
+| SRAM window 0x163b1-163b3 | 3 | sram_story_flags | code 2000:1445 | 2000:1445 |
+| SRAM window 0x163b4-163bd | 10 | sram_case_files_open | diff case 1 opened; code 2000:0AB1; boot read 2000:0A51 | 2000:0AB1,2000:1445,2000:393F |
+| SRAM window 0x163be-163bf | 2 | sram_minigame_flags | code 2000:8A2C,2000:8AE8,2000:8F64 test before listing | 2000:1445 |
+| SRAM window 0x163d0-163db | 12 | sram_case_ranks | diff reset to 05; screen FILE1:F; code 2000:0353 keeps min | 2000:0353,2000:393F |
+| SRAM window 0x163e0-163ef | 16 | sram_signature | diff; boot read 2000:43C8 | 2000:439A |
+| SRAM window 0x163f0-163ff | 16 | sram_suspend_marker | code 2000:4382/2000:43E2; boot read 2000:43F8 | 2000:4382,2000:345E,2000:0CAC |
+| SRAM window 0x16400-16429 | 42 | sram_stamp_grid | code 2000:CE22/2000:CE62/2000:CEFC/2000:D148 | 2000:CE22,2000:CEFC,2000:C95C |
+| SRAM window 0x16600-179ff | 5120 | sram_calendar_marks | writer 2000:D4E1; natural stamp save; readers 2000:D55F/2000:E6A2 | 2000:D4E1,2000:C95C |
+| SRAM window 0x17a00-17e3f | 1088 | sram_calendar_memos | writer 2000:E334; reader 2000:E49F | 2000:E334,2000:C95C |
+| SRAM window 0x17ffd-17fff | 3 | sram_calendar_page | code 2000:DA29 (defaults 2001/April)/2000:DA6E | 2000:DA6E |
 
 ## Game code that changes saved values (41)
 

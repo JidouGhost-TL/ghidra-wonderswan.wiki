@@ -41,13 +41,13 @@ Part of [X: Card of Fate](X-Card-of-Fate); all games: [Home](Home). Emulator scr
 ## Link play (two consoles) (2)
 
 <table>
-<tr><td><a href="images/x-card-of-fate/link-play/consoleA.png"><img src="images/x-card-of-fate/link-play/consoleA.png" width="224" alt="X: Card of Fate"></a></td><td><a href="images/x-card-of-fate/link-play/consoleB.png"><img src="images/x-card-of-fate/link-play/consoleB.png" width="224" alt="X: Card of Fate"></a></td></tr>
+<tr><td valign="top"><a href="images/x-card-of-fate/link-play/consoleA.png"><img src="images/x-card-of-fate/link-play/consoleA.png" width="224" alt="Console A: versus battle"></a><br><sub>Console A: versus battle</sub></td><td valign="top"><a href="images/x-card-of-fate/link-play/consoleB.png"><img src="images/x-card-of-fate/link-play/consoleB.png" width="224" alt="Console B: the same battle from the other side"></a><br><sub>Console B: the same battle from the other side</sub></td></tr>
 </table>
 
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/x-card-of-fate/debug/debug5m-flag-ptop-highlight.png"><img src="images/x-card-of-fate/debug/debug5m-flag-ptop-highlight.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/x-card-of-fate/debug/screen-6f7217bc09.png"><img src="images/x-card-of-fate/debug/screen-6f7217bc09.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 
 ## Password results (17)

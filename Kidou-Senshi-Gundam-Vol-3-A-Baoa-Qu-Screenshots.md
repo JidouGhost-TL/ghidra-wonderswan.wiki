@@ -40,6 +40,6 @@ Part of [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/debug/r5c-consumer-watch-17-snap3000.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/debug/r5c-consumer-watch-17-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/debug/screen-e049ba3eb4.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/debug/screen-e049ba3eb4.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

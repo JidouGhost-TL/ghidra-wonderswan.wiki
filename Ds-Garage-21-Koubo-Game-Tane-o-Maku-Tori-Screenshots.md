@@ -39,6 +39,6 @@ Part of [D's Garage 21 Koubo Game: Tane o Maku Tori](Ds-Garage-21-Koubo-Game-Tan
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/debug5m-combo-national-best-900.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/debug5m-combo-national-best-900.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/screen-d7eff3430e.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/screen-d7eff3430e.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

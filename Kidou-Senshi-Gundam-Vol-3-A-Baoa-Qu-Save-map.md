@@ -2,468 +2,470 @@
 
 Part of [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 ## Saved fields (456)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10000-1002f | 48 | sram_0000 | - | 1 |
-| 0x10030 | 1 | sram_0030 | - | 2 |
-| 0x10031-10036 | 6 | sram_0031 | - | 1 |
-| 0x10037 | 1 | sram_0037 | - | 1 |
-| 0x10038-1006a | 51 | sram_0038 | - | 1 |
-| 0x1006b-1006c | 2 | sram_006b | - | 1 |
-| 0x1006d-10077 | 11 | sram_006d | - | 1 |
-| 0x10078-10079 | 2 | sram_0078 | - | 1 |
-| 0x1007a-10214 | 411 | sram_007a | - | 1 |
-| 0x10215 | 1 | sram_0215 | - | 1 |
-| 0x10216-10217 | 2 | sram_0216 | - | 0 |
-| 0x10218 | 1 | sram_0218 | - | 0 |
-| 0x10219 | 1 | sram_0219 | - | 0 |
-| 0x1021a | 1 | sram_021a | - | 0 |
-| 0x1021b-102f1 | 215 | sram_021b | - | 0 |
-| 0x102f2-102f3 | 2 | sram_02f2 | - | 2 |
-| 0x102f4-111db | 3816 | sram_02f4 | - | 2 |
-| 0x111dc | 1 | sram_11dc | - | 2 |
-| 0x111dd | 1 | sram_11dd | - | 2 |
-| 0x111de | 1 | sram_11de | - | 2 |
-| 0x111df | 1 | sram_11df | - | 2 |
-| 0x111e0-111e1 | 2 | sram_11e0 | - | 1 |
-| 0x111e2-111e3 | 2 | sram_11e2 | - | 1 |
-| 0x111e4-111e5 | 2 | sram_11e4 | - | 1 |
-| 0x111e6-111e7 | 2 | sram_11e6 | - | 1 |
-| 0x111e8-111ef | 8 | sram_11e8 | - | 10 |
-| 0x111f0 | 1 | sram_11f0 | - | 4 |
-| 0x111f1-11205 | 21 | sram_11f1 | - | 9 |
-| 0x11206-11207 | 2 | sram_1206 | - | 2 |
-| 0x11208 | 1 | sram_1208 | - | 3 |
-| 0x11209-11210 | 8 | sram_1209 | - | 21 |
-| 0x11211 | 1 | sram_1211 | - | 1 |
-| 0x11212-1122a | 25 | sram_1212 | - | 3 |
-| 0x1122b | 1 | sram_122b | - | 1 |
-| 0x1122c-1122e | 3 | sram_122c | - | 1 |
-| 0x1122f | 1 | sram_122f | - | 3 |
-| 0x11230-1123e | 15 | sram_1230 | - | 1 |
-| 0x1123f-11240 | 2 | sram_123f | - | 1 |
-| 0x11241 | 1 | sram_1241 | - | 1 |
-| 0x11242 | 1 | sram_1242 | - | 2 |
-| 0x11243-11298 | 86 | sram_1243 | - | 46 |
-| 0x11299-1129a | 2 | sram_1299 | - | 1 |
-| 0x1129b-1129c | 2 | sram_129b | - | 1 |
-| 0x1129d-1159a | 766 | sram_129d | - | 58 |
-| 0x1159b | 1 | sram_159b | - | 2 |
-| 0x1159c-115ab | 16 | sram_159c | - | 8 |
-| 0x115ac | 1 | sram_15ac | - | 0 |
-| 0x115ad-115b4 | 8 | sram_15ad | - | 0 |
-| 0x115b5 | 1 | sram_15b5 | - | 0 |
-| 0x115b6-115cb | 22 | sram_15b6 | - | 5 |
-| 0x115cc | 1 | sram_15cc | - | 1 |
-| 0x115cd-11d03 | 1847 | sram_15cd | - | 93 |
-| 0x11d04-11d05 | 2 | sram_1d04 | - | 0 |
-| 0x11d06-11d07 | 2 | sram_1d06 | - | 0 |
-| 0x11d08-11d09 | 2 | sram_1d08 | - | 0 |
-| 0x11d0a-11d0f | 6 | sram_1d0a | - | 0 |
-| 0x11d10-11d11 | 2 | sram_1d10 | - | 4 |
-| 0x11d12-11d13 | 2 | sram_1d12 | - | 6 |
-| 0x11d14-11d15 | 2 | sram_1d14 | - | 3 |
-| 0x11d16-11d17 | 2 | sram_1d16 | - | 6 |
-| 0x11d18-11d19 | 2 | sram_1d18 | - | 4 |
-| 0x11d1a-11d1b | 2 | sram_1d1a | - | 6 |
-| 0x11d1c-11d1d | 2 | sram_1d1c | - | 3 |
-| 0x11d1e | 1 | sram_1d1e | - | 7 |
-| 0x11d1f | 1 | sram_1d1f | - | 1 |
-| 0x11d20 | 1 | sram_1d20 | - | 3 |
-| 0x11d21 | 1 | sram_1d21 | - | 4 |
-| 0x11d22 | 1 | sram_1d22 | - | 5 |
-| 0x11d23 | 1 | sram_1d23 | - | 3 |
-| 0x11d24-11d25 | 2 | sram_1d24 | - | 1 |
-| 0x11d26 | 1 | sram_1d26 | - | 0 |
-| 0x11d27 | 1 | sram_1d27 | - | 2 |
-| 0x11d28 | 1 | sram_1d28 | - | 0 |
-| 0x11d29 | 1 | sram_1d29 | - | 3 |
-| 0x11d2a | 1 | sram_1d2a | - | 1 |
-| 0x11d2b-11d2c | 2 | sram_1d2b | - | 1 |
-| 0x11d2d-11d2e | 2 | sram_1d2d | - | 1 |
-| 0x11d2f-11e02 | 212 | sram_1d2f | - | 18 |
-| 0x11e03 | 1 | sram_1e03 | - | 3 |
-| 0x11e04 | 1 | sram_1e04 | - | 1 |
-| 0x11e05-11e06 | 2 | sram_1e05 | - | 1 |
-| 0x11e07-11e08 | 2 | sram_1e07 | - | 1 |
-| 0x11e09-11edc | 212 | sram_1e09 | - | 18 |
-| 0x11edd | 1 | sram_1edd | - | 2 |
-| 0x11ede-11ee0 | 3 | sram_1ede | - | 0 |
-| 0x11ee1-11ee2 | 2 | sram_1ee1 | - | 15 |
-| 0x11ee3 | 1 | sram_1ee3 | - | 4 |
-| 0x11ee4 | 1 | sram_1ee4 | - | 3 |
-| 0x11ee5 | 1 | sram_1ee5 | - | 1 |
-| 0x11ee6 | 1 | sram_1ee6 | - | 2 |
-| 0x11ee7 | 1 | sram_1ee7 | - | 1 |
-| 0x11ee8-11ee9 | 2 | sram_1ee8 | - | 0 |
-| 0x11eea | 1 | sram_1eea | - | 5 |
-| 0x11eeb | 1 | sram_1eeb | - | 6 |
-| 0x11eec | 1 | sram_1eec | - | 3 |
-| 0x11eed | 1 | sram_1eed | - | 9 |
-| 0x11eee | 1 | sram_1eee | - | 2 |
-| 0x11eef | 1 | sram_1eef | - | 2 |
-| 0x11ef0-11ef1 | 2 | sram_1ef0 | - | 1 |
-| 0x11ef2 | 1 | sram_1ef2 | - | 0 |
-| 0x11ef3-11ef4 | 2 | sram_1ef3 | - | 1 |
-| 0x11ef5-11ef6 | 2 | sram_1ef5 | - | 1 |
-| 0x11ef7-11ef8 | 2 | sram_1ef7 | - | 1 |
-| 0x11ef9-11efa | 2 | sram_1ef9 | - | 1 |
-| 0x11efb-11efc | 2 | sram_1efb | - | 1 |
-| 0x11efd-12105 | 521 | sram_1efd | - | 4 |
-| 0x12106 | 1 | sram_2106 | - | 1 |
-| 0x12107-12108 | 2 | sram_2107 | - | 2 |
-| 0x12109 | 1 | sram_2109 | - | 1 |
-| 0x1210a-1210b | 2 | sram_210a | - | 2 |
-| 0x1210c | 1 | sram_210c | - | 1 |
-| 0x1210d-1210f | 3 | sram_210d | - | 2 |
-| 0x12110-12111 | 2 | sram_2110 | - | 3 |
-| 0x12112-12113 | 2 | sram_2112 | - | 3 |
-| 0x12114-12117 | 4 | sram_2114 | - | 0 |
-| 0x12118-12119 | 2 | sram_2118 | - | 16 |
-| 0x1211a-1211b | 2 | sram_211a | - | 11 |
-| 0x1211c-1211d | 2 | sram_211c | - | 13 |
-| 0x1211e-1211f | 2 | sram_211e | - | 7 |
-| 0x12120 | 1 | sram_2120 | - | 0 |
-| 0x12121 | 1 | sram_2121 | - | 2 |
-| 0x12122 | 1 | sram_2122 | - | 3 |
-| 0x12123 | 1 | sram_2123 | - | 17 |
-| 0x12124 | 1 | sram_2124 | - | 3 |
-| 0x12125 | 1 | sram_2125 | - | 1 |
-| 0x12126 | 1 | sram_2126 | - | 2 |
-| 0x12127-12128 | 2 | sram_2127 | - | 1 |
-| 0x12129 | 1 | sram_2129 | - | 5 |
-| 0x1212a | 1 | sram_212a | - | 9 |
-| 0x1212b | 1 | sram_212b | - | 1 |
-| 0x1212c | 1 | sram_212c | - | 2 |
-| 0x1212d | 1 | sram_212d | - | 4 |
-| 0x1212e | 1 | sram_212e | - | 4 |
-| 0x1212f | 1 | sram_212f | - | 1 |
-| 0x12130 | 1 | sram_2130 | - | 3 |
-| 0x12131 | 1 | sram_2131 | - | 0 |
-| 0x12132-12133 | 2 | sram_2132 | - | 0 |
-| 0x12134-12135 | 2 | sram_2134 | - | 55 |
-| 0x12136-12137 | 2 | sram_2136 | - | 8 |
-| 0x12138 | 1 | sram_2138 | - | 3 |
-| 0x12139 | 1 | sram_2139 | - | 1 |
-| 0x1213a | 1 | sram_213a | - | 1 |
-| 0x1213b-1214a | 16 | sram_213b | - | 0 |
-| 0x1214b-1214c | 2 | sram_214b | - | 3 |
-| 0x1214d-1214e | 2 | sram_214d | - | 2 |
-| 0x1214f-12150 | 2 | sram_214f | - | 2 |
-| 0x12151-12152 | 2 | sram_2151 | - | 2 |
-| 0x12153-12154 | 2 | sram_2153 | - | 2 |
-| 0x12155-12156 | 2 | sram_2155 | - | 3 |
-| 0x12157-12158 | 2 | sram_2157 | - | 3 |
-| 0x12159-1215a | 2 | sram_2159 | - | 3 |
-| 0x1215b-1215c | 2 | sram_215b | - | 3 |
-| 0x1215d-1215e | 2 | sram_215d | - | 3 |
-| 0x1215f-12160 | 2 | sram_215f | - | 3 |
-| 0x12161-12162 | 2 | sram_2161 | - | 3 |
-| 0x12163-12164 | 2 | sram_2163 | - | 3 |
-| 0x12165-12168 | 4 | sram_2165 | - | 0 |
-| 0x12169-1216a | 2 | sram_2169 | - | 7 |
-| 0x1216b-1216c | 2 | sram_216b | - | 7 |
-| 0x1216d-1216e | 2 | sram_216d | - | 5 |
-| 0x1216f-12170 | 2 | sram_216f | - | 5 |
-| 0x12171-12174 | 4 | sram_2171 | - | 0 |
-| 0x12175-12176 | 2 | sram_2175 | - | 1 |
-| 0x12177-12178 | 2 | sram_2177 | - | 1 |
-| 0x12179-1217a | 2 | sram_2179 | - | 1 |
-| 0x1217b-1217c | 2 | sram_217b | - | 1 |
-| 0x1217d-1217e | 2 | sram_217d | - | 0 |
-| 0x1217f-12180 | 2 | sram_217f | - | 0 |
-| 0x12181-12182 | 2 | sram_2181 | - | 0 |
-| 0x12183-12184 | 2 | sram_2183 | - | 0 |
-| 0x12185 | 1 | sram_2185 | - | 4 |
-| 0x12186-1219e | 25 | sram_2186 | - | 15 |
-| 0x1219f | 1 | sram_219f | - | 4 |
-| 0x121a0-121d2 | 51 | sram_21a0 | - | 15 |
-| 0x121d3 | 1 | sram_21d3 | - | 7 |
-| 0x121d4-121d5 | 2 | sram_21d4 | - | 1 |
-| 0x121d6-121d7 | 2 | sram_21d6 | - | 1 |
-| 0x121d8-121ef | 24 | sram_21d8 | - | 2 |
-| 0x121f0-121f1 | 2 | sram_21f0 | - | 1 |
-| 0x121f2-121f3 | 2 | sram_21f2 | - | 1 |
-| 0x121f4-121f5 | 2 | sram_21f4 | - | 1 |
-| 0x121f6-121f7 | 2 | sram_21f6 | - | 1 |
-| 0x121f8-1225b | 100 | sram_21f8 | - | 13 |
-| 0x1225c | 1 | sram_225c | - | 6 |
-| 0x1225d | 1 | sram_225d | - | 1 |
-| 0x1225e-122db | 126 | sram_225e | - | 27 |
-| 0x122dc | 1 | sram_22dc | - | 4 |
-| 0x122dd-123ab | 207 | sram_22dd | - | 19 |
-| 0x123ac-123ad | 2 | sram_23ac | - | 1 |
-| 0x123ae-123af | 2 | sram_23ae | - | 1 |
-| 0x123b0 | 1 | sram_23b0 | - | 3 |
-| 0x123b1 | 1 | sram_23b1 | - | 1 |
-| 0x123b2 | 1 | sram_23b2 | - | 1 |
-| 0x123b3-123b4 | 2 | sram_23b3 | - | 5 |
-| 0x123b5-123b6 | 2 | sram_23b5 | - | 5 |
-| 0x123b7-123ba | 4 | sram_23b7 | - | 2 |
-| 0x123bb | 1 | sram_23bb | - | 8 |
-| 0x123bc-123bd | 2 | sram_23bc | - | 7 |
-| 0x123be-123bf | 2 | sram_23be | - | 5 |
-| 0x123c0 | 1 | sram_23c0 | - | 0 |
-| 0x123c1 | 1 | sram_23c1 | - | 10 |
-| 0x123c2 | 1 | sram_23c2 | - | 0 |
-| 0x123c3 | 1 | sram_23c3 | - | 25 |
-| 0x123c4-123c5 | 2 | sram_23c4 | - | 3 |
-| 0x123c6-123c7 | 2 | sram_23c6 | - | 3 |
-| 0x123c8-123c9 | 2 | sram_23c8 | - | 2 |
-| 0x123ca-123cb | 2 | sram_23ca | - | 2 |
-| 0x123cc-123cd | 2 | sram_23cc | - | 0 |
-| 0x123ce-123cf | 2 | sram_23ce | - | 1 |
-| 0x123d0-123d1 | 2 | sram_23d0 | - | 1 |
-| 0x123d2-123d3 | 2 | sram_23d2 | - | 1 |
-| 0x123d4 | 1 | sram_23d4 | - | 2 |
-| 0x123d5-123d6 | 2 | sram_23d5 | - | 3 |
-| 0x123d7-123f2 | 28 | sram_23d7 | - | 4 |
-| 0x123f3 | 1 | sram_23f3 | - | 5 |
-| 0x123f4-123f9 | 6 | sram_23f4 | - | 8 |
-| 0x123fa | 1 | sram_23fa | - | 2 |
-| 0x123fb | 1 | sram_23fb | - | 2 |
-| 0x123fc | 1 | sram_23fc | - | 2 |
-| 0x123fd | 1 | sram_23fd | - | 7 |
-| 0x123fe | 1 | sram_23fe | - | 3 |
-| 0x123ff | 1 | sram_23ff | - | 2 |
-| 0x12400 | 1 | sram_2400 | - | 0 |
-| 0x12401 | 1 | sram_2401 | - | 3 |
-| 0x12402 | 1 | sram_2402 | - | 1 |
-| 0x12403 | 1 | sram_2403 | - | 12 |
-| 0x12404-12405 | 2 | sram_2404 | - | 9 |
-| 0x12406 | 1 | sram_2406 | - | 21 |
-| 0x12407 | 1 | sram_2407 | - | 19 |
-| 0x12408 | 1 | sram_2408 | - | 4 |
-| 0x12409-1240a | 2 | sram_2409 | - | 14 |
-| 0x1240b | 1 | sram_240b | - | 1 |
-| 0x1240c | 1 | sram_240c | - | 5 |
-| 0x1240d | 1 | sram_240d | - | 1 |
-| 0x1240e-1240f | 2 | sram_240e | - | 1 |
-| 0x12410 | 1 | sram_2410 | - | 4 |
-| 0x12411-12412 | 2 | sram_2411 | - | 1 |
-| 0x12413-12414 | 2 | sram_2413 | - | 4 |
-| 0x12415-12416 | 2 | sram_2415 | - | 4 |
-| 0x12417 | 1 | sram_2417 | - | 3 |
-| 0x12418-12419 | 2 | sram_2418 | - | 1 |
-| 0x1241a-1241b | 2 | sram_241a | - | 1 |
-| 0x1241c | 1 | sram_241c | - | 1 |
-| 0x1241d-1241e | 2 | sram_241d | - | 1 |
-| 0x1241f | 1 | sram_241f | - | 6 |
-| 0x12420 | 1 | sram_2420 | - | 8 |
-| 0x12421-1243d | 29 | sram_2421 | - | 2 |
-| 0x1243e | 1 | sram_243e | - | 2 |
-| 0x1243f | 1 | sram_243f | - | 1 |
-| 0x12440 | 1 | sram_2440 | - | 2 |
-| 0x12441 | 1 | sram_2441 | - | 2 |
-| 0x12442-124c4 | 131 | sram_2442 | - | 1 |
-| 0x124c5 | 1 | sram_24c5 | - | 2 |
-| 0x124c6 | 1 | sram_24c6 | - | 2 |
-| 0x124c7 | 1 | sram_24c7 | - | 1 |
-| 0x124c8 | 1 | sram_24c8 | - | 2 |
-| 0x124c9 | 1 | sram_24c9 | - | 2 |
-| 0x124ca-124ce | 5 | sram_24ca | - | 1 |
-| 0x124cf | 1 | sram_24cf | - | 2 |
-| 0x124d0 | 1 | sram_24d0 | - | 2 |
-| 0x124d1 | 1 | sram_24d1 | - | 2 |
-| 0x124d2 | 1 | sram_24d2 | - | 2 |
-| 0x124d3 | 1 | sram_24d3 | - | 2 |
-| 0x124d4-124df | 12 | sram_24d4 | - | 1 |
-| 0x124e0 | 1 | sram_24e0 | - | 2 |
-| 0x124e1 | 1 | sram_24e1 | - | 2 |
-| 0x124e2-124eb | 10 | sram_24e2 | - | 1 |
-| 0x124ec | 1 | sram_24ec | - | 4 |
-| 0x124ed-124f5 | 9 | sram_24ed | - | 3 |
-| 0x124f6 | 1 | sram_24f6 | - | 1 |
-| 0x124f7-124fb | 5 | sram_24f7 | - | 1 |
-| 0x124fc | 1 | sram_24fc | - | 0 |
-| 0x124fd-12522 | 38 | sram_24fd | - | 0 |
-| 0x12523 | 1 | sram_2523 | - | 0 |
-| 0x12524-1252e | 11 | sram_2524 | - | 0 |
-| 0x1252f | 1 | sram_252f | - | 0 |
-| 0x12530-12532 | 3 | sram_2530 | - | 0 |
-| 0x12533 | 1 | sram_2533 | - | 0 |
-| 0x12534 | 1 | sram_2534 | - | 0 |
-| 0x12535-12568 | 52 | sram_2535 | - | 0 |
-| 0x12569 | 1 | sram_2569 | - | 0 |
-| 0x1256a-1256b | 2 | sram_256a | - | 0 |
-| 0x1256c | 1 | sram_256c | - | 0 |
-| 0x1256d-12570 | 4 | sram_256d | - | 0 |
-| 0x12571 | 1 | sram_2571 | - | 0 |
-| 0x12572 | 1 | sram_2572 | - | 0 |
-| 0x12573-12575 | 3 | sram_2573 | - | 0 |
-| 0x12576 | 1 | sram_2576 | - | 0 |
-| 0x12577-125a0 | 42 | sram_2577 | - | 0 |
-| 0x125a1 | 1 | sram_25a1 | - | 0 |
-| 0x125a2-125b8 | 23 | sram_25a2 | - | 1 |
-| 0x125b9 | 1 | sram_25b9 | - | 3 |
-| 0x125ba | 1 | sram_25ba | - | 1 |
-| 0x125bb | 1 | sram_25bb | - | 1 |
-| 0x125bc | 1 | sram_25bc | - | 1 |
-| 0x125bd | 1 | sram_25bd | - | 1 |
-| 0x125be | 1 | sram_25be | - | 2 |
-| 0x125bf-12bb4 | 1526 | sram_25bf | - | 3 |
-| 0x12bb5 | 1 | sram_2bb5 | - | 15 |
-| 0x12bb6 | 1 | sram_2bb6 | - | 0 |
-| 0x12bb7 | 1 | sram_2bb7 | - | 14 |
-| 0x12bb8 | 1 | sram_2bb8 | - | 17 |
-| 0x12bb9 | 1 | sram_2bb9 | - | 14 |
-| 0x12bba-12bbb | 2 | sram_2bba | - | 1 |
-| 0x12bbc-12bbd | 2 | sram_2bbc | - | 3 |
-| 0x12bbe-12bbf | 2 | sram_2bbe | - | 1 |
-| 0x12bc0-12bc1 | 2 | sram_2bc0 | - | 1 |
-| 0x12bc2-12bc3 | 2 | sram_2bc2 | - | 1 |
-| 0x12bc4-12bc5 | 2 | sram_2bc4 | - | 3 |
-| 0x12bc6-12bc7 | 2 | sram_2bc6 | - | 1 |
-| 0x12bc8-12bc9 | 2 | sram_2bc8 | - | 1 |
-| 0x12bca-12bd1 | 8 | sram_2bca | - | 0 |
-| 0x12bd2 | 1 | sram_2bd2 | - | 0 |
-| 0x12bd3-12be9 | 23 | sram_2bd3 | - | 0 |
-| 0x12bea | 1 | sram_2bea | - | 0 |
-| 0x12beb-12c30 | 70 | sram_2beb | - | 0 |
-| 0x12c31 | 1 | sram_2c31 | - | 0 |
-| 0x12c32-137d5 | 2980 | sram_2c32 | - | 4 |
-| 0x137d6 | 1 | sram_37d6 | - | 0 |
-| 0x137d7 | 1 | sram_37d7 | - | 0 |
-| 0x137d8 | 1 | sram_37d8 | - | 0 |
-| 0x137d9 | 1 | sram_37d9 | - | 0 |
-| 0x137da | 1 | sram_37da | - | 0 |
-| 0x137db-137dc | 2 | sram_37db | - | 0 |
-| 0x137dd | 1 | sram_37dd | - | 0 |
-| 0x137de-13883 | 166 | sram_37de | - | 14 |
-| 0x13884 | 1 | sram_3884 | - | 5 |
-| 0x13885-139d4 | 336 | sram_3885 | - | 1 |
-| 0x139d5 | 1 | sram_39d5 | - | 10 |
-| 0x139d6 | 1 | sram_39d6 | - | 6 |
-| 0x139d7 | 1 | sram_39d7 | - | 3 |
-| 0x139d8 | 1 | sram_39d8 | - | 7 |
-| 0x139d9 | 1 | sram_39d9 | - | 2 |
-| 0x139da-13bcb | 498 | sram_39da | - | 0 |
-| 0x13bcc-13bcd | 2 | sram_3bcc | - | 0 |
-| 0x13bce-13bcf | 2 | sram_3bce | - | 0 |
-| 0x13bd0-13bd3 | 4 | sram_3bd0 | - | 0 |
-| 0x13bd4-13bd5 | 2 | sram_3bd4 | - | 1 |
-| 0x13bd6-13bdb | 6 | sram_3bd6 | - | 0 |
-| 0x13bdc | 1 | sram_3bdc | - | 1 |
-| 0x13bdd | 1 | sram_3bdd | - | 1 |
-| 0x13bde-13be0 | 3 | sram_3bde | - | 0 |
-| 0x13be1-13be2 | 2 | sram_3be1 | - | 1 |
-| 0x13be3-13be4 | 2 | sram_3be3 | - | 2 |
-| 0x13be5-13bec | 8 | sram_3be5 | - | 0 |
-| 0x13bed | 1 | sram_3bed | - | 0 |
-| 0x13bee-13c1f | 50 | sram_3bee | - | 0 |
-| 0x13c20 | 1 | sram_3c20 | - | 0 |
-| 0x13c21-14060 | 1088 | sram_3c21 | - | 11 |
-| 0x14061-14062 | 2 | sram_4061 | - | 1 |
-| 0x14063-16113 | 8369 | sram_4063 | - | 3 |
-| 0x16114 | 1 | sram_6114 | - | 1 |
-| 0x16115-1623b | 295 | sram_6115 | - | 233 |
-| 0x1623c-1623d | 2 | sram_623c | - | 1 |
-| 0x1623e | 1 | sram_623e | - | 3 |
-| 0x1623f | 1 | sram_623f | - | 2 |
-| 0x16240-16243 | 4 | sram_6240 | - | 2 |
-| 0x16244 | 1 | sram_6244 | - | 2 |
-| 0x16245 | 1 | sram_6245 | - | 0 |
-| 0x16246 | 1 | sram_6246 | - | 1 |
-| 0x16247 | 1 | sram_6247 | - | 3 |
-| 0x16248 | 1 | sram_6248 | - | 0 |
-| 0x16249-1624a | 2 | sram_6249 | - | 4 |
-| 0x1624b-1624c | 2 | sram_624b | - | 4 |
-| 0x1624d-1636b | 287 | sram_624d | - | 18 |
-| 0x1636c | 1 | sram_636c | - | 13 |
-| 0x1636d | 1 | sram_636d | - | 2 |
-| 0x1636e | 1 | sram_636e | - | 1 |
-| 0x1636f-16370 | 2 | sram_636f | - | 3 |
-| 0x16371-16372 | 2 | sram_6371 | - | 3 |
-| 0x16373-16374 | 2 | sram_6373 | - | 3 |
-| 0x16375 | 1 | sram_6375 | - | 2 |
-| 0x16376-1637d | 8 | sram_6376 | - | 1 |
-| 0x1637e | 1 | sram_637e | - | 2 |
-| 0x1637f-1638e | 16 | sram_637f | - | 1 |
-| 0x1638f | 1 | sram_638f | - | 2 |
-| 0x16390-1645a | 203 | sram_6390 | - | 2 |
-| 0x1645b | 1 | sram_645b | - | 2 |
-| 0x1645c-16899 | 1086 | sram_645c | - | 119 |
-| 0x1689a-1689b | 2 | sram_689a | - | 2 |
-| 0x1689c | 1 | sram_689c | - | 1 |
-| 0x1689d | 1 | sram_689d | - | 9 |
-| 0x1689e-168a1 | 4 | sram_689e | - | 1 |
-| 0x168a2 | 1 | sram_68a2 | - | 4 |
-| 0x168a3-168a6 | 4 | sram_68a3 | - | 1 |
-| 0x168a7-168a8 | 2 | sram_68a7 | - | 2 |
-| 0x168a9-168aa | 2 | sram_68a9 | - | 3 |
-| 0x168ab-168ac | 2 | sram_68ab | - | 2 |
-| 0x168ad | 1 | sram_68ad | - | 1 |
-| 0x168ae | 1 | sram_68ae | - | 5 |
-| 0x168af-168b2 | 4 | sram_68af | - | 1 |
-| 0x168b3 | 1 | sram_68b3 | - | 4 |
-| 0x168b4-168bb | 8 | sram_68b4 | - | 4 |
-| 0x168bc-168bd | 2 | sram_68bc | - | 2 |
-| 0x168be | 1 | sram_68be | - | 1 |
-| 0x168bf | 1 | sram_68bf | - | 4 |
-| 0x168c0-168c3 | 4 | sram_68c0 | - | 1 |
-| 0x168c4 | 1 | sram_68c4 | - | 4 |
-| 0x168c5-168cc | 8 | sram_68c5 | - | 4 |
-| 0x168cd-168ce | 2 | sram_68cd | - | 2 |
-| 0x168cf | 1 | sram_68cf | - | 1 |
-| 0x168d0 | 1 | sram_68d0 | - | 3 |
-| 0x168d1-168d4 | 4 | sram_68d1 | - | 1 |
-| 0x168d5 | 1 | sram_68d5 | - | 4 |
-| 0x168d6-168dd | 8 | sram_68d6 | - | 4 |
-| 0x168de-168df | 2 | sram_68de | - | 2 |
-| 0x168e0 | 1 | sram_68e0 | - | 1 |
-| 0x168e1 | 1 | sram_68e1 | - | 3 |
-| 0x168e2-168e5 | 4 | sram_68e2 | - | 1 |
-| 0x168e6 | 1 | sram_68e6 | - | 5 |
-| 0x168e7-168ee | 8 | sram_68e7 | - | 5 |
-| 0x168ef-168f0 | 2 | sram_68ef | - | 1 |
-| 0x168f1 | 1 | sram_68f1 | - | 0 |
-| 0x168f2 | 1 | sram_68f2 | - | 3 |
-| 0x168f3-168f6 | 4 | sram_68f3 | - | 0 |
-| 0x168f7 | 1 | sram_68f7 | - | 4 |
-| 0x168f8-168fb | 4 | sram_68f8 | - | 0 |
-| 0x168fc-168fd | 2 | sram_68fc | - | 1 |
-| 0x168fe-168ff | 2 | sram_68fe | - | 2 |
-| 0x16900-16901 | 2 | sram_6900 | - | 1 |
-| 0x16902 | 1 | sram_6902 | - | 0 |
-| 0x16903 | 1 | sram_6903 | - | 3 |
-| 0x16904-16907 | 4 | sram_6904 | - | 0 |
-| 0x16908 | 1 | sram_6908 | - | 3 |
-| 0x16909-16910 | 8 | sram_6909 | - | 3 |
-| 0x16911-16912 | 2 | sram_6911 | - | 1 |
-| 0x16913 | 1 | sram_6913 | - | 0 |
-| 0x16914 | 1 | sram_6914 | - | 2 |
-| 0x16915-16918 | 4 | sram_6915 | - | 0 |
-| 0x16919 | 1 | sram_6919 | - | 3 |
-| 0x1691a-16921 | 8 | sram_691a | - | 3 |
-| 0x16922 | 1 | sram_6922 | - | 8 |
-| 0x16923 | 1 | sram_6923 | - | 2 |
-| 0x16924 | 1 | sram_6924 | - | 1 |
-| 0x16925 | 1 | sram_6925 | - | 0 |
-| 0x16926-16927 | 2 | sram_6926 | - | 2 |
-| 0x16928-16929 | 2 | sram_6928 | - | 2 |
-| 0x1692a-16afb | 466 | sram_692a | - | 0 |
-| 0x16afc | 1 | sram_6afc | - | 1 |
-| 0x16afd-16afe | 2 | sram_6afd | - | 3 |
-| 0x16aff-16b0e | 16 | sram_6aff | - | 0 |
-| 0x16b0f-16b10 | 2 | sram_6b0f | - | 2 |
-| 0x16b11 | 1 | sram_6b11 | - | 2 |
-| 0x16b12 | 1 | sram_6b12 | - | 2 |
-| 0x16b13 | 1 | sram_6b13 | - | 3 |
-| 0x16b14 | 1 | sram_6b14 | - | 2 |
-| 0x16b15 | 1 | sram_6b15 | - | 2 |
-| 0x16b16 | 1 | sram_6b16 | - | 1 |
-| 0x16b17 | 1 | sram_6b17 | - | 1 |
-| 0x16b18-171d7 | 1728 | sram_6b18 | - | 0 |
-| 0x171d8 | 1 | sram_71d8 | - | 0 |
-| 0x171d9-171db | 3 | sram_71d9 | - | 0 |
-| 0x171dc-171dd | 2 | sram_71dc | - | 0 |
-| 0x171de-17f7f | 3490 | sram_71de | - | 0 |
-| 0x17f80-17f81 | 2 | sram_7f80 | - | 0 |
-| 0x17f82-17fff | 126 | sram_7f82 | - | 0 |
+| SRAM window 0x10000-1002f | 48 | sram_0000 | - | 1 |
+| SRAM window 0x10030 | 1 | sram_0030 | - | 2 |
+| SRAM window 0x10031-10036 | 6 | sram_0031 | - | 1 |
+| SRAM window 0x10037 | 1 | sram_0037 | - | 1 |
+| SRAM window 0x10038-1006a | 51 | sram_0038 | - | 1 |
+| SRAM window 0x1006b-1006c | 2 | sram_006b | - | 1 |
+| SRAM window 0x1006d-10077 | 11 | sram_006d | - | 1 |
+| SRAM window 0x10078-10079 | 2 | sram_0078 | - | 1 |
+| SRAM window 0x1007a-10214 | 411 | sram_007a | - | 1 |
+| SRAM window 0x10215 | 1 | sram_0215 | - | 1 |
+| SRAM window 0x10216-10217 | 2 | sram_0216 | - | 0 |
+| SRAM window 0x10218 | 1 | sram_0218 | - | 0 |
+| SRAM window 0x10219 | 1 | sram_0219 | - | 0 |
+| SRAM window 0x1021a | 1 | sram_021a | - | 0 |
+| SRAM window 0x1021b-102f1 | 215 | sram_021b | - | 0 |
+| SRAM window 0x102f2-102f3 | 2 | sram_02f2 | - | 2 |
+| SRAM window 0x102f4-111db | 3816 | sram_02f4 | - | 2 |
+| SRAM window 0x111dc | 1 | sram_11dc | - | 2 |
+| SRAM window 0x111dd | 1 | sram_11dd | - | 2 |
+| SRAM window 0x111de | 1 | sram_11de | - | 2 |
+| SRAM window 0x111df | 1 | sram_11df | - | 2 |
+| SRAM window 0x111e0-111e1 | 2 | sram_11e0 | - | 1 |
+| SRAM window 0x111e2-111e3 | 2 | sram_11e2 | - | 1 |
+| SRAM window 0x111e4-111e5 | 2 | sram_11e4 | - | 1 |
+| SRAM window 0x111e6-111e7 | 2 | sram_11e6 | - | 1 |
+| SRAM window 0x111e8-111ef | 8 | sram_11e8 | - | 10 |
+| SRAM window 0x111f0 | 1 | sram_11f0 | - | 4 |
+| SRAM window 0x111f1-11205 | 21 | sram_11f1 | - | 9 |
+| SRAM window 0x11206-11207 | 2 | sram_1206 | - | 2 |
+| SRAM window 0x11208 | 1 | sram_1208 | - | 3 |
+| SRAM window 0x11209-11210 | 8 | sram_1209 | - | 21 |
+| SRAM window 0x11211 | 1 | sram_1211 | - | 1 |
+| SRAM window 0x11212-1122a | 25 | sram_1212 | - | 3 |
+| SRAM window 0x1122b | 1 | sram_122b | - | 1 |
+| SRAM window 0x1122c-1122e | 3 | sram_122c | - | 1 |
+| SRAM window 0x1122f | 1 | sram_122f | - | 3 |
+| SRAM window 0x11230-1123e | 15 | sram_1230 | - | 1 |
+| SRAM window 0x1123f-11240 | 2 | sram_123f | - | 1 |
+| SRAM window 0x11241 | 1 | sram_1241 | - | 1 |
+| SRAM window 0x11242 | 1 | sram_1242 | - | 2 |
+| SRAM window 0x11243-11298 | 86 | sram_1243 | - | 46 |
+| SRAM window 0x11299-1129a | 2 | sram_1299 | - | 1 |
+| SRAM window 0x1129b-1129c | 2 | sram_129b | - | 1 |
+| SRAM window 0x1129d-1159a | 766 | sram_129d | - | 58 |
+| SRAM window 0x1159b | 1 | sram_159b | - | 2 |
+| SRAM window 0x1159c-115ab | 16 | sram_159c | - | 8 |
+| SRAM window 0x115ac | 1 | sram_15ac | - | 0 |
+| SRAM window 0x115ad-115b4 | 8 | sram_15ad | - | 0 |
+| SRAM window 0x115b5 | 1 | sram_15b5 | - | 0 |
+| SRAM window 0x115b6-115cb | 22 | sram_15b6 | - | 5 |
+| SRAM window 0x115cc | 1 | sram_15cc | - | 1 |
+| SRAM window 0x115cd-11d03 | 1847 | sram_15cd | - | 93 |
+| SRAM window 0x11d04-11d05 | 2 | sram_1d04 | - | 0 |
+| SRAM window 0x11d06-11d07 | 2 | sram_1d06 | - | 0 |
+| SRAM window 0x11d08-11d09 | 2 | sram_1d08 | - | 0 |
+| SRAM window 0x11d0a-11d0f | 6 | sram_1d0a | - | 0 |
+| SRAM window 0x11d10-11d11 | 2 | sram_1d10 | - | 4 |
+| SRAM window 0x11d12-11d13 | 2 | sram_1d12 | - | 6 |
+| SRAM window 0x11d14-11d15 | 2 | sram_1d14 | - | 3 |
+| SRAM window 0x11d16-11d17 | 2 | sram_1d16 | - | 6 |
+| SRAM window 0x11d18-11d19 | 2 | sram_1d18 | - | 4 |
+| SRAM window 0x11d1a-11d1b | 2 | sram_1d1a | - | 6 |
+| SRAM window 0x11d1c-11d1d | 2 | sram_1d1c | - | 3 |
+| SRAM window 0x11d1e | 1 | sram_1d1e | - | 7 |
+| SRAM window 0x11d1f | 1 | sram_1d1f | - | 1 |
+| SRAM window 0x11d20 | 1 | sram_1d20 | - | 3 |
+| SRAM window 0x11d21 | 1 | sram_1d21 | - | 4 |
+| SRAM window 0x11d22 | 1 | sram_1d22 | - | 5 |
+| SRAM window 0x11d23 | 1 | sram_1d23 | - | 3 |
+| SRAM window 0x11d24-11d25 | 2 | sram_1d24 | - | 1 |
+| SRAM window 0x11d26 | 1 | sram_1d26 | - | 0 |
+| SRAM window 0x11d27 | 1 | sram_1d27 | - | 2 |
+| SRAM window 0x11d28 | 1 | sram_1d28 | - | 0 |
+| SRAM window 0x11d29 | 1 | sram_1d29 | - | 3 |
+| SRAM window 0x11d2a | 1 | sram_1d2a | - | 1 |
+| SRAM window 0x11d2b-11d2c | 2 | sram_1d2b | - | 1 |
+| SRAM window 0x11d2d-11d2e | 2 | sram_1d2d | - | 1 |
+| SRAM window 0x11d2f-11e02 | 212 | sram_1d2f | - | 18 |
+| SRAM window 0x11e03 | 1 | sram_1e03 | - | 3 |
+| SRAM window 0x11e04 | 1 | sram_1e04 | - | 1 |
+| SRAM window 0x11e05-11e06 | 2 | sram_1e05 | - | 1 |
+| SRAM window 0x11e07-11e08 | 2 | sram_1e07 | - | 1 |
+| SRAM window 0x11e09-11edc | 212 | sram_1e09 | - | 18 |
+| SRAM window 0x11edd | 1 | sram_1edd | - | 2 |
+| SRAM window 0x11ede-11ee0 | 3 | sram_1ede | - | 0 |
+| SRAM window 0x11ee1-11ee2 | 2 | sram_1ee1 | - | 15 |
+| SRAM window 0x11ee3 | 1 | sram_1ee3 | - | 4 |
+| SRAM window 0x11ee4 | 1 | sram_1ee4 | - | 3 |
+| SRAM window 0x11ee5 | 1 | sram_1ee5 | - | 1 |
+| SRAM window 0x11ee6 | 1 | sram_1ee6 | - | 2 |
+| SRAM window 0x11ee7 | 1 | sram_1ee7 | - | 1 |
+| SRAM window 0x11ee8-11ee9 | 2 | sram_1ee8 | - | 0 |
+| SRAM window 0x11eea | 1 | sram_1eea | - | 5 |
+| SRAM window 0x11eeb | 1 | sram_1eeb | - | 6 |
+| SRAM window 0x11eec | 1 | sram_1eec | - | 3 |
+| SRAM window 0x11eed | 1 | sram_1eed | - | 9 |
+| SRAM window 0x11eee | 1 | sram_1eee | - | 2 |
+| SRAM window 0x11eef | 1 | sram_1eef | - | 2 |
+| SRAM window 0x11ef0-11ef1 | 2 | sram_1ef0 | - | 1 |
+| SRAM window 0x11ef2 | 1 | sram_1ef2 | - | 0 |
+| SRAM window 0x11ef3-11ef4 | 2 | sram_1ef3 | - | 1 |
+| SRAM window 0x11ef5-11ef6 | 2 | sram_1ef5 | - | 1 |
+| SRAM window 0x11ef7-11ef8 | 2 | sram_1ef7 | - | 1 |
+| SRAM window 0x11ef9-11efa | 2 | sram_1ef9 | - | 1 |
+| SRAM window 0x11efb-11efc | 2 | sram_1efb | - | 1 |
+| SRAM window 0x11efd-12105 | 521 | sram_1efd | - | 4 |
+| SRAM window 0x12106 | 1 | sram_2106 | - | 1 |
+| SRAM window 0x12107-12108 | 2 | sram_2107 | - | 2 |
+| SRAM window 0x12109 | 1 | sram_2109 | - | 1 |
+| SRAM window 0x1210a-1210b | 2 | sram_210a | - | 2 |
+| SRAM window 0x1210c | 1 | sram_210c | - | 1 |
+| SRAM window 0x1210d-1210f | 3 | sram_210d | - | 2 |
+| SRAM window 0x12110-12111 | 2 | sram_2110 | - | 3 |
+| SRAM window 0x12112-12113 | 2 | sram_2112 | - | 3 |
+| SRAM window 0x12114-12117 | 4 | sram_2114 | - | 0 |
+| SRAM window 0x12118-12119 | 2 | sram_2118 | - | 16 |
+| SRAM window 0x1211a-1211b | 2 | sram_211a | - | 11 |
+| SRAM window 0x1211c-1211d | 2 | sram_211c | - | 13 |
+| SRAM window 0x1211e-1211f | 2 | sram_211e | - | 7 |
+| SRAM window 0x12120 | 1 | sram_2120 | - | 0 |
+| SRAM window 0x12121 | 1 | sram_2121 | - | 2 |
+| SRAM window 0x12122 | 1 | sram_2122 | - | 3 |
+| SRAM window 0x12123 | 1 | sram_2123 | - | 17 |
+| SRAM window 0x12124 | 1 | sram_2124 | - | 3 |
+| SRAM window 0x12125 | 1 | sram_2125 | - | 1 |
+| SRAM window 0x12126 | 1 | sram_2126 | - | 2 |
+| SRAM window 0x12127-12128 | 2 | sram_2127 | - | 1 |
+| SRAM window 0x12129 | 1 | sram_2129 | - | 5 |
+| SRAM window 0x1212a | 1 | sram_212a | - | 9 |
+| SRAM window 0x1212b | 1 | sram_212b | - | 1 |
+| SRAM window 0x1212c | 1 | sram_212c | - | 2 |
+| SRAM window 0x1212d | 1 | sram_212d | - | 4 |
+| SRAM window 0x1212e | 1 | sram_212e | - | 4 |
+| SRAM window 0x1212f | 1 | sram_212f | - | 1 |
+| SRAM window 0x12130 | 1 | sram_2130 | - | 3 |
+| SRAM window 0x12131 | 1 | sram_2131 | - | 0 |
+| SRAM window 0x12132-12133 | 2 | sram_2132 | - | 0 |
+| SRAM window 0x12134-12135 | 2 | sram_2134 | - | 55 |
+| SRAM window 0x12136-12137 | 2 | sram_2136 | - | 8 |
+| SRAM window 0x12138 | 1 | sram_2138 | - | 3 |
+| SRAM window 0x12139 | 1 | sram_2139 | - | 1 |
+| SRAM window 0x1213a | 1 | sram_213a | - | 1 |
+| SRAM window 0x1213b-1214a | 16 | sram_213b | - | 0 |
+| SRAM window 0x1214b-1214c | 2 | sram_214b | - | 3 |
+| SRAM window 0x1214d-1214e | 2 | sram_214d | - | 2 |
+| SRAM window 0x1214f-12150 | 2 | sram_214f | - | 2 |
+| SRAM window 0x12151-12152 | 2 | sram_2151 | - | 2 |
+| SRAM window 0x12153-12154 | 2 | sram_2153 | - | 2 |
+| SRAM window 0x12155-12156 | 2 | sram_2155 | - | 3 |
+| SRAM window 0x12157-12158 | 2 | sram_2157 | - | 3 |
+| SRAM window 0x12159-1215a | 2 | sram_2159 | - | 3 |
+| SRAM window 0x1215b-1215c | 2 | sram_215b | - | 3 |
+| SRAM window 0x1215d-1215e | 2 | sram_215d | - | 3 |
+| SRAM window 0x1215f-12160 | 2 | sram_215f | - | 3 |
+| SRAM window 0x12161-12162 | 2 | sram_2161 | - | 3 |
+| SRAM window 0x12163-12164 | 2 | sram_2163 | - | 3 |
+| SRAM window 0x12165-12168 | 4 | sram_2165 | - | 0 |
+| SRAM window 0x12169-1216a | 2 | sram_2169 | - | 7 |
+| SRAM window 0x1216b-1216c | 2 | sram_216b | - | 7 |
+| SRAM window 0x1216d-1216e | 2 | sram_216d | - | 5 |
+| SRAM window 0x1216f-12170 | 2 | sram_216f | - | 5 |
+| SRAM window 0x12171-12174 | 4 | sram_2171 | - | 0 |
+| SRAM window 0x12175-12176 | 2 | sram_2175 | - | 1 |
+| SRAM window 0x12177-12178 | 2 | sram_2177 | - | 1 |
+| SRAM window 0x12179-1217a | 2 | sram_2179 | - | 1 |
+| SRAM window 0x1217b-1217c | 2 | sram_217b | - | 1 |
+| SRAM window 0x1217d-1217e | 2 | sram_217d | - | 0 |
+| SRAM window 0x1217f-12180 | 2 | sram_217f | - | 0 |
+| SRAM window 0x12181-12182 | 2 | sram_2181 | - | 0 |
+| SRAM window 0x12183-12184 | 2 | sram_2183 | - | 0 |
+| SRAM window 0x12185 | 1 | sram_2185 | - | 4 |
+| SRAM window 0x12186-1219e | 25 | sram_2186 | - | 15 |
+| SRAM window 0x1219f | 1 | sram_219f | - | 4 |
+| SRAM window 0x121a0-121d2 | 51 | sram_21a0 | - | 15 |
+| SRAM window 0x121d3 | 1 | sram_21d3 | - | 7 |
+| SRAM window 0x121d4-121d5 | 2 | sram_21d4 | - | 1 |
+| SRAM window 0x121d6-121d7 | 2 | sram_21d6 | - | 1 |
+| SRAM window 0x121d8-121ef | 24 | sram_21d8 | - | 2 |
+| SRAM window 0x121f0-121f1 | 2 | sram_21f0 | - | 1 |
+| SRAM window 0x121f2-121f3 | 2 | sram_21f2 | - | 1 |
+| SRAM window 0x121f4-121f5 | 2 | sram_21f4 | - | 1 |
+| SRAM window 0x121f6-121f7 | 2 | sram_21f6 | - | 1 |
+| SRAM window 0x121f8-1225b | 100 | sram_21f8 | - | 13 |
+| SRAM window 0x1225c | 1 | sram_225c | - | 6 |
+| SRAM window 0x1225d | 1 | sram_225d | - | 1 |
+| SRAM window 0x1225e-122db | 126 | sram_225e | - | 27 |
+| SRAM window 0x122dc | 1 | sram_22dc | - | 4 |
+| SRAM window 0x122dd-123ab | 207 | sram_22dd | - | 19 |
+| SRAM window 0x123ac-123ad | 2 | sram_23ac | - | 1 |
+| SRAM window 0x123ae-123af | 2 | sram_23ae | - | 1 |
+| SRAM window 0x123b0 | 1 | sram_23b0 | - | 3 |
+| SRAM window 0x123b1 | 1 | sram_23b1 | - | 1 |
+| SRAM window 0x123b2 | 1 | sram_23b2 | - | 1 |
+| SRAM window 0x123b3-123b4 | 2 | sram_23b3 | - | 5 |
+| SRAM window 0x123b5-123b6 | 2 | sram_23b5 | - | 5 |
+| SRAM window 0x123b7-123ba | 4 | sram_23b7 | - | 2 |
+| SRAM window 0x123bb | 1 | sram_23bb | - | 8 |
+| SRAM window 0x123bc-123bd | 2 | sram_23bc | - | 7 |
+| SRAM window 0x123be-123bf | 2 | sram_23be | - | 5 |
+| SRAM window 0x123c0 | 1 | sram_23c0 | - | 0 |
+| SRAM window 0x123c1 | 1 | sram_23c1 | - | 10 |
+| SRAM window 0x123c2 | 1 | sram_23c2 | - | 0 |
+| SRAM window 0x123c3 | 1 | sram_23c3 | - | 25 |
+| SRAM window 0x123c4-123c5 | 2 | sram_23c4 | - | 3 |
+| SRAM window 0x123c6-123c7 | 2 | sram_23c6 | - | 3 |
+| SRAM window 0x123c8-123c9 | 2 | sram_23c8 | - | 2 |
+| SRAM window 0x123ca-123cb | 2 | sram_23ca | - | 2 |
+| SRAM window 0x123cc-123cd | 2 | sram_23cc | - | 0 |
+| SRAM window 0x123ce-123cf | 2 | sram_23ce | - | 1 |
+| SRAM window 0x123d0-123d1 | 2 | sram_23d0 | - | 1 |
+| SRAM window 0x123d2-123d3 | 2 | sram_23d2 | - | 1 |
+| SRAM window 0x123d4 | 1 | sram_23d4 | - | 2 |
+| SRAM window 0x123d5-123d6 | 2 | sram_23d5 | - | 3 |
+| SRAM window 0x123d7-123f2 | 28 | sram_23d7 | - | 4 |
+| SRAM window 0x123f3 | 1 | sram_23f3 | - | 5 |
+| SRAM window 0x123f4-123f9 | 6 | sram_23f4 | - | 8 |
+| SRAM window 0x123fa | 1 | sram_23fa | - | 2 |
+| SRAM window 0x123fb | 1 | sram_23fb | - | 2 |
+| SRAM window 0x123fc | 1 | sram_23fc | - | 2 |
+| SRAM window 0x123fd | 1 | sram_23fd | - | 7 |
+| SRAM window 0x123fe | 1 | sram_23fe | - | 3 |
+| SRAM window 0x123ff | 1 | sram_23ff | - | 2 |
+| SRAM window 0x12400 | 1 | sram_2400 | - | 0 |
+| SRAM window 0x12401 | 1 | sram_2401 | - | 3 |
+| SRAM window 0x12402 | 1 | sram_2402 | - | 1 |
+| SRAM window 0x12403 | 1 | sram_2403 | - | 12 |
+| SRAM window 0x12404-12405 | 2 | sram_2404 | - | 9 |
+| SRAM window 0x12406 | 1 | sram_2406 | - | 21 |
+| SRAM window 0x12407 | 1 | sram_2407 | - | 19 |
+| SRAM window 0x12408 | 1 | sram_2408 | - | 4 |
+| SRAM window 0x12409-1240a | 2 | sram_2409 | - | 14 |
+| SRAM window 0x1240b | 1 | sram_240b | - | 1 |
+| SRAM window 0x1240c | 1 | sram_240c | - | 5 |
+| SRAM window 0x1240d | 1 | sram_240d | - | 1 |
+| SRAM window 0x1240e-1240f | 2 | sram_240e | - | 1 |
+| SRAM window 0x12410 | 1 | sram_2410 | - | 4 |
+| SRAM window 0x12411-12412 | 2 | sram_2411 | - | 1 |
+| SRAM window 0x12413-12414 | 2 | sram_2413 | - | 4 |
+| SRAM window 0x12415-12416 | 2 | sram_2415 | - | 4 |
+| SRAM window 0x12417 | 1 | sram_2417 | - | 3 |
+| SRAM window 0x12418-12419 | 2 | sram_2418 | - | 1 |
+| SRAM window 0x1241a-1241b | 2 | sram_241a | - | 1 |
+| SRAM window 0x1241c | 1 | sram_241c | - | 1 |
+| SRAM window 0x1241d-1241e | 2 | sram_241d | - | 1 |
+| SRAM window 0x1241f | 1 | sram_241f | - | 6 |
+| SRAM window 0x12420 | 1 | sram_2420 | - | 8 |
+| SRAM window 0x12421-1243d | 29 | sram_2421 | - | 2 |
+| SRAM window 0x1243e | 1 | sram_243e | - | 2 |
+| SRAM window 0x1243f | 1 | sram_243f | - | 1 |
+| SRAM window 0x12440 | 1 | sram_2440 | - | 2 |
+| SRAM window 0x12441 | 1 | sram_2441 | - | 2 |
+| SRAM window 0x12442-124c4 | 131 | sram_2442 | - | 1 |
+| SRAM window 0x124c5 | 1 | sram_24c5 | - | 2 |
+| SRAM window 0x124c6 | 1 | sram_24c6 | - | 2 |
+| SRAM window 0x124c7 | 1 | sram_24c7 | - | 1 |
+| SRAM window 0x124c8 | 1 | sram_24c8 | - | 2 |
+| SRAM window 0x124c9 | 1 | sram_24c9 | - | 2 |
+| SRAM window 0x124ca-124ce | 5 | sram_24ca | - | 1 |
+| SRAM window 0x124cf | 1 | sram_24cf | - | 2 |
+| SRAM window 0x124d0 | 1 | sram_24d0 | - | 2 |
+| SRAM window 0x124d1 | 1 | sram_24d1 | - | 2 |
+| SRAM window 0x124d2 | 1 | sram_24d2 | - | 2 |
+| SRAM window 0x124d3 | 1 | sram_24d3 | - | 2 |
+| SRAM window 0x124d4-124df | 12 | sram_24d4 | - | 1 |
+| SRAM window 0x124e0 | 1 | sram_24e0 | - | 2 |
+| SRAM window 0x124e1 | 1 | sram_24e1 | - | 2 |
+| SRAM window 0x124e2-124eb | 10 | sram_24e2 | - | 1 |
+| SRAM window 0x124ec | 1 | sram_24ec | - | 4 |
+| SRAM window 0x124ed-124f5 | 9 | sram_24ed | - | 3 |
+| SRAM window 0x124f6 | 1 | sram_24f6 | - | 1 |
+| SRAM window 0x124f7-124fb | 5 | sram_24f7 | - | 1 |
+| SRAM window 0x124fc | 1 | sram_24fc | - | 0 |
+| SRAM window 0x124fd-12522 | 38 | sram_24fd | - | 0 |
+| SRAM window 0x12523 | 1 | sram_2523 | - | 0 |
+| SRAM window 0x12524-1252e | 11 | sram_2524 | - | 0 |
+| SRAM window 0x1252f | 1 | sram_252f | - | 0 |
+| SRAM window 0x12530-12532 | 3 | sram_2530 | - | 0 |
+| SRAM window 0x12533 | 1 | sram_2533 | - | 0 |
+| SRAM window 0x12534 | 1 | sram_2534 | - | 0 |
+| SRAM window 0x12535-12568 | 52 | sram_2535 | - | 0 |
+| SRAM window 0x12569 | 1 | sram_2569 | - | 0 |
+| SRAM window 0x1256a-1256b | 2 | sram_256a | - | 0 |
+| SRAM window 0x1256c | 1 | sram_256c | - | 0 |
+| SRAM window 0x1256d-12570 | 4 | sram_256d | - | 0 |
+| SRAM window 0x12571 | 1 | sram_2571 | - | 0 |
+| SRAM window 0x12572 | 1 | sram_2572 | - | 0 |
+| SRAM window 0x12573-12575 | 3 | sram_2573 | - | 0 |
+| SRAM window 0x12576 | 1 | sram_2576 | - | 0 |
+| SRAM window 0x12577-125a0 | 42 | sram_2577 | - | 0 |
+| SRAM window 0x125a1 | 1 | sram_25a1 | - | 0 |
+| SRAM window 0x125a2-125b8 | 23 | sram_25a2 | - | 1 |
+| SRAM window 0x125b9 | 1 | sram_25b9 | - | 3 |
+| SRAM window 0x125ba | 1 | sram_25ba | - | 1 |
+| SRAM window 0x125bb | 1 | sram_25bb | - | 1 |
+| SRAM window 0x125bc | 1 | sram_25bc | - | 1 |
+| SRAM window 0x125bd | 1 | sram_25bd | - | 1 |
+| SRAM window 0x125be | 1 | sram_25be | - | 2 |
+| SRAM window 0x125bf-12bb4 | 1526 | sram_25bf | - | 3 |
+| SRAM window 0x12bb5 | 1 | sram_2bb5 | - | 15 |
+| SRAM window 0x12bb6 | 1 | sram_2bb6 | - | 0 |
+| SRAM window 0x12bb7 | 1 | sram_2bb7 | - | 14 |
+| SRAM window 0x12bb8 | 1 | sram_2bb8 | - | 17 |
+| SRAM window 0x12bb9 | 1 | sram_2bb9 | - | 14 |
+| SRAM window 0x12bba-12bbb | 2 | sram_2bba | - | 1 |
+| SRAM window 0x12bbc-12bbd | 2 | sram_2bbc | - | 3 |
+| SRAM window 0x12bbe-12bbf | 2 | sram_2bbe | - | 1 |
+| SRAM window 0x12bc0-12bc1 | 2 | sram_2bc0 | - | 1 |
+| SRAM window 0x12bc2-12bc3 | 2 | sram_2bc2 | - | 1 |
+| SRAM window 0x12bc4-12bc5 | 2 | sram_2bc4 | - | 3 |
+| SRAM window 0x12bc6-12bc7 | 2 | sram_2bc6 | - | 1 |
+| SRAM window 0x12bc8-12bc9 | 2 | sram_2bc8 | - | 1 |
+| SRAM window 0x12bca-12bd1 | 8 | sram_2bca | - | 0 |
+| SRAM window 0x12bd2 | 1 | sram_2bd2 | - | 0 |
+| SRAM window 0x12bd3-12be9 | 23 | sram_2bd3 | - | 0 |
+| SRAM window 0x12bea | 1 | sram_2bea | - | 0 |
+| SRAM window 0x12beb-12c30 | 70 | sram_2beb | - | 0 |
+| SRAM window 0x12c31 | 1 | sram_2c31 | - | 0 |
+| SRAM window 0x12c32-137d5 | 2980 | sram_2c32 | - | 4 |
+| SRAM window 0x137d6 | 1 | sram_37d6 | - | 0 |
+| SRAM window 0x137d7 | 1 | sram_37d7 | - | 0 |
+| SRAM window 0x137d8 | 1 | sram_37d8 | - | 0 |
+| SRAM window 0x137d9 | 1 | sram_37d9 | - | 0 |
+| SRAM window 0x137da | 1 | sram_37da | - | 0 |
+| SRAM window 0x137db-137dc | 2 | sram_37db | - | 0 |
+| SRAM window 0x137dd | 1 | sram_37dd | - | 0 |
+| SRAM window 0x137de-13883 | 166 | sram_37de | - | 14 |
+| SRAM window 0x13884 | 1 | sram_3884 | - | 5 |
+| SRAM window 0x13885-139d4 | 336 | sram_3885 | - | 1 |
+| SRAM window 0x139d5 | 1 | sram_39d5 | - | 10 |
+| SRAM window 0x139d6 | 1 | sram_39d6 | - | 6 |
+| SRAM window 0x139d7 | 1 | sram_39d7 | - | 3 |
+| SRAM window 0x139d8 | 1 | sram_39d8 | - | 7 |
+| SRAM window 0x139d9 | 1 | sram_39d9 | - | 2 |
+| SRAM window 0x139da-13bcb | 498 | sram_39da | - | 0 |
+| SRAM window 0x13bcc-13bcd | 2 | sram_3bcc | - | 0 |
+| SRAM window 0x13bce-13bcf | 2 | sram_3bce | - | 0 |
+| SRAM window 0x13bd0-13bd3 | 4 | sram_3bd0 | - | 0 |
+| SRAM window 0x13bd4-13bd5 | 2 | sram_3bd4 | - | 1 |
+| SRAM window 0x13bd6-13bdb | 6 | sram_3bd6 | - | 0 |
+| SRAM window 0x13bdc | 1 | sram_3bdc | - | 1 |
+| SRAM window 0x13bdd | 1 | sram_3bdd | - | 1 |
+| SRAM window 0x13bde-13be0 | 3 | sram_3bde | - | 0 |
+| SRAM window 0x13be1-13be2 | 2 | sram_3be1 | - | 1 |
+| SRAM window 0x13be3-13be4 | 2 | sram_3be3 | - | 2 |
+| SRAM window 0x13be5-13bec | 8 | sram_3be5 | - | 0 |
+| SRAM window 0x13bed | 1 | sram_3bed | - | 0 |
+| SRAM window 0x13bee-13c1f | 50 | sram_3bee | - | 0 |
+| SRAM window 0x13c20 | 1 | sram_3c20 | - | 0 |
+| SRAM window 0x13c21-14060 | 1088 | sram_3c21 | - | 11 |
+| SRAM window 0x14061-14062 | 2 | sram_4061 | - | 1 |
+| SRAM window 0x14063-16113 | 8369 | sram_4063 | - | 3 |
+| SRAM window 0x16114 | 1 | sram_6114 | - | 1 |
+| SRAM window 0x16115-1623b | 295 | sram_6115 | - | 233 |
+| SRAM window 0x1623c-1623d | 2 | sram_623c | - | 1 |
+| SRAM window 0x1623e | 1 | sram_623e | - | 3 |
+| SRAM window 0x1623f | 1 | sram_623f | - | 2 |
+| SRAM window 0x16240-16243 | 4 | sram_6240 | - | 2 |
+| SRAM window 0x16244 | 1 | sram_6244 | - | 2 |
+| SRAM window 0x16245 | 1 | sram_6245 | - | 0 |
+| SRAM window 0x16246 | 1 | sram_6246 | - | 1 |
+| SRAM window 0x16247 | 1 | sram_6247 | - | 3 |
+| SRAM window 0x16248 | 1 | sram_6248 | - | 0 |
+| SRAM window 0x16249-1624a | 2 | sram_6249 | - | 4 |
+| SRAM window 0x1624b-1624c | 2 | sram_624b | - | 4 |
+| SRAM window 0x1624d-1636b | 287 | sram_624d | - | 18 |
+| SRAM window 0x1636c | 1 | sram_636c | - | 13 |
+| SRAM window 0x1636d | 1 | sram_636d | - | 2 |
+| SRAM window 0x1636e | 1 | sram_636e | - | 1 |
+| SRAM window 0x1636f-16370 | 2 | sram_636f | - | 3 |
+| SRAM window 0x16371-16372 | 2 | sram_6371 | - | 3 |
+| SRAM window 0x16373-16374 | 2 | sram_6373 | - | 3 |
+| SRAM window 0x16375 | 1 | sram_6375 | - | 2 |
+| SRAM window 0x16376-1637d | 8 | sram_6376 | - | 1 |
+| SRAM window 0x1637e | 1 | sram_637e | - | 2 |
+| SRAM window 0x1637f-1638e | 16 | sram_637f | - | 1 |
+| SRAM window 0x1638f | 1 | sram_638f | - | 2 |
+| SRAM window 0x16390-1645a | 203 | sram_6390 | - | 2 |
+| SRAM window 0x1645b | 1 | sram_645b | - | 2 |
+| SRAM window 0x1645c-16899 | 1086 | sram_645c | - | 119 |
+| SRAM window 0x1689a-1689b | 2 | sram_689a | - | 2 |
+| SRAM window 0x1689c | 1 | sram_689c | - | 1 |
+| SRAM window 0x1689d | 1 | sram_689d | - | 9 |
+| SRAM window 0x1689e-168a1 | 4 | sram_689e | - | 1 |
+| SRAM window 0x168a2 | 1 | sram_68a2 | - | 4 |
+| SRAM window 0x168a3-168a6 | 4 | sram_68a3 | - | 1 |
+| SRAM window 0x168a7-168a8 | 2 | sram_68a7 | - | 2 |
+| SRAM window 0x168a9-168aa | 2 | sram_68a9 | - | 3 |
+| SRAM window 0x168ab-168ac | 2 | sram_68ab | - | 2 |
+| SRAM window 0x168ad | 1 | sram_68ad | - | 1 |
+| SRAM window 0x168ae | 1 | sram_68ae | - | 5 |
+| SRAM window 0x168af-168b2 | 4 | sram_68af | - | 1 |
+| SRAM window 0x168b3 | 1 | sram_68b3 | - | 4 |
+| SRAM window 0x168b4-168bb | 8 | sram_68b4 | - | 4 |
+| SRAM window 0x168bc-168bd | 2 | sram_68bc | - | 2 |
+| SRAM window 0x168be | 1 | sram_68be | - | 1 |
+| SRAM window 0x168bf | 1 | sram_68bf | - | 4 |
+| SRAM window 0x168c0-168c3 | 4 | sram_68c0 | - | 1 |
+| SRAM window 0x168c4 | 1 | sram_68c4 | - | 4 |
+| SRAM window 0x168c5-168cc | 8 | sram_68c5 | - | 4 |
+| SRAM window 0x168cd-168ce | 2 | sram_68cd | - | 2 |
+| SRAM window 0x168cf | 1 | sram_68cf | - | 1 |
+| SRAM window 0x168d0 | 1 | sram_68d0 | - | 3 |
+| SRAM window 0x168d1-168d4 | 4 | sram_68d1 | - | 1 |
+| SRAM window 0x168d5 | 1 | sram_68d5 | - | 4 |
+| SRAM window 0x168d6-168dd | 8 | sram_68d6 | - | 4 |
+| SRAM window 0x168de-168df | 2 | sram_68de | - | 2 |
+| SRAM window 0x168e0 | 1 | sram_68e0 | - | 1 |
+| SRAM window 0x168e1 | 1 | sram_68e1 | - | 3 |
+| SRAM window 0x168e2-168e5 | 4 | sram_68e2 | - | 1 |
+| SRAM window 0x168e6 | 1 | sram_68e6 | - | 5 |
+| SRAM window 0x168e7-168ee | 8 | sram_68e7 | - | 5 |
+| SRAM window 0x168ef-168f0 | 2 | sram_68ef | - | 1 |
+| SRAM window 0x168f1 | 1 | sram_68f1 | - | 0 |
+| SRAM window 0x168f2 | 1 | sram_68f2 | - | 3 |
+| SRAM window 0x168f3-168f6 | 4 | sram_68f3 | - | 0 |
+| SRAM window 0x168f7 | 1 | sram_68f7 | - | 4 |
+| SRAM window 0x168f8-168fb | 4 | sram_68f8 | - | 0 |
+| SRAM window 0x168fc-168fd | 2 | sram_68fc | - | 1 |
+| SRAM window 0x168fe-168ff | 2 | sram_68fe | - | 2 |
+| SRAM window 0x16900-16901 | 2 | sram_6900 | - | 1 |
+| SRAM window 0x16902 | 1 | sram_6902 | - | 0 |
+| SRAM window 0x16903 | 1 | sram_6903 | - | 3 |
+| SRAM window 0x16904-16907 | 4 | sram_6904 | - | 0 |
+| SRAM window 0x16908 | 1 | sram_6908 | - | 3 |
+| SRAM window 0x16909-16910 | 8 | sram_6909 | - | 3 |
+| SRAM window 0x16911-16912 | 2 | sram_6911 | - | 1 |
+| SRAM window 0x16913 | 1 | sram_6913 | - | 0 |
+| SRAM window 0x16914 | 1 | sram_6914 | - | 2 |
+| SRAM window 0x16915-16918 | 4 | sram_6915 | - | 0 |
+| SRAM window 0x16919 | 1 | sram_6919 | - | 3 |
+| SRAM window 0x1691a-16921 | 8 | sram_691a | - | 3 |
+| SRAM window 0x16922 | 1 | sram_6922 | - | 8 |
+| SRAM window 0x16923 | 1 | sram_6923 | - | 2 |
+| SRAM window 0x16924 | 1 | sram_6924 | - | 1 |
+| SRAM window 0x16925 | 1 | sram_6925 | - | 0 |
+| SRAM window 0x16926-16927 | 2 | sram_6926 | - | 2 |
+| SRAM window 0x16928-16929 | 2 | sram_6928 | - | 2 |
+| SRAM window 0x1692a-16afb | 466 | sram_692a | - | 0 |
+| SRAM window 0x16afc | 1 | sram_6afc | - | 1 |
+| SRAM window 0x16afd-16afe | 2 | sram_6afd | - | 3 |
+| SRAM window 0x16aff-16b0e | 16 | sram_6aff | - | 0 |
+| SRAM window 0x16b0f-16b10 | 2 | sram_6b0f | - | 2 |
+| SRAM window 0x16b11 | 1 | sram_6b11 | - | 2 |
+| SRAM window 0x16b12 | 1 | sram_6b12 | - | 2 |
+| SRAM window 0x16b13 | 1 | sram_6b13 | - | 3 |
+| SRAM window 0x16b14 | 1 | sram_6b14 | - | 2 |
+| SRAM window 0x16b15 | 1 | sram_6b15 | - | 2 |
+| SRAM window 0x16b16 | 1 | sram_6b16 | - | 1 |
+| SRAM window 0x16b17 | 1 | sram_6b17 | - | 1 |
+| SRAM window 0x16b18-171d7 | 1728 | sram_6b18 | - | 0 |
+| SRAM window 0x171d8 | 1 | sram_71d8 | - | 0 |
+| SRAM window 0x171d9-171db | 3 | sram_71d9 | - | 0 |
+| SRAM window 0x171dc-171dd | 2 | sram_71dc | - | 0 |
+| SRAM window 0x171de-17f7f | 3490 | sram_71de | - | 0 |
+| SRAM window 0x17f80-17f81 | 2 | sram_7f80 | - | 0 |
+| SRAM window 0x17f82-17fff | 126 | sram_7f82 | - | 0 |
 
 ## Game code that changes saved values (158)
 

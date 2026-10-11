@@ -2,9 +2,9 @@
 
 Part of [Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen](Super-Robot-Taisen-Compact-2-Dai-3-bu-Ginga-Kessen-Hen#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (127 fields, 39 confirmed)
@@ -143,33 +143,35 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (25)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x153c2-153c5 | 4 | save_money | code d000:A608 <- 0244; display d000:B1D4; value 1000000; screenshot | d000:A608 |
-| 0x153c6-153c9 | 4 | save_counter | code d000:A608 <- 096B; 0 in all saves | d000:A608 |
-| 0x153ca-153cb | 2 | save_total_turns | code d000:A608 <- 0240; d000:B0EE prints +1; screenshot | d000:A608 |
-| 0x153cc-153eb | 32 | save_progress | code d000:A608 <- 08FC; d000:B046 scene/cleared count | d000:A608 |
-| 0x153ec-153fb | 16 | save_owner_name | code d000:A608 <- 093B; decodes to WONDERSWAN = console bytes 60-69 | d000:A608 |
-| 0x153fc-15401 | 6 | save_owner_profile | code d000:A608 <- 094B-0950; zeros with blank profile | d000:A608 |
-| 0x15402-15c2c | 2091 | save_unit_table | code d000:A608 <- SRAM 124D1 via f000:526A; subfields per d000:4212/9458 | d000:A608 |
-| 0x15c2d-15f83 | 855 | save_pilot_table | code d000:A608 <- SRAM 12CFC via f000:52CA; subfields per d000:423C/9458/C8F3 | d000:A608 |
-| 0x15f84-16303 | 896 | save_growth_table | code d000:A608 <- SRAM 13053 via f000:52E2; level rules d000:9B04 | d000:A608 |
-| 0x16304-16317 | 20 | save_item_stock | code d000:A608 <- SRAM 133D3 via f000:52F8; defaults d000:C736 | d000:A608 |
-| 0x16318-1639f | 136 | save_text | code d000:A608 <- SRAM 10EC9; FF-terminated strings | d000:A608 |
-| 0x163a0 | 1 | save_group_flags | code d000:A608 <- 0960; value 0x80; outside checksum range | d000:A608 |
-| 0x163a1-163a2 | 2 | save_slot_marker | code d000:A608 write, d000:AF28 check; empty->saved transition | d000:A608,d000:AE1E |
-| 0x163a3-163a4 | 2 | save_slot_sum | code d000:AF88; recomputed 410A on 16 saves | d000:A608,d000:AE1E |
-| 0x133eb-133ee | 4 | susp_money | code d000:A608 slot-0 <- 0244 | d000:A38E,d000:A608 |
-| 0x133f3-1342a | 56 | susp_battle_state | code d000:A38E writer / d000:A8EA loader; fields <- 096F/0971/0248/024A/0242/08DC/02FB/0179-0183 | d000:A38E |
-| 0x13463-1409e | 3132 | susp_battle_units | code d000:A38E/A8EA loops via f000:5224 | d000:A38E |
-| 0x1409f-1441e | 896 | susp_battle_objs | code d000:A38E/A8EA loops via f000:529E | d000:A38E |
-| 0x153be-153bf | 2 | susp_marker | code d000:A608/AF28; FFFF in all saves | d000:A608,d000:AE1E |
-| 0x153c0-153c1 | 2 | susp_sum | code d000:AF88 slot-0 path; never valid in saves | d000:A608,d000:AE1E |
-| 0x17388-173aa | 35 | record1_data | code c000:8676 <- SRAM 0EFF + RAM 0926; zeros in saves | c000:8676 |
-| 0x173ab-173ac | 2 | record1_marker | code c000:8676; FFFF in all saves | c000:8676,d000:AE1E |
-| 0x173ad-173ae | 2 | record1_check | code c000:85EE block path; unproven, no valid instance | c000:8676,d000:AE1E |
-| 0x133e7-133e8 | 2 | save_signature | code d000:AE1E; value 7B everywhere | d000:AE1E |
-| 0x133e9-133ea | 2 | save_area_sum | code d000:AF88 area path; recomputed on all 109 saves | d000:A608,c000:8676,d000:AE1E |
+| SRAM window 0x153c2-153c5 | 4 | save_money | code d000:A608 <- 0244; display d000:B1D4; value 1000000; screenshot | d000:A608 |
+| SRAM window 0x153c6-153c9 | 4 | save_counter | code d000:A608 <- 096B; 0 in all saves | d000:A608 |
+| SRAM window 0x153ca-153cb | 2 | save_total_turns | code d000:A608 <- 0240; d000:B0EE prints +1; screenshot | d000:A608 |
+| SRAM window 0x153cc-153eb | 32 | save_progress | code d000:A608 <- 08FC; d000:B046 scene/cleared count | d000:A608 |
+| SRAM window 0x153ec-153fb | 16 | save_owner_name | code d000:A608 <- 093B; decodes to WONDERSWAN = console bytes 60-69 | d000:A608 |
+| SRAM window 0x153fc-15401 | 6 | save_owner_profile | code d000:A608 <- 094B-0950; zeros with blank profile | d000:A608 |
+| SRAM window 0x15402-15c2c | 2091 | save_unit_table | code d000:A608 <- SRAM 124D1 via f000:526A; subfields per d000:4212/9458 | d000:A608 |
+| SRAM window 0x15c2d-15f83 | 855 | save_pilot_table | code d000:A608 <- SRAM 12CFC via f000:52CA; subfields per d000:423C/9458/C8F3 | d000:A608 |
+| SRAM window 0x15f84-16303 | 896 | save_growth_table | code d000:A608 <- SRAM 13053 via f000:52E2; level rules d000:9B04 | d000:A608 |
+| SRAM window 0x16304-16317 | 20 | save_item_stock | code d000:A608 <- SRAM 133D3 via f000:52F8; defaults d000:C736 | d000:A608 |
+| SRAM window 0x16318-1639f | 136 | save_text | code d000:A608 <- SRAM 10EC9; FF-terminated strings | d000:A608 |
+| SRAM window 0x163a0 | 1 | save_group_flags | code d000:A608 <- 0960; value 0x80; outside checksum range | d000:A608 |
+| SRAM window 0x163a1-163a2 | 2 | save_slot_marker | code d000:A608 write, d000:AF28 check; empty->saved transition | d000:A608,d000:AE1E |
+| SRAM window 0x163a3-163a4 | 2 | save_slot_sum | code d000:AF88; recomputed 410A on 16 saves | d000:A608,d000:AE1E |
+| SRAM window 0x133eb-133ee | 4 | susp_money | code d000:A608 slot-0 <- 0244 | d000:A38E,d000:A608 |
+| SRAM window 0x133f3-1342a | 56 | susp_battle_state | code d000:A38E writer / d000:A8EA loader; fields <- 096F/0971/0248/024A/0242/08DC/02FB/0179-0183 | d000:A38E |
+| SRAM window 0x13463-1409e | 3132 | susp_battle_units | code d000:A38E/A8EA loops via f000:5224 | d000:A38E |
+| SRAM window 0x1409f-1441e | 896 | susp_battle_objs | code d000:A38E/A8EA loops via f000:529E | d000:A38E |
+| SRAM window 0x153be-153bf | 2 | susp_marker | code d000:A608/AF28; FFFF in all saves | d000:A608,d000:AE1E |
+| SRAM window 0x153c0-153c1 | 2 | susp_sum | code d000:AF88 slot-0 path; never valid in saves | d000:A608,d000:AE1E |
+| SRAM window 0x17388-173aa | 35 | record1_data | code c000:8676 <- SRAM 0EFF + RAM 0926; zeros in saves | c000:8676 |
+| SRAM window 0x173ab-173ac | 2 | record1_marker | code c000:8676; FFFF in all saves | c000:8676,d000:AE1E |
+| SRAM window 0x173ad-173ae | 2 | record1_check | code c000:85EE block path; unproven, no valid instance | c000:8676,d000:AE1E |
+| SRAM window 0x133e7-133e8 | 2 | save_signature | code d000:AE1E; value 7B everywhere | d000:AE1E |
+| SRAM window 0x133e9-133ea | 2 | save_area_sum | code d000:AF88 area path; recomputed on all 109 saves | d000:A608,c000:8676,d000:AE1E |
 
 ## Game code that changes saved values (35)
 

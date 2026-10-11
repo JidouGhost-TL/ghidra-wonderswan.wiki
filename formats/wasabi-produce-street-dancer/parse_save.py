@@ -11,8 +11,13 @@ power-on (see save.h). There is no checksum: power-on validation is a
 save area to defaults via 4000:b764.
 
 Usage:
-  python3 parse_save.py <save file> [more files]   decode to JSON
-  python3 parse_save.py --fix <in> <out>            restore signature
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 
@@ -186,19 +191,16 @@ def parse_sram(d: bytes, path: str) -> dict:
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        src, dst = argv[2], argv[3]
-        with open(src, "rb") as f:
-            d = bytearray(f.read())
-        if len(d) < SIG_OFF + 5:
-            print(f"{src}: too short ({len(d)} bytes)", file=sys.stderr)
-            return 1
-        # No checksum exists; the signature is the only integrity field.
-        d[SIG_OFF:SIG_OFF + 5] = SIG
-        with open(dst, "wb") as f:
-            f.write(d)
-        print(f"{src} -> {dst}: signature restored to UCHI! "
-              f"(no checksum in this format)")
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     paths = [a for a in argv[1:] if not a.startswith("-")]
     if not paths or any(a.startswith("-") for a in argv[1:]):

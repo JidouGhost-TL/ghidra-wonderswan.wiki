@@ -4,13 +4,14 @@
 """Shanghai Pocket save parser.
 
 Usage:
-  python3 parse_save.py <save file> [more files]   # decode to pretty JSON
-  python3 parse_save.py --fix <in> <out>            # restore signature bytes
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
 
-Accepts a full 32 KiB cart-SRAM image (block at 0x7E00) or a raw 0x120-byte
-save-block image. The game has no checksum: validity = 4-byte signature
-"MS" 01 03. --fix rewrites the signature (there is no checksum to fix).
-Stdlib only, Python 3.11+.
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -75,23 +76,19 @@ def parse(path):
     return out
 
 
-def fix(src, dst):
-    with open(src, "rb") as f:
-        data = bytearray(f.read())
-    if len(data) == SIZE:
-        data[0:4] = SIG
-    elif len(data) >= OFF + SIZE:
-        data[OFF:OFF + 4] = SIG
-    else:
-        raise ValueError(f"{src}: size {len(data)} unsupported")
-    with open(dst, "wb") as f:
-        f.write(data)
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        fix(argv[2], argv[3])
-        print(f"wrote {argv[3]} (signature restored; no checksum exists)")
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         print(__doc__.strip().splitlines()[0])

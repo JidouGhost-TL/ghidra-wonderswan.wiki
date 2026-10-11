@@ -4,7 +4,7 @@
 
 <a href="images/terrors/title-menus/f000362.png"><img src="images/terrors/title-menus/f000362.png" width="224" alt="Terrors screenshot"></a>
 
-**Terrors** (Japanese: TERRORS) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was probably developed by Megas and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `7148d750f12b5da9a0efd99f5a5a7ccadecbdf60`).
+**Terrors** (Japanese: TERRORS) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was probably developed by Megas and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `7148d750f12b5da9a0efd99f5a5a7ccadecbdf60`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Terrors save map](Terrors-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors/terrors.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,12 +31,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - The save holds three record books, each with six chapter pages; the game remembers which book and chapter you had open last.
 - To load: at the title, open the record book; it opens on the last chapter you played, and you can flip books and chapters with the arrows. A chapter with a saved place continues from the bookmark instead of starting over.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x0-0x7 (8 bytes) <-> RAM 0x0a66
-- SRAM 0x8-0x15 (14 bytes) <-> RAM 0x0a6e
-- SRAM 0x16-0x13b (294 bytes) <-> RAM 0x0a7c
+- SRAM 0x0-0x7 (8 bytes) <-> RAM 0xa66
+- SRAM 0x8-0x15 (14 bytes) <-> RAM 0xa6e
+- SRAM 0x16-0x13b (294 bytes) <-> RAM 0xa7c
 
 **Checksum:** Every block is protected by a plain 16-bit sum of its little-endian words (computed at 4000:7795): the 8-byte file header sums 3 words (stored at +6), each 14-byte book header sums 6 words (stored at +0xc), and each 0x126-byte chapter page has 7 blocks (6, 14, 8, 16, 16, 16 and 64 words) each followed by its own sum word. When loading, the game uses the first of the six copies whose sums are right (4000:79b8 for headers, 4000:7926 for book headers, 4000:786a for pages); if no copy is good it zeroes the header/book data or re-creates the book (4000:72e8), and at power-on any copy without magic 0x0114 is wiped (4000:7828).
 
@@ -50,10 +51,10 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Other: shared game-engine routine (smoothly moves the screen scroll between two positions over time).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 142 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 142 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `04c4` (just pressed, 2 bytes), `04c6` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `7148d750f12b5da9a0efd99f5a5a7ccadecbdf60`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `7148d750f12b5da9a0efd99f5a5a7ccadecbdf60`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

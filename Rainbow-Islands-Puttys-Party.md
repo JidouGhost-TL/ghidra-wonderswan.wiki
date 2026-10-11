@@ -4,7 +4,7 @@
 
 <a href="images/rainbow-islands-puttys-party/title-menus/f000640.png"><img src="images/rainbow-islands-puttys-party/title-menus/f000640.png" width="144" alt="Rainbow Islands: Putty's Party screenshot"></a>
 
-**Rainbow Islands: Putty's Party** (Japanese: レインボーアイランド 〜パティーズ☆パーティ〜) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Digitalware and published by Megahouse. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`).
+**Rainbow Islands: Putty's Party** (Japanese: レインボーアイランド 〜パティーズ☆パーティ〜) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Digitalware and published by Megahouse. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`).
 
 **What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,9 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **WonderGate error messages**: A table of error messages headed "ワンダーゲートエラーコード" (WonderGate error code), used when the game's WonderGate (mobile phone link) connection fails. It is part of the finished game's normal error handling, not a developer tool. (works on the unmodified game)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **WonderGate error messages**: A table of error messages headed "ワンダーゲートエラーコード" (WonderGate error code), used when the game's WonderGate (mobile phone link) connection fails. It is part of the finished game's normal error handling, not a developer tool. (not reachable yet; lead only)
 
 ## Online features
 
@@ -29,14 +31,14 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | gettime check: POST nph-gettime as connectivity check; time value unused; billing dead | yes | easily |
-| item lottery: Success-gated item/illust grant, content ROM-resident (inferred) | no | easily |
-| wg session: wgb01 host in ROM (S-prime build) | no | with moderate work |
+| item lottery: Success-gated item/illust grant, content ROM-resident (inferred) | partly | easily |
+| wg session: wgb01 host in ROM (S-prime build) | partly | with moderate work |
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -53,8 +55,8 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 66 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`.
+- **Code analysis:** work in progress; 66 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `759deb79a3fc3befed705d7264e4b88adbadacc7`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
 
 <details><summary>Text found in the ROM (46 strings: staff credits 41, debug messages 1, library 3, version 1)</summary>

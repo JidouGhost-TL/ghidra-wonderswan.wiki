@@ -38,16 +38,26 @@ Applies to programs imported with the WonderSwan Cartridge loader using the V30M
 | **Code seed file (TSV, rule S1; empty = none)** | empty | Extra starting points from a tab-separated file you provide (see below). |
 | **Mesen trace directory or CDL file (empty = none)** | empty | Merge a trace or code/data log recorded in the Mesen 2 emulator. See [Traces and coverage](Traces-and-coverage). |
 
+The analyzer defaults to **15,000 instructions per frame**; the standalone `WSEmulate` script
+defaults to **40,000**. They are separate instruction-budget settings, not two estimates of a
+hardware frame. A run reused through *Evidence directory* keeps the timing and input it was
+recorded with. For a comparison, set the same budget explicitly, usually from the reference
+instruction count divided by its frame count. In `WSEmulate`'s optional `cyc=1` mode, hardware
+cycles determine frames and this instruction budget is ignored.
+
 ### What it finds
 
 | Rule | What it does |
 |---|---|
 | C0 | Before any disassembly, ROM bytes that are not yet code get a default code segment: the 64 KiB-aligned segment of their block (for example `5000` for bytes in `5000:0000`-`5000:FFFF`). Code found later then resolves near jumps and calls in a plausible segment instead of segment 0. It is only a default: existing instructions and segment values observed in execution win. The loader applies it at import and both analyzers apply it again at their start. RAM and the `ROM_xx` data views get none. |
+| E0b | When an interrupt occurs just after a computed jump or call, its target is recorded after the matching interrupt return, in the original context. The interrupt handler is not mistaken for that target. |
 | E1 | Every executed address is an instruction start; it is disassembled with the code segment (`CS`) observed there. |
+| E1A | Executed instruction alignment takes precedence over a speculative overlapping decode. Conflicting executed alignments or user-protected code are reported and kept. |
 | E2 | Every call and interrupt target that was observed becomes a function entry. |
 | E3 | Every target an indirect (computed) jump was seen to take gets a reference, and the jump gets a jump-table override listing them. |
 | D1 | A function entry where only one non-zero `DS` (data segment) or `SS` value was seen gets that value as its assumed register value. |
 | B2 | Code that ran in the ROM bank windows (`2000:0000`, `3000:0000`) is disassembled in that bank's view (`ROM0_BANK_xxxx`, `ROM1_BANK_xxxx`), which is made executable. |
+| B2R | The evidence analyzer creates data views of every bank in both windows. A constant bank write can prove placement in a view. A function whose bank remains unknown is kept as an unresolved placeholder, with navigation candidates. |
 | B3 | A direct call or jump into a bank window is resolved to one bank's view when its target only ever ran under that bank, or when the code just before it selects the bank with a constant (writes a fixed value to the bank port with no other path joining in between). An automatic function that analysis had created at the empty window address instead is removed and bookmarked (category `WSBankEvidence`) with the resolved target. |
 | H1 | Code that ran in work RAM is **not** disassembled (at import time RAM is empty; the game copies code there at run time). Each such run is bookmarked *RAM code, no image yet*. |
 | S1 | Entries from the code seed file: rows of class `function` (or `code-strong` with start kind `prologue` / `after-terminator`) become functions; `code-strong`, `executed*` and `code` rows become instruction starts. Other classes, and rows that would conflict with existing code, are reported but not applied. |
@@ -106,7 +116,10 @@ run the emulator again).
 | E5 | Executed code that ended up outside any function is grouped and given functions. |
 | D2 | A near branch that appears to land in another segment is always a mis-decode (a near branch cannot change `CS`); unexecuted ones are re-disassembled with the right segment. |
 | A1 | Clears unexecuted runs that end in an invalid instruction (bytes are kept). |
-| (fill) | Long runs of one repeated byte that were never executed are turned into data, and function bodies are trimmed where they run into missing or invalid instructions. See [Banks, fill and function boundaries](#banks-fill-and-function-boundaries). |
+| Z1 | Long runs of one repeated byte that were never executed are turned into data. Execution can reopen them as code; user-defined code is protected. See [Banks, fill and function boundaries](#banks-fill-and-function-boundaries). |
+| A2 | Function bodies stop at missing or invalid instructions; independently executed pieces beyond a gap become separate functions. User-defined bodies are kept. |
+| B3t | During the final clean-up, a far jump with a proven bank becomes a tail transfer to a decoded function in that bank's view. |
+| J1v | During the final clean-up, stale switch overrides whose site or function no longer matches the listing are removed before switches are locked again. |
 
 **Recovering more code**
 
@@ -128,7 +141,7 @@ cycle repeats until nothing changes.
 | D3 | Sets the `CS` register value over every block so `MOV reg,CS` and `PUSH CS` decompile as constants. |
 | K1 | Detects code compiled with the LSI C-86 compiler from its function prologues. |
 | C1 | Sets the calling convention: `__lsic86` if K1 found LSI C-86 code, otherwise `__wsasm` (a register convention for hand-written assembly). Functions with a signature you or an importer set are left alone. |
-| R1 | Infers register return values from how callers use registers after the call. |
+| R1b | Infers register and flag return values only when callers consume them and all returning callee paths supply them. Saved/restored or unproved values veto a result; user signatures are kept. |
 | V1 | RAM flags written by an interrupt handler and polled in a waiting loop are moved into a tiny volatile block, so the loop decompiles as a loop instead of being optimised away. |
 
 ### Failures are reported, not hidden
@@ -154,13 +167,13 @@ These rules keep the listing and the decompiler from following code that is not 
 ### ROM bank views
 
 The CPU sees two switchable 64 KiB windows at `2000:0000` and `3000:0000`; which ROM bank appears in
-them depends on bank ports the game writes at run time. At import, the loader adds a **view of every
+them depends on bank ports the game writes at run time. The execution-evidence analyzer (B2/B2R), after import, adds a **view of every
 ROM bank in both windows** (`ROM0_BANK_xxxx` at `2000:0000`, `ROM1_BANK_xxxx` at `3000:0000`, where
 `xxxx` is the bank number). The views start out as data: they are not executable, so Ghidra's own
 analyzers do not decode graphics or text in them. A view becomes executable only when
 
 - execution shows code running in that bank through that window (rule B2), or
-- a direct call or jump into the window is preceded by a constant bank selection (rule B3).
+- a direct call or jump into the window is preceded by a proven constant bank selection (rules B2R/B3).
 
 The window blocks themselves (`ROM0_WINDOW`, `ROM1_WINDOW`) stay empty, because their contents depend
 on run time. A code/data log from Mesen marks ROM bytes, not which window they ran through; executed

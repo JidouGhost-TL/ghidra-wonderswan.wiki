@@ -4,7 +4,7 @@
 
 <a href="images/digital-monster-ver-wonderswan/title-menus/f000182.png"><img src="images/digital-monster-ver-wonderswan/title-menus/f000182.png" width="224" alt="Digital Monster Ver. WonderSwan screenshot"></a>
 
-**Digital Monster Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 March 1999. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`).
+**Digital Monster Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 March 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Digital Monster Ver. WonderSwan save map](Digital-Monster-Ver-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -35,10 +35,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - A new game (no save, or a damaged save) shows the opening and starts the
 - clock at 12:00.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x7000-0x735f (864 bytes) <-> RAM 0x10b52
+- SRAM 0x7000-0x735f (864 bytes) <-> SRAM window 0x10b52
 
 **Checksum:** The save is one block at SRAM 7000-735F: byte 02, length 0x035A, 858 data bytes, byte 03, then a 2-byte CRC. The CRC is CRC-16/KERMIT (reflected polynomial 0x1021, start value 0) computed over the length, data and end marker (7001-735D) and stored low byte first at 735E; the game computes it with a 256-entry table routine (d000:051E, step d000:054A, tables at d000:055E and d000:065E), whose internal value is the byte-swapped standard value, written high byte first, which is the same two bytes on disk. The loader (d000:6854) rejects the save with error 1 (bad 02), 2 (bad 03) or 3 (bad CRC); on any error the game starts over as a new game with the opening (d000:26A8), leaving work flag 0EAE at 0.
 
@@ -52,10 +53,10 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 435 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 435 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0b4c` (changed, 1 byte), `0b4d` (changed, 1 byte), `0b4e` (held, 1 byte), `0b4f` (held, 1 byte), `0b50` (held|changed, 1 byte), `0b51` (held|changed, 1 byte), `10b4c` (changed, 1 byte), `10b4d` (changed, 1 byte), `10b4e` (held, 1 byte), `10b4f` (held, 1 byte), `10b50` (held|changed, 1 byte), `10b51` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (38 strings: staff credits 36, version 2)</summary>

@@ -4,12 +4,14 @@
 # ghidra-wonderswan research wiki.
 """Decode Macross - True Love Song cartridge SRAM images.
 
-Usage: python3 parse_save.py <save file> [more files]
-       python3 parse_save.py --fix <in> <out>
-Decodes a raw 32 KB cartridge SRAM image into pretty-printed JSON.
---fix repairs an edited image: restores the format signature and sets
-each used slot's header byte from that slot's week counter (the game has
-no checksum, so there is nothing else to recompute).
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 import json
@@ -132,33 +134,20 @@ def decode_image(path):
     }
 
 
-def fix_image(src, dst):
-    with open(src, "rb") as f:
-        data = bytearray(f.read())
-    if len(data) != SRAM_SIZE:
-        sys.stderr.write("error: size %d, expected %d\n"
-                         % (len(data), SRAM_SIZE))
-        return 1
-    fixes = []
-    if bytes(data[0x1400:0x1408]) != SIGNATURE:
-        data[0x1400:0x1408] = SIGNATURE
-        fixes.append("signature restored")
-    for n in range(5):
-        hdr_off = 0x1410 + n * 0x10
-        week = u16(data, n * SLOT_STRIDE + 0x9C) & 0xFF
-        if data[hdr_off] != EMPTY and data[hdr_off] != week:
-            fixes.append("slot %d header 0x%02X -> 0x%02X"
-                         % (n + 1, data[hdr_off], week))
-            data[hdr_off] = week
-    with open(dst, "wb") as f:
-        f.write(data)
-    print(json.dumps({"in": src, "out": dst, "fixes": fixes}, indent=2))
-    return 0
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        return fix_image(argv[2], argv[3])
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         sys.stderr.write("usage: python3 parse_save.py <save> [more]\n"
                          "       python3 parse_save.py --fix <in> <out>\n")

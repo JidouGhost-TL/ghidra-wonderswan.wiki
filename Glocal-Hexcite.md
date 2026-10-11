@@ -4,7 +4,7 @@
 
 <a href="images/glocal-hexcite/title-menus/f000274.png"><img src="images/glocal-hexcite/title-menus/f000274.png" width="224" alt="Glocal Hexcite screenshot"></a>
 
-**Glocal Hexcite** (Japanese: グローカルヘキサイト) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Gu Inc and published by Kaga Tech. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`).
+**Glocal Hexcite** (Japanese: グローカルヘキサイト) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Gu Inc and published by Kaga Tech. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`).
 
 **What's documented here:** sound test that you can open with a patch from this page; screenshots and technical notes.
 
@@ -22,9 +22,15 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Sound test
 
-**Needs a patch:** [download scene1-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/glocal-hexcite/scene1-boot.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download scene1-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/glocal-hexcite/scene1-boot.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
+
+**How to get there** (with the patch applied):
+
+1. Switch on; SOUND TEST appears. X1/X3 row, X4/X2 change number, A plays, START exits to title
+
+**What you should see:** SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -36,7 +42,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -52,7 +58,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 365 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 365 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0609` (held, 2 bytes), `060b` (held, 1 byte), `060c` (held, 1 byte), `060d` (held, 1 byte), `060e` (held, 1 byte), `060f` (held, 1 byte), `0610` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/company/13199-success) [4](https://gamefaqs.gamespot.com/wonderswan/578022-glocal-hexcite/data) [5](https://gamefaqs.gamespot.com/wonderswan/918386-wonderswan/faqs/5959).

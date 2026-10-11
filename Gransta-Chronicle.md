@@ -4,7 +4,7 @@
 
 <a href="images/gransta-chronicle/title-menus/f000468.png"><img src="images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot"></a>
 
-**Gransta Chronicle** (Japanese: グランスタ クロニクル) is a WonderSwan Color game. **Release:** Japan: 13 June 2002. It was developed and published by Megatron. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`).
+**Gransta Chronicle** (Japanese: グランスタ クロニクル) is a WonderSwan Color game. **Release:** Japan: 13 June 2002. It was developed and published by Megatron. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`).
 
 **What's documented here:** save-reset prompt at power-on that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in 
 
 ### Save-reset prompt at power-on
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 Holding all eight direction buttons (X1-X4 and Y1-Y4) while switching on makes the game skip its normal start and ask whether to initialise the save memory (SRAM), with a second confirmation before anything is erased. This works on the unmodified game. Holding A, B or START as well stops the prompt from appearing. In the prompt X2 and X4 move between はい (yes) and いいえ (no); A confirms.
 
@@ -47,17 +47,15 @@ Holding all eight direction buttons (X1-X4 and Y1-Y4) while switching on makes t
 <tr><td valign="top"><a href="images/gransta-chronicle/debug/gc-sram-init-done.png"><img src="images/gransta-chronicle/debug/gc-sram-init-done.png" width="224" alt="After はい again: SRAM しょきかに せいこういたしました (save memory initialised)."></a><br><sub>After はい again: SRAM しょきかに せいこういたしました (save memory initialised).</sub></td><td valign="top"><a href="images/gransta-chronicle/debug/gc-sram-init-no-title.png"><img src="images/gransta-chronicle/debug/gc-sram-init-no-title.png" width="224" alt="Answering いいえ skips the erase and the normal start-up continues."></a><br><sub>Answering いいえ skips the erase and the normal start-up continues.</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Ruled-out leads
 
-Found in the game code, but not reachable in the game and without a patch:
-
-- **Leftover developer file names (not a feature)**: The game contains a few file names from the developers' tools (character, item and skill data files and a camel character script). They are not used and do nothing. (removed; only traces are left)
+- **Leftover developer file names (not a feature):** The game contains a few file names from the developers' tools (character, item and skill data files and a camel character script). They are not used and do nothing.
 
 ## Save data
 
 **Detailed save map:** [Gransta Chronicle save map](Gransta-Chronicle-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gransta-chronicle/gransta-chronicle.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -68,10 +66,11 @@ Found in the game code, but not reachable in the game and without a patch:
 - To load, choose CONTINUE on the title screen. CONTINUE can only be chosen when a valid save exists; otherwise the game starts with name entry.
 - The party data (characters, money, items) is also saved by itself whenever money changes (buying and selling) and after a link-cable exchange, but your place on the map is only kept by the menu save.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x4e22-0x6c35 (7,700 bytes) <-> RAM 0x0000
+- SRAM 0x4e22-0x6c35 (7,700 bytes) <-> RAM 0x0
 - SRAM 0x6c38-0x70e7 (1,200 bytes) <-> RAM 0x1df0
 - SRAM 0x70ea-0x7ef9 (3,600 bytes) <-> RAM 0x3e80
 
@@ -87,7 +86,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
@@ -104,9 +103,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 706 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 706 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0e0a` (held, 2 bytes), `0e0c` (held, 1 byte), `0e0e` (held, 1 byte), `0e12` (auto-repeat, 2 bytes), `0e14` (auto-repeat, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://Gamefaqs.gamespot.com/wsc/566544-gransta-chronicle/data) [4](https://Gamefaqs.gamespot.com/wsc/566544-gransta-chronicle) [5](http://www.hardcoregaming101.net/korea/part2/games-other9.htm).
 
 <details><summary>Text found in the ROM (54 strings: staff credits 50, debug messages 4)</summary>

@@ -4,7 +4,7 @@
 
 <a href="images/macross-true-love-song/title-menus/f000430.png"><img src="images/macross-true-love-song/title-menus/f000430.png" width="224" alt="Macross: True Love Song screenshot"></a>
 
-**Macross: True Love Song** (Japanese: 超時空要塞マクロス 〜トゥルー・ラブソング〜) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Lay-Up and published by Layup. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`).
+**Macross: True Love Song** (Japanese: 超時空要塞マクロス 〜トゥルー・ラブソング〜) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Lay-Up and published by Layup. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Macross: True Love Song save map](Macross-True-Love-Song-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/macross-true-love-song/macross-true-love-song.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,14 +32,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To load, choose CONTINUE on the title menu (it only appears once a slot is used), pick the slot, press A and answer YES.
 - There is no checksum: if the cartridge memory loses its format mark, the game clears all 5 slots at power-on.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x0-0x1ff (512 bytes) <-> RAM 0x0200
-- SRAM 0x400-0x5ff (512 bytes) <-> RAM 0x0200
-- SRAM 0x800-0x9ff (512 bytes) <-> RAM 0x0200
-- SRAM 0xc00-0xdff (512 bytes) <-> RAM 0x0200
-- SRAM 0x1000-0x11ff (512 bytes) <-> RAM 0x0200
+- SRAM 0x0-0x1ff (512 bytes) <-> RAM 0x200
+- SRAM 0x400-0x5ff (512 bytes) <-> RAM 0x200
+- SRAM 0x800-0x9ff (512 bytes) <-> RAM 0x200
+- SRAM 0xc00-0xdff (512 bytes) <-> RAM 0x200
+- SRAM 0x1000-0x11ff (512 bytes) <-> RAM 0x200
 
 **Checksum:** None. The save has no checksum: the writer (4000:14CC) and loader (4000:1493) are plain 0x100-word copies between RAM 0200-03FF and the slot, and a census of all 14 cartridge-memory access sites in the code shows no summing routine anywhere. The only protection is the 8-byte format mark at SRAM 0x1400 (compared against ROM 4000:1364 by 4000:1337 at power-on); on any mismatch 4000:1370 clears SRAM 0x0000-0x17FF, rewrites the mark, and sets all 5 slot headers (0x1410/0x1420/0x1430/0x1440/0x1450) to 0x63 empty.
 
@@ -53,7 +54,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -68,7 +69,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 209 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 209 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `05a9` (held, 1 byte), `05aa` (held, 1 byte), `05ab` (held, 1 byte), `1a22` (held, 2 bytes), `1a24` (just pressed, 2 bytes), `1a26` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/games/franchise/1618-).

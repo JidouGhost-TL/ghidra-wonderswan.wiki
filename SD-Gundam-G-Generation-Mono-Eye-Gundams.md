@@ -4,7 +4,7 @@
 
 <a href="images/sd-gundam-g-generation-mono-eye-gundams/title-menus/f000432.png"><img src="images/sd-gundam-g-generation-mono-eye-gundams/title-menus/f000432.png" width="224" alt="SD Gundam G Generation: Mono-Eye Gundams screenshot"></a>
 
-**SD Gundam G Generation: Mono-Eye Gundams** (Japanese: SDガンダム Gジェネレーション モノアイガンダムズ) is a WonderSwan Color game. **Release:** Japan: 26 September 2002. It was developed by Vanguard Works and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `1f7c28d9d575b260d973f8526ecadda834032149`).
+**SD Gundam G Generation: Mono-Eye Gundams** (Japanese: SDガンダム Gジェネレーション モノアイガンダムズ) is a WonderSwan Color game. **Release:** Japan: 26 September 2002. It was developed by Vanguard Works and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `1f7c28d9d575b260d973f8526ecadda834032149`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [SD Gundam G Generation: Mono-Eye Gundams save map](SD-Gundam-G-Generation-Mono-Eye-Gundams-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-mono-eye-gundams/sd-gundam-g-generation-mono-eye-gundams.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,6 +32,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To load: on the title screen choose Continue, pick a file and answer yes; the game shows a "loaded" message. The map menu also has a Load entry.
 - A file with damaged data is treated as empty (NO DATA).
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each save file ends with a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) computed over the 0x1AA2 bytes before it and stored little-endian at file offset 0x1AA2; the writer is 4c6c:18d6 (algorithm 8000:79b4, table 8000:79fa) and the check is 4c6c:1813/1826. A file is accepted only when its "WV" magic, zero flag byte and CRC all pass (c000:00f6); otherwise it is treated as empty and never loaded.
 
@@ -41,7 +42,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -57,6 +58,6 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1,374 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `1f7c28d9d575b260d973f8526ecadda834032149`.
+- **Code analysis:** work in progress; 1,374 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `1f7c28d9d575b260d973f8526ecadda834032149`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles).

@@ -4,9 +4,9 @@
 
 <a href="images/sennou-millennium/title-menus/f000468.png"><img src="images/sennou-millennium/title-menus/f000468.png" width="224" alt="Sennou Millennium screenshot"></a>
 
-**Sennou Millennium** (Japanese: 線脳 MILLENNIUM) is a WonderSwan game. **Release:** Japan: 16 March 2000. It was probably developed by Kouyousha and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `708288e70b3186f6c0ef07acaef1b50fe6b7ab22`).
+**Sennou Millennium** (Japanese: 線脳 MILLENNIUM) is a WonderSwan game. **Release:** Japan: 16 March 2000. It was probably developed by Kouyousha and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `708288e70b3186f6c0ef07acaef1b50fe6b7ab22`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Ruled-out leads
 
-- **Not a debug feature (online ranking upload text)**: The text that looked like developer output is part of the internet message the game builds when it uploads scores to the online ranking through the WonderGate (mobile phone link). It is normal game code, not a hidden feature. (removed; only traces are left)
+- **Not a debug feature (online ranking upload text):** The text that looked like developer output is part of the internet message the game builds when it uploads scores to the online ranking through the WonderGate (mobile phone link). It is normal game code, not a hidden feature.
 
 ## Save data
 
 **Detailed save map:** [Sennou Millennium save map](Sennou-Millennium-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sennou-millennium/sennou-millennium.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -38,6 +38,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - Records load automatically at power-on and can be viewed from the records menu.
 - If the saved data is damaged, the game clears all records at power-on.
 
+The game's save code uses an EEPROM on the cartridge.
 
 **Checksum:** Word 63 (bytes 0x7e-0x7f) is the bitwise NOT of the XOR of the 63 unscrambled data words 0-62; it is stored scrambled like every other word. The game keeps the running XOR in RAM 0x1a0, updating it on every word write (c000:1408), and commits the checksum with c000:144f. At power-on (c000:00b0) the game verifies the checksum (c000:137c); on mismatch it wipes the save to zeros with checksum 0xFFFF (c000:13ae) and verifies again, and if that still fails it disables saving (reads return 0).
 
@@ -59,7 +60,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -71,9 +72,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 151 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 151 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0100` (held, 1 byte), `0101` (held, 1 byte), `0190` (held, 1 byte), `0191` (held, 1 byte), `0192` (just pressed, 1 byte), `0193` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `708288e70b3186f6c0ef07acaef1b50fe6b7ab22`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `708288e70b3186f6c0ef07acaef1b50fe6b7ab22`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (4 strings: debug messages 1, library 3)</summary>

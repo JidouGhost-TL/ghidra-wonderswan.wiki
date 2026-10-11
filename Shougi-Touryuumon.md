@@ -4,7 +4,7 @@
 
 <a href="images/shougi-touryuumon/title-menus/f000574.png"><img src="images/shougi-touryuumon/title-menus/f000574.png" width="224" alt="Shougi Touryuumon screenshot"></a>
 
-**Shougi Touryuumon** (Japanese: 将棋登龍門) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`).
+**Shougi Touryuumon** (Japanese: 将棋登龍門) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`).
 
 **What's documented here:** scene select menu, system, pad and sound check that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Scene select menu
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in Mesen 2.
 
 A developer list titled "SampleMasterMode" (15 rows) that jumps straight to parts of the game: Shogi, HasamiShogi, Logo, Title, Menu, Menu2, Senpoo, SenpooDisplay, Level, TaisenG, Mairimashita, Ending, Continew, plus "OS->Return.Main" rows that go back to the system check.
 
@@ -49,7 +49,7 @@ A developer list titled "SampleMasterMode" (15 rows) that jumps straight to part
 
 ### System, pad and sound check
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in Mesen 2.
 
 A hidden hardware check screen from the game's underlying Sammy "Swan OS" framework. It shows a credit header ("Sammy Special Version / Swan OS level2.11") and live "pad check!!", "system check!!" and "sound check!!" sections (sound counters SD1P, SD2P, Seri, IPSR, IPSW).
 
@@ -67,19 +67,19 @@ A hidden hardware check screen from the game's underlying Sammy "Swan OS" framew
 <tr><td valign="top"><a href="images/shougi-touryuumon/debug/os-system-check-pad-sound.png"><img src="images/shougi-touryuumon/debug/os-system-check-pad-sound.png" width="224" alt="The Swan OS system, pad and sound check screen shown when the button combination is held at power-on."></a><br><sub>The Swan OS system, pad and sound check screen shown when the button combination is held at power-on.</sub></td><td valign="top"><a href="images/shougi-touryuumon/debug/no-hold-normal-title.png"><img src="images/shougi-touryuumon/debug/no-hold-normal-title.png" width="224" alt="Without the button combination the normal title screen appears."></a><br><sub>Without the button combination the normal title screen appears.</sub></td><td valign="top"><a href="images/shougi-touryuumon/debug/sh-system-check-pad.png"><img src="images/shougi-touryuumon/debug/sh-system-check-pad.png" width="224" alt="The system check with A+X1 held: the pad check row shows the buttons"></a><br><sub>The system check with A+X1 held: the pad check row shows the buttons</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **IP_MES test program**: Text naming an "IP_MES test program" is in the game data, but no code that uses it has been found nearby. What it tested is not known. (left in the code; no way in without a patch)
-- **Memory test program**: A leftover memory test that reports memory size and free bytes, probably meant to be started from the "Sys->memory()" entry of the developer scene list. That entry is not in the list this game shows, so it has not been reached. (left in the code; no way in without a patch)
-- **Error screen (SYSTEM HALT!!)**: The game's built-in crash screen: "SYSTEM HALT!! push A+B and START button for RESET System", shown when the game detects an internal memory error; A+B+START is the game's normal soft-reset combination. Found in the code; we could not trigger it in the emulator: it appeared only once, as a side effect of one of our test patches, and no way to cause it in normal play is known. (found in the code; we could not trigger it in the emulator)
+- **IP_MES test program**: Text naming an "IP_MES test program" is in the game data, but no code that uses it has been found nearby. What it tested is not known. (not reachable yet; lead only)
+- **Memory test program**: A leftover memory test that reports memory size and free bytes, probably meant to be started from the "Sys->memory()" entry of the developer scene list. That entry is not in the list this game shows, so it has not been reached. (not reachable yet; lead only)
+- **Error screen (SYSTEM HALT!!)**: The game's built-in crash screen: "SYSTEM HALT!! push A+B and START button for RESET System", shown when the game detects an internal memory error; A+B+START is the game's normal soft-reset combination. Found in the code; we could not trigger it in the emulator: it appeared only once, as a side effect of one of our test patches, and no way to cause it in normal play is known. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Shougi Touryuumon save map](Shougi-Touryuumon-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shougi-touryuumon/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shougi-touryuumon/shougi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -91,6 +91,7 @@ Found in the game code, but not reachable in the game and without a patch:
 - Choosing "start from the beginning" or finishing the game deletes the saved game. Link-cable games are not saved.
 - Taking a move back (the mid-game menu option) re-saves the earlier position.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** None. The only protection is a 4-byte signature, "MS" 01 03, at 7E00, compared against the ROM copy at power-on by 8000:0EDF; a mismatch rewrites the signature (8000:0E44) and clears the saved-game flags (7E05, 7E79, 7EED+7EEE, 7F62). A saved game loads only when its slot flag equals 1 and the first board cell is not 0x9D (loader 8000:375A).
 
@@ -110,7 +111,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
 
@@ -123,9 +124,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 280 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 280 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `159a` (held, 1 byte), `159b` (held, 1 byte), `159c` (held, 1 byte), `159d` (held, 1 byte), `159e` (held, 1 byte), `159f` (held, 1 byte), `15a0` (held, 1 byte), `15a1` (held, 1 byte), `15a2` (held, 1 byte), `15a3` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/wonderswan/576650-shogi-touryuumon).
 
 <details><summary>Text found in the ROM (28 strings: staff credits 1, debug messages 20, library 4, other 1, version 2)</summary>

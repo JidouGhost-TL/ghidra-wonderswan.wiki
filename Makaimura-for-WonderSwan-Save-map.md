@@ -2,9 +2,9 @@
 
 Part of [Makaimura for WonderSwan](Makaimura-for-WonderSwan#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makaimura-for-wonderswan/makaimura-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (78 fields, 35 confirmed)
@@ -94,78 +94,80 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (70)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10000-10008 | 9 | signature | code 4000:093b; diff boot->a test save | 1 |
-| 0x10009 | 1 | practice_active | code d000:112a/d000:1153/d000:11ba | 2 |
-| 0x1000a-1000b | 2 | practice_backup_area | code d000:112a, 4000:053f | 2 |
-| 0x1000c | 1 | practice_backup_map | code d000:112a/1153 | 1 |
-| 0x1000d | 1 | practice_backup_section | code d000:112a/1153 | 1 |
-| 0x1000e | 1 | current_map | code 4000:05be, 4000:6be3..; diff new game 0x00->0x0A | 3 |
-| 0x1000f | 1 | current_section | code 4000:6b90.., d000:112a/1153 | 4 |
-| 0x10010 | 1 | option_level | diff LEVEL change; code 4000:1279 | 1 |
-| 0x10011 | 1 | option_players | diff PLAYER change; code 4000:07ab/05be/1279 | 1 |
-| 0x10012 | 1 | option_buttons | diff button swap; code 4000:06f6 | 1 |
-| 0x10013 | 1 | sram_0013 | code 4000:07ab clears | 1 |
-| 0x10014-10015 | 2 | checkpoint_weapon | code 4000:e422, 4000:053f | 2 |
-| 0x10016-10017 | 2 | checkpoint_area | code 4000:e422, d000:1194, 9000:1194, 4000:053f, d000:11ba; verified CONTINUE resumes | 3 |
-| 0x10018 | 1 | score_resume_flag | diffs on death + area start; code 4000:6b78, 4000:83fe, 4000:8ca5, d000:11ba | 3 |
-| 0x10019-1001a | 2 | checkpoint_score | code 4000:e422, d000:1194, d000:11ba, 4000:e45b zeroes | 3 |
-| 0x1001b | 1 | checkpoint_lives | diff OPTION change; code 4000:e422, d000:1194, 4000:0653, 4000:1279, 4000:e45b | 5 |
-| 0x1001c-10141 | 294 | demon_book | diff entry 0 at first Zombie; code d000:0407/0431/044c; screen lists Zombie; page 4000:33f2 prints count_shown | 4 |
-| 0x10142-10149 | 8 | book_tail | code 4000:075f clears 44 entries; writers limited to n<42; zero everywhere | 1 |
-| 0x1014a-1018b | 66 | item_book | diff entry 0 at NEW GAME; code d000:054e/05a4; screen Lance | 3 |
-| 0x1018c | 1 | sram_018c | zero everywhere | 1 |
-| 0x1018d-1018e | 2 | times_hit | code 4000:84e2; diffs on hits | 1 |
-| 0x1018f-10190 | 2 | deaths | screen 33; diff +1 on death | 2 |
-| 0x10191-10192 | 2 | jumps | screen 156; diff on jumps | 1 |
-| 0x10193-10194 | 2 | crouches | screen 1; diff on crouch | 1 |
-| 0x10195-10196 | 2 | ladder_climbs | screen order; code 4000:7f71 | 1 |
-| 0x10197-10198 | 2 | walks | screen 77; code 4000:86e5 | 1 |
-| 0x10199-1019a | 2 | armor_lost_count | screen 33; code 4000:84e2; diff on armored hit | 1 |
-| 0x1019b-1019d | 3 | underwear_time | screen 00h02m; diff on leaving game; code d000:0fab | 1 |
-| 0x1019e-1019f | 2 | baby_count | screen order; debug fill 4000:3efe | 1 |
-| 0x101a0-101a2 | 3 | baby_time | code d000:0fab | 1 |
-| 0x101a3-101a4 | 2 | old_man_count | screen order | 1 |
-| 0x101a5-101a7 | 3 | old_man_time | code d000:0fab | 1 |
-| 0x101a8-101a9 | 2 | woman_count | screen order | 1 |
-| 0x101aa-101ac | 3 | woman_time | code 4000:b0a4 | 1 |
-| 0x101ad-101de | 50 | tips_unlocked | code d000:0fab disasm 49 calls, 4000:5283 direct | 2 |
-| 0x101df | 1 | play_time_s | screen; diff on leaving game | 1 |
-| 0x101e0 | 1 | play_time_m | screen | 1 |
-| 0x101e1-101e2 | 2 | play_time_h | code d000:0fab | 1 |
-| 0x101e3-101e4 | 2 | new_game_count | screen 1; diff; code 4000:0f3f, 4000:0e7e | 1 |
-| 0x101e5-101e6 | 2 | high_score | code 4000:e66b, d000:0fab; screen 000000; 4000:40d9 format 3 | 2 |
-| 0x101e7-101e8 | 2 | continue_count | screen 10; diff +1 on CONTINUE | 2 |
-| 0x101e9-101f8 | 16 | stage_best_times | code 4000:40d9 items 6..13, 4000:b56f | 1 |
-| 0x101f9 | 1 | tip_counter_a | code 6000:c857 | 1 |
-| 0x101fa | 1 | tip_counter_b | code 6000:c86f | 1 |
-| 0x101fb-10201 | 7 | zone_counters | code 4000:a06d (7 counters match 7 area groups) | 1 |
-| 0x10202 | 1 | hit_this_area | diffs 0->1 on hit, 1->0 at area start; code 4000:84e2 set, 4000:6996 clear, 4000:b680 test | 2 |
-| 0x10203 | 1 | true_final_reached | code 4000:e2e9 | 1 |
-| 0x10204 | 1 | sram_0204 | zero everywhere | 1 |
-| 0x10205 | 1 | no_weapon_change | code 4000:05be set, 4000:b7bf clear, 4000:b796 test; diff at NEW GAME | 2 |
-| 0x10206-1020b | 6 | sram_0206 | zero everywhere | 1 |
-| 0x1020c | 1 | game_start_counter | diffs +1; code 6000:cc0d | 1 |
-| 0x1020d-1020f | 3 | old_man_timer | code 4000:b0a4 (form 4), d000:0fab | 1 |
-| 0x10210 | 1 | sram_0210 | zero everywhere | 1 |
-| 0x10211-10213 | 3 | baby_timer | code 4000:b0a4 (form 3), d000:0fab | 1 |
-| 0x10214 | 1 | sram_0214 | zero everywhere | 1 |
-| 0x10215-10217 | 3 | underwear_timer | diffs; code 4000:b0a4 (form 1), d000:0fab | 1 |
-| 0x10218 | 1 | sram_0218 | zero everywhere | 1 |
-| 0x10219 | 1 | play_timer_s | diffs +2/tick; code 4000:b0a4 disasm b0d8/b0dd | 1 |
-| 0x1021a | 1 | play_timer_m | diff rollover; code 4000:b0a4 | 1 |
-| 0x1021b-1021c | 2 | play_timer_h | code 4000:b0a4 roll into high byte, d000:0fab word copy | 1 |
-| 0x1021d-1021f | 3 | sram_021d | zero everywhere | 1 |
-| 0x10220 | 1 | tip_counter_c | code 6000:cc25 | 1 |
-| 0x10221-10223 | 3 | sram_0221 | zero everywhere | 1 |
-| 0x10224-10229 | 6 | tip_counters_d | code 6000:c732 | 1 |
-| 0x1022a-10230 | 7 | tips_pending_bits | code setters; d000:0fab unpack disasm | 8 |
-| 0x10231-1023c | 12 | owner_name | diff boot->a test save; byte-equal to IEEP 0x60; code 4000:08f2 | 1 |
-| 0x1023d-10242 | 6 | owner_profile | code 4000:08f2 | 1 |
-| 0x10243 | 1 | game_clear_state | code 4000:e2e9, 4000:05be | 2 |
-| 0x10244 | 1 | stage_record_mask | diff 0->FF; code 4000:05be, 4000:e361 | 2 |
-| 0x10245-10284 | 64 | sprite_text_buffer | diff filled at game over; code d000:1279 | 1 |
+| SRAM window 0x10000-10008 | 9 | signature | code 4000:093b; diff boot->a test save | 1 |
+| SRAM window 0x10009 | 1 | practice_active | code d000:112a/d000:1153/d000:11ba | 2 |
+| SRAM window 0x1000a-1000b | 2 | practice_backup_area | code d000:112a, 4000:053f | 2 |
+| SRAM window 0x1000c | 1 | practice_backup_map | code d000:112a/1153 | 1 |
+| SRAM window 0x1000d | 1 | practice_backup_section | code d000:112a/1153 | 1 |
+| SRAM window 0x1000e | 1 | current_map | code 4000:05be, 4000:6be3..; diff new game 0x00->0x0A | 3 |
+| SRAM window 0x1000f | 1 | current_section | code 4000:6b90.., d000:112a/1153 | 4 |
+| SRAM window 0x10010 | 1 | option_level | diff LEVEL change; code 4000:1279 | 1 |
+| SRAM window 0x10011 | 1 | option_players | diff PLAYER change; code 4000:07ab/05be/1279 | 1 |
+| SRAM window 0x10012 | 1 | option_buttons | diff button swap; code 4000:06f6 | 1 |
+| SRAM window 0x10013 | 1 | sram_0013 | code 4000:07ab clears | 1 |
+| SRAM window 0x10014-10015 | 2 | checkpoint_weapon | code 4000:e422, 4000:053f | 2 |
+| SRAM window 0x10016-10017 | 2 | checkpoint_area | code 4000:e422, d000:1194, 9000:1194, 4000:053f, d000:11ba; verified CONTINUE resumes | 3 |
+| SRAM window 0x10018 | 1 | score_resume_flag | diffs on death + area start; code 4000:6b78, 4000:83fe, 4000:8ca5, d000:11ba | 3 |
+| SRAM window 0x10019-1001a | 2 | checkpoint_score | code 4000:e422, d000:1194, d000:11ba, 4000:e45b zeroes | 3 |
+| SRAM window 0x1001b | 1 | checkpoint_lives | diff OPTION change; code 4000:e422, d000:1194, 4000:0653, 4000:1279, 4000:e45b | 5 |
+| SRAM window 0x1001c-10141 | 294 | demon_book | diff entry 0 at first Zombie; code d000:0407/0431/044c; screen lists Zombie; page 4000:33f2 prints count_shown | 4 |
+| SRAM window 0x10142-10149 | 8 | book_tail | code 4000:075f clears 44 entries; writers limited to n<42; zero everywhere | 1 |
+| SRAM window 0x1014a-1018b | 66 | item_book | diff entry 0 at NEW GAME; code d000:054e/05a4; screen Lance | 3 |
+| SRAM window 0x1018c | 1 | sram_018c | zero everywhere | 1 |
+| SRAM window 0x1018d-1018e | 2 | times_hit | code 4000:84e2; diffs on hits | 1 |
+| SRAM window 0x1018f-10190 | 2 | deaths | screen 33; diff +1 on death | 2 |
+| SRAM window 0x10191-10192 | 2 | jumps | screen 156; diff on jumps | 1 |
+| SRAM window 0x10193-10194 | 2 | crouches | screen 1; diff on crouch | 1 |
+| SRAM window 0x10195-10196 | 2 | ladder_climbs | screen order; code 4000:7f71 | 1 |
+| SRAM window 0x10197-10198 | 2 | walks | screen 77; code 4000:86e5 | 1 |
+| SRAM window 0x10199-1019a | 2 | armor_lost_count | screen 33; code 4000:84e2; diff on armored hit | 1 |
+| SRAM window 0x1019b-1019d | 3 | underwear_time | screen 00h02m; diff on leaving game; code d000:0fab | 1 |
+| SRAM window 0x1019e-1019f | 2 | baby_count | screen order; debug fill 4000:3efe | 1 |
+| SRAM window 0x101a0-101a2 | 3 | baby_time | code d000:0fab | 1 |
+| SRAM window 0x101a3-101a4 | 2 | old_man_count | screen order | 1 |
+| SRAM window 0x101a5-101a7 | 3 | old_man_time | code d000:0fab | 1 |
+| SRAM window 0x101a8-101a9 | 2 | woman_count | screen order | 1 |
+| SRAM window 0x101aa-101ac | 3 | woman_time | code 4000:b0a4 | 1 |
+| SRAM window 0x101ad-101de | 50 | tips_unlocked | code d000:0fab disasm 49 calls, 4000:5283 direct | 2 |
+| SRAM window 0x101df | 1 | play_time_s | screen; diff on leaving game | 1 |
+| SRAM window 0x101e0 | 1 | play_time_m | screen | 1 |
+| SRAM window 0x101e1-101e2 | 2 | play_time_h | code d000:0fab | 1 |
+| SRAM window 0x101e3-101e4 | 2 | new_game_count | screen 1; diff; code 4000:0f3f, 4000:0e7e | 1 |
+| SRAM window 0x101e5-101e6 | 2 | high_score | code 4000:e66b, d000:0fab; screen 000000; 4000:40d9 format 3 | 2 |
+| SRAM window 0x101e7-101e8 | 2 | continue_count | screen 10; diff +1 on CONTINUE | 2 |
+| SRAM window 0x101e9-101f8 | 16 | stage_best_times | code 4000:40d9 items 6..13, 4000:b56f | 1 |
+| SRAM window 0x101f9 | 1 | tip_counter_a | code 6000:c857 | 1 |
+| SRAM window 0x101fa | 1 | tip_counter_b | code 6000:c86f | 1 |
+| SRAM window 0x101fb-10201 | 7 | zone_counters | code 4000:a06d (7 counters match 7 area groups) | 1 |
+| SRAM window 0x10202 | 1 | hit_this_area | diffs 0->1 on hit, 1->0 at area start; code 4000:84e2 set, 4000:6996 clear, 4000:b680 test | 2 |
+| SRAM window 0x10203 | 1 | true_final_reached | code 4000:e2e9 | 1 |
+| SRAM window 0x10204 | 1 | sram_0204 | zero everywhere | 1 |
+| SRAM window 0x10205 | 1 | no_weapon_change | code 4000:05be set, 4000:b7bf clear, 4000:b796 test; diff at NEW GAME | 2 |
+| SRAM window 0x10206-1020b | 6 | sram_0206 | zero everywhere | 1 |
+| SRAM window 0x1020c | 1 | game_start_counter | diffs +1; code 6000:cc0d | 1 |
+| SRAM window 0x1020d-1020f | 3 | old_man_timer | code 4000:b0a4 (form 4), d000:0fab | 1 |
+| SRAM window 0x10210 | 1 | sram_0210 | zero everywhere | 1 |
+| SRAM window 0x10211-10213 | 3 | baby_timer | code 4000:b0a4 (form 3), d000:0fab | 1 |
+| SRAM window 0x10214 | 1 | sram_0214 | zero everywhere | 1 |
+| SRAM window 0x10215-10217 | 3 | underwear_timer | diffs; code 4000:b0a4 (form 1), d000:0fab | 1 |
+| SRAM window 0x10218 | 1 | sram_0218 | zero everywhere | 1 |
+| SRAM window 0x10219 | 1 | play_timer_s | diffs +2/tick; code 4000:b0a4 disasm b0d8/b0dd | 1 |
+| SRAM window 0x1021a | 1 | play_timer_m | diff rollover; code 4000:b0a4 | 1 |
+| SRAM window 0x1021b-1021c | 2 | play_timer_h | code 4000:b0a4 roll into high byte, d000:0fab word copy | 1 |
+| SRAM window 0x1021d-1021f | 3 | sram_021d | zero everywhere | 1 |
+| SRAM window 0x10220 | 1 | tip_counter_c | code 6000:cc25 | 1 |
+| SRAM window 0x10221-10223 | 3 | sram_0221 | zero everywhere | 1 |
+| SRAM window 0x10224-10229 | 6 | tip_counters_d | code 6000:c732 | 1 |
+| SRAM window 0x1022a-10230 | 7 | tips_pending_bits | code setters; d000:0fab unpack disasm | 8 |
+| SRAM window 0x10231-1023c | 12 | owner_name | diff boot->a test save; byte-equal to IEEP 0x60; code 4000:08f2 | 1 |
+| SRAM window 0x1023d-10242 | 6 | owner_profile | code 4000:08f2 | 1 |
+| SRAM window 0x10243 | 1 | game_clear_state | code 4000:e2e9, 4000:05be | 2 |
+| SRAM window 0x10244 | 1 | stage_record_mask | diff 0->FF; code 4000:05be, 4000:e361 | 2 |
+| SRAM window 0x10245-10284 | 64 | sprite_text_buffer | diff filled at game over; code d000:1279 | 1 |
 
 ## Game code that changes saved values (70)
 

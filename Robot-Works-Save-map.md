@@ -2,9 +2,9 @@
 
 Part of [Robot Works](Robot-Works#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/robot-works/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/robot-works/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/robot-works/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/robot-works/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/robot-works/robot-works.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (33 fields, 12 confirmed)
@@ -49,19 +49,21 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (11)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10020-1010f | 240 | sram_file_dir | diff test saves; code; screenshots of FILE 02/04 | f000:67d2 |
-| 0x10510-1410f | 15360 | sram_file_programs | diff a test save (file1),a test save (file2),a test save (file4); code tables | f000:67d2 |
-| 0x14110-17d0f | 15360 | sram_course_programs | code table e000:3d03 rows 16-30; empty in all saves | e000:3c74 via f000:3298/334f |
-| 0x17d20-17d23 | 64 | sram_course_flags_times | code f000:9b0a/9bb6/9ab5; never exercised | f000:9b37,f000:9b3f,f000:9b69,f000:d0a0 (clear) |
-| 0x17d24-17d24 | 16 | sram_course_attempted | code f000:d0dd<-a79e; never exercised | f000:d0dd,f000:d0a0 (clear) |
-| 0x17d25-17d27 | 48 | sram_course_reserved | full-SRAM code scan: no reference; zero in all saves | - |
-| 0x17d98-17d9e | 7 | sram_gap_7d98 | code f000:d0a0 loop bounds; zero in all saves | e000:0372 via boot erase only |
-| 0x17d9f | 1 | sram_course_counter | code f000:aaeb,f000:d0b7 | f000:aaeb,f000:d0b7 |
-| 0x17da8-17e1f | 120 | sram_course_markers | code table f000:34f5; empty in all saves | f000:3319/3378 |
-| 0x17fd0-17fd1 | 2 | sram_title_option | code f000:04fb/0189/090c; boot-time reads | f000:04fb |
-| 0x17fe0-17fef | 16 | sram_signature | diff boot->a test save; code; boot-time reads | f000:0184 |
+| SRAM window 0x10020-1010f | 240 | sram_file_dir | diff test saves; code; screenshots of FILE 02/04 | f000:67d2 |
+| SRAM window 0x10510-1410f | 15360 | sram_file_programs | diff a test save (file1),a test save (file2),a test save (file4); code tables | f000:67d2 |
+| SRAM window 0x14110-17d0f | 15360 | sram_course_programs | code table e000:3d03 rows 16-30; empty in all saves | e000:3c74 via f000:3298/334f |
+| SRAM window 0x17d20-17d23 | 64 | sram_course_flags_times | code f000:9b0a/9bb6/9ab5; never exercised | f000:9b37,f000:9b3f,f000:9b69,f000:d0a0 (clear) |
+| SRAM window 0x17d24-17d24 | 16 | sram_course_attempted | code f000:d0dd<-a79e; never exercised | f000:d0dd,f000:d0a0 (clear) |
+| SRAM window 0x17d25-17d27 | 48 | sram_course_reserved | full-SRAM code scan: no reference; zero in all saves | - |
+| SRAM window 0x17d98-17d9e | 7 | sram_gap_7d98 | code f000:d0a0 loop bounds; zero in all saves | e000:0372 via boot erase only |
+| SRAM window 0x17d9f | 1 | sram_course_counter | code f000:aaeb,f000:d0b7 | f000:aaeb,f000:d0b7 |
+| SRAM window 0x17da8-17e1f | 120 | sram_course_markers | code table f000:34f5; empty in all saves | f000:3319/3378 |
+| SRAM window 0x17fd0-17fd1 | 2 | sram_title_option | code f000:04fb/0189/090c; boot-time reads | f000:04fb |
+| SRAM window 0x17fe0-17fef | 16 | sram_signature | diff boot->a test save; code; boot-time reads | f000:0184 |
 
 ## Game code that changes saved values (38)
 

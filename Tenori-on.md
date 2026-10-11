@@ -4,7 +4,7 @@
 
 <a href="images/tenori-on/title-menus/f000318.png"><img src="images/tenori-on/title-menus/f000318.png" width="224" alt="Tenori-on screenshot"></a>
 
-**Tenori-on** (Japanese: TENORI-ON) is a WonderSwan game. **Release:** Japan: release date unknown. It was developed by Toshio Iwai and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, English text ([retail ROM](Glossary#retail-rom) SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`).
+**Tenori-on** (Japanese: TENORI-ON) is a WonderSwan game. **Release:** Japan: release date unknown. It was developed by Toshio Iwai. A limited exhibition release by Toshio Iwai, made with WonderWitch. It is listed as homebrew rather than as a licensed retail game; its exact release date and publisher are not established. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, English text ([retail ROM](Glossary#retail-rom) SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,16 +18,18 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **System error messages**: Tenori-on runs on the Freya operating system, and the operating system's own error messages are in the cartridge: "Line too long", "IL cannot exec", "Internal Error: proc_exit()" and similar, "*** OVER RUN", "*** FLASH WRITE ERROR", "*** TOO LARGE" and "CLOCK LOST". They are only printed when the system itself fails; they are not a game feature. (hidden in the unmodified game)
-- **Freya monitor console**: The operating system's developer console ("Welcome to Freya Monitor") is present in part. It talks to a computer over a serial cable, and nothing in the program lets the console be opened from the buttons, so it is not a game debug menu. (partly left in the code; no way in)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **System error messages**: Tenori-on runs on the Freya operating system, and the operating system's own error messages are in the cartridge: "Line too long", "IL cannot exec", "Internal Error: proc_exit()" and similar, "*** OVER RUN", "*** FLASH WRITE ERROR", "*** TOO LARGE" and "CLOCK LOST". They are only printed when the system itself fails; they are not a game feature. (not reachable yet; lead only)
+- **Freya monitor console**: The operating system's developer console ("Welcome to Freya Monitor") is present in part. It talks to a computer over a serial cable, and nothing in the program lets the console be opened from the buttons, so it is not a game debug menu. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Tenori-on save map](Tenori-on-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (262,144 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tenori-on/tenori-on.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -39,8 +41,9 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - CLEAR wipes the current layer; EXIT closes the menu. Pressing B right after LOAD, CLEAR or SAVE undoes it.
 - Files stay on the cartridge when the power is off. The other layers, the tempo and the cursor are never saved.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-**Checksum:** None. The save file has no checksum, magic, or version field: the writer (8000:4697) stores the grid and octave bytes as-is, and both the boot loader (8000:4139) and LOAD (8000:4820) copy them blindly without checking anything, so a corrupt byte would simply load as whatever value it holds. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The save file has no checksum, magic, or version field: the writer (8000:4697) stores the grid and octave bytes as-is, and both the boot loader (8000:4139) and LOAD (8000:4820) copy them blindly without checking anything, so a corrupt byte would simply load as whatever value it holds.
 
 **What the save holds:** 17 fields are mapped, including pattern file, note grid, octave, program memory, dir name, dir info, dir length, -.
 
@@ -52,7 +55,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: WonderWitch (FreyaOS) display setup routine, used by games made with WonderWitch.
 
@@ -65,10 +68,10 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 74 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 74 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0250` (held, 2 bytes), `0252` (other, 2 bytes), `0254` (held|other, 1 byte), `0255` (held|other, 1 byte), `0258` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 512 KB (4 Mbit), Bandai 2003 mapper; SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`.
-- **Sources** for the release date and developer: [1](https://web.archive.org/web/20160625150200/http://www.1up.com/features/31-homebrew-games-worth-playing?pager.offset=4) [2](https://en.wikipedia.org/wiki/Yamaha_Tenori-on) [3](https://talking-time.net/index.php?posts/50864/).
+- **ROM:** 512 KiB (4 Mbit), Bandai 2003 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`.
+- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/Yamaha_Tenori-on) [2](https://web.archive.org/web/20160625150200/http://www.1up.com/features/31-homebrew-games-worth-playing?pager.offset=4) [3](https://talking-time.net/index.php?posts/50864/).
 
 <details><summary>Text found in the ROM (6 strings: debug messages 5, leftovers from the developers' tools 1)</summary>
 

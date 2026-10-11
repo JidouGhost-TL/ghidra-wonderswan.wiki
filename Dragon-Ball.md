@@ -4,7 +4,7 @@
 
 <a href="images/dragon-ball/title-menus/f001014.png"><img src="images/dragon-ball/title-menus/f001014.png" width="224" alt="Dragon Ball screenshot"></a>
 
-**Dragon Ball** (Japanese: ドラゴンボール) is a WonderSwan Color game. **Release:** Japan: 20 November 2003. It was probably developed by TOSE and published by Bandai. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`).
+**Dragon Ball** (Japanese: ドラゴンボール) is a WonderSwan Color game. **Release:** Japan: 20 November 2003. It was probably developed by TOSE and published by Bandai. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`).
 
 **What's documented here:** 3 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -39,7 +39,7 @@ No working codes are known yet; the entry screen was found in the game code.
 
 ### Special passwords (preset character status)
 
-3 codes: 3 tested: typed in an emulator and accepted.
+3 codes: 3 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -62,15 +62,15 @@ No working codes are known yet; the entry screen was found in the game code.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 1 | `ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま` | Starts with a preset character status: in our test HP 24/24 and W 14 (a new game starts with HP 16/16, W 10). | Tested: typed in an emulator and accepted | <a href="images/dragon-ball/passwords/sp0.png"><img src="images/dragon-ball/passwords/sp0.png" width="896" alt="result"></a> |
-| 2 | `りかんとうさぎだんしゆうまいぎらんめたりつくむらさきれつどみいらくんあつくまんまじゆにあ` | Starts with a preset character status (the second mid-level preset in the game code); the status bar showed HP 16/16 and W 10, the same as a new game, so the difference is not visible there. | Tested: typed in an emulator and accepted | <a href="images/dragon-ball/passwords/sp1.png"><img src="images/dragon-ball/passwords/sp1.png" width="896" alt="result"></a> |
-| 3 | `むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる` | Starts with every status value at maximum: HP 255/255 and W 255 in our test (an outside list describes it as Goku at maximum level). | Tested: typed in an emulator and accepted | <a href="images/dragon-ball/passwords/sp2.png"><img src="images/dragon-ball/passwords/sp2.png" width="896" alt="result"></a> |
+| 1 | `ごくうううろんやむちやかめせんにんぎゆうまおうくりりんらんちはつちやんかりんさまかみさま` | Starts with a preset character status: in our test HP 24/24 and W 14 (a new game starts with HP 16/16, W 10). | Tested: typed in Mesen 2 and accepted | <a href="images/dragon-ball/passwords/sp0.png"><img src="images/dragon-ball/passwords/sp0.png" width="896" alt="result"></a> |
+| 2 | `りかんとうさぎだんしゆうまいぎらんめたりつくむらさきれつどみいらくんあつくまんまじゆにあ` | Starts with a preset character status (the second mid-level preset in the game code); the status bar showed HP 16/16 and W 10, the same as a new game, so the difference is not visible there. | Tested: typed in Mesen 2 and accepted | <a href="images/dragon-ball/passwords/sp1.png"><img src="images/dragon-ball/passwords/sp1.png" width="896" alt="result"></a> |
+| 3 | `むかしむかしのことみやこからすうせんきろもかなたのとあるやまおくからものがたりははじまる` | Starts with every status value at maximum: HP 255/255 and W 255 in our test (an outside list describes it as Goku at maximum level). | Tested: typed in Mesen 2 and accepted | <a href="images/dragon-ball/passwords/sp2.png"><img src="images/dragon-ball/passwords/sp2.png" width="896" alt="result"></a> |
 
 ## Save data
 
 **Detailed save map:** [Dragon Ball save map](Dragon-Ball-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dragon-ball/dragon-ball.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -82,14 +82,15 @@ No working codes are known yet; the entry screen was found in the game code.
 - To load: switch the game on and press START at the title screen; with a save present the game goes straight back to Goku on the map.
 - Only one save is kept. Other games share the same built-in memory, so they can overwrite it; writing down the password (menu item) is a safe backup.
 
+The game's save code uses the console's built-in EEPROM.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- built-in EEPROM 0x24-0x2f (12 bytes) <-> RAM 0x0bd7
-- built-in EEPROM 0x30-0x3b (12 bytes) <-> RAM 0x0bd7
-- built-in EEPROM 0x3c-0x47 (12 bytes) <-> RAM 0x0bd7
-- built-in EEPROM 0x48-0x53 (12 bytes) <-> RAM 0x0bd7
-- built-in EEPROM 0x54-0x5f (12 bytes) <-> RAM 0x0bd7
+- built-in EEPROM 0x24-0x2f (12 bytes) <-> RAM 0xbd7
+- built-in EEPROM 0x30-0x3b (12 bytes) <-> RAM 0xbd7
+- built-in EEPROM 0x3c-0x47 (12 bytes) <-> RAM 0xbd7
+- built-in EEPROM 0x48-0x53 (12 bytes) <-> RAM 0xbd7
+- built-in EEPROM 0x54-0x5f (12 bytes) <-> RAM 0xbd7
 
 **Checksum:** The save is protected by a plain 16-bit byte sum (u16le at 0x2e) over the 40 password bytes in slots 4-7 plus the 8 header bytes "WSDB" and chars 40-43 (writer f000:0628 via f000:06da, loader f000:054e). At load the game also requires the "WSDB" magic and the 0x0101 owner tags on slots 3-7 (f000:071b at power-on); a bad sum or missing magic means "no save" and the game stays on a new-game path. A second, inner check - an 8-bit hash of password chars 0-41 kept in chars 42-43 (d000:382e, ROM table at file 0x1ca773) - is verified only for hand-typed passwords, never on the memory load path.
 
@@ -103,7 +104,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -121,7 +122,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 311 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 311 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `00c6` (held, 2 bytes), `00c8` (previous frame, 2 bytes), `00ca` (just pressed, 2 bytes), `00cc` (just released, 2 bytes), `00ce` (auto-repeat, 2 bytes), `00de` (held, 2 bytes), `00e0` (previous frame, 2 bytes), `00e2` (just pressed, 2 bytes), `00e4` (just released, 2 bytes), `00e6` (auto-repeat, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`.
-- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/918909-dragon-ball-3-gokuuden).
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`.
+- **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/918909-dragon-ball/data).

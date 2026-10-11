@@ -37,6 +37,6 @@ Part of [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match); a
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/kinnikuman-nisei-dream-tag-match/debug/debug5m-cheat-bank15-title.png"><img src="images/kinnikuman-nisei-dream-tag-match/debug/debug5m-cheat-bank15-title.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/kinnikuman-nisei-dream-tag-match/debug/screen-e1af239593.png"><img src="images/kinnikuman-nisei-dream-tag-match/debug/screen-e1af239593.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

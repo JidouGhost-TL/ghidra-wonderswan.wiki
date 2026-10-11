@@ -4,12 +4,15 @@
 """Decode Hunter X Hunter: Sorezore no Ketsui save images (cart .eeprom /
 console .ieep, raw 2048-byte images) into JSON. See save.h for the layout.
 
-No checksum exists in either medium: cart slot validity = marker == slot+1
-and magic == 0xAA55 (code 5000:70bc); ieep validity = key 0x8001 + id 0x0F.
-`checksum_ok` is therefore always true and means "no corruption detectable";
-`valid` is the marker/magic (or key/id) verdict. `--fix` copies input to
-output (nothing to recompute) and reports that.
-Stdlib only, Python 3.11+.
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -152,17 +155,16 @@ def decode_file(path):
 
 
 def main(argv):
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
             print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
             return 2
-        with open(argv[2], "rb") as f:
-            data = f.read()
-        with open(argv[3], "wb") as f:
-            f.write(data)
-        print(json.dumps({"in": argv[2], "out": argv[3],
-                          "fixed": False,
-                          "note": "no checksum in this format; copied unchanged"}))
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1] in ("-h", "--help"):
         print("usage: parse_save.py <save file> [more files] | --fix <in> <out>",

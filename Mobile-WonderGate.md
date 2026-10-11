@@ -4,7 +4,7 @@
 
 <a href="images/mobile-wondergate/title-menus/f000254.png"><img src="images/mobile-wondergate/title-menus/f000254.png" width="224" alt="Mobile WonderGate screenshot"></a>
 
-**Mobile WonderGate** (Japanese: モバイルワンダーゲート) is a WonderSwan game. **Release:** Japan: 14 July 2000. It was published by SCC?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (512 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`).
+**Mobile WonderGate** (Japanese: モバイルワンダーゲート) is a WonderSwan game. **Release:** Japan: 14 July 2000. It was published by SCC?. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (512 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,9 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **Leftover buffer error message**: The text "DEBUG:BuffError" is still in the cartridge, next to the code that retries network data transfers, but nothing in the game points to it. It was most likely a developer error message that is no longer shown. (partly left in the code; no way in)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Leftover buffer error message**: The text "DEBUG:BuffError" is still in the cartridge, next to the code that retries network data transfers, but nothing in the game points to it. It was most likely a developer error message that is no longer shown. (not reachable yet; lead only)
 
 ## Save data
 
@@ -36,6 +38,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - Nothing needs to be loaded: switching on returns to the main menu with your settings in place.
 - If the cartridge memory does not carry the program's version text, everything is wiped and the factory settings are restored.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** It is a weighted 16-bit sum (word value times offset, over the words at 0x10-0xffee) of backup bank 6, stored at 0x6fff0; the normal refresh routine at fe01:1c40 then overwrites that stored word with 0, so the power-on check always fails, and the game keeps bank 0 and refreshes the backup. Verified by recomputing it over real saves made by playing.
 
@@ -47,15 +50,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
-| wg session: mopera BPL URL-auth (port 5555, bpl01/02) + POP3/SMTP mail; allow=0x10 | no | with moderate work |
+| wg session: mopera BPL URL-auth (port 5555, bpl01/02) + POP3/SMTP mail; allow=0x10 | partly | with moderate work |
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: an instruction our emulator could not decode. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 346 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: an instruction our emulator could not decode. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 346 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://wonderswan.fandom.com/wiki/WonderGate) [3](https://vgcollect.com/item/63063) [4](https://www.wsx.wiki/game/mobile-wonder-gate).
 
 <details><summary>Text found in the ROM (29 strings: debug messages 8, library 13, other 3, ui 4, version 1)</summary>

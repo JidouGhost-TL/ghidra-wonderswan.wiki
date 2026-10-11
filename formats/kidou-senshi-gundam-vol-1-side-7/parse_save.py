@@ -3,11 +3,15 @@
 # Save format of Kidou Senshi Gundam Vol. 1: Side 7, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Parse Kidou Senshi Gundam Vol.1 - Side 7 save images.
 
-Usage: python3 parse_save.py <save file> [more files]
-       python3 parse_save.py --fix <in> <out>
-Decodes cartridge SRAM (32 KiB) or internal EEPROM (2 KiB) images to JSON.
-No stored checksum exists in this game: "checksum_ok" reports the loader's
-range-check verdict for the block (see the save map page on the wiki).
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -162,38 +166,20 @@ def parse_file(path):
     return doc
 
 
-def fix_image(src, dst):
-    """No stored checksums to rewrite: repair = restore backup consistency
-    (the game's own integrity mechanism) and magic, then write out."""
-    buf = bytearray(open(src, "rb").read())
-    actions = []
-    if len(buf) == 32768:
-        if bytes(buf[0x20:0x30]) != MAGIC:
-            buf[0x20:0x30] = MAGIC
-            actions.append("magic restored")
-        main = bytes(buf[0x30:0x10D])
-        backup = bytes(buf[0x10D:0x1EA])
-        if block_check_ok(main):
-            if backup != main:
-                buf[0x10D:0x1EA] = main
-                actions.append("backup re-copied from valid main")
-        elif block_check_ok(backup):
-            buf[0x30:0x10D] = backup
-            actions.append("main restored from valid backup")
-        else:
-            actions.append("neither copy valid; left as-is")
-    elif len(buf) == 2048:
-        actions.append("internal EEPROM has no checksum; copied unchanged")
-    else:
-        raise SystemExit(f"{src}: unsupported size {len(buf)}")
-    open(dst, "wb").write(bytes(buf))
-    return {"in": src, "out": dst, "actions": actions}
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        print(json.dumps(fix_image(argv[2], argv[3]), indent=2))
-        return
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         raise SystemExit(__doc__.splitlines()[3] + "\n" + __doc__.splitlines()[4])
     docs = [parse_file(p) for p in argv[1:]]

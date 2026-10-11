@@ -3,22 +3,22 @@
 # Save format of Metakomi Therapy - Nee Kiite! (WonderSwan, Japan), from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode a Metakomi Therapy - Nee Kiite! (WonderSwan) cartridge SRAM image.
 
-Usage:
-    python3 parse_save.py <save file> [more files]
-    python3 parse_save.py --fix <in> <out>
-
-Decodes the raw 32 KiB SRAM image (and no-op reports the 128-byte internal
-EEPROM, which this game never touches) into pretty-printed JSON. Every field
-follows save.h in this directory. The game has no checksum: validity is the
-8-byte signature only, so "checksum_ok" is always true and --fix just copies
-the input (there is nothing to recompute).
-
 Character data: the 1-byte codes below are the ROM font table at e800:5ae0
 (256 entries) decoded to Unicode through JIS X 0208 (2-byte code C < 0xF200:
 JIS offset C-0xF000; C >= 0xF200: JIS offset C-0xF200+1410, i.e. kanji rows
 16+). None = unused table slot (renders as U+FFFD). 0xFF ends a string; the
 game stops reading at the first 0xFF (routines e000:4349/45xx), so bytes after
 it are reported separately as stale input-buffer echoes.
+Standard library only, Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 
@@ -285,12 +285,16 @@ def parse_file(path):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == '--fix':
-        with open(argv[2], 'rb') as f:
-            data = f.read()
-        with open(argv[3], 'wb') as f:
-            f.write(data)
-        print('copied (no checksums in this format; nothing to fix)')
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     files = [a for a in argv[1:] if not a.startswith('-')]
     if not files or any(a.startswith('-') for a in argv[1:]):

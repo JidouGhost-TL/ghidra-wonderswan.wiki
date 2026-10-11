@@ -4,7 +4,7 @@
 
 <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a>
 
-**Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?** (Japanese: 名探偵コナン 西の名探偵 最大の危機!?) is a WonderSwan game. **Release:** Japan: 27 July 2000. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e5684789e81f9d739010db575022a12a448b5509`).
+**Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?** (Japanese: 名探偵コナン 西の名探偵 最大の危機!?) is a WonderSwan game. **Release:** Japan: 27 July 2000. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e5684789e81f9d739010db575022a12a448b5509`).
 
 **What's documented here:** hidden save transfer menu that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Hidden save transfer menu
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A hidden menu for copying the whole save memory to or from another console over a link cable: 全メモリ送信 (send all memory) and 全メモリ受信 (receive all memory). It works on the unmodified game with a large button combination at power-on; an optional patch opens it at every power-on.
 
@@ -51,7 +51,7 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 **Detailed save map:** [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? save map](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -63,13 +63,14 @@ A hidden menu for copying the whole save memory to or from another console over 
 - An interrupted case is kept as a suspended game and can be resumed later.
 - Everything is loaded when the game is switched on; if no profile is saved, the game starts with the first-run registration again.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x2000-0x2b7b (2,940 bytes) <-> RAM 0x02a9
-- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
+- SRAM 0x2000-0x2b7b (2,940 bytes) <-> RAM 0x2a9
+- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x100
 
-**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at SRAM 0x63e0 plus the profile header at SRAM 0x2af0 not equal to 0xFFFF (boot check 2000:032a), with suspend validity being the same text at 0x63f0 (2000:6710); a mismatch boots into first-run registration. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. Validity is the text "WONDERSWANCONAN2" at SRAM 0x63e0 plus the profile header at SRAM 0x2af0 not equal to 0xFFFF (boot check 2000:032a), with suspend validity being the same text at 0x63f0 (2000:6710); a mismatch boots into first-run registration.
 
 **What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
 
@@ -88,12 +89,12 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: ROM bank switching. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: ROM bank switching. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes), `0282` (held, 2 bytes), `0284` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `e5684789e81f9d739010db575022a12a448b5509`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `e5684789e81f9d739010db575022a12a448b5509`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.retrocollect.com/search?rows=200&page=25&sort=publisher).
 
 <details><summary>Text found in the ROM (1 strings: other 1)</summary>

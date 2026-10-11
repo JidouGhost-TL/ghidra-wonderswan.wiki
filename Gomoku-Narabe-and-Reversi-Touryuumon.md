@@ -4,7 +4,7 @@
 
 <a href="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000434.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/title-menus/f000434.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon screenshot"></a>
 
-**Gomoku Narabe & Reversi Touryuumon** (Japanese: 五目並べ&リバーシ 登龍門) is a WonderSwan game. **Release:** Japan: 13 January 2000. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`).
+**Gomoku Narabe & Reversi Touryuumon** (Japanese: 五目並べ&リバーシ 登龍門) is a WonderSwan game. **Release:** Japan: 13 January 2000. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`).
 
 **What's documented here:** message system test, system check screen, developer console list that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Message system test
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
 A framework test screen titled "IP_MES test program level1.00", showing an entry list with used/free/max counts and the prompt "Initialize RIGHT+LEFT+A button push". Holding X2+X4+A (right + left + A) runs the initialise: an "Ipmes Init." line appears at the top.
 
@@ -48,7 +48,7 @@ A framework test screen titled "IP_MES test program level1.00", showing an entry
 
 ### System check screen
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
 A leftover check screen from the software framework the game is built on, headed "Sammy Special Version" and "Swan OS level2.12". It shows a pad check, a system check (timers and counters) and a sound check.
 
@@ -68,7 +68,7 @@ A leftover check screen from the software framework the game is built on, headed
 
 ### Developer console list
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
 A developer list headed "Alpha->SampleMasterMode" from the game's software framework. Its rows run parts of the game directly: Sys->Sleep, Title, Menu (the game menu), Ending (the reversi ending and staff roll), Ending2 (staff roll only), several Return.Main rows, Return.BOM (a system halt screen), Sys->ipmes (a message-system test), debug (a dump of 16 memory values), console (a "SW8000EX Console" login prompt) and memory (a memory test program).
 
@@ -90,17 +90,17 @@ A developer list headed "Alpha->SampleMasterMode" from the game's software frame
 <tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-list-tail.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-list-tail.png" width="224" alt="The end of the developer list (Sys-&gt;ipmes, debug, console, memory); X1 on the top row wraps here"></a><br><sub>The end of the developer list (Sys-&gt;ipmes, debug, console, memory); X1 on the top row wraps here</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-login.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-console-login.png" width="224" alt="The console row: SW8000EX Console Ver 1.00b with a login: prompt"></a><br><sub>The console row: SW8000EX Console Ver 1.00b with a login: prompt</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-memory-test.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/debug/gomoku-memory-test.png" width="224" alt="The memory row: the Memory test program (memory size, SRAM address, free and entry memory)"></a><br><sub>The memory row: the Memory test program (memory size, SRAM address, free and entry memory)</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Framework memory test text (no way in)**: Text left by the software framework for memory and message tests (memory sizes, entry and free counts). It is only copied in bulk with other data; nothing in the game prints it. (removed; only traces are left)
+- **Framework memory test text (no way in)**: Text left by the software framework for memory and message tests (memory sizes, entry and free counts). It is only copied in bulk with other data; nothing in the game prints it. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Gomoku Narabe & Reversi Touryuumon save map](Gomoku-Narabe-and-Reversi-Touryuumon-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gomoku-narabe-and-reversi-touryuumon/gomoku-narabe-and-reversi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -114,6 +114,7 @@ Found in the game code, but not reachable in the game and without a patch:
 - back. Finishing a free match clears its slot; the options screen settings
 - (music, sound effects, cursor) are kept too.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** None. The only protection is the 4-byte signature "MS" 01 03 at SRAM 0x7D00, compared against ROM a29b:000E by 8000:0802 at boot; on mismatch 8000:07E3 rewrites the signature and clears the option-valid flag, all four slot flags and both win counters, and the game shows a "save data initialised" message. The loaders (8000:60FB/7AB8) validate only the flag byte and the board[0]==3 marker.
 
@@ -133,7 +134,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
 
@@ -146,10 +147,10 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 152 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 152 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0f5a` (held, 1 byte), `0f5b` (held, 1 byte), `0f5c` (held, 1 byte), `0f5d` (held, 1 byte), `0f5e` (held, 1 byte), `0f5f` (held, 1 byte), `0f60` (held, 1 byte), `0f61` (held, 1 byte), `0f62` (held, 1 byte), `0f63` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
-- **Code run from RAM:** the game copies code into RAM and runs it there ([RAM](Glossary#addresses-c0002837-0x0500-0x32078a) 0x000b0-0x00407).
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`.
+- **Execution recorded outside ROM:** internal RAM 0x000b0-0x00407.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576661-gomokunarabe-and-reversi-touryuumon).
 
 <details><summary>Text found in the ROM (26 strings: debug messages 18, library 4, other 1, leftovers from the developers' tools 1, version 2)</summary>

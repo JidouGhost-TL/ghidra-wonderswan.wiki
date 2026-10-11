@@ -4,7 +4,7 @@
 
 <a href="images/dokodemo-hamster/title-menus/f000388.png"><img src="images/dokodemo-hamster/title-menus/f000388.png" width="224" alt="Dokodemo Hamster screenshot"></a>
 
-**Dokodemo Hamster** (Japanese: どこでもハムスター) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was developed by Bec and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3d5a1ed77e721908eb1145aaedef17c0ee6355ae`).
+**Dokodemo Hamster** (Japanese: どこでもハムスター) is a WonderSwan game. **Release:** Japan: 6 January 2000. It was developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3d5a1ed77e721908eb1145aaedef17c0ee6355ae`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Dokodemo Hamster save map](Dokodemo-Hamster-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/dokodemo-hamster/dokodemo-hamster.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,10 +31,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Choosing New game erases the save straight away, before you play.
 - Words you teach the hamster are kept at once, even if you do not save; everything else (clock, day, fullness, happiness, letters, tricks) is only kept when you save.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x326-0x394 (111 bytes) <-> RAM 0x0100
+- SRAM 0x326-0x394 (111 bytes) <-> RAM 0x100
 
 **Checksum:** None. There is no checksum: the only protection is a 5-byte marker (2F 40 19 1F F7) at save offset 0x320, written from the game program on every save (8000:7025) and compared at the title screen (8000:6FEB). If the marker matches, the title cursor starts on Continue; if not, it starts on New game. Loading is a plain copy with no validation.
 
@@ -48,7 +49,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -64,7 +65,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 202 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 202 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `024b` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `3d5a1ed77e721908eb1145aaedef17c0ee6355ae`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `3d5a1ed77e721908eb1145aaedef17c0ee6355ae`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/franchise/3243-dokodemo-hamster).

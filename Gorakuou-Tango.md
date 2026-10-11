@@ -4,7 +4,7 @@
 
 <a href="images/gorakuou-tango/title-menus/f000362.png"><img src="images/gorakuou-tango/title-menus/f000362.png" width="224" alt="Gorakuou Tango! screenshot"></a>
 
-**Gorakuou Tango!** (Japanese: 語楽王 TANGO!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was probably developed and published by Mebius. It saves to [EEPROM](Glossary#eeprom) on the cartridge (1 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`).
+**Gorakuou Tango!** (Japanese: 語楽王 TANGO!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was probably developed and published by Mebius. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (1 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`).
 
 **What's documented here:** staff roll at power-on (Y1+X1+A+B) that work on the unmodified game; partial notes on its save data; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Staff roll at power-on (Y1+X1+A+B)
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A hidden shortcut in the unmodified game: holding a button combination while switching on plays the staff credits before the title. It is a credits shortcut, not a developer menu. A patch also exists that plays the credits at every power-on without any buttons.
 
@@ -49,6 +49,7 @@ A hidden shortcut in the unmodified game: holding a button combination while swi
 
 **Detailed save map:** [Gorakuou Tango! save map](Gorakuou-Tango-Save-map): every field, where it sits and what it means.
 
+The game's save code uses an EEPROM on the cartridge.
 
 No checksum over the save blocks was found.
 
@@ -64,7 +65,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
 
@@ -77,9 +78,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 113 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 113 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0750` (held, 2 bytes), `0752` (just pressed, 2 bytes), `1ffc` (just pressed, 1 byte), `1ffd` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (12 strings: staff credits 12)</summary>

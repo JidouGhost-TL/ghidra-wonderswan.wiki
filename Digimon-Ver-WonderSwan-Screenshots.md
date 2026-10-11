@@ -25,6 +25,6 @@ Part of [Digimon Ver. WonderSwan](Digimon-Ver-WonderSwan); all games: [Home](Hom
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/digimon-ver-wonderswan/debug/debug5m-editor-via-menu.png"><img src="images/digimon-ver-wonderswan/debug/debug5m-editor-via-menu.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-ver-wonderswan/debug/screen-61cef2aeb6.png"><img src="images/digimon-ver-wonderswan/debug/screen-61cef2aeb6.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

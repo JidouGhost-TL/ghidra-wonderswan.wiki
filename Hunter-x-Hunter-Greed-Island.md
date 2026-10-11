@@ -4,7 +4,7 @@
 
 <a href="images/hunter-x-hunter-greed-island/title-menus/f000496.png"><img src="images/hunter-x-hunter-greed-island/title-menus/f000496.png" width="224" alt="Hunter × Hunter: Greed Island screenshot"></a>
 
-**Hunter × Hunter: Greed Island** (Japanese: HUNTER×HUNTER G・I) is a WonderSwan Color game. **Release:** Japan: 24 April 2003. It was developed by Access and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`).
+**Hunter × Hunter: Greed Island** (Japanese: HUNTER×HUNTER G・I) is a WonderSwan Color game. **Release:** Japan: 24 April 2003. It was developed by Access and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`).
 
 **What's documented here:** developer debug menu, debug Chrollo, debug puppet in Dorias, debug puppet in Rubicuta that you can open with a patch from this page; password screen, sound test, colour test pattern that work on the unmodified game; 251 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -27,7 +27,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Developer debug menu
 
-**Needs a patch:** [download devmenu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/devmenu.ips) (57 bytes) · Tested in an emulator.
+**Needs a patch:** [download devmenu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/devmenu.ips) (57 bytes) · Tested in Mesen 2.
 
 A developer-only debug module left in the game. After a splash screen (デバッグモード / かいはつスタッフオンリー, with build stamps), the DEBUG MAIN MENU offers four working items: ステータスへんこう (a money editor: X2 on a digit row adds and X4 subtracts that power of ten; the edited amount stays after you leave), グラフィックテスト (キャラクタチェック, a character sprite viewer where X2/X4 change the character, colour, action and direction, and カードチェック, a card viewer where X2/X4 change the card number), モノクロがめん (restarts the console in black-and-white mode, which shows the game's colour-only warning これは白黒じゃないよ!; switch off and on to recover) and サウンドテスト (music, jingles and sound effects: X2/X4 change the number, A plays, ストップ stops). 
 
@@ -54,7 +54,7 @@ X1/X3 move the cursor, A opens an item, B goes back. The デバッグモード /
 
 ### Debug Chrollo
 
-**Needs a patch:** [download chrollo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/chrollo.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download chrollo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/chrollo.ips) (14 bytes) · Tested in Mesen 2.
 
 An unused debug event with Chrollo (デバッグ用クロロ) asking whether you want power or all flags on, then a menu: 群狼の長カード, モンスター4種, レベル&回復. The patch puts it on a cave entrance in place of the normal "enter the cave" event.
 
@@ -77,7 +77,7 @@ An unused debug event with Chrollo (デバッグ用クロロ) asking whether you
 
 ### Password screen
 
-**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A password screen in the Option menu that accepts 239 codes: card codes, all-cards and all-areas cheats, calendar and money cheats, picture galleries, a dream match, a trade shop and a slot game. See Passwords and codes below.
 
@@ -98,7 +98,7 @@ A password screen in the Option menu that accepts 239 codes: card codes, all-car
 
 ### Debug puppet in Dorias
 
-**Needs a patch:** [download dorias-puppet.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/dorias-puppet.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dorias-puppet.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/dorias-puppet.ips) (14 bytes) · Tested in Mesen 2.
 
 An unused debug event: a puppet says it is for debugging (デバック用パペットだよ バグシートはあげないでね!) and offers a menu that grants items and story flags: リスキーダイス, 99億ジ, クマノイ, 南の森フラグ, 珍獣フラグ, ギャンブルチップ. The patch puts it on the Dorias exit in place of the normal "leaving Dorias" message.
 
@@ -121,7 +121,7 @@ An unused debug event: a puppet says it is for debugging (デバック用パペ�
 
 ### Debug puppet in Rubicuta
 
-**Needs a patch:** [download rubicuta-puppet.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/rubicuta-puppet.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download rubicuta-puppet.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/rubicuta-puppet.ips) (14 bytes) · Tested in Mesen 2.
 
 A second unused debug puppet with a grant menu (アナリシス / モンスター / リスト / 顔パス回数券 / リーブ / もどる). The patch puts it on the hotel sign in Rubicuta in place of the sign's text.
 
@@ -146,7 +146,7 @@ A second unused debug puppet with a grant menu (アナリシス / モンスタ�
 
 ### Sound test
 
-**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A sound test in the in-game Option menu: music (BGM) and sound effects (SE). X2/X4 change the number, X1/X3 switch between BGM and SE, A plays. It is not on the title screen.
 
@@ -167,7 +167,7 @@ A sound test in the in-game Option menu: music (BGM) and sound effects (SE). X2/
 
 ### Colour test pattern
 
-**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A colour-bar test pattern in the Option menu.
 
@@ -186,13 +186,13 @@ A colour-bar test pattern in the Option menu.
 <tr><td valign="top"><a href="images/hunter-x-hunter-greed-island/debug/colorbar-cursor.png"><img src="images/hunter-x-hunter-greed-island/debug/colorbar-cursor.png" width="224" alt="The Option menu with the cursor on Color bar (X3 from Sound)."></a><br><sub>The Option menu with the cursor on Color bar (X3 from Sound).</sub></td><td valign="top"><a href="images/hunter-x-hunter-greed-island/debug/color-bar.png"><img src="images/hunter-x-hunter-greed-island/debug/color-bar.png" width="224" alt="The colour-bar test pattern; B returns to the Option menu."></a><br><sub>The colour-bar test pattern; B returns to the Option menu.</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Cut card-distributor dialogue**: 27 lines of dialogue for a card distributor that is not in the game: no event uses them. (left in the code; no way in without a patch)
-- **Cut Chrollo dialogue**: 6 more lines of Chrollo dialogue that no event uses. (left in the code; no way in without a patch)
-- **Unused system messages**: 133 messages in four blocks that no known code reads. (left in the code; no way in without a patch)
+- **Cut card-distributor dialogue**: 27 lines of dialogue for a card distributor that is not in the game: no event uses them. (not reachable yet; lead only)
+- **Cut Chrollo dialogue**: 6 more lines of Chrollo dialogue that no event uses. (not reachable yet; lead only)
+- **Unused system messages**: 133 messages in four blocks that no known code reads. (not reachable yet; lead only)
 
 ## Passwords and codes
 
@@ -200,7 +200,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Password screen in the Option menu
 
-239 codes: 3 cannot be entered (needs a character the keyboard lacks); 236 tested: typed in an emulator and accepted.
+239 codes: 3 cannot be entered (needs a character the keyboard lacks); 236 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -226,15 +226,15 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 001 | `ヌ4` | Card #000 島の主 | Tested: typed in an emulator and accepted | <a href="images/hunter-x-hunter-greed-island/passwords/pw-001-typed.png"><img src="images/hunter-x-hunter-greed-island/passwords/pw-001-typed.png" width="224" alt="result"></a> |
-| 002 | `3リン` | Card #001 -坪の密林 | Tested: typed in an emulator and accepted |  |
-| 003 | `カイカ゛ン1000` | Card #002 -坪の海岸線 | Tested: typed in an emulator and accepted |  |
-| 004 | `2ホ゛` | Card #003 湧き水の壷 | Tested: typed in an emulator and accepted |  |
-| 005 | `オン1000` | Card #004 美肌温泉 | Tested: typed in an emulator and accepted |  |
+| 001 | `ヌ4` | Card #000 島の主 | Tested: typed in Mesen 2 and accepted | <a href="images/hunter-x-hunter-greed-island/passwords/pw-001-typed.png"><img src="images/hunter-x-hunter-greed-island/passwords/pw-001-typed.png" width="224" alt="result"></a> |
+| 002 | `3リン` | Card #001 -坪の密林 | Tested: typed in Mesen 2 and accepted |  |
+| 003 | `カイカ゛ン1000` | Card #002 -坪の海岸線 | Tested: typed in Mesen 2 and accepted |  |
+| 004 | `2ホ゛` | Card #003 湧き水の壷 | Tested: typed in Mesen 2 and accepted |  |
+| 005 | `オン1000` | Card #004 美肌温泉 | Tested: typed in Mesen 2 and accepted |  |
 
 ### Answers typed during the story
 
-12 codes: 10 from the game code, not yet tested in play; 2 tested: typed in an emulator and accepted.
+12 codes: 10 from the game code, not yet tested in play; 2 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -266,7 +266,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Detailed save map:** [Hunter × Hunter: Greed Island save map](Hunter-x-Hunter-Greed-Island-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/hunter-x-hunter-greed-island/hunter-x-hunter-greed-island.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -279,16 +279,16 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x53e2-0x5745 (868 bytes) <-> RAM 0x0500
-- SRAM 0x5746-0x5aa9 (868 bytes) <-> RAM 0x0500
-- SRAM 0x5aaa-0x5e0d (868 bytes) <-> RAM 0x0500
-- SRAM 0x5e0e-0x6171 (868 bytes) <-> RAM 0x0500
-- SRAM 0x6172-0x64d5 (868 bytes) <-> RAM 0x0500
-- SRAM 0x64d6-0x6839 (868 bytes) <-> RAM 0x0500
-- SRAM 0x683a-0x6b9d (868 bytes) <-> RAM 0x0500
-- SRAM 0x6b9e-0x6f01 (868 bytes) <-> RAM 0x0500
+- SRAM 0x53e2-0x5745 (868 bytes) <-> RAM 0x500
+- SRAM 0x5746-0x5aa9 (868 bytes) <-> RAM 0x500
+- SRAM 0x5aaa-0x5e0d (868 bytes) <-> RAM 0x500
+- SRAM 0x5e0e-0x6171 (868 bytes) <-> RAM 0x500
+- SRAM 0x6172-0x64d5 (868 bytes) <-> RAM 0x500
+- SRAM 0x64d6-0x6839 (868 bytes) <-> RAM 0x500
+- SRAM 0x683a-0x6b9d (868 bytes) <-> RAM 0x500
+- SRAM 0x6b9e-0x6f01 (868 bytes) <-> RAM 0x500
 
 **Checksum:** Each 0x364-byte slot copy is protected by a 16-bit sum of its 0x362 payload bytes, stored little-endian in the last 2 bytes (writer d000:2086; power-on/title checks f000:4160/d000:21f2; loader d000:1fdc). On mismatch the main copy is repaired from the backup (or vice versa); if both fail the slot is zeroed and reported damaged, and a failed save is erased by e000:4e9a/d000:2168. Verified by recomputing it over real saves made by playing.
 
@@ -302,8 +302,8 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 448 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 448 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0456` (held, 2 bytes), `0458` (just pressed, 2 bytes), `045a` (auto-repeat, 2 bytes), `045c` (just released, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/583475-hunter-x-hunter-greed-island) [4](https://giantbomb.com/wiki/Games/Hunter_X_Hunter_Greed_Island).

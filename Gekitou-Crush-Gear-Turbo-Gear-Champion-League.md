@@ -4,7 +4,7 @@
 
 <a href="images/gekitou-crush-gear-turbo-gear-champion-league/title-menus/f000680.png"><img src="images/gekitou-crush-gear-turbo-gear-champion-league/title-menus/f000680.png" width="224" alt="Gekitou! Crush Gear Turbo: Gear Champion League screenshot"></a>
 
-**Gekitou! Crush Gear Turbo: Gear Champion League** (Japanese: 激闘!クラッシュギアTURBO ギアチャンピオンリーグ) is a WonderSwan Color game. **Release:** Japan: 10 August 2002. It was developed by Bandai and published by Wiz. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1bc1e831b9e2aefc59f2cac5f19f7d22be574fc1`).
+**Gekitou! Crush Gear Turbo: Gear Champion League** (Japanese: 激闘!クラッシュギアTURBO ギアチャンピオンリーグ) is a WonderSwan Color game. **Release:** Japan: 10 August 2002. It was developed by Bandai and published by Wiz. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1bc1e831b9e2aefc59f2cac5f19f7d22be574fc1`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Gekitou! Crush Gear Turbo: Gear Champion League save map](Gekitou-Crush-Gear-Turbo-Gear-Champion-League-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gekitou-crush-gear-turbo-gear-champion-league/gekitou-crush-gear-turbo-gear-champion-league.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,8 +31,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - The game never saves by itself; anything since your last save is lost when you switch off.
 - To load: on the title menu (Prologue / New Game / Load) choose Load; you continue at the club in the saved month.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x20-0x909 (2,282 bytes) <-> RAM 0xce02
 
@@ -48,7 +49,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
 
@@ -60,7 +61,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 567 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 567 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `cc38` (held, 2 bytes), `cc3a` (just pressed, 2 bytes), `cc3c` (auto-repeat, 2 bytes); bit values (hex): 10=Y1, 20=Y2, 40=Y3, 80=Y4, 100=X1, 200=X2, 400=X3, 800=X4, 2000=START, 4000=A, 8000=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `1bc1e831b9e2aefc59f2cac5f19f7d22be574fc1`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `1bc1e831b9e2aefc59f2cac5f19f7d22be574fc1`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://www.sockscap64.com/games/platform/wonderswan-color/page/10/) [4](https://www.computinghistory.org.uk/cgi/archive.pl?type=Games&platform=&author=&publisher=Bandai&order=Publisher) [5](https://www.gamesdatabase.org/game/bandai-wonderswan-color/gekitou-crash-gear-turbo-gear-champion-league).

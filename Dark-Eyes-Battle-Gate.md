@@ -4,9 +4,9 @@
 
 <a href="images/dark-eyes-battle-gate/title-menus/f000538.png"><img src="images/dark-eyes-battle-gate/title-menus/f000538.png" width="224" alt="Dark Eyes: Battle Gate screenshot"></a>
 
-**Dark Eyes: Battle Gate** (Japanese: ダークアイズ 〜バトルゲート〜) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Nextech and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c2188171dc0f78fb6a13bbb55b4e85bdf7b82fd5`).
+**Dark Eyes: Battle Gate** (Japanese: ダークアイズ 〜バトルゲート〜) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Nextech and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c2188171dc0f78fb6a13bbb55b4e85bdf7b82fd5`).
 
-**What's documented here:** 1 password with their effects; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** 1 password with their effects; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,9 +18,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Ruled-out leads
 
-- **Online login error messages (not a debug feature)**: Not a developer menu: the normal numbered error messages for the game's WonderGate online service, such as [051] to [053] "認証に失敗しました" (login failed) plus messages for battery, no connection, busy line, redial limit, out of range and no answer. (works on the unmodified game)
+- **Online login error messages (not a debug feature):** Not a developer menu: the normal numbered error messages for the game's WonderGate online service, such as [051] to [053] "認証に失敗しました" (login failed) plus messages for battery, no connection, busy line, redial limit, out of range and no answer.
 
 ## Passwords and codes
 
@@ -28,7 +28,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Secret name for the hero
 
-1 code: 1 tested: typed in an emulator and accepted.
+1 code: 1 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -48,7 +48,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 1 | `ﾅﾘｼﾓﾔﾏｼﾏ` | Accepted: sets a hidden flag in the save. Nothing visible changed in the opening when we tried it; what the flag does is not known. | Tested: typed in an emulator and accepted | <a href="images/dark-eyes-battle-gate/passwords/de-pw-1-ingame.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-1-ingame.png" width="224" alt="result"></a> |
+| 1 | `ﾅﾘｼﾓﾔﾏｼﾏ` | Accepted: sets a hidden flag in the save. Nothing visible changed in the opening when we tried it; what the flag does is not known. | Tested: typed in Mesen 2 and accepted | <a href="images/dark-eyes-battle-gate/passwords/de-pw-1-ingame.png"><img src="images/dark-eyes-battle-gate/passwords/de-pw-1-ingame.png" width="224" alt="result"></a> |
 
 ### Online login password (WonderGate)
 
@@ -97,7 +97,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)).
 
@@ -109,9 +109,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 583 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 583 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `01a4` (held, 2 bytes), `01a6` (just pressed, 2 bytes), `01a8` (held, 2 bytes), `01aa` (auto-repeat, 2 bytes), `01ac` (held, 2 bytes), `01af` (held, 2 bytes), `01b1` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `c2188171dc0f78fb6a13bbb55b4e85bdf7b82fd5`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `c2188171dc0f78fb6a13bbb55b4e85bdf7b82fd5`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).
 
 <details><summary>Text found in the ROM (16 strings: copyright notices 1, staff credits 10, debug messages 3, library 2)</summary>

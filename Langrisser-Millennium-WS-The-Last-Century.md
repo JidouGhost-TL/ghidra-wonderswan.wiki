@@ -4,7 +4,7 @@
 
 <a href="images/langrisser-millennium-ws-the-last-century/title-menus/f000328.png"><img src="images/langrisser-millennium-ws-the-last-century/title-menus/f000328.png" width="224" alt="Langrisser Millennium WS: The Last Century screenshot"></a>
 
-**Langrisser Millennium WS: The Last Century** (Japanese: ラングリッサーミレニアム WS 〜The Last Century〜) is a WonderSwan game. **Release:** Japan: 9 March 2000. It was developed by C.P. Brain and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`).
+**Langrisser Millennium WS: The Last Century** (Japanese: ラングリッサーミレニアム WS 〜The Last Century〜) is a WonderSwan game. **Release:** Japan: 9 March 2000. It was developed by C.P. Brain and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Langrisser Millennium WS: The Last Century save map](Langrisser-Millennium-WS-The-Last-Century-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/langrisser-millennium-ws-the-last-century/langrisser-millennium-ws-the-last-century.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,10 +31,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - The game keeps two copies of every save file and repairs a damaged copy from the other one when the list is opened.
 - The second and third save files hold a smaller between-scenarios record; the screen that writes them was not reached in this play-through.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x4000-0x4cf7 (3,320 bytes) <-> RAM 0x0000
+- SRAM 0x4000-0x4cf7 (3,320 bytes) <-> RAM 0x0
 
 **Checksum:** Each save file starts with the text LANG followed by its data and a 16-bit sum of all data bytes (signature not included), stored little-endian right after the data; slot 1 sums 3314 bytes, slots 2/3 sum 1773 bytes each. The whole save area is stored twice, and when the file list is opened a file whose sum fails is repaired from the other copy; if both copies fail the file is shown as empty (save 4000:006f/0095, check 4000:00b4/0100, list scan 4000:025b).
 
@@ -48,7 +49,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -64,7 +65,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 172 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 172 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0cf8` (held, 2 bytes), `0cfa` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/games/company/7237-bandai) [3](https://www.mobygames.com/game/140157/langrisser-millennium-ws-the-last-century/releases/) [4](https://www.giantbomb.com/langrisser-millennium-ws-the-last-century/3030-44185/releases/) [5](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [6](http://gdri.smspower.org/wiki/index.php/C.P._Brain).

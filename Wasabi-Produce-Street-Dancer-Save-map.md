@@ -2,9 +2,9 @@
 
 Part of [Wasabi Produce: Street Dancer](Wasabi-Produce-Street-Dancer#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wasabi-produce-street-dancer/wasabi-produce-street-dancer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (48 fields, 31 confirmed)
@@ -64,22 +64,24 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (14)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10958 | 5 | sram_signature_UCHI | code 4000:b730/b841; power-on trace | 4000:b841 |
-| 0x1094e | 2 | sram_frame_counter | code 4000:00e8; trace 4000:00e5 | 4000:00e8 |
-| 0x102ba | 9 | sram_song_open | code 4000:b804,4000:b3f8,4000:71f4 | 4000:b3f8,4000:b83c |
-| 0x1095e | 192 | sram_move_unlock | code 4000:b764,4000:621c | 4000:b764,4000:ba1c,4000:b5fc |
-| 0x10a1e | 1 | sram_level | code 4000:6b85,4000:b7ab; trace 4000:6a7b | 4000:6b8c,4000:6b91,4000:6bee,4000:6bf3,4000:ca19 |
-| 0x10a20 | 1 | sram_flag_extra_mode | code 4000:b7b0,4000:6690 | 4000:b7b0 |
-| 0x10a22 | 1 | sram_reserved_0a22 | code 4000:b7fa | 4000:b7fa |
-| 0x10a24 | 324 | sram_score_table | code 4000:b4ec,4000:b531,4000:cf0a,4000:cf46,4000:c511 | 4000:b531,4000:cf51,4000:b7ba |
-| 0x10b68 | 96 | sram_ddata_slots | code 4000:cb0d,4000:cbf4,4000:c6da; real-save diffs | 4000:cb0d,4000:cd5a,4000:b828 |
-| 0x10bc9 | 1 | sram_replay_valid | code 4000:7d6d | 4000:7d6d,4000:b7ff |
-| 0x10bca | 44 | sram_replay_header | code 4000:7cfd; real-save diff | 4000:7cfd |
-| 0x10bf6 | 3616 | sram_replay_inputs | code 4000:7d54,4000:1cd3; real-save diff | 4000:7d54 |
-| 0x16bf8 | 14 | sram_continue_block | code 4000:b443-b470,4000:64fe | 4000:b443,4000:b470,4000:b41c |
-| 0x16c06 | 4 | sram_dancer_course2_unlock | code 4000:b5fc,4000:6f03,4000:703b | 4000:b606,4000:b7e6 |
+| SRAM window 0x10958 | 5 | sram_signature_UCHI | code 4000:b730/b841; power-on trace | 4000:b841 |
+| SRAM window 0x1094e | 2 | sram_frame_counter | code 4000:00e8; trace 4000:00e5 | 4000:00e8 |
+| SRAM window 0x102ba | 9 | sram_song_open | code 4000:b804,4000:b3f8,4000:71f4 | 4000:b3f8,4000:b83c |
+| SRAM window 0x1095e | 192 | sram_move_unlock | code 4000:b764,4000:621c | 4000:b764,4000:ba1c,4000:b5fc |
+| SRAM window 0x10a1e | 1 | sram_level | code 4000:6b85,4000:b7ab; trace 4000:6a7b | 4000:6b8c,4000:6b91,4000:6bee,4000:6bf3,4000:ca19 |
+| SRAM window 0x10a20 | 1 | sram_flag_extra_mode | code 4000:b7b0,4000:6690 | 4000:b7b0 |
+| SRAM window 0x10a22 | 1 | sram_reserved_0a22 | code 4000:b7fa | 4000:b7fa |
+| SRAM window 0x10a24 | 324 | sram_score_table | code 4000:b4ec,4000:b531,4000:cf0a,4000:cf46,4000:c511 | 4000:b531,4000:cf51,4000:b7ba |
+| SRAM window 0x10b68 | 96 | sram_ddata_slots | code 4000:cb0d,4000:cbf4,4000:c6da; real-save diffs | 4000:cb0d,4000:cd5a,4000:b828 |
+| SRAM window 0x10bc9 | 1 | sram_replay_valid | code 4000:7d6d | 4000:7d6d,4000:b7ff |
+| SRAM window 0x10bca | 44 | sram_replay_header | code 4000:7cfd; real-save diff | 4000:7cfd |
+| SRAM window 0x10bf6 | 3616 | sram_replay_inputs | code 4000:7d54,4000:1cd3; real-save diff | 4000:7d54 |
+| SRAM window 0x16bf8 | 14 | sram_continue_block | code 4000:b443-b470,4000:64fe | 4000:b443,4000:b470,4000:b41c |
+| SRAM window 0x16c06 | 4 | sram_dancer_course2_unlock | code 4000:b5fc,4000:6f03,4000:703b | 4000:b606,4000:b7e6 |
 
 ## Game code that changes saved values (34)
 

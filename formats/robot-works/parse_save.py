@@ -3,12 +3,18 @@
 # Save format of Robot Works, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Robot Works save parser: decodes a raw 32 KiB cartridge SRAM image.
 
-Usage:
-    python3 parse_save.py <save file> [more files]
-    python3 parse_save.py --fix <in> <out>   # no checksums exist; copies bytes
-
 No checksums: integrity fields are the signature and per-slot markers.
 Exit status is 0 even for invalid images; check the "valid" key.
+Standard library only, Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 import json
@@ -159,16 +165,16 @@ def parse_image(data):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        with open(argv[2], "rb") as f:
-            data = f.read()
-        # Nothing to fix: this game has no checksums, only the signature and
-        # markers, which are data, not recomputable values. Copy bytes as-is.
-        with open(argv[3], "wb") as f:
-            f.write(data)
-        print(json.dumps({"copied_bytes": len(data),
-                          "note": "no checksums in this format; image copied unchanged"},
-                         indent=2))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     paths = [a for a in argv[1:] if not a.startswith("-")]
     if not paths or any(a in ("-h", "--help") for a in argv[1:]):

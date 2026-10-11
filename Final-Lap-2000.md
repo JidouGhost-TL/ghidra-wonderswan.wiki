@@ -4,7 +4,7 @@
 
 <a href="images/final-lap-2000/title-menus/f000698.png"><img src="images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot"></a>
 
-**Final Lap 2000** (Japanese: ファイナルラップ2000) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Soft Machine and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`).
+**Final Lap 2000** (Japanese: ファイナルラップ2000) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`).
 
 **What's documented here:** link/save-chip status screen that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Link/save-chip status screen
 
-**Needs a patch:** [download r1-debug-eep-rom-screen.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-2000/r1-debug-eep-rom-screen.ips) (16 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-eep-rom-screen.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-2000/debug-eep-rom-screen.ips) (16 bytes) · Tested in Mesen 2.
 
 A leftover developer screen titled "DEBUG EEP ROM". The game also holds the lines "STATUS MASTER", "STATUS SLAVE" and "STATUS NON CONNECT" next to it, so it was most likely used to check the link cable role and the save chip. Nothing in the unmodified game calls it; the patch makes the start-up code show it once.
 
@@ -46,13 +46,12 @@ A leftover developer screen titled "DEBUG EEP ROM". The game also holds the line
 
 Data can be copied from one console to another with a link cable.
 Modes: WG time ranking; local link I/O.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
 <table>
-<tr><td valign="top"><a href="images/final-lap-2000/link-play/consoleA.png"><img src="images/final-lap-2000/link-play/consoleA.png" width="224" alt="Console A: preparing the course exchange (the screen asks not to unplug the cable)"></a><br><sub>Console A: preparing the course exchange (the screen asks not to unplug the cable)</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleB.png"><img src="images/final-lap-2000/link-play/consoleB.png" width="224" alt="Console B: confirming the course to send"></a><br><sub>Console B: confirming the course to send</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Console A: exchange complete"></a><br><sub>Console A: exchange complete</sub></td></tr>
-<tr><td valign="top"><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Console B: exchange complete"></a><br><sub>Console B: exchange complete</sub></td></tr>
+<tr><td valign="top"><a href="images/final-lap-2000/link-play/consoleA.png"><img src="images/final-lap-2000/link-play/consoleA.png" width="224" alt="Console A: preparing the course exchange (the screen asks not to unplug the cable)"></a><br><sub>Console A: preparing the course exchange (the screen asks not to unplug the cable)</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleB.png"><img src="images/final-lap-2000/link-play/consoleB.png" width="224" alt="Console B: confirming the course to send"></a><br><sub>Console B: confirming the course to send</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Both consoles show the same screen: exchange complete"></a><br><sub>Both consoles show the same screen: exchange complete</sub></td></tr>
 </table>
 
 
@@ -62,10 +61,6 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
-| dial config: 15-digit editor to EEPROM slot 4; local only | no | easily |
-| initials entry: 3-char owner editor to 0x1C98; uploaded as owner= | no | easily |
-| rank rewards | no | easily |
-| ranking viewer: 16-row browser of IRAM/EEPROM-cached rankings; offline-capable | no | easily |
 | time ranking | yes | with moderate work |
 
 ## Controls
@@ -76,7 +71,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -101,9 +96,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 206 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 206 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0134` (held, 1 byte), `0135` (held, 1 byte), `0156` (held, 2 bytes), `0158` (just pressed, 2 bytes), `015a` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-).
 
 <details><summary>Text found in the ROM (31 strings: staff credits 26, debug messages 1, library 4)</summary>

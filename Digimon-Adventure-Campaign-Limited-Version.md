@@ -4,7 +4,7 @@
 
 <a href="images/digimon-adventure-campaign-limited-version/title-menus/f000544.png"><img src="images/digimon-adventure-campaign-limited-version/title-menus/f000544.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot"></a>
 
-**Digimon Adventure (Campaign Limited Version)** (Japanese: デジモンアドベンチャー キャンペーン限定バージョン) is a WonderSwan game. **Release:** Japan: release date unknown. It was published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, limited campaign version ([retail ROM](Glossary#retail-rom) SHA-1 `9e04575d7d8e2439489b48c426d9bf342339f955`).
+**Digimon Adventure (Campaign Limited Version)** (Japanese: デジモンアドベンチャー キャンペーン限定バージョン) is a WonderSwan game. **Release:** Japan: release date unknown. It was published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, limited campaign version ([retail ROM](Glossary#retail-rom) SHA-1 `9e04575d7d8e2439489b48c426d9bf342339f955`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Digimon Adventure (Campaign Limited Version) save map](Digimon-Adventure-Campaign-Limited-Version-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-campaign-limited-version/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-campaign-limited-version/digimon-adventure-campaign-limited-version.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,6 +32,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Continue puts you back on the map next to the box where you saved, or restarts your card-battle chapter if you saved mid-battle.
 - はじめから (New Game) starts over.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0) computed over the length field, the 2847 data bytes and the end marker, stored low byte first right after the end marker. The writer (d000:5327) stores it and re-verifies the copy; the validator (d000:5474) returns 1/2/3/0 for bad start marker, bad end marker, CRC mismatch, or OK, and the loader (d000:5741) silently falls back to the backup copy when the first copy fails, treating the save as missing only when both copies fail.
 
@@ -51,8 +52,8 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 539 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 539 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a42` (changed, 1 byte), `0a43` (changed, 1 byte), `0a44` (held, 1 byte), `0a45` (held, 1 byte), `0a46` (held|changed, 1 byte), `0a47` (held|changed, 1 byte), `10a42` (changed, 1 byte), `10a43` (changed, 1 byte), `10a44` (held, 1 byte), `10a45` (held, 1 byte), `10a46` (held|changed, 1 byte), `10a47` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `9e04575d7d8e2439489b48c426d9bf342339f955`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `9e04575d7d8e2439489b48c426d9bf342339f955`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧).

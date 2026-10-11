@@ -35,6 +35,6 @@ Part of [Super Robot Taisen Compact](Super-Robot-Taisen-Compact); all games: [Ho
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/super-robot-taisen-compact/debug/debug5m-menu-bit-toggled.png"><img src="images/super-robot-taisen-compact/debug/debug5m-menu-bit-toggled.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/super-robot-taisen-compact/debug/screen-2dc8f1e0b2.png"><img src="images/super-robot-taisen-compact/debug/screen-2dc8f1e0b2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

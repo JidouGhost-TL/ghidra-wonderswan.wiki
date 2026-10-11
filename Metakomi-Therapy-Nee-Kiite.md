@@ -4,7 +4,7 @@
 
 <a href="images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a>
 
-**Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
+**Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
 
 **What's documented here:** animation test, secret information viewer that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Animation test
 
-**Needs a patch:** [download animation-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/animation-viewer.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download animation-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/animation-viewer.ips) (14 bytes) · Tested in Mesen 2.
 
 A leftover developer screen headed "ANIM TEST MODE" with a NO. counter that plays the game's character animations one by one. The original screen code is still in the game; the patch only makes the game start in it.
 
@@ -46,7 +46,7 @@ A leftover developer screen headed "ANIM TEST MODE" with a NO. counter that play
 
 ### Secret information viewer
 
-**Needs a patch:** [download secret-information.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/secret-information.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download secret-information.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/secret-information.ips) (14 bytes) · Tested in Mesen 2.
 
 A hidden read-only screen that lists the saved records as columns of numbers, with an alternate view headed "!!秘密情報". It only displays data; it does not edit or save anything.
 
@@ -68,7 +68,7 @@ A hidden read-only screen that lists the saved records as columns of numbers, wi
 
 **Detailed save map:** [Metakomi Therapy: Nee Kiite! save map](Metakomi-Therapy-Nee-Kiite-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -80,11 +80,12 @@ A hidden read-only screen that lists the saved records as columns of numbers, wi
 - To continue, turn the game on and press START on the title screen: Youyou greets you as a returning visitor.
 - If the cartridge has no saved data, Youyou introduces itself as on a first meeting and the save is created from scratch.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x8-0x8 (1 bytes) <-> RAM 0xd
-- SRAM 0x6f81-0x7fff (4,223 bytes) <-> RAM 0x02e1
+- SRAM 0x6f81-0x7fff (4,223 bytes) <-> RAM 0x2e1
 
 **Checksum:** None. The save has no checksum or hash: the only boot validation is the 8-byte signature "YOUYOU00" at SRAM 0000 (checked by e000:3b14; mismatch wipes and rebuilds the whole cartridge via e000:3b77).
 
@@ -104,10 +105,10 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 139 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 139 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0109` (held, 2 bytes), `010b` (just pressed, 2 bytes), `010d` (auto-repeat, 2 bytes), `010f` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://gamefaqs.gamespot.com/company/72529-media-entertainment).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

@@ -4,7 +4,7 @@
 
 <a href="images/beatmania-for-wonderswan/title-menus/f000482.png"><img src="images/beatmania-for-wonderswan/title-menus/f000482.png" width="144" alt="beatmania for WonderSwan screenshot"></a>
 
-**beatmania for WonderSwan** (Japanese: beatmania for WonderSwan) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was probably developed and published by Konami. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`).
+**beatmania for WonderSwan** (Japanese: beatmania for WonderSwan) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was probably developed and published by Konami. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`).
 
 **What's documented here:** save reset button combo, unlock button combos (songs / progress), A+B link-cable role setting found in the code, which we could not trigger in the emulator; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -22,7 +22,7 @@ These are in the unmodified game, but we could not trigger them in the emulator;
 
 ### Save reset button combo
 
-**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in the emulator.
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in Mesen 2.
 
 A hidden power-on button hold that makes the game skip its normal saved-data check and set up the save memory from scratch, as on a brand-new cartridge. Expect it to clear existing save data. There is no screen of its own. Found in the code, and our own code-analysis emulator took this path with the buttons held; we could not trigger it in the reference emulator, which cannot hold buttons at the exact moment the console starts.
 
@@ -38,7 +38,7 @@ A hidden power-on button hold that makes the game skip its normal saved-data che
 
 ### Unlock button combos (songs / progress)
 
-**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in the emulator.
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in Mesen 2.
 
 Two hidden power-on button holds, probably a developer shortcut (it could also be a deliberate cheat). START+A with Y1+Y3 unlocks all songs; START+A with Y2+Y4 marks the game progress as complete. Both write into the existing save, so they need a save already on the cartridge (on an empty save the fresh-save set-up that follows clears them again). Found in the code, and our own code-analysis emulator took these paths; we could not trigger them in the reference emulator, which cannot hold buttons at the exact moment the console starts.
 
@@ -55,7 +55,7 @@ Two hidden power-on button holds, probably a developer shortcut (it could also b
 
 ### A+B link-cable role setting
 
-**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in the emulator.
+**Hidden in the unmodified game** (no patch needed) · Found in the code; we could not trigger it in Mesen 2.
 
 Not a debug mode: holding A+B while the game restarts during a link-cable handshake makes this unit take the other link role. It belongs to two-player cable play. The setting it checks is only set by the link-cable receive routine, which then restarts the game, so it cannot be tried with one console. We tried with a save edited to carry that setting: the game clears it at start-up before checking A+B.
 
@@ -67,18 +67,21 @@ Not a debug mode: holding A+B while the game restarts during a link-cable handsh
 
 **How to leave:** not recorded; switching the console off always works.
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Random text in music data (not a feature)**: A run of random-looking letters inside the music chart or graphics data. It is a coincidence in the data, not a hidden message or menu. (removed; only traces are left)
-- **Unused button-reading routines**: Two small routines that read the X3 and X4 buttons but are never called by the game. No visible feature is attached to them. (left in the code; no way in without a patch)
+- **Unused button-reading routines**: Two small routines that read the X3 and X4 buttons but are never called by the game. No visible feature is attached to them. (not reachable yet; lead only)
+
+### Ruled-out leads
+
+- **Random text in music data (not a feature):** A run of random-looking letters inside the music chart or graphics data. It is a coincidence in the data, not a hidden message or menu.
 
 ## Save data
 
 **Detailed save map:** [beatmania for WonderSwan save map](beatmania-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/beatmania-for-wonderswan/beatmania-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -90,8 +93,9 @@ Found in the game code, but not reachable in the game and without a patch:
 - Rankings, unlocked songs and OPTION settings are also kept automatically.
 - The game reads the console owner name for ranking entries.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-**Checksum:** None. The only integrity check is the 4-byte magic "Beat" at SRAM 0x0002: at power-on (f000:ff00, reached from fff0:0000) the game keeps the save when the magic matches, and otherwise clears 0x0000-0x03FF, restores default rankings/unlocks and writes the magic; out-of-range values are clamped on load (7000:1774), never checksummed. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The only integrity check is the 4-byte magic "Beat" at SRAM 0x0002: at power-on (f000:ff00, reached from fff0:0000) the game keeps the save when the magic matches, and otherwise clears 0x0000-0x03FF, restores default rankings/unlocks and writes the magic; out-of-range values are clamped on load (7000:1774), never checksummed.
 
 **What the save holds:** 60 fields are mapped, including magic, songs unlocked, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal, rank name and more.
 
@@ -99,12 +103,12 @@ Found in the game code, but not reachable in the game and without a patch:
 
 Two players can play against each other with two consoles and a link cable.
 Modes: link restart (init-ab-linkmode).
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
 <table>
-<tr><td valign="top"><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: versus play in progress"></a><br><sub>Console A: versus play in progress</sub></td><td valign="top"><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="Console B: the same versus play"></a><br><sub>Console B: the same versus play</sub></td></tr>
+<tr><td valign="top"><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: versus play in progress"></a><br><sub>Both consoles show the same screen: versus play in progress</sub></td></tr>
 </table>
 
 
@@ -116,7 +120,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -135,9 +139,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 283 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 283 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0012` (prev|other, 1 byte), `0013` (held, 1 byte), `0014` (other, 1 byte), `0015` (latched, 1 byte), `0016` (other, 1 byte), `0017` (held, 1 byte), `0504` (held, 1 byte), `0c5e` (prev|other, 1 byte), `0c5f` (held, 1 byte), `0c60` (other, 1 byte), `0c61` (held, 1 byte), `0c62` (other, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 16 MB (128 Mbit), Bandai 2001 mapper; SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`.
+- **ROM:** 16 MiB (128 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

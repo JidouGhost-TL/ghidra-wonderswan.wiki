@@ -4,9 +4,9 @@
 
 <a href="images/super-robot-taisen-compact/title-menus/f000182.png"><img src="images/super-robot-taisen-compact/title-menus/f000182.png" width="224" alt="Super Robot Taisen Compact screenshot"></a>
 
-**Super Robot Taisen Compact** (Japanese: スーパーロボット大戦COMPACT) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e93d58ab5819992e54223f5d1c4d5aeb6983d6a3`).
+**Super Robot Taisen Compact** (Japanese: スーパーロボット大戦COMPACT) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was developed by TOSE and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e93d58ab5819992e54223f5d1c4d5aeb6983d6a3`).
 
-**What's documented here:** debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** flag editor that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `7021d54f`, SHA-256 `e060ed3db1f14f98c829c938485aee6a79999b1e948a2b4b719f6565099eb2f6`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Debug menu
+### Flag editor
 
-**Needs a patch:** [download gate-to-scene15.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/super-robot-taisen-compact/gate-to-scene15.ips) (41 bytes) · Not reachable yet.
+**Needs a patch:** [download gate-to-scene15.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/super-robot-taisen-compact/gate-to-scene15.ips) (41 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Orphan 4-row binary flag editor (scene 0x15); START launches a scenario.
+
+**How to get there** (with the patch applied):
+
+1. Hold A+B and press START; Down/Left move row, Right/Up change value, A/B toggle bit, START launches
+
+**What you should see:** Orphan 4-row binary flag editor (scene 0x15); START launches a scenario.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -32,7 +38,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Detailed save map:** [Super Robot Taisen Compact save map](Super-Robot-Taisen-Compact-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact/super-robot-taisen-compact.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -43,10 +49,11 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 - The game also keeps three save files for between maps; ロード on the title screen loads one of them. スタート begins a new game.
 - If the save area is found damaged at power-on, the game wipes all saves.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x3ccd-0x3cd0 (4 bytes) <-> RAM 0x0244
+- SRAM 0x3ccd-0x3cd0 (4 bytes) <-> RAM 0x244
 
 **Checksum:** Each slot and the whole save area are protected by a plain 16-bit sum of little-endian words (d000:A0CE), computed over whole 16-byte blocks so the last 10 bytes of slot 0 (0x595D-0x5966), the last 16 bytes of each other slot's data, and the 10 bytes before the global copy (0x7FDD-0x7FE6) are not covered. Slot 0 sums 0x3CCD-0x595C into 0x5969, slots 1-3 sum their 0xCC0 covered bytes into 0x663D/0x7311/0x7FE5, and the global sum over 0x3CCD-0x7FDC (which includes the slot checksums) is stored twice at 0x3CCB and 0x7FE9. At power-on (d000:9F96) both format marks (0x3CC9/0x7FE7) must equal 0x7B and both global copies must equal the recomputed sum, else the area is formatted and every save is lost; before loading, the slot mark must equal the format mark and the slot checksum must recompute (d000:A06E), else the title screen withholds コンティニュー/ロード.
 
@@ -62,7 +69,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -75,7 +82,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 94 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 94 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `013b` (held, 2 bytes), `013d` (just pressed, 2 bytes), `013f` (held, 2 bytes), `0262` (held, 1 byte), `0263` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `e93d58ab5819992e54223f5d1c4d5aeb6983d6a3`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `e93d58ab5819992e54223f5d1c4d5aeb6983d6a3`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.mobygames.com/game/98527/super-robot-taisen-compact/releases/wonderswan/).

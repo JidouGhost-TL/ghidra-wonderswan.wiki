@@ -35,6 +35,6 @@ Part of [Densha de Go!](Densha-de-Go); all games: [Home](Home). Emulator screens
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/densha-de-go/debug/debug5m-retailB-staff.png"><img src="images/densha-de-go/debug/debug5m-retailB-staff.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go/debug/debug5m-retailA-train.png"><img src="images/densha-de-go/debug/debug5m-retailA-train.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/densha-de-go/debug/screen-fb80d19640.png"><img src="images/densha-de-go/debug/screen-fb80d19640.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go/debug/screen-5714fad5f8.png"><img src="images/densha-de-go/debug/screen-5714fad5f8.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

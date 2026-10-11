@@ -34,6 +34,6 @@ Part of [Nihon Pro Mahjong Renmei Kounin: Tetsuman](Nihon-Pro-Mahjong-Renmei-Kou
 ## Link play (two consoles) (2)
 
 <table>
-<tr><td><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman"></a></td><td><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png" width="224" alt="Nihon Pro Mahjong Renmei Kounin: Tetsuman"></a></td></tr>
+<tr><td valign="top"><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleA.png" width="224" alt="Console A: linked mahjong match, own hand"></a><br><sub>Console A: linked mahjong match, own hand</sub></td><td valign="top"><a href="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png"><img src="images/nihon-pro-mahjong-renmei-kounin-tetsuman/link-play/consoleB.png" width="224" alt="Console B: the same match, own hand"></a><br><sub>Console B: the same match, own hand</sub></td></tr>
 </table>
 

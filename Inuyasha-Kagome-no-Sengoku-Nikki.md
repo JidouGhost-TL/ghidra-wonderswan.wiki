@@ -4,7 +4,7 @@
 
 <a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a>
 
-**Inuyasha: Kagome no Sengoku Nikki** (Japanese: 犬夜叉 〜かごめの戦国日記〜) is a WonderSwan Color game. **Release:** Japan: 2 November 2001. It was developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`).
+**Inuyasha: Kagome no Sengoku Nikki** (Japanese: 犬夜叉 〜かごめの戦国日記〜) is a WonderSwan Color game. **Release:** Japan: 2 November 2001. It was developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`).
 
 **What's documented here:** screenshots and technical notes.
 
@@ -26,7 +26,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
@@ -46,7 +46,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 173 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 173 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0922` (changed, 1 byte), `0923` (changed, 1 byte), `0924` (held, 1 byte), `0925` (held, 1 byte), `0926` (held|changed, 1 byte), `0927` (held|changed, 1 byte), `10922` (changed, 1 byte), `10923` (changed, 1 byte), `10924` (held, 1 byte), `10925` (held, 1 byte), `10926` (held|changed, 1 byte), `10927` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2003 mapper; SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2003 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://gamefaqs.gamespot.com/games/company/7237-bandai) [3](https://vgmdb.net/org/2868?tab=products) [4](https://gdri.smspower.org/wiki/index.php?title=SIMS&).

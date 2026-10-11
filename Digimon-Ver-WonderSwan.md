@@ -4,9 +4,9 @@
 
 <a href="images/digimon-ver-wonderswan/title-menus/f001142.png"><img src="images/digimon-ver-wonderswan/title-menus/f001142.png" width="224" alt="Digimon Ver. WonderSwan screenshot"></a>
 
-**Digimon Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Hong Kong: release date unknown. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `5cc59ec1687fe83ec5fb048d3dfc37849747df34`).
+**Digimon Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Hong Kong: release date unknown. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `5cc59ec1687fe83ec5fb048d3dfc37849747df34`).
 
-**What's documented here:** debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** creature parameter editor that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `94ea6ffc`, SHA-256 `93fbc61d92336a6f276c918815b095696d4d16f18f92bc77483ec58eac54587e`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Debug menu
+### Creature parameter editor
 
-**Needs a patch:** [download s0exit-scene4.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-ver-wonderswan/s0exit-scene4.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download menu-wrap-scene4.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-ver-wonderswan/menu-wrap-scene4.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+18-field digimon record editor (cage, status, lifespan, training, hunger, sleep, battles, wins ...) with SET!! feedback.
+
+**How to get there** (with the patch applied):
+
+1. Open the network menu, on item 0 press X3/X4 to wrap to the hidden entry, A. Cursor X1/X3 +-1, Y1/Y3 +-9, A applies, START exits
+
+**What you should see:** 18-field digimon record editor (cage, status, lifespan, training, hunger, sleep, battles, wins ...) with SET!! feedback.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -32,7 +38,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Detailed save map:** [Digimon Ver. WonderSwan save map](Digimon-Ver-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-ver-wonderswan/digimon-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -44,6 +50,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 - If the main copy is damaged the game loads the backup copy instead; if both are damaged it starts a new game.
 - At the title screen there is also an option to erase the save data (it asks for confirmation first).
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each of the two save copies ends with a 2-byte check value: a table CRC over the length field, the 859 data bytes and the end mark (copy+1 through copy+0x35e, 862 bytes), starting from 0, which equals CRC-16/KERMIT with its two bytes swapped, stored high byte first (code d000:051e/054a; tables in ROM at file offsets 0x1d055e and 0x1d065e). The checker (d000:6cb4) returns 0 when it matches, 1/2/3 for a bad start mark, end mark or check value. On mismatch the loader (d000:6c45) tries the backup copy, and if both fail the game starts over instead of loading.
 
@@ -59,10 +66,10 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 442 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 442 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0b4c` (changed, 1 byte), `0b4d` (changed, 1 byte), `0b4e` (held, 1 byte), `0b4f` (held, 1 byte), `0b50` (held|changed, 1 byte), `0b51` (held|changed, 1 byte), `10b4c` (changed, 1 byte), `10b4d` (changed, 1 byte), `10b4e` (held, 1 byte), `10b4f` (held, 1 byte), `10b50` (held|changed, 1 byte), `10b51` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `5cc59ec1687fe83ec5fb048d3dfc37849747df34`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `5cc59ec1687fe83ec5fb048d3dfc37849747df34`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://wikimon.net/Digital_Monster_Ver._WonderSwan).
 
 <details><summary>Text found in the ROM (38 strings: staff credits 36, version 2)</summary>

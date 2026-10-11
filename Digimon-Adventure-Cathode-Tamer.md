@@ -4,9 +4,9 @@
 
 <a href="images/digimon-adventure-cathode-tamer/title-menus/f000544.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f000544.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a>
 
-**Digimon Adventure: Cathode Tamer** (Japanese: デジモンアドベンチャー カソードテイマー) is a WonderSwan game. **Release:** Japan: 20 January 2000. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0b54cc1d350ab92c42ce8214784389b994562bf6`).
+**Digimon Adventure: Cathode Tamer** (Japanese: デジモンアドベンチャー カソードテイマー) is a WonderSwan game. **Release:** Japan: 20 January 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0b54cc1d350ab92c42ce8214784389b994562bf6`).
 
-**What's documented here:** test mode that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** story event viewer that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `42ad238b`, SHA-256 `5df54297e55b140dbd3f613b6b00607c02c677b565309d90d78cff533278be64`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Test mode
+### Story event viewer
 
-**Needs a patch:** [download boot-scene15-browsemode.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-adventure-cathode-tamer/boot-scene15-browsemode.ips) (20 bytes) · Not reachable yet.
+**Needs a patch:** [download boot-scene15.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-adventure-cathode-tamer/boot-scene15.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Unused event test picker (scene 0x15) plays story events by ID.
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the event picker starts. X1/X3 browse event IDs, A plays the event, START returns to title
+
+**What you should see:** Unused event test picker (scene 0x15) plays story events by ID.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -32,7 +38,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Detailed save map:** [Digimon Adventure: Cathode Tamer save map](Digimon-Adventure-Cathode-Tamer-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-cathode-tamer/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-cathode-tamer/digimon-adventure-cathode-tamer.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -44,6 +50,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 - Continue puts you back on the map at the terminal where you saved.
 - はじめから (New Game) starts over with name entry.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each save copy is protected by CRC-16/KERMIT (reflected poly 0x1021, init 0), computed by d000:0580 over the length field, the 2847 data bytes and the end marker (copy bytes 1..0xB22) and stored low byte first right after the end marker. Loading (d000:5474) rejects a copy with a wrong start marker (code 1), wrong end marker (2) or CRC mismatch (3), and the loader (d000:5741) falls back from copy 0 to copy 1, then to no-save behavior (title hides Continue; boot starts a new game). The same CRC routine also checks link-cable packets (d000:5aee/5cda).
 
@@ -63,8 +70,8 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 539 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 539 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a42` (changed, 1 byte), `0a43` (changed, 1 byte), `0a44` (held, 1 byte), `0a45` (held, 1 byte), `0a46` (held|changed, 1 byte), `0a47` (held|changed, 1 byte), `10a42` (changed, 1 byte), `10a43` (changed, 1 byte), `10a44` (held, 1 byte), `10a45` (held, 1 byte), `10a46` (held|changed, 1 byte), `10a47` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `0b54cc1d350ab92c42ce8214784389b994562bf6`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `0b54cc1d350ab92c42ce8214784389b994562bf6`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

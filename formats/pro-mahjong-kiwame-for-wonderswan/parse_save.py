@@ -4,11 +4,14 @@
 """Parse Pro Mahjong Kiwame (WonderSwan) cartridge SRAM saves.
 
 Usage:
-  python3 parse_save.py <save file> [more files]   decode raw save image(s) to JSON
-  python3 parse_save.py --fix <in> <out>             rewrite checksum(s) of an edited image
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
 
-This game has no checksum: validity is the magic "KW" at offset 0, so --fix
-copies the image unchanged. Standard library only, Python 3.11+.
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -206,12 +209,16 @@ def parse(path):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        with open(argv[2], "rb") as f:
-            data = f.read()
-        with open(argv[3], "wb") as f:
-            f.write(data)
-        sys.stderr.write("note: this game has no checksum; copied unchanged\n")
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         sys.stderr.write(__doc__ + "\n")

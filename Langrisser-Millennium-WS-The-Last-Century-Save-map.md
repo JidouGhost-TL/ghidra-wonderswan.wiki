@@ -2,9 +2,9 @@
 
 Part of [Langrisser Millennium WS: The Last Century](Langrisser-Millennium-WS-The-Last-Century#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/langrisser-millennium-ws-the-last-century/langrisser-millennium-ws-the-last-century.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (33 fields, 15 confirmed)
@@ -49,14 +49,16 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (6)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x14000-14003 | 4 | sram_slot1_magic | code 4000:0095/0100; boot read trace pc 4000:010a | 4000:006f |
-| 0x14004-14cf5 | 3314 | sram_slot1_record | recomputed equal to 10000-10cf1 in every valid save | 4000:006f |
-| 0x14cf6-14cf7 | 2 | sram_slot1_sum | recomputed over 16 valid saves, all match | 4000:006f |
-| 0x14cf8-155ea | 1779 | sram_slot2 | code 4000:025b, e000:aeb6 | 4000:006f via e000:aeb6 |
-| 0x155eb-15add | 1779 | sram_slot3 | code 4000:026d, e000:aec0 | 4000:006f via e000:aeb6 |
-| 0x15ade-175bb | 6878 | sram_slots_mirror | code 4000:008c, 4000:00b4 | 4000:006f |
+| SRAM window 0x14000-14003 | 4 | sram_slot1_magic | code 4000:0095/0100; boot read trace pc 4000:010a | 4000:006f |
+| SRAM window 0x14004-14cf5 | 3314 | sram_slot1_record | recomputed equal to 10000-10cf1 in every valid save | 4000:006f |
+| SRAM window 0x14cf6-14cf7 | 2 | sram_slot1_sum | recomputed over 16 valid saves, all match | 4000:006f |
+| SRAM window 0x14cf8-155ea | 1779 | sram_slot2 | code 4000:025b, e000:aeb6 | 4000:006f via e000:aeb6 |
+| SRAM window 0x155eb-15add | 1779 | sram_slot3 | code 4000:026d, e000:aec0 | 4000:006f via e000:aeb6 |
+| SRAM window 0x15ade-175bb | 6878 | sram_slots_mirror | code 4000:008c, 4000:00b4 | 4000:006f |
 
 ## Game code that changes saved values (29)
 

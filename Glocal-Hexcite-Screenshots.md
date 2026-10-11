@@ -28,6 +28,6 @@ Part of [Glocal Hexcite](Glocal-Hexcite); all games: [Home](Home). Emulator scre
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/glocal-hexcite/debug/debug5m-soundtest-value.png"><img src="images/glocal-hexcite/debug/debug5m-soundtest-value.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/glocal-hexcite/debug/screen-98abd23706.png"><img src="images/glocal-hexcite/debug/screen-98abd23706.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

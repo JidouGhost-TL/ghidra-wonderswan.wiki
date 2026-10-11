@@ -4,7 +4,7 @@
 
 <a href="images/anchorz-field/title-menus/f000252.png"><img src="images/anchorz-field/title-menus/f000252.png" width="224" alt="Anchorz Field screenshot"></a>
 
-**Anchorz Field** (Japanese: アンカーズ・フィールド) is a WonderSwan game. **Release:** Japan: 24 June 1999. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `06447c248afce04c4f4a1c3b5f7a4ab6f383c94b`).
+**Anchorz Field** (Japanese: アンカーズ・フィールド) is a WonderSwan game. **Release:** Japan: 24 June 1999. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `06447c248afce04c4f4a1c3b5f7a4ab6f383c94b`).
 
 **What's documented here:** screenshots and technical notes.
 
@@ -26,8 +26,8 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 544 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 544 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0122` (previous frame, 2 bytes), `0124` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `06447c248afce04c4f4a1c3b5f7a4ab6f383c94b`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `06447c248afce04c4f4a1c3b5f7a4ab6f383c94b`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wonderswan/576633-anchorz-field/data).

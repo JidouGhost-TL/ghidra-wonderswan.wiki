@@ -4,8 +4,15 @@
 # from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode Meitantei Conan (WonderSwan) SRAM saves to JSON.
 
-Usage: python3 parse_save.py <save file> [more files] [--fix <in> <out>]
-No checksum exists; --fix just copies (validity = magic + profile marker).
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json, struct, sys
 
@@ -70,11 +77,17 @@ def parse(path):
     }
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        with open(argv[2], "rb") as f: buf = f.read()
-        with open(argv[3], "wb") as f: f.write(buf)  # no checksums to fix; copy through
-        print(json.dumps({"fixed": argv[3], "checksum_ok": True, "note": "no checksum in format"}))
-        return
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     files = [a for a in argv[1:] if not a.startswith("-")]
     if not files:
         sys.exit("usage: parse_save.py <save file> [more files] [--fix <in> <out>]")

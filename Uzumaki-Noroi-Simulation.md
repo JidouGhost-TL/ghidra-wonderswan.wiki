@@ -4,9 +4,9 @@
 
 <a href="images/uzumaki-noroi-simulation/title-menus/f000810.png"><img src="images/uzumaki-noroi-simulation/title-menus/f000810.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a>
 
-**Uzumaki: Noroi Simulation** (Japanese: うずまき 〜呪いシミュレーション〜) is a WonderSwan game. **Release:** Japan: 4 March 2000. It was developed and published by Omega Micott. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`).
+**Uzumaki: Noroi Simulation** (Japanese: うずまき 〜呪いシミュレーション〜) is a WonderSwan game. **Release:** Japan: 4 March 2000. It was developed and published by Omega Micott. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`).
 
-**What's documented here:** save memory error screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** save memory error screen, EEPROM read-error screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,7 +18,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `ca3f0b00`, SHA-256 `cb726ea64e6d189835af81aab5339a8713cf749adc4cee119d6680975de5c316` (some patches list a different ROM; see each one). Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `ca3f0b00`, SHA-256 `cb726ea64e6d189835af81aab5339a8713cf749adc4cee119d6680975de5c316` (some patches list a different ROM; see each one). Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
 <table>
 <tr><td><a href="#save-memory-error-screen"><img src="images/uzumaki-noroi-simulation/debug/eeprom-init-error-f100.png" width="224" alt="Save memory error screen"><br><sub>Save memory error screen</sub></a></td></tr>
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Save memory error screen
 
-**Needs a patch:** [download r1-eeprom-init-error.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uzumaki-noroi-simulation/r1-eeprom-init-error.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download eeprom-init-error.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uzumaki-noroi-simulation/eeprom-init-error.ips) (14 bytes) · Tested in Mesen 2.
 
 An English error screen, "EEPROM Init Error. Press Button to Continue.", shown at power-on when the console's save memory cannot be read. On a working console it never appears; the patch forces the error so the screen can be seen.
 
@@ -42,18 +42,31 @@ An English error screen, "EEPROM Init Error. Press Button to Continue.", shown a
 <tr><td valign="top"><a href="images/uzumaki-noroi-simulation/debug/eeprom-init-error-f100.png"><img src="images/uzumaki-noroi-simulation/debug/eeprom-init-error-f100.png" width="224" alt="EEPROM Init Error. Press Button to Continue."></a><br><sub>EEPROM Init Error. Press Button to Continue.</sub></td><td valign="top"><a href="images/uzumaki-noroi-simulation/opening/f000170.png"><img src="images/uzumaki-noroi-simulation/opening/f000170.png" width="224" alt="After A on the error screen the game carries on: the Omega Micott logo, then the title"></a><br><sub>After A on the error screen the game carries on: the Omega Micott logo, then the title</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### EEPROM read-error screen
 
-Found in the game code, but not reachable in the game and without a patch:
+**Needs a patch:** [download eeprom-read-error.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uzumaki-noroi-simulation/eeprom-read-error.ips) (15 bytes), for the ROM with CRC32 `CA3F0B00` · Tested in Mesen 2.
 
-- **Save memory read error message**: An "EEPROM Read Error" message the game prints if reading the save memory fails. Found in the code; we could not trigger it in the emulator: saves filled with garbage are quietly reformatted instead, and the message appears only if the game itself passes the save routines an invalid chip type or address. (found in the code; we could not trigger it in the emulator)
-- **Save memory write error message**: An "EEPROM Write Error" message the game prints if writing to the save memory fails. Found in the code; we could not trigger it in the emulator: saves filled with garbage are quietly reformatted instead, and the message appears only if the game itself passes the save routines an invalid chip type or address. (found in the code; we could not trigger it in the emulator)
+The patch forces the original EEPROM read-error message to appear briefly at power-on. It does not simulate a failing physical EEPROM chip.
+
+**How to get there** (with the patch applied):
+
+1. Switch on the patched game and watch the first few frames; the message is brief
+
+**What you should see:** The patch forces the original EEPROM read-error message to appear briefly at power-on. It does not simulate a failing physical EEPROM chip.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Save memory write error message**: An "EEPROM Write Error" message the game prints if writing to the save memory fails. Found in the code; we could not trigger it in the emulator: saves filled with garbage are quietly reformatted instead, and the message appears only if the game itself passes the save routines an invalid chip type or address. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Uzumaki: Noroi Simulation save map](Uzumaki-Noroi-Simulation-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uzumaki-noroi-simulation/uzumaki-noroi-simulation.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -64,15 +77,16 @@ Found in the game code, but not reachable in the game and without a patch:
 - To load, choose Continue on the title screen and pick a slot. Continue only appears once a valid save exists.
 - The snail-raising mode keeps its own separate record, saved when you leave that mode.
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x4-0x31 (46 bytes) <-> RAM 0x0000
-- cartridge EEPROM 0x200-0x2d9 (218 bytes) <-> RAM 0x0000
-- cartridge EEPROM 0x400-0x4d9 (218 bytes) <-> RAM 0x0000
-- cartridge EEPROM 0x600-0x6d9 (218 bytes) <-> RAM 0x0000
+- cartridge EEPROM 0x4-0x31 (46 bytes) <-> RAM 0x4b1
+- cartridge EEPROM 0x200-0x2d9 (218 bytes) <-> RAM 0x4e1
+- cartridge EEPROM 0x400-0x4d9 (218 bytes) <-> RAM 0x4e1
+- cartridge EEPROM 0x600-0x6d9 (218 bytes) <-> RAM 0x4e1
 
-**Checksum:** Each story slot stores a 16-bit sum (mod 0x10000) of all 109 little-endian words of the slot with the checksum word itself treated as zero; the sum lives at slot offset +02 and a slot whose sum mismatches is treated as empty. The saver (4000:bc5b) stamps "UZ" at RAM 04e1, zeroes 04e3, sums words 04e1-05ba and stores the result at 04e3 before writing words to EEPROM address (slot+1)*0x100; the checker (4000:bce3) requires the "UZ" mark and equality of mark + words 2..108 against word 1, returning the scenario byte or 0xFFFF. The snail record uses the same sum over 23 words at 0004-0031, stored at +02 (saver 4000:bd3f, checker 4000:bdbd returning 1/0).
+**Checksum:** Each story slot stores a 16-bit sum (mod 0x10000) of all 109 little-endian words of the slot with the checksum word itself treated as zero; the sum lives at slot offset +02 and a slot whose sum mismatches is treated as empty. The saver (4000:bc5b) stamps "UZ" at RAM 04e1, zeroes 04e3, sums words 04e1-05ba and stores the result at 04e3 before writing words to EEPROM word address (slot+1)*0x100, corresponding to byte offset (slot+1)*0x200; the checker (4000:bce3) requires the "UZ" mark and equality of mark + words 2..108 against word 1, returning the scenario byte or 0xFFFF. The snail record uses the same sum over 23 words at 0004-0031, stored at +02 (saver 4000:bd3f, checker 4000:bdbd returning 1/0).
 
 **What the save holds:** 37 fields are mapped, including format mark, snail-raising record: mark, save slot n (n=1  3), slot mark, slot checksum, scenario, current location, lives, item table at scenario start, script base, not used.
 
@@ -84,7 +98,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -109,9 +123,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 380 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 380 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `040c` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (4 strings: copyright notices 1, debug messages 3)</summary>

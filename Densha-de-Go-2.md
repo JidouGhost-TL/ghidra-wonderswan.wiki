@@ -4,9 +4,9 @@
 
 <a href="images/densha-de-go-2/title-menus/f000462.png"><img src="images/densha-de-go-2/title-menus/f000462.png" width="224" alt="Densha de Go! 2 screenshot"></a>
 
-**Densha de Go! 2** (Japanese: 電車でGO!2) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed by Taito and published by Cyber Front. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`).
+**Densha de Go! 2** (Japanese: 電車でGO!2) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed by Taito and published by Cyber Front. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`).
 
-**What's documented here:** sound test, cheat code that you can open with a patch from this page; cheat code that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** hidden sound test, hidden bonus game that you can open with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,31 +18,41 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `af9d8f42`, SHA-256 `3ec68e02fa964383d6a0792aca7e53ab005e17a768a8546eb6dc5ed482db7c29`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `af9d8f42`, SHA-256 `3ec68e02fa964383d6a0792aca7e53ab005e17a768a8546eb6dc5ed482db7c29`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Sound test
+### Hidden sound test
 
-**Needs a patch:** [download seq7-sound-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/seq7-sound-test.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download seq7-sound-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/seq7-sound-test.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Hidden boxed track selector (sound test).
 
-**How to leave:** not recorded; switching the console off always works.
+**How to get there** (with the patch applied):
 
-### Cheat code
+1. Open OPTION and press Y1,Y2,Y3,Y4,Y1,Y2,Y3,Y4. X1/X3 track, A play, B stop, START exits
 
-**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
-
-**How to get there:** route not recorded yet.
+**What you should see:** Hidden boxed track selector (sound test).
 
 **How to leave:** not recorded; switching the console off always works.
 
-### Cheat code (2)
+### Hidden bonus game
 
-**Needs a patch:** [download orphan-checker-revive.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/orphan-checker-revive.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download orphan-checker-revive.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/orphan-checker-revive.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Revives an orphaned OPTION cheat: BONUS GAME ready screen with 15-second countdown.
+
+**How to get there** (with the patch applied):
+
+1. Open OPTION and press Y4 eight times; the bonus game starts
+
+**What you should see:** Revives an orphaned OPTION cheat: BONUS GAME ready screen with 15-second countdown.
 
 **How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Cheat code** (not reachable yet; lead only)
 
 ## Controls
 
@@ -52,7 +62,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Our emulator stopped early; results after that point are not available. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -73,7 +83,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 291 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 291 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `013d` (held, 2 bytes), `013f` (just pressed, 2 bytes), `0141` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele).

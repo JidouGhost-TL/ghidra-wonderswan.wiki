@@ -36,6 +36,6 @@ Part of [Final Fantasy](Final-Fantasy); all games: [Home](Home). Emulator screen
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/final-fantasy/debug/debug5m-T5a-fae-yes-snap300.png"><img src="images/final-fantasy/debug/debug5m-T5a-fae-yes-snap300.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/final-fantasy/debug/screen-79e3680cbd.png"><img src="images/final-fantasy/debug/screen-79e3680cbd.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

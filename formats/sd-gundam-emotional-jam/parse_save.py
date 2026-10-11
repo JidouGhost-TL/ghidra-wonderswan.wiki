@@ -3,14 +3,15 @@
 # Save format of SD Gundam - Emotional Jam, WonderSwan, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode SD Gundam - Emotional Jam WonderSwan cart-SRAM saves.
 
+Standard library only, Python 3.11+.
+
 Usage:
   python3 parse_save.py <save file> [more files]
   python3 parse_save.py --fix <in> <out>
 
-Input is a raw 32768-byte cart SRAM image (.sram). A 128-byte internal-EEPROM
-image (.ieep) is also accepted and reported as unused. Output is pretty JSON.
---fix copies <in> to <out> (this game uses no checksums, so there is nothing
-to repair; the copy is verified field by field instead).
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
 
 Standard library only, Python 3.11+.
 """
@@ -191,17 +192,16 @@ def parse_file(path: str) -> dict:
 
 
 def main(argv: list) -> int:
-    if len(argv) >= 4 and argv[1] == "--fix":
-        src, dst = argv[2], argv[3]
-        with open(src, "rb") as f:
-            d = f.read()
-        if len(d) != SRAM_SIZE:
-            raise SystemExit(f"{src}: unsupported size {len(d)}")
-        parse_sram(d)  # validates structure
-        with open(dst, "wb") as f:
-            f.write(d)
-        print(f"{src} -> {dst}: no checksums in this format; "
-              f"verified structure, copied unchanged.")
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         raise SystemExit(__doc__.strip().splitlines()[0] +

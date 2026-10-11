@@ -2,9 +2,9 @@
 
 Part of [SD Gundam: Emotional Jam](SD-Gundam-Emotional-Jam#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-emotional-jam/sd-gundam-emotional-jam.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (51 fields, 19 confirmed)
@@ -67,23 +67,25 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (15)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x15e60 | 0xa | sram_resume_magic | code e000:cb8d; boot-time reads e000:cb02 | e000:cb17 |
-| 0x15e70 | 2 | sram_resume_state | code e000:cb25/e000:cbb9 | e000:cb17 |
-| 0x15e80 | 0x2e | sram_campaign_vars | code e000:cb2b/e000:cbc2 | e000:cb17 |
-| 0x15f00 | 0x7e | sram_table700 | code e000:cb3e | e000:cb17 |
-| 0x16000 | 0x200 | sram_screen_objects | code e000:cb51 | e000:cb17 |
-| 0x16184 | 0x70 | sram_income_structs | code f000:75f9 format; e000:cb51 bound | e000:cb17 |
-| 0x16200 | 0x1000 | sram_battle_copy | code e000:cb65; equality in settled saves | e000:cb17 |
-| 0x17200 | 0x900 | sram_battle_copy2 | code e000:cb78; diff empty vs filled | e000:cb17 |
-| 0x17bff | 1 | sram_best_scenario | code e000:ca68; 4000:c1f1 read | e000:ca68 |
-| 0x17c00 | 0x100 | sram_campaign_table | code e000:ca68/e000:cabf (both ES=SRAM) | e000:ca68 |
-| 0x17d00 | 1 | sram_load_scenario | code e000:ca68, f000:4a86 | e000:ca68 |
-| 0x17d01 | 0xb4 | sram_campaign_words | code e000:caa4 (ES=SRAM) | e000:caa4 |
-| 0x17db5 | 3 | sram_unlock_flags | code e000:c990, f000:2ffb from 4000:caa0 | e000:c960 |
-| 0x17db8 | 0x1c8 | sram_entry_records | code e000:c9c9/e000:c99b (source SRAM 0405) | e000:c9c9,e000:c99b |
-| 0x17fec | 0x14 | sram_format_signature | code e000:c920/e000:c960; only pre-format image lacks it | e000:c960 |
+| SRAM window 0x15e60 | 0xa | sram_resume_magic | code e000:cb8d; boot-time reads e000:cb02 | e000:cb17 |
+| SRAM window 0x15e70 | 2 | sram_resume_state | code e000:cb25/e000:cbb9 | e000:cb17 |
+| SRAM window 0x15e80 | 0x2e | sram_campaign_vars | code e000:cb2b/e000:cbc2 | e000:cb17 |
+| SRAM window 0x15f00 | 0x7e | sram_table700 | code e000:cb3e | e000:cb17 |
+| SRAM window 0x16000 | 0x200 | sram_screen_objects | code e000:cb51 | e000:cb17 |
+| SRAM window 0x16184 | 0x70 | sram_income_structs | code f000:75f9 format; e000:cb51 bound | e000:cb17 |
+| SRAM window 0x16200 | 0x1000 | sram_battle_copy | code e000:cb65; equality in settled saves | e000:cb17 |
+| SRAM window 0x17200 | 0x900 | sram_battle_copy2 | code e000:cb78; diff empty vs filled | e000:cb17 |
+| SRAM window 0x17bff | 1 | sram_best_scenario | code e000:ca68; 4000:c1f1 read | e000:ca68 |
+| SRAM window 0x17c00 | 0x100 | sram_campaign_table | code e000:ca68/e000:cabf (both ES=SRAM) | e000:ca68 |
+| SRAM window 0x17d00 | 1 | sram_load_scenario | code e000:ca68, f000:4a86 | e000:ca68 |
+| SRAM window 0x17d01 | 0xb4 | sram_campaign_words | code e000:caa4 (ES=SRAM) | e000:caa4 |
+| SRAM window 0x17db5 | 3 | sram_unlock_flags | code e000:c990, f000:2ffb from 4000:caa0 | e000:c960 |
+| SRAM window 0x17db8 | 0x1c8 | sram_entry_records | code e000:c9c9/e000:c99b (source SRAM 0405) | e000:c9c9,e000:c99b |
+| SRAM window 0x17fec | 0x14 | sram_format_signature | code e000:c920/e000:c960; only pre-format image lacks it | e000:c960 |
 
 ## Game code that changes saved values (30)
 

@@ -4,9 +4,9 @@
 
 <a href="images/wild-card/title-menus/f000720.png"><img src="images/wild-card/title-menus/f000720.png" width="224" alt="Wild Card screenshot"></a>
 
-**Wild Card** (Japanese: ワイルドカード) is a WonderSwan Color game. **Release:** Japan: 29 March 2001. It was probably developed by Square and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ea878a485a20abd5251065fd66e82d9d8b8a669d`).
+**Wild Card** (Japanese: ワイルドカード) is a WonderSwan Color game. **Release:** Japan: 29 March 2001. It was probably developed by Square and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ea878a485a20abd5251065fd66e82d9d8b8a669d`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** developer select menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,17 +18,34 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `d9401f0a`, SHA-256 `a1e11189ae0c15494379ae1611b285997d302a451f3233270c4ce9d8ad126c11`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-- **Debug menu** (left in the code; no way in without a patch)
-- **Test mode** (left in the code; no way in without a patch)
-- **Status display** (left in the code; no way in without a patch)
+### Developer select menu
+
+**Needs a patch:** [download debug-flag.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wild-card/debug-flag.ips) (14 bytes) · Tested in Mesen 2.
+
+SELECT MENU with build date 00/12/19 16:20:06 (card viewer, event test, event game, mono display check); LAST CODE readout.
+
+**How to get there** (with the patch applied):
+
+1. Switch on; SELECT MENU appears. X1/X3 cursor, A selects; hold START and tap Y1 to toggle LAST CODE
+
+**What you should see:** SELECT MENU with build date 00/12/19 16:20:06 (card viewer, event test, event game, mono display check); LAST CODE readout.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Test mode** (not reachable yet; lead only)
+- **Status display** (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Wild Card save map](Wild-Card-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wild-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wild-card/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wild-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wild-card/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wild-card/wild-card.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -40,13 +57,14 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To go back to a suspended game: at the title choose Continue (it appears only while a snapshot exists). Loading it consumes the snapshot: it is gone if you leave to the title again without suspending.
 - The Album on the title screen keeps what you have seen across all files.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x2a60-0x2c5f (512 bytes) <-> RAM 0x0600
-- SRAM 0x2c60-0x2c73 (20 bytes) <-> RAM 0x0980
-- SRAM 0x2c74-0x2d73 (256 bytes) <-> RAM 0x0800
-- SRAM 0x2d74-0x2df3 (128 bytes) <-> RAM 0x0a00
+- SRAM 0x2a60-0x2c5f (512 bytes) <-> RAM 0x600
+- SRAM 0x2c60-0x2c73 (20 bytes) <-> RAM 0x980
+- SRAM 0x2c74-0x2d73 (256 bytes) <-> RAM 0x800
+- SRAM 0x2d74-0x2df3 (128 bytes) <-> RAM 0xa00
 - SRAM 0x2df4-0x31f3 (1,024 bytes) <-> RAM 0xc000
 - SRAM 0x31f4-0x32f3 (256 bytes) <-> RAM 0xc400
 - SRAM 0x32f4-0x33f3 (256 bytes) <-> RAM 0xc500
@@ -60,7 +78,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x4508-0x7907 (13,312 bytes) <-> RAM 0x4600
 - SRAM 0x7908-0x7d07 (1,024 bytes) <-> RAM 0xea00
 - SRAM 0x7d08-0x7f07 (512 bytes) <-> RAM 0xfc00
-- SRAM 0x20-0x21 (2 bytes) <-> RAM 0x06de
+- SRAM 0x20-0x21 (2 bytes) <-> RAM 0x6de
 
 **Checksum:** Each game file and the suspend snapshot end with the text CS and a 48-bit checksum - the sum of every 16-bit little-endian word in the block (tag included), stored as three words (low, carry, carry-of-carry) - covering file offsets 0x000-0xDEF and stored at file offset 0xDF8 for files (code f000:0911 writes it, f000:095a checks it), or covering 0x2A50-0x7F3F and stored at 0x7F48 for the suspend snapshot (f000:0a37 / f000:0af5). A slot loads only if its tag reads THISAREAISUSED!! and the checksum matches (tag compare f000:0e58); otherwise the title offers no Load/Continue for it, and the header and shared album have no checksum. Verified by recomputing it over real saves made by playing.
 
@@ -68,13 +86,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
 
@@ -86,9 +104,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 301 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 301 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0620` (held, 2 bytes), `0622` (held, 1 byte), `0623` (held, 1 byte), `0624` (previous frame, 2 bytes), `0626` (just pressed, 2 bytes), `0628` (just pressed, 2 bytes), `07d8` (held, 1 byte), `07d9` (held, 1 byte), `07da` (held, 1 byte), `07db` (held, 1 byte), `07dc` (held, 1 byte), `07dd` (held, 1 byte), `07de` (held, 1 byte), `07df` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `ea878a485a20abd5251065fd66e82d9d8b8a669d`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `ea878a485a20abd5251065fd66e82d9d8b8a669d`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (1 strings: version 1)</summary>

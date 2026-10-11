@@ -2,9 +2,9 @@
 
 Part of [Kiss yori...: Seaside Serenade](Kiss-yori-Seaside-Serenade#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kiss-yori-seaside-serenade/kiss-yori-seaside-serenade.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (47 fields, 24 confirmed)
@@ -63,17 +63,19 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (9)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x11000-1100F | 16 | sram_signature | code f000:0466/f000:030B; boot reads f000:0480 | f000:0334 |
-| 0x11010-11011 | 2 | sram_used_bits | code; diff profile/AUTO/file1/file2/file3 saves | f000:0593,f000:05BF,f000:0698,f000:051E,f000:0549 |
-| 0x11012-1101B | 10 | sram_file_sums | code; recomputed on all 274 images | f000:066E |
-| 0x1101C | 1 | sram_profile_sum | code; recomputed on all 274 images | f000:06E0,f000:0551 |
-| 0x1101D | 1 | sram_shared_sum | code; recomputed on all 274 images | f000:0680,f000:06F2 |
-| 0x1101E-1101F | 2 | sram_last_file | code; file1/2/3 save diffs | f000:0587 |
-| 0x11020-11F1F | 3840 | sram_files | code f000:0571 | f000:05AB,f000:05CB-0646 |
-| 0x11F20-11F3F | 32 | sram_profile | code f000:0685,f000:030B | f000:06A4,f000:06AC |
-| 0x11F40-11F63 | 36 | sram_shared | code f000:05F8,f000:06AE | f000:0601-0614,f000:06B7-06CA |
+| SRAM window 0x11000-1100F | 16 | sram_signature | code f000:0466/f000:030B; boot reads f000:0480 | f000:0334 |
+| SRAM window 0x11010-11011 | 2 | sram_used_bits | code; diff profile/AUTO/file1/file2/file3 saves | f000:0593,f000:05BF,f000:0698,f000:051E,f000:0549 |
+| SRAM window 0x11012-1101B | 10 | sram_file_sums | code; recomputed on all 274 images | f000:066E |
+| SRAM window 0x1101C | 1 | sram_profile_sum | code; recomputed on all 274 images | f000:06E0,f000:0551 |
+| SRAM window 0x1101D | 1 | sram_shared_sum | code; recomputed on all 274 images | f000:0680,f000:06F2 |
+| SRAM window 0x1101E-1101F | 2 | sram_last_file | code; file1/2/3 save diffs | f000:0587 |
+| SRAM window 0x11020-11F1F | 3840 | sram_files | code f000:0571 | f000:05AB,f000:05CB-0646 |
+| SRAM window 0x11F20-11F3F | 32 | sram_profile | code f000:0685,f000:030B | f000:06A4,f000:06AC |
+| SRAM window 0x11F40-11F63 | 36 | sram_shared | code f000:05F8,f000:06AE | f000:0601-0614,f000:06B7-06CA |
 
 ## Game code that changes saved values (22)
 

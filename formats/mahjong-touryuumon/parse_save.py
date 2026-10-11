@@ -4,13 +4,19 @@
 # ghidra-wonderswan research wiki.
 """Decode a Mahjong Touryuumon cartridge SRAM image to JSON.
 
-Usage:
-  python3 parse_save.py <save.sram> [more files...]
-  python3 parse_save.py --fix <in.sram> <out.sram>   # no-op: format has no checksum
-
 The save lives at SRAM 0x7E00-0x7FFD (see save.h). Validity = magic "MS".
 There is no checksum, so checksum_ok is always true.
 Stdlib only, Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -112,12 +118,16 @@ def parse_image(data, source="<input>"):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        src = parse_image(open(argv[1 + 1], "rb").read(), argv[2])
-        open(argv[3], "wb").write(open(argv[2], "rb").read())
-        print(json.dumps({"wrote": argv[3], "valid": src["valid"],
-                          "note": "no checksum in this format; copied unchanged"},
-                         indent=2))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         sys.stderr.write(__doc__ + "\n")

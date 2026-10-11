@@ -4,7 +4,7 @@
 
 <a href="images/digimon-adventure-02-d1-tamers/title-menus/f001174.png"><img src="images/digimon-adventure-02-d1-tamers/title-menus/f001174.png" width="224" alt="Digimon Adventure 02: D1 Tamers screenshot"></a>
 
-**Digimon Adventure 02: D1 Tamers** (Japanese: デジモンアドベンチャー02 ディーワンテイマーズ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`).
+**Digimon Adventure 02: D1 Tamers** (Japanese: デジモンアドベンチャー02 ディーワンテイマーズ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Digimon Adventure 02: D1 Tamers save map](Digimon-Adventure-02-D1-Tamers-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-adventure-02-d1-tamers/digimon-adventure-02-d1-tamers.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,10 +31,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - There is one save; it is stored twice on the cartridge battery memory so one damaged copy can be repaired.
 - To load: on the title screen press START, pick つづきから and press A; you return to where you saved.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x6000-0x6908 (2,313 bytes) <-> RAM 0x12670
+- SRAM 0x6000-0x6908 (2,313 bytes) <-> SRAM window 0x12670
 
 **Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0, no final xor) computed over copy+0x001 through copy+0x906 (length, body and 03 end marker), stored little-endian at copy+0x907, via the table routine at a000:2169/2195 (tables at a000:21A9/22A9). Verified by recomputing it over real saves made by playing.
 
@@ -53,7 +54,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | rank battle upload: dm4rankbtl.cgi 143B party upload; 0xE24C4; ranking rules opaque | yes | only with a lot of work |
 | rank download: dm4rankdl.cgi 8B query; count + 208B table to 0x48B8; 0xE25F9 | yes | with moderate work |
 | signup: dm4signup.cgi 9B ID body; mints 8B login ID + flag; 0xE23C3 | yes | with moderate work |
-| wg session: wgb01 nph-gettime (origin-form, Host wgg01) via F stack; PPP aaa/aaa, dial #9602 | no | with moderate work |
+| wg session: wgb01 nph-gettime (origin-form, Host wgg01) via F stack; PPP aaa/aaa, dial #9602 | partly | with moderate work |
 
 ## Controls
 
@@ -63,7 +64,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
@@ -102,9 +103,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 246 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 246 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0972` (changed, 1 byte), `0973` (changed, 1 byte), `0974` (held, 1 byte), `0975` (held, 1 byte), `0976` (held|changed, 1 byte), `0977` (held|changed, 1 byte), `10972` (changed, 1 byte), `10973` (changed, 1 byte), `10974` (held, 1 byte), `10975` (held, 1 byte), `10976` (held|changed, 1 byte), `10977` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (7 strings: library 6, other 1)</summary>

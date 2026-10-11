@@ -4,7 +4,7 @@
 
 <a href="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png"><img src="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png" width="224" alt="Mikeneko Holmes: Ghost Panic screenshot"></a>
 
-**Mikeneko Holmes: Ghost Panic** (Japanese: 三毛猫ホームズ ゴーストパニック) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was probably developed by Koto Laboratory and published by Kobunsha. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`).
+**Mikeneko Holmes: Ghost Panic** (Japanese: 三毛猫ホームズ ゴーストパニック) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was probably developed by Koto Laboratory and published by Kobunsha. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`).
 
 **What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Developer debug menu
 
-**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mikeneko-holmes-ghost-panic/debug.ips) (51 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mikeneko-holmes-ghost-panic/debug.ips) (51 bytes) · Tested in Mesen 2.
 
 A hidden menu headed "DEBUG_MODE" with four rows: JUMP (start the game at a chosen story scene, picked by an area letter and a number), SOUND (pick a music track, shown as S011 and up), F L G (listed, but A does nothing on it) and EXIT. The menu code is complete in the game but nothing calls it; the patch adds the missing call during start-up. There are 13 areas: K, SA, E, A2X, SSA, A3Y, SB, B, B3X, A, D, D2Y and OP. The number is a three-digit scene and a two-digit variant; numbers that work include K 001 01, K 001 02, K 002 01, SA 002 01 and E 002 01. A number that does not exist in that area does nothing.
 
@@ -58,7 +58,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -79,9 +79,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 65 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 65 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0140` (held, 2 bytes), `0142` (previous frame, 2 bytes), `0144` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/580698-mikeneko-holmes-ghost-panic).
 
 <details><summary>Text found in the ROM (2 strings: debug messages 2)</summary>

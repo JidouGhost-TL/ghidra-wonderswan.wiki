@@ -2,46 +2,48 @@
 
 Part of [Fire Pro Wrestling for WonderSwan](Fire-Pro-Wrestling-for-WonderSwan#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 ## Saved fields (34)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10000-1000a | 11 | dyn_10000 | - | 2 |
-| 0x10102-1016b | 106 | dyn_10102 | - | 107 |
-| 0x10170-10172 | 3 | dyn_10170 | - | 3 |
-| 0x10178-1017b | 4 | dyn_10178 | - | 3 |
-| 0x10189-10198 | 16 | dyn_10189 | - | 2 |
-| 0x1019e-101a9 | 12 | dyn_1019e | - | 2 |
-| 0x101b3-101be | 12 | dyn_101b3 | - | 2 |
-| 0x10280-10335 | 182 | dyn_10280 | - | 182 |
-| 0x10416-1041b | 6 | dyn_10416 | - | 6 |
-| 0x10600-10616 | 23 | dyn_10600 | - | 6 |
-| 0x1062c-10642 | 23 | dyn_1062c | - | 6 |
-| 0x10658-1066e | 23 | dyn_10658 | - | 8 |
-| 0x10684-1069a | 23 | dyn_10684 | - | 6 |
-| 0x106b0-106c6 | 23 | dyn_106b0 | - | 7 |
-| 0x106dc-106f0 | 21 | dyn_106dc | - | 8 |
-| 0x13000-13003 | 4 | dyn_13000 | - | 4 |
-| 0x13106-1317f | 122 | dyn_13106 | - | 5 |
-| 0x13188-131a1 | 26 | dyn_13188 | - | 4 |
-| 0x131aa-131c3 | 26 | dyn_131aa | - | 4 |
-| 0x131cc-131df | 20 | dyn_131cc | - | 4 |
-| 0x131ee-13201 | 20 | dyn_131ee | - | 4 |
-| 0x13210-13223 | 20 | dyn_13210 | - | 4 |
-| 0x13232-13243 | 18 | dyn_13232 | - | 4 |
-| 0x13254-13265 | 18 | dyn_13254 | - | 4 |
-| 0x13276-13287 | 18 | dyn_13276 | - | 4 |
-| 0x13298-132af | 24 | dyn_13298 | - | 4 |
-| 0x132ba-132d1 | 24 | dyn_132ba | - | 4 |
-| 0x132dc-132f3 | 24 | dyn_132dc | - | 4 |
-| 0x132fe-132ff | 2 | dyn_132fe | - | 2 |
-| 0x1342b-1342c | 2 | dyn_1342b | - | 2 |
-| 0x1363b-1363c | 2 | dyn_1363b | - | 2 |
-| 0x1371a-13730 | 23 | dyn_1371a | - | 12 |
-| 0x13746-1375c | 23 | dyn_13746 | - | 13 |
-| 0x13e00-13e08 | 9 | dyn_13e00 | - | 2 |
+| SRAM window 0x10000-1000a | 11 | dyn_10000 | - | 2 |
+| SRAM window 0x10102-1016b | 106 | dyn_10102 | - | 107 |
+| SRAM window 0x10170-10172 | 3 | dyn_10170 | - | 3 |
+| SRAM window 0x10178-1017b | 4 | dyn_10178 | - | 3 |
+| SRAM window 0x10189-10198 | 16 | dyn_10189 | - | 2 |
+| SRAM window 0x1019e-101a9 | 12 | dyn_1019e | - | 2 |
+| SRAM window 0x101b3-101be | 12 | dyn_101b3 | - | 2 |
+| SRAM window 0x10280-10335 | 182 | dyn_10280 | - | 182 |
+| SRAM window 0x10416-1041b | 6 | dyn_10416 | - | 6 |
+| SRAM window 0x10600-10616 | 23 | dyn_10600 | - | 6 |
+| SRAM window 0x1062c-10642 | 23 | dyn_1062c | - | 6 |
+| SRAM window 0x10658-1066e | 23 | dyn_10658 | - | 8 |
+| SRAM window 0x10684-1069a | 23 | dyn_10684 | - | 6 |
+| SRAM window 0x106b0-106c6 | 23 | dyn_106b0 | - | 7 |
+| SRAM window 0x106dc-106f0 | 21 | dyn_106dc | - | 8 |
+| SRAM window 0x13000-13003 | 4 | dyn_13000 | - | 4 |
+| SRAM window 0x13106-1317f | 122 | dyn_13106 | - | 5 |
+| SRAM window 0x13188-131a1 | 26 | dyn_13188 | - | 4 |
+| SRAM window 0x131aa-131c3 | 26 | dyn_131aa | - | 4 |
+| SRAM window 0x131cc-131df | 20 | dyn_131cc | - | 4 |
+| SRAM window 0x131ee-13201 | 20 | dyn_131ee | - | 4 |
+| SRAM window 0x13210-13223 | 20 | dyn_13210 | - | 4 |
+| SRAM window 0x13232-13243 | 18 | dyn_13232 | - | 4 |
+| SRAM window 0x13254-13265 | 18 | dyn_13254 | - | 4 |
+| SRAM window 0x13276-13287 | 18 | dyn_13276 | - | 4 |
+| SRAM window 0x13298-132af | 24 | dyn_13298 | - | 4 |
+| SRAM window 0x132ba-132d1 | 24 | dyn_132ba | - | 4 |
+| SRAM window 0x132dc-132f3 | 24 | dyn_132dc | - | 4 |
+| SRAM window 0x132fe-132ff | 2 | dyn_132fe | - | 2 |
+| SRAM window 0x1342b-1342c | 2 | dyn_1342b | - | 2 |
+| SRAM window 0x1363b-1363c | 2 | dyn_1363b | - | 2 |
+| SRAM window 0x1371a-13730 | 23 | dyn_1371a | - | 12 |
+| SRAM window 0x13746-1375c | 23 | dyn_13746 | - | 13 |
+| SRAM window 0x13e00-13e08 | 9 | dyn_13e00 | - | 2 |
 
 ## Game code that changes saved values (94)
 

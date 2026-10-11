@@ -4,7 +4,7 @@
 
 <a href="images/wonder-classic/title-menus/f000806.png"><img src="images/wonder-classic/title-menus/f000806.png" width="144" alt="Wonder Classic screenshot"></a>
 
-**Wonder Classic** (Japanese: ナムコワンダークラシック) is a WonderSwan Color game. **Release:** Japan: 18 January 2001. It was developed by Yoshidayama Workshop and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`).
+**Wonder Classic** (Japanese: ナムコワンダークラシック) is a WonderSwan Color game. **Release:** Japan: 18 January 2001. It was developed by Yoshidayama Workshop and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`).
 
 **What's documented here:** developer debug menu, debug game settings, colour / black-and-white switch, save data reset that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug menu
 
-**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 A "DEBUG_MENU" screen (version "VER 10_01") left in the golf game with the settings RAND, COLOR (or MONO), SRAM_INIT, CHARA, COURSE, NEO, CLUB, BALL, GLOBE and SHOES. It sets starting values for the game and then goes on to the title screen.
 
@@ -47,7 +47,7 @@ A "DEBUG_MENU" screen (version "VER 10_01") left in the golf game with the setti
 
 ### Debug game settings
 
-**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The number settings on the debug menu. RAND, CHARA and COURSE were changed and seen to change on screen; CHARA sets how many golfers are enabled (not which golfer you play). What NEO, CLUB, BALL, GLOBE and SHOES (equipment) and the other values do in play has not been checked.
 
@@ -70,7 +70,7 @@ The number settings on the debug menu. RAND, CHARA and COURSE were changed and s
 
 ### Colour / black-and-white switch
 
-**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The COLOR line of the debug menu switches the game between colour and black-and-white display (COLOR or MONO). Accepting with MONO set makes the game continue in black and white.
 
@@ -91,7 +91,7 @@ The COLOR line of the debug menu switches the game between colour and black-and-
 
 ### Save data reset
 
-**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The SRAM_INIT line of the debug menu runs the game's own save-data setup, putting the saved data back to its starting state (it rebuilds the save rather than blanking it). Debug values changed before it, such as CHARA, go back to their defaults.
 
@@ -118,17 +118,17 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | charge session: Billable multi-step gettime/srvcinfo/session/kakin with server sid/aid tokens. | yes | only with a lot of work |
 | ranking content: nclassic fetch incl. port 10000; paths appended at runtime; SRAM staged. | yes | only with a lot of work |
-| wg session: wgb01 host + path in ROM (F-candidate build) | no | with moderate work |
+| wg session: wgb01 host + path in ROM (F-candidate build) | partly | with moderate work |
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: sound data (a set of twelve built-in instrument waveforms).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 88 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`.
+- **Code analysis:** work in progress; 88 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://Www.giantbomb.com/wonder-classic/3030-6512/news/) [4](https://gamefaqs.gamespot.com/wsc/579973-wonder-classic) [5](https://www.gamesdatabase.org/game/bandai-wonderswan-color/wonder-classic).
 
 <details><summary>Text found in the ROM (8 strings: debug messages 1, library 6, other 1)</summary>

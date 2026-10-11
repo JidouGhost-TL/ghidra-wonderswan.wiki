@@ -4,7 +4,7 @@
 
 <a href="images/flash-koibito-kun/title-menus/f000818.png"><img src="images/flash-koibito-kun/title-menus/f000818.png" width="224" alt="Flash Koibito-kun screenshot"></a>
 
-**Flash Koibito-kun** (Japanese: FLASH 恋人クン) is a WonderSwan Color game. **Release:** Japan: 28 December 2000. It was developed by Koto Laboratory and published by Kobunsha. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`).
+**Flash Koibito-kun** (Japanese: FLASH 恋人クン) is a WonderSwan Color game. **Release:** Japan: 28 December 2000. It was developed by Koto Laboratory and published by Kobunsha. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Flash Koibito-kun save map](Flash-Koibito-kun-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/flash-koibito-kun/flash-koibito-kun.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,10 +32,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To continue, turn the game on: with a save it opens the DATA screen for your last hero instead of the opening story.
 - Leaving the title screen idle plays an attract demo (the game remembers which demo is next).
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0x1f (32 bytes) <-> RAM 0x0ad
+- cartridge EEPROM 0x0-0x1f (32 bytes) <-> RAM 0xad
 
 **Checksum:** The bytes at 0x0200 hold a 16-bit checksum: the sum (mod 0x10000) of the 256 little-endian words at 0x0000-0x01FF, kept correct after every write (delta-adjusted at 4000:cc65, or fully recomputed at 4000:ccbf). At power-on the game recomputes it (4000:cceb) and silently erases the whole game area (4000:ca1e) if it does not match.
 
@@ -49,7 +50,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: sound data (a set of twelve built-in instrument waveforms).
@@ -69,9 +70,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 143 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 143 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `011a` (held, 2 bytes), `011c` (just pressed, 2 bytes), `011e` (previous frame, 2 bytes), `0120` (held, 2 bytes), `01e1` (held, 1 byte), `01e2` (held, 1 byte), `01e3` (just pressed, 1 byte), `01e4` (just pressed, 1 byte), `01e5` (previous frame, 1 byte), `01e6` (previous frame, 1 byte), `0234` (just pressed, 1 byte), `0235` (just pressed, 1 byte), `02d2` (held, 2 bytes), `02d4` (just pressed, 2 bytes); bit values (hex): 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wsc/580422-flash-koibito-kun/data).
 
 <details><summary>Text found in the ROM (11 strings: copyright notices 1, staff credits 10)</summary>

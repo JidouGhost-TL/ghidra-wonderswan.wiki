@@ -6,14 +6,14 @@ Part of [X: Card of Fate](X-Card-of-Fate#passwords-and-codes); all games: [Home]
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 000 | `コンフ゜ティーク` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-000-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-000-typed.png" width="224" alt="result"></a> |
-| 001 | `アスカ` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-001-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-001-typed.png" width="224" alt="result"></a> |
-| 002 | `ASUKA` | Accepted: gives the same card as アスカ (#001); if you already have it, nothing new is added. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-002-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-002-typed.png" width="224" alt="result"></a> |
+| 000 | `コンフ゜ティーク` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-000-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-000-typed.png" width="224" alt="result"></a> |
+| 001 | `アスカ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-001-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-001-typed.png" width="224" alt="result"></a> |
+| 002 | `ASUKA` | Accepted: gives the same card as アスカ (#001); if you already have it, nothing new is added. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-002-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-002-typed.png" width="224" alt="result"></a> |
 | 003 | `センタクシャ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 004 | `イシヲツク゛モノ` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-004-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-004-typed.png" width="224" alt="result"></a> |
+| 004 | `イシヲツク゛モノ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-004-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-004-typed.png" width="224" alt="result"></a> |
 | 005 | `スヘ゛テヲマモリタイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 006 | `カセ゛ヲツムク゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 007 | `シュハトモニアリ` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted |  |
+| 007 | `シュハトモニアリ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
 | 008 | `オンナノタメニシス` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 009 | `カクサレシミコ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 010 | `ノコサレタモノ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
@@ -23,15 +23,15 @@ Part of [X: Card of Fate](X-Card-of-Fate#passwords-and-codes); all games: [Home]
 | 014 | `ユメヲツムク゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 015 | `ニュートラル` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 016 | `サクラマウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 017 | `ニュータイフ゜` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted |  |
-| 018 | `NEWTYPE` | Accepted: gives the same card as ニュータイフ゜ (#017); if you already have it, nothing new is added. | Tested: typed in an emulator and accepted |  |
+| 017 | `ニュータイフ゜` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
+| 018 | `NEWTYPE` | Accepted: gives the same card as ニュータイフ゜ (#017); if you already have it, nothing new is added. | Tested: typed in Mesen 2 and accepted |  |
 | 019 | `ネカ゛イハウケツカ゛レル` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 020 | `ミライハヒトツシ゛ャナイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 021 | `ウンメイノセンタク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 022 | `コ゛シンタイ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 023 | `ケ゛ホウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 024 | `ネーチャンニキメタ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 025 | `アNN` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted |  |
+| 025 | `アNN` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
 | 026 | `シンケンヲマモレ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 027 | `アラタナミライヘ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 028 | `キコイヌ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
@@ -69,7 +69,7 @@ Part of [X: Card of Fate](X-Card-of-Fate#passwords-and-codes); all games: [Home]
 | 060 | `クルハ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 061 | `ヒ゛ルテ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 062 | `ミトハー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 063 | `WOF` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted |  |
+| 063 | `WOF` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted |  |
 | 064 | `ルーフ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 065 | `ク゛ンキ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 066 | `ンーイク` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
@@ -141,7 +141,7 @@ Part of [X: Card of Fate](X-Card-of-Fate#passwords-and-codes); all games: [Home]
 | 132 | `セキフ゛ン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 133 | `ロクフ゛` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 134 | `フ゛ルケー` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 135 | `666` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-135-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-135-typed.png" width="224" alt="result"></a> |
+| 135 | `666` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-135-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-135-typed.png" width="224" alt="result"></a> |
 | 136 | `ウルス` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 137 | `ハッキン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 138 | `ソクサン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
@@ -246,7 +246,7 @@ Part of [X: Card of Fate](X-Card-of-Fate#passwords-and-codes); all games: [Home]
 | 237 | `キョウキ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 238 | `ス゛レアシ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 239 | `ソウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 240 | `X` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-240-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-240-typed.png" width="224" alt="result"></a> |
+| 240 | `X` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-240-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-240-typed.png" width="224" alt="result"></a> |
 | 241 | `ロールウ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 242 | `キタン` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
 | 243 | `ホシソエ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |

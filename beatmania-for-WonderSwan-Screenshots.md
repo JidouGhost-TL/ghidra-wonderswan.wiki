@@ -24,16 +24,16 @@ Part of [beatmania for WonderSwan](beatmania-for-WonderSwan); all games: [Home](
 <tr><td><a href="images/beatmania-for-wonderswan/playthrough/p007.png"><img src="images/beatmania-for-wonderswan/playthrough/p007.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p008.png"><img src="images/beatmania-for-wonderswan/playthrough/p008.png" width="144" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/playthrough/p009.png"><img src="images/beatmania-for-wonderswan/playthrough/p009.png" width="144" alt="beatmania for WonderSwan"></a></td></tr>
 </table>
 
-## Link play (two consoles) (2)
+## Link play (two consoles) (1)
 
 <table>
-<tr><td><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="beatmania for WonderSwan"></a></td><td><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="beatmania for WonderSwan"></a></td></tr>
+<tr><td valign="top"><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: versus play in progress"></a><br><sub>Both consoles show the same screen: versus play in progress</sub></td></tr>
 </table>
 
 ## Debug and hidden features (4)
 
 <table>
 <tr><td><a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
-<tr><td><a href="images/beatmania-for-wonderswan/debug/r5c-beatmania-save-songs-snap800.png"><img src="images/beatmania-for-wonderswan/debug/r5c-beatmania-save-songs-snap800.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/beatmania-for-wonderswan/debug/screen-2c69f6fa84.png"><img src="images/beatmania-for-wonderswan/debug/screen-2c69f6fa84.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

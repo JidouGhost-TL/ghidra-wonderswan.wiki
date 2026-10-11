@@ -3,14 +3,20 @@
 # Save format of Gomoku Narabe & Reversi - Touryuumon, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode Gomoku Narabe & Reversi - Touryuumon WonderSwan save SRAM.
 
-Usage:
-  python3 parse_save.py <save file> [more files]   # print JSON per file
-  python3 parse_save.py --fix <in> <out>            # copy, repairing signature
-
 A "save file" is the 32 KiB cartridge SRAM image (.sram). Only 0x7D00-0x7F5D
 is save data; the rest is work RAM. There is no checksum, only the 4-byte
 signature "MS" 01 03 at 0x7D00 (see the save map page on the wiki). `valid` means the
 signature matches (else the game wipes the save area at boot).
+Standard library only, Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 import json
@@ -115,20 +121,16 @@ def parse(data, name=""):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        src, dst = argv[2], argv[3]
-        with open(src, "rb") as f:
-            data = bytearray(f.read())
-        if len(data) < SRAM_SIZE:
-            print(json.dumps({"file": src, "error": "short file",
-                              "fixed": False}))
-            return 1
-        had = bytes(data[0x7D00:0x7D04])
-        data[0x7D00:0x7D04] = SIG
-        with open(dst, "wb") as f:
-            f.write(data)
-        print(json.dumps({"file": src, "out": dst, "signature_before": had.hex(),
-                          "signature_fixed": had != SIG, "fixed": True}))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     files = [a for a in argv[1:] if not a.startswith("-")]
     if not files or any(a in ("-h", "--help") for a in argv[1:]):

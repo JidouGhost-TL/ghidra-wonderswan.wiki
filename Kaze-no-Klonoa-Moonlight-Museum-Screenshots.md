@@ -35,6 +35,6 @@ Part of [Kaze no Klonoa: Moonlight Museum](Kaze-no-Klonoa-Moonlight-Museum); all
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/kaze-no-klonoa-moonlight-museum/debug/debug5m-sndtest-gameplay-cursor1-val2.png"><img src="images/kaze-no-klonoa-moonlight-museum/debug/debug5m-sndtest-gameplay-cursor1-val2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/kaze-no-klonoa-moonlight-museum/debug/screen-07c14f6cd2.png"><img src="images/kaze-no-klonoa-moonlight-museum/debug/screen-07c14f6cd2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

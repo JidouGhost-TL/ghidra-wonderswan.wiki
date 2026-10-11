@@ -4,7 +4,7 @@
 
 <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a>
 
-**Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
+**Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
 
 **What's documented here:** 1 password with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -22,7 +22,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Secret horse name
 
-1 code: 1 tested: typed in an emulator and accepted.
+1 code: 1 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -42,13 +42,13 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 1 | `ｽﾍﾞﾃﾉﾒﾓﾘｹｽ` | Erases all save data: the trainer says すべてのメモリを初期化します (initialise all memory) and warns that the save and versus data will be lost; answering はい erases them and asks you to switch the console off and on. | Tested: typed in an emulator and accepted | <a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png" width="224" alt="result"></a> |
+| 1 | `ｽﾍﾞﾃﾉﾒﾓﾘｹｽ` | Erases all save data: the trainer says すべてのメモリを初期化します (initialise all memory) and warns that the save and versus data will be lost; answering はい erases them and asks you to switch the console off and on. | Tested: typed in Mesen 2 and accepted | <a href="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png"><img src="images/kyousouba-ikusei-simulation-keiba/passwords/kb-pw-1-done.png" width="224" alt="result"></a> |
 
 ## Save data
 
 **Detailed save map:** [Kyousouba Ikusei Simulation: Keiba save map](Kyousouba-Ikusei-Simulation-Keiba-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kyousouba-ikusei-simulation-keiba/kyousouba-ikusei-simulation-keiba.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -78,7 +78,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -94,9 +94,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 277 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 277 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `00de` (held, 2 bytes), `00e0` (just pressed, 2 bytes), `00e2` (held, 2 bytes), `00e4` (auto-repeat, 2 bytes), `00e6` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (8 strings: staff credits 8)</summary>

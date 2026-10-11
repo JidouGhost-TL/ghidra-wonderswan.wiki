@@ -4,7 +4,7 @@
 
 <a href="images/puzzle-bobble/title-menus/f000746.png"><img src="images/puzzle-bobble/title-menus/f000746.png" width="144" alt="Puzzle Bobble screenshot"></a>
 
-**Puzzle Bobble** (Japanese: パズルボブル) is a WonderSwan game. **Release:** Japan: 1 July 1999. It was probably developed by Yoshidayama Workshop and published by Sunsoft. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`).
+**Puzzle Bobble** (Japanese: パズルボブル) is a WonderSwan game. **Release:** Japan: 1 July 1999. It was probably developed by Yoshidayama Workshop and published by Sunsoft. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`).
 
 **What's documented here:** developer test menu, key check, sprite check that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer test menu
 
-**Needs a patch:** [download test-menu-restored.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/test-menu-restored.ips) (28 bytes) · Tested in an emulator.
+**Needs a patch:** [download test-menu-restored.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/test-menu-restored.ips) (28 bytes) · Tested in Mesen 2.
 
 A TEST_MODE menu with ten rows: DISPLAY CHECK, SCREEN CHECK, SPRITE CHECK, SOUND CHECK, KEY CHECK, GAME CHECK, ANIM CHECK, VS CHECK, PLAYDEMO and ENDSEQ01 CHECK. The menu code is in the game but cannot be reached; the patch starts the game in it. SPRITE CHECK and KEY CHECK work (use the combined patch to have both); PLAYDEMO opens a replay sub-menu (MODE, STAGE, START, RAM CLEAR, EXIT); DISPLAY, SCREEN and SOUND have no working handler in the game, ANIM is empty, and GAME, VS and ENDSEQ01 do nothing.
 
@@ -46,7 +46,7 @@ A TEST_MODE menu with ten rows: DISPLAY CHECK, SCREEN CHECK, SPRITE CHECK, SOUND
 
 ### Key check
 
-**Needs a patch:** [download key-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/key-check.ips) (35 bytes) · Tested in an emulator.
+**Needs a patch:** [download key-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/key-check.ips) (35 bytes) · Tested in Mesen 2.
 
 The KEY CHECK screen of the test menu lists START, A, B, UP_1, DOWN_1, LEFT_1, RIGHT_1, UP_2, DOWN_2, LEFT_2 and RIGHT_2 and shows ON or OFF for each as you press the console's buttons.
 
@@ -67,7 +67,7 @@ The KEY CHECK screen of the test menu lists START, A, B, UP_1, DOWN_1, LEFT_1, R
 
 ### Sprite check
 
-**Needs a patch:** [download sprite-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/sprite-check.ips) (35 bytes) · Tested in an emulator.
+**Needs a patch:** [download sprite-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/sprite-check.ips) (35 bytes) · Tested in Mesen 2.
 
 The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at a time by SPR_NUM (lightning, CONTINUE?, the GAME OVER sign, a small character).
 
@@ -91,7 +91,7 @@ The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at
 Two players can play against each other with two consoles and a link cable.
 Modes: VS.
 Menu text: VS/Records/History/Options.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
@@ -109,7 +109,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: save-memory contents at power-on. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
 
@@ -122,7 +122,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 247 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 247 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `10f6` (held, 2 bytes), `10f8` (previous frame, 2 bytes), `10fa` (other, 2 bytes), `129e` (previous frame, 1 byte), `129f` (previous frame, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

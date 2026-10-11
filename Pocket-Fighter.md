@@ -4,7 +4,7 @@
 
 <a href="images/pocket-fighter/title-menus/f000090.png"><img src="images/pocket-fighter/title-menus/f000090.png" width="224" alt="Pocket Fighter screenshot"></a>
 
-**Pocket Fighter** (Japanese: ポケットファイター) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed by Soft Machine and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fb8d0f4e58a4192989ec71eb6e392d182aaa3eec`).
+**Pocket Fighter** (Japanese: ポケットファイター) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed by Soft Machine and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fb8d0f4e58a4192989ec71eb6e392d182aaa3eec`).
 
 **What's documented here:** event test, EXTRA menu (all extras unlocked), sound test, training mode that you can open with a patch from this page; how its code entry works; its online (WonderGate) features; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Event test
 
-**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
 
 An EVENT TEST screen in the EXTRA menu that replays the game's story scenes: OPNING DEMO, FINAL DEMO, ENDING DEMO and STAFF ROLL, each with a number.
 
@@ -50,7 +50,7 @@ An EVENT TEST screen in the EXTRA menu that replays the game's story scenes: OPN
 
 ### EXTRA menu (all extras unlocked)
 
-**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
 
 The EXTRA MENU in the options holds six extras: TRAINING MODE, SOUND TEST, EVENT TEST, RESET MODE (five save-reset switches: digital card, personal score and point, official score and character), COMMAND LIST (the move list of each fighter) and PASSWORD FIGHTER (AUTO 1 / AUTO 2 code grids and SETUP CHARACTER). In a new game every row reads NOTHING until it is unlocked through play; the patch skips both unlock checks so all six show and can be chosen.
 
@@ -73,7 +73,7 @@ The EXTRA MENU in the options holds six extras: TRAINING MODE, SOUND TEST, EVENT
 
 ### Sound test
 
-**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
 
 A SOUND TEST screen in the EXTRA menu with four groups: SCENE BGM, STAGE BGM, SE (sound effects) and ENDING BGM, each with its own number.
 
@@ -97,7 +97,7 @@ A SOUND TEST screen in the EXTRA menu with four groups: SCENE BGM, STAGE BGM, SE
 
 ### Training mode
 
-**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
 
 A practice mode from the EXTRA menu. A settings page sets the stage, your fighter and gauges, and the computer fighter's character, action, guard and recovery (UKEMI); then you fight freely. It is an ordinary unlockable extra.
 
@@ -120,11 +120,9 @@ A practice mode from the EXTRA menu. A settings page sets the stage, your fighte
 <tr><td valign="top"><a href="images/pocket-fighter/debug/pf-training-pause.png"><img src="images/pocket-fighter/debug/pf-training-pause.png" width="224" alt="START pauses: GAMEを再開 (resume) / GAMEを終了 (quit to the settings page)"></a><br><sub>START pauses: GAMEを再開 (resume) / GAMEを終了 (quit to the settings page)</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Ruled-out leads
 
-Found in the game code, but not reachable in the game and without a patch:
-
-- **Adapter error messages (not a debug feature)**: Japanese error messages about a WonderSwan adapter fault, part of the finished game's normal error handling rather than a developer tool. (works on the unmodified game)
+- **Adapter error messages (not a debug feature):** Japanese error messages about a WonderSwan adapter fault, part of the finished game's normal error handling rather than a developer tool.
 
 ## Passwords and codes
 
@@ -164,15 +162,14 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | charge session: nph-session/srvcinfo/srvccount flow; carrier billing unreproducible | yes | only with a lot of work |
-| dial config: Phone number edit/save-to-cartridge; local only | no | easily |
 | score ranking | yes | with moderate work |
-| wg session: wgb01 nph-srvccount/gettime/srvcinfo/session via R transact; token crypto game-side | no | with moderate work |
+| wg session: wgb01 nph-srvccount/gettime/srvcinfo/session via R transact; token crypto game-side | partly | with moderate work |
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -206,9 +203,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 622 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **Code run from RAM:** the game copies code into RAM and runs it there ([RAM](Glossary#addresses-c0002837-0x0500-0x32078a) 0x00120-0x002ad).
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `fb8d0f4e58a4192989ec71eb6e392d182aaa3eec`.
+- **Code analysis:** work in progress; 622 functions identified so far. How much of the game's code that covers is not known yet.
+- **Execution recorded outside ROM:** internal RAM 0x00120-0x002ad.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `fb8d0f4e58a4192989ec71eb6e392d182aaa3eec`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-).
 
 <details><summary>Text found in the ROM (23 strings: staff credits 14, debug messages 3, library 6)</summary>

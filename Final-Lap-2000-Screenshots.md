@@ -31,11 +31,10 @@ Part of [Final Lap 2000](Final-Lap-2000); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/final-lap-2000/playthrough/p025.png"><img src="images/final-lap-2000/playthrough/p025.png" width="224" alt="Final Lap 2000"></a></td></tr>
 </table>
 
-## Link play (two consoles) (4)
+## Link play (two consoles) (3)
 
 <table>
-<tr><td><a href="images/final-lap-2000/link-play/consoleA.png"><img src="images/final-lap-2000/link-play/consoleA.png" width="224" alt="Final Lap 2000"></a></td><td><a href="images/final-lap-2000/link-play/consoleB.png"><img src="images/final-lap-2000/link-play/consoleB.png" width="224" alt="Final Lap 2000"></a></td><td><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Final Lap 2000"></a></td></tr>
-<tr><td><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Final Lap 2000"></a></td></tr>
+<tr><td valign="top"><a href="images/final-lap-2000/link-play/consoleA.png"><img src="images/final-lap-2000/link-play/consoleA.png" width="224" alt="Console A: preparing the course exchange (the screen asks not to unplug the cable)"></a><br><sub>Console A: preparing the course exchange (the screen asks not to unplug the cable)</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleB.png"><img src="images/final-lap-2000/link-play/consoleB.png" width="224" alt="Console B: confirming the course to send"></a><br><sub>Console B: confirming the course to send</sub></td><td valign="top"><a href="images/final-lap-2000/link-play/consoleA-2.png"><img src="images/final-lap-2000/link-play/consoleA-2.png" width="224" alt="Both consoles show the same screen: exchange complete"></a><br><sub>Both consoles show the same screen: exchange complete</sub></td></tr>
 </table>
 
 ## Debug and hidden features (3)

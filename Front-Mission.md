@@ -4,7 +4,7 @@
 
 <a href="images/front-mission/title-menus/f000424.png"><img src="images/front-mission/title-menus/f000424.png" width="224" alt="Front Mission screenshot"></a>
 
-**Front Mission** (Japanese: FRONT MISSION) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Tom Create and published by Squaresoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`).
+**Front Mission** (Japanese: FRONT MISSION) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Tom Create and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`).
 
 **What's documented here:** developer debug menu (scene select) that you can open with a patch from this page; debug quick-start code (Y4+X1+A) that work on the unmodified game; how its code entry works; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Developer debug menu (scene select)
 
-**Needs a patch:** [download fm-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/front-mission/fm-debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download fm-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/front-mission/fm-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 A developer menu titled "FM DEBUG MENU", stamped 02/06/05 14:27:18, with SCENE, BGM and SE rows. SCENE jumps straight to any numbered part of the game: for example 2 is a font test page, 41 is the bar talk screen, 111 is the game menu (NEW GAME / LOAD GAME). Many numbers open screens without the story data they expect, so some look garbled or stay black. The cursor cannot be moved off SCENE, so the BGM and SE rows look unused.
 
@@ -37,18 +37,18 @@ A developer menu titled "FM DEBUG MENU", stamped 02/06/05 14:27:18, with SCENE, 
 3. Press A to jump to that scene
 4. From the game menu (scene 111), the quick-start code below (hold Y4+X1, press A) starts the ready-made game in Arena Town
 
-**What you should see:** The chosen scene opens. Scene 2 shows the font character set (garbled); scene 41 shows the bar with a Talk/Exit menu (graphics partly garbled); scene 111 opens the GAME MENU.
+**What you should see:** The chosen scene opens. Scene 2 shows the first page of the ASCII font test (0x20–0x5F); scene 41 shows the bar with a Talk/Exit menu (graphics partly garbled); scene 111 opens the GAME MENU.
 
 **How to leave:** Switch the console off and on again: it returns to the debug menu.
 
 <table>
-<tr><td valign="top"><a href="images/front-mission/debug/fm-debug-menu.png"><img src="images/front-mission/debug/fm-debug-menu.png" width="224" alt="FM DEBUG MENU at power-on: SCENE number, BGM and SE, with the build date."></a><br><sub>FM DEBUG MENU at power-on: SCENE number, BGM and SE, with the build date.</sub></td><td valign="top"><a href="images/front-mission/debug/scene2-font-test.png"><img src="images/front-mission/debug/scene2-font-test.png" width="224" alt="Scene 2: a font test page with every character of the game's font."></a><br><sub>Scene 2: a font test page with every character of the game's font.</sub></td><td valign="top"><a href="images/front-mission/debug/scene41-bar-talk.png"><img src="images/front-mission/debug/scene41-bar-talk.png" width="224" alt="Scene 41: the bar in town with its Talk / Exit menu."></a><br><sub>Scene 41: the bar in town with its Talk / Exit menu.</sub></td></tr>
+<tr><td valign="top"><a href="images/front-mission/debug/fm-debug-menu.png"><img src="images/front-mission/debug/fm-debug-menu.png" width="224" alt="FM DEBUG MENU at power-on: SCENE number, BGM and SE, with the build date."></a><br><sub>FM DEBUG MENU at power-on: SCENE number, BGM and SE, with the build date.</sub></td><td valign="top"><a href="images/front-mission/debug/scene2-font-test.png"><img src="images/front-mission/debug/scene2-font-test.png" width="224" alt="Scene 2: the first page of the ASCII font test (0x20–0x5F)."></a><br><sub>Scene 2: the first page of the ASCII font test (0x20–0x5F).</sub></td><td valign="top"><a href="images/front-mission/debug/scene41-bar-talk.png"><img src="images/front-mission/debug/scene41-bar-talk.png" width="224" alt="Scene 41: the bar in town with its Talk / Exit menu."></a><br><sub>Scene 41: the bar in town with its Talk / Exit menu.</sub></td></tr>
 <tr><td valign="top"><a href="images/front-mission/debug/fm-scene-111.png"><img src="images/front-mission/debug/fm-scene-111.png" width="224" alt="FM DEBUG MENU with the scene number changed to 111."></a><br><sub>FM DEBUG MENU with the scene number changed to 111.</sub></td><td valign="top"><a href="images/front-mission/title-menus/f000554.png"><img src="images/front-mission/title-menus/f000554.png" width="224" alt="A on SCENE 00111 opens the GAME MENU (NEW GAME / LOAD GAME)"></a><br><sub>A on SCENE 00111 opens the GAME MENU (NEW GAME / LOAD GAME)</sub></td></tr>
 </table>
 
 ### Debug quick-start code (Y4+X1+A)
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A developer button code left in the unmodified game. Pressed on the game menu, it starts a ready-made new game straight in Arena Town, skipping the introduction and name entry; the party, three items and the unit records are filled in for you. A patch also exists that drops the Y4 part, so X1+A is enough.
 
@@ -72,7 +72,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Versus-play password (Colosseum)
 
-No fixed codes are listed for this screen; we reached it in an emulator.
+No fixed codes are listed for this screen; we reached it in Mesen 2.
 
 **Where to enter:**
 
@@ -95,7 +95,7 @@ No fixed codes are listed for this screen; we reached it in an emulator.
 
 **Detailed save map:** [Front Mission save map](Front-Mission-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/front-mission/front-mission.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -106,10 +106,11 @@ No fixed codes are listed for this screen; we reached it in an emulator.
 - Next time, GAME MENU shows CONTINUE (preselected); choosing it resumes the battle at the player phase. A suspend works once: resuming it uses it up.
 - Outside battle the game also offers four normal save slots, loaded with LOAD GAME from the same menu.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x4cea-0x58a9 (3,008 bytes) <-> RAM 0x0a00
+- SRAM 0x4cea-0x58a9 (3,008 bytes) <-> RAM 0xa00
 
 **Checksum:** Each 0x740-byte record starts with a 16-bit checksum - the sum of the 0x39f little-endian words covering record bytes +2..+0x73f, modulo 0x10000, stored at record+0 - written by the save routine (f000:acfe inline loop at ad61), checked for every used slot at power-on (f000:ab30 via f000:acc9) and again before loading (f000:b03d), with a mismatch marking the slot empty. The suspend battle block 0x4cea-0x58f1 and the header 0x7d32-0x7e8d are not checksummed. Verified by recomputing it over real saves made by playing.
 
@@ -118,7 +119,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 ## Link play
 
 Two players can trade or exchange with two consoles and a link cable.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
@@ -136,7 +137,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
 
@@ -148,9 +149,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 432 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 432 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0251` (held, 2 bytes), `0253` (just pressed, 2 bytes), `0255` (other, 2 bytes), `0257` (held, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://en.wikipedia.org/wiki/Front_Mission_(video_game)) [3](https://vgmdb.net/release/455).
 
 <details><summary>Text found in the ROM (48 strings: staff credits 45, debug messages 2, version 1)</summary>

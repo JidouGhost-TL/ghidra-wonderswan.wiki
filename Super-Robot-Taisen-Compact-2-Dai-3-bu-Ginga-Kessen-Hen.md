@@ -4,7 +4,7 @@
 
 <a href="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000362.png"><img src="images/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/title-menus/f000362.png" width="224" alt="Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen screenshot"></a>
 
-**Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen** (Japanese: スーパーロボット大戦COMPACT2 第3部:銀河決戦編) is a WonderSwan game. **Release:** Japan: 18 January 2001. It was developed by TOSE and published by Banpresto. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `d24d8cea57c5c487e877eaa523eefb0dd184556d`).
+**Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen** (Japanese: スーパーロボット大戦COMPACT2 第3部:銀河決戦編) is a WonderSwan game. **Release:** Japan: 18 January 2001. It was developed by TOSE and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `d24d8cea57c5c487e877eaa523eefb0dd184556d`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen save map](Super-Robot-Taisen-Compact-2-Dai-3-bu-Ginga-Kessen-Hen-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,6 +32,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Continue (コンティニュー) resumes a battle that was suspended mid-fight; it only appears when a suspend save exists.
 - The save is checksummed; if the save memory is damaged the game clears all slots when powered on.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each save slot carries a 16-bit checksum (plain sum of little-endian words, carry dropped) stored right after its 007B in-use marker; the sum covers the whole slot except its last 15 data bytes (d000:AF88). The entire save area 33EB-741A is protected the same way by two copies of an area sum at 33E9/7426 plus a 007B signature pair at 33E7/7424, all verified at power-on (d000:AE1E); any mismatch rebuilds the area with every slot marked empty (FFFF). The four clear-record blocks use a simpler plain word sum (c000:85EE), likewise over all but the last data byte.
 
@@ -47,7 +48,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (early 1999 build) (writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -61,7 +62,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 237 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 237 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `013b` (held, 2 bytes), `013d` (just pressed, 2 bytes), `013f` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `d24d8cea57c5c487e877eaa523eefb0dd184556d`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `d24d8cea57c5c487e877eaa523eefb0dd184556d`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://www.mobygames.com/game/143070/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/releases/).

@@ -29,6 +29,6 @@ Part of [Another Heaven: Memory of Those Days](Another-Heaven-Memory-of-Those-Da
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/another-heaven-memory-of-those-days/debug/r5c-another-eeprom-message-watch-snap300.png"><img src="images/another-heaven-memory-of-those-days/debug/r5c-another-eeprom-message-watch-snap300.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/another-heaven-memory-of-those-days/debug/r5c-consumer-watch-00-snap3000.png"><img src="images/another-heaven-memory-of-those-days/debug/r5c-consumer-watch-00-snap3000.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/another-heaven-memory-of-those-days/debug/screen-04601fcb20.png"><img src="images/another-heaven-memory-of-those-days/debug/screen-04601fcb20.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/another-heaven-memory-of-those-days/debug/screen-55af3643ce.png"><img src="images/another-heaven-memory-of-those-days/debug/screen-55af3643ce.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

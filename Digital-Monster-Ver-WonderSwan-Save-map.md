@@ -2,9 +2,9 @@
 
 Part of [Digital Monster Ver. WonderSwan](Digital-Monster-Ver-WonderSwan#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-ver-wonderswan/digital-monster-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (52 fields, 15 confirmed)
@@ -68,15 +68,17 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (7)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x17000-17000 | 1 | save_stx | code d000:6713 writes, d000:6854 checks | save_block_write |
-| 0x17001-17002 | 2 | save_len | code d000:6713 writes, d000:6854 checks | save_block_write |
-| 0x17003-17144 | 322 | save_hdr | code d000:6713 copies from img_hdr; diffs | save_block_write |
-| 0x17145-1735c | 536 | save_records | code d000:6713 copies from img_records; diffs | save_block_write |
-| 0x1735d-1735d | 1 | save_etx | code d000:6713 writes, d000:6854 checks | save_block_write |
-| 0x1735e-1735f | 2 | save_crc | code d000:051e; recomputed on every save with a block | save_block_write |
-| 0x1735a-176b9 | 864 | save_backup | code f000:1c0c writes copy 1; d000:67ea never reads it; diff at hour rollover | save_block_write |
+| SRAM window 0x17000-17000 | 1 | save_stx | code d000:6713 writes, d000:6854 checks | save_block_write |
+| SRAM window 0x17001-17002 | 2 | save_len | code d000:6713 writes, d000:6854 checks | save_block_write |
+| SRAM window 0x17003-17144 | 322 | save_hdr | code d000:6713 copies from img_hdr; diffs | save_block_write |
+| SRAM window 0x17145-1735c | 536 | save_records | code d000:6713 copies from img_records; diffs | save_block_write |
+| SRAM window 0x1735d-1735d | 1 | save_etx | code d000:6713 writes, d000:6854 checks | save_block_write |
+| SRAM window 0x1735e-1735f | 2 | save_crc | code d000:051e; recomputed on every save with a block | save_block_write |
+| SRAM window 0x1735a-176b9 | 864 | save_backup | code f000:1c0c writes copy 1; d000:67ea never reads it; diff at hour rollover | save_block_write |
 
 ## Game code that changes saved values (32)
 

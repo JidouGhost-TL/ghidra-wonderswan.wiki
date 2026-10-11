@@ -30,6 +30,6 @@ Part of [Sennou Millennium](Sennou-Millennium); all games: [Home](Home). Emulato
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/sennou-millennium/debug/r5c-consumer-watch-25-snap3000.png"><img src="images/sennou-millennium/debug/r5c-consumer-watch-25-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/sennou-millennium/debug/screen-faf62ebd18.png"><img src="images/sennou-millennium/debug/screen-faf62ebd18.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

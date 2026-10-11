@@ -4,7 +4,7 @@
 
 <a href="images/armored-unit/title-menus/f000944.png"><img src="images/armored-unit/title-menus/f000944.png" width="224" alt="Armored Unit screenshot"></a>
 
-**Armored Unit** (Japanese: Armored Unit) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`).
+**Armored Unit** (Japanese: Armored Unit) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`).
 
 **What's documented here:** developer menu tree (SampleMasterMode), message test (IP_MES test program), memory test program, hardware check screen (Swan OS system check) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer menu tree (SampleMasterMode)
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
 A text list of developer shortcuts headed "Alpha->SampleMasterMode": jumps to game parts (Debug->Logo, Title, Menu, Mgame, Tuneup, UnitSelect, StageSelect, Story, Ending), OS return entries (OS->Return.Main, OS->Return.BOM) and system tools (Sys->ipmes, debug, console, memory). The list scrolls; X1 / X3 move the cursor and A runs a row. The console entry opens a "SW8000EX Console Ver 1.00b" login prompt; Debug->Title jumps to the normal title screen; StageSelect only gives a white screen.
 
@@ -47,7 +47,7 @@ A text list of developer shortcuts headed "Alpha->SampleMasterMode": jumps to ga
 
 ### Message test (IP_MES test program)
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
 A developer test program titled "IP_MES test program level1.00", opened from the developer menu tree. It shows an EntryList and an "Initialize" option (RIGHT+LEFT+A); what it tests in detail is not recorded.
 
@@ -68,7 +68,7 @@ A developer test program titled "IP_MES test program level1.00", opened from the
 
 ### Memory test program
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
 A developer memory test titled "Memory test program level1.00" that shows the memory size (1024 bytes), the save RAM address (096Eh) and a list of memory blocks, with an "Initialize" option (RIGHT+LEFT+A).
 
@@ -89,7 +89,7 @@ A developer memory test titled "Memory test program level1.00" that shows the me
 
 ### Hardware check screen (Swan OS system check)
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
 A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Special Version" / "Swan OS level2.13". It has three live sections: "pad check!!" (button input), "system check!!" (counters) and "sound check!!".
 
@@ -109,7 +109,7 @@ A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Specia
 
 **Detailed save map:** [Armored Unit save map](Armored-Unit-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/armored-unit/armored-unit.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -121,12 +121,13 @@ A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Specia
 - To continue, start the game, choose story mode and pick the unit; the unit screen shows its SAVE FILE number and stage.
 - BGM and sound-effect settings are kept too. Trial and duel results are never saved.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x1e00-0x1f5d (350 bytes) <-> RAM 0x11e00
+- SRAM 0x1e00-0x1f5d (350 bytes) <-> SRAM window 0x11e00
 
-**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at save offset 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template and shows a "save data initialized" message. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at save offset 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template and shows a "save data initialized" message.
 
 **What the save holds:** 72 fields are mapped, including work memory, signature, signature version, BGM on, sound effects on, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP and more.
 
@@ -144,7 +145,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
 
@@ -157,9 +158,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 265 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 265 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0952` (held, 1 byte), `0953` (held, 1 byte), `0954` (held, 1 byte), `0955` (held, 1 byte), `0956` (held, 1 byte), `0957` (held, 1 byte), `0958` (held, 1 byte), `0959` (held, 1 byte), `095a` (held, 1 byte), `095b` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wonderswan/576395-armored-unit/images?pid=576395&img=8) [4](https://gamefaqs.gamespot.com/wonderswan/576395-armored-unit).
 
 <details><summary>Text found in the ROM (44 strings: debug messages 22, library 4, other 1, leftovers from the developers' tools 15, version 2)</summary>

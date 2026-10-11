@@ -38,6 +38,6 @@ Part of [Buffers Evolution](Buffers-Evolution); all games: [Home](Home). Emulato
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/buffers-evolution/debug/r5c-buffers-poller-retry-snap1200.png"><img src="images/buffers-evolution/debug/r5c-buffers-poller-retry-snap1200.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/buffers-evolution/opening/f003478.png"><img src="images/buffers-evolution/opening/f003478.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/buffers-evolution/debug/screen-4b8e537425.png"><img src="images/buffers-evolution/debug/screen-4b8e537425.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/buffers-evolution/opening/f003478.png"><img src="images/buffers-evolution/opening/f003478.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

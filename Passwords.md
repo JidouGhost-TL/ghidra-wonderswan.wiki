@@ -2,7 +2,9 @@
 
 Games with a password or code entry screen, what each code does, and where to type it. The codes are given exactly as the game expects them; some use kana and Latin letters mixed together.
 
-**Status labels:** *Tested: typed in an emulator and accepted* = we typed the code on the game's own entry screen in an emulator and the game accepted it (result screenshots where we have them); *From the game code, not yet tested in play* = read from the game's list of valid codes; *From an outside source, not verified* = known from elsewhere, not checked by us; *Cannot be entered* = the code needs a character the game's keyboard does not have (left over from development).
+One row per cartridge version with a documented code-entry screen, as counted on Home. Code totals count rows, including untested or unenterable codes.
+
+**Status labels:** *Tested: typed in Mesen 2 and accepted* = we typed the code on the game's own entry screen in Mesen 2 and the game accepted it (result screenshots where we have them); *From the game code, not yet tested in play* = read from the game's list of valid codes; *From an outside source, not verified* = known from elsewhere, not checked by us; *Cannot be entered* = the code needs a character the game's keyboard does not have (left over from development).
 
 | Game | Where | Codes | Status |
 |---|---|---|---|

@@ -4,7 +4,7 @@
 
 <a href="images/magical-drop-for-wonderswan/title-menus/f000426.png"><img src="images/magical-drop-for-wonderswan/title-menus/f000426.png" width="224" alt="Magical Drop for WonderSwan screenshot"></a>
 
-**Magical Drop for WonderSwan** (Japanese: マジカルドロップ for ワンダースワン) is a WonderSwan game. **Release:** Japan: 14 October 1999. It was developed by Gai Brain and published by Data East. The cartridge has no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`).
+**Magical Drop for WonderSwan** (Japanese: マジカルドロップ for ワンダースワン) is a WonderSwan game. **Release:** Japan: 14 October 1999. It was developed by Gai Brain and published by Data East. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`).
 
 **What's documented here:** font test screen (LOGO TEST), screen line counter test that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Font test screen (LOGO TEST)
 
-**Needs a patch:** [download logo-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/logo-test.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download logo-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/logo-test.ips) (14 bytes) · Tested in Mesen 2.
 
 A leftover test screen labelled LOGO TEST that draws the game's character set (letters, digits and symbols) as a grid. The game skips it at power-on; the patch (1 byte) shows it first. The text appears sideways because it uses the game's rotated letters.
 
@@ -45,7 +45,7 @@ A leftover test screen labelled LOGO TEST that draws the game's character set (l
 
 ### Screen line counter test
 
-**Needs a patch:** [download beam-test-final.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/beam-test-final.ips) (27 bytes) · Tested in an emulator.
+**Needs a patch:** [download beam-test-final.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/beam-test-final.ips) (27 bytes) · Tested in Mesen 2.
 
 A small leftover test routine that reads the console's current screen drawing line several times and prints the readings as hexadecimal numbers along the edge of the LOGO TEST grid. Nothing in the game calls it; the patch (4 bytes) runs it once when the LOGO TEST screen opens. It takes one set of readings and does not keep updating.
 
@@ -76,10 +76,10 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 4 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 4 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `1900` (held, 2 bytes), `1902` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](http://gdri.smspower.org/wiki/index.php?title=Gai_Brain&oldid=8111).

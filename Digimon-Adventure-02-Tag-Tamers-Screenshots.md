@@ -36,6 +36,6 @@ Part of [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers); all
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/digimon-adventure-02-tag-tamers/debug/debug5m-retail-y1held-shot_00500.png"><img src="images/digimon-adventure-02-tag-tamers/debug/debug5m-retail-y1held-shot_00500.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-adventure-02-tag-tamers/debug/screen-f177438c58.png"><img src="images/digimon-adventure-02-tag-tamers/debug/screen-f177438c58.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

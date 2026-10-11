@@ -4,9 +4,9 @@
 
 <a href="images/shaman-king-asu-e-no-ishi/title-menus/f000402.png"><img src="images/shaman-king-asu-e-no-ishi/title-menus/f000402.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a>
 
-**Shaman King: Asu e no Ishi** (Japanese: シャーマンキング 未来への意志) is a WonderSwan Color game. **Release:** Japan: 29 August 2002. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `473195666a633573c777d3be98d7e8f46569c84b`).
+**Shaman King: Asu e no Ishi** (Japanese: シャーマンキング 未来への意志) is a WonderSwan Color game. **Release:** Japan: 29 August 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `473195666a633573c777d3be98d7e8f46569c84b`).
 
-**What's documented here:** developer leftover that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** unfinished battle scene that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `34908cb4`, SHA-256 `97f77e0401d4d2e42e83aa21b04e8a29a90ac76d94f0666bc28cca59e0dddb47`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Developer leftover
+### Unfinished battle scene
 
-**Needs a patch:** [download go-scene11.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shaman-king-asu-e-no-ishi/go-scene11.ips) (14 bytes) · Not reachable yet.
+**Needs a patch:** [download go-scene11.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shaman-king-asu-e-no-ishi/go-scene11.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Unfinished scene 11: placeholder choices and an UNDER CONSTRUCTION script.
+
+**How to get there** (with the patch applied):
+
+1. Switch on; after the opening scene 11 starts. A opens the choices, A again selects; B exits to the save flow
+
+**What you should see:** Unfinished scene 11: placeholder choices and an UNDER CONSTRUCTION script.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -32,7 +38,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Detailed save map:** [Shaman King: Asu e no Ishi save map](Shaman-King-Asu-e-no-Ishi-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shaman-king-asu-e-no-ishi/shaman-king-asu-e-no-ishi.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -44,15 +50,16 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 - To load: at the title screen choose Continue (the cursor starts there once a save exists) and pick a slot.
 - After finishing the game, loading that slot offers a new game that keeps all abilities except special moves.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x20-0x457 (1,080 bytes) <-> RAM 0x0ef0
-- SRAM 0x458-0x4df (136 bytes) <-> RAM 0x0e80
-- SRAM 0x4e0-0x4e7 (8 bytes) <-> RAM 0x053a
-- SRAM 0x4e8-0x4ef (8 bytes) <-> RAM 0x0542
-- SRAM 0x4f0-0x9b7 (1,224 bytes) <-> RAM 0x054a
-- SRAM 0x135a-0x1421 (200 bytes) <-> RAM 0x0a20
+- SRAM 0x20-0x457 (1,080 bytes) <-> RAM 0xef0
+- SRAM 0x458-0x4df (136 bytes) <-> RAM 0xe80
+- SRAM 0x4e0-0x4e7 (8 bytes) <-> RAM 0x53a
+- SRAM 0x4e8-0x4ef (8 bytes) <-> RAM 0x542
+- SRAM 0x4f0-0x9b7 (1,224 bytes) <-> RAM 0x54a
+- SRAM 0x135a-0x1421 (200 bytes) <-> RAM 0xa20
 
 **Checksum:** Each slot ends with a 16-bit check word: the sum of (little-endian word[i] + i) over the slot's 0x4CD words, mod 0x10000, stored at slot+0x99A; a second word at 0x1358 protects both slots plus their checks (0x99C words from 0x20) with the same algorithm (computed by 4000:01a2, stored by 4000:012e, verified at power-on by 4000:00e2 from 5000:0c0a). At power-on a slot whose check fails is erased; the slot-1 check also covers the total, so one corrupt slot wipes both saves. The signature '- Shaman King !-' at 0x10 guards the whole area (mismatch reformats everything); the 200 counter bytes and internal EEPROM are unprotected/unused.
 
@@ -66,7 +73,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -82,9 +89,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 246 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 246 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0128` (held, 2 bytes), `012a` (held, 1 byte), `012b` (held, 1 byte), `012c` (held, 2 bytes), `0130` (just pressed, 2 bytes), `0132` (just pressed, 1 byte), `0133` (just pressed, 1 byte), `0134` (held, 1 byte), `0136` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `473195666a633573c777d3be98d7e8f46569c84b`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `473195666a633573c777d3be98d7e8f46569c84b`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://img1.wsimg.com/blobby/go/90627e89-ffc8-4a43-b7b8-8d0aa14bdb3a/Wonderswan%20Color%20Games%20List%20V1.1.pdf) [4](https://www.gorser.com/top-100-wonderswan-color-games/).
 
 <details><summary>Text found in the ROM (8 strings: staff credits 8)</summary>

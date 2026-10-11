@@ -4,7 +4,7 @@
 
 <a href="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png"><img src="images/sd-gundam-g-generation-gather-beat-2/title-menus/f000268.png" width="224" alt="SD Gundam G Generation: Gather Beat 2 screenshot"></a>
 
-**SD Gundam G Generation: Gather Beat 2** (Japanese: SDガンダム Gジェネレーション ギャザービート2) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed by Vanguard Works and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `016ff46509cbfe57a7440a1755d3a41ef49c048f`).
+**SD Gundam G Generation: Gather Beat 2** (Japanese: SDガンダム Gジェネレーション ギャザービート2) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed by Vanguard Works and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `016ff46509cbfe57a7440a1755d3a41ef49c048f`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [SD Gundam G Generation: Gather Beat 2 save map](SD-Gundam-G-Generation-Gather-Beat-2-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-gather-beat-2/sd-gundam-g-generation-gather-beat-2.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,10 +32,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - The battle menu also has a settings screen with two toggles (attack confirmation, auto-advance of battle messages); they are stored in the save.
 - A file whose check value does not match is shown as NO DATA.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x3000-0x45fd (5,630 bytes) <-> RAM 0x1000
+- SRAM 0x3000-0x45fd (5,630 bytes) <-> SRAM window 0x11b06
 
 **Checksum:** Each 0x1600-byte file is protected by a CRC-16/X-25 (reflected poly 0x8408, init 0xFFFF, result inverted) over bytes 0x0000-0x15FD, stored little-endian at +0x15FE; code at 8000:0114 (table ROM 0x78015A), stored by d000:b6bc, verified by d000:c93a as part of d000:b8bc/d000:c10b. A file with a bad value, wrong magic ("MT" at +0, checked d000:c8f8) or wrong version (4 at +2, checked d000:c919) is treated as empty (NO DATA). Verified by recomputing it over real saves made by playing.
 
@@ -54,7 +55,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -70,8 +71,8 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1,119 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `016ff46509cbfe57a7440a1755d3a41ef49c048f`.
+- **Code analysis:** work in progress; 1,119 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `016ff46509cbfe57a7440a1755d3a41ef49c048f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles) [4](https://www.gorser.com/top-100-wonderswan-color-games/).
 
 <details><summary>Text found in the ROM (1 strings: library 1)</summary>

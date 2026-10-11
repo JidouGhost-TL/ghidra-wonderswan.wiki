@@ -4,7 +4,7 @@
 
 <a href="images/rockman-exe-n1-battle/title-menus/f000974.png"><img src="images/rockman-exe-n1-battle/title-menus/f000974.png" width="224" alt="Rockman EXE N1 Battle screenshot"></a>
 
-**Rockman EXE N1 Battle** (Japanese: ロックマンエグゼ N1バトル) is a WonderSwan Color game. **Release:** Japan: 8 August 2003. It was developed by Inti Creates and published by Capcom. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`).
+**Rockman EXE N1 Battle** (Japanese: ロックマンエグゼ N1バトル) is a WonderSwan Color game. **Release:** Japan: 8 August 2003. It was developed by Inti Creates and published by Capcom. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Rockman EXE N1 Battle save map](Rockman-EXE-N1-Battle-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/rockman-exe-n1-battle/rockman-exe-n1-battle.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,13 +32,14 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To continue, start the game and press START at the title, then A; a saved game resumes at the PET menu.
 - Some system data is also written by itself the first time the game is switched on.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x200c-0x2471 (1,126 bytes) <-> RAM 0xf37c
 - SRAM 0x100c-0x1471 (1,126 bytes) <-> RAM 0xf37c
-- SRAM 0x580c-0x66fb (3,824 bytes) <-> RAM 0x0842
-- SRAM 0x480c-0x56fb (3,824 bytes) <-> RAM 0x0842
+- SRAM 0x580c-0x66fb (3,824 bytes) <-> RAM 0x842
+- SRAM 0x480c-0x56fb (3,824 bytes) <-> RAM 0x842
 
 **Checksum:** Each save block carries a 16-bit sum of its payload bytes at header offset +4, after the INTI signature: the game save sums 0x466 bytes and the system data block sums 0xef0 bytes. The sum is computed when saving (2000:1188), checked at boot before use (2000:0db6, copy A then copy B, 3 tries each), and verified again over the RAM copy after loading (2000:144f); if both copies fail, the game behaves as if no save exists (new game / rebuilt system defaults).
 
@@ -48,7 +49,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
 
@@ -60,6 +61,6 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 14 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`.
+- **Code analysis:** analysis incomplete; only 14 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://en.wikipedia.org/wiki/List_of_Capcom_games:_N%E2%80%93R) [4](https://ephemeralenigmascom.wordpress.com/2024/03/12/mega-man-battle-chip-challenge/).

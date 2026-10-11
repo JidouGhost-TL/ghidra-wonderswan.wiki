@@ -17,6 +17,6 @@ Part of [Dicing Knight.](Dicing-Knight); all games: [Home](Home). Emulator scree
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/dicing-knight/debug/r5c-dicing-color-retry-snap900.png"><img src="images/dicing-knight/debug/r5c-dicing-color-retry-snap900.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/dicing-knight/debug/screen-f71ca22cc9.png"><img src="images/dicing-knight/debug/screen-f71ca22cc9.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

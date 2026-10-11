@@ -4,9 +4,9 @@
 
 <a href="images/kosodate-quiz-dokodemo-my-angel/title-menus/f000454.png"><img src="images/kosodate-quiz-dokodemo-my-angel/title-menus/f000454.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a>
 
-**Kosodate Quiz: Dokodemo My Angel** (Japanese: 子育てクイズ どこでもマイエンジェル) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`).
+**Kosodate Quiz: Dokodemo My Angel** (Japanese: 子育てクイズ どこでもマイエンジェル) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** developer event menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,21 +18,33 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-- **Test mode** (left in the code; no way in without a patch)
-- **Debug menu** (left in the code; no way in without a patch)
-- **Test mode** (left in the code; no way in without a patch)
-- **Test mode** (left in the code; no way in without a patch)
-- **Test mode** (left in the code; no way in without a patch)
-- **Test mode** (left in the code; no way in without a patch)
-- **Test mode** (left in the code; no way in without a patch)
+### Developer event menu
+
+**Needs a patch:** [download scene-10-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kosodate-quiz-dokodemo-my-angel/scene-10-boot.ips) (14 bytes) · Tested in Mesen 2.
+
+8-row debug selector (title / event / mole / cosmo / face check 1-2 / message / event) with test values 1999/223/1600.
+
+**How to get there** (with the patch applied):
+
+1. Switch on; the selector appears. X1/X3 move, A enters a row; in viewers X2/X4 cycle; B+A+START leaves
+
+**What you should see:** 8-row debug selector (title / event / mole / cosmo / face check 1-2 / message / event) with test values 1999/223/1600.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Test mode** (6 leads) (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Kosodate Quiz: Dokodemo My Angel save map](Kosodate-Quiz-Dokodemo-My-Angel-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kosodate-quiz-dokodemo-my-angel/kosodate-quiz-dokodemo-my-angel.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -43,6 +55,7 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To load, choose the home game mode, then CONTINUE; answer that you want to load and pick the slot. The same menu can delete a slot (it asks first).
 - A slot whose data does not add up is refused with an error message instead of loading.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each slot is protected by a 16-bit sum (plain wraparound addition) of the 142 little-endian words of the slot body, stored at slot offset 0x0E (link-play slots also add their 26-word extra block). The sum is computed at save time (code f000:c704) and recomputed and compared at load (f000:c812); on mismatch the game shows an error message (screen 0x12) and returns to the slot list instead of loading.
 
@@ -50,13 +63,13 @@ Developer leftovers found in the game code. None of them can be reached in the g
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks Y1, Y2, A, B individually; X1, X2, X3, X4, Y3, Y4, START are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks Y1, Y2, A, B individually; X1, X2, X3, X4, Y3, Y4, START are read but no individual check for them was found.
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -80,9 +93,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 117 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 117 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0138` (held, 2 bytes), `013a` (just pressed, 2 bytes), `013c` (held, 2 bytes), `04f2` (just pressed, 1 byte), `04f3` (just pressed, 1 byte), `0534` (just pressed, 1 byte), `0535` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (1 strings: title and build text 1)</summary>

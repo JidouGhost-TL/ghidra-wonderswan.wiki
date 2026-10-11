@@ -1,6 +1,16 @@
 # Emulation
 
-The [extension's built-in emulator](Emulator) runs game code during analysis. These comparisons start each cartridge in that emulator and in Mesen 2 with no buttons pressed, then compare which code each runs in the first 1,500 frames. Matching code paths in this short sample do not establish that the game works throughout. Different paths may reflect timing, initial save contents or hardware details; the last column gives a possible cause when one was identified. These are diagnostic observations, not a compatibility rating.
+The [extension's built-in emulator](Emulator) runs game code during analysis. These comparisons start each cartridge in that emulator and in Mesen 2 with scheduled START and A presses, then compare which code each runs in the first 1,500 frames. Matching code paths in this short sample do not establish that the game works throughout. Different paths may reflect timing, initial save contents or hardware details; the last column gives a possible cause when one was identified. These are diagnostic observations, not a compatibility rating.
+
+## Method
+
+- **Reference:** Mesen 2 at [commit b9fa69d](https://github.com/SourMesen/Mesen2/tree/b9fa69ddc6d0a331fb103fdb5eef6904305703c2), the recorded build used for these captures; no numbered release was recorded.
+- **Duration:** 1,500 frames per cartridge version, from power-on.
+- **Timing:** the ghidra-wonderswan emulator used instruction-budget timing, not its optional cycle-timed mode. Mesen 2 uses hardware timing. Instructions per frame were calibrated separately for each cartridge: the integer part of Mesen's recorded instruction count divided by 1,500, rather than either tool's default budget.
+- **Input, with frame numbers starting at 0:** no buttons before frame 100. From frame 100, START is held when `frame % 40` is 0–2 and A when it is 20–22; all other buttons are released. Both sides use this schedule.
+- **Comparison:** sets of unique executed CPU addresses, not identical instruction order, screen output or a full-game playthrough. Different banks can share a CPU address, so address overlap alone also does not prove identical banked code.
+
+Of 204 compared versions, 26 had identical address sets and 178 had different sets. The README's former 99.4–99.96% figure described high address overlap in an earlier four-game test, not exact agreement across this table or across a whole game. Even 99.9% overlap leaves different paths. The README now points to these diagnostics instead of presenting that range as a general coverage claim.
 
 | Game | Observation in the short sample | Possible cause of different paths |
 |---|---|---|

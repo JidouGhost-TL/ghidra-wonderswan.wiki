@@ -34,6 +34,6 @@ Part of [Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen](Super-Robot-
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/debug/debug5m-scene19-editor-B.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/debug/debug5m-scene19-editor-B.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/debug/screen-55af82da7f.png"><img src="images/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/debug/screen-55af82da7f.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

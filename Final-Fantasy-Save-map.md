@@ -2,9 +2,9 @@
 
 Part of [Final Fantasy](Final-Fantasy#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/final-fantasy/final-fantasy.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (57 fields, 31 confirmed)
@@ -63,7 +63,7 @@ Where each value sits in the save memory itself, worked out from a real save mad
 | cartridge SRAM | 0x02ed | 0x43 | slot padding | Rest of the slot; zero-filled before every save | - | confirmed |
 | cartridge SRAM | 0x0330 | 0x1500 | slots 2 8 | Slots 2 to 8, same layout as slot 1, slot n at 0x0030 + (n-1)*0x300 | struct[7] | confirmed |
 | cartridge SRAM | 0x1830 | 0x380 | suspend record | Separate one-shot record: F1 + a longer game-state copy, erased after it is loaded. Empty in all natural saves seen | struct | likely |
-| cartridge SRAM | 0x1bb0 | 2 | header check | 16-bit word sum of 0x0020-0x1baf, written only when the save area is formatted (so it always equals the sum of the id text, 0x0125); nothing checks it | u16le | confirmed |
+| cartridge SRAM | 0x1bb0 | 2 | header check | Format-time constant 0x0125 at 0x1bb0, not an active save checksum. The format routine sums the initial area, but the value is never updated or checked; a mismatch against a current save sum is normal | u16le | confirmed |
 | cartridge SRAM | 0x1bb2 | 0x10 | slot checks | Slot checksums, one 16-bit word per slot (slot n at 0x1bb2 + (n-1)*2): word sum of the slot's 0x300 bytes including the F1 mark | u16le x8 | confirmed |
 | cartridge SRAM | 0x1bc2 | 2 | suspend check | Checksum of the suspend record: word sum of 0x1830-0x1baf | u16le | confirmed |
 | cartridge SRAM | 0x1bc4 | 6 | unknown 1bc4 | Unknown (0) | - | guessed |
@@ -73,16 +73,18 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (8)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10010 | 0x10 | sram_signature | code f000:13c2/f000:126e; diff boot->a test save | f000:13c2 |
-| 0x10020 | 0x10 | sram_cart_id | code f000:13c2/f000:129d | f000:13c2 |
-| 0x10030 | 0x1800 | sram_slots | code f000:15b3; diff test saves; recomputed sum16 on all 301 images | f000:15b3,f000:161d,f000:1422 |
-| 0x11830 | 0x380 | sram_suspend | code f000:16fb/f000:1742/f000:14cd | f000:16fb,f000:147f,f000:14cd |
-| 0x11bb0 | 2 | sram_header_sum | code f000:13c2; recomputed 0x0125 on 296 formatted images; zero callers of f000:12cc in ROM | f000:13c2 |
-| 0x11bb2 | 0x10 | sram_slot_sums | code f000:15b3; recomputed 5/5 used slots + 2395 empty | f000:15b3,f000:1422,f000:161d |
-| 0x11bc2 | 2 | sram_suspend_sum | code f000:16fb | f000:16fb,f000:147f,f000:14cd |
-| 0x11bca | 1 | sram_last_slot | code f000:11d6; diff a test save 0 / a test save 1 | f000:11d6 |
+| SRAM window 0x10010 | 0x10 | sram_signature | code f000:13c2/f000:126e; diff boot->a test save | f000:13c2 |
+| SRAM window 0x10020 | 0x10 | sram_cart_id | code f000:13c2/f000:129d | f000:13c2 |
+| SRAM window 0x10030 | 0x1800 | sram_slots | code f000:15b3; diff test saves; recomputed sum16 on all 301 images | f000:15b3,f000:161d,f000:1422 |
+| SRAM window 0x11830 | 0x380 | sram_suspend | code f000:16fb/f000:1742/f000:14cd | f000:16fb,f000:147f,f000:14cd |
+| SRAM window 0x11bb0 | 2 | sram_header_sum | code f000:13c2; recomputed 0x0125 on 296 formatted images; zero callers of f000:12cc in ROM | f000:13c2 |
+| SRAM window 0x11bb2 | 0x10 | sram_slot_sums | code f000:15b3; recomputed 5/5 used slots + 2395 empty | f000:15b3,f000:1422,f000:161d |
+| SRAM window 0x11bc2 | 2 | sram_suspend_sum | code f000:16fb | f000:16fb,f000:147f,f000:14cd |
+| SRAM window 0x11bca | 1 | sram_last_slot | code f000:11d6; diff a test save 0 / a test save 1 | f000:11d6 |
 
 ## Game code that changes saved values (41)
 

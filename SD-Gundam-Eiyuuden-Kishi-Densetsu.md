@@ -4,7 +4,7 @@
 
 <a href="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000826.png"><img src="images/sd-gundam-eiyuuden-kishi-densetsu/title-menus/f000826.png" width="224" alt="SD Gundam Eiyuuden: Kishi Densetsu screenshot"></a>
 
-**SD Gundam Eiyuuden: Kishi Densetsu** (Japanese: SDガンダム英雄伝 騎士伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was probably developed by Bec and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ebd4b37ade6df717f7b637747a4d3c45a6cca037`).
+**SD Gundam Eiyuuden: Kishi Densetsu** (Japanese: SDガンダム英雄伝 騎士伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was probably developed by Bec and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ebd4b37ade6df717f7b637747a4d3c45a6cca037`).
 
 **What's documented here:** how its code entry works; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -36,7 +36,7 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Detailed save map:** [SD Gundam Eiyuuden: Kishi Densetsu save map](SD-Gundam-Eiyuuden-Kishi-Densetsu-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-eiyuuden-kishi-densetsu/sd-gundam-eiyuuden-kishi-densetsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -47,13 +47,14 @@ No working codes are known yet; the entry screen was found in the game code.
 - To load, choose Continue (つづきから) on the title screen; when a valid save exists the cursor starts there, otherwise it starts on New Game (はじめから).
 - Do not switch off the power while the save message is on screen.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0xcf9-0x111c (1,060 bytes) <-> RAM 0x3980
-- SRAM 0x111e-0x1775 (1,624 bytes) <-> RAM 0x06a0
+- SRAM 0x111e-0x1775 (1,624 bytes) <-> RAM 0x6a0
 - SRAM 0x177a-0x1b9d (1,060 bytes) <-> RAM 0x3980
-- SRAM 0x1b9f-0x21f6 (1,624 bytes) <-> RAM 0x06a0
+- SRAM 0x1b9f-0x21f6 (1,624 bytes) <-> RAM 0x6a0
 
 **Checksum:** Each save copy carries a 16-bit checksum: the plain sum of its 0xA7C data bytes (the three B/E/C markers excluded), stored little-endian right after the C marker. At boot the title event handler runs the check command (d000:9136), which recomputes the sum over copy 0 and compares the markers; on mismatch it branches to the no-save path, so the title cursor starts on New Game instead of Continue. Verified by recomputing it over real saves made by playing.
 
@@ -67,7 +68,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -92,7 +93,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 457 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 457 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0110` (held, 2 bytes), `0112` (just pressed, 2 bytes), `0114` (just pressed, 2 bytes), `0116` (held, 1 byte), `0117` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `ebd4b37ade6df717f7b637747a4d3c45a6cca037`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `ebd4b37ade6df717f7b637747a4d3c45a6cca037`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://de.wikipedia.org/wiki/Liste_der_WonderSwan-Spiele) [4](https://ja.wikipedia.org/wiki/SDガンダム英雄伝).

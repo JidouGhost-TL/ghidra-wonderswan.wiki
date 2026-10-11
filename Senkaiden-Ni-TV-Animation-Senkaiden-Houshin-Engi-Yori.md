@@ -4,9 +4,9 @@
 
 <a href="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000150.png"><img src="images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/title-menus/f000150.png" width="224" alt="Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori screenshot"></a>
 
-**Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori** (Japanese: 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Graphic Research and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df9e831842072d9af613effbee7162229849de58`).
+**Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori** (Japanese: 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df9e831842072d9af613effbee7162229849de58`).
 
-**What's documented here:** 1 password with their effects; a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** 1 password with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,9 +18,9 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Ruled-out leads
 
-- **Music shop (not a debug feature)**: The words サウンド and テスト found in the cartridge belong to the in-game music shop, where you buy songs and can listen to them first; the screen also uses 曲番号 / 曲名 (track number / track name). It is a normal part of the game, not a hidden sound test. (works on the unmodified game)
+- **Music shop (not a debug feature):** The words サウンド and テスト found in the cartridge belong to the in-game music shop, where you buy songs and can listen to them first; the screen also uses 曲番号 / 曲名 (track number / track name). It is a normal part of the game, not a hidden sound test.
 
 ## Passwords and codes
 
@@ -48,7 +48,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Detailed save map:** [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori save map](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -60,10 +60,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 - To load, press START on the title screen: with a save present a menu appears with Continue already selected; press A to return to where you saved.
 - Without a save, START goes straight into the opening story. Saving also leaves a small progress note in the console's own memory for linked games to read.
 
+The game's save code uses battery-backed SRAM on the cartridge and the console's built-in EEPROM.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x7a90-0x7f5e (1,231 bytes) <-> RAM 0x0000
+- SRAM 0x7a90-0x7f5e (1,231 bytes) <-> RAM 0xd0
 
 **Checksum:** The save is protected by a 15-byte magic marker ("000925190422" + 00 FF 00) at 0x5900 plus a 2-byte rolling checksum at 0x7FFE over bytes 0x5900-0x7FFD: start A=B=0, and for each byte do B=2*B, A+=byte, B+=A (all 8-bit math), storing A then B. Writer 6000:417f-4189, checker 6000:41f5-41ff (subtracts the stored word, valid when zero). If either check fails at boot (6000:0ef0) or on the title screen (5000:0758), the whole 32 KB is cleared and the game starts the opening story with no Continue option; the internal-EEPROM link record has its own 1-byte XOR check.
 
@@ -84,7 +85,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -106,7 +107,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 327 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 327 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `00dc` (held, 2 bytes), `00de` (held, 1 byte), `00df` (held, 1 byte), `00e0` (previous frame, 2 bytes), `00e4` (just pressed, 2 bytes), `00e6` (just pressed, 1 byte), `00e7` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `df9e831842072d9af613effbee7162229849de58`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `df9e831842072d9af613effbee7162229849de58`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.wsx.wiki/game/senkaiden-ni) [4](https://www.PriceCharting.com/game/wonderswan-color/senkaiden-ni).

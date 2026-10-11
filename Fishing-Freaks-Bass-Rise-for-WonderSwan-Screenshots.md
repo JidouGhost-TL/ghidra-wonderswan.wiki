@@ -29,6 +29,6 @@ Part of [Fishing Freaks: Bass Rise for WonderSwan](Fishing-Freaks-Bass-Rise-for-
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/fishing-freaks-bass-rise-for-wonderswan/debug/r5c-consumer-watch-08-snap3000.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/debug/r5c-consumer-watch-08-snap3000.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/fishing-freaks-bass-rise-for-wonderswan/debug/screen-709771b67f.png"><img src="images/fishing-freaks-bass-rise-for-wonderswan/debug/screen-709771b67f.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

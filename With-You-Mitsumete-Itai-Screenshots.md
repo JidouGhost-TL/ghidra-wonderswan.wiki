@@ -33,6 +33,6 @@ Part of [With You: Mitsumete Itai](With-You-Mitsumete-Itai); all games: [Home](H
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/with-you-mitsumete-itai/debug/debug5m-s202-combo-shot_00100.png"><img src="images/with-you-mitsumete-itai/debug/debug5m-s202-combo-shot_00100.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/with-you-mitsumete-itai/debug/screen-1cc5a5f1e3.png"><img src="images/with-you-mitsumete-itai/debug/screen-1cc5a5f1e3.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

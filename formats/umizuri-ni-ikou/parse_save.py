@@ -10,11 +10,13 @@ in a 7-entry table shared with other games; the entry holds a 7-byte
 packed progress record plus a 0xAA marker.
 
 Usage:
-  python3 parse_save.py <save file> [more files]   decode image(s) to JSON
-  python3 parse_save.py --fix <in> <out>            rewrite checksum(s)
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
 
-There is no stored checksum: --fix only verifies validity and copies
-the image unchanged (exit 0 when valid, 1 when not).
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 import json
@@ -162,23 +164,17 @@ def decode_image(data, name="<input>"):
 
 
 def main(argv):
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
             print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
             return 2
-        data = open(argv[2], "rb").read()
-        res = decode_image(data, argv[2])
-        # No stored checksum exists; validity is key + AA marker, which an
-        # edit would not break. Copy through unchanged when valid.
-        if res["valid"]:
-            open(argv[3], "wb").write(data)
-            print(json.dumps({"file": argv[2], "valid": True,
-                              "checksum_ok": res["checksum_ok"],
-                              "note": "no stored checksum; copied unchanged"},
-                             indent=2))
-            return 0
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 1
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2:
         print(__doc__.strip().splitlines()[-4:])
         print("usage: parse_save.py <save file> [more files] | --fix <in> <out>",

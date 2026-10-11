@@ -4,9 +4,9 @@
 
 <a href="images/xi-sai-little/title-menus/f000450.png"><img src="images/xi-sai-little/title-menus/f000450.png" width="224" alt="XI [sai] Little screenshot"></a>
 
-**XI [sai] Little** (Japanese: Xi［sai］Little) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by MBI and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`).
+**XI [sai] Little** (Japanese: Xi［sai］Little) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by MBI and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Ruled-out leads
 
-- **Sound sample names (not a debug feature)**: The sound data keeps the original names of the recorded sound samples it was built from (some in Japanese, such as "ウッキー1" and "スペシャル2"). They are leftovers in the data, not a sound test or other menu. (removed; only traces are left)
+- **Sound sample names (not a debug feature):** The sound data keeps the original names of the recorded sound samples it was built from (some in Japanese, such as "ウッキー1" and "スペシャル2"). They are leftovers in the data, not a sound test or other menu.
 
 ## Save data
 
 **Detailed save map:** [XI [sai] Little save map](XI-sai-Little-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/xi-sai-little/xi-sai-little.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -39,10 +39,11 @@ Developer leftovers found in the game code. None of them can be reached in the g
 - To load: at the title screen press START; when LOAD DATA? appears, press A for YES (LOAD FINISHED is shown).
 - A second copy of the save is kept automatically and is used if the first one is damaged.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x3550-0x3a87 (1,336 bytes) <-> RAM 0x121b8
+- SRAM 0x3550-0x3a87 (1,336 bytes) <-> SRAM window 0x121b8
 
 **Checksum:** 16-bit sum of the 0x528 payload bytes at block offsets +0x10..+0x537, stored little-endian at offset +0x0e; written by f000:85f2-860b (twin f000:8d5a-8d73) and checked by f000:80ec-8105 (twin f000:8e0c-8e25). On mismatch the loader copies the backup block over the main block and retries; if the checksum still fails after 2 tries it shows a bad-data message and returns to the LOAD DATA? prompt, and if the title text is bad in both copies it boots with default records as if no save existed.
 
@@ -56,7 +57,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (the part shared by the older tile sets).
@@ -73,9 +74,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 43 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 43 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0010` (held, 2 bytes), `0014` (just pressed, 2 bytes), `0018` (held, 2 bytes); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/games/company/7237-bandai) [4](https://www.gamesdatabase.org/game/bandai-wonderswan-color/xi-sai-little) [5](https://www.PriceCharting.com/game/wonderswan-color/xi-sai-little).
 
 <details><summary>Text found in the ROM (4 strings: debug messages 4)</summary>

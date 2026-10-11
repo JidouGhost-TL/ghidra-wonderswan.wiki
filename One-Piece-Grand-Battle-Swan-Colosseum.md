@@ -4,7 +4,7 @@
 
 <a href="images/one-piece-grand-battle-swan-colosseum/title-menus/f000992.png"><img src="images/one-piece-grand-battle-swan-colosseum/title-menus/f000992.png" width="224" alt="One Piece: Grand Battle Swan Colosseum screenshot"></a>
 
-**One Piece: Grand Battle Swan Colosseum** (Japanese: From TV animation ONE PIECE グランドバトル 〜スワンコロシアム〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Dimps and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `01e765bf356cdcb413bfd27c6321f7449465766a`).
+**One Piece: Grand Battle Swan Colosseum** (Japanese: From TV animation ONE PIECE グランドバトル 〜スワンコロシアム〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `01e765bf356cdcb413bfd27c6321f7449465766a`).
 
 **What's documented here:** link cable test, build version screen, stage select (battle test) that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Link cable test
 
-**Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in Mesen 2.
 
 A developer screen titled "DEBUG NETWORK" for testing two consoles over the link cable. It shows READY; pressing A switches to WAIT NET SYNC while it waits for the other console.
 
@@ -46,7 +46,7 @@ A developer screen titled "DEBUG NETWORK" for testing two consoles over the link
 
 ### Build version screen
 
-**Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in Mesen 2.
 
 A leftover developer screen showing the build label "ROM VER.0.031 02/05/27" and a six-digit number whose meaning is not known. With this patch it is also the starting point for the other two developer screens: START opens the stage select, A the link cable test.
 
@@ -65,7 +65,7 @@ A leftover developer screen showing the build label "ROM VER.0.031 02/05/27" and
 
 ### Stage select (battle test)
 
-**Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in Mesen 2.
 
 A developer screen that lists 12 stages, each started by its own button: STAGE01-04 by Y1-Y4, STAGE05-08 by X1-X4, STAGE09 by A, STAGE10 by B, STAGE11 by START+A, STAGE12 by START+B. The battle starts at once on the chosen stage.
 
@@ -87,11 +87,11 @@ A developer screen that lists 12 stages, each started by its own button: STAGE01
 <tr><td valign="top"><a href="images/one-piece-grand-battle-swan-colosseum/debug/op-stage12-battle.png"><img src="images/one-piece-grand-battle-swan-colosseum/debug/op-stage12-battle.png" width="224" alt="START+B: stage 12, with a different on-screen display"></a><br><sub>START+B: stage 12, with a different on-screen display</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Developer switch names (no way in)**: The game still holds the names of 12 developer switches, such as skipping scenes, showing everything, playing every sound, a fixed random seed, a maximum gauge setting and a link-play counter. The code that reads these switches has not been found, so they cannot be turned on yet. (partly left in the code; no way in)
+- **Developer switch names (no way in)**: The game still holds the names of 12 developer switches, such as skipping scenes, showing everything, playing every sound, a fixed random seed, a maximum gauge setting and a link-play counter. The code that reads these switches has not been found, so they cannot be turned on yet. (not reachable yet; lead only)
 
 ## Link play
 
@@ -107,7 +107,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -131,9 +131,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 397 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 397 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `000e` (just pressed, 1 byte), `000f` (just pressed, 1 byte), `018f` (just pressed, 1 byte), `0195` (just pressed, 1 byte), `3860` (held, 1 byte), `3861` (held, 1 byte), `3862` (held, 1 byte), `3863` (held, 1 byte), `3866` (just pressed, 1 byte), `3867` (just pressed, 1 byte), `3868` (just released, 1 byte), `3869` (just released, 1 byte), `386a` (just pressed, 1 byte), `386b` (just pressed, 1 byte), `f860` (previous frame, 2 bytes), `f862` (held, 2 bytes), `f866` (just pressed, 2 bytes), `f868` (just released, 2 bytes), `f86a` (just pressed, 1 byte), `f86b` (just pressed, 1 byte), `1018f` (just pressed, 1 byte), `10195` (just pressed, 1 byte), `110ce` (just pressed, 1 byte), `110cf` (just pressed, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 20=START, 40=A, 80=B.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `01e765bf356cdcb413bfd27c6321f7449465766a`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `01e765bf356cdcb413bfd27c6321f7449465766a`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://boardgamegeek.com/videogameversion/22937/jp-wonderswan-color) [4](https://kotaku.com/games/one-piece-grand-battle-swan-colosseum) [5](https://www.video-games-museum.com/en/game/From-TV-Animation-One-Piece-Grand-Battle-Swan-Colosseum/36/5/17126).
 
 <details><summary>Text found in the ROM (15 strings: debug messages 13, title and build text 1, version 1)</summary>

@@ -62,6 +62,10 @@ WSEmulate.java <outdir> [frames=1500] [insns/frame=40000] [stopAt|-] [shotEvery=
 | `input-script` | Button script replacing the default Start/A input ([format](Emulator#input)). |
 | `environment` | Comma-separated `key=value` settings: `model=mono` or `model=color`, `cyc=0` or `1`, `hp=0` or `1`, `eep=XX`, `owner=NAME[:volume]`, `trace=FROM[:LIMIT]`, `sig=0` or `1` ([details](Emulator#environment-options)). An unknown key is an error. |
 
+`WSEmulate` defaults to 40,000 instructions per frame; the [analyzer](Analyzers#options) defaults
+to 15,000. Set a matching budget explicitly when comparing recordings. With `cyc=1`, cycles
+determine frames and this budget is ignored.
+
 Output files:
 
 | File | Contents |

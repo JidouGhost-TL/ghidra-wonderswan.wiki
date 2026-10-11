@@ -35,6 +35,6 @@ Part of [Rainbow Islands: Putty's Party](Rainbow-Islands-Puttys-Party); all game
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/rainbow-islands-puttys-party/debug/r5c-consumer-watch-20-snap3000.png"><img src="images/rainbow-islands-puttys-party/debug/r5c-consumer-watch-20-snap3000.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/rainbow-islands-puttys-party/debug/screen-8ecdd9a75a.png"><img src="images/rainbow-islands-puttys-party/debug/screen-8ecdd9a75a.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

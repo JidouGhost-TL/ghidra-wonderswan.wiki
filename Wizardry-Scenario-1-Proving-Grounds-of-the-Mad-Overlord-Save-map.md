@@ -2,9 +2,9 @@
 
 Part of [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/wizardry-scenario-1-proving-grounds-of-the-mad-overlord.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (53 fields, 31 confirmed)
@@ -69,27 +69,29 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (19)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x12fb2-12fc1 | 16 | sram_sig_wiz1 | code 2000:4A60 compare/format; boot-time reads | 2000:4A60 (format) |
-| 0x12fc2-1386d | 0x8ac | sram_roster | code 2000:4B74 defaults, 7000:2F6C..332D derived fields; diffs equip/drop/inn/class-change paths | 2000:4B74, 7000:2F6C family, 3000:34BF class change, castle menus |
-| 0x12fd7 | 1 | sram_rec0_ac | code 7000:30B1; equip diffs; verified save | 7000:30B1 |
-| 0x12ff0 | 1 | sram_rec0_maze_slot | code 2000:21009, 2000:0CF6, maze-bank collector | 2000:0CF6 (slot allocator) |
-| 0x12ff2-1300d | 28 | sram_rec0_spells | code 3000:28C9/28DC creation, 3000:34BF rewrite; defaults | 2000:4B74, 3000:28C9/28DC, 3000:34BF |
-| 0x13020-13025 | 6 | sram_rec0_exp | code 2000:61DD print, 3000:349B zero on class change; level-2-needs-1000 screen | maze battle rewards (unresolved) |
-| 0x13026-1302b | 6 | sram_rec0_gold | code 2000:6520 print, 2000:0CB7 saturating add, 3000:4512 pool; G.P. screens | 2000:0CB7 (battle/shop rewards), 3000:4512 (pool) |
-| 0x12fdf | 1 | sram_rec0_age | code 2000:1260, 3000:34B3 (+5 class change) | 2000:1260, 3000:34B3, 2000:4B74 |
-| 0x1386e | 2 | sram_options | code 2000:4A60, 2000:25F0E table switch; bit tests; setters 3000:3D5D/0x176AEE | 2000:4A60 (format=0), 3000:3D5D (bit15), maze bank (bit14), options menu |
-| 0x13870-138ea | 0x7b | sram_shop_stock | code 2000:4C90 from ROM 2000:4CBC | 2000:4C90 |
-| 0x138ec-13bdb | 0x2f0 | sram_counters | code 2000:123E increments from encounter list | 2000:123E |
-| 0x13bdc | 1 | sram_roster_count | code 2000:4B74, 2000:20B98, 2000:20ACF | 2000:4B74, 2000:20ACF |
-| 0x13bdd | 1 | sram_msg_speed | code 3000:0C0E menu store; 3000:00B5/8B1F delay-table index | 3000:0C0E (menu), 2000:4A60 (format=9) |
-| 0x13bde-13bf1 | 20 | sram_maze_slots | code 2000:0CF6 alloc, 2000:21009 cleanup | 2000:0CF6 |
-| 0x140f4-140fd | 10 | sram_list_40f4 | code 2000:4A60 format write; no readers found | 2000:4A60 |
-| 0x14110-14115 | 6 | sram_text_wiz_s | code 2000:4CF7; no readers found | 2000:4CF7 |
-| 0x14152-14155 | 4 | sram_checksum | code 2000:4D18/4D3F; proven on all 177 saves | 2000:4D3F (34 far-call sites) |
-| 0x14322-154b5 | 0x1194 | sram_backup | code 2000:4D57/4D80; older/newer pairs in saves | 2000:4D57 (4 sites) |
-| 0x17ff0-17fff | 16 | sram_sig_bandai | code 2000:4A60; boot-time reads | 2000:4A60 |
+| SRAM window 0x12fb2-12fc1 | 16 | sram_sig_wiz1 | code 2000:4A60 compare/format; boot-time reads | 2000:4A60 (format) |
+| SRAM window 0x12fc2-1386d | 0x8ac | sram_roster | code 2000:4B74 defaults, 7000:2F6C..332D derived fields; diffs equip/drop/inn/class-change paths | 2000:4B74, 7000:2F6C family, 3000:34BF class change, castle menus |
+| SRAM window 0x12fd7 | 1 | sram_rec0_ac | code 7000:30B1; equip diffs; verified save | 7000:30B1 |
+| SRAM window 0x12ff0 | 1 | sram_rec0_maze_slot | code 2000:21009, 2000:0CF6, maze-bank collector | 2000:0CF6 (slot allocator) |
+| SRAM window 0x12ff2-1300d | 28 | sram_rec0_spells | code 3000:28C9/28DC creation, 3000:34BF rewrite; defaults | 2000:4B74, 3000:28C9/28DC, 3000:34BF |
+| SRAM window 0x13020-13025 | 6 | sram_rec0_exp | code 2000:61DD print, 3000:349B zero on class change; level-2-needs-1000 screen | maze battle rewards (unresolved) |
+| SRAM window 0x13026-1302b | 6 | sram_rec0_gold | code 2000:6520 print, 2000:0CB7 saturating add, 3000:4512 pool; G.P. screens | 2000:0CB7 (battle/shop rewards), 3000:4512 (pool) |
+| SRAM window 0x12fdf | 1 | sram_rec0_age | code 2000:1260, 3000:34B3 (+5 class change) | 2000:1260, 3000:34B3, 2000:4B74 |
+| SRAM window 0x1386e | 2 | sram_options | code 2000:4A60, 2000:25F0E table switch; bit tests; setters 3000:3D5D/0x176AEE | 2000:4A60 (format=0), 3000:3D5D (bit15), maze bank (bit14), options menu |
+| SRAM window 0x13870-138ea | 0x7b | sram_shop_stock | code 2000:4C90 from ROM 2000:4CBC | 2000:4C90 |
+| SRAM window 0x138ec-13bdb | 0x2f0 | sram_counters | code 2000:123E increments from encounter list | 2000:123E |
+| SRAM window 0x13bdc | 1 | sram_roster_count | code 2000:4B74, 2000:20B98, 2000:20ACF | 2000:4B74, 2000:20ACF |
+| SRAM window 0x13bdd | 1 | sram_msg_speed | code 3000:0C0E menu store; 3000:00B5/8B1F delay-table index | 3000:0C0E (menu), 2000:4A60 (format=9) |
+| SRAM window 0x13bde-13bf1 | 20 | sram_maze_slots | code 2000:0CF6 alloc, 2000:21009 cleanup | 2000:0CF6 |
+| SRAM window 0x140f4-140fd | 10 | sram_list_40f4 | code 2000:4A60 format write; no readers found | 2000:4A60 |
+| SRAM window 0x14110-14115 | 6 | sram_text_wiz_s | code 2000:4CF7; no readers found | 2000:4CF7 |
+| SRAM window 0x14152-14155 | 4 | sram_checksum | code 2000:4D18/4D3F; proven on all 177 saves | 2000:4D3F (34 far-call sites) |
+| SRAM window 0x14322-154b5 | 0x1194 | sram_backup | code 2000:4D57/4D80; older/newer pairs in saves | 2000:4D57 (4 sites) |
+| SRAM window 0x17ff0-17fff | 16 | sram_sig_bandai | code 2000:4A60; boot-time reads | 2000:4A60 |
 
 ## Game code that changes saved values (44)
 

@@ -4,7 +4,7 @@
 
 <a href="images/shanghai-pocket/title-menus/f000538.png"><img src="images/shanghai-pocket/title-menus/f000538.png" width="224" alt="Shanghai Pocket screenshot"></a>
 
-**Shanghai Pocket** (Japanese: 上海Pocket) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Sunsoft. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`).
+**Shanghai Pocket** (Japanese: 上海Pocket) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Sunsoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`).
 
 **What's documented here:** system check screen, scene select menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### System check screen
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
 A hidden hardware check screen from the game's underlying Sammy "Swan OS" framework. It shows a credit header ("Sammy Special Version / Swan OS level2.11 / Swan Shanghai Program / By SUNSOFT") and three live sections: pad check (the buttons you hold show in this row), system check (timer and counter values) and sound check.
 
@@ -45,7 +45,7 @@ A hidden hardware check screen from the game's underlying Sammy "Swan OS" framew
 
 ### Scene select menu
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
 A developer list titled "SampleMasterMode" that jumps straight to any part of the game: Title, MainMenu, ShangHaiMode, StageSelectAndMode, StageClearGraphics, ChallengeMode, ChallengeGame, ChallengeClear, KongKongMode, KongKongRanking, GoldRushMode, GoldRushRanking, Configuretion, "Sample->Level Selecter" and "OS.Return->Main". X1 / X3 move the cursor and START runs the highlighted entry.
 
@@ -69,7 +69,7 @@ A developer list titled "SampleMasterMode" that jumps straight to any part of th
 
 **Detailed save map:** [Shanghai Pocket save map](Shanghai-Pocket-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -80,12 +80,13 @@ A developer list titled "SampleMasterMode" that jumps straight to any part of th
 - Cleared SHANGHAI zodiac boards, CHALLENGE progress with times and undos, and the KONG KONG and GOLD RUSH high scores are also kept automatically.
 - Just switch the game on to continue: the stored options and progress are used straight away.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x7e00-0x7f1f (288 bytes) <-> RAM 0x17e00
+- SRAM 0x7e00-0x7f1f (288 bytes) <-> SRAM window 0x17e00
 
-**Checksum:** None. The save is protected only by the 4-byte signature "MS" 01 03 at SRAM 0x7e00: at power-on the boot check (9000:828c) compares those 4 bytes and, on any mismatch, reformats the whole 0x120-byte block from ROM defaults. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The save is protected only by the 4-byte signature "MS" 01 03 at SRAM 0x7e00: at power-on the boot check (9000:828c) compares those 4 bytes and, on any mismatch, reformats the whole 0x120-byte block from ROM defaults.
 
 **What the save holds:** 22 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: TIME, Shanghai: LEVEL, Shanghai: ROW1 tile design, Shanghai: ROW2 tile design, console owner data.
 
@@ -97,7 +98,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
 
@@ -110,9 +111,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 178 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 178 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `07e0` (held, 1 byte), `07e1` (held, 1 byte), `07e2` (held, 1 byte), `07e3` (held, 1 byte), `07e4` (held, 1 byte), `07e5` (held, 1 byte), `07e6` (held, 1 byte), `07e7` (held, 1 byte), `07e8` (held, 1 byte), `07e9` (held, 1 byte), `07ee` (held, 1 byte), `07ef` (held, 1 byte), `07f0` (held, 1 byte), `07f1` (held, 1 byte), `0e80` (held, 1 byte), `0e81` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B.
-- **ROM:** 512 KB (4 Mbit), Bandai 2001 mapper; SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`.
+- **ROM:** 512 KiB (4 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧).
 
 <details><summary>Text found in the ROM (17 strings: copyright notices 3, staff credits 3, debug messages 5, library 4, version 2)</summary>

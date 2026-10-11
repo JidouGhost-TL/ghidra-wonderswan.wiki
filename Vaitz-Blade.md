@@ -4,7 +4,7 @@
 
 <a href="images/vaitz-blade/title-menus/f000534.png"><img src="images/vaitz-blade/title-menus/f000534.png" width="224" alt="Vaitz Blade screenshot"></a>
 
-**Vaitz Blade** (Japanese: ヴァイツブレイド) is a WonderSwan game. **Release:** Japan: 24 June 1999. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `cfb877f0988920c8fe4da5cdd7583197799df621`).
+**Vaitz Blade** (Japanese: ヴァイツブレイド) is a WonderSwan game. **Release:** Japan: 24 June 1999. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `cfb877f0988920c8fe4da5cdd7583197799df621`).
 
 **What's documented here:** developer scene select that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Developer scene select
 
-**Needs a patch:** [download scene-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/vaitz-blade/scene-select.ips) (28 bytes) · Tested in an emulator.
+**Needs a patch:** [download scene-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/vaitz-blade/scene-select.ips) (28 bytes) · Tested in Mesen 2.
 
 A 22-entry developer menu (build date "99/05/22 18:57:10") that jumps to any part of the game: MAP SELECT, TRADE CENTER, GAME START, SHOOTING, ENDING, BABEL TOWER DEMO, ARENA, AUCTION, ITEM DEBUG, CLIFF DEMO, BABEL MAP DEMO, CHR LIST CHECK (character records), ITEM LIST CHECK (item records), FACE TEST (character faces), ITEM SHOP, INN, END ROLL, WAR DEMO, FILE SELECT, TITLE, CAB TEST and BATTLE DEBUG. MAP SELECT is a warp editor (map, event, flags, X and Y position, encounters, music, effects); CAB TEST opens a battle test menu (effect check, ability check and more) and BATTLE DEBUG a battle setup page. The same patch restores two other button codes: A+B+START runs the game at 7x speed, and A+B+Y4 jumps to another scene (not identified).
 
@@ -50,24 +50,21 @@ A 22-entry developer menu (build date "99/05/22 18:57:10") that jumps to any par
 <tr><td valign="top"><a href="images/vaitz-blade/debug/vb-end-roll.png"><img src="images/vaitz-blade/debug/vb-end-roll.png" width="224" alt="END ROLL plays the ending text (伝説によれば...)"></a><br><sub>END ROLL plays the ending text (伝説によれば...)</sub></td><td valign="top"><a href="images/vaitz-blade/debug/vb-exit-to-select.png"><img src="images/vaitz-blade/debug/vb-exit-to-select.png" width="224" alt="A+B+Y2 inside an entry returns to the scene select"></a><br><sub>A+B+Y2 inside an entry returns to the scene select</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Ruled-out leads
 
-Found in the game code, but not reachable in the game and without a patch:
-
-- **Link error message (not a debug feature)**: 通信エラーです。 is an ordinary message shown to players when a link-cable connection fails. It is not a developer feature. (works on the unmodified game)
+- **Link error message (not a debug feature):** 通信エラーです。 is an ordinary message shown to players when a link-cable connection fails. It is not a developer feature.
 
 ## Link play
 
 Two players can trade or exchange with two consoles and a link cable.
 Modes: 通信でトレード, オークションに通信で参加.
 Menu text: 通信でトレードすれば; オークションに通信で参加.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
 <table>
-<tr><td valign="top"><a href="images/vaitz-blade/link-play/consoleA.png"><img src="images/vaitz-blade/link-play/consoleA.png" width="224" alt="Console A: trade confirmation"></a><br><sub>Console A: trade confirmation</sub></td><td valign="top"><a href="images/vaitz-blade/link-play/consoleB.png"><img src="images/vaitz-blade/link-play/consoleB.png" width="224" alt="Console B: trade confirmation"></a><br><sub>Console B: trade confirmation</sub></td><td valign="top"><a href="images/vaitz-blade/link-play/consoleA-2.png"><img src="images/vaitz-blade/link-play/consoleA-2.png" width="224" alt="Console A: trade completed"></a><br><sub>Console A: trade completed</sub></td></tr>
-<tr><td valign="top"><a href="images/vaitz-blade/link-play/consoleA-2.png"><img src="images/vaitz-blade/link-play/consoleA-2.png" width="224" alt="Console B: trade completed"></a><br><sub>Console B: trade completed</sub></td></tr>
+<tr><td valign="top"><a href="images/vaitz-blade/link-play/consoleA.png"><img src="images/vaitz-blade/link-play/consoleA.png" width="224" alt="Console A: trade confirmation"></a><br><sub>Console A: trade confirmation</sub></td><td valign="top"><a href="images/vaitz-blade/link-play/consoleB.png"><img src="images/vaitz-blade/link-play/consoleB.png" width="224" alt="Console B: trade confirmation"></a><br><sub>Console B: trade confirmation</sub></td><td valign="top"><a href="images/vaitz-blade/link-play/consoleA-2.png"><img src="images/vaitz-blade/link-play/consoleA-2.png" width="224" alt="Both consoles show the same screen: trade completed"></a><br><sub>Both consoles show the same screen: trade completed</sub></td></tr>
 </table>
 
 
@@ -79,7 +76,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -104,9 +101,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 341 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 341 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0153` (held, 2 bytes), `0155` (just pressed, 1 byte), `0156` (just pressed, 1 byte), `0157` (held, 1 byte), `0158` (held, 1 byte), `0159` (held, 1 byte), `015a` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `cfb877f0988920c8fe4da5cdd7583197799df621`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `cfb877f0988920c8fe4da5cdd7583197799df621`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](http://gamefaqs.gamespot.com/wonderswan/576629-vaitz-blade/data).
 
 <details><summary>Text found in the ROM (12 strings: staff credits 9, debug messages 3)</summary>

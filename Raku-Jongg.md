@@ -4,7 +4,7 @@
 
 <a href="images/raku-jongg/title-menus/f000466.png"><img src="images/raku-jongg/title-menus/f000466.png" width="224" alt="Raku Jongg screenshot"></a>
 
-**Raku Jongg** (Japanese: 落雀) is a WonderSwan Color game. **Release:** Japan: 31 May 2001. It was developed by Enterbrain and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`).
+**Raku Jongg** (Japanese: 落雀) is a WonderSwan Color game. **Release:** Japan: 31 May 2001. It was developed by Enterbrain and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`).
 
 **What's documented here:** its online (WonderGate) features; screenshots and technical notes.
 
@@ -34,7 +34,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
 
@@ -51,9 +51,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 68 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 68 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0114` (previous frame, 2 bytes), `0116` (held, 2 bytes), `0118` (just pressed, 2 bytes), `011a` (just released, 2 bytes), `011c` (auto-repeat, 2 bytes), `1dc8` (just pressed, 1 byte), `1dc9` (just pressed, 1 byte), `1dca` (held, 1 byte), `1dcb` (held, 1 byte), `1dcc` (just pressed, 1 byte), `1dcd` (just pressed, 1 byte), `1dce` (held, 1 byte), `1dcf` (held, 1 byte), `1f88` (just pressed, 1 byte), `1f89` (just pressed, 1 byte), `1f8a` (held, 1 byte), `1f8b` (held, 1 byte), `1f8c` (just pressed, 1 byte), `1f8d` (just pressed, 1 byte), `1f8e` (held, 1 byte), `1f8f` (held, 1 byte), `c163` (held, 1 byte); bit values (hex): 1=Y2, 2=Y3, 4=Y4, 8=Y1, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `977d5830e45c78b9020e9d06a63a9ad6bc623745`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/63048/raku-jongg/releases/wonderswan-color/) [4](https://gamefaqs.gamespot.com/wsc/582060-raku-jongg).
 
 <details><summary>Text found in the ROM (4 strings: library 4)</summary>

@@ -4,7 +4,7 @@
 
 <a href="images/uchuu-senkan-yamato/title-menus/f000562.png"><img src="images/uchuu-senkan-yamato/title-menus/f000562.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a>
 
-**Uchuu Senkan Yamato** (Japanese: 宇宙戦艦ヤマト) is a WonderSwan Color game. **Release:** Japan: 8 February 2001. It was published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`).
+**Uchuu Senkan Yamato** (Japanese: 宇宙戦艦ヤマト) is a WonderSwan Color game. **Release:** Japan: 8 February 2001. It was published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`).
 
 **What's documented here:** developer debug menu, combat setup editor and combat demo, event debug mode, bonus sound and demo test and more that you can open with a patch from this page; how its code entry works; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
@@ -27,7 +27,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug menu
 
-**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
 
 The "YAMATO DEBUG MENU" with SCENE, BGM and SE numbers and a build date "00/12/10 18:18:01". SCENE jumps to any part of the game: 2 tactical map, 3 game debug, 4 event debug, 22 combat setup, 40 and 41 the bonus sound and demo test, 43 combat demo; numbers outside the list run garbage. The same patch also restores three other in-game button codes: hold A+B and press Y3 for 7x fast forward, A+B+Y1 to jump to scene 5, A+B+Y2 to switch between black-and-white and colour.
 
@@ -48,7 +48,7 @@ The "YAMATO DEBUG MENU" with SCENE, BGM and SE numbers and a build date "00/12/1
 
 ### Combat setup editor and combat demo
 
-**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
 
 Two developer scenes reached from the debug menu. SCENE 22 is an editor for a test battle: the attacking unit (先手ユニット) and its weapon (武装), the background (背景), attack states, specials, advantage (有利不利) and the defending unit (後手ユニット). SCENE 43 plays a battle animation.
 
@@ -72,7 +72,7 @@ Two developer scenes reached from the debug menu. SCENE 22 is an editor for a te
 
 ### Event debug mode
 
-**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
 
 An "EVENT DEBUG MODE" screen for playing any story event: choose STAGE, SCENE and EVENT, set story flags (FLAG-H, FLAG-L) and a COUNT value, then press A to run the event.
 
@@ -96,7 +96,7 @@ An "EVENT DEBUG MODE" screen for playing any story event: choose STAGE, SCENE an
 
 ### Bonus sound and demo test
 
-**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
 
 A finished-looking "オマケ" (bonus) screen with BGM, SE and DEMO numbers, player buttons and EXIT; the help line reads "音楽のテストを行います" for music and "デモのテストを行います" for demos. It may be a bonus mode that was cut rather than a pure developer tool.
 
@@ -121,7 +121,7 @@ A finished-looking "オマケ" (bonus) screen with BGM, SE and DEMO numbers, pla
 
 ### Tactical map and game debug mode
 
-**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
 
 TACTICAL MAP (SCENE 2) and "GAME DEBUG MODE" (SCENE 3) screens with STAGE, SCENE, MAP and ID values; A starts the tactical map battle of the chosen stage, so any stage can be played directly.
 
@@ -143,11 +143,11 @@ TACTICAL MAP (SCENE 2) and "GAME DEBUG MODE" (SCENE 3) screens with STAGE, SCENE
 <tr><td valign="top"><a href="images/uchuu-senkan-yamato/debug/scene2-tactical-map-launched.png"><img src="images/uchuu-senkan-yamato/debug/scene2-tactical-map-launched.png" width="224" alt="Starting the tactical map: the battle map at turn 1."></a><br><sub>Starting the tactical map: the battle map at turn 1.</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-tactical-stage4.png"><img src="images/uchuu-senkan-yamato/debug/ym-tactical-stage4.png" width="224" alt="TACTICAL MAP DEBUG MODE: X2 three times sets STAGE 004"></a><br><sub>TACTICAL MAP DEBUG MODE: X2 three times sets STAGE 004</sub></td><td valign="top"><a href="images/uchuu-senkan-yamato/debug/ym-tactical-stage4-map.png"><img src="images/uchuu-senkan-yamato/debug/ym-tactical-stage4-map.png" width="224" alt="A starts the stage 4 map battle (TURN 01 ENEMY PHASE)"></a><br><sub>A starts the stage 4 map battle (TURN 01 ENEMY PHASE)</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Error screen (register dump)**: The game has a crash screen meant to show the processor's register values when an internal check fails; many places in the program can call it, and it then stops the game. No player input reaches it in normal play: it runs only when one of the game's internal checks fails. It was entered once by forcing it with a debugger, but the text did not show up readably. (hidden in the unmodified game)
+- **Error screen (register dump)**: The game has a crash screen meant to show the processor's register values when an internal check fails; many places in the program can call it, and it then stops the game. No player input reaches it in normal play: it runs only when one of the game's internal checks fails. It was entered once by forcing it with a debugger, but the text did not show up readably. (not reachable yet; lead only)
 
 ## Passwords and codes
 
@@ -169,7 +169,7 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Detailed save map:** [Uchuu Senkan Yamato save map](Uchuu-Senkan-Yamato-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uchuu-senkan-yamato/uchuu-senkan-yamato.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -180,11 +180,12 @@ No working codes are known yet; the entry screen was found in the game code.
 - There are two save files; each is also kept as a hidden backup copy that the game uses to repair the file at power-on if it is damaged.
 - To load: on the title menu pick Load and choose the file; if a suspend record exists the title offers Resume instead.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x10-0x1b4 (421 bytes) <-> RAM 0x113df
-- SRAM 0x6a4-0x1393 (3,312 bytes) <-> RAM 0x113df
+- SRAM 0x10-0x1b4 (421 bytes) <-> SRAM window 0x113df
+- SRAM 0x6a4-0x1393 (3,312 bytes) <-> SRAM window 0x113df
 
 **Checksum:** Each file record starts with a 16-bit check word: the low byte is the XOR of the 0x1A3 bytes after it and the high byte is their 8-bit sum (computed by c000:CA85); the suspend record uses the same scheme over 0xCEE bytes (c000:CE42). A record counts as valid only when the check word matches and the next 6 bytes read "YAMATO" (c000:CAC6/c000:CE5A). At power-on (c000:CD4F, called from reset 4000:4222) a file that fails is restored from its backup copy, a good file refreshes its backup, and a file whose backup fails too is erased.
 
@@ -206,7 +207,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -234,9 +235,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 603 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 603 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0365` (held, 2 bytes), `0367` (just pressed, 1 byte), `0368` (just pressed, 1 byte), `0369` (held, 1 byte), `036a` (held, 1 byte), `036b` (held, 1 byte), `036c` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/580428-uchuu-senkan-yamato) [4](https://gamefaqs.gamespot.com/gameboy/569734-uchuu-senkan-yamato/data).
 
 <details><summary>Text found in the ROM (22 strings: staff credits 9, debug messages 7, library 6)</summary>

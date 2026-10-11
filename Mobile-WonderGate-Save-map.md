@@ -2,7 +2,7 @@
 
 Part of [Mobile WonderGate](Mobile-WonderGate#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Sample save file:** [cartridge SRAM (524,288 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-wondergate/mobile-wondergate.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -57,27 +57,29 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (22)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10000 | 0x10000 | sram_bank0_live_ds | code fe01:0105 (DS=1000); diff test saves | (all program code) |
-| 0x1ee98 | 0x20 | sram_version_stamp | code fe01:01eb/fe01:030a; diff boot->a test save | fe01:030a |
-| 0x1eeb8 | 0x2 | cfg_image_display | diff test saves, a test save verified; code lin efe49, fe01:04be | lin efe49 (xor 1), fe01:04be (default), lin efe1a (cancel restore) |
-| 0x1eeba | 0x1 | cfg_text_encoding | diff test saves; code fe01:04c4 | lin efb59/efbf8/efc3f (settings screen), fe01:04c4 (default) |
-| 0x1eebb | 0x2 | cfg_landscape_size | diff test saves; code fe01:04cf | settings screen (indirect), fe01:04cf |
-| 0x1eebd | 0x2 | cfg_image_size | diff test saves; code fe01:04c9 | settings screen (indirect), fe01:04c9 |
-| 0x1eebf | 0x101 | cfg_home_page | code fe01:04d5; screen a test save | fe01:04d5 |
-| 0x1efc0 | 0x11 | cfg_dial_number | code fe01:04e5; screen a test save | fe01:04e5 |
-| 0x1efd1 | 0x21 | cfg_ppp_user | code fe01:04f5; sub-screen a test save | fe01:04f5 |
-| 0x1eff2 | 0x21 | cfg_ppp_password | code fe01:0505; sub-screen a test save | fe01:0505 |
-| 0x1f013 | 0x61 | cfg_server_1 | code fe01:0515, fe01:029f | fe01:0515, fe01:029f |
-| 0x1f074 | 0x61 | cfg_server_2 | code fe01:0525, fe01:02af | fe01:0525, fe01:02af |
-| 0x1f0d5 | 0xf | cfg_conn_numbers | code fe01:0550 | fe01:0550-0574 |
-| 0x1f0e4 | 0x22b | cfg_conn_group_a | code fe01:0582-0615 | fe01:0582-0615 |
-| 0x1f30f | 0x1dd | cfg_conn_group_b | code fe01:061e-0671 | fe01:061e-0671 |
-| 0x1f4ec | 0x634 | cfg_undo_copy | code lin efac1/efe1a | lin efac1 |
-| 0x1fb20 | 0x1 | startup_app | code fe01:00a0 | fe01:00cf, fe01:1e52, menu code |
-| 0x1fb21 | 0x1 | return_screen | code lin efd24 | lin efd24 |
-| 0x1fff0 | 0x2 | live_checksum | code fe01:1cbb | fe01:1cbb |
+| SRAM window 0x10000 | 0x10000 | sram_bank0_live_ds | code fe01:0105 (DS=1000); diff test saves | (all program code) |
+| SRAM window 0x1ee98 | 0x20 | sram_version_stamp | code fe01:01eb/fe01:030a; diff boot->a test save | fe01:030a |
+| SRAM window 0x1eeb8 | 0x2 | cfg_image_display | diff test saves, a test save verified; code lin efe49, fe01:04be | lin efe49 (xor 1), fe01:04be (default), lin efe1a (cancel restore) |
+| SRAM window 0x1eeba | 0x1 | cfg_text_encoding | diff test saves; code fe01:04c4 | lin efb59/efbf8/efc3f (settings screen), fe01:04c4 (default) |
+| SRAM window 0x1eebb | 0x2 | cfg_landscape_size | diff test saves; code fe01:04cf | settings screen (indirect), fe01:04cf |
+| SRAM window 0x1eebd | 0x2 | cfg_image_size | diff test saves; code fe01:04c9 | settings screen (indirect), fe01:04c9 |
+| SRAM window 0x1eebf | 0x101 | cfg_home_page | code fe01:04d5; screen a test save | fe01:04d5 |
+| SRAM window 0x1efc0 | 0x11 | cfg_dial_number | code fe01:04e5; screen a test save | fe01:04e5 |
+| SRAM window 0x1efd1 | 0x21 | cfg_ppp_user | code fe01:04f5; sub-screen a test save | fe01:04f5 |
+| SRAM window 0x1eff2 | 0x21 | cfg_ppp_password | code fe01:0505; sub-screen a test save | fe01:0505 |
+| SRAM window 0x1f013 | 0x61 | cfg_server_1 | code fe01:0515, fe01:029f | fe01:0515, fe01:029f |
+| SRAM window 0x1f074 | 0x61 | cfg_server_2 | code fe01:0525, fe01:02af | fe01:0525, fe01:02af |
+| SRAM window 0x1f0d5 | 0xf | cfg_conn_numbers | code fe01:0550 | fe01:0550-0574 |
+| SRAM window 0x1f0e4 | 0x22b | cfg_conn_group_a | code fe01:0582-0615 | fe01:0582-0615 |
+| SRAM window 0x1f30f | 0x1dd | cfg_conn_group_b | code fe01:061e-0671 | fe01:061e-0671 |
+| SRAM window 0x1f4ec | 0x634 | cfg_undo_copy | code lin efac1/efe1a | lin efac1 |
+| SRAM window 0x1fb20 | 0x1 | startup_app | code fe01:00a0 | fe01:00cf, fe01:1e52, menu code |
+| SRAM window 0x1fb21 | 0x1 | return_screen | code lin efd24 | lin efd24 |
+| SRAM window 0x1fff0 | 0x2 | live_checksum | code fe01:1cbb | fe01:1cbb |
 | 0x60010 | 0xffe2 | sram_bank6_backup | code fe01:1c40/1691/1d3c; diff test saves | fe01:1c40 (via fe01:1691), fe01:1cbb (via fe01:175c) |
 | 0x6fff0 | 0x2 | backup_checksum | recomputed a test save; code fe01:1c40/1d3c | fe01:1c40, fe01:1cbb |
 | 0x70000 | 0x10000 | sram_bank7_download | code fe01:1dd7 | (download code, not seen) |

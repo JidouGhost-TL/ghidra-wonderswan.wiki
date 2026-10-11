@@ -4,7 +4,7 @@
 
 <a href="images/mahjong-touryuumon/title-menus/f000244.png"><img src="images/mahjong-touryuumon/title-menus/f000244.png" width="224" alt="Mahjong Touryuumon screenshot"></a>
 
-**Mahjong Touryuumon** (Japanese: 麻雀登龍門) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Chat Noir and published by Sammy. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `281079b22cb213ee4dda5c304b5b5be028130929`).
+**Mahjong Touryuumon** (Japanese: 麻雀登龍門) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Chat Noir and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `281079b22cb213ee4dda5c304b5b5be028130929`).
 
 **What's documented here:** system check screen, scene select list (@sample) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### System check screen
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
 A developer check screen from the game's underlying system software (it reads Sammy Special Version, Swan OS level 2.10 and a 1998 copyright line). It shows live values under pad check!!, system check!! and sound check!!. The released game is never built in the mode that shows it; the patch shows it when START is held at power-on.
 
@@ -44,7 +44,7 @@ A developer check screen from the game's underlying system software (it reads Sa
 
 ### Scene select list (@sample)
 
-**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in an emulator.
+**Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
 A developer list, headed @sample, that starts any of the game's screens directly. Left column: TITLE, MENU, BG, BG2-BG5, LINE, TENJIKU, TENSUU, TONAMENT, FREE_T, NAMEIN, Ending, Taisenkiroku; right column: Rule setup, Taisen mode, Option mode, Logo Display, File Mode, MAIN return and BOM return. X3 moves down one row (after Taisenkiroku it continues at the top of the right column); START runs the row. It follows the system check screen once the patch is applied.
 
@@ -66,17 +66,15 @@ A developer list, headed @sample, that starts any of the game's screens directly
 <tr><td valign="top"><a href="images/mahjong-touryuumon/debug/mj-sm-option.png"><img src="images/mahjong-touryuumon/debug/mj-sm-option.png" width="224" alt="Option mode: the オプション screen with BGM and SE."></a><br><sub>Option mode: the オプション screen with BGM and SE.</sub></td><td valign="top"><a href="images/mahjong-touryuumon/title-menus/f000396.png"><img src="images/mahjong-touryuumon/title-menus/f000396.png" width="224" alt="File Mode: three save slots, all NO DATA."></a><br><sub>File Mode: three save slots, all NO DATA.</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Ruled-out leads
 
-Found in the game code, but not reachable in the game and without a patch:
-
-- **Save data error and system halt screen (not a debug feature)**: An error path of the released game: when the save data fails its check at start-up, the game stops on a SYSTEM HALT!! screen. Not a hidden developer feature, but an error screen most players never see. It was seen once during random play in an emulator, after a records screen. We could not trigger it again on purpose: save memory filled with junk data starts normally (title screen, NO DATA file slots), so which saved values cause it is not known. (found in the code; we could not trigger it in the emulator)
+- **Save data error and system halt screen (not a debug feature):** An error path of the released game: when the save data fails its check at start-up, the game stops on a SYSTEM HALT!! screen. Not a hidden developer feature, but an error screen most players never see. It was seen once during random play in an emulator, after a records screen. We could not trigger it again on purpose: save memory filled with junk data starts normally (title screen, NO DATA file slots), so which saved values cause it is not known.
 
 ## Save data
 
 **Detailed save map:** [Mahjong Touryuumon save map](Mahjong-Touryuumon-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mahjong-touryuumon/mahjong-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -88,8 +86,9 @@ Found in the game code, but not reachable in the game and without a patch:
 - To load, choose your player file on the file screen at power-on and press A; B deletes a file.
 - The cartridge holds three player files; the Option settings (music, sound effects, match music) are shared by all three.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x7e00-0x7e05 (6 bytes) <-> RAM 0xd
 - SRAM 0x7e06-0x7ead (168 bytes) <-> RAM 0xd
@@ -116,7 +115,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (sets a background layer's scroll position and keeps a copy in memory).
 
@@ -129,9 +128,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 161 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 161 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `14f2` (held, 1 byte), `14f3` (held, 1 byte), `20fc` (held, 1 byte), `20fd` (held, 1 byte), `20fe` (held, 1 byte), `20ff` (held, 1 byte), `2100` (held, 1 byte), `2101` (held, 1 byte), `2102` (held, 1 byte), `2103` (held, 1 byte), `2104` (held, 1 byte), `2105` (held, 1 byte), `210a` (held, 1 byte), `210b` (held, 1 byte), `210c` (held, 1 byte), `210d` (held, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 10=Y1, 20=Y2, 40=Y3, 80=Y4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `281079b22cb213ee4dda5c304b5b5be028130929`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `281079b22cb213ee4dda5c304b5b5be028130929`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576613-mahjong-touryuumon).
 
 <details><summary>Text found in the ROM (6 strings: copyright notices 1, debug messages 1, library 3, version 1)</summary>

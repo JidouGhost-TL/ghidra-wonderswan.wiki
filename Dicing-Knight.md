@@ -4,7 +4,7 @@
 
 <a href="images/dicing-knight/title-menus/f000202.png"><img src="images/dicing-knight/title-menus/f000202.png" width="224" alt="Dicing Knight. screenshot"></a>
 
-**Dicing Knight.** (Japanese: Dicing Knight.) is a WonderSwan Color game. **Release:** Japan: 31 May 2004. It was developed by Platine Dispositif and published by ?. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1e4d8e8b3d16083968055cc76b604da91fa0a132`).
+**Dicing Knight.** (Japanese: Dicing Knight.) is a WonderSwan Color game. **Release:** Japan: 31 May 2004. It was developed by Platine Dispositif and published by Qute. A WonderWitch homebrew project later published as a retail cartridge by Qute; it is listed here as a WonderWitch retail release. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1e4d8e8b3d16083968055cc76b604da91fa0a132`).
 
 **What's documented here:** partial notes on its save data; developer leftovers found in the code; screenshots and technical notes.
 
@@ -18,16 +18,22 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+### Unconfirmed leads
 
-- **Internal error messages**: Fatal error texts from the small operating system the game runs on, such as "Internal Error: proc_exit() failed" and "*** FLASH WRITE ERROR". They appear only if the game's system breaks internally. (left in the code; no way in without a patch)
-- **Save data names (not a feature)**: Not a debug feature: internal names of the save files the game uses for dice and map data during normal saving. (works on the unmodified game)
-- **Removed command shell**: A leftover setting name (DISABLE_SHELL_RESUME) hints that the game's operating system once had a developer command shell. No shell text or commands remain in the game. (removed; only traces are left)
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Internal error messages**: Fatal error texts from the small operating system the game runs on, such as "Internal Error: proc_exit() failed" and "*** FLASH WRITE ERROR". They appear only if the game's system breaks internally. (not reachable yet; lead only)
+- **Removed command shell**: A leftover setting name (DISABLE_SHELL_RESUME) hints that the game's operating system once had a developer command shell. No shell text or commands remain in the game. (not reachable yet; lead only)
+
+### Ruled-out leads
+
+- **Save data names (not a feature):** Not a debug feature: internal names of the save files the game uses for dice and map data during normal saving.
 
 ## Save data
 
 **Detailed save map:** [Dicing Knight. save map](Dicing-Knight-Save-map): every field, where it sits and what it means.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
@@ -43,7 +49,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: WonderWitch (FreyaOS) display setup routine, used by games made with WonderWitch.
 
@@ -55,10 +61,10 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 155 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 155 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0250` (held, 2 bytes), `0252` (other, 2 bytes), `0254` (held|other, 1 byte), `0255` (held|other, 1 byte), `0258` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 2 MB (4 Mbit), Bandai 2003 mapper; SHA-1 `1e4d8e8b3d16083968055cc76b604da91fa0a132`.
-- **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://gamefaqs.gamespot.com/wsc/920960-dicing-knight-period/data) [4](https://www.mobygames.com/company/10679/platine-dispositif/games/).
+- **ROM:** 2 MiB (16 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2003 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `1e4d8e8b3d16083968055cc76b604da91fa0a132`.
+- **Sources** for the release date and developer: [1](https://gamefaqs.gamespot.com/wsc/920960-dicing-knight-period/data) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [4](https://www.mobygames.com/company/10679/platine-dispositif/games/).
 
 <details><summary>Text found in the ROM (12 strings: debug messages 8, library 2, version 2)</summary>
 

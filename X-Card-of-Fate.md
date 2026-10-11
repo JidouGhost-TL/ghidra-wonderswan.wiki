@@ -4,9 +4,9 @@
 
 <a href="images/x-card-of-fate/title-menus/f000566.png"><img src="images/x-card-of-fate/title-menus/f000566.png" width="224" alt="X: Card of Fate screenshot"></a>
 
-**X: Card of Fate** (Japanese: X CARD OF FATE) is a WonderSwan Color game. **Release:** Japan: 27 June 2002. It was developed by Access and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`).
+**X: Card of Fate** (Japanese: X CARD OF FATE) is a WonderSwan Color game. **Release:** Japan: 27 June 2002. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`).
 
-**What's documented here:** debug menu that you can open with a patch from this page; 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,11 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+### Unconfirmed leads
 
-### Debug menu
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-**Needs a patch:** [download boot-b-debug-restore.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/x-card-of-fate/boot-b-debug-restore.ips) (15 bytes) · Partly tested in an emulator.
-
-**How to get there:** route not recorded yet.
-
-**How to leave:** not recorded; switching the console off always works.
+- **Debug menu** (not reachable yet; lead only)
 
 ## Passwords and codes
 
@@ -34,7 +30,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### Card password
 
-258 codes: 247 from the game code, not yet tested in play; 11 tested: typed in an emulator and accepted.
+258 codes: 247 from the game code, not yet tested in play; 11 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -60,11 +56,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 000 | `コンフ゜ティーク` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-000-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-000-typed.png" width="224" alt="result"></a> |
-| 001 | `アスカ` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-001-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-001-typed.png" width="224" alt="result"></a> |
-| 002 | `ASUKA` | Accepted: gives the same card as アスカ (#001); if you already have it, nothing new is added. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-002-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-002-typed.png" width="224" alt="result"></a> |
+| 000 | `コンフ゜ティーク` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-000-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-000-typed.png" width="224" alt="result"></a> |
+| 001 | `アスカ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-001-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-001-typed.png" width="224" alt="result"></a> |
+| 002 | `ASUKA` | Accepted: gives the same card as アスカ (#001); if you already have it, nothing new is added. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-002-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-002-typed.png" width="224" alt="result"></a> |
 | 003 | `センタクシャ` | Adds a card to your collection (from the game code; which card is not listed). | From the game code, not yet tested in play |  |
-| 004 | `イシヲツク゛モノ` | Accepted: adds a card to your collection. | Tested: typed in an emulator and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-004-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-004-typed.png" width="224" alt="result"></a> |
+| 004 | `イシヲツク゛モノ` | Accepted: adds a card to your collection. | Tested: typed in Mesen 2 and accepted | <a href="images/x-card-of-fate/passwords/xc-pw-004-typed.png"><img src="images/x-card-of-fate/passwords/xc-pw-004-typed.png" width="224" alt="result"></a> |
 
 **All 258 codes: [X: Card of Fate passwords](X-Card-of-Fate-Passwords)**
 
@@ -72,7 +68,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Detailed save map:** [X: Card of Fate save map](X-Card-of-Fate-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/x-card-of-fate/x-card-of-fate.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -84,8 +80,9 @@ Status labels are explained on the [Passwords](Passwords) page.
 - The game continues on the Tokyo ward map.
 - Character decks are kept even when you start a new game.
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - cartridge EEPROM 0x0-0x7ff (2,048 bytes) <-> RAM 0x2000
 
@@ -98,7 +95,7 @@ Save code (segment:offset): writes `5000:7ebc`; reads not found.
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
@@ -109,13 +106,13 @@ Screenshots from the two-console test:
 
 ## Controls
 
-The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
 
@@ -132,7 +129,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 526 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 526 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0436` (held, 2 bytes), `0438` (held, 1 byte), `0439` (previous frame, 2 bytes), `043b` (previous frame, 1 byte), `0466` (held, 1 byte), `0467` (held, 1 byte), `2000` (held, 1 byte), `2001` (held, 1 byte), `2bda` (just pressed, 1 byte), `2bdb` (just pressed, 1 byte), `2d00` (held, 2 bytes), `2d02` (just pressed, 2 bytes), `2d04` (auto-repeat, 2 bytes), `2d06` (just released, 2 bytes), `2d08` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 100=X1, 200=X2, 400=X3, 800=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`.
 - **Sources** for the release date and developer: [1](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [2](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [3](https://www.retrocollect.com/releases/17005/x-card-of-fate) [4](https://lutris.net/games/x-card-of-fate/) [5](https://gdri.smspower.org/wiki/index.php/Yoshidayama-Workshop).

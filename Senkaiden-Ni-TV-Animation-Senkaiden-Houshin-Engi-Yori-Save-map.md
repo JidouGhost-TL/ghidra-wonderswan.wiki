@@ -2,9 +2,9 @@
 
 Part of [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (63 fields, 36 confirmed)
@@ -79,22 +79,24 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (17)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x15900-1590e | 15 | save_magic | code 6000:41cb; boot-time reads 6000:41eb | 6000:4175 (copy of live 10000) |
-| 0x1590f-1592f | 33 | save_pad_590f | survey all saves | 6000:4175 |
-| 0x15930-1692f | 4096 | save_flags | code 6000:4175 copy; diff at save step | 6000:4175 |
-| 0x16930-16932 | 3 | save_money | code copy | 6000:4175 |
-| 0x16933-16935 | 3 | save_reward_total | code copy | 6000:4175 |
-| 0x16936-169c5 | 144 | save_items | code copy | 6000:4175 |
-| 0x169c6-16f03 | 1342 | save_char_records | code copy | 6000:4175 |
-| 0x16f04-16f85 | 130 | save_pad_zero | survey all saves | 6000:4175 |
-| 0x16f86-16f9d | 24 | save_field_pos | code copy; position diffs | 6000:4175 |
-| 0x16f9e-17a8f | 2802 | save_map | code copy; map-change diffs | 6000:4175 |
-| 0x17a90-17f5e | 1231 | save_iram_image | code 6000:4333 then copy | 6000:4175 |
-| 0x17f5f-17f60 | 2 | save_rom_banks | code 6000:434d | 6000:434f |
-| 0x17f61-17ffd | 157 | save_pad_tail | survey all saves | 6000:4175 |
-| 0x17ffe-17fff | 2 | save_checksum | code; recomputed 3 distinct saves | 6000:4189 |
+| SRAM window 0x15900-1590e | 15 | save_magic | code 6000:41cb; boot-time reads 6000:41eb | 6000:4175 (copy of live 10000) |
+| SRAM window 0x1590f-1592f | 33 | save_pad_590f | survey all saves | 6000:4175 |
+| SRAM window 0x15930-1692f | 4096 | save_flags | code 6000:4175 copy; diff at save step | 6000:4175 |
+| SRAM window 0x16930-16932 | 3 | save_money | code copy | 6000:4175 |
+| SRAM window 0x16933-16935 | 3 | save_reward_total | code copy | 6000:4175 |
+| SRAM window 0x16936-169c5 | 144 | save_items | code copy | 6000:4175 |
+| SRAM window 0x169c6-16f03 | 1342 | save_char_records | code copy | 6000:4175 |
+| SRAM window 0x16f04-16f85 | 130 | save_pad_zero | survey all saves | 6000:4175 |
+| SRAM window 0x16f86-16f9d | 24 | save_field_pos | code copy; position diffs | 6000:4175 |
+| SRAM window 0x16f9e-17a8f | 2802 | save_map | code copy; map-change diffs | 6000:4175 |
+| SRAM window 0x17a90-17f5e | 1231 | save_iram_image | code 6000:4333 then copy | 6000:4175 |
+| SRAM window 0x17f5f-17f60 | 2 | save_rom_banks | code 6000:434d | 6000:434f |
+| SRAM window 0x17f61-17ffd | 157 | save_pad_tail | survey all saves | 6000:4175 |
+| SRAM window 0x17ffe-17fff | 2 | save_checksum | code; recomputed 3 distinct saves | 6000:4189 |
 | 0xi0000-i0006 | 7 | ieep_link_order | code F000:01d9; diff at save step | F000:01d9 |
 | 0xi0007-i000b | 5 | ieep_reserved | survey | - |
 | 0xi000c-i0017 | 12 | ieep_link_record_1 | code F000:02fc; diff at save step | F000:02fc (via 3000:587e fn 0x0b) |

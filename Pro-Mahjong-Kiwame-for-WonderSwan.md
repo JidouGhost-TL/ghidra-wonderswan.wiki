@@ -4,7 +4,7 @@
 
 <a href="images/pro-mahjong-kiwame-for-wonderswan/title-menus/f000520.png"><img src="images/pro-mahjong-kiwame-for-wonderswan/title-menus/f000520.png" width="224" alt="Pro Mahjong Kiwame for WonderSwan screenshot"></a>
 
-**Pro Mahjong Kiwame for WonderSwan** (Japanese: プロ麻雀 極 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Athena. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`).
+**Pro Mahjong Kiwame for WonderSwan** (Japanese: プロ麻雀 極 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Athena. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Pro Mahjong Kiwame for WonderSwan save map](Pro-Mahjong-Kiwame-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pro-mahjong-kiwame-for-wonderswan/pro-mahjong-kiwame-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -33,16 +33,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Choosing 始めから deals a new hand; the unfinished one is then replaced.
 - A blank cartridge (or one without the save) asks for your name first.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x2-0x9 (8 bytes) <-> RAM 0x03f0
-- SRAM 0x127-0x12e (8 bytes) <-> RAM 0x018a
-- SRAM 0x147-0x152 (12 bytes) <-> RAM 0x019b
-- SRAM 0x153-0x156 (4 bytes) <-> RAM 0x012f
-- SRAM 0x157-0x157 (1 bytes) <-> RAM 0x04a6
-- SRAM 0x171-0x176 (6 bytes) <-> RAM 0x0162
-- SRAM 0xc01-0xcae (174 bytes) <-> RAM 0x0480
+- SRAM 0x2-0x9 (8 bytes) <-> RAM 0x3f0
+- SRAM 0x127-0x12e (8 bytes) <-> RAM 0x18a
+- SRAM 0x147-0x152 (12 bytes) <-> RAM 0x19b
+- SRAM 0x153-0x156 (4 bytes) <-> RAM 0x12f
+- SRAM 0x157-0x157 (1 bytes) <-> RAM 0x4a6
+- SRAM 0x171-0x176 (6 bytes) <-> RAM 0x162
+- SRAM 0xc01-0xcae (174 bytes) <-> RAM 0x480
 
 **Checksum:** None. The save is protected only by the two magic bytes "KW" at SRAM 0000: at power-on 4000:0102-0104 compares SRAM word 0 with 0x574B and, on mismatch, 4000:010c wipes SRAM 0000-1FFF and boots as a new player (no checksum, sum or CRC exists anywhere: the boot reads only the magic, then loads individual fields on demand).
 
@@ -56,7 +57,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -71,7 +72,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 145 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 145 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0118` (held, 2 bytes), `011a` (previous frame, 2 bytes), `011c` (just pressed, 2 bytes), `011e` (auto-repeat, 1 byte), `04da` (held, 1 byte), `04db` (pressed|other, 1 byte), `04dc` (held, 1 byte), `04dd` (pressed|other, 1 byte), `04de` (held, 1 byte), `04df` (pressed|other, 1 byte), `04e0` (held, 1 byte), `04e1` (pressed|other, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://www.arcade-history.com/?n=pro-mahjong-kiwame-for-wonderswan-model-swj-atn001&page=detail&id=86369) [3](https://www.wsx.wiki/game/pro-mahjong) [4](https://www.retrocollect.com/releases/16877/pro-mahjong-kiwame-for-wonderswan).

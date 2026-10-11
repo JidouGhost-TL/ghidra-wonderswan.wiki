@@ -4,7 +4,7 @@
 
 <a href="images/one-piece-chopper-no-daibouken/title-menus/f000436.png"><img src="images/one-piece-chopper-no-daibouken/title-menus/f000436.png" width="224" alt="One Piece: Chopper no Daibouken screenshot"></a>
 
-**One Piece: Chopper no Daibouken** (Japanese: From TV animation ONE PIECE チョッパーの大冒険) is a WonderSwan Color game. **Release:** Japan: 16 October 2003. It was probably developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`).
+**One Piece: Chopper no Daibouken** (Japanese: From TV animation ONE PIECE チョッパーの大冒険) is a WonderSwan Color game. **Release:** Japan: 16 October 2003. It was probably developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`).
 
 **What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Developer debug menu
 
-**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-chopper-no-daibouken/debug-menu.ips) (17 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-chopper-no-daibouken/debug-menu.ips) (17 bytes) · Tested in Mesen 2.
 
 A complete developer menu titled "Debug Menu", stamped 2003/09/13, with the rows Game, Action, MiniGame, Boss, Option, Sound and SRAM. Game starts the normal game; Action opens a Scene Menu (scene, floor and companion) to start any stage; MiniGame lists the mini-games with their levels; Boss opens a Boss Select list that starts a boss fight; Option opens the in-game menu (items, mixing, settings); Sound opens a sound test for music and effects; SRAM erases all save data after a confirmation.
 
@@ -51,17 +51,15 @@ A complete developer menu titled "Debug Menu", stamped 2003/09/13, with the rows
 <tr><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-sram-cleared.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-sram-cleared.png" width="224" alt="After はい and A: 全消です！ (all erased)"></a><br><sub>After はい and A: 全消です！ (all erased)</sub></td><td valign="top"><a href="images/one-piece-chopper-no-daibouken/debug/op-game-row.png"><img src="images/one-piece-chopper-no-daibouken/debug/op-game-row.png" width="224" alt="Game row: the normal game opening starts"></a><br><sub>Game row: the normal game opening starts</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Ruled-out leads
 
-Found in the game code, but not reachable in the game and without a patch:
-
-- **ONEPIECE DEBUG TEAM credit (not a debug feature)**: The text "ONEPIECE DEBUG TEAM" is a staff credit for the testing team, not a hidden mode. (removed; only traces are left)
+- **ONEPIECE DEBUG TEAM credit (not a debug feature):** The text "ONEPIECE DEBUG TEAM" is a staff credit for the testing team, not a hidden mode.
 
 ## Save data
 
 **Detailed save map:** [One Piece: Chopper no Daibouken save map](One-Piece-Chopper-no-Daibouken-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -73,6 +71,7 @@ Found in the game code, but not reachable in the game and without a patch:
 - To load: on the title screen choose the continue-from-suspend option to see the stored place, level and HP, then answer the load question with yes.
 - With no saved data the title goes straight into a new game.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each 0x23D-byte record carries a 16-bit byte sum at rec+0x20 over rec+0x22..rec+0x23C (0x21B bytes), computed by a000:0230 and compared on load (a000:01D0, a000:02C0); a 32-byte text mark "WscActRpgChopperAdventure2003^^;" at rec+0x00 must also match (a000:0244), and the magic is written last so an interrupted save stays invalid. On mismatch the loader falls back to the slot's backup copy, and only reports failure if both copies fail. Verified by recomputing it over real saves made by playing.
 
@@ -86,7 +85,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
@@ -100,9 +99,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 509 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 509 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0322` (just pressed, 2 bytes), `0324` (just released, 2 bytes), `0326` (held, 2 bytes), `0328` (other, 2 bytes), `032a` (auto-repeat, 2 bytes), `032c` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `221f48e97ec2c6d0046213956e1f36e923c0dec2`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://Gamefaqs.gamespot.com/wsc/918341-one-piece-chopper-no-daibouken/data).
 
 <details><summary>Text found in the ROM (10 strings: staff credits 6, debug messages 3, version 1)</summary>

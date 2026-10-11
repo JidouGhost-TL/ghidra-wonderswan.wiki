@@ -4,7 +4,7 @@
 
 <a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a>
 
-**Chou Aniki: Otoko no Tamafuda** (Japanese: 超兄貴 男の魂札) is a WonderSwan game. **Release:** Japan: 10 February 2000. It was developed by C.P. Brain and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`).
+**Chou Aniki: Otoko no Tamafuda** (Japanese: 超兄貴 男の魂札) is a WonderSwan game. **Release:** Japan: 10 February 2000. It was developed by C.P. Brain and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`).
 
 **What's documented here:** fight test (闘う！テスト), sound test (サウンドテスト) that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Fight test (闘う！テスト)
 
-**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in Mesen 2.
 
 A hidden entry "闘う！テスト" (fight test) on the GAME MODE SELECT screen. It opens an enemy selector headed "敵を選んでよぉ～～ん" with an enemy portrait and name; after you accept, a VS screen appears and a card fight against that enemy starts. The retail game hides the entry behind a condition that has not been worked out; the patch (it unlocks both hidden entries) makes it selectable.
 
@@ -49,7 +49,7 @@ A hidden entry "闘う！テスト" (fight test) on the GAME MODE SELECT screen.
 
 ### Sound test (サウンドテスト)
 
-**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in Mesen 2.
 
 A hidden entry "サウンドテスト" on the GAME MODE SELECT screen. It opens a small window with a BGM (music) number and an SE (sound effect) number and plays the chosen piece with the game's own player. The hidden entries have no button of their own on the screen; only the description box text changes when the cursor reaches them. The retail game hides them behind a condition that has not been worked out; the patch (it unlocks both hidden entries) makes them selectable.
 
@@ -69,11 +69,9 @@ A hidden entry "サウンドテスト" on the GAME MODE SELECT screen. It opens 
 <tr><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-row.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-row.png" width="224" alt="GAME MODE SELECT with the hidden 4th entry selected: the description box reads サウンドテスト"></a><br><sub>GAME MODE SELECT with the hidden 4th entry selected: the description box reads サウンドテスト</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-window.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-window.png" width="224" alt="A opens the sound test window: BGM 1 and SE 1"></a><br><sub>A opens the sound test window: BGM 1 and SE 1</sub></td><td valign="top"><a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-bgm2.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-sound-bgm2.png" width="224" alt="BGM number raised to 2 with X2 and played with A"></a><br><sub>BGM number raised to 2 with X2 and played with A</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Ruled-out leads
 
-Found in the game code, but not reachable in the game and without a patch:
-
-- **Link error message 通信エラー (not a debug feature)**: Not a debug feature: the normal "通信エラー" message the game shows when a link-cable connection fails. (works on the unmodified game)
+- **Link error message 通信エラー (not a debug feature):** Not a debug feature: the normal "通信エラー" message the game shows when a link-cable connection fails.
 
 ## Link play
 
@@ -86,7 +84,7 @@ Found in the game's link code and menus; not yet seen working.
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -100,8 +98,8 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 348 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`.
+- **Code analysis:** work in progress; 348 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (17 strings: staff credits 15, debug messages 2)</summary>

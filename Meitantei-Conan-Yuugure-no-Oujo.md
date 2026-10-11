@@ -4,7 +4,7 @@
 
 <a href="images/meitantei-conan-yuugure-no-oujo/title-menus/f000238.png"><img src="images/meitantei-conan-yuugure-no-oujo/title-menus/f000238.png" width="224" alt="Meitantei Conan: Yuugure no Oujo screenshot"></a>
 
-**Meitantei Conan: Yuugure no Oujo** (Japanese: 名探偵コナン 夕暮れの皇女) is a WonderSwan Color game. **Release:** Japan: 15 April 2001. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `36d8bc2ce7920d940943358d48f056f81055ab34`).
+**Meitantei Conan: Yuugure no Oujo** (Japanese: 名探偵コナン 夕暮れの皇女) is a WonderSwan Color game. **Release:** Japan: 15 April 2001. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `36d8bc2ce7920d940943358d48f056f81055ab34`).
 
 **What's documented here:** hidden save transfer menu that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Hidden save transfer menu
 
-**Hidden in the unmodified game** (no patch needed) · Tested in an emulator.
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A hidden menu for copying the whole save memory to or from another console over a link cable: 全メモリ送信 (send all memory) and 全メモリ受信 (receive all memory). It works on the unmodified game with a large button combination at power-on; an optional patch opens it at every power-on.
 
@@ -51,7 +51,7 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 **Detailed save map:** [Meitantei Conan: Yuugure no Oujo save map](Meitantei-Conan-Yuugure-no-Oujo-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-yuugure-no-oujo/meitantei-conan-yuugure-no-oujo.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -64,12 +64,13 @@ A hidden menu for copying the whole save memory to or from another console over 
 - To load, switch on and press START at the title: with a save the game goes straight to the menu (シナリオ, コナン手帳, 灰原の部屋), and the scenario list shows your case files (FILE1 ...).
 - With empty memory the game instead starts the first-time setup and asks you to register your card.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x2af0-0x2b7b (140 bytes) <-> RAM 0x1920
 - SRAM 0x2000-0x2a13 (2,580 bytes) <-> RAM 0x1920
-- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x0100
+- SRAM 0x6000-0x62ff (768 bytes) <-> RAM 0x100
 
 **Checksum:** None. There is no checksum: at power-on (2000:0485) the game accepts the save when the 16-byte signature at 0x63E0 equals 'WONDERSWANCONAN3' (compared by 2000:43B2) and the own card status at 0x2AF0 is not FFFF; otherwise it plays the opening scene and re-initialises the save (2000:393F). The suspend snapshot at 0x6000 is validated the same way, by a second copy of the signature at 0x63F0 (2000:43E2/4382).
 
@@ -80,12 +81,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Data can be copied from one console to another with a link cable.
 Modes: hidden 全メモリ送信/全メモリ受信.
 Menu text: 全メモリ送信 / 全メモリ受信.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
 <table>
-<tr><td valign="top"><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Console A: sending the whole save memory"></a><br><sub>Console A: sending the whole save memory</sub></td><td valign="top"><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Console B: receiving it; afterwards its save is identical"></a><br><sub>Console B: receiving it; afterwards its save is identical</sub></td></tr>
+<tr><td valign="top"><a href="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png"><img src="images/meitantei-conan-yuugure-no-oujo/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: sending the whole save memory"></a><br><sub>Both consoles show the same screen: sending the whole save memory</sub></td></tr>
 </table>
 
 
@@ -97,12 +98,12 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0102` (held, 2 bytes), `0104` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `36d8bc2ce7920d940943358d48f056f81055ab34`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `36d8bc2ce7920d940943358d48f056f81055ab34`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/580699-meitantei-conan-yuugure-no-ouju/data) [4](https://wonderswan.fandom.com/wiki/List_of_WonderSwan_Color_titles).
 
 <details><summary>Text found in the ROM (2 strings: other 2)</summary>

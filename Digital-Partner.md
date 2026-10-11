@@ -4,7 +4,7 @@
 
 <a href="images/digital-partner/title-menus/f000364.png"><img src="images/digital-partner/title-menus/f000364.png" width="224" alt="Digital Partner screenshot"></a>
 
-**Digital Partner** (Japanese: デジタルパートナー) is a WonderSwan game. **Release:** Japan: 25 May 2000. It was developed by Tom Create and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`).
+**Digital Partner** (Japanese: デジタルパートナー) is a WonderSwan game. **Release:** Japan: 25 May 2000. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`).
 
 **What's documented here:** developer debug menu, battle test, sound test, ending launcher and more that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -27,7 +27,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug menu
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 A ten-row developer menu left in the game: BGM, SE, PARAMETER, TALK, BATTLE, ENDING, ITEM, COMM, TIME and RET. BGM, SE and TIME are values you change right on the menu; the other rows open a test or editor screen. X1/X3 move between rows, X2/X4 change a value, A enters or plays, B stops the music.
 
@@ -46,7 +46,7 @@ A ten-row developer menu left in the game: BGM, SE, PARAMETER, TALK, BATTLE, END
 
 ### Battle test
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The BATTLE row sets up a fight: NO, COM and MAP choose the battle, and RET starts it. The fight is a real battle with the normal command list.
 
@@ -69,7 +69,7 @@ The BATTLE row sets up a fight: NO, COM and MAP choose the battle, and RET start
 
 ### Sound test
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The BGM and SE rows of the developer menu pick a music track or sound effect by number and play it.
 
@@ -89,7 +89,7 @@ The BGM and SE rows of the developer menu pick a music track or sound effect by 
 
 ### Ending launcher
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The ENDING row jumps to the game's ending sequence.
 
@@ -110,7 +110,7 @@ The ENDING row jumps to the game's ending sequence.
 
 ### Item editor
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The ITEM row opens an editor with NO (which item) and NUM (how many). Whether the items then turn up in the normal game was not checked.
 
@@ -131,7 +131,7 @@ The ITEM row opens an editor with NO (which item) and NUM (how many). Whether th
 
 ### Character record editor
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The PARAMETER row opens an editor for a character record: NO picks the record, then AIJYO, GOKIGEN, BATTLE, WIN, TIME and INT are its values. Values change on screen; their later effect on gameplay was not checked.
 
@@ -151,7 +151,7 @@ The PARAMETER row opens an editor for a character record: NO picks the record, t
 
 ### Talk character setup
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The TALK row sets which two characters appear together, with two NO selectors; RET then opens a forest scene with those two characters. It was expected to be a dialogue viewer, but no dialogue started in our test.
 
@@ -172,7 +172,7 @@ The TALK row sets which two characters appear together, with two NO selectors; R
 
 ### Time editor
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 The TIME row of the developer menu changes the game's stored time value right on the menu (no screen of its own).
 
@@ -190,17 +190,17 @@ The TIME row of the developer menu changes the game's stored time value right on
 <tr><td valign="top"><a href="images/digital-partner/debug/screen-37595d8372.png"><img src="images/digital-partner/debug/screen-37595d8372.png" width="224" alt="TIME: the clock value on the hub, edited with X2."></a><br><sub>TIME: the clock value on the hub, edited with X2.</sub></td><td valign="top"><a href="images/digital-partner/debug/dp-time.png"><img src="images/digital-partner/debug/dp-time.png" width="224" alt="TIME changed with X2 to 00002 right on the menu"></a><br><sub>TIME changed with X2 to 00002 right on the menu</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Test mode** (left in the code; no way in without a patch)
+- **Test mode** (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Digital Partner save map](Digital-Partner-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-partner/digital-partner.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -212,10 +212,11 @@ Found in the game code, but not reachable in the game and without a patch:
 - If the day had ended, continuing starts a new day with the clock back at 8:00.
 - Album unlock flags are kept in a separate area and survive starting a new game.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x6010-0x6155 (326 bytes) <-> RAM 0x0100
+- SRAM 0x6010-0x6155 (326 bytes) <-> RAM 0x100
 
 **Checksum:** The save block is protected by a 16-bit byte-sum: the writer (4000:0348-035F) sums SRAM bytes 0x6000-0x6155 (344 bytes, magic included) and stores the total little-endian at 0x6156; the loader (4000:0308-0315) recomputes it after checking the "-DIGITALPARTNER-" magic. On a magic or checksum mismatch the continue option starts a new game instead (4000:185E sets mode 8). The character queues (0x0010) and album flags (0x7800) are not checksummed.
 
@@ -236,7 +237,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -259,7 +260,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 200 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 200 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0d92` (held, 2 bytes), `0d94` (previous frame, 2 bytes), `0d96` (just pressed, 2 bytes), `0d98` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/games/company/7237-bandai).

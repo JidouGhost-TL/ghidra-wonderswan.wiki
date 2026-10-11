@@ -4,9 +4,9 @@
 
 <a href="images/one-piece-mezase-kaizoku-ou/title-menus/f000640.png"><img src="images/one-piece-mezase-kaizoku-ou/title-menus/f000640.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a>
 
-**One Piece: Mezase Kaizoku Ou!** (Japanese: From TV animation ONE PIECE 〜めざせ海賊王!〜) is a WonderSwan game. **Release:** Japan: 19 July 2000. It was developed by Soft Machine and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99c831c27c478064e3d3fa8f9f089cc28f0e946f`).
+**One Piece: Mezase Kaizoku Ou!** (Japanese: From TV animation ONE PIECE 〜めざせ海賊王!〜) is a WonderSwan game. **Release:** Japan: 19 July 2000. It was developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99c831c27c478064e3d3fa8f9f089cc28f0e946f`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** hidden extra-game menu that you can open with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,10 +18,27 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-Developer leftovers found in the game code. None of them can be reached in the game yet, and there is no patch for them.
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `f2e362b8`, SHA-256 `27cebb651f22256c5886d27bccefcdb1fcec13d4b27f6f265890a822e501bdde`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-- **Test mode** (left in the code; no way in without a patch)
-- **Sound test** (left in the code; no way in without a patch)
+### Hidden extra-game menu
+
+**Needs a patch:** [download omake-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-mezase-kaizoku-ou/omake-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+Hidden omake menu (scene 0x22): BGM test, SE test, numbered minigame select.
+
+**How to get there** (with the patch applied):
+
+1. Press A through to mode select; the omake menu appears. X1/X3 row, X2/X4 value, A play/run, START exits
+
+**What you should see:** Hidden omake menu (scene 0x22): BGM test, SE test, numbered minigame select.
+
+**How to leave:** not recorded; switching the console off always works.
+
+### Unconfirmed leads
+
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+
+- **Sound test** (not reachable yet; lead only)
 
 ## Link play
 
@@ -31,13 +48,13 @@ Modes: Multiplayer.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -59,7 +76,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 327 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 327 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0114` (previous frame, 2 bytes), `0116` (held, 2 bytes), `0118` (just pressed, 2 bytes), `011a` (just released, 2 bytes), `011c` (auto-repeat, 2 bytes); bit values (hex): 1=Y2, 2=Y3, 4=Y4, 8=Y1, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `99c831c27c478064e3d3fa8f9f089cc28f0e946f`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `99c831c27c478064e3d3fa8f9f089cc28f0e946f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/company/78715-) [4](http://gdri.smspower.org/wiki/index.php/Soft_Machine).

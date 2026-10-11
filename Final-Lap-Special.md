@@ -4,7 +4,7 @@
 
 <a href="images/final-lap-special/title-menus/f000796.png"><img src="images/final-lap-special/title-menus/f000796.png" width="224" alt="Final Lap Special screenshot"></a>
 
-**Final Lap Special** (Japanese: ファイナルラップスペシャル) is a WonderSwan Color game. **Release:** Japan: 15 November 2001. It was probably developed by Soft Machine and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`).
+**Final Lap Special** (Japanese: ファイナルラップスペシャル) is a WonderSwan Color game. **Release:** Japan: 15 November 2001. It was probably developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`).
 
 **What's documented here:** build date screen that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Build date screen
 
-**Needs a patch:** [download build-check-v3.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-special/build-check-v3.ips) (24 bytes) · Tested in an emulator.
+**Needs a patch:** [download build-check-v3.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-special/build-check-v3.ips) (24 bytes) · Tested in Mesen 2.
 
 A leftover developer start-up check from a separate, unused part of the program. It loads a font and prints the date and time the game was built. It is not an interactive menu: A, START and the other buttons do nothing.
 
@@ -57,7 +57,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -82,7 +82,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 308 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 308 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `c034` (held, 1 byte), `c035` (held, 1 byte), `c056` (held, 2 bytes), `c058` (just pressed, 2 bytes), `c05a` (auto-repeat, 2 bytes), `ed14` (previous frame, 2 bytes), `ed16` (held, 2 bytes), `ed18` (just pressed, 2 bytes), `ed1a` (just released, 2 bytes), `ed1c` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://giantbomb.com/wiki/Games/Final_Lap_Special_GT_And_Formula_Machine).

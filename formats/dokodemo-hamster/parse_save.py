@@ -3,10 +3,6 @@
 # Save format of Dokodemo Hamster, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Parser for Dokodemo Hamster cartridge SRAM saves.
 
-Usage:
-  python3 parse_save.py <save.sram> [more.sram ...]   decode to pretty JSON
-  python3 parse_save.py --fix <in.sram> <out.sram>     rewrite marker, save copy
-
 Layout (32 KiB SRAM image, one slot):
   0x000-0x31F  word table: 80 x 10-byte records (count at 0x325)
   0x320-0x324  save-present marker 2F 40 19 1F F7 (only integrity check)
@@ -17,6 +13,16 @@ Layout (32 KiB SRAM image, one slot):
   0x403+       unused (zero)
 
 Standard library only. Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -163,26 +169,19 @@ def parse_sram(data: bytes, name: str = "") -> dict:
     return out
 
 
-def fix_image(data: bytes) -> bytes:
-    """Rewrite the save marker (the only integrity field) of an image."""
-    img = bytearray(data)
-    if len(img) < 0x326:
-        raise ValueError("image too small")
-    img[0x320:0x325] = MARKER
-    return bytes(img)
 
 
 def main(argv: list) -> int:
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
-            print("usage: parse_save.py --fix <in.sram> <out.sram>",
-                  file=sys.stderr)
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
             return 2
-        with open(argv[2], "rb") as f:
-            data = f.read()
-        with open(argv[3], "wb") as f:
-            f.write(fix_image(data))
-        print(f"wrote {argv[3]} (marker set)")
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     if len(argv) < 2 or argv[1].startswith("--"):
         print(__doc__.strip().splitlines()[2:5], file=sys.stderr)

@@ -4,7 +4,7 @@
 
 <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a>
 
-**Kinnikuman Nisei: Choujin Seisenshi** (Japanese: キン肉マンII世 超人聖戦史) is a WonderSwan Color game. **Release:** Japan: 30 January 2003. It was probably developed and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`).
+**Kinnikuman Nisei: Choujin Seisenshi** (Japanese: キン肉マンII世 超人聖戦史) is a WonderSwan Color game. **Release:** Japan: 30 January 2003. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`).
 
 **What's documented here:** developer debug mode select, sound test (NIKU NIKU SOUND DEBUG MODE), story scene jump (SCENARIO DEBUG) that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug mode select
 
-**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in Mesen 2.
 
 A developer menu titled == DEBUG MODE SELECT == with the build date 02/11/28. MODE NO. picks one of three modes: 00 SOUND (sound test), 01 BATTLE and 02 SCENARIO (story scene jump). The released game never opens it; the patch opens it when START is held at power-on. BATTLE mode does not work even with the patch (its code is missing from the game and the screen comes out garbled).
 
@@ -47,7 +47,7 @@ A developer menu titled == DEBUG MODE SELECT == with the build date 02/11/28. MO
 
 ### Sound test (NIKU NIKU SOUND DEBUG MODE)
 
-**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in Mesen 2.
 
 A sound test titled NIKU NIKU SOUND DEBUG MODE with BGM (music) and SE (sound effect) numbers. Its on-screen key guide reads A:Y4<BGM>Y2 / B:X4<SE>X2. In our test Y4 raised the BGM number by 1 and Y2 lowered it, A played the music; X1 raised the SE number by 10 and B played the sound effect (X2 did not raise it from 000). The patch reconnects this mode to the debug mode select.
 
@@ -68,7 +68,7 @@ A sound test titled NIKU NIKU SOUND DEBUG MODE with BGM (music) and SE (sound ef
 
 ### Story scene jump (SCENARIO DEBUG)
 
-**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in Mesen 2.
 
 A developer screen titled == SCENARIO DEBUG == that runs any story scene by its LOGIC NO. (starting at 50), placing you at that scene's location. The patch reconnects this mode to the debug mode select.
 
@@ -96,7 +96,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -114,9 +114,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 165 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 165 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `015c` (held, 2 bytes), `015e` (previous frame, 2 bytes), `0160` (just pressed, 2 bytes), `0162` (just released, 2 bytes), `0164` (auto-repeat, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://gamefaqs.gamespot.com/wsc/583474-kinnikuman-nisei-choujin-seisenshi).
 
 <details><summary>Text found in the ROM (4 strings: debug messages 3, version 1)</summary>

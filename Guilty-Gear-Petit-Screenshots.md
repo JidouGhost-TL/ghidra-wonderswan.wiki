@@ -38,7 +38,7 @@ Part of [Guilty Gear Petit](Guilty-Gear-Petit); all games: [Home](Home). Emulato
 ## Link play (two consoles) (4)
 
 <table>
-<tr><td><a href="images/guilty-gear-petit/link-play/consoleA.png"><img src="images/guilty-gear-petit/link-play/consoleA.png" width="224" alt="Guilty Gear Petit"></a></td><td><a href="images/guilty-gear-petit/link-play/consoleB.png"><img src="images/guilty-gear-petit/link-play/consoleB.png" width="224" alt="Guilty Gear Petit"></a></td><td><a href="images/guilty-gear-petit/link-play/consoleA-2.png"><img src="images/guilty-gear-petit/link-play/consoleA-2.png" width="224" alt="Guilty Gear Petit"></a></td></tr>
-<tr><td><a href="images/guilty-gear-petit/link-play/consoleB-2.png"><img src="images/guilty-gear-petit/link-play/consoleB-2.png" width="224" alt="Guilty Gear Petit"></a></td></tr>
+<tr><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleA.png"><img src="images/guilty-gear-petit/link-play/consoleA.png" width="224" alt="Console A: round lost"></a><br><sub>Console A: round lost</sub></td><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleB.png"><img src="images/guilty-gear-petit/link-play/consoleB.png" width="224" alt="Console B: round won (the same round)"></a><br><sub>Console B: round won (the same round)</sub></td><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleA-2.png"><img src="images/guilty-gear-petit/link-play/consoleA-2.png" width="224" alt="Console A: round two in progress"></a><br><sub>Console A: round two in progress</sub></td></tr>
+<tr><td valign="top"><a href="images/guilty-gear-petit/link-play/consoleB-2.png"><img src="images/guilty-gear-petit/link-play/consoleB-2.png" width="224" alt="Console B: the same round"></a><br><sub>Console B: the same round</sub></td></tr>
 </table>
 

@@ -26,6 +26,6 @@ Part of [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scen
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/debug/r5c-consumer-watch-35-snap3000.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/debug/r5c-consumer-watch-35-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/debug/screen-59351eeedc.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/debug/screen-59351eeedc.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

@@ -36,6 +36,6 @@ Part of [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World); 
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/soccer-yarou-challenge-the-world/debug/debug5m-unpatched-cheat-code-sound-monitor.png"><img src="images/soccer-yarou-challenge-the-world/debug/debug5m-unpatched-cheat-code-sound-monitor.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/soccer-yarou-challenge-the-world/debug/screen-17ac8b0a83.png"><img src="images/soccer-yarou-challenge-the-world/debug/screen-17ac8b0a83.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

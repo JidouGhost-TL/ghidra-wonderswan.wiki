@@ -4,9 +4,9 @@
 
 <a href="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/title-menus/f000528.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan screenshot"></a>
 
-**Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
+**Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
 
-**What's documented here:** sound test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** sound check script that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `392dd813`, SHA-256 `b1c40acd05de3669ce837f03f6700c117146ec2095f8e60062c9faced2a73b9b`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Sound test
+### Sound check script
 
-**Needs a patch:** [download dekotora-sound-p1.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/bakusou-dekotora-densetsu-for-wonderswan/dekotora-sound-p1.ips) (15 bytes) · Not reachable yet.
+**Needs a patch:** [download dekotora-sound-p1.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/bakusou-dekotora-densetsu-for-wonderswan/dekotora-sound-p1.ips) (15 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Unused BGM check script runs over the truck-name entry screen with developer labels (BGM 09/18/20/22 names); stalls before its SE part.
+
+**How to get there** (with the patch applied):
+
+1. Start a new game and go to truck-name entry; the script runs on its own (no buttons)
+
+**What you should see:** Unused BGM check script runs over the truck-name entry screen with developer labels (BGM 09/18/20/22 names); stalls before its SE part.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -32,7 +38,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Detailed save map:** [Bakusou Dekotora Densetsu for WonderSwan save map](Bakusou-Dekotora-Densetsu-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/bakusou-dekotora-densetsu-for-wonderswan/bakusou-dekotora-densetsu-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -44,10 +50,11 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 - To load: at the title press START, pick 全国制覇へ, then つづきからはじめる (Continue).
 - If the save is missing or damaged, Continue shows セーブデーターがありません (no save data).
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x8-0xa7 (160 bytes) <-> RAM 0x03e0
+- SRAM 0x8-0xa7 (160 bytes) <-> RAM 0x3e0
 
 **Checksum:** The save is guarded by an 8-byte signature plus a checksum: the writer (2000:06ca) stores the letters DECOTORA at SRAM 0x0000 and the 16-bit sum of the 80 little-endian words at 0x0008-0x00a7 at 0x00a8. The loader (2000:0735, reached from title Continue via f000:d0ff) rejects the save unless the letters and the sum both match; on mismatch it copies nothing and Continue shows the no-save-data message. Verified by recomputing it over real saves made by playing.
 
@@ -57,7 +64,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults)); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -71,8 +78,8 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 155 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`.
+- **Code analysis:** work in progress; 155 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/wonderswan/576658-bakusou-dekotora-densetsu-for-wonderswan/data) [4](https://gamefaqs.gamespot.com/wonderswan/918386-wonderswan/faqs/5959) [5](https://www.gamespot.com/articles/wonderswan-hangs-in-there/1100-2460522/) [6](https://gamefaqs.gamespot.com/gbc/578107-bakusou-dekotora-densetsu-gb).
 
 <details><summary>Text found in the ROM (11 strings: staff credits 10, other 1)</summary>

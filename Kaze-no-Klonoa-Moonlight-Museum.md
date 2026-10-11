@@ -4,9 +4,9 @@
 
 <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a>
 
-**Kaze no Klonoa: Moonlight Museum** (Japanese: 風のクロノア ムーンライトミュージアム) is a WonderSwan game. **Release:** Japan: 20 May 1999. It was developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`).
+**Kaze no Klonoa: Moonlight Museum** (Japanese: 風のクロノア ムーンライトミュージアム) is a WonderSwan game. **Release:** Japan: 20 May 1999. It was developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`).
 
-**What's documented here:** sound test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** hidden sound test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,11 +20,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `80c6ef12`, SHA-256 `1cbdeff06376c195f28ca03bbdf1a9af9eb28d166e5178b6ee0461b62618cc86`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Sound test
+### Hidden sound test
 
-**Needs a patch:** [download soundtest-ab-hook.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kaze-no-klonoa-moonlight-museum/soundtest-ab-hook.ips) (59 bytes) · Not reachable yet.
+**Needs a patch:** [download soundtest-ab-hook.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kaze-no-klonoa-moonlight-museum/soundtest-ab-hook.ips) (59 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+Orphan sound-test digit menu drawn over gameplay.
+
+**How to get there** (with the patch applied):
+
+1. Hold A+B during gameplay; X1/X3 row, X2/X4 value, Y1 plays, Y3 stops
+
+**What you should see:** Orphan sound-test digit menu drawn over gameplay.
 
 **How to leave:** not recorded; switching the console off always works.
 
@@ -32,7 +38,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Detailed save map:** [Kaze no Klonoa: Moonlight Museum save map](Kaze-no-Klonoa-Moonlight-Museum-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kaze-no-klonoa-moonlight-museum/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -44,8 +50,9 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 - From the title screen you can also open your files to keep playing one, or start a new game (picking an occupied file erases it first).
 - On a blank cartridge only 'new game' is offered.
 
+The game's save code uses battery-backed SRAM on the cartridge and the console's built-in EEPROM.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
 - SRAM 0x42-0x61 (32 bytes) <-> RAM 0x13e0
 - SRAM 0x82-0xbd (60 bytes) <-> RAM 0x1480
@@ -54,7 +61,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 - SRAM 0x142-0x17d (60 bytes) <-> RAM 0x1480
 - built-in EEPROM 0xc-0x17 (12 bytes) <-> RAM 0x12ca
 
-**Checksum:** None. The loader (4000:F302) is a plain word copy with no verification: the only validity checks in the whole game are the 8-byte 'KLONOA ' signature at SRAM 0000 (compared at 4000:F2D5; a mismatch rewrites it and wipes 0008-01FF) and the FEFE markers at the head of each 64-byte block (tested at 4000:F3C5 for file slots and 4000:F3F4 for the mid-vision record). Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The loader (4000:F302) is a plain word copy with no verification: the only validity checks in the whole game are the 8-byte 'KLONOA ' signature at SRAM 0000 (compared at 4000:F2D5; a mismatch rewrites it and wipes 0008-01FF) and the FEFE markers at the head of each 64-byte block (tested at 4000:F3C5 for file slots and 4000:F3F4 for the mid-vision record).
 
 **What the save holds:** 60 fields are mapped, including signature, mid-vision marker, lives, checkpoint lives, vision number, file slot, current-game marker, file number, progress, lives carried, beyond cartridge, shared-table ages, game key, not this game's.
 
@@ -66,7 +73,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: interrupt timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (writes a word to the WonderSwan's built-in EEPROM).
 
@@ -82,7 +89,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 225 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 225 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `1388` (held, 2 bytes), `138a` (held, 2 bytes), `138c` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gamefaqs.gamespot.com/-/562921-) [4](https://en.wikipedia.org/wiki/Klonoa:_Moonlight_Museum) [5](https://www.mobygames.com/game/21556/kaze-no-klonoa-moonlight-museum/releases/).

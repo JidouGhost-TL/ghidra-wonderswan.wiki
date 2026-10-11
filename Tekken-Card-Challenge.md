@@ -4,7 +4,7 @@
 
 <a href="images/tekken-card-challenge/title-menus/f000364.png"><img src="images/tekken-card-challenge/title-menus/f000364.png" width="224" alt="Tekken Card Challenge screenshot"></a>
 
-**Tekken Card Challenge** (Japanese: 鉄拳 カードチャレンジ) is a WonderSwan game. **Release:** Japan: 17 June 1999. It was probably developed by Namco and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `96a9ce5e56dc0c9648027ad4454e6f35e88d9a07`).
+**Tekken Card Challenge** (Japanese: 鉄拳 カードチャレンジ) is a WonderSwan game. **Release:** Japan: 17 June 1999. It was probably developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `96a9ce5e56dc0c9648027ad4454e6f35e88d9a07`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Tekken Card Challenge save map](Tekken-Card-Challenge-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tekken-card-challenge/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tekken-card-challenge/tekken-card-challenge.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -32,6 +32,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - Each of the 21 characters has its own saved record. To continue, pick Adventure on the main menu and choose a character from the CHARACTER SELECT grid.
 - The erase-data option on the main menu wipes the whole save.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each of the 23 save blocks carries its own check byte right after its data: the low 8 bits of (sum of the data bytes + 0x32), computed by f000:9a70 (options block: 3 bytes at 0x100, check at 0x103; adventure block: 29 bytes at 0x180, check at 0x19d; each of the 21 character records: 0x21 bytes, check in the last record byte). At boot, f000:9b60 (called from reset f000:00c9) rechecks every block and silently re-initialises any bad one to defaults, so a blank or corrupted SRAM is simply reformatted with no error message.
 
@@ -45,8 +46,8 @@ The game reads X1, X2, X3, X4, Y1, Y2, Y3, Y4.
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 190 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Code analysis:** work in progress; 190 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `1800` (held, 1 byte), `1802` (just pressed, 1 byte), `1804` (auto-repeat, 1 byte), `1808` (previous frame, 1 byte), `1816` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `96a9ce5e56dc0c9648027ad4454e6f35e88d9a07`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `96a9ce5e56dc0c9648027ad4454e6f35e88d9a07`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).

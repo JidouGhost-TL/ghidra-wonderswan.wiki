@@ -2,9 +2,9 @@
 
 Part of [Uchuu Senkan Yamato](Uchuu-Senkan-Yamato#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/uchuu-senkan-yamato/uchuu-senkan-yamato.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (51 fields, 22 confirmed)
@@ -67,14 +67,16 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (7)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10000-1000f | 0x10 | sram_unused_head | code+diff (boot reads start at 0x10) | - |
-| 0x10010-101b4 | 0x1a5 | sram_file1 | writer c000:CB3D; recomputed check; boot reads c000:CABD | c000:CB3D |
-| 0x101b5-10359 | 0x1a5 | sram_file2 | writer c000:CBCF; recomputed check on second-file save | c000:CB3D |
-| 0x1035a-104fe | 0x1a5 | sram_file1_backup | writer c000:CBB1; repair c000:CD4F | c000:CB3D,c000:CD4F |
-| 0x104ff-106a3 | 0x1a5 | sram_file2_backup | writer c000:CC2D; repair c000:CD4F | c000:CB3D,c000:CD4F |
-| 0x106a4-11393 | 0xcf0 | sram_suspend | writer c000:CE9C; recomputed check on suspend save | c000:CE9C |
+| SRAM window 0x10000-1000f | 0x10 | sram_unused_head | code+diff (boot reads start at 0x10) | - |
+| SRAM window 0x10010-101b4 | 0x1a5 | sram_file1 | writer c000:CB3D; recomputed check; boot reads c000:CABD | c000:CB3D |
+| SRAM window 0x101b5-10359 | 0x1a5 | sram_file2 | writer c000:CBCF; recomputed check on second-file save | c000:CB3D |
+| SRAM window 0x1035a-104fe | 0x1a5 | sram_file1_backup | writer c000:CBB1; repair c000:CD4F | c000:CB3D,c000:CD4F |
+| SRAM window 0x104ff-106a3 | 0x1a5 | sram_file2_backup | writer c000:CC2D; repair c000:CD4F | c000:CB3D,c000:CD4F |
+| SRAM window 0x106a4-11393 | 0xcf0 | sram_suspend | writer c000:CE9C; recomputed check on suspend save | c000:CE9C |
 | 0xIEEP:0000-07FF | 0x800 | internal_eeprom | identical in all states incl. power-on | - |
 
 ## Game code that changes saved values (39)

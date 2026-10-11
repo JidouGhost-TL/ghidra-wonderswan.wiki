@@ -36,6 +36,6 @@ Part of [Senkaiden: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-TV-Anima
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-consumer-watch-23-snap3000.png"><img src="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/debug/r5c-consumer-watch-23-snap3000.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/debug/screen-7b2e449125.png"><img src="images/senkaiden-tv-animation-senkaiden-houshin-engi-yori/debug/screen-7b2e449125.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

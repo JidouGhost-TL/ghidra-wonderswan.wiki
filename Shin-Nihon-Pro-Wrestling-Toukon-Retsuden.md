@@ -4,7 +4,7 @@
 
 <a href="images/shin-nihon-pro-wrestling-toukon-retsuden/title-menus/f000214.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/title-menus/f000214.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden screenshot"></a>
 
-**Shin Nihon Pro Wrestling: Toukon Retsuden** (Japanese: 新日本プロレスリング闘魂烈伝) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was probably developed by TOSE and published by Tomy. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`).
+**Shin Nihon Pro Wrestling: Toukon Retsuden** (Japanese: 新日本プロレスリング闘魂烈伝) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was probably developed by TOSE and published by Tomy. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`).
 
 **What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Developer debug menu
 
-**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shin-nihon-pro-wrestling-toukon-retsuden/debug.ips) (58 bytes) · Tested in an emulator.
+**Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shin-nihon-pro-wrestling-toukon-retsuden/debug.ips) (58 bytes) · Tested in Mesen 2.
 
 A "DEBUG MODE" screen left in the game. GOTO PROGRAM jumps to a part of the game by number (PRGNO: 0 = the normal start-up, 1 = a match, 2 = the staff roll, 3 = back to DEBUG MODE); SPRITE TEST shows the wrestler sprites and their animations by number; SOUND TEST plays music (BGMNO) and sound effects (SENO); - RETURN - leaves the debug screen.
 
@@ -56,7 +56,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -77,9 +77,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 86 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 86 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `015e` (held, 2 bytes), `0160` (previous frame, 2 bytes), `0162` (held, 1 byte), `0163` (previous frame, 1 byte), `0164` (just pressed, 1 byte), `0165` (held|pressed, 1 byte), `0172` (just pressed, 1 byte), `0174` (just pressed, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://tcrf.net/Shin_Nihon_Pro_Wrestling:_Toukon_Retsuden) [3](https://www.thesmackdownhotel.com/games/shin-nippon-pro-wrestling-toukon-retsuden).
 
 <details><summary>Text found in the ROM (2 strings: debug messages 2)</summary>

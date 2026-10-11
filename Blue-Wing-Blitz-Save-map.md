@@ -2,9 +2,9 @@
 
 Part of [Blue Wing Blitz](Blue-Wing-Blitz#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/blue-wing-blitz/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/blue-wing-blitz/blue-wing-blitz.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (47 fields, 11 confirmed)
@@ -63,17 +63,19 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (9)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x15ff0 | 2 | sram_save_kind | code f000:7e6b, f000:7f6f, f000:a93b, f000:a948; diff; boot reads | f000:7df2,f000:a948 |
-| 0x16000 | 600 | sram_save_full_units | code f000:7e87..7ebe; write-watch pairs (delta 0x5e00) | f000:7df2 |
-| 0x16600 | 400 | sram_save_full_campaign | code f000:7ec6..7f03; write-watch pairs | f000:7df2 |
-| 0x16a00 | 200 | sram_save_full_flags | code f000:7f0b..7f48; write-watch pairs (delta 0x5b00) | f000:7df2 |
-| 0x16c00 | 1 | sram_save_full_marker | code f000:7e75, f000:7f50, f000:801f, f000:8183 | f000:7df2 |
-| 0x16c01 | 1 | sram_save_full_sum8 | code f000:7f56..7f6b; recomputed 68/68 | f000:7df2 |
-| 0x17600 | 400 | sram_save_short | code f000:7e0d..7e44 | f000:7df2 |
-| 0x17a00 | 1 | sram_save_short_marker | code f000:7e4c, f000:7f8f, f000:813c | f000:7df2 |
-| 0x17a01 | 1 | sram_save_short_sum8 | code f000:7e52..7e67 | f000:7df2 |
+| SRAM window 0x15ff0 | 2 | sram_save_kind | code f000:7e6b, f000:7f6f, f000:a93b, f000:a948; diff; boot reads | f000:7df2,f000:a948 |
+| SRAM window 0x16000 | 600 | sram_save_full_units | code f000:7e87..7ebe; write-watch pairs (delta 0x5e00) | f000:7df2 |
+| SRAM window 0x16600 | 400 | sram_save_full_campaign | code f000:7ec6..7f03; write-watch pairs | f000:7df2 |
+| SRAM window 0x16a00 | 200 | sram_save_full_flags | code f000:7f0b..7f48; write-watch pairs (delta 0x5b00) | f000:7df2 |
+| SRAM window 0x16c00 | 1 | sram_save_full_marker | code f000:7e75, f000:7f50, f000:801f, f000:8183 | f000:7df2 |
+| SRAM window 0x16c01 | 1 | sram_save_full_sum8 | code f000:7f56..7f6b; recomputed 68/68 | f000:7df2 |
+| SRAM window 0x17600 | 400 | sram_save_short | code f000:7e0d..7e44 | f000:7df2 |
+| SRAM window 0x17a00 | 1 | sram_save_short_marker | code f000:7e4c, f000:7f8f, f000:813c | f000:7df2 |
+| SRAM window 0x17a01 | 1 | sram_save_short_sum8 | code f000:7e52..7e67 | f000:7df2 |
 
 ## Game code that changes saved values (15)
 

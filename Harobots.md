@@ -4,7 +4,7 @@
 
 <a href="images/harobots/title-menus/f000390.png"><img src="images/harobots/title-menus/f000390.png" width="224" alt="Harobots screenshot"></a>
 
-**Harobots** (Japanese: Harobots 〜ハロボッツ〜) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Sunrise. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`).
+**Harobots** (Japanese: Harobots 〜ハロボッツ〜) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Sunrise. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`).
 
 **What's documented here:** partial notes on its save data; screenshots and technical notes.
 
@@ -20,6 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Harobots save map](Harobots-Save-map): every field, where it sits and what it means.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
@@ -40,7 +41,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -58,7 +59,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 154 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 154 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0138` (held, 2 bytes), `013a` (just pressed, 2 bytes), `013c` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://kotaku.com/games/harobots).

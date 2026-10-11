@@ -4,11 +4,17 @@
 # from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Parser for Detective Conan: Yuugure no Oujo (WonderSwan) cartridge SRAM.
 
-Usage:
-  python3 parse_save.py <save file> [more files]   decode 32 KiB SRAM image(s) to JSON
-  python3 parse_save.py --fix <in> <out>            copy image (no checksums exist to fix)
-
 The game keeps no checksum: validity = signature + registered own card.
+Standard library only, Python 3.11+.
+
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
 Standard library only, Python 3.11+.
 """
 import json
@@ -142,12 +148,16 @@ def parse(path):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        with open(argv[2], "rb") as fh:
-            data = fh.read()
-        with open(argv[3], "wb") as fh:
-            fh.write(data)  # nothing to fix: no checksums; image copied unchanged
-        print(json.dumps({"fixed": argv[3], "checksums": "none in this game"}))
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
         return 0
     files = [a for a in argv[1:] if not a.startswith("-")]
     if not files:

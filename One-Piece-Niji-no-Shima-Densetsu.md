@@ -4,7 +4,7 @@
 
 <a href="images/one-piece-niji-no-shima-densetsu/title-menus/f000746.png"><img src="images/one-piece-niji-no-shima-densetsu/title-menus/f000746.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a>
 
-**One Piece: Niji no Shima Densetsu** (Japanese: From TV animation ONE PIECE 〜虹の島伝説〜) is a WonderSwan Color game. **Release:** Japan: 13 September 2001. It was developed by Tomcat System and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`).
+**One Piece: Niji no Shima Densetsu** (Japanese: From TV animation ONE PIECE 〜虹の島伝説〜) is a WonderSwan Color game. **Release:** Japan: 13 September 2001. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`).
 
 **What's documented here:** all-flags button code, background viewer, character picture viewer that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### All-flags button code
 
-**Needs a patch:** [download unlock-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/unlock-combo.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download unlock-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/unlock-combo.ips) (14 bytes) · Tested in Mesen 2.
 
 A developer button code on the in-game START menu that switches on 64 of the game's progress flags at once. The unmodified game has the code but ignores it because a developer switch is off; the patch turns that switch on. Nothing on screen shows that it worked: the menu, logbook, status and crest pages look exactly the same as without the code. In an emulator the game's memory showed all 64 flags set (the same input on the unpatched game sets none). What the flags change later in the story or the collections was not checked.
 
@@ -48,7 +48,7 @@ A developer button code on the in-game START menu that switches on 64 of the gam
 
 ### Background viewer
 
-**Needs a patch:** [download background-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/background-viewer.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download background-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/background-viewer.ips) (14 bytes) · Tested in Mesen 2.
 
 A developer picture browser that shows the game's 90 background pictures one by one, such as sea charts, the island town, a whale-shaped bay and a castle. A shows the next picture, B the previous one.
 
@@ -69,7 +69,7 @@ A developer picture browser that shows the game's 90 background pictures one by 
 
 ### Character picture viewer
 
-**Needs a patch:** [download character-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/character-viewer.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download character-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/character-viewer.ips) (14 bytes) · Tested in Mesen 2.
 
 A developer browser for the game's 52 character cut-in pictures. A shows the next picture, B the previous one.
 
@@ -92,7 +92,7 @@ A developer browser for the game's 52 character cut-in pictures. A shows the nex
 
 **Detailed save map:** [One Piece: Niji no Shima Densetsu save map](One-Piece-Niji-no-Shima-Densetsu-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-niji-no-shima-densetsu/one-piece-niji-no-shima-densetsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -103,6 +103,7 @@ A developer browser for the game's 52 character cut-in pictures. A shows the nex
 - Loading: on the title screen press START, choose open (開く) in the logbook menu, then pick a log. The same menu can delete a log.
 - The game keeps three copies of every log and silently repairs a damaged copy from a good one whenever the list is shown.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each log copy checks itself with a 32-bit sum of its 243 little-endian data words (bytes +0x000..+0x1E5), stored bitwise-inverted as two words right after the data (~carry at +0x1E6, ~low half at +0x1E8); FFFF FFFF there instead marks a blank log. The checksum code is at 2000:2e16, verified by 2000:2e2d. Whenever the log list is shown, a bad copy A is repaired from copy B, else from copy C, and a log with all three copies bad is wiped to blank (2000:2ed0); SRAM as a whole is guarded only by the 'TOMCATSYSTEM ONEPIECE' signature at 0x7000, whose mismatch reformats the logs (2000:046d).
 
@@ -116,7 +117,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -132,9 +133,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 1 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** analysis incomplete; only 1 function identified so far. This may be only the reset entry. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `02e8` (held, 2 bytes), `02ea` (just pressed, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.retrocollect.com/releases/16942/from-tv-animation-one-piece-niji-no-shima-densetsu) [4](https://thegamesdb.net/game.php?id=27709) [5](https://wlistdb.com/game/one-piece-niji-no-shima-densetsu--1) [6](https://gamesdb.launchbox-app.com/games/details/27928-from-tv-animation-one-piece-niji-no-shima-densetsu).
 
 <details><summary>Text found in the ROM (1 strings: staff credits 1)</summary>

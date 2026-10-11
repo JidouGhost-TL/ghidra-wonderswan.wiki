@@ -4,9 +4,9 @@
 
 <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a>
 
-**D's Garage 21 Koubo Game: Tane o Maku Tori** (Japanese: D's Garage21 公募ゲーム たねをまく鳥) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed by Avit and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`).
+**D's Garage 21 Koubo Game: Tane o Maku Tori** (Japanese: D's Garage21 公募ゲーム たねをまく鳥) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed by Avit and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`).
 
-**What's documented here:** cheat code that work on the unmodified game; partial notes on its save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,20 +18,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+### Unconfirmed leads
 
-### Cheat code
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
-
-**How to get there:** route not recorded yet.
-
-**How to leave:** not recorded; switching the console off always works.
+- **Cheat code** (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [D's Garage 21 Koubo Game: Tane o Maku Tori save map](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Save-map): every field, where it sits and what it means.
 
+The game's save code uses an EEPROM on the cartridge.
 
 No checksum over the save blocks was found.
 
@@ -56,13 +53,13 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 ## Controls
 
-The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -87,9 +84,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 467 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 467 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0200` (held, 2 bytes), `0202` (held, 1 byte), `0203` (held, 1 byte), `0204` (held, 1 byte), `0205` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (53 strings: staff credits 50, library 3)</summary>

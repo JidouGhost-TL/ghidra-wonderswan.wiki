@@ -31,6 +31,6 @@ Part of [Last Alive](Last-Alive); all games: [Home](Home). Emulator screenshots 
 ## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/last-alive/debug/debug5m-third-island-hidden.png"><img src="images/last-alive/debug/debug5m-third-island-hidden.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/last-alive/debug/debug5m-scenario7-story-text.png"><img src="images/last-alive/debug/debug5m-scenario7-story-text.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/last-alive/debug/screen-7933022cf7.png"><img src="images/last-alive/debug/screen-7933022cf7.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/last-alive/debug/screen-c0f86b93b1.png"><img src="images/last-alive/debug/screen-c0f86b93b1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

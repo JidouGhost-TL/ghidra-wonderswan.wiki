@@ -25,6 +25,6 @@ Part of [Taikyoku Igo: Heisei Kiin](Taikyoku-Igo-Heisei-Kiin); all games: [Home]
 ## Debug and hidden features (1)
 
 <table>
-<tr><td><a href="images/taikyoku-igo-heisei-kiin/debug/debug5m-hidden-settings-menu.png"><img src="images/taikyoku-igo-heisei-kiin/debug/debug5m-hidden-settings-menu.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/taikyoku-igo-heisei-kiin/debug/screen-775227d1ed.png"><img src="images/taikyoku-igo-heisei-kiin/debug/screen-775227d1ed.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

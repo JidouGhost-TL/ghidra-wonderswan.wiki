@@ -4,7 +4,7 @@
 
 <a href="images/lode-runner-for-wonderswan/title-menus/f000702.png"><img src="images/lode-runner-for-wonderswan/title-menus/f000702.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a>
 
-**Lode Runner for WonderSwan** (Japanese: ロードランナー for ワンダースワン) is a WonderSwan game. **Release:** Japan: 20 April 2000. It was probably developed by Aisystem Tokyo and published by Banpresto. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `847f51592f181aa68061900700149b86cdba651b`).
+**Lode Runner for WonderSwan** (Japanese: ロードランナー for ワンダースワン) is a WonderSwan game. **Release:** Japan: 20 April 2000. It was probably developed by Aisystem Tokyo and published by Banpresto. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `847f51592f181aa68061900700149b86cdba651b`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Lode Runner for WonderSwan save map](Lode-Runner-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/lode-runner-for-wonderswan/lode-runner-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -33,13 +33,14 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To load: title screen > MAP EDIT > continue (つづきから) > pick MAP 1 or MAP 2.
 - If the chosen space is empty the game shows "no map data to load".
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0xf (16 bytes) <-> RAM 0x0300
-- cartridge EEPROM 0x40-0x53 (20 bytes) <-> RAM 0x0591
-- cartridge EEPROM 0x60-0x65 (6 bytes) <-> RAM 0x0591
-- cartridge EEPROM 0xa0-0xb5 (22 bytes) <-> RAM 0x068c
+- cartridge EEPROM 0x0-0xf (16 bytes) <-> RAM 0x300
+- cartridge EEPROM 0x40-0x53 (20 bytes) <-> RAM 0x591
+- cartridge EEPROM 0x60-0x65 (6 bytes) <-> RAM 0x591
+- cartridge EEPROM 0xa0-0xb5 (22 bytes) <-> RAM 0x68c
 
 **Checksum:** Each edited-map slot (MAP 1 at 0x200, MAP 2 at 0x400) is protected by a standard CRC-32 (polynomial 0xEDB88320, init 0xFFFFFFFF, final inversion) computed over record bytes +0x000..+0x1F9 (tiles plus music word) and stored low word first at +0x1FA, plus a valid marker 0x974C at +0x1FE (0x96B3 is written first while saving, so an interrupted save reads as empty). The CRC routine is at 8000:7AB4 (called from writer 8000:61DA and loader 8000:6229); on CRC or marker mismatch the loader discards the slot and falls back to a blank map (8000:62A2), and the slot picker shows the "no map data to load" message, while the other blocks (settings, stage flags, best record, name) use only the 0x974C/0x96B3 marker with no checksum. Verified by recomputing it over real saves made by playing.
 
@@ -64,7 +65,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -80,9 +81,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 213 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 213 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0127` (held, 1 byte), `0128` (just pressed, 1 byte), `0129` (auto-repeat, 1 byte), `012b` (held, 1 byte), `012c` (just pressed, 1 byte), `012d` (auto-repeat, 1 byte), `012f` (held, 1 byte), `0130` (just pressed, 1 byte), `0131` (auto-repeat, 1 byte), `032f` (held, 1 byte), `0330` (held, 1 byte), `0331` (just pressed, 1 byte), `0332` (just pressed, 1 byte), `0333` (held, 1 byte), `0334` (held, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4.
-- **ROM:** 1 MB (4 Mbit), Bandai 2001 mapper; SHA-1 `847f51592f181aa68061900700149b86cdba651b`.
+- **ROM:** 1 MiB (8 Mbit); footer declares 4 Mbit, which differs from the file size, Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `847f51592f181aa68061900700149b86cdba651b`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (1 strings: library 1)</summary>

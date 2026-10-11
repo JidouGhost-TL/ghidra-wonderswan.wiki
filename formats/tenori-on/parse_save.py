@@ -4,17 +4,15 @@
 # JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode a Tenori-on cartridge SRAM image into JSON.
 
+Standard library only, Python 3.11+.
+
 Usage:
   python3 parse_save.py <save file> [more files]
   python3 parse_save.py --fix <in> <out>
 
-The game keeps 50 pattern slots ("FILE NO. 01"-"50") at SRAM 0x0000-0x351F
-plus a file-system directory entry at 0x306F2. There is no checksum, so
-"checksum" is reported as "none", per-slot "checksum_ok" is vacuously true,
-and --fix simply copies the input (nothing to repair) after validating it.
-"valid" is true when the image is structurally sound: right size, grid bytes
-only 01/02, octave byte in 00..04, padding all zero, directory entry present
-and consistent.
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
 
 Standard library only, Python 3.11+.
 """
@@ -112,18 +110,17 @@ def parse_image(path: str) -> dict:
 
 
 def main(argv: list) -> int:
-    if len(argv) >= 2 and argv[1] == "--fix":
+    if len(argv) > 1 and argv[1] == "--fix":
         if len(argv) != 4:
             print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
             return 2
-        info = parse_image(argv[2])
-        with open(argv[2], "rb") as f:
-            blob = f.read()
-        with open(argv[3], "wb") as f:
-            f.write(blob)
-        print(f"{argv[2]}: valid={info['valid']}; "
-              f"no checksums in this format, copied unchanged -> {argv[3]}")
-        return 0 if info["valid"] else 1
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         print(__doc__.strip().splitlines()[0], file=sys.stderr)
         print("usage: parse_save.py <save file> [more files] | --fix <in> <out>",

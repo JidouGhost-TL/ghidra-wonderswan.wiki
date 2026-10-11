@@ -4,7 +4,7 @@
 
 <a href="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/title-menus/f000422.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color screenshot"></a>
 
-**Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
+**Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
 
 **What's documented here:** developer debug menu (DEJIMON DEBUG MENU), memory dump screen (DUMP TEST) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug menu (DEJIMON DEBUG MENU)
 
-**Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 A developer menu shown on the vertical screen, with a build date stamp. SCENE jumps to any of the game's screens by number (for example 129 = the intro and title, 119 = the deck-name entry screen, 4 = a font test, 5 = DUMP TEST); BGM and SE pick music and sound effects; SE_CT and BGM_CT are counters. X1 and X3 move the cursor between rows, X2 and X4 raise and lower the value by 1, Y2 and Y4 by 10, and A on SCENE opens that scene.
 
@@ -47,7 +47,7 @@ A developer menu shown on the vertical screen, with a build date stamp. SCENE ju
 
 ### Memory dump screen (DUMP TEST)
 
-**Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 A developer screen titled "DUMP TEST" that shows a grid of memory values in hexadecimal. It is opened from the debug menu as scene 5.
 
@@ -69,7 +69,7 @@ A developer screen titled "DUMP TEST" that shows a grid of memory values in hexa
 
 **Detailed save map:** [Digital Monster Card Game Ver. WonderSwan Color save map](Digital-Monster-Card-Game-Ver-WonderSwan-Color-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.eeprom), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-card-game-ver-wonderswan-color/digital-monster-card-game-ver-wonderswan-color.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -81,8 +81,9 @@ A developer screen titled "DUMP TEST" that shows a grid of memory values in hexa
 - With no save (or a wiped cartridge) the game plays the first-time introduction instead.
 - The save lives in the cartridge's own memory chip, not in the console.
 
+The game's save code uses an EEPROM on the cartridge.
 
-**Checksum:** None. Integrity rests on two marker words: 0x1452 at word 0 and 0x0710 at word 0x1a0 (byte 0x340); a wrong magic word triggers the new-cartridge screen plus a full rebuild (c000:1d7b -> 8000:edff), while a right magic with a wrong end marker shows the corrupt-data screen and also rebuilds (c000:1d4c). Verified by recomputing it over real saves made by playing.
+**Checksum:** None. Integrity rests on two marker words: 0x1452 at word 0 and 0x0710 at word 0x1a0 (byte 0x340); a wrong magic word triggers the new-cartridge screen plus a full rebuild (c000:1d7b -> 8000:edff), while a right magic with a wrong end marker shows the corrupt-data screen and also rebuilds (c000:1d4c).
 
 **What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
 
@@ -94,7 +95,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -118,9 +119,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 502 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 502 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0451` (held, 2 bytes), `0453` (held, 1 byte), `0454` (held, 1 byte), `0455` (held, 1 byte), `0456` (held, 1 byte), `0457` (held, 1 byte), `0458` (held, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B9%E3%83%AF%E3%83%B3%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E4%B8%80%E8%A6%A7) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

@@ -4,7 +4,7 @@
 
 <a href="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/title-menus/f000080.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku screenshot"></a>
 
-**Tokyo Majin Gakuen: Fuju Houroku** (Japanese: 東京魔人学園符咒封録) is a WonderSwan game. **Release:** Japan: 12 October 2000. It was probably developed by Shout! Design Works and published by Asmik Ace. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`).
+**Tokyo Majin Gakuen: Fuju Houroku** (Japanese: 東京魔人学園符咒封録) is a WonderSwan game. **Release:** Japan: 12 October 2000. It was probably developed by Shout! Design Works and published by Asmik Ace. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`).
 
 **What's documented here:** battle test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Battle test
 
-**Needs a patch:** [download battle-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tokyo-majin-gakuen-fuju-houroku/battle-test.ips) (19 bytes) · Tested in an emulator.
+**Needs a patch:** [download battle-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tokyo-majin-gakuen-fuju-houroku/battle-test.ips) (19 bytes) · Tested in Mesen 2.
 
 A developer test that skips the story and starts a fixed card battle straight away: 常世の使者 against 緋勇 龍麻. It is the part of the developer test mode that survived; the menu that once led to it is gone.
 
@@ -46,17 +46,17 @@ A developer test that skips the story and starts a fixed card battle straight aw
 <tr><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-enemy-card.png" width="144" alt="Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back"></a><br><sub>Y3 shows the opponent's card details (歪んだ格闘家); Y1 goes back</sub></td><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/debug/tmg-rules-help.png" width="144" alt="START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)"></a><br><sub>START opens the rules help list (基本ルール, 勝利条件, 人物符 ...)</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Developer debug menu (removed)**: The text of a "DEBUG MENU" is still in the cartridge, with the entries MAIN GAME, TITLE, CHR VIEW MODE, ROM VIEW MODE, VOICE CHECK and "Test Room!". The code that drew the menu and handled the choices was removed before release, so it cannot be switched back on; bringing it back would mean writing a new menu. (removed; only traces are left)
+- **Developer debug menu (removed)**: The text of a "DEBUG MENU" is still in the cartridge, with the entries MAIN GAME, TITLE, CHR VIEW MODE, ROM VIEW MODE, VOICE CHECK and "Test Room!". The code that drew the menu and handled the choices was removed before release, so it cannot be switched back on; bringing it back would mean writing a new menu. (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Tokyo Majin Gakuen: Fuju Houroku save map](Tokyo-Majin-Gakuen-Fuju-Houroku-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tokyo-majin-gakuen-fuju-houroku/tokyo-majin-gakuen-fuju-houroku.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -66,6 +66,7 @@ Found in the game code, but not reachable in the game and without a patch:
 - Confirm the "Save?" prompt with Yes. The game keeps one slot only.
 - Loading happens from the title screen, which gains a Load option once a save exists.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each of the two redundant records (A at 0x1028, B at 0x1EA4, 3708 bytes each) ends with a 16-bit checksum word equal to the negated sum of the other 1853 little-endian words, so the word sum over a valid record is zero (writer 4000:34C5, loader 4000:354C). The save counts as present only when header bit0 at 0x1000 is set and a record sums to zero; the loader tries record A first, then record B, and clears the flag if both fail. A second checksum of the same style covers the late-game data areas (backup code 4000:3612, checker 4000:3659) but is never valid in this early save.
 
@@ -88,7 +89,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -104,9 +105,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 126 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 126 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `003a` (held, 2 bytes), `003c` (previous frame, 2 bytes), `003e` (just pressed, 2 bytes), `0040` (just pressed, 1 byte), `0041` (held, 1 byte); bit values (hex): 1=X1, 2=X2, 4=X3, 8=X4, 10=Y1, 20=Y2, 40=Y3, 80=Y4, 200=START, 400=A, 800=B.
-- **ROM:** 8 MB (64 Mbit), Bandai 2001 mapper; SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`.
+- **ROM:** 8 MiB (64 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (1 strings: debug messages 1)</summary>

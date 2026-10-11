@@ -2,9 +2,9 @@
 
 Part of [Terrors](Terrors#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors/terrors.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (34 fields, 21 confirmed)
@@ -50,24 +50,26 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (16)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10000 | 2 | sram_magic | code 4000:7828; boot-time reads 783c | 4000:7828,4000:76fd |
-| 0x10002 | 2 | sram_last_book | code 4000:759b,08e1 | 4000:76fd |
-| 0x10004 | 2 | sram_last_chapter | code 4000:759b,08e9; diff a test save; reviewer a test save | 4000:76fd |
-| 0x10006 | 2 | sram_header_sum | recomputed a test save | 4000:76fd |
-| 0x10008 | 0xe | sram_book_header | code 4000:76fd/7926 | 4000:76fd |
-| 0x10016 | 0x126 | sram_chapter_page | code 4000:72b3/76fd/786a; diff test saves-a test save | 4000:76fd |
-| 0x10420 | 0xa0 | sram_stray_sound | code 4000:54cb (0x420/460/4a0 tables + 0xba8/0xbaa/0xbdc/0xbde) + 4000:0f40/1139 (DEC 0xbdc), interrupt handlers using caller ES; 512f writes 0x400/440/480 from main loop, no diffs there in 136 saves; copy0-vs-copy1 diffs + values (0x88,3,decrementing,0x0f) | 4000:54cb,4000:0f40 |
-| 0x10000-1013b | 316 | sram_0000 | - | 3 |
-| 0x10190-114dd | 4942 | sram_0190 | - | 4 |
-| 0x114de-114df | 2 | sram_14de | - | 2 |
-| 0x114e0-114e3 | 4 | sram_14e0 | - | 1 |
-| 0x114e4-114e5 | 2 | sram_14e4 | - | 2 |
-| 0x114e6-11b3d | 1624 | sram_14e6 | - | 1 |
-| 0x11cce-14894 | 11207 | sram_1cce | - | 2 |
-| 0x14a25-175eb | 11207 | sram_4a25 | - | 2 |
-| 0x1777c-17d33 | 1464 | sram_777c | - | 0 |
+| SRAM window 0x10000 | 2 | sram_magic | code 4000:7828; boot-time reads 783c | 4000:7828,4000:76fd |
+| SRAM window 0x10002 | 2 | sram_last_book | code 4000:759b,08e1 | 4000:76fd |
+| SRAM window 0x10004 | 2 | sram_last_chapter | code 4000:759b,08e9; diff a test save; reviewer a test save | 4000:76fd |
+| SRAM window 0x10006 | 2 | sram_header_sum | recomputed a test save | 4000:76fd |
+| SRAM window 0x10008 | 0xe | sram_book_header | code 4000:76fd/7926 | 4000:76fd |
+| SRAM window 0x10016 | 0x126 | sram_chapter_page | code 4000:72b3/76fd/786a; diff test saves-a test save | 4000:76fd |
+| SRAM window 0x10420 | 0xa0 | sram_stray_sound | code 4000:54cb (0x420/460/4a0 tables + 0xba8/0xbaa/0xbdc/0xbde) + 4000:0f40/1139 (DEC 0xbdc), interrupt handlers using caller ES; 512f writes 0x400/440/480 from main loop, no diffs there in 136 saves; copy0-vs-copy1 diffs + values (0x88,3,decrementing,0x0f) | 4000:54cb,4000:0f40 |
+| SRAM window 0x10000-1013b | 316 | sram_0000 | - | 3 |
+| SRAM window 0x10190-114dd | 4942 | sram_0190 | - | 4 |
+| SRAM window 0x114de-114df | 2 | sram_14de | - | 2 |
+| SRAM window 0x114e0-114e3 | 4 | sram_14e0 | - | 1 |
+| SRAM window 0x114e4-114e5 | 2 | sram_14e4 | - | 2 |
+| SRAM window 0x114e6-11b3d | 1624 | sram_14e6 | - | 1 |
+| SRAM window 0x11cce-14894 | 11207 | sram_1cce | - | 2 |
+| SRAM window 0x14a25-175eb | 11207 | sram_4a25 | - | 2 |
+| SRAM window 0x1777c-17d33 | 1464 | sram_777c | - | 0 |
 
 ## Game code that changes saved values (120)
 

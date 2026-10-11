@@ -4,7 +4,7 @@
 
 <a href="images/terrors-2/title-menus/f000134.png"><img src="images/terrors-2/title-menus/f000134.png" width="224" alt="Terrors 2 screenshot"></a>
 
-**Terrors 2** (Japanese: TERRORS2) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Megas and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`).
+**Terrors 2** (Japanese: TERRORS2) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Megas and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`).
 
 **What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
@@ -20,7 +20,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Terrors 2 save map](Terrors-2-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors-2/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors-2/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors-2/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors-2/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/terrors-2/terrors-2.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -31,6 +31,7 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 - To load: at the title screen choose つづきから読む (continue reading); it only appears once a bookmark exists, and the cursor starts on it.
 - Starting a new story does not erase the cartridge bookmark until you make a new one.
 
+The game's save code uses an EEPROM on the cartridge.
 
 **Checksum:** Each 16-byte group of the save carries a 16-bit checksum: the last word of the group is the sum of the preceding 7 words (mod 0x10000), computed by the writer 4000:8f18 for both copies and verified word-by-word by the loader 4000:8fec. On a bad group in bytes 0x000-0x14F of the first copy the loader restarts from the backup copy at 0x180, but a bad group in bytes 0x150-0x17F of the first copy (loader bound 0x18A8) or any bad group in the backup fails the load; then the magic words A1F1/5F12 at 0x000 must match, otherwise the game starts with a blank image (defaults: text speed normal, one-hand off) and the title menu shows no continue option.
 
@@ -44,7 +45,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
-| server time sync | no | easily |
+| server time sync | partly | easily |
 
 ## Controls
 
@@ -54,7 +55,7 @@ The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Other: shared game-engine routine (smoothly moves the screen scroll between two positions over time).
 
@@ -73,9 +74,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 136 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 136 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0443` (just pressed, 2 bytes), `0445` (held, 2 bytes); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/31746/terrors-2/credits/) [4](https://gamefaqs.gamespot.com/wsc/579972-terrors-2).
 
 <details><summary>Text found in the ROM (4 strings: library 4)</summary>

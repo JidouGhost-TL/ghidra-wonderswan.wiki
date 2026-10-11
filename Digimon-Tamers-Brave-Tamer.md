@@ -4,9 +4,9 @@
 
 <a href="images/digimon-tamers-brave-tamer/title-menus/f000352.png"><img src="images/digimon-tamers-brave-tamer/title-menus/f000352.png" width="224" alt="Digimon Tamers: Brave Tamer screenshot"></a>
 
-**Digimon Tamers: Brave Tamer** (Japanese: デジモンテイマーズ ブレイブテイマー) is a WonderSwan Color game. **Release:** Japan: 29 December 2001. It was developed by SIMS and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`).
+**Digimon Tamers: Brave Tamer** (Japanese: デジモンテイマーズ ブレイブテイマー) is a WonderSwan Color game. **Release:** Japan: 29 December 2001. It was developed by SIMS and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`).
 
-**What's documented here:** cheat code that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,28 +18,18 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `f1f4d41f`, SHA-256 `abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+### Unconfirmed leads
 
-### Cheat code
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-**Needs a patch:** [download bravetamer-scene19-flagset.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-tamers-brave-tamer/bravetamer-scene19-flagset.ips) (26 bytes) · Partly tested in an emulator.
-
-**How to get there:** route not recorded yet.
-
-**How to leave:** not recorded; switching the console off always works.
-
-### Other leftovers in the code
-
-Found in the game code, but not reachable in the game and without a patch:
-
-- **Developer leftover** (left in the code; no way in without a patch)
-- **Cheat code** (partly left in the code; no way in)
+- **Developer leftover** (not reachable yet; lead only)
+- **Cheat code** (2 leads) (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Digimon Tamers: Brave Tamer save map](Digimon-Tamers-Brave-Tamer-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-tamers-brave-tamer/digimon-tamers-brave-tamer.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -51,10 +41,11 @@ Found in the game code, but not reachable in the game and without a patch:
 - To load, choose つづきから (Continue) on the title screen. It only appears when a valid save exists.
 - The save lives in the cartridge's own memory chip, not in the console.
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x0-0x6b1 (1,714 bytes) <-> RAM 0x03000
+- cartridge EEPROM 0x0-0x6b1 (1,714 bytes) <-> RAM 0x3000
 
 **Checksum:** CRC-16/KERMIT (reflected poly 0x1021, init 0, no final XOR) over bytes 0x001-0x6AF (body length + body + end marker), stored low byte first at 0x6B0. The code (b000:1f28 + step b000:1f54, tables at b000:1F68/2068) computes the byte-swapped value and stores it high byte first, which lands the standard KERMIT value little-endian; the loader (b000:dead) rejects the save (no Continue on the title screen) when the start marker is not 2, the end marker is not 3, or the checksum mismatches.
 
@@ -76,13 +67,13 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 ## Controls
 
-The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Graphics: SDK display helper (initialises the screen (layers, windows, palettes, sprite table)).
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
@@ -99,9 +90,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 230 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 230 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `092a` (changed, 1 byte), `092b` (changed, 1 byte), `092c` (held, 1 byte), `092d` (held, 1 byte), `092e` (held|changed, 1 byte), `092f` (held|changed, 1 byte), `2000` (held, 2 bytes), `2004` (held, 1 byte), `2005` (held, 1 byte), `2006` (changed, 1 byte), `2007` (changed, 1 byte), `2008` (held|changed, 1 byte), `2009` (held|changed, 1 byte), `c92a` (changed, 1 byte), `c92b` (changed, 1 byte), `c92c` (held, 1 byte), `c92d` (held, 1 byte), `c92e` (held|changed, 1 byte), `c92f` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://giantbomb.com/wiki/Games/Digimon_Tamers_Brave_Tamer) [4](http://www.gamefaqs.com/wsc/580563-digimon-tamers-brave-tamers/data) [5](https://vgmdb.net/org/2868?tab=products).
 
 <details><summary>Text found in the ROM (2 strings: library 2)</summary>

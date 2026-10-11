@@ -3,9 +3,15 @@
 # Save format of Nazo Ou Pocket, from the JidouGhost-TL ghidra-wonderswan research wiki.
 """Decode a Nazo Ou Pocket cartridge-EEPROM save image to JSON.
 
-Usage: python3 parse_save.py <save file> [more files] | --fix <in> <out>
-The game keeps one 2048-byte save with no checksum; word 0x2A must be 0x0710.
---fix writes the marker word so an edited image validates. Stdlib only.
+Usage:
+  python3 parse_save.py <save file> [more files]
+  python3 parse_save.py --fix <in> <out>
+
+There is no checksum. --fix does nothing to the save data: it copies all
+bytes unchanged, including invalid markers or inconsistent backup records.
+Decode the file without --fix to inspect its validity. No repair is performed.
+
+Standard library only, Python 3.11+.
 """
 import json
 import struct
@@ -80,14 +86,17 @@ def parse(data, name=""):
 
 
 def main(argv):
-    if len(argv) == 4 and argv[1] == "--fix":
-        data = bytearray(open(argv[2], "rb").read())
-        if len(data) != SIZE:
-            sys.exit(f"size {len(data)}, want {SIZE}")
-        struct.pack_into("<H", data, 0x54, MAGIC)
-        open(argv[3], "wb").write(bytes(data))
-        print(f"wrote {argv[3]} with marker 0x0710")
-        return
+    if len(argv) > 1 and argv[1] == "--fix":
+        if len(argv) != 4:
+            print("usage: parse_save.py --fix <in> <out>", file=sys.stderr)
+            return 2
+        # No checksum exists: preserve markers, backups and all other bytes.
+        with open(argv[2], "rb") as source:
+            data = source.read()
+        with open(argv[3], "wb") as target:
+            target.write(data)
+        print("No checksum; save data copied unchanged.")
+        return 0
     if len(argv) < 2 or argv[1].startswith("-"):
         sys.exit("usage: parse_save.py <save file> [more files] | --fix <in> <out>")
     res = [parse(open(p, "rb").read(), p) for p in argv[1:]]

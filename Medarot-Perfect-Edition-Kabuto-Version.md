@@ -4,9 +4,9 @@
 
 <a href="images/medarot-perfect-edition-kabuto-version/title-menus/f000534.png"><img src="images/medarot-perfect-edition-kabuto-version/title-menus/f000534.png" width="224" alt="Medarot Perfect Edition: Kabuto Version screenshot"></a>
 
-**Medarot Perfect Edition: Kabuto Version** (Japanese: メダロット・パーフェクトエディション カブトバージョン) is a WonderSwan game. **Release:** Japan: 4 May 1999. It was developed by Natsume and published by Imagineer. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `509e5748e5efdfb56093c78ae886153dd1838215`).
+**Medarot Perfect Edition: Kabuto Version** (Japanese: メダロット・パーフェクトエディション カブトバージョン) is a WonderSwan game. **Release:** Japan: 4 May 1999. It was developed by Natsume and published by Imagineer. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `509e5748e5efdfb56093c78ae886153dd1838215`).
 
-**What's documented here:** sound test that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** battle setup menu that you can open with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -20,20 +20,26 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `12fb8b28`, SHA-256 `74a5c1880ab91e3044f5407a2ef2b8de6e35aa45d985787c3a150e82274746e3`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-### Sound test
+### Battle setup menu
 
-**Needs a patch:** [download boot-mode10-soundkey.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/medarot-perfect-edition-kabuto-version/boot-mode10-soundkey.ips) (20 bytes) · Not reachable yet.
+**Needs a patch:** [download boot-mode10.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/medarot-perfect-edition-kabuto-version/boot-mode10.ips) (14 bytes) · Tested in Mesen 2.
 
-**How to get there:** route not recorded yet.
+A developer battle setup menu with PART, RANK, LEVEL, FIELD-NO, TEKI-NO and SPEED settings. The linked patch opens the menu and can launch a battle. Its native Y1 sound test was not testable in the recorded emulator run.
+
+**How to get there** (with the patch applied):
+
+1. Switch on. D-pad edits, A next row, START commits (OK!!); then hold X1+START to launch the battle; Y1/Y3 step the sound test
+
+**What you should see:** A developer battle setup menu with PART, RANK, LEVEL, FIELD-NO, TEKI-NO and SPEED settings. The linked patch opens the menu and can launch a battle. Its native Y1 sound test was not testable in the recorded emulator run.
 
 **How to leave:** not recorded; switching the console off always works.
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Test mode** (left in the code; no way in without a patch)
-- **Debug menu** (left in the code; no way in without a patch)
+- **Test mode** (not reachable yet; lead only)
+- **Sound test** (not reachable yet; lead only)
 
 ## Controls
 
@@ -43,7 +49,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
 
@@ -58,7 +64,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 148 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 148 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `013a` (held, 2 bytes), `013c` (just pressed, 2 bytes), `013e` (held, 2 bytes), `01d9` (held, 1 byte), `01da` (held, 1 byte), `0352` (just pressed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 1 MB (8 Mbit), Bandai 2001 mapper; SHA-1 `509e5748e5efdfb56093c78ae886153dd1838215`.
+- **ROM:** 1 MiB (8 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `509e5748e5efdfb56093c78ae886153dd1838215`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://Gamefaqs.gamespot.com/wonderswan/576625-medarot-perfect-edition-kabuto-version).

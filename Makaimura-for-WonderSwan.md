@@ -4,7 +4,7 @@
 
 <a href="images/makaimura-for-wonderswan/title-menus/f000240.png"><img src="images/makaimura-for-wonderswan/title-menus/f000240.png" width="224" alt="Makaimura for WonderSwan screenshot"></a>
 
-**Makaimura for WonderSwan** (Japanese: 魔界村 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was developed by Team OX and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`).
+**Makaimura for WonderSwan** (Japanese: 魔界村 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was developed by Team OX and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`).
 
 **What's documented here:** stage select that you can open with a patch from this page; 49 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 ### Stage select
 
-**Needs a patch:** [download stage-unlock.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/makaimura-for-wonderswan/stage-unlock.ips) (15 bytes) · Tested in an emulator.
+**Needs a patch:** [download stage-unlock.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/makaimura-for-wonderswan/stage-unlock.ips) (15 bytes) · Tested in Mesen 2.
 
 A hidden stage and area select in the Option menu (rows STAGE, AREA, GO!, EXIT). 
 
@@ -59,7 +59,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 ### TIPS codes in the Library
 
-49 codes: 49 tested: typed in an emulator and accepted.
+49 codes: 49 tested: typed in Mesen 2 and accepted.
 
 **Where to enter:**
 
@@ -72,7 +72,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Keyboard:** Three rows of keys: A-M, N-Z and 1234567890; X1-X4 move the cursor (change rows at the left-hand column), A enters the letter under the cursor. Codes are 8 characters. Each code only works in its own slot number.
 
-**Confirming:** The game checks the code as soon as the 8th character is typed. An accepted code opens a コマンド解説 (command explanation) page that describes a button command, when to use it and the code; you then enter that command while the game is paused (No. 10 is entered on the Option menu's EXIT row instead). A wrong code, or a code in the wrong slot, shows パスワードがちがいます! with RETRY / CANCEL.
+**Confirming:** The game checks the code as soon as the 8th character is typed. An accepted code opens a コマンド解説 (command explanation) page showing the effect, timing and password. Password acceptance was checked for all 49 codes in Mesen 2; the complete button-command inputs are not documented here, and the gameplay effects were not tested. The pages give PAUSE timing except No. 10, which uses the Option menu EXIT row. A wrong code, or a code in the wrong slot, shows パスワードがちがいます! with RETRY / CANCEL.
 
 <table>
 <tr><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-menu.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-menu.png" width="224" alt="Title menu: X3 twice to LIBRARY, then A."></a><br><sub>Title menu: X3 twice to LIBRARY, then A.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-tips.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-tips.png" width="224" alt="The Library book selector: X2 to TIPS, then A."></a><br><sub>The Library book selector: X2 to TIPS, then A.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/passwords/mk-pw-list.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-list.png" width="224" alt="The コマンド一覧 list of slots NO001-NO049."></a><br><sub>The コマンド一覧 list of slots NO001-NO049.</sub></td></tr>
@@ -85,11 +85,11 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
-| 01 | `IPGGGAER` | Command: one extra life (player stock +1), once per game. | Tested: typed in an emulator and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-1-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-1-page.png" width="224" alt="result"></a> |
-| 02 | `0DRTAERG` | Command: shows the treasure chests on screen. | Tested: typed in an emulator and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-2-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-2-page.png" width="224" alt="result"></a> |
-| 03 | `0D9ZIFJG` | Command: your weapon becomes the powered-up spear. | Tested: typed in an emulator and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-3-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-3-page.png" width="224" alt="result"></a> |
-| 04 | `3LDIFDGG` | Command: powered-up knife. | Tested: typed in an emulator and accepted |  |
-| 05 | `VLEFRJPP` | Command: powered-up torch. | Tested: typed in an emulator and accepted |  |
+| 01 | `IPGGGAER` | Command: one extra life (player stock +1), once per game. | Tested: typed in Mesen 2 and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-1-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-1-page.png" width="224" alt="result"></a> |
+| 02 | `0DRTAERG` | Command: shows the treasure chests on screen. | Tested: typed in Mesen 2 and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-2-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-2-page.png" width="224" alt="result"></a> |
+| 03 | `0D9ZIFJG` | Command: your weapon becomes the powered-up spear. | Tested: typed in Mesen 2 and accepted | <a href="images/makaimura-for-wonderswan/passwords/mk-pw-3-page.png"><img src="images/makaimura-for-wonderswan/passwords/mk-pw-3-page.png" width="224" alt="result"></a> |
+| 04 | `3LDIFDGG` | Command: powered-up knife. | Tested: typed in Mesen 2 and accepted |  |
+| 05 | `VLEFRJPP` | Command: powered-up torch. | Tested: typed in Mesen 2 and accepted |  |
 
 **All 49 codes: [Makaimura for WonderSwan passwords](Makaimura-for-WonderSwan-Passwords)**
 
@@ -97,7 +97,7 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Detailed save map:** [Makaimura for WonderSwan save map](Makaimura-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/makaimura-for-wonderswan/makaimura-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -109,8 +109,9 @@ Status labels are explained on the [Passwords](Passwords) page.
 - If no game was ever started on the cartridge, CONTINUE simply starts a new game.
 - OPTION settings (level, number of players, button layout) and the LIBRARY books and records are kept on the cartridge too.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-**Checksum:** None. The save has no checksum: the only boot-time integrity check is the 9-byte "MAKAIMURA" signature at SRAM 0x0000 (compared with ROM 4000:c970 by 4000:093b), plus range checks on area (0..17), weapon (0..7) and lives (0..8) in 4000:053f/4000:0653/d000:11ba; on a signature mismatch the game rewrites the signature and wipes all progress and records (4000:053f -> 4000:075f/078a/07ab), and out-of-range area/weapon/lives are silently reset to defaults. Verified by recomputing it over real saves made by playing.
+**Checksum:** None. The save has no checksum: the only boot-time integrity check is the 9-byte "MAKAIMURA" signature at SRAM 0x0000 (compared with ROM 4000:c970 by 4000:093b), plus range checks on area (0..17), weapon (0..7) and lives (0..8) in 4000:053f/4000:0653/d000:11ba; on a signature mismatch the game rewrites the signature and wipes all progress and records (4000:053f -> 4000:075f/078a/07ab), and out-of-range area/weapon/lives are silently reset to defaults.
 
 **What the save holds:** 78 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint score, checkpoint lives, demon book seen, item book seen and more.
 
@@ -122,7 +123,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (early 1999 build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick); applies the channel on/off mask to the sound hardware; starts playback of a sampled voice clip stored in a ROM bank; initialises/resets the sound system (clears all tracks, sets hardware defaults); stops sampled voice playback); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -147,9 +148,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 885 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 885 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `1e39` (held, 2 bytes), `1e3b` (just pressed, 2 bytes), `1e3d` (held, 2 bytes), `1e5e` (held, 1 byte), `1e60` (held, 1 byte), `1e6d` (held, 1 byte), `1e6e` (held, 1 byte), `1e6f` (held, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games) [3](https://gdri.smspower.org/wiki/index.php?title=Team_OX).
 
 <details><summary>Text found in the ROM (2 strings: leftovers from the developers' tools 2)</summary>

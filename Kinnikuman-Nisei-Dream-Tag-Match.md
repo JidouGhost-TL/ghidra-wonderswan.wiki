@@ -4,9 +4,9 @@
 
 <a href="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png"><img src="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a>
 
-**Kinnikuman Nisei: Dream Tag Match** (Japanese: キン肉マンII世 ドリームタッグマッチ) is a WonderSwan Color game. **Release:** Japan: 2 March 2002. It was developed by TOSE and published by Bandai. It saves to [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`).
+**Kinnikuman Nisei: Dream Tag Match** (Japanese: キン肉マンII世 ドリームタッグマッチ) is a WonderSwan Color game. **Release:** Japan: 2 March 2002. It was developed by TOSE and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`).
 
-**What's documented here:** developer leftover that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,21 +18,17 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+### Unconfirmed leads
 
-### Developer leftover
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-**Hidden in the unmodified game** (no patch needed) · Not reachable yet.
-
-**How to get there:** route not recorded yet.
-
-**How to leave:** not recorded; switching the console off always works.
+- **Developer leftover** (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Kinnikuman Nisei: Dream Tag Match save map](Kinnikuman-Nisei-Dream-Tag-Match-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kinnikuman-nisei-dream-tag-match/kinnikuman-nisei-dream-tag-match.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -44,10 +40,11 @@ These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in 
 - Story clear, tag match clear marks, the option settings and the link battle win/loss record are stored too.
 - OPTION > initialize (the second line) resets the save to a fresh start.
 
+The game's save code uses an EEPROM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- cartridge EEPROM 0x4-0x4b (72 bytes) <-> RAM 0x0514
+- cartridge EEPROM 0x4-0x4b (72 bytes) <-> RAM 0x514
 
 **Checksum:** Checksum is a 16-bit wrapping sum (sum16) of the 19 little-endian words at EEPROM 0024-0049, stored at EEPROM 004a. Computed by F000:1d10, written by the save writer F000:1ed8, and checked at boot by the loader F000:1def together with the 32-byte text signature at 0004; if either check fails, RAM defaults are used (auto-save ON, everything else 0) and nothing is written back until the next save. Verified by recomputing it over real saves made by playing.
 
@@ -61,13 +58,13 @@ Found in the game's link code and menus; not yet seen working.
 
 ## Controls
 
-The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
+The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: a hardware detail our emulator does not model yet. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge).
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
@@ -87,7 +84,7 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 289 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 289 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `00c6` (held, 2 bytes), `00c8` (previous frame, 2 bytes), `00ca` (just pressed, 2 bytes), `00cc` (just released, 2 bytes), `00ce` (auto-repeat, 2 bytes), `00de` (held, 2 bytes), `00e0` (previous frame, 2 bytes), `00e2` (just pressed, 2 bytes), `00e4` (just released, 2 bytes), `00e6` (auto-repeat, 2 bytes), `015e` (held, 2 bytes), `0160` (previous frame, 2 bytes), `0162` (just pressed, 2 bytes), `0164` (just released, 2 bytes), `0166` (auto-repeat, 2 bytes), `0402` (held, 1 byte), `0403` (held, 1 byte), `041f` (held, 1 byte), `0420` (held, 1 byte), `06b4` (held|pressed, 1 byte), `06b5` (just pressed, 1 byte), `06ba` (just pressed, 1 byte), `06bb` (just pressed, 1 byte), `06c6` (held|pressed, 1 byte), `06c7` (just pressed, 1 byte), `06cc` (just pressed, 1 byte), `06cd` (just pressed, 1 byte), `0c0c` (just pressed, 1 byte), `0c0d` (just pressed, 1 byte), `0c0e` (auto-repeat, 1 byte), `0c0f` (auto-repeat, 1 byte), `0c16` (just pressed, 1 byte), `0c17` (just pressed, 1 byte), `0c18` (auto-repeat, 1 byte), `0c19` (auto-repeat, 1 byte); bit values (hex): 2=START, 4=A, 8=B, 10=X1, 20=X2, 40=X3, 80=X4, 100=Y1, 200=Y2, 400=Y3, 800=Y4.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://www.mobygames.com/game/48441/kinnikuman-nisei-dream-tag-match/releases/) [4](https://gamefaqs.gamespot.com/wsc/567263-kinnikuman-nisei-dream-tag-match).

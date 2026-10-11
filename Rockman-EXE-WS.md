@@ -4,7 +4,7 @@
 
 <a href="images/rockman-exe-ws/title-menus/f000706.png"><img src="images/rockman-exe-ws/title-menus/f000706.png" width="224" alt="Rockman EXE WS screenshot"></a>
 
-**Rockman EXE WS** (Japanese: ロックマンエグゼ WS) is a WonderSwan Color game. **Release:** Japan: 8 February 2003. It was developed by TOSE and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`).
+**Rockman EXE WS** (Japanese: ロックマンエグゼ WS) is a WonderSwan Color game. **Release:** Japan: 8 February 2003. It was developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`).
 
 **What's documented here:** developer debug menu, face check, sound check, stage background check that you can open with a patch from this page; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 ### Developer debug menu
 
-**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/dev-menu.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
 A two-column developer menu with 16 entries. The left column jumps to parts of the game: GAME (the field), MENU, OPENING (opening, then title), CM (the TV-commercial banner loop), VB (a MegaMan record screen, then STYLE GET), STYLEGET (the style-get sequence, then the save screen), EXTRA MENU and ENDING (the staff roll). The right column holds test screens: SPR CHECK, STGBG CHECK, MSG CHECK, FACE CHECK, SOUND CHECK, BTLCHIP CHECK, DEMO CHECK and DUMMY. FACE, SOUND and STGBG CHECK work (see below); SPR, MSG, BTLCHIP and DEMO CHECK show number selectors, but A had no visible effect in them. The menu is complete in the game; the patch changes the start-up so the game opens in it.
 
@@ -51,7 +51,7 @@ A two-column developer menu with 16 entries. The left column jumps to parts of t
 
 ### Face check
 
-**Needs a patch:** [download face-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/face-check.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download face-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/face-check.ips) (14 bytes) · Tested in Mesen 2.
 
 FACE CHECK is a portrait viewer with MAIN NO and SUB NO numbers; pressing A loads the character portrait for the chosen numbers.
 
@@ -73,7 +73,7 @@ FACE CHECK is a portrait viewer with MAIN NO and SUB NO numbers; pressing A load
 
 ### Sound check
 
-**Needs a patch:** [download sound-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/sound-check.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download sound-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/sound-check.ips) (14 bytes) · Tested in Mesen 2.
 
 SOUND CHECK has a BGM NO (music) and an SE NO (sound effect) number; A plays the chosen sound. The numbers are changed with the Y buttons for BGM and the X buttons for SE.
 
@@ -94,7 +94,7 @@ SOUND CHECK has a BGM NO (music) and an SE NO (sound effect) number; A plays the
 
 ### Stage background check
 
-**Needs a patch:** [download stage-bg-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/stage-bg-check.ips) (14 bytes) · Tested in an emulator.
+**Needs a patch:** [download stage-bg-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/stage-bg-check.ips) (14 bytes) · Tested in Mesen 2.
 
 STGBG CHECK shows an animated stage background with the player character running, chosen by STAGE NO and AREA NO.
 
@@ -117,7 +117,7 @@ STGBG CHECK shows an animated stage background with the player character running
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. The emulators took different code paths in this sample. Possible cause of the difference: timing. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Sound: SDK sound driver (volume slide step (fades a channel's volume up or down each tick)); sound driver data (volume lookup table plus eight vibrato patterns).
   - System: SDK boot code (shows the 'colour-only' warning screen when a WonderSwan Color game is started on a monochrome WonderSwan); graphics for the colour-only warning screen (tile set used by the monochrome fallback); graphics for the colour-only warning screen (screen layout plus the later tile set).
@@ -131,6 +131,6 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 475 functions. This is work in progress; how much of the game's code that covers is not known yet.
-- **ROM:** 4 MB (32 Mbit), Bandai 2001 mapper; SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`.
+- **Code analysis:** work in progress; 475 functions identified so far. How much of the game's code that covers is not known yet.
+- **ROM:** 4 MiB (32 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_Color_games) [3](https://en.wikipedia.org/wiki/Rockman_EXE_WS) [4](https://vgmdb.net/release/18958) [5](https://strategywiki.org/wiki/Rockman_EXE_WS).

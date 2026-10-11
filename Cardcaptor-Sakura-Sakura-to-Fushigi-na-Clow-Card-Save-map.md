@@ -2,9 +2,9 @@
 
 Part of [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (38 fields, 30 confirmed)
@@ -54,471 +54,473 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (463)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
 | 0x1d2f-1d36 | 8 | sram_0406 | - | 4 |
-| 0x10000-10003 | 4 | sram_0000 | - | 1 |
-| 0x10004 | 1 | sram_0004 | - | 2 |
-| 0x10005 | 1 | sram_0005 | - | 3 |
-| 0x10006 | 1 | sram_0006 | - | 2 |
-| 0x10007 | 1 | sram_0007 | - | 1 |
-| 0x10008 | 1 | sram_0008 | - | 3 |
-| 0x10009 | 1 | sram_0009 | - | 4 |
-| 0x100b4 | 1 | sram_00b4 | - | 4 |
-| 0x100b5-100b6 | 2 | sram_00b5 | - | 3 |
-| 0x100b7-100b8 | 2 | sram_00b7 | - | 3 |
-| 0x100b9-100c0 | 8 | sram_00b9 | - | 1 |
-| 0x100c1 | 1 | sram_00c1 | - | 2 |
-| 0x100c2 | 1 | sram_00c2 | - | 1 |
-| 0x100c3 | 1 | sram_00c3 | - | 2 |
-| 0x100c4 | 1 | sram_00c4 | - | 3 |
-| 0x100c5 | 1 | sram_00c5 | - | 2 |
-| 0x100c6-100cb | 6 | sram_00c6 | - | 1 |
-| 0x100cc-100cd | 2 | sram_00cc | - | 2 |
-| 0x100ce-100d1 | 4 | sram_00ce | - | 1 |
-| 0x100d2-100d3 | 2 | sram_00d2 | - | 3 |
-| 0x100d4-100d5 | 2 | sram_00d4 | - | 3 |
-| 0x100d6-100d7 | 2 | sram_00d6 | - | 4 |
-| 0x100d8-100d9 | 2 | sram_00d8 | - | 2 |
-| 0x100da-100db | 2 | sram_00da | - | 4 |
-| 0x11552-1193d | 1004 | sram_1552 | - | 0 |
-| 0x1193e | 1 | sram_193e | - | 13 |
-| 0x1193f | 1 | sram_193f | - | 12 |
-| 0x11940 | 1 | sram_1940 | - | 5 |
-| 0x11941 | 1 | sram_1941 | - | 2 |
-| 0x11942 | 1 | sram_1942 | - | 4 |
-| 0x11943 | 1 | sram_1943 | - | 3 |
-| 0x11944 | 1 | sram_1944 | - | 1 |
-| 0x11945-1195f | 27 | sram_1945 | - | 0 |
-| 0x11960-11961 | 2 | sram_1960 | - | 4 |
-| 0x11962-11963 | 2 | sram_1962 | - | 4 |
-| 0x11964-11965 | 2 | sram_1964 | - | 29 |
-| 0x11966-11967 | 2 | sram_1966 | - | 24 |
-| 0x11968-1196a | 3 | sram_1968 | - | 0 |
-| 0x1196b | 1 | sram_196b | - | 1 |
-| 0x1196c | 1 | sram_196c | - | 1 |
-| 0x1196d-11976 | 10 | sram_196d | - | 0 |
-| 0x11977-11978 | 2 | sram_1977 | - | 1 |
-| 0x11979-11983 | 11 | sram_1979 | - | 0 |
-| 0x11984 | 1 | sram_1984 | - | 2 |
-| 0x11985 | 1 | sram_1985 | - | 0 |
-| 0x11986 | 1 | sram_1986 | - | 2 |
-| 0x11987-11998 | 18 | sram_1987 | - | 0 |
-| 0x11999 | 1 | sram_1999 | - | 2 |
-| 0x1199a | 1 | sram_199a | - | 2 |
-| 0x1199b-119a4 | 10 | sram_199b | - | 0 |
-| 0x119a5-119a6 | 2 | sram_19a5 | - | 2 |
-| 0x119a7-119a8 | 2 | sram_19a7 | - | 2 |
-| 0x119a9-119b1 | 9 | sram_19a9 | - | 0 |
-| 0x119b2-119b3 | 2 | sram_19b2 | - | 2 |
-| 0x119b4 | 1 | sram_19b4 | - | 6 |
-| 0x119b5 | 1 | sram_19b5 | - | 0 |
-| 0x119b6 | 1 | sram_19b6 | - | 4 |
-| 0x119b7 | 1 | sram_19b7 | - | 0 |
-| 0x119b8 | 1 | sram_19b8 | - | 2 |
-| 0x119b9-119be | 6 | sram_19b9 | - | 0 |
-| 0x119bf | 1 | sram_19bf | - | 1 |
-| 0x119c0 | 1 | sram_19c0 | - | 4 |
-| 0x119c1 | 1 | sram_19c1 | - | 0 |
-| 0x119c2-119c3 | 2 | sram_19c2 | - | 3 |
-| 0x119c4 | 1 | sram_19c4 | - | 4 |
-| 0x119c5 | 1 | sram_19c5 | - | 0 |
-| 0x119c6-119c7 | 2 | sram_19c6 | - | 1 |
-| 0x119c8-119e3 | 28 | sram_19c8 | - | 0 |
-| 0x119e4-119e5 | 2 | sram_19e4 | - | 1 |
-| 0x119e6-119e7 | 2 | sram_19e6 | - | 2 |
-| 0x119e8-119e9 | 2 | sram_19e8 | - | 2 |
-| 0x119ea-119eb | 2 | sram_19ea | - | 0 |
-| 0x119ec-119ed | 2 | sram_19ec | - | 1 |
-| 0x119ee-119ef | 2 | sram_19ee | - | 1 |
-| 0x119f0-119f1 | 2 | sram_19f0 | - | 1 |
-| 0x119f2-119f4 | 3 | sram_19f2 | - | 0 |
-| 0x119f5 | 1 | sram_19f5 | - | 4 |
-| 0x119f6 | 1 | sram_19f6 | - | 4 |
-| 0x119f7-11a11 | 27 | sram_19f7 | - | 0 |
-| 0x11a12-11a13 | 2 | sram_1a12 | - | 2 |
-| 0x11a14-11a15 | 2 | sram_1a14 | - | 2 |
-| 0x11a16-11a17 | 2 | sram_1a16 | - | 2 |
-| 0x11a18-11a19 | 2 | sram_1a18 | - | 2 |
-| 0x11a1a-11a1b | 2 | sram_1a1a | - | 1 |
-| 0x11a1c | 1 | sram_1a1c | - | 3 |
-| 0x11a1d | 1 | sram_1a1d | - | 0 |
-| 0x11a1e-11a1f | 2 | sram_1a1e | - | 2 |
-| 0x11a20-11a21 | 2 | sram_1a20 | - | 1 |
-| 0x11a22-11a23 | 2 | sram_1a22 | - | 1 |
-| 0x11a24-11a25 | 2 | sram_1a24 | - | 1 |
-| 0x11a26-11a27 | 2 | sram_1a26 | - | 1 |
-| 0x11a28-11a29 | 2 | sram_1a28 | - | 1 |
-| 0x11a2a-11a2b | 2 | sram_1a2a | - | 1 |
-| 0x11a2c-11a2d | 2 | sram_1a2c | - | 1 |
-| 0x11a2e-11a2f | 2 | sram_1a2e | - | 1 |
-| 0x11a30-11a35 | 6 | sram_1a30 | - | 0 |
-| 0x11a36-11a37 | 2 | sram_1a36 | - | 1 |
-| 0x11a38-11a4a | 19 | sram_1a38 | - | 0 |
-| 0x11a4b | 1 | sram_1a4b | - | 6 |
-| 0x11a4c | 1 | sram_1a4c | - | 6 |
-| 0x11a4d-11a63 | 23 | sram_1a4d | - | 0 |
-| 0x11a64-11a65 | 2 | sram_1a64 | - | 1 |
-| 0x11a66-11a67 | 2 | sram_1a66 | - | 1 |
-| 0x11a68-11a69 | 2 | sram_1a68 | - | 7 |
-| 0x11a6a-11a6b | 2 | sram_1a6a | - | 5 |
-| 0x11a6c-11a6e | 3 | sram_1a6c | - | 0 |
-| 0x11a6f | 1 | sram_1a6f | - | 1 |
-| 0x11a70 | 1 | sram_1a70 | - | 1 |
-| 0x11a71-11a7c | 12 | sram_1a71 | - | 0 |
-| 0x11a7d-11a7e | 2 | sram_1a7d | - | 1 |
-| 0x11a7f-11a8a | 12 | sram_1a7f | - | 0 |
-| 0x11a8b | 1 | sram_1a8b | - | 7 |
-| 0x11a8c | 1 | sram_1a8c | - | 7 |
-| 0x11a8d-11aa3 | 23 | sram_1a8d | - | 0 |
-| 0x11aa4-11aa5 | 2 | sram_1aa4 | - | 5 |
-| 0x11aa6-11aa7 | 2 | sram_1aa6 | - | 1 |
-| 0x11aa8 | 1 | sram_1aa8 | - | 0 |
-| 0x11aa9 | 1 | sram_1aa9 | - | 3 |
-| 0x11aaa-11aab | 2 | sram_1aaa | - | 0 |
-| 0x11aac | 1 | sram_1aac | - | 3 |
-| 0x11aad | 1 | sram_1aad | - | 8 |
-| 0x11aae | 1 | sram_1aae | - | 0 |
-| 0x11aaf | 1 | sram_1aaf | - | 3 |
-| 0x11ab0 | 1 | sram_1ab0 | - | 10 |
-| 0x11ab1 | 1 | sram_1ab1 | - | 0 |
-| 0x11ab2 | 1 | sram_1ab2 | - | 3 |
-| 0x11ab3 | 1 | sram_1ab3 | - | 4 |
-| 0x11ab4-11ab5 | 2 | sram_1ab4 | - | 0 |
-| 0x11ab6 | 1 | sram_1ab6 | - | 3 |
-| 0x11ab7-11ab9 | 3 | sram_1ab7 | - | 0 |
-| 0x11aba | 1 | sram_1aba | - | 3 |
-| 0x11abb | 1 | sram_1abb | - | 0 |
-| 0x11abc | 1 | sram_1abc | - | 9 |
-| 0x11abd | 1 | sram_1abd | - | 0 |
-| 0x11abe | 1 | sram_1abe | - | 3 |
-| 0x11abf-11ac4 | 6 | sram_1abf | - | 0 |
-| 0x11ac5 | 1 | sram_1ac5 | - | 1 |
-| 0x11ac6 | 1 | sram_1ac6 | - | 1 |
-| 0x11ac7-11add | 23 | sram_1ac7 | - | 0 |
-| 0x11ade-11adf | 2 | sram_1ade | - | 2 |
-| 0x11ae0-11ae1 | 2 | sram_1ae0 | - | 2 |
-| 0x11ae2-11ae3 | 2 | sram_1ae2 | - | 2 |
-| 0x11ae4-11ae5 | 2 | sram_1ae4 | - | 2 |
-| 0x11ae6-11ae7 | 2 | sram_1ae6 | - | 2 |
-| 0x11ae8-11ae9 | 2 | sram_1ae8 | - | 2 |
-| 0x11aea-11aeb | 2 | sram_1aea | - | 34 |
-| 0x11aec-11aed | 2 | sram_1aec | - | 27 |
-| 0x11aee-11aef | 2 | sram_1aee | - | 1 |
-| 0x11af0 | 1 | sram_1af0 | - | 5 |
-| 0x11af1-11b09 | 25 | sram_1af1 | - | 0 |
-| 0x11b0a-11b0b | 2 | sram_1b0a | - | 5 |
-| 0x11b0c-11b0d | 2 | sram_1b0c | - | 1 |
-| 0x11b0e | 1 | sram_1b0e | - | 5 |
-| 0x11b0f | 1 | sram_1b0f | - | 0 |
-| 0x11b10 | 1 | sram_1b10 | - | 2 |
-| 0x11b11 | 1 | sram_1b11 | - | 0 |
-| 0x11b12 | 1 | sram_1b12 | - | 2 |
-| 0x11b13-11b15 | 3 | sram_1b13 | - | 0 |
-| 0x11b16 | 1 | sram_1b16 | - | 1 |
-| 0x11b17 | 1 | sram_1b17 | - | 0 |
-| 0x11b18 | 1 | sram_1b18 | - | 2 |
-| 0x11b19 | 1 | sram_1b19 | - | 0 |
-| 0x11b1a-11b1b | 2 | sram_1b1a | - | 3 |
-| 0x11b1c-11b1d | 2 | sram_1b1c | - | 1 |
-| 0x11b1e-11b1f | 2 | sram_1b1e | - | 1 |
-| 0x11b20 | 1 | sram_1b20 | - | 2 |
-| 0x11b21 | 1 | sram_1b21 | - | 0 |
-| 0x11b22-11b23 | 2 | sram_1b22 | - | 0 |
-| 0x11b24-11b25 | 2 | sram_1b24 | - | 0 |
-| 0x11b26-11b27 | 2 | sram_1b26 | - | 0 |
-| 0x11b28 | 1 | sram_1b28 | - | 0 |
-| 0x11b29 | 1 | sram_1b29 | - | 0 |
-| 0x11b2a | 1 | sram_1b2a | - | 0 |
-| 0x11b2b | 1 | sram_1b2b | - | 0 |
-| 0x11b2c | 1 | sram_1b2c | - | 0 |
-| 0x11b2d | 1 | sram_1b2d | - | 0 |
-| 0x11b2e | 1 | sram_1b2e | - | 0 |
-| 0x11b2f | 1 | sram_1b2f | - | 0 |
-| 0x11b30 | 1 | sram_1b30 | - | 0 |
-| 0x11b31-11b32 | 2 | sram_1b31 | - | 0 |
-| 0x11b33 | 1 | sram_1b33 | - | 1 |
-| 0x11b34-11b35 | 2 | sram_1b34 | - | 0 |
-| 0x11b36 | 1 | sram_1b36 | - | 1 |
-| 0x11b37 | 1 | sram_1b37 | - | 1 |
-| 0x11b38 | 1 | sram_1b38 | - | 0 |
-| 0x11b39 | 1 | sram_1b39 | - | 1 |
-| 0x11b3a | 1 | sram_1b3a | - | 2 |
-| 0x11b3b-11b3c | 2 | sram_1b3b | - | 0 |
-| 0x11b3d | 1 | sram_1b3d | - | 1 |
-| 0x11b3e-11b3f | 2 | sram_1b3e | - | 0 |
-| 0x11b40 | 1 | sram_1b40 | - | 1 |
-| 0x11b41-11b43 | 3 | sram_1b41 | - | 0 |
-| 0x11b44 | 1 | sram_1b44 | - | 1 |
-| 0x11b45 | 1 | sram_1b45 | - | 0 |
-| 0x11b46 | 1 | sram_1b46 | - | 1 |
-| 0x11b47 | 1 | sram_1b47 | - | 0 |
-| 0x11b48 | 1 | sram_1b48 | - | 1 |
-| 0x11b49-11b4b | 3 | sram_1b49 | - | 0 |
-| 0x11b4c-11b4d | 2 | sram_1b4c | - | 5 |
-| 0x11b4e | 1 | sram_1b4e | - | 3 |
-| 0x11b4f | 1 | sram_1b4f | - | 0 |
-| 0x11b50-11b51 | 2 | sram_1b50 | - | 2 |
-| 0x11b52-11b54 | 3 | sram_1b52 | - | 0 |
-| 0x11b55 | 1 | sram_1b55 | - | 3 |
-| 0x11b56 | 1 | sram_1b56 | - | 2 |
-| 0x11b57-11b62 | 12 | sram_1b57 | - | 0 |
-| 0x11b63-11b64 | 2 | sram_1b63 | - | 1 |
-| 0x11b65-11b6d | 9 | sram_1b65 | - | 0 |
-| 0x11b6e | 1 | sram_1b6e | - | 1 |
-| 0x11b6f-11b8d | 31 | sram_1b6f | - | 0 |
-| 0x11b8e | 1 | sram_1b8e | - | 3 |
-| 0x11b8f | 1 | sram_1b8f | - | 0 |
-| 0x11b90-11b91 | 2 | sram_1b90 | - | 2 |
-| 0x11b92-11b93 | 2 | sram_1b92 | - | 0 |
-| 0x11b94-11b95 | 2 | sram_1b94 | - | 0 |
-| 0x11b96 | 1 | sram_1b96 | - | 2 |
-| 0x11b97-11ba0 | 10 | sram_1b97 | - | 6 |
-| 0x11ba1 | 1 | sram_1ba1 | - | 5 |
-| 0x11ba2 | 1 | sram_1ba2 | - | 5 |
-| 0x11ba3-11bb9 | 23 | sram_1ba3 | - | 24 |
-| 0x11bba | 1 | sram_1bba | - | 14 |
-| 0x11bbb | 1 | sram_1bbb | - | 0 |
-| 0x11bbc-11bbd | 2 | sram_1bbc | - | 9 |
-| 0x11bbe-11bbf | 2 | sram_1bbe | - | 34 |
-| 0x11bc0-11bc1 | 2 | sram_1bc0 | - | 1 |
-| 0x11bc2-11bc3 | 2 | sram_1bc2 | - | 1 |
-| 0x11bc4-11bdf | 28 | sram_1bc4 | - | 0 |
-| 0x11be0-11be1 | 2 | sram_1be0 | - | 1 |
-| 0x11be2-11bfd | 28 | sram_1be2 | - | 0 |
-| 0x11bfe-11bff | 2 | sram_1bfe | - | 1 |
-| 0x11c00-11c01 | 2 | sram_1c00 | - | 2 |
-| 0x11c02-11c03 | 2 | sram_1c02 | - | 1 |
-| 0x11c04-11c05 | 2 | sram_1c04 | - | 3 |
-| 0x11c06-11c07 | 2 | sram_1c06 | - | 1 |
-| 0x11c08-11c09 | 2 | sram_1c08 | - | 1 |
-| 0x11c0a-11c11 | 8 | sram_1c0a | - | 0 |
-| 0x11c12 | 1 | sram_1c12 | - | 1 |
-| 0x11c13 | 1 | sram_1c13 | - | 0 |
-| 0x11c14 | 1 | sram_1c14 | - | 3 |
-| 0x11c15 | 1 | sram_1c15 | - | 2 |
-| 0x11c16 | 1 | sram_1c16 | - | 1 |
-| 0x11c17-11c22 | 12 | sram_1c17 | - | 0 |
-| 0x11c23-11c24 | 2 | sram_1c23 | - | 1 |
-| 0x11c25-11c26 | 2 | sram_1c25 | - | 1 |
-| 0x11c27-11c28 | 2 | sram_1c27 | - | 2 |
-| 0x11c29-11c2a | 2 | sram_1c29 | - | 1 |
-| 0x11c2b-11c2c | 2 | sram_1c2b | - | 1 |
-| 0x11c2d-11c34 | 8 | sram_1c2d | - | 0 |
-| 0x11c35 | 1 | sram_1c35 | - | 1 |
-| 0x11c36 | 1 | sram_1c36 | - | 0 |
-| 0x11c37 | 1 | sram_1c37 | - | 5 |
-| 0x11c38 | 1 | sram_1c38 | - | 2 |
-| 0x11c39 | 1 | sram_1c39 | - | 1 |
-| 0x11c3a-11c3e | 5 | sram_1c3a | - | 0 |
-| 0x11c3f | 1 | sram_1c3f | - | 2 |
-| 0x11c40 | 1 | sram_1c40 | - | 2 |
-| 0x11c41-11c4c | 12 | sram_1c41 | - | 0 |
-| 0x11c4d-11c4e | 2 | sram_1c4d | - | 1 |
-| 0x11c4f-11c57 | 9 | sram_1c4f | - | 0 |
-| 0x11c58-11c59 | 2 | sram_1c58 | - | 2 |
-| 0x11c5a | 1 | sram_1c5a | - | 4 |
-| 0x11c5b | 1 | sram_1c5b | - | 0 |
-| 0x11c5c-11c65 | 10 | sram_1c5c | - | 0 |
-| 0x11c66 | 1 | sram_1c66 | - | 2 |
-| 0x11c67-11c6c | 6 | sram_1c67 | - | 0 |
-| 0x11c6d | 1 | sram_1c6d | - | 1 |
-| 0x11c6e-11c79 | 12 | sram_1c6e | - | 0 |
-| 0x11c7a-11c7b | 2 | sram_1c7a | - | 1 |
-| 0x11c7c-11c7d | 2 | sram_1c7c | - | 1 |
-| 0x11c7e-11c7f | 2 | sram_1c7e | - | 1 |
-| 0x11c80-11c81 | 2 | sram_1c80 | - | 1 |
-| 0x11c82-11c84 | 3 | sram_1c82 | - | 0 |
-| 0x11c85 | 1 | sram_1c85 | - | 4 |
-| 0x11c86 | 1 | sram_1c86 | - | 4 |
-| 0x11c87-11c8f | 9 | sram_1c87 | - | 0 |
-| 0x11c90-11c91 | 2 | sram_1c90 | - | 2 |
-| 0x11c92-11c95 | 4 | sram_1c92 | - | 0 |
-| 0x11c96-11c97 | 2 | sram_1c96 | - | 1 |
-| 0x11c98-11c99 | 2 | sram_1c98 | - | 1 |
-| 0x11c9a | 1 | sram_1c9a | - | 0 |
-| 0x11c9b | 1 | sram_1c9b | - | 1 |
-| 0x11c9c | 1 | sram_1c9c | - | 1 |
-| 0x11c9d | 1 | sram_1c9d | - | 1 |
-| 0x11c9e-11c9f | 2 | sram_1c9e | - | 4 |
-| 0x11ca0-11ca1 | 2 | sram_1ca0 | - | 1 |
-| 0x11ca2 | 1 | sram_1ca2 | - | 1 |
-| 0x11ca3-11ca8 | 6 | sram_1ca3 | - | 0 |
-| 0x11ca9-11caa | 2 | sram_1ca9 | - | 1 |
-| 0x11cab-11cb2 | 8 | sram_1cab | - | 0 |
-| 0x11cb3-11cb4 | 2 | sram_1cb3 | - | 1 |
-| 0x11cb5-11cb8 | 4 | sram_1cb5 | - | 0 |
-| 0x11cb9-11cba | 2 | sram_1cb9 | - | 1 |
-| 0x11cbb-11cbc | 2 | sram_1cbb | - | 1 |
-| 0x11cbd | 1 | sram_1cbd | - | 0 |
-| 0x11cbe | 1 | sram_1cbe | - | 1 |
-| 0x11cbf | 1 | sram_1cbf | - | 1 |
-| 0x11cc0 | 1 | sram_1cc0 | - | 1 |
-| 0x11cc1-11d9b | 219 | sram_1cc1 | - | 0 |
-| 0x11d9c-11d9d | 2 | sram_1d9c | - | 0 |
-| 0x11d9e-11d9f | 2 | sram_1d9e | - | 0 |
-| 0x11da0-11da1 | 2 | sram_1da0 | - | 52 |
-| 0x11da2-11da3 | 2 | sram_1da2 | - | 1 |
-| 0x11da4-11da5 | 2 | sram_1da4 | - | 9 |
-| 0x11da6-11da7 | 2 | sram_1da6 | - | 9 |
-| 0x11da8-11da9 | 2 | sram_1da8 | - | 11 |
-| 0x11daa-11dab | 2 | sram_1daa | - | 3 |
-| 0x11dac-11dad | 2 | sram_1dac | - | 1 |
-| 0x11dae-11daf | 2 | sram_1dae | - | 1 |
-| 0x11db0-11db3 | 4 | sram_1db0 | - | 0 |
-| 0x11db4-11db5 | 2 | sram_1db4 | - | 2 |
-| 0x11db6-11dcb | 22 | sram_1db6 | - | 0 |
-| 0x11dcc-11dcd | 2 | sram_1dcc | - | 82 |
-| 0x11dce-11dcf | 2 | sram_1dce | - | 0 |
-| 0x11dd0 | 1 | sram_1dd0 | - | 2 |
-| 0x11dd1-11dd3 | 3 | sram_1dd1 | - | 0 |
-| 0x11dd4-11dd5 | 2 | sram_1dd4 | - | 4 |
-| 0x11dd6-11dd7 | 2 | sram_1dd6 | - | 4 |
-| 0x11dd8 | 1 | sram_1dd8 | - | 3 |
-| 0x11dd9 | 1 | sram_1dd9 | - | 0 |
-| 0x11dda-11ddb | 2 | sram_1dda | - | 7 |
-| 0x11ddc-11ddd | 2 | sram_1ddc | - | 0 |
-| 0x11dde-11ddf | 2 | sram_1dde | - | 1 |
-| 0x11de0-11de1 | 2 | sram_1de0 | - | 1 |
-| 0x11de2 | 1 | sram_1de2 | - | 2 |
-| 0x11de3 | 1 | sram_1de3 | - | 0 |
-| 0x11de4 | 1 | sram_1de4 | - | 8 |
-| 0x11de5 | 1 | sram_1de5 | - | 2 |
-| 0x11de6-11dee | 9 | sram_1de6 | - | 0 |
-| 0x11def | 1 | sram_1def | - | 5 |
-| 0x11df0-11e52 | 99 | sram_1df0 | - | 0 |
-| 0x11e53 | 1 | sram_1e53 | - | 7 |
-| 0x11e54 | 1 | sram_1e54 | - | 7 |
-| 0x11e55-11e60 | 12 | sram_1e55 | - | 0 |
-| 0x11e61-11e62 | 2 | sram_1e61 | - | 4 |
-| 0x11e63-11e6b | 9 | sram_1e63 | - | 0 |
-| 0x11e6c | 1 | sram_1e6c | - | 2 |
-| 0x11e6d | 1 | sram_1e6d | - | 0 |
-| 0x11e6e | 1 | sram_1e6e | - | 16 |
-| 0x11e6f | 1 | sram_1e6f | - | 16 |
-| 0x11e70 | 1 | sram_1e70 | - | 15 |
-| 0x11e71 | 1 | sram_1e71 | - | 7 |
-| 0x11e72-11e77 | 6 | sram_1e72 | - | 0 |
-| 0x11e78 | 1 | sram_1e78 | - | 2 |
-| 0x11e79 | 1 | sram_1e79 | - | 0 |
-| 0x11e7a | 1 | sram_1e7a | - | 5 |
-| 0x11e7b | 1 | sram_1e7b | - | 0 |
-| 0x11e7c | 1 | sram_1e7c | - | 18 |
-| 0x11e7d | 1 | sram_1e7d | - | 0 |
-| 0x11e7e-11e7f | 2 | sram_1e7e | - | 3 |
-| 0x11e80-11e81 | 2 | sram_1e80 | - | 1 |
-| 0x11e82 | 1 | sram_1e82 | - | 1 |
-| 0x11e83-11e8c | 10 | sram_1e83 | - | 0 |
-| 0x11e8d | 1 | sram_1e8d | - | 1 |
-| 0x11e8e-11e99 | 12 | sram_1e8e | - | 0 |
-| 0x11e9a-11e9b | 2 | sram_1e9a | - | 4 |
-| 0x11e9c | 1 | sram_1e9c | - | 3 |
-| 0x11e9d | 1 | sram_1e9d | - | 0 |
-| 0x11e9e | 1 | sram_1e9e | - | 1 |
-| 0x11e9f | 1 | sram_1e9f | - | 1 |
-| 0x11ea0-11ea1 | 2 | sram_1ea0 | - | 5 |
-| 0x11ea2-11ea3 | 2 | sram_1ea2 | - | 3 |
-| 0x11ea4-11ea5 | 2 | sram_1ea4 | - | 4 |
-| 0x11ea6-11ea7 | 2 | sram_1ea6 | - | 3 |
-| 0x11ea8-11ea9 | 2 | sram_1ea8 | - | 1 |
-| 0x11eaa-11eac | 3 | sram_1eaa | - | 0 |
-| 0x11ead | 1 | sram_1ead | - | 2 |
-| 0x11eae | 1 | sram_1eae | - | 2 |
-| 0x11eaf-11eba | 12 | sram_1eaf | - | 0 |
-| 0x11ebb-11ebc | 2 | sram_1ebb | - | 2 |
-| 0x11ebd-11ec5 | 9 | sram_1ebd | - | 0 |
-| 0x11ec6-11ec7 | 2 | sram_1ec6 | - | 1 |
-| 0x11ec8-11ec9 | 2 | sram_1ec8 | - | 1 |
-| 0x11eca | 1 | sram_1eca | - | 4 |
-| 0x11ecb-11ee7 | 29 | sram_1ecb | - | 0 |
-| 0x11ee8-11ee9 | 2 | sram_1ee8 | - | 1 |
-| 0x11eea-11eec | 3 | sram_1eea | - | 0 |
-| 0x11eed | 1 | sram_1eed | - | 4 |
-| 0x11eee | 1 | sram_1eee | - | 4 |
-| 0x11eef-11efa | 12 | sram_1eef | - | 0 |
-| 0x11efb-11efc | 2 | sram_1efb | - | 2 |
-| 0x11efd-11f05 | 9 | sram_1efd | - | 0 |
-| 0x11f06-11f07 | 2 | sram_1f06 | - | 1 |
-| 0x11f08-11f09 | 2 | sram_1f08 | - | 1 |
-| 0x11f0a-11f0b | 2 | sram_1f0a | - | 2 |
-| 0x11f0c-11f0e | 3 | sram_1f0c | - | 0 |
-| 0x11f0f | 1 | sram_1f0f | - | 2 |
-| 0x11f10 | 1 | sram_1f10 | - | 2 |
-| 0x11f11-11f27 | 23 | sram_1f11 | - | 0 |
-| 0x11f28-11f29 | 2 | sram_1f28 | - | 2 |
-| 0x11f2a-11f2b | 2 | sram_1f2a | - | 1 |
-| 0x11f2c-11f2e | 3 | sram_1f2c | - | 0 |
-| 0x11f2f | 1 | sram_1f2f | - | 2 |
-| 0x11f30 | 1 | sram_1f30 | - | 2 |
-| 0x11f31-11f47 | 23 | sram_1f31 | - | 0 |
-| 0x11f48-11f49 | 2 | sram_1f48 | - | 1 |
-| 0x11f4a-11f4c | 3 | sram_1f4a | - | 0 |
-| 0x11f4d | 1 | sram_1f4d | - | 2 |
-| 0x11f4e | 1 | sram_1f4e | - | 2 |
-| 0x11f4f-11f5a | 12 | sram_1f4f | - | 0 |
-| 0x11f5b-11f5c | 2 | sram_1f5b | - | 2 |
-| 0x11f5d-11f65 | 9 | sram_1f5d | - | 0 |
-| 0x11f66-11f67 | 2 | sram_1f66 | - | 1 |
-| 0x11f68 | 1 | sram_1f68 | - | 3 |
-| 0x11f69-11f85 | 29 | sram_1f69 | - | 0 |
-| 0x11f86-11f87 | 2 | sram_1f86 | - | 1 |
-| 0x11f88-11f8a | 3 | sram_1f88 | - | 0 |
-| 0x11f8b | 1 | sram_1f8b | - | 1 |
-| 0x11f8c | 1 | sram_1f8c | - | 1 |
-| 0x11f8d-11f96 | 10 | sram_1f8d | - | 0 |
-| 0x11f97-11f98 | 2 | sram_1f97 | - | 1 |
-| 0x11f99-11f9c | 4 | sram_1f99 | - | 0 |
-| 0x11f9d | 1 | sram_1f9d | - | 0 |
-| 0x11f9e-11fa3 | 6 | sram_1f9e | - | 0 |
-| 0x11fa4 | 1 | sram_1fa4 | - | 2 |
-| 0x11fa5 | 1 | sram_1fa5 | - | 0 |
-| 0x11fa6 | 1 | sram_1fa6 | - | 2 |
-| 0x11fa7-11fb8 | 18 | sram_1fa7 | - | 0 |
-| 0x11fb9 | 1 | sram_1fb9 | - | 1 |
-| 0x11fba | 1 | sram_1fba | - | 1 |
-| 0x11fbb-11fc4 | 10 | sram_1fbb | - | 0 |
-| 0x11fc5-11fc6 | 2 | sram_1fc5 | - | 1 |
-| 0x11fc7-11fc8 | 2 | sram_1fc7 | - | 1 |
-| 0x11fc9-11fd1 | 9 | sram_1fc9 | - | 0 |
-| 0x11fd2-11fd3 | 2 | sram_1fd2 | - | 1 |
-| 0x11fd4-11fd5 | 2 | sram_1fd4 | - | 0 |
-| 0x11fd6 | 1 | sram_1fd6 | - | 4 |
-| 0x11fd7 | 1 | sram_1fd7 | - | 0 |
-| 0x11fd8 | 1 | sram_1fd8 | - | 2 |
-| 0x11fd9 | 1 | sram_1fd9 | - | 0 |
-| 0x11fda-11fdb | 2 | sram_1fda | - | 1 |
-| 0x11fdc | 1 | sram_1fdc | - | 2 |
-| 0x11fdd | 1 | sram_1fdd | - | 0 |
-| 0x11fde-11fdf | 2 | sram_1fde | - | 2 |
-| 0x11fe0-11fe1 | 2 | sram_1fe0 | - | 1 |
-| 0x11fe2-11fe3 | 2 | sram_1fe2 | - | 1 |
-| 0x11fe4 | 1 | sram_1fe4 | - | 1 |
-| 0x11fe5-12e41 | 3677 | sram_1fe5 | - | 0 |
-| 0x12fd2-148c1 | 6384 | sram_2fd2 | - | 0 |
-| 0x14a52-16341 | 6384 | sram_4a52 | - | 0 |
-| 0x10adc-10b09 | 46 | story_event_flags | diff path: 0ADC bit0 new game, 0AF6 bits test saves, 0AF7 test saves, 0AE7 a test save, 0B05 test saves, 0ADD a test save; init d000:7056 | d000:7056(new game),event-script interpreter e000:9c79 |
-| 0x10b0a-10b0b | 2 | money | code d000:7056 init, e000:002e subtract/refuse, e000:944b +700 cap, e000:0e63 display; diff a test save | d000:7056,e000:002e,e000:944b,d000:82fd(orphan) |
-| 0x10b14-10b23 | 16 | affinity_table | code d000:7056 init; event ops per earlier catalog (unverified here); diff: static in play | d000:7056,event-script interpreter |
-| 0x10b24-10b25 | 2 | bought_item_flags | code e000:002e set/test, e000:944b clear, d000:7056 init 0x2001; diff a test save | d000:7056,e000:002e,e000:944b |
-| 0x10b26-10b32 | 13 | captured_cards | code e000:1f87 count/merge, d000:293a sc0x36 grant, d000:7056 cheat; diff 03/0F/3F/FF test saves | card-capture events,d000:293a,d000:7056(cheat) |
-| 0x10b35-10b38 | 4 | ability_stats_1_4 | code d000:7056 init, d000:cd65 +/- via delta table, d000:a5c8 status display + derived inputs; diff test saves | d000:7056,d000:cd65,d000:82fd(orphan) |
-| 0x10b39 | 1 | stat_5 | code d000:a5c8 + d000:cd65 (cap 199); diff test save: 4 test save: 7 | d000:7056,d000:cd65 |
-| 0x10b3b | 1 | calendar_month | code d000:df8d wrap, d000:7056 init 4; diff static 4; list shows | d000:df8d,d000:7056,d000:8340(orphan) |
-| 0x10b3c | 1 | calendar_day | code d000:df8d; diff 3..18 incl story skips test saves; list shows | d000:df8d,d000:7056,d000:8340(orphan) |
-| 0x10b3d | 1 | calendar_weekday | code d000:df8d mod7; diff 0 on 4/4,4/11,4/18; screen 4/18 Sun | d000:df8d,d000:7056,d000:8340(orphan) |
-| 0x10b3f | 1 | week_counter | code d000:df8d; diff 0->1 a test save ->2 a test save ->3 a test save | d000:df8d,d000:7056 |
-| 0x10b40-10b41 | 2 | daily_choices | code d000:a5c8 writes, d000:cd65 applies via stat-delta table; diff 00/03/04/07/FF a test save-a test save | d000:a5c8 |
-| 0x10b4a-10b56 | 13 | card_album | code e000:1f87 OR at save, d000:293a sc0x36, d000:7056 cheat fill; diff a test save FF | e000:1f87,d000:293a,d000:7056 |
-| 0x10b58 | 1 | title_menu_level | code 8000:62a7 count+cursor, e000:1f87 0->1, d000:293a + cheat =2; reviewer a test save vs blank; diff a test save | e000:1f87,d000:293a,d000:7056,boot 8000:622d |
-| 0x10b59 | 1 | button_layout | code readers 8000:62a7, d000:7056, d000:4265 (xrefs); diff: always 0 | unknown (boot default 0 via memset; no change observed) |
-| 0x10b5a | 1 | text_speed | code 8000:62a7 3-choice write, d000:617c <<2 use, 8000:622d default; diff a test save ->1 | 8000:62a7,boot 8000:622d |
-| 0x17000-1714f | 336 | diary_slots | code d000:8114/81fb/825e; a test save slot1, a test save slot2; CRC proven 405/405 | d000:8114 |
-| 0x17150-17169 | 26 | options_record | code 8000:622d boot check; valid since a test save; CRC proven | d000:8114 |
-| 0x10b10-10b13 | 4 | unk_0b10 | diff: zero in all 403 states | d000:7056(zero init) |
-| 0x10b33-10b34 | 2 | unk_0b33 | diff: zero in all 403 states | d000:7056(zero init) |
-| 0x10b3a | 1 | unk_0b3a | diff: zero in all 403 states | d000:7056(zero init) |
-| 0x10b3e | 1 | unk_0b3e | code e000:1f87 (nonzero takes other branch); diff: zero in all 403 states | d000:7056(zero init) |
-| 0x10b57 | 1 | unk_0b57 | code d000:7056 memset len 0xF covers it; diff: zero in all 403 states | d000:7056,boot 8000:622d(zero) |
+| SRAM window 0x10000-10003 | 4 | sram_0000 | - | 1 |
+| SRAM window 0x10004 | 1 | sram_0004 | - | 2 |
+| SRAM window 0x10005 | 1 | sram_0005 | - | 3 |
+| SRAM window 0x10006 | 1 | sram_0006 | - | 2 |
+| SRAM window 0x10007 | 1 | sram_0007 | - | 1 |
+| SRAM window 0x10008 | 1 | sram_0008 | - | 3 |
+| SRAM window 0x10009 | 1 | sram_0009 | - | 4 |
+| SRAM window 0x100b4 | 1 | sram_00b4 | - | 4 |
+| SRAM window 0x100b5-100b6 | 2 | sram_00b5 | - | 3 |
+| SRAM window 0x100b7-100b8 | 2 | sram_00b7 | - | 3 |
+| SRAM window 0x100b9-100c0 | 8 | sram_00b9 | - | 1 |
+| SRAM window 0x100c1 | 1 | sram_00c1 | - | 2 |
+| SRAM window 0x100c2 | 1 | sram_00c2 | - | 1 |
+| SRAM window 0x100c3 | 1 | sram_00c3 | - | 2 |
+| SRAM window 0x100c4 | 1 | sram_00c4 | - | 3 |
+| SRAM window 0x100c5 | 1 | sram_00c5 | - | 2 |
+| SRAM window 0x100c6-100cb | 6 | sram_00c6 | - | 1 |
+| SRAM window 0x100cc-100cd | 2 | sram_00cc | - | 2 |
+| SRAM window 0x100ce-100d1 | 4 | sram_00ce | - | 1 |
+| SRAM window 0x100d2-100d3 | 2 | sram_00d2 | - | 3 |
+| SRAM window 0x100d4-100d5 | 2 | sram_00d4 | - | 3 |
+| SRAM window 0x100d6-100d7 | 2 | sram_00d6 | - | 4 |
+| SRAM window 0x100d8-100d9 | 2 | sram_00d8 | - | 2 |
+| SRAM window 0x100da-100db | 2 | sram_00da | - | 4 |
+| SRAM window 0x11552-1193d | 1004 | sram_1552 | - | 0 |
+| SRAM window 0x1193e | 1 | sram_193e | - | 13 |
+| SRAM window 0x1193f | 1 | sram_193f | - | 12 |
+| SRAM window 0x11940 | 1 | sram_1940 | - | 5 |
+| SRAM window 0x11941 | 1 | sram_1941 | - | 2 |
+| SRAM window 0x11942 | 1 | sram_1942 | - | 4 |
+| SRAM window 0x11943 | 1 | sram_1943 | - | 3 |
+| SRAM window 0x11944 | 1 | sram_1944 | - | 1 |
+| SRAM window 0x11945-1195f | 27 | sram_1945 | - | 0 |
+| SRAM window 0x11960-11961 | 2 | sram_1960 | - | 4 |
+| SRAM window 0x11962-11963 | 2 | sram_1962 | - | 4 |
+| SRAM window 0x11964-11965 | 2 | sram_1964 | - | 29 |
+| SRAM window 0x11966-11967 | 2 | sram_1966 | - | 24 |
+| SRAM window 0x11968-1196a | 3 | sram_1968 | - | 0 |
+| SRAM window 0x1196b | 1 | sram_196b | - | 1 |
+| SRAM window 0x1196c | 1 | sram_196c | - | 1 |
+| SRAM window 0x1196d-11976 | 10 | sram_196d | - | 0 |
+| SRAM window 0x11977-11978 | 2 | sram_1977 | - | 1 |
+| SRAM window 0x11979-11983 | 11 | sram_1979 | - | 0 |
+| SRAM window 0x11984 | 1 | sram_1984 | - | 2 |
+| SRAM window 0x11985 | 1 | sram_1985 | - | 0 |
+| SRAM window 0x11986 | 1 | sram_1986 | - | 2 |
+| SRAM window 0x11987-11998 | 18 | sram_1987 | - | 0 |
+| SRAM window 0x11999 | 1 | sram_1999 | - | 2 |
+| SRAM window 0x1199a | 1 | sram_199a | - | 2 |
+| SRAM window 0x1199b-119a4 | 10 | sram_199b | - | 0 |
+| SRAM window 0x119a5-119a6 | 2 | sram_19a5 | - | 2 |
+| SRAM window 0x119a7-119a8 | 2 | sram_19a7 | - | 2 |
+| SRAM window 0x119a9-119b1 | 9 | sram_19a9 | - | 0 |
+| SRAM window 0x119b2-119b3 | 2 | sram_19b2 | - | 2 |
+| SRAM window 0x119b4 | 1 | sram_19b4 | - | 6 |
+| SRAM window 0x119b5 | 1 | sram_19b5 | - | 0 |
+| SRAM window 0x119b6 | 1 | sram_19b6 | - | 4 |
+| SRAM window 0x119b7 | 1 | sram_19b7 | - | 0 |
+| SRAM window 0x119b8 | 1 | sram_19b8 | - | 2 |
+| SRAM window 0x119b9-119be | 6 | sram_19b9 | - | 0 |
+| SRAM window 0x119bf | 1 | sram_19bf | - | 1 |
+| SRAM window 0x119c0 | 1 | sram_19c0 | - | 4 |
+| SRAM window 0x119c1 | 1 | sram_19c1 | - | 0 |
+| SRAM window 0x119c2-119c3 | 2 | sram_19c2 | - | 3 |
+| SRAM window 0x119c4 | 1 | sram_19c4 | - | 4 |
+| SRAM window 0x119c5 | 1 | sram_19c5 | - | 0 |
+| SRAM window 0x119c6-119c7 | 2 | sram_19c6 | - | 1 |
+| SRAM window 0x119c8-119e3 | 28 | sram_19c8 | - | 0 |
+| SRAM window 0x119e4-119e5 | 2 | sram_19e4 | - | 1 |
+| SRAM window 0x119e6-119e7 | 2 | sram_19e6 | - | 2 |
+| SRAM window 0x119e8-119e9 | 2 | sram_19e8 | - | 2 |
+| SRAM window 0x119ea-119eb | 2 | sram_19ea | - | 0 |
+| SRAM window 0x119ec-119ed | 2 | sram_19ec | - | 1 |
+| SRAM window 0x119ee-119ef | 2 | sram_19ee | - | 1 |
+| SRAM window 0x119f0-119f1 | 2 | sram_19f0 | - | 1 |
+| SRAM window 0x119f2-119f4 | 3 | sram_19f2 | - | 0 |
+| SRAM window 0x119f5 | 1 | sram_19f5 | - | 4 |
+| SRAM window 0x119f6 | 1 | sram_19f6 | - | 4 |
+| SRAM window 0x119f7-11a11 | 27 | sram_19f7 | - | 0 |
+| SRAM window 0x11a12-11a13 | 2 | sram_1a12 | - | 2 |
+| SRAM window 0x11a14-11a15 | 2 | sram_1a14 | - | 2 |
+| SRAM window 0x11a16-11a17 | 2 | sram_1a16 | - | 2 |
+| SRAM window 0x11a18-11a19 | 2 | sram_1a18 | - | 2 |
+| SRAM window 0x11a1a-11a1b | 2 | sram_1a1a | - | 1 |
+| SRAM window 0x11a1c | 1 | sram_1a1c | - | 3 |
+| SRAM window 0x11a1d | 1 | sram_1a1d | - | 0 |
+| SRAM window 0x11a1e-11a1f | 2 | sram_1a1e | - | 2 |
+| SRAM window 0x11a20-11a21 | 2 | sram_1a20 | - | 1 |
+| SRAM window 0x11a22-11a23 | 2 | sram_1a22 | - | 1 |
+| SRAM window 0x11a24-11a25 | 2 | sram_1a24 | - | 1 |
+| SRAM window 0x11a26-11a27 | 2 | sram_1a26 | - | 1 |
+| SRAM window 0x11a28-11a29 | 2 | sram_1a28 | - | 1 |
+| SRAM window 0x11a2a-11a2b | 2 | sram_1a2a | - | 1 |
+| SRAM window 0x11a2c-11a2d | 2 | sram_1a2c | - | 1 |
+| SRAM window 0x11a2e-11a2f | 2 | sram_1a2e | - | 1 |
+| SRAM window 0x11a30-11a35 | 6 | sram_1a30 | - | 0 |
+| SRAM window 0x11a36-11a37 | 2 | sram_1a36 | - | 1 |
+| SRAM window 0x11a38-11a4a | 19 | sram_1a38 | - | 0 |
+| SRAM window 0x11a4b | 1 | sram_1a4b | - | 6 |
+| SRAM window 0x11a4c | 1 | sram_1a4c | - | 6 |
+| SRAM window 0x11a4d-11a63 | 23 | sram_1a4d | - | 0 |
+| SRAM window 0x11a64-11a65 | 2 | sram_1a64 | - | 1 |
+| SRAM window 0x11a66-11a67 | 2 | sram_1a66 | - | 1 |
+| SRAM window 0x11a68-11a69 | 2 | sram_1a68 | - | 7 |
+| SRAM window 0x11a6a-11a6b | 2 | sram_1a6a | - | 5 |
+| SRAM window 0x11a6c-11a6e | 3 | sram_1a6c | - | 0 |
+| SRAM window 0x11a6f | 1 | sram_1a6f | - | 1 |
+| SRAM window 0x11a70 | 1 | sram_1a70 | - | 1 |
+| SRAM window 0x11a71-11a7c | 12 | sram_1a71 | - | 0 |
+| SRAM window 0x11a7d-11a7e | 2 | sram_1a7d | - | 1 |
+| SRAM window 0x11a7f-11a8a | 12 | sram_1a7f | - | 0 |
+| SRAM window 0x11a8b | 1 | sram_1a8b | - | 7 |
+| SRAM window 0x11a8c | 1 | sram_1a8c | - | 7 |
+| SRAM window 0x11a8d-11aa3 | 23 | sram_1a8d | - | 0 |
+| SRAM window 0x11aa4-11aa5 | 2 | sram_1aa4 | - | 5 |
+| SRAM window 0x11aa6-11aa7 | 2 | sram_1aa6 | - | 1 |
+| SRAM window 0x11aa8 | 1 | sram_1aa8 | - | 0 |
+| SRAM window 0x11aa9 | 1 | sram_1aa9 | - | 3 |
+| SRAM window 0x11aaa-11aab | 2 | sram_1aaa | - | 0 |
+| SRAM window 0x11aac | 1 | sram_1aac | - | 3 |
+| SRAM window 0x11aad | 1 | sram_1aad | - | 8 |
+| SRAM window 0x11aae | 1 | sram_1aae | - | 0 |
+| SRAM window 0x11aaf | 1 | sram_1aaf | - | 3 |
+| SRAM window 0x11ab0 | 1 | sram_1ab0 | - | 10 |
+| SRAM window 0x11ab1 | 1 | sram_1ab1 | - | 0 |
+| SRAM window 0x11ab2 | 1 | sram_1ab2 | - | 3 |
+| SRAM window 0x11ab3 | 1 | sram_1ab3 | - | 4 |
+| SRAM window 0x11ab4-11ab5 | 2 | sram_1ab4 | - | 0 |
+| SRAM window 0x11ab6 | 1 | sram_1ab6 | - | 3 |
+| SRAM window 0x11ab7-11ab9 | 3 | sram_1ab7 | - | 0 |
+| SRAM window 0x11aba | 1 | sram_1aba | - | 3 |
+| SRAM window 0x11abb | 1 | sram_1abb | - | 0 |
+| SRAM window 0x11abc | 1 | sram_1abc | - | 9 |
+| SRAM window 0x11abd | 1 | sram_1abd | - | 0 |
+| SRAM window 0x11abe | 1 | sram_1abe | - | 3 |
+| SRAM window 0x11abf-11ac4 | 6 | sram_1abf | - | 0 |
+| SRAM window 0x11ac5 | 1 | sram_1ac5 | - | 1 |
+| SRAM window 0x11ac6 | 1 | sram_1ac6 | - | 1 |
+| SRAM window 0x11ac7-11add | 23 | sram_1ac7 | - | 0 |
+| SRAM window 0x11ade-11adf | 2 | sram_1ade | - | 2 |
+| SRAM window 0x11ae0-11ae1 | 2 | sram_1ae0 | - | 2 |
+| SRAM window 0x11ae2-11ae3 | 2 | sram_1ae2 | - | 2 |
+| SRAM window 0x11ae4-11ae5 | 2 | sram_1ae4 | - | 2 |
+| SRAM window 0x11ae6-11ae7 | 2 | sram_1ae6 | - | 2 |
+| SRAM window 0x11ae8-11ae9 | 2 | sram_1ae8 | - | 2 |
+| SRAM window 0x11aea-11aeb | 2 | sram_1aea | - | 34 |
+| SRAM window 0x11aec-11aed | 2 | sram_1aec | - | 27 |
+| SRAM window 0x11aee-11aef | 2 | sram_1aee | - | 1 |
+| SRAM window 0x11af0 | 1 | sram_1af0 | - | 5 |
+| SRAM window 0x11af1-11b09 | 25 | sram_1af1 | - | 0 |
+| SRAM window 0x11b0a-11b0b | 2 | sram_1b0a | - | 5 |
+| SRAM window 0x11b0c-11b0d | 2 | sram_1b0c | - | 1 |
+| SRAM window 0x11b0e | 1 | sram_1b0e | - | 5 |
+| SRAM window 0x11b0f | 1 | sram_1b0f | - | 0 |
+| SRAM window 0x11b10 | 1 | sram_1b10 | - | 2 |
+| SRAM window 0x11b11 | 1 | sram_1b11 | - | 0 |
+| SRAM window 0x11b12 | 1 | sram_1b12 | - | 2 |
+| SRAM window 0x11b13-11b15 | 3 | sram_1b13 | - | 0 |
+| SRAM window 0x11b16 | 1 | sram_1b16 | - | 1 |
+| SRAM window 0x11b17 | 1 | sram_1b17 | - | 0 |
+| SRAM window 0x11b18 | 1 | sram_1b18 | - | 2 |
+| SRAM window 0x11b19 | 1 | sram_1b19 | - | 0 |
+| SRAM window 0x11b1a-11b1b | 2 | sram_1b1a | - | 3 |
+| SRAM window 0x11b1c-11b1d | 2 | sram_1b1c | - | 1 |
+| SRAM window 0x11b1e-11b1f | 2 | sram_1b1e | - | 1 |
+| SRAM window 0x11b20 | 1 | sram_1b20 | - | 2 |
+| SRAM window 0x11b21 | 1 | sram_1b21 | - | 0 |
+| SRAM window 0x11b22-11b23 | 2 | sram_1b22 | - | 0 |
+| SRAM window 0x11b24-11b25 | 2 | sram_1b24 | - | 0 |
+| SRAM window 0x11b26-11b27 | 2 | sram_1b26 | - | 0 |
+| SRAM window 0x11b28 | 1 | sram_1b28 | - | 0 |
+| SRAM window 0x11b29 | 1 | sram_1b29 | - | 0 |
+| SRAM window 0x11b2a | 1 | sram_1b2a | - | 0 |
+| SRAM window 0x11b2b | 1 | sram_1b2b | - | 0 |
+| SRAM window 0x11b2c | 1 | sram_1b2c | - | 0 |
+| SRAM window 0x11b2d | 1 | sram_1b2d | - | 0 |
+| SRAM window 0x11b2e | 1 | sram_1b2e | - | 0 |
+| SRAM window 0x11b2f | 1 | sram_1b2f | - | 0 |
+| SRAM window 0x11b30 | 1 | sram_1b30 | - | 0 |
+| SRAM window 0x11b31-11b32 | 2 | sram_1b31 | - | 0 |
+| SRAM window 0x11b33 | 1 | sram_1b33 | - | 1 |
+| SRAM window 0x11b34-11b35 | 2 | sram_1b34 | - | 0 |
+| SRAM window 0x11b36 | 1 | sram_1b36 | - | 1 |
+| SRAM window 0x11b37 | 1 | sram_1b37 | - | 1 |
+| SRAM window 0x11b38 | 1 | sram_1b38 | - | 0 |
+| SRAM window 0x11b39 | 1 | sram_1b39 | - | 1 |
+| SRAM window 0x11b3a | 1 | sram_1b3a | - | 2 |
+| SRAM window 0x11b3b-11b3c | 2 | sram_1b3b | - | 0 |
+| SRAM window 0x11b3d | 1 | sram_1b3d | - | 1 |
+| SRAM window 0x11b3e-11b3f | 2 | sram_1b3e | - | 0 |
+| SRAM window 0x11b40 | 1 | sram_1b40 | - | 1 |
+| SRAM window 0x11b41-11b43 | 3 | sram_1b41 | - | 0 |
+| SRAM window 0x11b44 | 1 | sram_1b44 | - | 1 |
+| SRAM window 0x11b45 | 1 | sram_1b45 | - | 0 |
+| SRAM window 0x11b46 | 1 | sram_1b46 | - | 1 |
+| SRAM window 0x11b47 | 1 | sram_1b47 | - | 0 |
+| SRAM window 0x11b48 | 1 | sram_1b48 | - | 1 |
+| SRAM window 0x11b49-11b4b | 3 | sram_1b49 | - | 0 |
+| SRAM window 0x11b4c-11b4d | 2 | sram_1b4c | - | 5 |
+| SRAM window 0x11b4e | 1 | sram_1b4e | - | 3 |
+| SRAM window 0x11b4f | 1 | sram_1b4f | - | 0 |
+| SRAM window 0x11b50-11b51 | 2 | sram_1b50 | - | 2 |
+| SRAM window 0x11b52-11b54 | 3 | sram_1b52 | - | 0 |
+| SRAM window 0x11b55 | 1 | sram_1b55 | - | 3 |
+| SRAM window 0x11b56 | 1 | sram_1b56 | - | 2 |
+| SRAM window 0x11b57-11b62 | 12 | sram_1b57 | - | 0 |
+| SRAM window 0x11b63-11b64 | 2 | sram_1b63 | - | 1 |
+| SRAM window 0x11b65-11b6d | 9 | sram_1b65 | - | 0 |
+| SRAM window 0x11b6e | 1 | sram_1b6e | - | 1 |
+| SRAM window 0x11b6f-11b8d | 31 | sram_1b6f | - | 0 |
+| SRAM window 0x11b8e | 1 | sram_1b8e | - | 3 |
+| SRAM window 0x11b8f | 1 | sram_1b8f | - | 0 |
+| SRAM window 0x11b90-11b91 | 2 | sram_1b90 | - | 2 |
+| SRAM window 0x11b92-11b93 | 2 | sram_1b92 | - | 0 |
+| SRAM window 0x11b94-11b95 | 2 | sram_1b94 | - | 0 |
+| SRAM window 0x11b96 | 1 | sram_1b96 | - | 2 |
+| SRAM window 0x11b97-11ba0 | 10 | sram_1b97 | - | 6 |
+| SRAM window 0x11ba1 | 1 | sram_1ba1 | - | 5 |
+| SRAM window 0x11ba2 | 1 | sram_1ba2 | - | 5 |
+| SRAM window 0x11ba3-11bb9 | 23 | sram_1ba3 | - | 24 |
+| SRAM window 0x11bba | 1 | sram_1bba | - | 14 |
+| SRAM window 0x11bbb | 1 | sram_1bbb | - | 0 |
+| SRAM window 0x11bbc-11bbd | 2 | sram_1bbc | - | 9 |
+| SRAM window 0x11bbe-11bbf | 2 | sram_1bbe | - | 34 |
+| SRAM window 0x11bc0-11bc1 | 2 | sram_1bc0 | - | 1 |
+| SRAM window 0x11bc2-11bc3 | 2 | sram_1bc2 | - | 1 |
+| SRAM window 0x11bc4-11bdf | 28 | sram_1bc4 | - | 0 |
+| SRAM window 0x11be0-11be1 | 2 | sram_1be0 | - | 1 |
+| SRAM window 0x11be2-11bfd | 28 | sram_1be2 | - | 0 |
+| SRAM window 0x11bfe-11bff | 2 | sram_1bfe | - | 1 |
+| SRAM window 0x11c00-11c01 | 2 | sram_1c00 | - | 2 |
+| SRAM window 0x11c02-11c03 | 2 | sram_1c02 | - | 1 |
+| SRAM window 0x11c04-11c05 | 2 | sram_1c04 | - | 3 |
+| SRAM window 0x11c06-11c07 | 2 | sram_1c06 | - | 1 |
+| SRAM window 0x11c08-11c09 | 2 | sram_1c08 | - | 1 |
+| SRAM window 0x11c0a-11c11 | 8 | sram_1c0a | - | 0 |
+| SRAM window 0x11c12 | 1 | sram_1c12 | - | 1 |
+| SRAM window 0x11c13 | 1 | sram_1c13 | - | 0 |
+| SRAM window 0x11c14 | 1 | sram_1c14 | - | 3 |
+| SRAM window 0x11c15 | 1 | sram_1c15 | - | 2 |
+| SRAM window 0x11c16 | 1 | sram_1c16 | - | 1 |
+| SRAM window 0x11c17-11c22 | 12 | sram_1c17 | - | 0 |
+| SRAM window 0x11c23-11c24 | 2 | sram_1c23 | - | 1 |
+| SRAM window 0x11c25-11c26 | 2 | sram_1c25 | - | 1 |
+| SRAM window 0x11c27-11c28 | 2 | sram_1c27 | - | 2 |
+| SRAM window 0x11c29-11c2a | 2 | sram_1c29 | - | 1 |
+| SRAM window 0x11c2b-11c2c | 2 | sram_1c2b | - | 1 |
+| SRAM window 0x11c2d-11c34 | 8 | sram_1c2d | - | 0 |
+| SRAM window 0x11c35 | 1 | sram_1c35 | - | 1 |
+| SRAM window 0x11c36 | 1 | sram_1c36 | - | 0 |
+| SRAM window 0x11c37 | 1 | sram_1c37 | - | 5 |
+| SRAM window 0x11c38 | 1 | sram_1c38 | - | 2 |
+| SRAM window 0x11c39 | 1 | sram_1c39 | - | 1 |
+| SRAM window 0x11c3a-11c3e | 5 | sram_1c3a | - | 0 |
+| SRAM window 0x11c3f | 1 | sram_1c3f | - | 2 |
+| SRAM window 0x11c40 | 1 | sram_1c40 | - | 2 |
+| SRAM window 0x11c41-11c4c | 12 | sram_1c41 | - | 0 |
+| SRAM window 0x11c4d-11c4e | 2 | sram_1c4d | - | 1 |
+| SRAM window 0x11c4f-11c57 | 9 | sram_1c4f | - | 0 |
+| SRAM window 0x11c58-11c59 | 2 | sram_1c58 | - | 2 |
+| SRAM window 0x11c5a | 1 | sram_1c5a | - | 4 |
+| SRAM window 0x11c5b | 1 | sram_1c5b | - | 0 |
+| SRAM window 0x11c5c-11c65 | 10 | sram_1c5c | - | 0 |
+| SRAM window 0x11c66 | 1 | sram_1c66 | - | 2 |
+| SRAM window 0x11c67-11c6c | 6 | sram_1c67 | - | 0 |
+| SRAM window 0x11c6d | 1 | sram_1c6d | - | 1 |
+| SRAM window 0x11c6e-11c79 | 12 | sram_1c6e | - | 0 |
+| SRAM window 0x11c7a-11c7b | 2 | sram_1c7a | - | 1 |
+| SRAM window 0x11c7c-11c7d | 2 | sram_1c7c | - | 1 |
+| SRAM window 0x11c7e-11c7f | 2 | sram_1c7e | - | 1 |
+| SRAM window 0x11c80-11c81 | 2 | sram_1c80 | - | 1 |
+| SRAM window 0x11c82-11c84 | 3 | sram_1c82 | - | 0 |
+| SRAM window 0x11c85 | 1 | sram_1c85 | - | 4 |
+| SRAM window 0x11c86 | 1 | sram_1c86 | - | 4 |
+| SRAM window 0x11c87-11c8f | 9 | sram_1c87 | - | 0 |
+| SRAM window 0x11c90-11c91 | 2 | sram_1c90 | - | 2 |
+| SRAM window 0x11c92-11c95 | 4 | sram_1c92 | - | 0 |
+| SRAM window 0x11c96-11c97 | 2 | sram_1c96 | - | 1 |
+| SRAM window 0x11c98-11c99 | 2 | sram_1c98 | - | 1 |
+| SRAM window 0x11c9a | 1 | sram_1c9a | - | 0 |
+| SRAM window 0x11c9b | 1 | sram_1c9b | - | 1 |
+| SRAM window 0x11c9c | 1 | sram_1c9c | - | 1 |
+| SRAM window 0x11c9d | 1 | sram_1c9d | - | 1 |
+| SRAM window 0x11c9e-11c9f | 2 | sram_1c9e | - | 4 |
+| SRAM window 0x11ca0-11ca1 | 2 | sram_1ca0 | - | 1 |
+| SRAM window 0x11ca2 | 1 | sram_1ca2 | - | 1 |
+| SRAM window 0x11ca3-11ca8 | 6 | sram_1ca3 | - | 0 |
+| SRAM window 0x11ca9-11caa | 2 | sram_1ca9 | - | 1 |
+| SRAM window 0x11cab-11cb2 | 8 | sram_1cab | - | 0 |
+| SRAM window 0x11cb3-11cb4 | 2 | sram_1cb3 | - | 1 |
+| SRAM window 0x11cb5-11cb8 | 4 | sram_1cb5 | - | 0 |
+| SRAM window 0x11cb9-11cba | 2 | sram_1cb9 | - | 1 |
+| SRAM window 0x11cbb-11cbc | 2 | sram_1cbb | - | 1 |
+| SRAM window 0x11cbd | 1 | sram_1cbd | - | 0 |
+| SRAM window 0x11cbe | 1 | sram_1cbe | - | 1 |
+| SRAM window 0x11cbf | 1 | sram_1cbf | - | 1 |
+| SRAM window 0x11cc0 | 1 | sram_1cc0 | - | 1 |
+| SRAM window 0x11cc1-11d9b | 219 | sram_1cc1 | - | 0 |
+| SRAM window 0x11d9c-11d9d | 2 | sram_1d9c | - | 0 |
+| SRAM window 0x11d9e-11d9f | 2 | sram_1d9e | - | 0 |
+| SRAM window 0x11da0-11da1 | 2 | sram_1da0 | - | 52 |
+| SRAM window 0x11da2-11da3 | 2 | sram_1da2 | - | 1 |
+| SRAM window 0x11da4-11da5 | 2 | sram_1da4 | - | 9 |
+| SRAM window 0x11da6-11da7 | 2 | sram_1da6 | - | 9 |
+| SRAM window 0x11da8-11da9 | 2 | sram_1da8 | - | 11 |
+| SRAM window 0x11daa-11dab | 2 | sram_1daa | - | 3 |
+| SRAM window 0x11dac-11dad | 2 | sram_1dac | - | 1 |
+| SRAM window 0x11dae-11daf | 2 | sram_1dae | - | 1 |
+| SRAM window 0x11db0-11db3 | 4 | sram_1db0 | - | 0 |
+| SRAM window 0x11db4-11db5 | 2 | sram_1db4 | - | 2 |
+| SRAM window 0x11db6-11dcb | 22 | sram_1db6 | - | 0 |
+| SRAM window 0x11dcc-11dcd | 2 | sram_1dcc | - | 82 |
+| SRAM window 0x11dce-11dcf | 2 | sram_1dce | - | 0 |
+| SRAM window 0x11dd0 | 1 | sram_1dd0 | - | 2 |
+| SRAM window 0x11dd1-11dd3 | 3 | sram_1dd1 | - | 0 |
+| SRAM window 0x11dd4-11dd5 | 2 | sram_1dd4 | - | 4 |
+| SRAM window 0x11dd6-11dd7 | 2 | sram_1dd6 | - | 4 |
+| SRAM window 0x11dd8 | 1 | sram_1dd8 | - | 3 |
+| SRAM window 0x11dd9 | 1 | sram_1dd9 | - | 0 |
+| SRAM window 0x11dda-11ddb | 2 | sram_1dda | - | 7 |
+| SRAM window 0x11ddc-11ddd | 2 | sram_1ddc | - | 0 |
+| SRAM window 0x11dde-11ddf | 2 | sram_1dde | - | 1 |
+| SRAM window 0x11de0-11de1 | 2 | sram_1de0 | - | 1 |
+| SRAM window 0x11de2 | 1 | sram_1de2 | - | 2 |
+| SRAM window 0x11de3 | 1 | sram_1de3 | - | 0 |
+| SRAM window 0x11de4 | 1 | sram_1de4 | - | 8 |
+| SRAM window 0x11de5 | 1 | sram_1de5 | - | 2 |
+| SRAM window 0x11de6-11dee | 9 | sram_1de6 | - | 0 |
+| SRAM window 0x11def | 1 | sram_1def | - | 5 |
+| SRAM window 0x11df0-11e52 | 99 | sram_1df0 | - | 0 |
+| SRAM window 0x11e53 | 1 | sram_1e53 | - | 7 |
+| SRAM window 0x11e54 | 1 | sram_1e54 | - | 7 |
+| SRAM window 0x11e55-11e60 | 12 | sram_1e55 | - | 0 |
+| SRAM window 0x11e61-11e62 | 2 | sram_1e61 | - | 4 |
+| SRAM window 0x11e63-11e6b | 9 | sram_1e63 | - | 0 |
+| SRAM window 0x11e6c | 1 | sram_1e6c | - | 2 |
+| SRAM window 0x11e6d | 1 | sram_1e6d | - | 0 |
+| SRAM window 0x11e6e | 1 | sram_1e6e | - | 16 |
+| SRAM window 0x11e6f | 1 | sram_1e6f | - | 16 |
+| SRAM window 0x11e70 | 1 | sram_1e70 | - | 15 |
+| SRAM window 0x11e71 | 1 | sram_1e71 | - | 7 |
+| SRAM window 0x11e72-11e77 | 6 | sram_1e72 | - | 0 |
+| SRAM window 0x11e78 | 1 | sram_1e78 | - | 2 |
+| SRAM window 0x11e79 | 1 | sram_1e79 | - | 0 |
+| SRAM window 0x11e7a | 1 | sram_1e7a | - | 5 |
+| SRAM window 0x11e7b | 1 | sram_1e7b | - | 0 |
+| SRAM window 0x11e7c | 1 | sram_1e7c | - | 18 |
+| SRAM window 0x11e7d | 1 | sram_1e7d | - | 0 |
+| SRAM window 0x11e7e-11e7f | 2 | sram_1e7e | - | 3 |
+| SRAM window 0x11e80-11e81 | 2 | sram_1e80 | - | 1 |
+| SRAM window 0x11e82 | 1 | sram_1e82 | - | 1 |
+| SRAM window 0x11e83-11e8c | 10 | sram_1e83 | - | 0 |
+| SRAM window 0x11e8d | 1 | sram_1e8d | - | 1 |
+| SRAM window 0x11e8e-11e99 | 12 | sram_1e8e | - | 0 |
+| SRAM window 0x11e9a-11e9b | 2 | sram_1e9a | - | 4 |
+| SRAM window 0x11e9c | 1 | sram_1e9c | - | 3 |
+| SRAM window 0x11e9d | 1 | sram_1e9d | - | 0 |
+| SRAM window 0x11e9e | 1 | sram_1e9e | - | 1 |
+| SRAM window 0x11e9f | 1 | sram_1e9f | - | 1 |
+| SRAM window 0x11ea0-11ea1 | 2 | sram_1ea0 | - | 5 |
+| SRAM window 0x11ea2-11ea3 | 2 | sram_1ea2 | - | 3 |
+| SRAM window 0x11ea4-11ea5 | 2 | sram_1ea4 | - | 4 |
+| SRAM window 0x11ea6-11ea7 | 2 | sram_1ea6 | - | 3 |
+| SRAM window 0x11ea8-11ea9 | 2 | sram_1ea8 | - | 1 |
+| SRAM window 0x11eaa-11eac | 3 | sram_1eaa | - | 0 |
+| SRAM window 0x11ead | 1 | sram_1ead | - | 2 |
+| SRAM window 0x11eae | 1 | sram_1eae | - | 2 |
+| SRAM window 0x11eaf-11eba | 12 | sram_1eaf | - | 0 |
+| SRAM window 0x11ebb-11ebc | 2 | sram_1ebb | - | 2 |
+| SRAM window 0x11ebd-11ec5 | 9 | sram_1ebd | - | 0 |
+| SRAM window 0x11ec6-11ec7 | 2 | sram_1ec6 | - | 1 |
+| SRAM window 0x11ec8-11ec9 | 2 | sram_1ec8 | - | 1 |
+| SRAM window 0x11eca | 1 | sram_1eca | - | 4 |
+| SRAM window 0x11ecb-11ee7 | 29 | sram_1ecb | - | 0 |
+| SRAM window 0x11ee8-11ee9 | 2 | sram_1ee8 | - | 1 |
+| SRAM window 0x11eea-11eec | 3 | sram_1eea | - | 0 |
+| SRAM window 0x11eed | 1 | sram_1eed | - | 4 |
+| SRAM window 0x11eee | 1 | sram_1eee | - | 4 |
+| SRAM window 0x11eef-11efa | 12 | sram_1eef | - | 0 |
+| SRAM window 0x11efb-11efc | 2 | sram_1efb | - | 2 |
+| SRAM window 0x11efd-11f05 | 9 | sram_1efd | - | 0 |
+| SRAM window 0x11f06-11f07 | 2 | sram_1f06 | - | 1 |
+| SRAM window 0x11f08-11f09 | 2 | sram_1f08 | - | 1 |
+| SRAM window 0x11f0a-11f0b | 2 | sram_1f0a | - | 2 |
+| SRAM window 0x11f0c-11f0e | 3 | sram_1f0c | - | 0 |
+| SRAM window 0x11f0f | 1 | sram_1f0f | - | 2 |
+| SRAM window 0x11f10 | 1 | sram_1f10 | - | 2 |
+| SRAM window 0x11f11-11f27 | 23 | sram_1f11 | - | 0 |
+| SRAM window 0x11f28-11f29 | 2 | sram_1f28 | - | 2 |
+| SRAM window 0x11f2a-11f2b | 2 | sram_1f2a | - | 1 |
+| SRAM window 0x11f2c-11f2e | 3 | sram_1f2c | - | 0 |
+| SRAM window 0x11f2f | 1 | sram_1f2f | - | 2 |
+| SRAM window 0x11f30 | 1 | sram_1f30 | - | 2 |
+| SRAM window 0x11f31-11f47 | 23 | sram_1f31 | - | 0 |
+| SRAM window 0x11f48-11f49 | 2 | sram_1f48 | - | 1 |
+| SRAM window 0x11f4a-11f4c | 3 | sram_1f4a | - | 0 |
+| SRAM window 0x11f4d | 1 | sram_1f4d | - | 2 |
+| SRAM window 0x11f4e | 1 | sram_1f4e | - | 2 |
+| SRAM window 0x11f4f-11f5a | 12 | sram_1f4f | - | 0 |
+| SRAM window 0x11f5b-11f5c | 2 | sram_1f5b | - | 2 |
+| SRAM window 0x11f5d-11f65 | 9 | sram_1f5d | - | 0 |
+| SRAM window 0x11f66-11f67 | 2 | sram_1f66 | - | 1 |
+| SRAM window 0x11f68 | 1 | sram_1f68 | - | 3 |
+| SRAM window 0x11f69-11f85 | 29 | sram_1f69 | - | 0 |
+| SRAM window 0x11f86-11f87 | 2 | sram_1f86 | - | 1 |
+| SRAM window 0x11f88-11f8a | 3 | sram_1f88 | - | 0 |
+| SRAM window 0x11f8b | 1 | sram_1f8b | - | 1 |
+| SRAM window 0x11f8c | 1 | sram_1f8c | - | 1 |
+| SRAM window 0x11f8d-11f96 | 10 | sram_1f8d | - | 0 |
+| SRAM window 0x11f97-11f98 | 2 | sram_1f97 | - | 1 |
+| SRAM window 0x11f99-11f9c | 4 | sram_1f99 | - | 0 |
+| SRAM window 0x11f9d | 1 | sram_1f9d | - | 0 |
+| SRAM window 0x11f9e-11fa3 | 6 | sram_1f9e | - | 0 |
+| SRAM window 0x11fa4 | 1 | sram_1fa4 | - | 2 |
+| SRAM window 0x11fa5 | 1 | sram_1fa5 | - | 0 |
+| SRAM window 0x11fa6 | 1 | sram_1fa6 | - | 2 |
+| SRAM window 0x11fa7-11fb8 | 18 | sram_1fa7 | - | 0 |
+| SRAM window 0x11fb9 | 1 | sram_1fb9 | - | 1 |
+| SRAM window 0x11fba | 1 | sram_1fba | - | 1 |
+| SRAM window 0x11fbb-11fc4 | 10 | sram_1fbb | - | 0 |
+| SRAM window 0x11fc5-11fc6 | 2 | sram_1fc5 | - | 1 |
+| SRAM window 0x11fc7-11fc8 | 2 | sram_1fc7 | - | 1 |
+| SRAM window 0x11fc9-11fd1 | 9 | sram_1fc9 | - | 0 |
+| SRAM window 0x11fd2-11fd3 | 2 | sram_1fd2 | - | 1 |
+| SRAM window 0x11fd4-11fd5 | 2 | sram_1fd4 | - | 0 |
+| SRAM window 0x11fd6 | 1 | sram_1fd6 | - | 4 |
+| SRAM window 0x11fd7 | 1 | sram_1fd7 | - | 0 |
+| SRAM window 0x11fd8 | 1 | sram_1fd8 | - | 2 |
+| SRAM window 0x11fd9 | 1 | sram_1fd9 | - | 0 |
+| SRAM window 0x11fda-11fdb | 2 | sram_1fda | - | 1 |
+| SRAM window 0x11fdc | 1 | sram_1fdc | - | 2 |
+| SRAM window 0x11fdd | 1 | sram_1fdd | - | 0 |
+| SRAM window 0x11fde-11fdf | 2 | sram_1fde | - | 2 |
+| SRAM window 0x11fe0-11fe1 | 2 | sram_1fe0 | - | 1 |
+| SRAM window 0x11fe2-11fe3 | 2 | sram_1fe2 | - | 1 |
+| SRAM window 0x11fe4 | 1 | sram_1fe4 | - | 1 |
+| SRAM window 0x11fe5-12e41 | 3677 | sram_1fe5 | - | 0 |
+| SRAM window 0x12fd2-148c1 | 6384 | sram_2fd2 | - | 0 |
+| SRAM window 0x14a52-16341 | 6384 | sram_4a52 | - | 0 |
+| SRAM window 0x10adc-10b09 | 46 | story_event_flags | diff path: 0ADC bit0 new game, 0AF6 bits test saves, 0AF7 test saves, 0AE7 a test save, 0B05 test saves, 0ADD a test save; init d000:7056 | d000:7056(new game),event-script interpreter e000:9c79 |
+| SRAM window 0x10b0a-10b0b | 2 | money | code d000:7056 init, e000:002e subtract/refuse, e000:944b +700 cap, e000:0e63 display; diff a test save | d000:7056,e000:002e,e000:944b,d000:82fd(orphan) |
+| SRAM window 0x10b14-10b23 | 16 | affinity_table | code d000:7056 init; event ops per earlier catalog (unverified here); diff: static in play | d000:7056,event-script interpreter |
+| SRAM window 0x10b24-10b25 | 2 | bought_item_flags | code e000:002e set/test, e000:944b clear, d000:7056 init 0x2001; diff a test save | d000:7056,e000:002e,e000:944b |
+| SRAM window 0x10b26-10b32 | 13 | captured_cards | code e000:1f87 count/merge, d000:293a sc0x36 grant, d000:7056 cheat; diff 03/0F/3F/FF test saves | card-capture events,d000:293a,d000:7056(cheat) |
+| SRAM window 0x10b35-10b38 | 4 | ability_stats_1_4 | code d000:7056 init, d000:cd65 +/- via delta table, d000:a5c8 status display + derived inputs; diff test saves | d000:7056,d000:cd65,d000:82fd(orphan) |
+| SRAM window 0x10b39 | 1 | stat_5 | code d000:a5c8 + d000:cd65 (cap 199); diff test save: 4 test save: 7 | d000:7056,d000:cd65 |
+| SRAM window 0x10b3b | 1 | calendar_month | code d000:df8d wrap, d000:7056 init 4; diff static 4; list shows | d000:df8d,d000:7056,d000:8340(orphan) |
+| SRAM window 0x10b3c | 1 | calendar_day | code d000:df8d; diff 3..18 incl story skips test saves; list shows | d000:df8d,d000:7056,d000:8340(orphan) |
+| SRAM window 0x10b3d | 1 | calendar_weekday | code d000:df8d mod7; diff 0 on 4/4,4/11,4/18; screen 4/18 Sun | d000:df8d,d000:7056,d000:8340(orphan) |
+| SRAM window 0x10b3f | 1 | week_counter | code d000:df8d; diff 0->1 a test save ->2 a test save ->3 a test save | d000:df8d,d000:7056 |
+| SRAM window 0x10b40-10b41 | 2 | daily_choices | code d000:a5c8 writes, d000:cd65 applies via stat-delta table; diff 00/03/04/07/FF a test save-a test save | d000:a5c8 |
+| SRAM window 0x10b4a-10b56 | 13 | card_album | code e000:1f87 OR at save, d000:293a sc0x36, d000:7056 cheat fill; diff a test save FF | e000:1f87,d000:293a,d000:7056 |
+| SRAM window 0x10b58 | 1 | title_menu_level | code 8000:62a7 count+cursor, e000:1f87 0->1, d000:293a + cheat =2; reviewer a test save vs blank; diff a test save | e000:1f87,d000:293a,d000:7056,boot 8000:622d |
+| SRAM window 0x10b59 | 1 | button_layout | code readers 8000:62a7, d000:7056, d000:4265 (xrefs); diff: always 0 | unknown (boot default 0 via memset; no change observed) |
+| SRAM window 0x10b5a | 1 | text_speed | code 8000:62a7 3-choice write, d000:617c <<2 use, 8000:622d default; diff a test save ->1 | 8000:62a7,boot 8000:622d |
+| SRAM window 0x17000-1714f | 336 | diary_slots | code d000:8114/81fb/825e; a test save slot1, a test save slot2; CRC proven 405/405 | d000:8114 |
+| SRAM window 0x17150-17169 | 26 | options_record | code 8000:622d boot check; valid since a test save; CRC proven | d000:8114 |
+| SRAM window 0x10b10-10b13 | 4 | unk_0b10 | diff: zero in all 403 states | d000:7056(zero init) |
+| SRAM window 0x10b33-10b34 | 2 | unk_0b33 | diff: zero in all 403 states | d000:7056(zero init) |
+| SRAM window 0x10b3a | 1 | unk_0b3a | diff: zero in all 403 states | d000:7056(zero init) |
+| SRAM window 0x10b3e | 1 | unk_0b3e | code e000:1f87 (nonzero takes other branch); diff: zero in all 403 states | d000:7056(zero init) |
+| SRAM window 0x10b57 | 1 | unk_0b57 | code d000:7056 memset len 0xF covers it; diff: zero in all 403 states | d000:7056,boot 8000:622d(zero) |
 
 ## Game code that changes saved values (102)
 

@@ -4,7 +4,7 @@
 
 <a href="images/mobile-suit-gundam-msvs/title-menus/f001044.png"><img src="images/mobile-suit-gundam-msvs/title-menus/f001044.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a>
 
-**Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. It saves to battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
+**Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
 
 **What's documented here:** full option menu with developer rows, ending test, graphics test that you can open with a patch from this page; sound test that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
@@ -26,7 +26,7 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 ### Full option menu with developer rows
 
-**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
 
 The OPTION SELECT screen can show six rows: SAVE and EXIT, DATA ALL CLEAR, SOUND TEST, ENDING TEST, STAGE SELECT and GRAPHICS TEST. The last three are hidden until the save reaches certain progress levels; the patch lowers those three level checks so every row shows. The game is played with the console held vertically.
 
@@ -47,7 +47,7 @@ The OPTION SELECT screen can show six rows: SAVE and EXIT, DATA ALL CLEAR, SOUND
 
 ### Ending test
 
-**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
 
 The ENDING TEST row of the option menu plays the game's staff roll straight away.
 
@@ -68,7 +68,7 @@ The ENDING TEST row of the option menu plays the game's staff roll straight away
 
 ### Graphics test
 
-**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in an emulator.
+**Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
 
 A viewer for the game's robot, tank and option artwork. CHAR GR NUM picks the picture group (0 shows NO PICTURE) and CHAR SEG NUM the picture; A switches which of the two numbers you edit.
 
@@ -90,7 +90,7 @@ A viewer for the game's robot, tank and option artwork. CHAR GR NUM picks the pi
 
 ### Sound test
 
-**Works on the unmodified game** (no patch needed) · Tested in an emulator.
+**Works on the unmodified game** (no patch needed) · Tested in Mesen 2.
 
 A SOUND TEST screen with a BGM (music) number and an SE (sound effect) number. It is an ordinary row of the game's option menu; no patch is needed (the combined patch also lists it on its option screen).
 
@@ -110,17 +110,17 @@ A SOUND TEST screen with a BGM (music) number and an SE (sound effect) number. I
 <tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-retail-sound.png" width="144" alt="Unmodified game: SOUND TEST opened from the option menu"></a><br><sub>Unmodified game: SOUND TEST opened from the option menu</sub></td></tr>
 </table>
 
-### Other leftovers in the code
+### Unconfirmed leads
 
-Found in the game code, but not reachable in the game and without a patch:
+Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
-- **Stage select** (left in the code; no way in without a patch)
+- **Stage select** (not reachable yet; lead only)
 
 ## Save data
 
 **Detailed save map:** [Mobile Suit Gundam MSVS save map](Mobile-Suit-Gundam-MSVS-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-suit-gundam-msvs/mobile-suit-gundam-msvs.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
@@ -131,10 +131,11 @@ Found in the game code, but not reachable in the game and without a patch:
 - To load: just switch on. With a registered pilot the title menu has its battle modes enabled and Status works in the Standby Room.
 - Up to three pilots can be registered.
 
+The game's save code uses battery-backed SRAM on the cartridge.
 
-Save blocks seen being loaded or saved (where they sit in save memory, and the [RAM address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
+Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):
 
-- SRAM 0x7000-0x72f9 (762 bytes) <-> RAM 0x1000
+- SRAM 0x7000-0x72f9 (762 bytes) <-> SRAM window 0x10b2e
 
 **Checksum:** Each of the two save copies (at 0x7000 and 0x7800) ends with a CRC-16/KERMIT checksum (reflected polynomial 0x8408, start value 0) computed over the length, image and end marker (0x2F7 bytes) and stored low byte first. If a copy's start marker, end marker or checksum is wrong the game tries the other copy, and if both fail it starts fresh (code: writer f000:d20d, checker f000:d3bf, CRC d000:0543, boot d000:d3b7).
 
@@ -143,13 +144,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.
-**Tested with two consoles:** linked play works in our own emulator (two emulated consoles connected by an emulated cable, not real hardware).
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 
 <table>
-<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Console A: versus setup, player 1 against player 2"></a><br><sub>Console A: versus setup, player 1 against player 2</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Console B: the same versus setup"></a><br><sub>Console B: the same versus setup</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png" width="144" alt="Console A: versus battle"></a><br><sub>Console A: versus battle</sub></td></tr>
-<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png" width="144" alt="Console B: the same battle"></a><br><sub>Console B: the same battle</sub></td></tr>
+<tr><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA.png" width="144" alt="Both consoles show the same screen: versus setup, player 1 against player 2"></a><br><sub>Both consoles show the same screen: versus setup, player 1 against player 2</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleA-2.png" width="144" alt="Console A: versus battle"></a><br><sub>Console A: versus battle</sub></td><td valign="top"><a href="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png"><img src="images/mobile-suit-gundam-msvs/link-play/consoleB-2.png" width="144" alt="Console B: the same battle"></a><br><sub>Console B: the same battle</sub></td></tr>
 </table>
 
 
@@ -161,7 +161,7 @@ The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code check
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
 
-- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with no buttons pressed. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
+- **Emulation:** we compared [our emulator](Glossary#reference-emulator-our-emulator) with Mesen 2 for the first 1,500 [frames](Glossary#frame) after power-on with scheduled START and A presses. Both emulators ran the same code in this sample. This short comparison does not establish compatibility throughout the game. See [Emulation](Emulation).
 - **[Library code](Glossary#library-code-sdk) shared with other WonderSwan games:**
   - Save (EEPROM): SDK save library (reads a word from the WonderSwan's built-in EEPROM (monochrome-mode version)); SDK save library (standard build) (unlocks the cartridge save EEPROM for writing (write-enable); reads a word from the save EEPROM in the cartridge; writes a word to the save EEPROM in the cartridge; writes a word to the WonderSwan's built-in EEPROM).
 
@@ -181,9 +181,9 @@ For emulator developers and ROM hackers. Terms are explained in the [Glossary](G
 
 </details>
 
-- **Code analysis:** our Ghidra analysis of this ROM currently identifies 373 functions. This is work in progress; how much of the game's code that covers is not known yet.
+- **Code analysis:** work in progress; 373 functions identified so far. How much of the game's code that covers is not known yet.
 - **Button state in RAM:** `0600` (held, 2 bytes), `0604` (held, 1 byte), `0605` (held, 1 byte), `0606` (changed, 1 byte), `0607` (changed, 1 byte), `0608` (held|changed, 1 byte), `0609` (held|changed, 1 byte), `0a64` (changed, 1 byte), `0a65` (changed, 1 byte), `0a66` (held, 1 byte), `0a67` (held, 1 byte), `0a68` (held|changed, 1 byte), `0a69` (held|changed, 1 byte), `10a64` (changed, 1 byte), `10a65` (changed, 1 byte), `10a66` (held, 1 byte), `10a67` (held, 1 byte), `10a68` (held|changed, 1 byte), `10a69` (held|changed, 1 byte); bit values (hex): 1=Y1, 2=Y2, 4=Y3, 8=Y4, 10=X1, 20=X2, 40=X3, 80=X4, 200=START, 400=A, 800=B.
-- **ROM:** 2 MB (16 Mbit), Bandai 2001 mapper; SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`.
+- **ROM:** 2 MiB (16 Mbit), Bandai 2001 [mapper](Glossary#mapper-bandai-2001-and-2003); SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`.
 - **Sources** for the release date and developer: [1](https://ja.wikipedia.org/wiki/ワンダースワンのゲームタイトル一覧) [2](https://en.wikipedia.org/wiki/List_of_WonderSwan_games).
 
 <details><summary>Text found in the ROM (6 strings: staff credits 6)</summary>

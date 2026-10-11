@@ -2,9 +2,9 @@
 
 Part of [One Piece: Chopper no Daibouken](One-Piece-Chopper-no-Daibouken#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Every field the game saves, with the address it lives at in RAM while you play (the save block is a copy of this RAM area; see the block list on the game's page), its size in bytes, a name and what it means. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-chopper-no-daibouken/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 ## Save layout (73 fields, 23 confirmed)
@@ -89,13 +89,15 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (5)
 
-| RAM | Size | Name | Meaning | Written by (routines) |
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+
+| CPU address | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x10010-106c6 | 0x6b7 | sram_slots_0_2 | code a000:0088 via slot table a000:0020; file list a000:02e6; empty in verified save | a000:00c0 |
-| 0x106c7-10903 | 0x23d | sram_slot3_suspend | code a000:4740; written by suspend-yes; recomputed sum 0xb0b3 | a000:00c0 |
-| 0x10904-10b40 | 0x23d | sram_slot4_checkpoint | code 9000:0a02,f000:5077; written during story scene; recomputed sum | a000:00c0 |
-| 0x10b41-11671 | 0xb31 | sram_slot_backups | code a000:0088 (second call); identical to main | a000:00c0 |
-| 0x11672 | 2 | sram_last_slot | code a000:031f writes, a000:0337 reads; checkpoint image 4, suspend image 3 | a000:031f |
+| SRAM window 0x10010-106c6 | 0x6b7 | sram_slots_0_2 | code a000:0088 via slot table a000:0020; file list a000:02e6; empty in verified save | a000:00c0 |
+| SRAM window 0x106c7-10903 | 0x23d | sram_slot3_suspend | code a000:4740; written by suspend-yes; recomputed sum 0xb0b3 | a000:00c0 |
+| SRAM window 0x10904-10b40 | 0x23d | sram_slot4_checkpoint | code 9000:0a02,f000:5077; written during story scene; recomputed sum | a000:00c0 |
+| SRAM window 0x10b41-11671 | 0xb31 | sram_slot_backups | code a000:0088 (second call); identical to main | a000:00c0 |
+| SRAM window 0x11672 | 2 | sram_last_slot | code a000:031f writes, a000:0337 reads; checkpoint image 4, suspend image 3 | a000:031f |
 
 ## Game code that changes saved values (41)
 
