@@ -26,6 +26,12 @@ Part of [Another Heaven: Memory of Those Days](Another-Heaven-Memory-of-Those-Da
 <tr><td><a href="images/another-heaven-memory-of-those-days/playthrough/p010.png"><img src="images/another-heaven-memory-of-those-days/playthrough/p010.png" width="144" alt="Another Heaven: Memory of Those Days"></a></td><td><a href="images/another-heaven-memory-of-those-days/playthrough/p011.png"><img src="images/another-heaven-memory-of-those-days/playthrough/p011.png" width="144" alt="Another Heaven: Memory of Those Days"></a></td><td><a href="images/another-heaven-memory-of-those-days/playthrough/p012.png"><img src="images/another-heaven-memory-of-those-days/playthrough/p012.png" width="144" alt="Another Heaven: Memory of Those Days"></a></td></tr>
 </table>
 
+## Online features working again (2)
+
+<table>
+<tr><td><a href="images/another-heaven-memory-of-those-days/online/score-ranking.png"><img src="images/another-heaven-memory-of-those-days/online/score-ranking.png" width="144" alt="Another Heaven: Memory of Those Days"></a></td><td><a href="images/another-heaven-memory-of-those-days/online/dial-config.png"><img src="images/another-heaven-memory-of-those-days/online/dial-config.png" width="144" alt="Another Heaven: Memory of Those Days"></a></td></tr>
+</table>
+
 ## Debug and hidden features (2)
 
 <table>

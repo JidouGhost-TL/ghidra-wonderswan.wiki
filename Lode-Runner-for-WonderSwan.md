@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/lode-runner-for-wonderswan/opening/f000092.png"><img src="images/lode-runner-for-wonderswan/opening/f000092.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f000534.png"><img src="images/lode-runner-for-wonderswan/opening/f000534.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003004.png"><img src="images/lode-runner-for-wonderswan/opening/f003004.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003350.png"><img src="images/lode-runner-for-wonderswan/opening/f003350.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003530.png"><img src="images/lode-runner-for-wonderswan/opening/f003530.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a> <a href="images/lode-runner-for-wonderswan/opening/f003812.png"><img src="images/lode-runner-for-wonderswan/opening/f003812.png" width="224" alt="Lode Runner for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](Lode-Runner-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](Lode-Runner-for-WonderSwan-Screenshots).
 
 ## Save data
 
@@ -56,6 +56,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | map download: GET mapdata/<name>; binary store unconfirmed | yes | with moderate work |
 | map list download: filelist.txt lines to 50x16B slots ES:0x1000; LOCATION redirect-follow | yes | with moderate work |
+
+**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet.
+
+<table>
+<tr><td valign="top"><a href="images/lode-runner-for-wonderswan/online/map-list-download.png"><img src="images/lode-runner-for-wonderswan/online/map-list-download.png" width="224" alt="Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet."></a><br><sub>Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet.</sub></td></tr>
+</table>
+
 
 ## Controls
 

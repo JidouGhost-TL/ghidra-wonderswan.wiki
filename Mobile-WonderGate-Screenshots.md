@@ -23,6 +23,12 @@ Part of [Mobile WonderGate](Mobile-WonderGate); all games: [Home](Home). Emulato
 <tr><td><a href="images/mobile-wondergate/playthrough/p007.png"><img src="images/mobile-wondergate/playthrough/p007.png" width="224" alt="Mobile WonderGate"></a></td><td><a href="images/mobile-wondergate/playthrough/p008.png"><img src="images/mobile-wondergate/playthrough/p008.png" width="224" alt="Mobile WonderGate"></a></td><td><a href="images/mobile-wondergate/playthrough/p009.png"><img src="images/mobile-wondergate/playthrough/p009.png" width="224" alt="Mobile WonderGate"></a></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/mobile-wondergate/online/browser-home.png"><img src="images/mobile-wondergate/online/browser-home.png" width="224" alt="Mobile WonderGate"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

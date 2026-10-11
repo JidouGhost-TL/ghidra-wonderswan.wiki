@@ -34,3 +34,9 @@ Part of [Raku Jongg](Raku-Jongg); all games: [Home](Home). Emulator screenshots 
 <tr><td><a href="images/raku-jongg/playthrough/p028.png"><img src="images/raku-jongg/playthrough/p028.png" width="224" alt="Raku Jongg"></a></td><td><a href="images/raku-jongg/playthrough/p029.png"><img src="images/raku-jongg/playthrough/p029.png" width="224" alt="Raku Jongg"></a></td><td><a href="images/raku-jongg/playthrough/p030.png"><img src="images/raku-jongg/playthrough/p030.png" width="224" alt="Raku Jongg"></a></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/raku-jongg/online/score-ranking.png"><img src="images/raku-jongg/online/score-ranking.png" width="224" alt="Raku Jongg"></a></td></tr>
+</table>
+

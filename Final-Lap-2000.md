@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/final-lap-2000/opening/f000088.png"><img src="images/final-lap-2000/opening/f000088.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f000268.png"><img src="images/final-lap-2000/opening/f000268.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000698.png"><img src="images/final-lap-2000/title-menus/f000698.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f001774.png"><img src="images/final-lap-2000/opening/f001774.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/opening/f002758.png"><img src="images/final-lap-2000/opening/f002758.png" width="224" alt="Final Lap 2000 screenshot"></a> <a href="images/final-lap-2000/title-menus/f000878.png"><img src="images/final-lap-2000/title-menus/f000878.png" width="224" alt="Final Lap 2000 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Final-Lap-2000-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 46 pictures: [screenshot gallery](Final-Lap-2000-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -62,6 +62,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | time ranking | yes | with moderate work |
+
+**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).
+
+<table>
+<tr><td valign="top"><a href="images/final-lap-2000/online/dial-config.png"><img src="images/final-lap-2000/online/dial-config.png" width="224" alt="Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed)."></a><br><sub>Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).</sub></td></tr>
+</table>
+
 
 ## Controls
 

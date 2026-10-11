@@ -35,3 +35,9 @@ Part of [Lode Runner for WonderSwan](Lode-Runner-for-WonderSwan); all games: [Ho
 <tr><td><a href="images/lode-runner-for-wonderswan/playthrough/p028.png"><img src="images/lode-runner-for-wonderswan/playthrough/p028.png" width="224" alt="Lode Runner for WonderSwan"></a></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/lode-runner-for-wonderswan/online/map-list-download.png"><img src="images/lode-runner-for-wonderswan/online/map-list-download.png" width="224" alt="Lode Runner for WonderSwan"></a></td></tr>
+</table>
+

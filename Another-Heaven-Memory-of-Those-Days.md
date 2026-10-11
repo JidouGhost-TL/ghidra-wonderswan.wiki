@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/another-heaven-memory-of-those-days/opening/f000168.png"><img src="images/another-heaven-memory-of-those-days/opening/f000168.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f000454.png"><img src="images/another-heaven-memory-of-those-days/opening/f000454.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f002420.png"><img src="images/another-heaven-memory-of-those-days/opening/f002420.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f002876.png"><img src="images/another-heaven-memory-of-those-days/opening/f002876.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/opening/f005020.png"><img src="images/another-heaven-memory-of-those-days/opening/f005020.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a> <a href="images/another-heaven-memory-of-those-days/title-menus/f000348.png"><img src="images/another-heaven-memory-of-those-days/title-menus/f000348.png" width="144" alt="Another Heaven: Memory of Those Days screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Another-Heaven-Memory-of-Those-Days-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Another-Heaven-Memory-of-Those-Days-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -58,6 +58,16 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | score ranking | yes | with moderate work |
+
+**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns.
+- Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).
+
+<table>
+<tr><td valign="top"><a href="images/another-heaven-memory-of-those-days/online/score-ranking.png"><img src="images/another-heaven-memory-of-those-days/online/score-ranking.png" width="144" alt="Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns."></a><br><sub>Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns.</sub></td><td valign="top"><a href="images/another-heaven-memory-of-those-days/online/dial-config.png"><img src="images/another-heaven-memory-of-those-days/online/dial-config.png" width="144" alt="Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed)."></a><br><sub>Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).</sub></td></tr>
+</table>
+
 
 ## Controls
 

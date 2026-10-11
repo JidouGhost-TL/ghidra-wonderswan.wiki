@@ -36,3 +36,9 @@ Part of [Gunpey EX](Gunpey-EX); all games: [Home](Home). Emulator screenshots of
 <tr><td valign="top"><a href="images/gunpey-ex/link-play/consoleB-2.png"><img src="images/gunpey-ex/link-play/consoleB-2.png" width="224" alt="Console B: results, one win and no losses"></a><br><sub>Console B: results, one win and no losses</sub></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/gunpey-ex/online/score-ranking.png"><img src="images/gunpey-ex/online/score-ranking.png" width="144" alt="Gunpey EX"></a></td></tr>
+</table>
+

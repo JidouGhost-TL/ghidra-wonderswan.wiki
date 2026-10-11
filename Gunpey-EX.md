@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/gunpey-ex/opening/f000044.png"><img src="images/gunpey-ex/opening/f000044.png" width="224" alt="Gunpey EX screenshot"></a> <a href="images/gunpey-ex/title-menus/f000224.png"><img src="images/gunpey-ex/title-menus/f000224.png" width="224" alt="Gunpey EX screenshot"></a> <a href="images/gunpey-ex/title-menus/f002882.png"><img src="images/gunpey-ex/title-menus/f002882.png" width="224" alt="Gunpey EX screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Gunpey-EX-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](Gunpey-EX-Screenshots).
 
 ## Save data
 
@@ -72,6 +72,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | score ranking | yes | with moderate work |
+
+**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001).
+
+<table>
+<tr><td valign="top"><a href="images/gunpey-ex/online/score-ranking.png"><img src="images/gunpey-ex/online/score-ranking.png" width="144" alt="Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001)."></a><br><sub>Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001).</sub></td></tr>
+</table>
+
 
 ## Controls
 

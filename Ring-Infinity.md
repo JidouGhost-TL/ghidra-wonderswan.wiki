@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/ring-infinity/opening/f000002.png"><img src="images/ring-infinity/opening/f000002.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/opening/f000112.png"><img src="images/ring-infinity/opening/f000112.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f000316.png"><img src="images/ring-infinity/title-menus/f000316.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f000466.png"><img src="images/ring-infinity/title-menus/f000466.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f001172.png"><img src="images/ring-infinity/title-menus/f001172.png" width="224" alt="Ring Infinity screenshot"></a> <a href="images/ring-infinity/title-menus/f002736.png"><img src="images/ring-infinity/title-menus/f002736.png" width="224" alt="Ring Infinity screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Ring-Infinity-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Ring-Infinity-Screenshots).
 
 ## Save data
 
@@ -51,6 +51,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | checkin get | no | easily |
+
+**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Mail check: the game connects and receives a message from our test server, then closes the line.
+
+<table>
+<tr><td valign="top"><a href="images/ring-infinity/online/checkin-get.png"><img src="images/ring-infinity/online/checkin-get.png" width="144" alt="Mail check: the game connects and receives a message from our test server, then closes the line."></a><br><sub>Mail check: the game connects and receives a message from our test server, then closes the line.</sub></td></tr>
+</table>
+
 
 ## Controls
 

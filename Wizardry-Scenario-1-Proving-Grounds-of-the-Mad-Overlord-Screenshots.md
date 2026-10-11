@@ -30,6 +30,12 @@ Part of [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scen
 <tr><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png" width="224" alt="Console B: receiving succeeded"></a><br><sub>Console B: receiving succeeded</sub></td></tr>
 </table>
 
+## Online features working again (2)
+
+<table>
+<tr><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/stock-download.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/stock-download.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/ranking-submit.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/ranking-submit.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

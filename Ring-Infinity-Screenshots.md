@@ -28,3 +28,9 @@ Part of [Ring Infinity](Ring-Infinity); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/ring-infinity/playthrough/p019.png"><img src="images/ring-infinity/playthrough/p019.png" width="144" alt="Ring Infinity"></a></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/ring-infinity/online/checkin-get.png"><img src="images/ring-infinity/online/checkin-get.png" width="144" alt="Ring Infinity"></a></td></tr>
+</table>
+

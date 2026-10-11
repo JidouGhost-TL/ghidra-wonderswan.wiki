@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mobile-wondergate/opening/f000116.png"><img src="images/mobile-wondergate/opening/f000116.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000254.png"><img src="images/mobile-wondergate/title-menus/f000254.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000434.png"><img src="images/mobile-wondergate/title-menus/f000434.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000460.png"><img src="images/mobile-wondergate/title-menus/f000460.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f000572.png"><img src="images/mobile-wondergate/title-menus/f000572.png" width="224" alt="Mobile WonderGate screenshot"></a> <a href="images/mobile-wondergate/title-menus/f001824.png"><img src="images/mobile-wondergate/title-menus/f001824.png" width="224" alt="Mobile WonderGate screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 18 pictures: [screenshot gallery](Mobile-WonderGate-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 19 pictures: [screenshot gallery](Mobile-WonderGate-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -51,6 +51,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | wg session: mopera BPL URL-auth (port 5555, bpl01/02) + POP3/SMTP mail; allow=0x10 | partly | with moderate work |
+
+**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost.
+
+<table>
+<tr><td valign="top"><a href="images/mobile-wondergate/online/browser-home.png"><img src="images/mobile-wondergate/online/browser-home.png" width="224" alt="Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost."></a><br><sub>Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost.</sub></td></tr>
+</table>
+
 
 ## Technical notes
 

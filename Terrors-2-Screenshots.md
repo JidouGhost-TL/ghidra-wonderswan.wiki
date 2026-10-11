@@ -30,3 +30,9 @@ Part of [Terrors 2](Terrors-2); all games: [Home](Home). Emulator screenshots of
 <tr><td><a href="images/terrors-2/playthrough/p028.png"><img src="images/terrors-2/playthrough/p028.png" width="144" alt="Terrors 2"></a></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/terrors-2/online/server-time-sync.png"><img src="images/terrors-2/online/server-time-sync.png" width="144" alt="Terrors 2"></a></td></tr>
+</table>
+

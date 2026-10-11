@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/terrors-2/title-menus/f000134.png"><img src="images/terrors-2/title-menus/f000134.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000314.png"><img src="images/terrors-2/title-menus/f000314.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f000578.png"><img src="images/terrors-2/title-menus/f000578.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f002690.png"><img src="images/terrors-2/title-menus/f002690.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003406.png"><img src="images/terrors-2/title-menus/f003406.png" width="224" alt="Terrors 2 screenshot"></a> <a href="images/terrors-2/title-menus/f003736.png"><img src="images/terrors-2/title-menus/f003736.png" width="224" alt="Terrors 2 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Terrors-2-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Terrors-2-Screenshots).
 
 ## Save data
 
@@ -46,6 +46,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | server time sync | partly | easily |
+
+**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Server connection: the game connects, receives data (the server clock) and disconnects normally.
+
+<table>
+<tr><td valign="top"><a href="images/terrors-2/online/server-time-sync.png"><img src="images/terrors-2/online/server-time-sync.png" width="144" alt="Server connection: the game connects, receives data (the server clock) and disconnects normally."></a><br><sub>Server connection: the game connects, receives data (the server clock) and disconnects normally.</sub></td></tr>
+</table>
+
 
 ## Controls
 
