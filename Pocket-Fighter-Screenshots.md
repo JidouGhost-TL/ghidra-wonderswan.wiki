@@ -46,6 +46,12 @@ Part of [Pocket Fighter](Pocket-Fighter); all games: [Home](Home). Emulator scre
 <tr><td valign="top"><a href="images/pocket-fighter/link-play/consoleA.png"><img src="images/pocket-fighter/link-play/consoleA.png" width="224" alt="Console A: player select, Ryu"></a><br><sub>Console A: player select, Ryu</sub></td><td valign="top"><a href="images/pocket-fighter/link-play/consoleB.png"><img src="images/pocket-fighter/link-play/consoleB.png" width="224" alt="Console B: player select, Ken"></a><br><sub>Console B: player select, Ken</sub></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/pocket-fighter/online/service-connection.png"><img src="images/pocket-fighter/online/service-connection.png" width="224" alt="Pocket Fighter"></a></td></tr>
+</table>
+
 ## Debug and hidden features (18)
 
 <table>

@@ -57,9 +57,9 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | map download: GET mapdata/<name>; binary store unconfirmed | yes | with moderate work |
 | map list download: filelist.txt lines to 50x16B slots ES:0x1000; LOCATION redirect-follow | yes | with moderate work |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet.
+- Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
 <table>
 <tr><td valign="top"><a href="images/lode-runner-for-wonderswan/online/map-list-download.png"><img src="images/lode-runner-for-wonderswan/online/map-list-download.png" width="224" alt="Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet."></a><br><sub>Stage download list: the game lists a stage offered by our test server. Showing a downloaded stage does not work yet.</sub></td></tr>

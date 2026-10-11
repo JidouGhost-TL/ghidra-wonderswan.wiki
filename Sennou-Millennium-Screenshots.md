@@ -27,6 +27,12 @@ Part of [Sennou Millennium](Sennou-Millennium); all games: [Home](Home). Emulato
 <tr><td><a href="images/sennou-millennium/playthrough/p013.png"><img src="images/sennou-millennium/playthrough/p013.png" width="144" alt="Sennou Millennium"></a></td><td><a href="images/sennou-millennium/playthrough/p014.png"><img src="images/sennou-millennium/playthrough/p014.png" width="144" alt="Sennou Millennium"></a></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/sennou-millennium/online/ranking.png"><img src="images/sennou-millennium/online/ranking.png" width="144" alt="Sennou Millennium"></a></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

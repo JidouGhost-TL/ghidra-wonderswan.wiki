@@ -73,10 +73,10 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | stock download | yes | with moderate work |
 | wg session: wgb01 nph-srvccount/gettime/srvcinfo/session URLs in ROM (F build) | partly | with moderate work |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Stock list download: the game downloads the list from our test server and reports success.
-- Ranking: a record is sent and the game shows the ranking our test server returns.
+- Stock list download: the game downloads the list from our test server and reports success. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+- Ranking: a record is sent and the game shows the ranking our test server returns. This test used a prepared save that meets the game's condition for sending a record; none of our ordinary saves reach it yet. _Tested in Mednafen._
 
 <table>
 <tr><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/stock-download.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/stock-download.png" width="224" alt="Stock list download: the game downloads the list from our test server and reports success."></a><br><sub>Stock list download: the game downloads the list from our test server and reports success.</sub></td><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/ranking-submit.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/online/ranking-submit.png" width="224" alt="Ranking: a record is sent and the game shows the ranking our test server returns."></a><br><sub>Ranking: a record is sent and the game shows the ranking our test server returns.</sub></td></tr>

@@ -26,9 +26,9 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | score ranking: 3-class score POST + list query; reply-list grammar open | yes | with moderate work |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Score ranking: the game sends its scores and shows the ranking our test server returns.
+- Score ranking: the game sends its scores and shows the ranking our test server returns. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
 <table>
 <tr><td valign="top"><a href="images/raku-jongg/online/score-ranking.png"><img src="images/raku-jongg/online/score-ranking.png" width="224" alt="Score ranking: the game sends its scores and shows the ranking our test server returns."></a><br><sub>Score ranking: the game sends its scores and shows the ranking our test server returns.</sub></td></tr>

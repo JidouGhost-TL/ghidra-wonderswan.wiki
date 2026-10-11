@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sennou-millennium/opening/f000906.png"><img src="images/sennou-millennium/opening/f000906.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f001190.png"><img src="images/sennou-millennium/opening/f001190.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/title-menus/f000468.png"><img src="images/sennou-millennium/title-menus/f000468.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f001376.png"><img src="images/sennou-millennium/opening/f001376.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/opening/f011286.png"><img src="images/sennou-millennium/opening/f011286.png" width="224" alt="Sennou Millennium screenshot"></a> <a href="images/sennou-millennium/title-menus/f000938.png"><img src="images/sennou-millennium/title-menus/f000938.png" width="224" alt="Sennou Millennium screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Sennou-Millennium-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Sennou-Millennium-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -51,6 +51,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | ranking submit | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Net ranking: the game sends its entry and shows the ranking our test server returns (rank 1 of 1). _Tested in Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="images/sennou-millennium/online/ranking.png"><img src="images/sennou-millennium/online/ranking.png" width="144" alt="Net ranking: the game sends its entry and shows the ranking our test server returns (rank 1 of 1)."></a><br><sub>Net ranking: the game sends its entry and shows the ranking our test server returns (rank 1 of 1).</sub></td></tr>
+</table>
+
 
 ## Controls
 

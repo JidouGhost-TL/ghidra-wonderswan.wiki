@@ -52,9 +52,9 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | wg session: mopera BPL URL-auth (port 5555, bpl01/02) + POP3/SMTP mail; allow=0x10 | partly | with moderate work |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost.
+- Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
 <table>
 <tr><td valign="top"><a href="images/mobile-wondergate/online/browser-home.png"><img src="images/mobile-wondergate/online/browser-home.png" width="224" alt="Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost."></a><br><sub>Web browser: it loads and shows a home page from our test server. The page text is ours; the original pages are lost.</sub></td></tr>

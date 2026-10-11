@@ -52,9 +52,9 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | checkin get | no | easily |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Mail check: the game connects and receives a message from our test server, then closes the line.
+- Mail check: the game connects and receives a message from our test server, then closes the line. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
 <table>
 <tr><td valign="top"><a href="images/ring-infinity/online/checkin-get.png"><img src="images/ring-infinity/online/checkin-get.png" width="144" alt="Mail check: the game connects and receives a message from our test server, then closes the line."></a><br><sub>Mail check: the game connects and receives a message from our test server, then closes the line.</sub></td></tr>

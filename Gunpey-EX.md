@@ -73,9 +73,9 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | score ranking | yes | with moderate work |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001).
+- Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001). _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
 <table>
 <tr><td valign="top"><a href="images/gunpey-ex/online/score-ranking.png"><img src="images/gunpey-ex/online/score-ranking.png" width="144" alt="Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001)."></a><br><sub>Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001).</sub></td></tr>

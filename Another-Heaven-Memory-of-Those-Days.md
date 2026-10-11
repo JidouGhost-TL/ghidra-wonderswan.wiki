@@ -59,10 +59,10 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | score ranking | yes | with moderate work |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns.
-- Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).
+- Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+- Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed). _Tested in Mednafen._
 
 <table>
 <tr><td valign="top"><a href="images/another-heaven-memory-of-those-days/online/score-ranking.png"><img src="images/another-heaven-memory-of-those-days/online/score-ranking.png" width="144" alt="Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns."></a><br><sub>Player ranking: a score from a saved game is sent and the game shows the ranking our test server returns.</sub></td><td valign="top"><a href="images/another-heaven-memory-of-those-days/online/dial-config.png"><img src="images/another-heaven-memory-of-those-days/online/dial-config.png" width="144" alt="Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed)."></a><br><sub>Telephone number setup: the number entered is saved and is still there after switching off and on (no server needed).</sub></td></tr>

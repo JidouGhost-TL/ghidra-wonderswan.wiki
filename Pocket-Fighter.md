@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/pocket-fighter/title-menus/f000090.png"><img src="images/pocket-fighter/title-menus/f000090.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f000386.png"><img src="images/pocket-fighter/opening/f000386.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f001356.png"><img src="images/pocket-fighter/opening/f001356.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002298.png"><img src="images/pocket-fighter/opening/f002298.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002514.png"><img src="images/pocket-fighter/opening/f002514.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f003594.png"><img src="images/pocket-fighter/opening/f003594.png" width="224" alt="Pocket Fighter screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 87 pictures: [screenshot gallery](Pocket-Fighter-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 88 pictures: [screenshot gallery](Pocket-Fighter-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -172,6 +172,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | charge session: nph-session/srvcinfo/srvccount flow; carrier billing unreproducible | yes | only with a lot of work |
 | score ranking | yes | with moderate work |
 | wg session: wgb01 nph-srvccount/gettime/srvcinfo/session via R transact; token crypto game-side | partly | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Service connection: the game connects to our test server and opens its online service menu. _Tested in Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="images/pocket-fighter/online/service-connection.png"><img src="images/pocket-fighter/online/service-connection.png" width="224" alt="Service connection: the game connects to our test server and opens its online service menu."></a><br><sub>Service connection: the game connects to our test server and opens its online service menu.</sub></td></tr>
+</table>
+
 
 ## Technical notes
 

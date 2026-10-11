@@ -47,9 +47,9 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | server time sync | partly | easily |
 
-**Working again (tested):** in the Mednafen emulator, connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Server connection: the game connects, receives data (the server clock) and disconnects normally.
+- Server connection: the game connects, receives data (the server clock) and disconnects normally. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
 <table>
 <tr><td valign="top"><a href="images/terrors-2/online/server-time-sync.png"><img src="images/terrors-2/online/server-time-sync.png" width="144" alt="Server connection: the game connects, receives data (the server clock) and disconnects normally."></a><br><sub>Server connection: the game connects, receives data (the server clock) and disconnects normally.</sub></td></tr>
