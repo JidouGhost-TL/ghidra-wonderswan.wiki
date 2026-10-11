@@ -53,7 +53,7 @@ including flags and many exhaustive CPU checks. A separate **Test All** regressi
 individual tests in the six-menu record, while 42 is the group count reported by Test All.
 The **ws-test-suite CPU tests** cover 80186 quirks, prefixes and interrupt timing; its
 EEPROM tests pass all rows for internal EEPROM (10/10), cartridge 1 Kbit (9/9) and cartridge
-16 Kbit (9/9). These are emulator test results, not a test of every game or of real hardware.
+16 Kbit (9/9). These are emulator test results, not a test of every game.
 The [Emulation](Emulation) page gives the method and limits of the short game-code comparisons.
 
 ## Pages

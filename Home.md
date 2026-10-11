@@ -8,7 +8,7 @@ The extension adds a cartridge loader, the V30MZ CPU language, analyzers, an emu
 
 > **Scope of this wiki**
 > **Covered:** hidden features, passwords, save formats, screenshots and the Ghidra extension.
-> **Not covered:** text and translation workflows; locating or replacing graphics, sound or compressed assets; online servers or a player setup for link play; cartridge backup/restore or tests on real hardware. ROM hackers can use the code-analysis tools as a starting point, but game-specific asset and script editing guides are not provided.
+> **Not covered:** text and translation workflows; locating or replacing graphics, sound or compressed assets; online servers or a player setup for link play; cartridge backup and restore. ROM hackers can use the code-analysis tools as a starting point, but game-specific asset and script editing guides are not provided.
 
 ## Game research
 

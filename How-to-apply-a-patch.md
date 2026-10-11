@@ -2,7 +2,7 @@
 
 The debug patches on this wiki are IPS files: short lists of bytes to change in the game ROM. They contain no game data, so you need your own copy of the game.
 
-**Hardware testing:** these patches have not been tested on real hardware. *Tested in Mesen 2* names the emulator used for the patch checks; it does not establish flash-cartridge or original-console compatibility.
+*Tested in Mesen 2* on a game's page names the emulator used for the patch check.
 
 1. **Make a copy of your ROM** and keep the original as a backup.
 2. **Check the ROM.** Compute its CRC32 and SHA-256 (most patchers, 7-Zip, or `sha256sum` show them) and compare them with the ones on the game's page. If they differ, you have another revision or a modified file and the patch may not work.
