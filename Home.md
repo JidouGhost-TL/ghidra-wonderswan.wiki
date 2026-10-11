@@ -7,8 +7,8 @@ Welcome to the wiki for [ghidra-wonderswan](https://github.com/JidouGhost-TL/ghi
 The extension adds a cartridge loader, the V30MZ CPU language, analyzers, an emulator, and graphics tools. Start with [Installation](Installation), then follow [Getting started](Getting-Started) to import a cartridge and inspect the results. The [extension overview](Extension-Home) links to the full guide; [FAQ and troubleshooting](FAQ) covers common problems.
 
 > **Scope of this wiki**
-> **Covered:** hidden features, passwords, save formats, screenshots and the Ghidra extension.
-> **Not covered:** text and translation workflows; locating or replacing graphics, sound or compressed assets; online servers or a player setup for link play; cartridge backup and restore. ROM hackers can use the code-analysis tools as a starting point, but game-specific asset and script editing guides are not provided.
+> **Covered:** hidden features, passwords, save formats, screenshots and the Ghidra extension; for a few games, [asset maps](Asset-maps) of where graphics and text are stored, with example patches that change them.
+> **Not covered:** text and translation workflows; asset maps for most games; locating or replacing sound or compressed assets; online servers or a player setup for link play; cartridge backup and restore. ROM hackers can use the code-analysis tools and the asset maps as a starting point, but complete asset and script editing guides are not provided.
 
 ## Game research
 
@@ -16,13 +16,13 @@ Browse 204 cartridge versions of WonderSwan software: hidden debug menus and how
 
 This is a research selection, not a complete library list. It includes commercial cartridges and WonderWitch or homebrew releases; revisions and regional builds count separately. Missing titles are not evidence that a game was never released.
 
-**Browse by topic:** [Games by Japanese title](Japanese-Index) · [Debug menus](Debug-Menus) (84 versions) · [Passwords](Passwords) (18 versions) · [Save data](Save-Data) (141 versions) · [Emulation](Emulation) · [Screenshots](Screenshots) · [How to apply a patch](How-to-apply-a-patch)
+**Browse by topic:** [Games by Japanese title](Japanese-Index) · [Debug menus](Debug-Menus) (84 versions) · [Passwords](Passwords) (18 versions) · [Save data](Save-Data) (141 versions) · [Asset maps](Asset-maps) (3 versions) · [Emulation](Emulation) · [Screenshots](Screenshots) · [How to apply a patch](How-to-apply-a-patch)
 
 **How counts work:** each topic counts cartridge versions, once per version. Debug menus counts versions with at least one documented hidden-feature route or a patch with a route; unconfirmed leads and ruled-out leads are excluded. Passwords counts versions with a documented code-entry screen, including screens with no known usable code. Save data counts versions with a save format or partial save-map notes. An ×N label counts documented feature entries or code rows on that version's page, not distinct games.
 
 ## All games
 
-Games are listed by their English title, with the Japanese title beside it; [Games by Japanese title](Japanese-Index) lists them in Japanese (gojūon) order. Labels: **Debug menus ×N** = documented features needing a patch with a route; **Hidden features ×N** = documented button or menu routes in the unmodified game (see the game page for test status). **Passwords ×N** = code rows, including untested or unenterable codes; **Password entry** = a screen with no known codes. **Save format** / **Save file + format** = a decoded layout, with a sample file where stated; **Save notes** = partial documentation. **Online (WonderGate)** = a documented feature using the mobile adapter, not a working service today; an unused library alone does not qualify. **Link play (versus)** = two-player competition; **Link play (trade)** = exchanging records or items; **Link play (copy)** = transferring data. Link labels describe the game capability; check the page for whether it was demonstrated or inferred.
+Games are listed by their English title, with the Japanese title beside it; [Games by Japanese title](Japanese-Index) lists them in Japanese (gojūon) order. Labels: **Debug menus ×N** = documented features needing a patch with a route; **Hidden features ×N** = documented button or menu routes in the unmodified game (see the game page for test status). **Passwords ×N** = code rows, including untested or unenterable codes; **Password entry** = a screen with no known codes. **Save format** / **Save file + format** = a decoded layout, with a sample file where stated; **Save notes** = partial documentation. **Online (WonderGate)** = a documented feature using the mobile adapter, not a working service today; an unused library alone does not qualify. **Asset map** = a map of where the game's graphics and text are stored, with example patches that change them. **Link play (versus)** = two-player competition; **Link play (trade)** = exchanging records or items; **Link play (copy)** = transferring data. Link labels describe the game capability; check the page for whether it was demonstrated or inferred.
 
 Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i) [J](#j) [K](#k) [L](#l) [M](#m) [N](#n) [O](#o) [P](#p) [R](#r) [S](#s) [T](#t) [U](#u) [V](#v) [W](#w) [X](#x)
 
@@ -50,7 +50,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
-| [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | mono | 1999 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
+| [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | mono | 1999 | **Debug menus ×1** · **Save file + format** · **Asset map** · **Link play (versus)** |
 | [Chaos Gear: Michibikareshi Mono](Chaos-Gear-Michibikareshi-Mono) | カオスギア 〜導かれし者〜 | mono | 1999 | **Save file + format** · **Link play (trade)** |
 | [Chocobo no Fushigi na Dungeon for WonderSwan](Chocobo-no-Fushigi-na-Dungeon-for-WonderSwan) | チョコボの不思議なダンジョン for ワンダースワン | mono | 1999 | technical notes |
 | [Chou Aniki: Otoko no Tamafuda](Chou-Aniki-Otoko-no-Tamafuda) | 超兄貴 男の魂札 | mono | 2000 | **Debug menus ×2** · **Link play (versus)** |
@@ -161,7 +161,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Kidou Senshi Gundam SEED](Kidou-Senshi-Gundam-SEED) | 機動戦士ガンダムSEED | Color | 2003 | **Save file + format** |
 | [Kidou Senshi Gundam Vol. 1: Side 7](Kidou-Senshi-Gundam-Vol-1-Side-7) | 機動戦士ガンダムVol.1 SIDE7 | Color | 2001 | **Save file + format** · **Online (WonderGate)** |
 | [Kidou Senshi Gundam Vol. 2: Jaburo](Kidou-Senshi-Gundam-Vol-2-Jaburo) | 機動戦士ガンダムVol.2 JABURO | Color | 2001 | **Save file + format** · **Online (WonderGate)** |
-| [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu) | 機動戦士ガンダムVol.3 A BAOA QU | Color | 2002 | **Save notes** · **Online (WonderGate)** |
+| [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu) | 機動戦士ガンダムVol.3 A BAOA QU | Color | 2002 | **Save notes** · **Online (WonderGate)** · **Asset map** |
 | [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha) | 機動戦士ガンダム ギレンの野望 特別編 蒼き星の覇者 | Color | 2003 | **Save file + format** |
 | [Kinnikuman Nisei: Choujin Seisenshi](Kinnikuman-Nisei-Choujin-Seisenshi) | キン肉マンII世 超人聖戦史 | Color | 2003 | **Debug menus ×3** · **Link play (versus)** |
 | [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match) | キン肉マンII世 ドリームタッグマッチ | Color | 2002 | **Save file + format** · **Link play (versus)** |
@@ -250,7 +250,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Rockman & Forte: Mirai kara no Chousensha](Rockman-and-Forte-Mirai-kara-no-Chousensha) | ロックマン&フォルテ 未来からの挑戦者 | mono | 1999 (uncertain) | technical notes |
 | [Rockman EXE N1 Battle](Rockman-EXE-N1-Battle) | ロックマンエグゼ N1バトル | Color | 2003 | **Save file + format** |
 | [Rockman EXE WS](Rockman-EXE-WS) | ロックマンエグゼ WS | Color | 2003 | **Debug menus ×4** |
-| [Romancing SaGa](Romancing-SaGa) | ロマンシング サ・ガ | Color | 2001 | **Save file + format** |
+| [Romancing SaGa](Romancing-SaGa) | ロマンシング サ・ガ | Color | 2001 | **Save file + format** · **Asset map** |
 | [Run=Dim: Return to Earth](Run-Dim-Return-to-Earth) | RUN＝DIM －Return of Earth－ | Color | 2002 | technical notes |
 
 ### S

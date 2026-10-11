@@ -1,0 +1,15 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412", "size": "0x400000", "label": "Romancing SaGa"},
+  "coverage": {"notes": "Title screen only, found automatically from an emulator run: the background tiles, the logo tilemap and five palettes. Sprites, text and everything outside the title screen are not mapped yet."},
+  "assets": [
+    {"id": "title.tiles.2e0006", "kind": "tiles", "offset": "0x2e0006", "length": "0x7800", "format": {"bpp": 4, "layout": "packed", "width": "0x10"}, "relations": {}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
+    {"id": "title.scr2.2ec88e", "kind": "tilemap", "offset": "0x2ec88e", "length": "0x268", "format": {"width": "0x1c", "height": "0xb", "entry": "ws-word", "color": true}, "relations": {"tiles": [{"id": "title.tiles.2e0006", "at": "0x0"}], "palettes": ["title.palette.0505d0", "title.palette.239120", "title.palette.2ed1ea", "title.palette.239144", "title.palette.2ed20e"]}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
+    {"id": "title.palette.0505d0", "kind": "palette", "offset": "0x505d0", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x0"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
+    {"id": "title.palette.239120", "kind": "palette", "offset": "0x239120", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x2"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
+    {"id": "title.palette.2ed1ea", "kind": "palette", "offset": "0x2ed1ea", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x3"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
+    {"id": "title.palette.239144", "kind": "palette", "offset": "0x239144", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x4"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
+    {"id": "title.palette.2ed20e", "kind": "palette", "offset": "0x2ed20e", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x5"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}}
+  ],
+  "screens": [{"id": "screen.title", "layers": [{"tilemap": "title.scr2.2ec88e", "x": 0, "y": 0}], "back_color": "#000000"}]
+}

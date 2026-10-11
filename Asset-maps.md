@@ -1,0 +1,78 @@
+# Asset maps
+
+An asset map describes one cartridge version of a game: for every picture, screen layout, palette, font and piece of text it knows, it says where the bytes are in the ROM, how many there are, how they are encoded and which other places in the ROM point at them. It holds no game data at all, only positions, sizes and formats. Put the map next to your own copy of the game and every listed item can be found, viewed and replaced.
+
+Maps are plain JSON text files, one per cartridge version, published on the game pages next to ready-made example patches. A tool that reads a map to extract every item (pictures as PNG, text as UTF-8) and to write an edited item back (with a patched ROM and an [IPS patch](Glossary#ips-patch) as output) will be released later. Until then the maps can be read in any text editor or script, and the example patches work with any IPS patcher.
+
+## Games with a map
+
+| Game | Japanese title | Examples |
+|---|---|---|
+| [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#graphics-and-text) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | image swap, text edit in place |
+| [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#graphics-and-text) | 機動戦士ガンダムVol.3 A BAOA QU | image swap |
+| [Romancing SaGa](Romancing-SaGa#graphics-and-text) | ロマンシング サ・ガ | image swap |
+
+Maps grow as more of each game is understood. Some maps cover a large part of a game's graphics and text and were built from the game code that loads each item; others cover only the title screen and were found automatically, by matching what the emulator showed against the bytes in the ROM. Each game page says which.
+
+## Is the map for my copy?
+
+A map belongs to exactly one ROM. Its `rom` entry gives the ROM's SHA-256 and size; the game page gives the CRC32 too. Check your file against them first (see [How to apply a patch](How-to-apply-a-patch)). Another revision or a modified file has its data in other places, and the map will not fit it.
+
+## What is in the file
+
+Numbers are written as hexadecimal strings such as `"0x1f04e0"`; offsets count bytes from the start of the ROM file ([Glossary](Glossary#addresses-c0002837-0x0500-0x32078a)).
+
+| Field | What it holds |
+|---|---|
+| `schema` | The format name and version (version 1). |
+| `rom` | `sha256` and `size` of the one ROM the map describes, and a `label` with the game's name. |
+| `charmaps` | The character codes the game's text uses, by name (how bytes become characters). |
+| `free_space` | Unused areas of the ROM (`offset`, `length`, the `fill` byte found there): the only places an item that grows may be moved to. |
+| `assets` | The items, one per line (below). |
+| `screens` | Whole screens put together from several tilemaps (`layers` at pixel positions over a `back_color`), such as the title screen. |
+| `coverage` | A short note on what the map covers and what it does not. |
+
+### Items
+
+Each item has an `id` (a short name, unique in the map) and a `kind`: `tiles`, `tilemap`, `palette`, `font`, `text`, `pointer-table`, `music`, `sound-effect`, `pcm` (sampled sound), `data-table` or `other`.
+
+| Field | What it holds |
+|---|---|
+| `offset`, `length` | Where the bytes start in the ROM and how many there are. Text that ends with an end code may leave out the length. |
+| `codec` | How the bytes are packed: `raw` (as they are) or one of the compression schemes some games use (`ws-lz-rle-7f`, `ws-lz-bits-16`, `ws-okumura-lzss`). |
+| `address` | Where the CPU sees the item (bank or segment), for reading the game code. |
+| `format` | How to decode the item; depends on the kind (below). |
+| `relations` | Which other items it needs: the tiles and palettes a tilemap is drawn with, the character code and font a text uses. |
+| `references` | Every known place in the ROM that points at the item (below). `references_complete` says the list is complete. |
+| `overlaps` | Other items that share some of the same bytes (for example two strings that end the same way). |
+| `confidence`, `evidence` | `high` when the item was found through the game code that loads it, `medium` when it was found by matching what the emulator showed. |
+
+### Formats by kind
+
+- **tiles:** `bpp` 2 or 4 bits per pixel, `layout` `planar` or `packed` (see [Tile and bpp](Glossary#tile-and-bpp)).
+- **tilemap:** `width` and `height` in tiles and the cell format `entry`: `ws-word` (the console's own 16-bit screen cell: tile number, palette, tile bank and flips), `byte` (one byte per cell plus a base tile number) or `index12-flip` (a game's own 12-bit tile index with flips). The tiles relation says where in video memory each tile set is loaded.
+- **palette:** `rgb444` (colour models: 16 colours of 4 bits per red, green and blue) or `mono-lut` (the original WonderSwan: four shade numbers per palette, with `shades` giving the console's eight grey levels).
+- **font:** bits per pixel, the size of one character in tiles (`tiles_wide`, `tiles_high`), the number of characters (`count`) and the bytes per character (`stride`).
+- **text:** the character code in `relations`; `pad` is the byte that fills the unused end of a fixed-size slot.
+- **pointer-table:** how each entry is stored and which items the entries point at.
+- **pcm:** the sample rate (unsigned 8-bit samples).
+
+A font entry from the Cardcaptor Sakura map, as an example:
+
+```
+{"id": "font.main-wide", "kind": "font", "offset": "0x1f04e0", "length": "0x1a40",
+ "format": {"bpp": 1, "tiles_wide": 2, "tiles_high": 2, "count": "0xd2", "stride": "0x20", "width": "0x10"},
+ "confidence": "high", "evidence": {"loader": "located through the game code that loads it"}}
+```
+
+210 characters of 16 × 16 pixels (2 × 2 tiles), one bit per pixel, 32 bytes each, starting at ROM offset 0x1F04E0.
+
+### Pointers
+
+Games find their data through pointers stored elsewhere in the ROM: in tables, or as numbers inside the program code. Each entry in `references` says where such a pointer is (`at`), how many bytes it has (`width`) and how it is formed. A plain pointer stores the item's offset, optionally plus `add` and shifted right by `shift` (a bank number is the offset shifted right by 16). A `far` pointer stores a 16-bit offset and a 16-bit segment, the way the console's CPU addresses memory; `window` and `segment_base` say which part of the ROM the segment shows. Knowing every pointer is what allows an item to move.
+
+## Changing an item
+
+An edited picture or line is encoded the same way as the original. If it fits in the original space it is written in place, and nothing else in the ROM changes. If it is larger, it can only move into a free area, and only when the map lists every pointer to it and each pointer can reach the new place (a pointer cannot leave its bank); the pointers are then rewritten. Otherwise nothing is written. The cartridge checksum at the end of the ROM is always updated. A picture shared by several places on screen must stay the same in all of them.
+
+Maps are built only from data stored in the ROM, never from screenshots; screenshots on the game pages show the result.

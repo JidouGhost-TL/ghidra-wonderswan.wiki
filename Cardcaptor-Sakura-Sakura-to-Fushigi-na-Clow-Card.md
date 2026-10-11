@@ -6,9 +6,9 @@
 
 **Cardcaptor Sakura: Sakura to Fushigi na Clow Card** (Japanese: カードキャプターさくら 〜さくらとふしぎなクロウカード〜) is a WonderSwan game. **Release:** Japan: 2 December 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `39e9a897b681b2c326b052827d7c534f22290286`).
 
-**What's documented here:** hidden link card battle that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** hidden link card battle that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; where its graphics and text are stored (an asset map), with example patches that change them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -67,6 +67,70 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each record (3 diaries + settings) carries a CRC-16/KERMIT checksum (reflected poly 0x8408, init 0) computed over the length, payload and end tag, stored low byte first right after the 03 end tag; the checker d000:825e returns 1/2/3 for bad start tag/end tag/CRC. On a settings mismatch at boot (8000:622d) the game restores default settings, rewrites the settings record, and erases all three diaries; a diary with a bad checksum simply shows as empty and cannot be loaded. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 38 fields are mapped, including working memory, diary record tag, diary payload length, money, derived value A, derived value B, bought items, captured cards, ability stats 1-, stat, month, day, weekday, week counter and more.
+
+## Graphics and text
+
+This game has an [asset map](Asset-maps): a list of where its graphics and text are stored in the ROM and how they are encoded. The map holds no game data, only positions, sizes and formats; together with your own copy of the game it is enough to find a picture or a line of text and write an edited version back.
+
+**What the map covers:** The pictures the game loads from its graphics banks (tile sets, the tilemaps drawn with them and their palettes), every string of the story and menus together with every pointer that leads to it, and the five fonts. Each entry was found through the game code that loads it. Sprite animation frames, event scripts, sound and the program code are not mapped yet.
+
+| What | Entries |
+|---|---|
+| Tile sets | 244 |
+| Tilemaps (screen layouts) | 814 |
+| Palettes | 244 |
+| Fonts | 5 |
+| Text strings | 9,876 |
+| Known pointers to them | 11,192 |
+
+Together the entries span 1,060,420 of the ROM's 2,097,152 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Title screen:** The title picture is one picture record in ROM bank 0x0D: tiles at 0xD799A (2-bit planar, 0x1610 bytes, after a two-byte tile count), tilemap at 0xD8FAE (28 x 18 cells, after a width and height header) and its palette at 0xD939E (map entries `b13r00.tiles`, `b13r00m00.map`, `b13r00.palette`). The scrolling "press start" line is a separate record drawn over it.
+- **Font:** Five 1-bit fonts sit together near the end of the ROM: an 8 x 8 set at 0x1F0010 (138 characters), the main 16 x 16 set at 0x1F04E0 (210 characters), a narrow 8 x 16 set at 0x1F1F20 (39 characters) and two more 16 x 16 sets at 0x1F2560 (256) and 0x1F4560 (216).
+- **Text:** The story and menu text fills banks 0x10 to 0x12 (ROM 0x100000-0x12FFFF), with a few hundred more strings in bank 0x1F. Each string is reached through a table of segment:offset pointers; the map lists every one of them. The game uses its own character code: one byte per character, with prefix bytes that switch between two character banks, and the voicing marks of kana stored as separate characters.
+
+**Download the map:** [asset map (JSON, 5,040,024 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. It is a plain text file; a tool that reads it to extract and replace graphics and text will be released later. The examples below were made with it.
+
+### Example: image swap
+
+**Patch:** [download image-swap-example.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/image-swap-example.ips) (757 bytes) · Tested in Mesen 2. Apply it like any other IPS patch ([How to apply a patch](How-to-apply-a-patch)).
+
+Draws a box reading IMAGE SWAP over the middle of the title picture. The edited picture was written back into the title's own tiles, at the same size, so nothing else in the ROM moves; the cartridge checksum is updated.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press START on the first screen; the title screen follows (about five seconds after power-on) with the box.
+
+<table>
+<tr><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/title-menus/f000412.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/title-menus/f000412.png" width="224" alt="Before: the unmodified game"></a><br><sub>Before: the unmodified game</sub></td><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/image-swap-after.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/image-swap-after.png" width="224" alt="After: with the patch"></a><br><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
+
+### Example: text edit in place
+
+**Patch:** [download text-edit-example.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/text-edit-example.ips) (26 bytes) · Tested in Mesen 2. Apply it like any other IPS patch ([How to apply a patch](How-to-apply-a-patch)).
+
+Replaces Sakura's first line in the kitchen at the start of a new game with HEY! in full-width letters. The new line takes exactly as many bytes as the old one (9), so it is written in place and no pointer changes; the cartridge checksum is updated.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press START on the first screen.
+3. On the title screen press A, then START.
+4. Press A twice to begin a new game.
+5. The first scene opens in the kitchen (about 18 seconds after power-on); Sakura's first line reads HEY!
+
+<table>
+<tr><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-before.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-before.png" width="224" alt="Before: the unmodified game"></a><br><sub>Before: the unmodified game</sub></td><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-after.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/editing/text-edit-after.png" width="224" alt="After: with the patch"></a><br><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
+
+**Not possible yet:** Only same-size edits work so far: the text banks have no free space, so a longer line cannot be moved elsewhere yet. Some pictures start with a count word or size header that is not part of the map entry, so a picture cannot change its size either.
 
 ## Link play
 

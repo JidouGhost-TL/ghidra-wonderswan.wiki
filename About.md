@@ -12,7 +12,7 @@ This wiki is a by-product of [ghidra-wonderswan](https://github.com/JidouGhost-T
 
 ## What is not here
 
-No game data: no ROMs, graphics, music or script dumps, only screenshots, facts and small patches.
+No game data: no ROMs, graphics, music or script dumps, only screenshots, facts and small patches. The [asset maps](Asset-maps) list only where data is stored and how, never the data itself.
 
 ## Corrections
 

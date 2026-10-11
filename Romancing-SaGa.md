@@ -6,9 +6,9 @@
 
 **Romancing SaGa** (Japanese: ロマンシング サ・ガ) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by Kan Navi and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `06fcc9aad3ae478db6eed27621af4f56a6488a67`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where its graphics and text are stored (an asset map), with example patches that change them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -47,6 +47,45 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the 4 slots is protected by a 16-bit byte sum over its 0xEAC bytes, stored little-endian in the slot table (writer c000:02d2, checker c000:12e7). At power-on (c000:1257) and whenever the save/load list opens (c000:0428), a used slot whose sum mismatches is silently erased (filled with 0xCC, flag cleared); the header itself has no checksum, and a bad header signature reformats the whole save area instead.
 
 **What the save holds:** 65 fields are mapped, including signature, last slot, slot1 checksum, slot1 used, slot2 checksum, slot2 used, slot3 checksum, slot3 used, slot4 checksum, slot4 used, slots, y assign, opt sound, opt b button and more.
+
+## Graphics and text
+
+This game has an [asset map](Asset-maps): a list of where its graphics and text are stored in the ROM and how they are encoded. The map holds no game data, only positions, sizes and formats; together with your own copy of the game it is enough to find a picture or a line of text and write an edited version back.
+
+**What the map covers:** Only the title screen so far. It was found automatically, by matching what the emulator showed on the title screen against the bytes in the ROM: the background tile set, the logo tilemap and five palettes. The NEW GAME / LOAD menu and the copyright lines are drawn by the game code from consecutive tiles, not stored as a tilemap. Sprites, text and the rest of the game are not mapped yet.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 5 |
+
+Together the entries span 31,496 of the ROM's 4,194,304 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Title screen:** Title tiles at 0x2E0006 (960 tiles, 4-bit packed, 0x7800 bytes); logo tilemap at 0x2EC88E (28 x 11 cells); palettes at 0x505D0, 0x239120, 0x239144, 0x2ED1EA and 0x2ED20E (32 bytes each).
+- **Font:** Not located yet.
+- **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
+
+**Download the map:** [asset map (JSON, 2,649 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. It is a plain text file; a tool that reads it to extract and replace graphics and text will be released later. The examples below were made with it.
+
+### Example: image swap
+
+**Patch:** [download image-swap-example.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/romancing-saga/image-swap-example.ips) (1517 bytes) · Tested in Mesen 2. Apply it like any other [IPS patch](Glossary#ips-patch) ([How to apply a patch](How-to-apply-a-patch)).
+
+Draws a box reading IMAGE SWAP under the logo, over the katakana subtitle. The edited picture was written back into the title tiles at the same size; the cartridge checksum is updated.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press START on the first screen; the title screen follows (about three seconds after power-on) with the box.
+
+<table>
+<tr><td valign="top"><a href="images/romancing-saga/opening/f007422.png"><img src="images/romancing-saga/opening/f007422.png" width="224" alt="Before: the unmodified game"></a><br><sub>Before: the unmodified game</sub></td><td valign="top"><a href="images/romancing-saga/editing/image-swap-after.png"><img src="images/romancing-saga/editing/image-swap-after.png" width="224" alt="After: with the patch"></a><br><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **Kidou Senshi Gundam Vol. 3: A Baoa Qu** (Japanese: 機動戦士ガンダムVol.3 A BAOA QU) is a WonderSwan Color game. **Release:** Japan: 25 May 2002. It was probably developed by Digitalware and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `35443e2ef8a20a0ad82da1274b2768c16239dd46`).
 
-**What's documented here:** partial notes on its save data; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; its online (WonderGate) features; where its graphics and text are stored (an asset map), with example patches that change them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -31,6 +31,45 @@ The game's save code uses battery-backed SRAM on the cartridge.
 No checksum over the save blocks was found.
 
 **What the save holds:** 456 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game has an [asset map](Asset-maps): a list of where its graphics and text are stored in the ROM and how they are encoded. The map holds no game data, only positions, sizes and formats; together with your own copy of the game it is enough to find a picture or a line of text and write an edited version back.
+
+**What the map covers:** Only the title screen so far. It was found automatically, by matching what the emulator showed on the title screen against the bytes in the ROM: two tile sets, the background tilemap, the logo tilemap and five palettes. The New Game marker in the top corner is a sprite and is not included. Text and the rest of the game are not mapped yet.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 5 |
+
+Together the entries span 19,856 of the ROM's 8,388,608 bytes.
+
+**Where things are** ([ROM offsets](Glossary#addresses-c0002837-0x0500-0x32078a)):
+
+- **Title screen:** Picture tiles at 0x1C6214 (384 tiles, 4-bit planar) and 0x70D614 (176 tiles); background tilemap at 0x1C9254 (28 x 18 cells) and logo tilemap at 0x7388F4 (28 x 12 cells); palettes at 0x73DA64 (four palettes), 0xCB94, 0x70F2D4, 0x738BC4 and 0x1C9224.
+- **Font:** Not located yet.
+- **Text:** Not located yet.
+
+**Download the map:** [asset map (JSON, 3,615 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. It is a plain text file; a tool that reads it to extract and replace graphics and text will be released later. The examples below were made with it.
+
+### Example: image swap
+
+**Patch:** [download image-swap-example.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kidou-senshi-gundam-vol-3-a-baoa-qu/image-swap-example.ips) (770 bytes) · Tested in Mesen 2. Apply it like any other [IPS patch](Glossary#ips-patch) ([How to apply a patch](How-to-apply-a-patch)).
+
+Draws a small box reading IMAGE SWAP over the mobile suit art in the upper left of the title picture. The edited picture was written back into the title tiles at the same size; the cartridge checksum is updated.
+
+**How to see it:**
+
+1. Apply the patch to your copy of the game and start it.
+2. Press A on the first screen, then START; the title screen appears with the box.
+
+<table>
+<tr><td valign="top"><a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/title-menus/f000444.png" width="224" alt="Before: the unmodified game"></a><br><sub>Before: the unmodified game</sub></td><td valign="top"><a href="images/kidou-senshi-gundam-vol-3-a-baoa-qu/editing/image-swap-after.png"><img src="images/kidou-senshi-gundam-vol-3-a-baoa-qu/editing/image-swap-after.png" width="224" alt="After: with the patch"></a><br><sub>After: with the patch</sub></td></tr>
+</table>
+
+**How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
 ## Online features
 
