@@ -87,6 +87,11 @@ The game's save code uses an EEPROM on the cartridge.
 
 **What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, X4, Y1, Y2, Y3, Y4, A, B individually; X2, START are read but no individual check for them was found.

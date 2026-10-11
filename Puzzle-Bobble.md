@@ -91,7 +91,7 @@ The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at
 Two players can play against each other with two consoles and a link cable.
 Modes: VS.
 Menu text: VS/Records/History/Options.
-**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 

@@ -26,6 +26,12 @@ Part of [Nobunaga no Yabou for WonderSwan](Nobunaga-no-Yabou-for-WonderSwan); al
 <tr><td><a href="images/nobunaga-no-yabou-for-wonderswan/playthrough/p007.png"><img src="images/nobunaga-no-yabou-for-wonderswan/playthrough/p007.png" width="224" alt="Nobunaga no Yabou for WonderSwan"></a></td></tr>
 </table>
 
+## Link play (two consoles) (3)
+
+<table>
+<tr><td valign="top"><a href="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA.png"><img src="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: picks its lord on the map"></a><br><sub>Both consoles show the same screen: picks its lord on the map</sub></td><td valign="top"><a href="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleB.png"><img src="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: told to please wait"></a><br><sub>Console B: told to please wait</sub></td><td valign="top"><a href="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA-2.png"><img src="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA-2.png" width="224" alt="Console A: now told to wait"></a><br><sub>Console A: now told to wait</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

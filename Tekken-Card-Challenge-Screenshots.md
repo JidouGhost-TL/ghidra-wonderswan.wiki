@@ -37,3 +37,10 @@ Part of [Tekken Card Challenge](Tekken-Card-Challenge); all games: [Home](Home).
 <tr><td><a href="images/tekken-card-challenge/playthrough/p028.png"><img src="images/tekken-card-challenge/playthrough/p028.png" width="224" alt="Tekken Card Challenge"></a></td><td><a href="images/tekken-card-challenge/playthrough/p029.png"><img src="images/tekken-card-challenge/playthrough/p029.png" width="224" alt="Tekken Card Challenge"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleA.png"><img src="images/tekken-card-challenge/link-play/consoleA.png" width="224" alt="Console A: Jin against Xiaoyu"></a><br><sub>Console A: Jin against Xiaoyu</sub></td><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleB.png"><img src="images/tekken-card-challenge/link-play/consoleB.png" width="224" alt="Console B: the same match from Xiaoyu's side"></a><br><sub>Console B: the same match from Xiaoyu's side</sub></td><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleA-2.png"><img src="images/tekken-card-challenge/link-play/consoleA-2.png" width="224" alt="Console A: Jin attacks"></a><br><sub>Console A: Jin attacks</sub></td></tr>
+<tr><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleB-2.png"><img src="images/tekken-card-challenge/link-play/consoleB-2.png" width="224" alt="Console B: the same attack, seen from Xiaoyu's side"></a><br><sub>Console B: the same attack, seen from Xiaoyu's side</sub></td></tr>
+</table>
+

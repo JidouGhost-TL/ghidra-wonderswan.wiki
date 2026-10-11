@@ -25,6 +25,13 @@ Part of [Metakomi Therapy: Nee Kiite!](Metakomi-Therapy-Nee-Kiite); all games: [
 <tr><td><a href="images/metakomi-therapy-nee-kiite/playthrough/p010.png"><img src="images/metakomi-therapy-nee-kiite/playthrough/p010.png" width="224" alt="Metakomi Therapy: Nee Kiite!"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleA.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleA.png" width="224" alt="Console A: waits"></a><br><sub>Console A: waits</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleB.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleB.png" width="224" alt="Console B: types a short message"></a><br><sub>Console B: types a short message</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleA-2.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleA-2.png" width="224" alt="Console A: the message typed on B appears"></a><br><sub>Console A: the message typed on B appears</sub></td></tr>
+<tr><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleB-2.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleB-2.png" width="224" alt="Console B: whispers during the call"></a><br><sub>Console B: whispers during the call</sub></td></tr>
+</table>
+
 ## Debug and hidden features (8)
 
 <table>

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/shougi-touryuumon/opening/f000050.png"><img src="images/shougi-touryuumon/opening/f000050.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000254.png"><img src="images/shougi-touryuumon/title-menus/f000254.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000574.png"><img src="images/shougi-touryuumon/title-menus/f000574.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000732.png"><img src="images/shougi-touryuumon/title-menus/f000732.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000830.png"><img src="images/shougi-touryuumon/title-menus/f000830.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f001180.png"><img src="images/shougi-touryuumon/title-menus/f001180.png" width="224" alt="Shougi Touryuumon screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Shougi-Touryuumon-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Shougi-Touryuumon-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -101,7 +101,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 Two players can play against each other with two consoles and a link cable.
 Modes: link game.
-Inferred from the game's link code; not yet confirmed.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleA.png"><img src="images/shougi-touryuumon/link-play/consoleA.png" width="224" alt="Console A: its turn to move"></a><br><sub>Console A: its turn to move</sub></td><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleB.png"><img src="images/shougi-touryuumon/link-play/consoleB.png" width="224" alt="Console B: the board from the other side, waiting while the opponent thinks"></a><br><sub>Console B: the board from the other side, waiting while the opponent thinks</sub></td><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleA-2.png"><img src="images/shougi-touryuumon/link-play/consoleA-2.png" width="224" alt="Console A: after its pawn move, waiting"></a><br><sub>Console A: after its pawn move, waiting</sub></td></tr>
+<tr><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleB-2.png"><img src="images/shougi-touryuumon/link-play/consoleB-2.png" width="224" alt="Console B: the pawn move arrives; now its turn"></a><br><sub>Console B: the pawn move arrives; now its turn</sub></td></tr>
+</table>
+
 
 ## Controls
 

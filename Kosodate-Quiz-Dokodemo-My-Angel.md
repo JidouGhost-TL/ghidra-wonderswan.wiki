@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Kosodate-Quiz-Dokodemo-My-Angel-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Kosodate-Quiz-Dokodemo-My-Angel-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -60,6 +60,19 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each slot is protected by a 16-bit sum (plain wraparound addition) of the 142 little-endian words of the slot body, stored at slot offset 0x0E (link-play slots also add their 26-word extra block). The sum is computed at save time (code f000:c704) and recomputed and compared at load (f000:c812); on mismatch the game shows an error message (screen 0x12) and returns to the slot list instead of loading.
 
 **What the save holds:** 44 fields are mapped, including slots home, magic, checksum, file id, age, family name, daughter name, birth day, birth month blood, hearts, hearts max, personality type, money, missed count and more.
+
+## Link play
+
+Data can be copied from one console to another with a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA.png" width="224" alt="Console A: chooses to play as Dad"></a><br><sub>Console A: chooses to play as Dad</sub></td><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB.png" width="224" alt="Console B: chooses to play as Mom"></a><br><sub>Console B: chooses to play as Mom</sub></td><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA-2.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA-2.png" width="224" alt="Console A: Dad fills in the birth registration"></a><br><sub>Console A: Dad fills in the birth registration</sub></td></tr>
+<tr><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB-2.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB-2.png" width="224" alt="Console B: waits, told Dad is entering the details"></a><br><sub>Console B: waits, told Dad is entering the details</sub></td></tr>
+</table>
+
 
 ## Controls
 

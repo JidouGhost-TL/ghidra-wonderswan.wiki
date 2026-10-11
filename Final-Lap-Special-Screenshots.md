@@ -31,6 +31,12 @@ Part of [Final Lap Special](Final-Lap-Special); all games: [Home](Home). Emulato
 <tr><td><a href="images/final-lap-special/playthrough/p028.png"><img src="images/final-lap-special/playthrough/p028.png" width="224" alt="Final Lap Special"></a></td><td><a href="images/final-lap-special/playthrough/p029.png"><img src="images/final-lap-special/playthrough/p029.png" width="224" alt="Final Lap Special"></a></td><td><a href="images/final-lap-special/playthrough/p030.png"><img src="images/final-lap-special/playthrough/p030.png" width="224" alt="Final Lap Special"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/final-lap-special/link-play/consoleA.png"><img src="images/final-lap-special/link-play/consoleA.png" width="224" alt="Console A: the red car at the start"></a><br><sub>Console A: the red car at the start</sub></td><td valign="top"><a href="images/final-lap-special/link-play/consoleB.png"><img src="images/final-lap-special/link-play/consoleB.png" width="224" alt="Console B: the blue car, with A's red car (1P) beside it"></a><br><sub>Console B: the blue car, with A's red car (1P) beside it</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

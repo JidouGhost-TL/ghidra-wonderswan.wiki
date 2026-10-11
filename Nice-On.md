@@ -16,14 +16,21 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/nice-on/opening/f000124.png"><img src="images/nice-on/opening/f000124.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/opening/f000478.png"><img src="images/nice-on/opening/f000478.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000304.png"><img src="images/nice-on/title-menus/f000304.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000916.png"><img src="images/nice-on/title-menus/f000916.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000942.png"><img src="images/nice-on/title-menus/f000942.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f001036.png"><img src="images/nice-on/title-menus/f001036.png" width="224" alt="Nice On screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Nice-On-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Nice-On-Screenshots).
 
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.
 Modes: Multiplayer.
 Menu text: Multiplayer/Entertainment/Penalty/Team/Ghost.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/nice-on/link-play/consoleA.png"><img src="images/nice-on/link-play/consoleA.png" width="224" alt="Console A: after its shot"></a><br><sub>Console A: after its shot</sub></td><td valign="top"><a href="images/nice-on/link-play/consoleB.png"><img src="images/nice-on/link-play/consoleB.png" width="224" alt="Console B: the same hole; now told it is its turn"></a><br><sub>Console B: the same hole; now told it is its turn</sub></td></tr>
+</table>
+
 
 ## Controls
 

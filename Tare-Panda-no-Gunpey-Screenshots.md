@@ -33,6 +33,12 @@ Part of [Tare Panda no Gunpey](Tare-Panda-no-Gunpey); all games: [Home](Home). E
 <tr><td><a href="images/tare-panda-no-gunpey/playthrough/p028.png"><img src="images/tare-panda-no-gunpey/playthrough/p028.png" width="144" alt="Tare Panda no Gunpey"></a></td><td><a href="images/tare-panda-no-gunpey/playthrough/p029.png"><img src="images/tare-panda-no-gunpey/playthrough/p029.png" width="144" alt="Tare Panda no Gunpey"></a></td><td><a href="images/tare-panda-no-gunpey/playthrough/p030.png"><img src="images/tare-panda-no-gunpey/playthrough/p030.png" width="144" alt="Tare Panda no Gunpey"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/tare-panda-no-gunpey/link-play/consoleA.png"><img src="images/tare-panda-no-gunpey/link-play/consoleA.png" width="224" alt="Console A: results, no wins and one loss"></a><br><sub>Console A: results, no wins and one loss</sub></td><td valign="top"><a href="images/tare-panda-no-gunpey/link-play/consoleB.png"><img src="images/tare-panda-no-gunpey/link-play/consoleB.png" width="224" alt="Console B: results, one win and no losses"></a><br><sub>Console B: results, one win and no losses</sub></td></tr>
+</table>
+
 ## Debug and hidden features (5)
 
 <table>

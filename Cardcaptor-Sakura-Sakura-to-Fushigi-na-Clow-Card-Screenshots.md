@@ -32,3 +32,9 @@ Part of [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sa
 <tr><td><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/playthrough/p028.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/playthrough/p028.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card"></a></td><td><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/playthrough/p029.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/playthrough/p029.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card"></a></td><td><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/playthrough/p030.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/playthrough/p030.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png" width="224" alt="Console A: wins the round in the hidden test card battle"></a><br><sub>Console A: wins the round in the hidden test card battle</sub></td><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png" width="224" alt="Console B: the same round as a loss, with the numbers mirrored"></a><br><sub>Console B: the same round as a loss, with the numbers mirrored</sub></td></tr>
+</table>
+

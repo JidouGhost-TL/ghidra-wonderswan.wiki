@@ -78,7 +78,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Two players can play against each other with two consoles and a link cable.
 Modes: BATTLE (beside VS COM).
 Menu text: TRAINING/PUZZLE/VS COM/BATTLE.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
 ## Controls
 

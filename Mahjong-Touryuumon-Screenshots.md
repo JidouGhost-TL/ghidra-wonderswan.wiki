@@ -27,6 +27,13 @@ Part of [Mahjong Touryuumon](Mahjong-Touryuumon); all games: [Home](Home). Emula
 <tr><td><a href="images/mahjong-touryuumon/playthrough/p016.png"><img src="images/mahjong-touryuumon/playthrough/p016.png" width="224" alt="Mahjong Touryuumon"></a></td><td><a href="images/mahjong-touryuumon/playthrough/p017.png"><img src="images/mahjong-touryuumon/playthrough/p017.png" width="224" alt="Mahjong Touryuumon"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleA.png"><img src="images/mahjong-touryuumon/link-play/consoleA.png" width="224" alt="Console A: its own seat and hand at the bottom"></a><br><sub>Console A: its own seat and hand at the bottom</sub></td><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleB.png"><img src="images/mahjong-touryuumon/link-play/consoleB.png" width="224" alt="Console B: the same table from another seat, with a different hand"></a><br><sub>Console B: the same table from another seat, with a different hand</sub></td><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleA-2.png"><img src="images/mahjong-touryuumon/link-play/consoleA-2.png" width="224" alt="Console A: the first discards"></a><br><sub>Console A: the first discards</sub></td></tr>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleB-2.png"><img src="images/mahjong-touryuumon/link-play/consoleB-2.png" width="224" alt="Console B: the same discards, seen from its own seat"></a><br><sub>Console B: the same discards, seen from its own seat</sub></td></tr>
+</table>
+
 ## Debug and hidden features (19)
 
 <table>

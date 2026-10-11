@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/shaman-king-asu-e-no-ishi/opening/f000082.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f000082.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001038.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001038.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001398.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001398.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f001938.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f001938.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f003398.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f003398.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a> <a href="images/shaman-king-asu-e-no-ishi/opening/f006212.png"><img src="images/shaman-king-asu-e-no-ishi/opening/f006212.png" width="224" alt="Shaman King: Asu e no Ishi screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Shaman-King-Asu-e-no-Ishi-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Shaman-King-Asu-e-no-Ishi-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -64,6 +64,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each slot ends with a 16-bit check word: the sum of (little-endian word[i] + i) over the slot's 0x4CD words, mod 0x10000, stored at slot+0x99A; a second word at 0x1358 protects both slots plus their checks (0x99C words from 0x20) with the same algorithm (computed by 4000:01a2, stored by 4000:012e, verified at power-on by 4000:00e2 from 5000:0c0a). At power-on a slot whose check fails is erased; the slot-1 check also covers the total, so one corrupt slot wipes both saves. The signature '- Shaman King !-' at 0x10 guards the whole area (mismatch reformats everything); the 200 counter bytes and internal EEPROM are unprotected/unused.
 
 **What the save holds:** 58 fields are mapped, including signature, slots, save no, party, roster, roster[n] number, roster[n] id, roster[n] flags, roster[n] smp, roster[n] waza, roster[n] tai, roster[n] kokoro, roster[n] gp, roster[n] element levels and more.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Modes: 通信 (record exchange?).
+Menu text: だれかと、通信するの？ 記録がないと通信は無理よ; 通信の確認中よ.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+In our test this needed a timing patch on both consoles that lets the connection wait longer for a reply.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/shaman-king-asu-e-no-ishi/link-play/consoleA.png"><img src="images/shaman-king-asu-e-no-ishi/link-play/consoleA.png" width="224" alt="Console A: told the link is confirmed and it is the parent console"></a><br><sub>Console A: told the link is confirmed and it is the parent console</sub></td><td valign="top"><a href="images/shaman-king-asu-e-no-ishi/link-play/consoleB.png"><img src="images/shaman-king-asu-e-no-ishi/link-play/consoleB.png" width="224" alt="Console B: told it is the child console"></a><br><sub>Console B: told it is the child console</sub></td></tr>
+</table>
+
 
 ## Controls
 

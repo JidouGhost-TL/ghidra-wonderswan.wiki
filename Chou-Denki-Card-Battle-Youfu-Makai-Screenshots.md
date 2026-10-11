@@ -29,3 +29,9 @@ Part of [Chou Denki Card Battle: Youfu Makai](Chou-Denki-Card-Battle-Youfu-Makai
 <tr><td><a href="images/chou-denki-card-battle-youfu-makai/playthrough/p019.png"><img src="images/chou-denki-card-battle-youfu-makai/playthrough/p019.png" width="224" alt="Chou Denki Card Battle: Youfu Makai"></a></td><td><a href="images/chou-denki-card-battle-youfu-makai/playthrough/p020.png"><img src="images/chou-denki-card-battle-youfu-makai/playthrough/p020.png" width="224" alt="Chou Denki Card Battle: Youfu Makai"></a></td></tr>
 </table>
 
+## Link play (two consoles) (3)
+
+<table>
+<tr><td valign="top"><a href="images/chou-denki-card-battle-youfu-makai/link-play/consoleA.png"><img src="images/chou-denki-card-battle-youfu-makai/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: player 1 plays a card"></a><br><sub>Both consoles show the same screen: player 1 plays a card</sub></td><td valign="top"><a href="images/chou-denki-card-battle-youfu-makai/link-play/consoleB.png"><img src="images/chou-denki-card-battle-youfu-makai/link-play/consoleB.png" width="224" alt="Console B: waits while player 1 plays"></a><br><sub>Console B: waits while player 1 plays</sub></td><td valign="top"><a href="images/chou-denki-card-battle-youfu-makai/link-play/consoleA-2.png"><img src="images/chou-denki-card-battle-youfu-makai/link-play/consoleA-2.png" width="224" alt="Console A: waits while player 2 plays"></a><br><sub>Console A: waits while player 2 plays</sub></td></tr>
+</table>
+

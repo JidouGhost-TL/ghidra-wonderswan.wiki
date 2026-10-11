@@ -23,6 +23,13 @@ Part of [Gomoku Narabe & Reversi Touryuumon](Gomoku-Narabe-and-Reversi-Touryuumo
 <tr><td><a href="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p004.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/playthrough/p004.png" width="224" alt="Gomoku Narabe & Reversi Touryuumon"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleA.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleA.png" width="224" alt="Console A: the opening stones; black (player 1) to move"></a><br><sub>Console A: the opening stones; black (player 1) to move</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleB.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleB.png" width="224" alt="Console B: the same board on the other console"></a><br><sub>Console B: the same board on the other console</sub></td><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleA-2.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleA-2.png" width="224" alt="Console A: its second black stone is placed"></a><br><sub>Console A: its second black stone is placed</sub></td></tr>
+<tr><td valign="top"><a href="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleB-2.png"><img src="images/gomoku-narabe-and-reversi-touryuumon/link-play/consoleB-2.png" width="224" alt="Console B: the stone arrives; white (player 2) to move"></a><br><sub>Console B: the stone arrives; white (player 2) to move</sub></td></tr>
+</table>
+
 ## Debug and hidden features (18)
 
 <table>

@@ -31,6 +31,12 @@ Part of [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer); all
 <tr><td><a href="images/digimon-adventure-cathode-tamer/playthrough/p028.png"><img src="images/digimon-adventure-cathode-tamer/playthrough/p028.png" width="224" alt="Digimon Adventure: Cathode Tamer"></a></td><td><a href="images/digimon-adventure-cathode-tamer/playthrough/p029.png"><img src="images/digimon-adventure-cathode-tamer/playthrough/p029.png" width="224" alt="Digimon Adventure: Cathode Tamer"></a></td><td><a href="images/digimon-adventure-cathode-tamer/playthrough/p030.png"><img src="images/digimon-adventure-cathode-tamer/playthrough/p030.png" width="224" alt="Digimon Adventure: Cathode Tamer"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/digimon-adventure-cathode-tamer/link-play/consoleA.png"><img src="images/digimon-adventure-cathode-tamer/link-play/consoleA.png" width="224" alt="Console A: its turn, with the movement range shown"></a><br><sub>Console A: its turn, with the movement range shown</sub></td><td valign="top"><a href="images/digimon-adventure-cathode-tamer/link-play/consoleB.png"><img src="images/digimon-adventure-cathode-tamer/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the opponent's turn"></a><br><sub>Console B: the same battlefield, told it is the opponent's turn</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

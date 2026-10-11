@@ -18,6 +18,11 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Wonder-Stadium-99-Screenshots).
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

@@ -31,6 +31,12 @@ Part of [Kinnikuman Nisei: Choujin Seisenshi](Kinnikuman-Nisei-Choujin-Seisenshi
 <tr><td><a href="images/kinnikuman-nisei-choujin-seisenshi/playthrough/p028.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/playthrough/p028.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi"></a></td><td><a href="images/kinnikuman-nisei-choujin-seisenshi/playthrough/p029.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/playthrough/p029.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi"></a></td><td><a href="images/kinnikuman-nisei-choujin-seisenshi/playthrough/p030.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/playthrough/p030.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleA.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleA.png" width="224" alt="Console A: picks a move level, its wrestler on the left"></a><br><sub>Console A: picks a move level, its wrestler on the left</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleB.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleB.png" width="224" alt="Console B: the same bout from the other side, choosing a throw"></a><br><sub>Console B: the same bout from the other side, choosing a throw</sub></td></tr>
+</table>
+
 ## Debug and hidden features (15)
 
 <table>

@@ -54,7 +54,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 Two players can play against each other with two consoles and a link cable.
 Modes: link match.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
 ## Controls
 

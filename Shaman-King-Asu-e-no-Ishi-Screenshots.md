@@ -30,6 +30,12 @@ Part of [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi); all games: [Hom
 <tr><td><a href="images/shaman-king-asu-e-no-ishi/playthrough/p022.png"><img src="images/shaman-king-asu-e-no-ishi/playthrough/p022.png" width="224" alt="Shaman King: Asu e no Ishi"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/shaman-king-asu-e-no-ishi/link-play/consoleA.png"><img src="images/shaman-king-asu-e-no-ishi/link-play/consoleA.png" width="224" alt="Console A: told the link is confirmed and it is the parent console"></a><br><sub>Console A: told the link is confirmed and it is the parent console</sub></td><td valign="top"><a href="images/shaman-king-asu-e-no-ishi/link-play/consoleB.png"><img src="images/shaman-king-asu-e-no-ishi/link-play/consoleB.png" width="224" alt="Console B: told it is the child console"></a><br><sub>Console B: told it is the child console</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

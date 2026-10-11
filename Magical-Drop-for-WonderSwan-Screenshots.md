@@ -30,6 +30,13 @@ Part of [Magical Drop for WonderSwan](Magical-Drop-for-WonderSwan); all games: [
 <tr><td><a href="images/magical-drop-for-wonderswan/playthrough/p028.png"><img src="images/magical-drop-for-wonderswan/playthrough/p028.png" width="144" alt="Magical Drop for WonderSwan"></a></td><td><a href="images/magical-drop-for-wonderswan/playthrough/p029.png"><img src="images/magical-drop-for-wonderswan/playthrough/p029.png" width="144" alt="Magical Drop for WonderSwan"></a></td><td><a href="images/magical-drop-for-wonderswan/playthrough/p030.png"><img src="images/magical-drop-for-wonderswan/playthrough/p030.png" width="144" alt="Magical Drop for WonderSwan"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/magical-drop-for-wonderswan/link-play/consoleA.png"><img src="images/magical-drop-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: picks one character"></a><br><sub>Console A: picks one character</sub></td><td valign="top"><a href="images/magical-drop-for-wonderswan/link-play/consoleB.png"><img src="images/magical-drop-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: picks a different character at the same time"></a><br><sub>Console B: picks a different character at the same time</sub></td><td valign="top"><a href="images/magical-drop-for-wonderswan/link-play/consoleA-2.png"><img src="images/magical-drop-for-wonderswan/link-play/consoleA-2.png" width="224" alt="Console A: the match, both chosen characters shown at the bottom"></a><br><sub>Console A: the match, both chosen characters shown at the bottom</sub></td></tr>
+<tr><td valign="top"><a href="images/magical-drop-for-wonderswan/link-play/consoleB-2.png"><img src="images/magical-drop-for-wonderswan/link-play/consoleB-2.png" width="224" alt="Console B: the same match, with the two characters swapped"></a><br><sub>Console B: the same match, with the two characters swapped</sub></td></tr>
+</table>
+
 ## Debug and hidden features (3)
 
 <table>

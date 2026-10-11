@@ -44,7 +44,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 Two players can play against each other with two consoles and a link cable.
 Modes: Multiplayer.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
 
 ## Controls
 

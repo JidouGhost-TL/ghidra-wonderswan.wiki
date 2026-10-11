@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000136.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f000632.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f001958.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a> <a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/title-menus/f002292.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!? screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -79,7 +79,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Two players can trade or exchange with two consoles and a link cable.
 Modes: データ交換; hidden 全メモリ送信/受信.
 Menu text: シナリオ/コナン手帳/データ交換/おまけ.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles** in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, prepared input): a hidden developer tool (hold nine buttons while switching on) copies the whole save memory from one console to the other. The normal data exchange mode was not tested.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleA.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleA.png" width="224" alt="Console A: sending the whole save memory in the hidden tool"></a><br><sub>Console A: sending the whole save memory in the hidden tool</sub></td><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleB.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleB.png" width="224" alt="Console B: receiving, with the progress bar in step"></a><br><sub>Console B: receiving, with the progress bar in step</sub></td></tr>
+</table>
+
 
 ## Controls
 

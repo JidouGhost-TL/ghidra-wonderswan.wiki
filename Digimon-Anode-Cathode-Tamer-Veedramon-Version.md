@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/digimon-anode-cathode-tamer-veedramon-version/opening/f022566.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/opening/f022566.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000384.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000498.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f000498.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001076.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001076.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001128.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001128.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a> <a href="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001396.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/title-menus/f001396.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Digimon-Anode-Cathode-Tamer-Veedramon-Version-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Digimon-Anode-Cathode-Tamer-Veedramon-Version-Screenshots).
 
 ## Save data
 
@@ -42,7 +42,14 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 Two players can trade or exchange with two consoles and a link cable.
 Modes: link/cable feature.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleA.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleA.png" width="224" alt="Console A: its turn, with the movement range shown"></a><br><sub>Console A: its turn, with the movement range shown</sub></td><td valign="top"><a href="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleB.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the enemy's turn"></a><br><sub>Console B: the same battlefield, told it is the enemy's turn</sub></td></tr>
+</table>
+
 
 ## Controls
 

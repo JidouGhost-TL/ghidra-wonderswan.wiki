@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kurupara/opening/f000140.png"><img src="images/kurupara/opening/f000140.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000592.png"><img src="images/kurupara/opening/f000592.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/title-menus/f000738.png"><img src="images/kurupara/title-menus/f000738.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000910.png"><img src="images/kurupara/opening/f000910.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f003280.png"><img src="images/kurupara/opening/f003280.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f005268.png"><img src="images/kurupara/opening/f005268.png" width="144" alt="Kurupara screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Kurupara-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Kurupara-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -67,7 +67,15 @@ The cartridge header declares EEPROM on the cartridge (2 KB).
 Two players can play against each other with two consoles and a link cable.
 Modes: つうしんたいせん.
 Menu text: つうしんケーブルを つかって しょうぶ; つうしんたいせん.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/kurupara/link-play/consoleA.png"><img src="images/kurupara/link-play/consoleA.png" width="224" alt="Console A: the versus screen as player 1"></a><br><sub>Console A: the versus screen as player 1</sub></td><td valign="top"><a href="images/kurupara/link-play/consoleB.png"><img src="images/kurupara/link-play/consoleB.png" width="224" alt="Console B: the same screen as player 2"></a><br><sub>Console B: the same screen as player 2</sub></td><td valign="top"><a href="images/kurupara/link-play/consoleA-2.png"><img src="images/kurupara/link-play/consoleA-2.png" width="224" alt="Console A: its own puzzle board"></a><br><sub>Console A: its own puzzle board</sub></td></tr>
+<tr><td valign="top"><a href="images/kurupara/link-play/consoleB-2.png"><img src="images/kurupara/link-play/consoleB-2.png" width="224" alt="Console B: a different board, with both players shown at the side"></a><br><sub>Console B: a different board, with both players shown at the side</sub></td></tr>
+</table>
+
 
 ## Controls
 

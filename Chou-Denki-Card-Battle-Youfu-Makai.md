@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/chou-denki-card-battle-youfu-makai/opening/f000002.png"><img src="images/chou-denki-card-battle-youfu-makai/opening/f000002.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/opening/f000028.png"><img src="images/chou-denki-card-battle-youfu-makai/opening/f000028.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/opening/f000230.png"><img src="images/chou-denki-card-battle-youfu-makai/opening/f000230.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/title-menus/f000634.png"><img src="images/chou-denki-card-battle-youfu-makai/title-menus/f000634.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/title-menus/f000534.png"><img src="images/chou-denki-card-battle-youfu-makai/title-menus/f000534.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a> <a href="images/chou-denki-card-battle-youfu-makai/title-menus/f000866.png"><img src="images/chou-denki-card-battle-youfu-makai/title-menus/f000866.png" width="224" alt="Chou Denki Card Battle: Youfu Makai screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Chou-Denki-Card-Battle-Youfu-Makai-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](Chou-Denki-Card-Battle-Youfu-Makai-Screenshots).
 
 ## Save data
 
@@ -31,7 +31,14 @@ No checksum over the save blocks was found.
 Two players can play against each other with two consoles and a link cable.
 Modes: Communication.
 Menu text: Scenario/CPU Battle/Communication/Deck.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/chou-denki-card-battle-youfu-makai/link-play/consoleA.png"><img src="images/chou-denki-card-battle-youfu-makai/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: player 1 plays a card"></a><br><sub>Both consoles show the same screen: player 1 plays a card</sub></td><td valign="top"><a href="images/chou-denki-card-battle-youfu-makai/link-play/consoleB.png"><img src="images/chou-denki-card-battle-youfu-makai/link-play/consoleB.png" width="224" alt="Console B: waits while player 1 plays"></a><br><sub>Console B: waits while player 1 plays</sub></td><td valign="top"><a href="images/chou-denki-card-battle-youfu-makai/link-play/consoleA-2.png"><img src="images/chou-denki-card-battle-youfu-makai/link-play/consoleA-2.png" width="224" alt="Console A: waits while player 2 plays"></a><br><sub>Console A: waits while player 2 plays</sub></td></tr>
+</table>
+
 
 ## Controls
 

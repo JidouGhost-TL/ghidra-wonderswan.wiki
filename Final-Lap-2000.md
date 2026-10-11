@@ -46,7 +46,7 @@ A leftover developer screen titled "DEBUG EEP ROM". The game also holds the line
 
 Data can be copied from one console to another with a link cable.
 Modes: WG time ranking; local link I/O.
-**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 

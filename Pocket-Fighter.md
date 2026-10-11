@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/pocket-fighter/title-menus/f000090.png"><img src="images/pocket-fighter/title-menus/f000090.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f000386.png"><img src="images/pocket-fighter/opening/f000386.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f001356.png"><img src="images/pocket-fighter/opening/f001356.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002298.png"><img src="images/pocket-fighter/opening/f002298.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f002514.png"><img src="images/pocket-fighter/opening/f002514.png" width="224" alt="Pocket Fighter screenshot"></a> <a href="images/pocket-fighter/opening/f003594.png"><img src="images/pocket-fighter/opening/f003594.png" width="224" alt="Pocket Fighter screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 85 pictures: [screenshot gallery](Pocket-Fighter-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 87 pictures: [screenshot gallery](Pocket-Fighter-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -153,7 +153,15 @@ No working codes are known yet; the entry screen was found in the game code.
 Two players can play against each other with two consoles and a link cable.
 Modes: ともだちとたいせん, ともだちとトレード; WONDER GATE.
 Menu text: ともだちとたいせんだ！！; ともだちとトレードだ; つうしんケーブル.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+In our test this needed a timing patch on one console (waits one frame before its ready signal); without it both consoles froze at the round timer.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/pocket-fighter/link-play/consoleA.png"><img src="images/pocket-fighter/link-play/consoleA.png" width="224" alt="Console A: player select, Ryu"></a><br><sub>Console A: player select, Ryu</sub></td><td valign="top"><a href="images/pocket-fighter/link-play/consoleB.png"><img src="images/pocket-fighter/link-play/consoleB.png" width="224" alt="Console B: player select, Ken"></a><br><sub>Console B: player select, Ken</sub></td></tr>
+</table>
+
 
 ## Online features
 

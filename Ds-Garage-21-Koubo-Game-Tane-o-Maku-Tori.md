@@ -41,7 +41,7 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 Two players can play against each other with two consoles and a link cable.
 Modes: たいせん.
 Menu text: おはなし/ずーっと/たいせん.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
 
 ## Online features
 

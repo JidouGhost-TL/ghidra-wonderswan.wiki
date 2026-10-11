@@ -75,7 +75,7 @@ An ordinary SOUND TEST row on the game's own OPTION screen that plays any sound 
 Two players can play against each other with two consoles and a link cable.
 Modes: 2PLAYER MODE / DUEL.
 Menu text: 2PLAYER_MODE.
-**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 

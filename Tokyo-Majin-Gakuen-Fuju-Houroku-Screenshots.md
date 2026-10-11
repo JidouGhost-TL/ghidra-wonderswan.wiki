@@ -24,6 +24,12 @@ Part of [Tokyo Majin Gakuen: Fuju Houroku](Tokyo-Majin-Gakuen-Fuju-Houroku); all
 <tr><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p010.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p010.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td><td><a href="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p011.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/playthrough/p011.png" width="144" alt="Tokyo Majin Gakuen: Fuju Houroku"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleA.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleA.png" width="224" alt="Console A: waits on the field"></a><br><sub>Console A: waits on the field</sub></td><td valign="top"><a href="images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleB.png"><img src="images/tokyo-majin-gakuen-fuju-houroku/link-play/consoleB.png" width="224" alt="Console B: its main phase begins"></a><br><sub>Console B: its main phase begins</sub></td></tr>
+</table>
+
 ## Debug and hidden features (5)
 
 <table>

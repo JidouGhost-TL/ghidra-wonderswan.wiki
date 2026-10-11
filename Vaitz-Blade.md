@@ -59,7 +59,7 @@ A 22-entry developer menu (build date "99/05/22 18:57:10") that jumps to any par
 Two players can trade or exchange with two consoles and a link cable.
 Modes: 通信でトレード, オークションに通信で参加.
 Menu text: 通信でトレードすれば; オークションに通信で参加.
-**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 

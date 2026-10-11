@@ -33,6 +33,13 @@ Part of [Kosodate Quiz: Dokodemo My Angel](Kosodate-Quiz-Dokodemo-My-Angel); all
 <tr><td><a href="images/kosodate-quiz-dokodemo-my-angel/playthrough/p028.png"><img src="images/kosodate-quiz-dokodemo-my-angel/playthrough/p028.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel"></a></td><td><a href="images/kosodate-quiz-dokodemo-my-angel/playthrough/p029.png"><img src="images/kosodate-quiz-dokodemo-my-angel/playthrough/p029.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA.png" width="224" alt="Console A: chooses to play as Dad"></a><br><sub>Console A: chooses to play as Dad</sub></td><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB.png" width="224" alt="Console B: chooses to play as Mom"></a><br><sub>Console B: chooses to play as Mom</sub></td><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA-2.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleA-2.png" width="224" alt="Console A: Dad fills in the birth registration"></a><br><sub>Console A: Dad fills in the birth registration</sub></td></tr>
+<tr><td valign="top"><a href="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB-2.png"><img src="images/kosodate-quiz-dokodemo-my-angel/link-play/consoleB-2.png" width="224" alt="Console B: waits, told Dad is entering the details"></a><br><sub>Console B: waits, told Dad is entering the details</sub></td></tr>
+</table>
+
 ## Debug and hidden features (10)
 
 <table>

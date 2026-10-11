@@ -25,3 +25,9 @@ Part of [Nice On](Nice-On); all games: [Home](Home). Emulator screenshots of the
 <tr><td><a href="images/nice-on/playthrough/p007.png"><img src="images/nice-on/playthrough/p007.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p008.png"><img src="images/nice-on/playthrough/p008.png" width="224" alt="Nice On"></a></td><td><a href="images/nice-on/playthrough/p009.png"><img src="images/nice-on/playthrough/p009.png" width="224" alt="Nice On"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/nice-on/link-play/consoleA.png"><img src="images/nice-on/link-play/consoleA.png" width="224" alt="Console A: after its shot"></a><br><sub>Console A: after its shot</sub></td><td valign="top"><a href="images/nice-on/link-play/consoleB.png"><img src="images/nice-on/link-play/consoleB.png" width="224" alt="Console B: the same hole; now told it is its turn"></a><br><sub>Console B: the same hole; now told it is its turn</sub></td></tr>
+</table>
+

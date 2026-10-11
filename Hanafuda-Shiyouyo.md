@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical n
 
 <a href="images/hanafuda-shiyouyo/opening/f000106.png"><img src="images/hanafuda-shiyouyo/opening/f000106.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/opening/f000240.png"><img src="images/hanafuda-shiyouyo/opening/f000240.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000602.png"><img src="images/hanafuda-shiyouyo/title-menus/f000602.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000782.png"><img src="images/hanafuda-shiyouyo/title-menus/f000782.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000814.png"><img src="images/hanafuda-shiyouyo/title-menus/f000814.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a> <a href="images/hanafuda-shiyouyo/title-menus/f000990.png"><img src="images/hanafuda-shiyouyo/title-menus/f000990.png" width="224" alt="Hanafuda Shiyouyo screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Hanafuda-Shiyouyo-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Hanafuda-Shiyouyo-Screenshots).
 
 ## Save data
 
@@ -36,6 +36,19 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each save block is protected by a signature (ALREADYSAVED plus a zero byte at the block start) and a check byte: the low 8 bits of the sum of (byte XOR its index) over the block, stored right after the blocks (koi-koi block at 0x4150 checked at 0x43ea, hana-awase block at 0x4289 checked at 0x43eb). The check routine is at 8000:81ab, called by the writers (8000:81cf/822d) and the title-screen validators (8000:828b/82e0). If either the signature or the check byte mismatches, that block is treated as no save and the title screen offers only a new game.
 
 **What the save holds:** 55 fields are mapped, including work and scratch, koikoi signature, koikoi match length, koikoi moon viewing rule, koikoi dealer draw rule, koikoi character ids, koikoi random seed, koikoi month scores p, koikoi total p, koikoi dealer, koikoi last winner, koikoi month, koikoi year, koikoi end flag and more.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleA.png"><img src="images/hanafuda-shiyouyo/link-play/consoleA.png" width="224" alt="Console A: deciding the dealer; its own portrait on the left"></a><br><sub>Console A: deciding the dealer; its own portrait on the left</sub></td><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleB.png"><img src="images/hanafuda-shiyouyo/link-play/consoleB.png" width="224" alt="Console B: the same screen with the two portraits swapped"></a><br><sub>Console B: the same screen with the two portraits swapped</sub></td><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleA-2.png"><img src="images/hanafuda-shiyouyo/link-play/consoleA-2.png" width="224" alt="Console A: the shared field and its own hand"></a><br><sub>Console A: the shared field and its own hand</sub></td></tr>
+<tr><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleB-2.png"><img src="images/hanafuda-shiyouyo/link-play/consoleB-2.png" width="224" alt="Console B: the same field, with a different hand"></a><br><sub>Console B: the same field, with a different hand</sub></td></tr>
+</table>
+
 
 ## Technical notes
 

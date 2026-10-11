@@ -26,6 +26,12 @@ Part of [Armored Unit](Armored-Unit); all games: [Home](Home). Emulator screensh
 <tr><td><a href="images/armored-unit/playthrough/p013.png"><img src="images/armored-unit/playthrough/p013.png" width="224" alt="Armored Unit"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/armored-unit/link-play/consoleA.png"><img src="images/armored-unit/link-play/consoleA.png" width="224" alt="Console A: the linked duel; its own unit has 20 energy"></a><br><sub>Console A: the linked duel; its own unit has 20 energy</sub></td><td valign="top"><a href="images/armored-unit/link-play/consoleB.png"><img src="images/armored-unit/link-play/consoleB.png" width="224" alt="Console B: the same duel; its own unit, with 25 energy, is in the far corner"></a><br><sub>Console B: the same duel; its own unit, with 25 energy, is in the far corner</sub></td></tr>
+</table>
+
 ## Debug and hidden features (19)
 
 <table>

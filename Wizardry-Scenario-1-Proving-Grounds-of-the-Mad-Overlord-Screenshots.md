@@ -23,6 +23,13 @@ Part of [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scen
 <tr><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p004.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p004.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td><td><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p005.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/playthrough/p005.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA.png" width="224" alt="Console A: asked whether to send this character"></a><br><sub>Console A: asked whether to send this character</sub></td><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB.png" width="224" alt="Console B: waiting to receive"></a><br><sub>Console B: waiting to receive</sub></td><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA-2.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA-2.png" width="224" alt="Console A: sending succeeded"></a><br><sub>Console A: sending succeeded</sub></td></tr>
+<tr><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png" width="224" alt="Console B: receiving succeeded"></a><br><sub>Console B: receiving succeeded</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

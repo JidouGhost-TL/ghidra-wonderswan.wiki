@@ -30,6 +30,12 @@ Part of [Inuyasha: Fuuun Emaki](Inuyasha-Fuuun-Emaki); all games: [Home](Home). 
 <tr><td><a href="images/inuyasha-fuuun-emaki/playthrough/p028.png"><img src="images/inuyasha-fuuun-emaki/playthrough/p028.png" width="224" alt="Inuyasha: Fuuun Emaki"></a></td><td><a href="images/inuyasha-fuuun-emaki/playthrough/p029.png"><img src="images/inuyasha-fuuun-emaki/playthrough/p029.png" width="224" alt="Inuyasha: Fuuun Emaki"></a></td><td><a href="images/inuyasha-fuuun-emaki/playthrough/p030.png"><img src="images/inuyasha-fuuun-emaki/playthrough/p030.png" width="224" alt="Inuyasha: Fuuun Emaki"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/inuyasha-fuuun-emaki/link-play/consoleA.png"><img src="images/inuyasha-fuuun-emaki/link-play/consoleA.png" width="224" alt="Console A: controls the red fighter"></a><br><sub>Console A: controls the red fighter</sub></td><td valign="top"><a href="images/inuyasha-fuuun-emaki/link-play/consoleB.png"><img src="images/inuyasha-fuuun-emaki/link-play/consoleB.png" width="224" alt="Console B: controls the blue fighter in the same arena"></a><br><sub>Console B: controls the blue fighter in the same arena</sub></td></tr>
+</table>
+
 ## Debug and hidden features (10)
 
 <table>

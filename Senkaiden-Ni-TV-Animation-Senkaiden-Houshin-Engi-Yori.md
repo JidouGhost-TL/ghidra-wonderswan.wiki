@@ -75,7 +75,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Two players can play against each other with two consoles and a link cable.
 Modes: 通信共闘 (co-op).
 Menu text: 歴史を始める/歴史を続ける/通信共闘; 通信メイン機/通信サブ機.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
+In our test this needed a one-byte timing patch on both consoles (it hung on a white screen without it).
 
 ## Controls
 

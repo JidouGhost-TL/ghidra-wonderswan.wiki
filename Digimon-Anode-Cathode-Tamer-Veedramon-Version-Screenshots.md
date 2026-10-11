@@ -31,3 +31,9 @@ Part of [Digimon Anode/Cathode Tamer: Veedramon Version](Digimon-Anode-Cathode-T
 <tr><td><a href="images/digimon-anode-cathode-tamer-veedramon-version/playthrough/p028.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/playthrough/p028.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version"></a></td><td><a href="images/digimon-anode-cathode-tamer-veedramon-version/playthrough/p029.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/playthrough/p029.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version"></a></td><td><a href="images/digimon-anode-cathode-tamer-veedramon-version/playthrough/p030.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/playthrough/p030.png" width="224" alt="Digimon Anode/Cathode Tamer: Veedramon Version"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleA.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleA.png" width="224" alt="Console A: its turn, with the movement range shown"></a><br><sub>Console A: its turn, with the movement range shown</sub></td><td valign="top"><a href="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleB.png"><img src="images/digimon-anode-cathode-tamer-veedramon-version/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the enemy's turn"></a><br><sub>Console B: the same battlefield, told it is the enemy's turn</sub></td></tr>
+</table>
+

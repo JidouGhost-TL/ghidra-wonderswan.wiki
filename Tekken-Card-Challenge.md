@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/tekken-card-challenge/opening/f001152.png"><img src="images/tekken-card-challenge/opening/f001152.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f001270.png"><img src="images/tekken-card-challenge/opening/f001270.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f001810.png"><img src="images/tekken-card-challenge/opening/f001810.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f001976.png"><img src="images/tekken-card-challenge/opening/f001976.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f003206.png"><img src="images/tekken-card-challenge/opening/f003206.png" width="224" alt="Tekken Card Challenge screenshot"></a> <a href="images/tekken-card-challenge/opening/f006046.png"><img src="images/tekken-card-challenge/opening/f006046.png" width="224" alt="Tekken Card Challenge screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Tekken-Card-Challenge-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 63 pictures: [screenshot gallery](Tekken-Card-Challenge-Screenshots).
 
 ## Save data
 
@@ -37,6 +37,19 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each of the 23 save blocks carries its own check byte right after its data: the low 8 bits of (sum of the data bytes + 0x32), computed by f000:9a70 (options block: 3 bytes at 0x100, check at 0x103; adventure block: 29 bytes at 0x180, check at 0x19d; each of the 21 character records: 0x21 bytes, check in the last record byte). At boot, f000:9b60 (called from reset f000:00c9) rechecks every block and silently re-initialises any bad one to defaults, so a blank or corrupted SRAM is simply reformatted with no error message.
 
 **What the save holds:** 25 fields are mapped, including header check byte, current adventure character, characters available, adventure check byte, character record: stage, character record: stars, character record: next map area, character record: level, character record: check byte, not used by the game.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleA.png"><img src="images/tekken-card-challenge/link-play/consoleA.png" width="224" alt="Console A: Jin against Xiaoyu"></a><br><sub>Console A: Jin against Xiaoyu</sub></td><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleB.png"><img src="images/tekken-card-challenge/link-play/consoleB.png" width="224" alt="Console B: the same match from Xiaoyu's side"></a><br><sub>Console B: the same match from Xiaoyu's side</sub></td><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleA-2.png"><img src="images/tekken-card-challenge/link-play/consoleA-2.png" width="224" alt="Console A: Jin attacks"></a><br><sub>Console A: Jin attacks</sub></td></tr>
+<tr><td valign="top"><a href="images/tekken-card-challenge/link-play/consoleB-2.png"><img src="images/tekken-card-challenge/link-play/consoleB-2.png" width="224" alt="Console B: the same attack, seen from Xiaoyu's side"></a><br><sub>Console B: the same attack, seen from Xiaoyu's side</sub></td></tr>
+</table>
+
 
 ## Controls
 

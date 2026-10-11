@@ -31,3 +31,9 @@ Part of [Digimon Adventure (Campaign Limited Version)](Digimon-Adventure-Campaig
 <tr><td><a href="images/digimon-adventure-campaign-limited-version/playthrough/p028.png"><img src="images/digimon-adventure-campaign-limited-version/playthrough/p028.png" width="224" alt="Digimon Adventure (Campaign Limited Version)"></a></td><td><a href="images/digimon-adventure-campaign-limited-version/playthrough/p029.png"><img src="images/digimon-adventure-campaign-limited-version/playthrough/p029.png" width="224" alt="Digimon Adventure (Campaign Limited Version)"></a></td><td><a href="images/digimon-adventure-campaign-limited-version/playthrough/p030.png"><img src="images/digimon-adventure-campaign-limited-version/playthrough/p030.png" width="224" alt="Digimon Adventure (Campaign Limited Version)"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/digimon-adventure-campaign-limited-version/link-play/consoleA.png"><img src="images/digimon-adventure-campaign-limited-version/link-play/consoleA.png" width="224" alt="Console A: its turn, with the move and end commands"></a><br><sub>Console A: its turn, with the move and end commands</sub></td><td valign="top"><a href="images/digimon-adventure-campaign-limited-version/link-play/consoleB.png"><img src="images/digimon-adventure-campaign-limited-version/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the opponent's turn"></a><br><sub>Console B: the same battlefield, told it is the opponent's turn</sub></td></tr>
+</table>
+

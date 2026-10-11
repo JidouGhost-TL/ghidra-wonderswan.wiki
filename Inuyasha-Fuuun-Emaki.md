@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/inuyasha-fuuun-emaki/opening/f000166.png"><img src="images/inuyasha-fuuun-emaki/opening/f000166.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/opening/f000346.png"><img src="images/inuyasha-fuuun-emaki/opening/f000346.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f000600.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f000600.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f000884.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f000884.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f001096.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f001096.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f001194.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f001194.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 48 pictures: [screenshot gallery](Inuyasha-Fuuun-Emaki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Inuyasha-Fuuun-Emaki-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -76,7 +76,14 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 Two players can play against each other with two consoles and a link cable.
 Modes: 対戦.
 Menu text: 物語/対戦/百人抜き.
-Inferred from the game's link code; not yet confirmed.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/inuyasha-fuuun-emaki/link-play/consoleA.png"><img src="images/inuyasha-fuuun-emaki/link-play/consoleA.png" width="224" alt="Console A: controls the red fighter"></a><br><sub>Console A: controls the red fighter</sub></td><td valign="top"><a href="images/inuyasha-fuuun-emaki/link-play/consoleB.png"><img src="images/inuyasha-fuuun-emaki/link-play/consoleB.png" width="224" alt="Console B: controls the blue fighter in the same arena"></a><br><sub>Console B: controls the blue fighter in the same arena</sub></td></tr>
+</table>
+
 
 ## Controls
 

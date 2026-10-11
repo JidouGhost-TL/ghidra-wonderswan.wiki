@@ -97,7 +97,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 Two players can play against each other with two consoles and a link cable.
 Modes: link battle (DEBUG NETWORK test).
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

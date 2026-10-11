@@ -26,6 +26,12 @@ Part of [Bakusou Dekotora Densetsu for WonderSwan](Bakusou-Dekotora-Densetsu-for
 <tr><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p013.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p013.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan"></a></td><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p014.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/playthrough/p014.png" width="224" alt="Bakusou Dekotora Densetsu for WonderSwan"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleA.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: the two-truck race, same clock on both consoles"></a><br><sub>Console A: the two-truck race, same clock on both consoles</sub></td><td valign="top"><a href="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleB.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: the same moment, with the two trucks in swapped lanes"></a><br><sub>Console B: the same moment, with the two trucks in swapped lanes</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

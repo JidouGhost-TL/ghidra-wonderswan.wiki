@@ -22,6 +22,13 @@ Part of [Shougi Touryuumon](Shougi-Touryuumon); all games: [Home](Home). Emulato
 <tr><td><a href="images/shougi-touryuumon/playthrough/p001.png"><img src="images/shougi-touryuumon/playthrough/p001.png" width="224" alt="Shougi Touryuumon"></a></td><td><a href="images/shougi-touryuumon/playthrough/p002.png"><img src="images/shougi-touryuumon/playthrough/p002.png" width="224" alt="Shougi Touryuumon"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleA.png"><img src="images/shougi-touryuumon/link-play/consoleA.png" width="224" alt="Console A: its turn to move"></a><br><sub>Console A: its turn to move</sub></td><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleB.png"><img src="images/shougi-touryuumon/link-play/consoleB.png" width="224" alt="Console B: the board from the other side, waiting while the opponent thinks"></a><br><sub>Console B: the board from the other side, waiting while the opponent thinks</sub></td><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleA-2.png"><img src="images/shougi-touryuumon/link-play/consoleA-2.png" width="224" alt="Console A: after its pawn move, waiting"></a><br><sub>Console A: after its pawn move, waiting</sub></td></tr>
+<tr><td valign="top"><a href="images/shougi-touryuumon/link-play/consoleB-2.png"><img src="images/shougi-touryuumon/link-play/consoleB-2.png" width="224" alt="Console B: the pawn move arrives; now its turn"></a><br><sub>Console B: the pawn move arrives; now its turn</sub></td></tr>
+</table>
+
 ## Debug and hidden features (12)
 
 <table>

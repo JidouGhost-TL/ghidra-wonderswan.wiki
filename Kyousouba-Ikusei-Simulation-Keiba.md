@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-co
 
 <a href="images/kyousouba-ikusei-simulation-keiba/opening/f000074.png"><img src="images/kyousouba-ikusei-simulation-keiba/opening/f000074.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/opening/f000256.png"><img src="images/kyousouba-ikusei-simulation-keiba/opening/f000256.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f000564.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f001272.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f001986.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a> <a href="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png"><img src="images/kyousouba-ikusei-simulation-keiba/title-menus/f002320.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Kyousouba-Ikusei-Simulation-Keiba-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](Kyousouba-Ikusei-Simulation-Keiba-Screenshots).
 
 ## Passwords and codes
 
@@ -68,7 +68,15 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 Two players can play against each other with two consoles and a link cable.
 Modes: 対戦 (registered horses).
 Menu text: 始めから/続きから/対戦; 対戦用に登録しました.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA.png" width="224" alt="Console A: asked to press A to start"></a><br><sub>Console A: asked to press A to start</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB.png" width="224" alt="Console B: asked to choose send or receive"></a><br><sub>Console B: asked to choose send or receive</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA-2.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA-2.png" width="224" alt="Console A: sending finished"></a><br><sub>Console A: sending finished</sub></td></tr>
+<tr><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB-2.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB-2.png" width="224" alt="Console B: receiving finished"></a><br><sub>Console B: receiving finished</sub></td></tr>
+</table>
+
 
 ## Controls
 

@@ -103,7 +103,7 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 Two players can play against each other with two consoles and a link cable.
 Modes: link restart (init-ab-linkmode).
-**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, not real hardware). These tests used prepared input; this is not a live two-player emulator setup.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
 Screenshots from the two-console test:
 

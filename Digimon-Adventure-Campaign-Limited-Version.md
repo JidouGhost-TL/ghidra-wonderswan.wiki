@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#
 
 <a href="images/digimon-adventure-campaign-limited-version/opening/f000114.png"><img src="images/digimon-adventure-campaign-limited-version/opening/f000114.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot"></a> <a href="images/digimon-adventure-campaign-limited-version/title-menus/f000544.png"><img src="images/digimon-adventure-campaign-limited-version/title-menus/f000544.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot"></a> <a href="images/digimon-adventure-campaign-limited-version/title-menus/f000624.png"><img src="images/digimon-adventure-campaign-limited-version/title-menus/f000624.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot"></a> <a href="images/digimon-adventure-campaign-limited-version/title-menus/f001216.png"><img src="images/digimon-adventure-campaign-limited-version/title-menus/f001216.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot"></a> <a href="images/digimon-adventure-campaign-limited-version/title-menus/f001280.png"><img src="images/digimon-adventure-campaign-limited-version/title-menus/f001280.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot"></a> <a href="images/digimon-adventure-campaign-limited-version/title-menus/f003710.png"><img src="images/digimon-adventure-campaign-limited-version/title-menus/f003710.png" width="224" alt="Digimon Adventure (Campaign Limited Version) screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Digimon-Adventure-Campaign-Limited-Version-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Digimon-Adventure-Campaign-Limited-Version-Screenshots).
 
 ## Save data
 
@@ -42,7 +42,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 Two players can trade or exchange with two consoles and a link cable.
 Modes: link gift/mailbox.
-Inferred from the game's link code; not yet confirmed.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+In our test this needed a one-byte patch so Continue opens the link arena; the normal way in was not shown.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/digimon-adventure-campaign-limited-version/link-play/consoleA.png"><img src="images/digimon-adventure-campaign-limited-version/link-play/consoleA.png" width="224" alt="Console A: its turn, with the move and end commands"></a><br><sub>Console A: its turn, with the move and end commands</sub></td><td valign="top"><a href="images/digimon-adventure-campaign-limited-version/link-play/consoleB.png"><img src="images/digimon-adventure-campaign-limited-version/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the opponent's turn"></a><br><sub>Console B: the same battlefield, told it is the opponent's turn</sub></td></tr>
+</table>
+
 
 ## Controls
 

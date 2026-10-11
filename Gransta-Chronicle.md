@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/gransta-chronicle/opening/f000108.png"><img src="images/gransta-chronicle/opening/f000108.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/title-menus/f000468.png"><img src="images/gransta-chronicle/title-menus/f000468.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000560.png"><img src="images/gransta-chronicle/opening/f000560.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f000740.png"><img src="images/gransta-chronicle/opening/f000740.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001460.png"><img src="images/gransta-chronicle/opening/f001460.png" width="224" alt="Gransta Chronicle screenshot"></a> <a href="images/gransta-chronicle/opening/f001568.png"><img src="images/gransta-chronicle/opening/f001568.png" width="224" alt="Gransta Chronicle screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Gransta-Chronicle-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 61 pictures: [screenshot gallery](Gransta-Chronicle-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -77,6 +77,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the three save blocks ends with a 16-bit checksum stored little-endian right after the block: the sum of all block bytes plus 0xFF, masked to 16 bits (field block 4E22-6C35 summed at 6C36, event block 6C38-70E7 at 70E8, party block 70EA-7EF9 at 7EFA). On mismatch the title screen treats the save as absent (CONTINUE stays unavailable). Writers e000:10F8/2AB8/F980, checkers e000:1121/2AE1/F9A9 via e000:0FE2.
 
 **What the save holds:** 63 fields are mapped, including live game memory (not save data), save marker, field snapshot: overlap with event block, field snapshot checksum, event: script data segment, event block checksum, party size, party member 1: character number, party member 1: name, party member 1: level, party member 1: experience, party member 1: experience for next level, party member 1: base battle stats, party member 1: HP and more.
+
+## Link play
+
+Two players can trade or exchange with two consoles and a link cable.
+Menu text: COMMUNICATION ERROR!!.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/gransta-chronicle/link-play/consoleA.png"><img src="images/gransta-chronicle/link-play/consoleA.png" width="224" alt="Console A (host): offers 1000 coins"></a><br><sub>Console A (host): offers 1000 coins</sub></td><td valign="top"><a href="images/gransta-chronicle/link-play/consoleB.png"><img src="images/gransta-chronicle/link-play/consoleB.png" width="224" alt="Console B (guest): the 1000-coin offer arrives"></a><br><sub>Console B (guest): the 1000-coin offer arrives</sub></td><td valign="top"><a href="images/gransta-chronicle/link-play/consoleA-2.png"><img src="images/gransta-chronicle/link-play/consoleA-2.png" width="224" alt="Console A: the trade is done"></a><br><sub>Console A: the trade is done</sub></td></tr>
+<tr><td valign="top"><a href="images/gransta-chronicle/link-play/consoleB-2.png"><img src="images/gransta-chronicle/link-play/consoleB-2.png" width="224" alt="Console B: the trade is done; its coins rise from 3000 to 4000"></a><br><sub>Console B: the trade is done; its coins rise from 3000 to 4000</sub></td></tr>
+</table>
+
 
 ## Controls
 

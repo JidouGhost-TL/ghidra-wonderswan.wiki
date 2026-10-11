@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/armored-unit/opening/f000046.png"><img src="images/armored-unit/opening/f000046.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000256.png"><img src="images/armored-unit/title-menus/f000256.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000436.png"><img src="images/armored-unit/title-menus/f000436.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f000944.png"><img src="images/armored-unit/title-menus/f000944.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001138.png"><img src="images/armored-unit/title-menus/f001138.png" width="224" alt="Armored Unit screenshot"></a> <a href="images/armored-unit/title-menus/f001212.png"><img src="images/armored-unit/title-menus/f001212.png" width="224" alt="Armored Unit screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Armored-Unit-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Armored-Unit-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -135,7 +135,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 Two players can play against each other with two consoles and a link cable.
 Modes: duel link.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/armored-unit/link-play/consoleA.png"><img src="images/armored-unit/link-play/consoleA.png" width="224" alt="Console A: the linked duel; its own unit has 20 energy"></a><br><sub>Console A: the linked duel; its own unit has 20 energy</sub></td><td valign="top"><a href="images/armored-unit/link-play/consoleB.png"><img src="images/armored-unit/link-play/consoleB.png" width="224" alt="Console B: the same duel; its own unit, with 25 energy, is in the far corner"></a><br><sub>Console B: the same duel; its own unit, with 25 energy, is in the far corner</sub></td></tr>
+</table>
+
 
 ## Controls
 

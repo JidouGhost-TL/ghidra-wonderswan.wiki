@@ -31,6 +31,13 @@ Part of [Kurupara](Kurupara); all games: [Home](Home). Emulator screenshots of t
 <tr><td><a href="images/kurupara/playthrough/p013.png"><img src="images/kurupara/playthrough/p013.png" width="144" alt="Kurupara"></a></td><td><a href="images/kurupara/playthrough/p014.png"><img src="images/kurupara/playthrough/p014.png" width="144" alt="Kurupara"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/kurupara/link-play/consoleA.png"><img src="images/kurupara/link-play/consoleA.png" width="224" alt="Console A: the versus screen as player 1"></a><br><sub>Console A: the versus screen as player 1</sub></td><td valign="top"><a href="images/kurupara/link-play/consoleB.png"><img src="images/kurupara/link-play/consoleB.png" width="224" alt="Console B: the same screen as player 2"></a><br><sub>Console B: the same screen as player 2</sub></td><td valign="top"><a href="images/kurupara/link-play/consoleA-2.png"><img src="images/kurupara/link-play/consoleA-2.png" width="224" alt="Console A: its own puzzle board"></a><br><sub>Console A: its own puzzle board</sub></td></tr>
+<tr><td valign="top"><a href="images/kurupara/link-play/consoleB-2.png"><img src="images/kurupara/link-play/consoleB-2.png" width="224" alt="Console B: a different board, with both players shown at the side"></a><br><sub>Console B: a different board, with both players shown at the side</sub></td></tr>
+</table>
+
 ## Debug and hidden features (2)
 
 <table>

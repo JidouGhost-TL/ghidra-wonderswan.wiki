@@ -28,10 +28,7 @@ No checksum over the save blocks was found.
 
 ## Link play
 
-Data can be copied from one console to another with a link cable.
-Modes: Haro toy data via serial.
-Menu text: ハロのデータを読み込めません。シリアルを確認してから.
-Seen on screen in our own play of the game.
+The cable port talks to an accessory toy, not to a second console; two consoles do not link in this game.
 
 ## Controls
 

@@ -31,3 +31,10 @@ Part of [Hanafuda Shiyouyo](Hanafuda-Shiyouyo); all games: [Home](Home). Emulato
 <tr><td><a href="images/hanafuda-shiyouyo/playthrough/p028.png"><img src="images/hanafuda-shiyouyo/playthrough/p028.png" width="224" alt="Hanafuda Shiyouyo"></a></td><td><a href="images/hanafuda-shiyouyo/playthrough/p029.png"><img src="images/hanafuda-shiyouyo/playthrough/p029.png" width="224" alt="Hanafuda Shiyouyo"></a></td><td><a href="images/hanafuda-shiyouyo/playthrough/p030.png"><img src="images/hanafuda-shiyouyo/playthrough/p030.png" width="224" alt="Hanafuda Shiyouyo"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleA.png"><img src="images/hanafuda-shiyouyo/link-play/consoleA.png" width="224" alt="Console A: deciding the dealer; its own portrait on the left"></a><br><sub>Console A: deciding the dealer; its own portrait on the left</sub></td><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleB.png"><img src="images/hanafuda-shiyouyo/link-play/consoleB.png" width="224" alt="Console B: the same screen with the two portraits swapped"></a><br><sub>Console B: the same screen with the two portraits swapped</sub></td><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleA-2.png"><img src="images/hanafuda-shiyouyo/link-play/consoleA-2.png" width="224" alt="Console A: the shared field and its own hand"></a><br><sub>Console A: the shared field and its own hand</sub></td></tr>
+<tr><td valign="top"><a href="images/hanafuda-shiyouyo/link-play/consoleB-2.png"><img src="images/hanafuda-shiyouyo/link-play/consoleB-2.png" width="224" alt="Console B: the same field, with a different hand"></a><br><sub>Console B: the same field, with a different hand</sub></td></tr>
+</table>
+

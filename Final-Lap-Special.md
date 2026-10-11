@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/final-lap-special/opening/f000120.png"><img src="images/final-lap-special/opening/f000120.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/opening/f000300.png"><img src="images/final-lap-special/opening/f000300.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/opening/f000420.png"><img src="images/final-lap-special/opening/f000420.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000674.png"><img src="images/final-lap-special/title-menus/f000674.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000796.png"><img src="images/final-lap-special/title-menus/f000796.png" width="224" alt="Final Lap Special screenshot"></a> <a href="images/final-lap-special/title-menus/f000972.png"><img src="images/final-lap-special/title-menus/f000972.png" width="224" alt="Final Lap Special screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Final-Lap-Special-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 44 pictures: [screenshot gallery](Final-Lap-Special-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -47,7 +47,14 @@ A leftover developer start-up check from a separate, unused part of the program.
 Two players can play against each other with two consoles and a link cable.
 Modes: VS MODE (P1 vs P2).
 Menu text: VS MODE.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/final-lap-special/link-play/consoleA.png"><img src="images/final-lap-special/link-play/consoleA.png" width="224" alt="Console A: the red car at the start"></a><br><sub>Console A: the red car at the start</sub></td><td valign="top"><a href="images/final-lap-special/link-play/consoleB.png"><img src="images/final-lap-special/link-play/consoleB.png" width="224" alt="Console B: the blue car, with A's red car (1P) beside it"></a><br><sub>Console B: the blue car, with A's red car (1P) beside it</sub></td></tr>
+</table>
+
 
 ## Controls
 

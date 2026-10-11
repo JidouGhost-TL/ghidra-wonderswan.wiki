@@ -43,7 +43,7 @@ No checksum over the save blocks was found.
 Two players can play against each other with two consoles and a link cable.
 Modes: ともだちとバトル (Ver1.5とバトル / バトスピとバトル).
 Menu text: ともだちとバトル.
-Seen on screen in our own play of the game.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

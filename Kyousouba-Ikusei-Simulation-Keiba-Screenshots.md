@@ -27,6 +27,13 @@ Part of [Kyousouba Ikusei Simulation: Keiba](Kyousouba-Ikusei-Simulation-Keiba);
 <tr><td><a href="images/kyousouba-ikusei-simulation-keiba/playthrough/p019.png"><img src="images/kyousouba-ikusei-simulation-keiba/playthrough/p019.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba"></a></td><td><a href="images/kyousouba-ikusei-simulation-keiba/playthrough/p020.png"><img src="images/kyousouba-ikusei-simulation-keiba/playthrough/p020.png" width="224" alt="Kyousouba Ikusei Simulation: Keiba"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA.png" width="224" alt="Console A: asked to press A to start"></a><br><sub>Console A: asked to press A to start</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB.png" width="224" alt="Console B: asked to choose send or receive"></a><br><sub>Console B: asked to choose send or receive</sub></td><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA-2.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleA-2.png" width="224" alt="Console A: sending finished"></a><br><sub>Console A: sending finished</sub></td></tr>
+<tr><td valign="top"><a href="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB-2.png"><img src="images/kyousouba-ikusei-simulation-keiba/link-play/consoleB-2.png" width="224" alt="Console B: receiving finished"></a><br><sub>Console B: receiving finished</sub></td></tr>
+</table>
+
 ## Password results (6)
 
 <table>

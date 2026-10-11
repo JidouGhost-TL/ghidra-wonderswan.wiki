@@ -24,6 +24,12 @@ Part of [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?](Meitantei-Conan-N
 <tr><td><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/playthrough/p010.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/playthrough/p010.png" width="144" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?"></a></td><td><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/playthrough/p011.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/playthrough/p011.png" width="224" alt="Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleA.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleA.png" width="224" alt="Console A: sending the whole save memory in the hidden tool"></a><br><sub>Console A: sending the whole save memory in the hidden tool</sub></td><td valign="top"><a href="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleB.png"><img src="images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/link-play/consoleB.png" width="224" alt="Console B: receiving, with the progress bar in step"></a><br><sub>Console B: receiving, with the progress bar in step</sub></td></tr>
+</table>
+
 ## Debug and hidden features (6)
 
 <table>

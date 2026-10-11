@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f000362.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f000362.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f000470.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f000470.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/opening/f022530.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/opening/f022530.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f000182.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f000182.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001024.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a> <a href="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001536.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/title-menus/f001536.png" width="224" alt="Kinnikuman Nisei: Choujin Seisenshi screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Kinnikuman-Nisei-Choujin-Seisenshi-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Kinnikuman-Nisei-Choujin-Seisenshi-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -87,6 +87,19 @@ A developer screen titled == SCENARIO DEBUG == that runs any story scene by its 
 <tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-debug-logic-no.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-debug-logic-no.png" width="224" alt="SCENARIO DEBUG: LOGIC NO. picks a story scene; A runs it."></a><br><sub>SCENARIO DEBUG: LOGIC NO. picks a story scene; A runs it.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-50-launched-kin2.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-50-launched-kin2.png" width="224" alt="LOGIC NO. 50: the story scene at the Hercules Factory plays."></a><br><sub>LOGIC NO. 50: the story scene at the Hercules Factory plays.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-52-launched.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-52-launched.png" width="224" alt="LOGIC NO. 52: the story scene at Mihari Park plays."></a><br><sub>LOGIC NO. 52: the story scene at Mihari Park plays.</sub></td></tr>
 <tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51.png" width="224" alt="SCENARIO DEBUG with LOGIC NO. raised from 50 to 51 by X2"></a><br><sub>SCENARIO DEBUG with LOGIC NO. raised from 50 to 51 by X2</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-run.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-run.png" width="224" alt="A runs story scene 51: the ヘラクレス・ファクトリー location card"></a><br><sub>A runs story scene 51: the ヘラクレス・ファクトリー location card</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-talk.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-talk.png" width="224" alt="Scene 51 continues into its dialogue (ファクトリー卒業 おめでとう!)"></a><br><sub>Scene 51 continues into its dialogue (ファクトリー卒業 おめでとう!)</sub></td></tr>
 </table>
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+In our test this needed a timing patch on one console so the two consoles do not call each other at the same moment.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleA.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleA.png" width="224" alt="Console A: picks a move level, its wrestler on the left"></a><br><sub>Console A: picks a move level, its wrestler on the left</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleB.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/link-play/consoleB.png" width="224" alt="Console B: the same bout from the other side, choosing a throw"></a><br><sub>Console B: the same bout from the other side, choosing a throw</sub></td></tr>
+</table>
+
 
 ## Controls
 

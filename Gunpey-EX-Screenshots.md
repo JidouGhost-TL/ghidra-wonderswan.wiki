@@ -29,3 +29,10 @@ Part of [Gunpey EX](Gunpey-EX); all games: [Home](Home). Emulator screenshots of
 <tr><td><a href="images/gunpey-ex/playthrough/p028.png"><img src="images/gunpey-ex/playthrough/p028.png" width="144" alt="Gunpey EX"></a></td><td><a href="images/gunpey-ex/playthrough/p029.png"><img src="images/gunpey-ex/playthrough/p029.png" width="144" alt="Gunpey EX"></a></td><td><a href="images/gunpey-ex/playthrough/p030.png"><img src="images/gunpey-ex/playthrough/p030.png" width="144" alt="Gunpey EX"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/gunpey-ex/link-play/consoleA.png"><img src="images/gunpey-ex/link-play/consoleA.png" width="224" alt="Console A: loses the round"></a><br><sub>Console A: loses the round</sub></td><td valign="top"><a href="images/gunpey-ex/link-play/consoleB.png"><img src="images/gunpey-ex/link-play/consoleB.png" width="224" alt="Console B: wins at the same moment, told over the cable"></a><br><sub>Console B: wins at the same moment, told over the cable</sub></td><td valign="top"><a href="images/gunpey-ex/link-play/consoleA-2.png"><img src="images/gunpey-ex/link-play/consoleA-2.png" width="224" alt="Console A: results, no wins and one loss"></a><br><sub>Console A: results, no wins and one loss</sub></td></tr>
+<tr><td valign="top"><a href="images/gunpey-ex/link-play/consoleB-2.png"><img src="images/gunpey-ex/link-play/consoleB-2.png" width="224" alt="Console B: results, one win and no losses"></a><br><sub>Console B: results, one win and no losses</sub></td></tr>
+</table>
+

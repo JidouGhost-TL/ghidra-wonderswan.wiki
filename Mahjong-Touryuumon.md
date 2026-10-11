@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mahjong-touryuumon/opening/f000064.png"><img src="images/mahjong-touryuumon/opening/f000064.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f000424.png"><img src="images/mahjong-touryuumon/opening/f000424.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f001144.png"><img src="images/mahjong-touryuumon/opening/f001144.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f003484.png"><img src="images/mahjong-touryuumon/opening/f003484.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/opening/f011764.png"><img src="images/mahjong-touryuumon/opening/f011764.png" width="224" alt="Mahjong Touryuumon screenshot"></a> <a href="images/mahjong-touryuumon/title-menus/f000244.png"><img src="images/mahjong-touryuumon/title-menus/f000244.png" width="224" alt="Mahjong Touryuumon screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Mahjong-Touryuumon-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Mahjong-Touryuumon-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -105,7 +105,15 @@ Save code (segment:offset): writes `4000:102c`, `4000:0ff1`, `4000:f5e9`, `4000:
 
 Two players can play against each other with two consoles and a link cable.
 Modes: versus link.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleA.png"><img src="images/mahjong-touryuumon/link-play/consoleA.png" width="224" alt="Console A: its own seat and hand at the bottom"></a><br><sub>Console A: its own seat and hand at the bottom</sub></td><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleB.png"><img src="images/mahjong-touryuumon/link-play/consoleB.png" width="224" alt="Console B: the same table from another seat, with a different hand"></a><br><sub>Console B: the same table from another seat, with a different hand</sub></td><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleA-2.png"><img src="images/mahjong-touryuumon/link-play/consoleA-2.png" width="224" alt="Console A: the first discards"></a><br><sub>Console A: the first discards</sub></td></tr>
+<tr><td valign="top"><a href="images/mahjong-touryuumon/link-play/consoleB-2.png"><img src="images/mahjong-touryuumon/link-play/consoleB-2.png" width="224" alt="Console B: the same discards, seen from its own seat"></a><br><sub>Console B: the same discards, seen from its own seat</sub></td></tr>
+</table>
+
 
 ## Controls
 

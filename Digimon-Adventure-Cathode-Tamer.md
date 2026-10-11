@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/digimon-adventure-cathode-tamer/opening/f000114.png"><img src="images/digimon-adventure-cathode-tamer/opening/f000114.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f000544.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f000544.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f000624.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f000624.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f001216.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f001216.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f001280.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f001280.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f003710.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f003710.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](Digimon-Adventure-Cathode-Tamer-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Digimon-Adventure-Cathode-Tamer-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -60,7 +60,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 Two players can trade or exchange with two consoles and a link cable.
 Modes: link gift/mailbox.
-Inferred from the game's link code; not yet confirmed.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+In our test this needed a one-byte patch on both consoles so Continue opens the link arena.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/digimon-adventure-cathode-tamer/link-play/consoleA.png"><img src="images/digimon-adventure-cathode-tamer/link-play/consoleA.png" width="224" alt="Console A: its turn, with the movement range shown"></a><br><sub>Console A: its turn, with the movement range shown</sub></td><td valign="top"><a href="images/digimon-adventure-cathode-tamer/link-play/consoleB.png"><img src="images/digimon-adventure-cathode-tamer/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the opponent's turn"></a><br><sub>Console B: the same battlefield, told it is the opponent's turn</sub></td></tr>
+</table>
+
 
 ## Controls
 

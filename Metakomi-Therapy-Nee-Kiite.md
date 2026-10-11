@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/metakomi-therapy-nee-kiite/opening/f019518.png"><img src="images/metakomi-therapy-nee-kiite/opening/f019518.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000042.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000042.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000412.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000412.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f000602.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f000602.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f001162.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001162.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a> <a href="images/metakomi-therapy-nee-kiite/title-menus/f001530.png"><img src="images/metakomi-therapy-nee-kiite/title-menus/f001530.png" width="224" alt="Metakomi Therapy: Nee Kiite! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Metakomi-Therapy-Nee-Kiite-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Metakomi-Therapy-Nee-Kiite-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -95,7 +95,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 Two players can trade or exchange with two consoles and a link cable.
 Modes: link data merge.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleA.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleA.png" width="224" alt="Console A: waits"></a><br><sub>Console A: waits</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleB.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleB.png" width="224" alt="Console B: types a short message"></a><br><sub>Console B: types a short message</sub></td><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleA-2.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleA-2.png" width="224" alt="Console A: the message typed on B appears"></a><br><sub>Console A: the message typed on B appears</sub></td></tr>
+<tr><td valign="top"><a href="images/metakomi-therapy-nee-kiite/link-play/consoleB-2.png"><img src="images/metakomi-therapy-nee-kiite/link-play/consoleB-2.png" width="224" alt="Console B: whispers during the call"></a><br><sub>Console B: whispers during the call</sub></td></tr>
+</table>
+
 
 ## Controls
 

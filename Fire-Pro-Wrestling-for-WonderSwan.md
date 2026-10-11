@@ -88,7 +88,7 @@ No checksum over the save blocks was found.
 Two players can play against each other with two consoles and a link cable.
 Modes: 通信対戦, ファイヤーゲート.
 Menu text: レスラーエディット/通信対戦/ファイヤーゲート; ケーブルを接続してＡボタンを押し.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
 
 ## Controls
 

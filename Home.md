@@ -78,7 +78,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Digimon Tamers: Brave Tamer](Digimon-Tamers-Brave-Tamer) | デジモンテイマーズ ブレイブテイマー | Color | 2001 | **Save file + format** · **Online (WonderGate)** |
 | [Digimon Tamers: Digimon Medley](Digimon-Tamers-Digimon-Medley) | デジモンテイマーズ デジモンメドレー | Color | 2001 | technical notes |
 | [Digimon Ver. WonderSwan](Digimon-Ver-WonderSwan) | デジタルモンスター Ver. ワンダースワン | mono | release date unknown | **Debug menus ×1** · **Save file + format** |
-| [Digital Monster Card Game Ver. WonderSwan Color](Digital-Monster-Card-Game-Ver-WonderSwan-Color) | デジタルモンスター カードゲーム Ver. WonderSwanColor | Color | 2002 | **Debug menus ×2** · **Save file + format** |
+| [Digital Monster Card Game Ver. WonderSwan Color](Digital-Monster-Card-Game-Ver-WonderSwan-Color) | デジタルモンスター カードゲーム Ver. WonderSwanColor | Color | 2002 | **Debug menus ×2** · **Save file + format** · **Link play (versus)** |
 | [Digital Monster Ver. WonderSwan](Digital-Monster-Ver-WonderSwan) | デジタルモンスター Ver. ワンダースワン | mono | 1999 | **Save file + format** |
 | [Digital Monster: D-Project](Digital-Monster-D-Project) | デジタルモンスター ディープロジェクト | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
 | [Digital Partner](Digital-Partner) | デジタルパートナー | mono | 2000 | **Debug menus ×8** · **Save file + format** · **Link play (trade)** |
@@ -118,17 +118,17 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Golden Axe](Golden-Axe) | ゴールデンアックス | Color | 2002 | **Debug menus ×1** · **Hidden features ×1** · **Link play (versus)** |
 | [Gomoku Narabe & Reversi Touryuumon](Gomoku-Narabe-and-Reversi-Touryuumon) | 五目並べ&リバーシ 登龍門 | mono | 2000 | **Debug menus ×3** · **Save file + format** · **Link play (versus)** |
 | [Gorakuou Tango!](Gorakuou-Tango) | 語楽王 TANGO! | mono | 1999 | **Hidden features ×1** · **Save notes** |
-| [Gransta Chronicle](Gransta-Chronicle) | グランスタ クロニクル | Color | 2002 | **Hidden features ×1** · **Save file + format** |
+| [Gransta Chronicle](Gransta-Chronicle) | グランスタ クロニクル | Color | 2002 | **Hidden features ×1** · **Save file + format** · **Link play (trade)** |
 | [Guilty Gear Petit](Guilty-Gear-Petit) | GUILTY GEAR PETIT | Color | 2001 | **Link play (versus)** |
 | [Guilty Gear Petit 2](Guilty-Gear-Petit-2) | GUILTY GEAR PETIT2 | Color | 2001 | **Save notes** |
 | [Gunpey](Gunpey) | GUNPEY | mono | 1999 | **Debug menus ×4** · **Link play (versus)** |
-| [Gunpey EX](Gunpey-EX) | GUNPEY EX | Color | 2000 | **Save file + format** · **Online (WonderGate)** |
+| [Gunpey EX](Gunpey-EX) | GUNPEY EX | Color | 2000 | **Save file + format** · **Online (WonderGate)** · **Link play (versus)** |
 
 ### H
 
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
-| [Hanafuda Shiyouyo](Hanafuda-Shiyouyo) | 花札しようよ | mono | 2000 | **Save file + format** |
+| [Hanafuda Shiyouyo](Hanafuda-Shiyouyo) | 花札しようよ | mono | 2000 | **Save file + format** · **Link play (versus)** |
 | [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare) | 半熟英雄 ああ、世界よ半熟なれ…!! | Color | 2002 | **Save file + format** |
 | [Harobots](Harobots) | Harobots 〜ハロボッツ〜 | mono | 1999 | **Save notes** · **Link play (copy)** |
 | [Hataraku Chocobo](Hataraku-Chocobo) | はたらくチョコボ | Color | 2000 | **Save file + format** · **Link play (trade)** |
@@ -163,10 +163,10 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Kidou Senshi Gundam Vol. 2: Jaburo](Kidou-Senshi-Gundam-Vol-2-Jaburo) | 機動戦士ガンダムVol.2 JABURO | Color | 2001 | **Save file + format** · **Online (WonderGate)** |
 | [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu) | 機動戦士ガンダムVol.3 A BAOA QU | Color | 2002 | **Save notes** · **Online (WonderGate)** |
 | [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha) | 機動戦士ガンダム ギレンの野望 特別編 蒼き星の覇者 | Color | 2003 | **Save file + format** |
-| [Kinnikuman Nisei: Choujin Seisenshi](Kinnikuman-Nisei-Choujin-Seisenshi) | キン肉マンII世 超人聖戦史 | Color | 2003 | **Debug menus ×3** |
+| [Kinnikuman Nisei: Choujin Seisenshi](Kinnikuman-Nisei-Choujin-Seisenshi) | キン肉マンII世 超人聖戦史 | Color | 2003 | **Debug menus ×3** · **Link play (versus)** |
 | [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match) | キン肉マンII世 ドリームタッグマッチ | Color | 2002 | **Save file + format** · **Link play (versus)** |
 | [Kiss yori...: Seaside Serenade](Kiss-yori-Seaside-Serenade) | KISSより… 〜Seaside Serenade〜 | mono | 1999 | **Save file + format** |
-| [Kosodate Quiz: Dokodemo My Angel](Kosodate-Quiz-Dokodemo-My-Angel) | 子育てクイズ どこでもマイエンジェル | mono | 1999 | **Debug menus ×1** · **Save file + format** |
+| [Kosodate Quiz: Dokodemo My Angel](Kosodate-Quiz-Dokodemo-My-Angel) | 子育てクイズ どこでもマイエンジェル | mono | 1999 | **Debug menus ×1** · **Save file + format** · **Link play (copy)** |
 | [Kurupara](Kurupara) | くるパラ | Color | 2001 | **Hidden features ×1** · **Save file + format** · **Link play (versus)** |
 | [Kyousouba Ikusei Simulation: Keiba](Kyousouba-Ikusei-Simulation-Keiba) | 競走馬育成シミュレーション KEIBA | mono | 1999 | **Passwords ×1** · **Save file + format** · **Link play (versus)** |
 
@@ -271,7 +271,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori) | 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜 | Color | 2000 | **Passwords ×1** · **Save file + format** · **Link play (versus)** |
 | [Senkaiden: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-TV-Animation-Senkaiden-Houshin-Engi-Yori) | 仙界伝 〜TVアニメーション仙界伝封神演義より〜 | mono | 2000 | **Link play (versus)** |
 | [Sennou Millennium](Sennou-Millennium) | 線脳 MILLENNIUM | mono | 2000 | **Save file + format** · **Online (WonderGate)** |
-| [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi) | シャーマンキング 未来への意志 | Color | 2002 | **Debug menus ×1** · **Save file + format** |
+| [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi) | シャーマンキング 未来への意志 | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Link play (trade)** |
 | [Shanghai Pocket](Shanghai-Pocket) | 上海Pocket | mono | 1999 | **Debug menus ×2** · **Save file + format** |
 | [Shin Nihon Pro Wrestling: Toukon Retsuden](Shin-Nihon-Pro-Wrestling-Toukon-Retsuden) | 新日本プロレスリング闘魂烈伝 | mono | 1999 | **Debug menus ×1** |
 | [Shougi Touryuumon](Shougi-Touryuumon) | 将棋登龍門 | mono | 1999 (uncertain) | **Debug menus ×2** · **Save file + format** · **Link play (versus)** |
@@ -295,8 +295,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 |---|---|---|---|---|
 | [Taikyoku Igo: Heisei Kiin](Taikyoku-Igo-Heisei-Kiin) | 対局囲碁 平成棋院 | mono | 2000 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
 | [Tanjou Debut for WonderSwan](Tanjou-Debut-for-WonderSwan) | 誕生 〜Debut〜 for ワンダースワン | mono | 2000 | technical notes |
-| [Tare Panda no Gunpey](Tare-Panda-no-Gunpey) | たれぱんだのぐんぺい | mono | 1999 | **Debug menus ×4** · **Online (WonderGate)** |
-| [Tekken Card Challenge](Tekken-Card-Challenge) | 鉄拳 カードチャレンジ | mono | 1999 | **Save file + format** |
+| [Tare Panda no Gunpey](Tare-Panda-no-Gunpey) | たれぱんだのぐんぺい | mono | 1999 | **Debug menus ×4** · **Online (WonderGate)** · **Link play (versus)** |
+| [Tekken Card Challenge](Tekken-Card-Challenge) | 鉄拳 カードチャレンジ | mono | 1999 | **Save file + format** · **Link play (versus)** |
 | [Tenori-on](Tenori-on) | TENORI-ON | mono | release date unknown | **Save file + format** · **Homebrew / exhibition release** |
 | [Terrors](Terrors) | TERRORS | mono | 1999 | **Save file + format** |
 | [Terrors 2](Terrors-2) | TERRORS2 | Color | 2000 | **Save file + format** · **Online (WonderGate)** |
@@ -335,7 +335,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord) | ウィザードリィ シナリオ1 狂王の試練場 | Color | 2001 | **Save file + format** · **Online (WonderGate)** · **Link play (copy)** |
 | [Wonder Classic](Wonder-Classic) | ナムコワンダークラシック | Color | 2001 | **Debug menus ×4** · **Online (WonderGate)** |
 | [Wonder Stadium](Wonder-Stadium) | ワンダースタジアム | mono | 1999 | **Save notes** |
-| [Wonder Stadium '99](Wonder-Stadium-99) | ワンダースタジアム'99 | mono | 1999 | technical notes |
+| [Wonder Stadium '99](Wonder-Stadium-99) | ワンダースタジアム'99 | mono | 1999 | **Link play (versus)** |
 | [WonderSwan Handy Sonar](WonderSwan-Handy-Sonar) | ワンダースワンハンディーソナー | mono | 1999 | technical notes |
 
 ### X

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online feat
 
 <a href="images/gunpey-ex/opening/f000044.png"><img src="images/gunpey-ex/opening/f000044.png" width="224" alt="Gunpey EX screenshot"></a> <a href="images/gunpey-ex/title-menus/f000224.png"><img src="images/gunpey-ex/title-menus/f000224.png" width="224" alt="Gunpey EX screenshot"></a> <a href="images/gunpey-ex/title-menus/f002882.png"><img src="images/gunpey-ex/title-menus/f002882.png" width="224" alt="Gunpey EX screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 35 pictures: [screenshot gallery](Gunpey-EX-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Gunpey-EX-Screenshots).
 
 ## Save data
 
@@ -50,6 +50,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a).
 
 **What the save holds:** 97 fields are mapped, including magic, endless best score, endless best panels, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, play counter copy, panel count and more.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: WG score ranking.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/gunpey-ex/link-play/consoleA.png"><img src="images/gunpey-ex/link-play/consoleA.png" width="224" alt="Console A: loses the round"></a><br><sub>Console A: loses the round</sub></td><td valign="top"><a href="images/gunpey-ex/link-play/consoleB.png"><img src="images/gunpey-ex/link-play/consoleB.png" width="224" alt="Console B: wins at the same moment, told over the cable"></a><br><sub>Console B: wins at the same moment, told over the cable</sub></td><td valign="top"><a href="images/gunpey-ex/link-play/consoleA-2.png"><img src="images/gunpey-ex/link-play/consoleA-2.png" width="224" alt="Console A: results, no wins and one loss"></a><br><sub>Console A: results, no wins and one loss</sub></td></tr>
+<tr><td valign="top"><a href="images/gunpey-ex/link-play/consoleB-2.png"><img src="images/gunpey-ex/link-play/consoleB-2.png" width="224" alt="Console B: results, one win and no losses"></a><br><sub>Console B: results, one win and no losses</sub></td></tr>
+</table>
+
 
 ## Online features
 

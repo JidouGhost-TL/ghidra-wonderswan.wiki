@@ -34,6 +34,13 @@ Part of [Gransta Chronicle](Gransta-Chronicle); all games: [Home](Home). Emulato
 <tr><td><a href="images/gransta-chronicle/playthrough/p028.png"><img src="images/gransta-chronicle/playthrough/p028.png" width="224" alt="Gransta Chronicle"></a></td><td><a href="images/gransta-chronicle/playthrough/p029.png"><img src="images/gransta-chronicle/playthrough/p029.png" width="224" alt="Gransta Chronicle"></a></td><td><a href="images/gransta-chronicle/playthrough/p030.png"><img src="images/gransta-chronicle/playthrough/p030.png" width="224" alt="Gransta Chronicle"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/gransta-chronicle/link-play/consoleA.png"><img src="images/gransta-chronicle/link-play/consoleA.png" width="224" alt="Console A (host): offers 1000 coins"></a><br><sub>Console A (host): offers 1000 coins</sub></td><td valign="top"><a href="images/gransta-chronicle/link-play/consoleB.png"><img src="images/gransta-chronicle/link-play/consoleB.png" width="224" alt="Console B (guest): the 1000-coin offer arrives"></a><br><sub>Console B (guest): the 1000-coin offer arrives</sub></td><td valign="top"><a href="images/gransta-chronicle/link-play/consoleA-2.png"><img src="images/gransta-chronicle/link-play/consoleA-2.png" width="224" alt="Console A: the trade is done"></a><br><sub>Console A: the trade is done</sub></td></tr>
+<tr><td valign="top"><a href="images/gransta-chronicle/link-play/consoleB-2.png"><img src="images/gransta-chronicle/link-play/consoleB-2.png" width="224" alt="Console B: the trade is done; its coins rise from 3000 to 4000"></a><br><sub>Console B: the trade is done; its coins rise from 3000 to 4000</sub></td></tr>
+</table>
+
 ## Debug and hidden features (7)
 
 <table>

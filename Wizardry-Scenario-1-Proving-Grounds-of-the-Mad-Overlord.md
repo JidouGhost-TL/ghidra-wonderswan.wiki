@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000096.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/opening/f000442.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000344.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000536.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000650.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a> <a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/title-menus/f000746.png" width="224" alt="Wizardry Scenario 1: Proving Grounds of the Mad Overlord screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 16 pictures: [screenshot gallery](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 20 pictures: [screenshot gallery](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -51,7 +51,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 Data can be copied from one console to another with a link cable.
 Modes: ケーブルつうしん (town menu); WG maze/stock download.
 Menu text: ケーブルつうしん; TRADE.
-Found in the game's link code and menus; not yet seen working.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA.png" width="224" alt="Console A: asked whether to send this character"></a><br><sub>Console A: asked whether to send this character</sub></td><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB.png" width="224" alt="Console B: waiting to receive"></a><br><sub>Console B: waiting to receive</sub></td><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA-2.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleA-2.png" width="224" alt="Console A: sending succeeded"></a><br><sub>Console A: sending succeeded</sub></td></tr>
+<tr><td valign="top"><a href="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png"><img src="images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/link-play/consoleB-2.png" width="224" alt="Console B: receiving succeeded"></a><br><sub>Console B: receiving succeeded</sub></td></tr>
+</table>
+
 
 ## Online features
 
