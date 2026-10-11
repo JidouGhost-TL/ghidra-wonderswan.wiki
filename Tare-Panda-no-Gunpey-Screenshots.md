@@ -39,6 +39,12 @@ Part of [Tare Panda no Gunpey](Tare-Panda-no-Gunpey); all games: [Home](Home). E
 <tr><td valign="top"><a href="images/tare-panda-no-gunpey/link-play/consoleA.png"><img src="images/tare-panda-no-gunpey/link-play/consoleA.png" width="224" alt="Console A: results, no wins and one loss"></a><br><sub>Console A: results, no wins and one loss</sub></td><td valign="top"><a href="images/tare-panda-no-gunpey/link-play/consoleB.png"><img src="images/tare-panda-no-gunpey/link-play/consoleB.png" width="224" alt="Console B: results, one win and no losses"></a><br><sub>Console B: results, one win and no losses</sub></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/tare-panda-no-gunpey/online/national-ranking.png"><img src="images/tare-panda-no-gunpey/online/national-ranking.png" width="144" alt="Tare Panda no Gunpey"></a></td></tr>
+</table>
+
 ## Debug and hidden features (5)
 
 <table>

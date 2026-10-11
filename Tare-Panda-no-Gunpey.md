@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/tare-panda-no-gunpey/opening/f004296.png"><img src="images/tare-panda-no-gunpey/opening/f004296.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f004896.png"><img src="images/tare-panda-no-gunpey/opening/f004896.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f007092.png"><img src="images/tare-panda-no-gunpey/opening/f007092.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f008032.png"><img src="images/tare-panda-no-gunpey/opening/f008032.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f008340.png"><img src="images/tare-panda-no-gunpey/opening/f008340.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f014574.png"><img src="images/tare-panda-no-gunpey/opening/f014574.png" width="224" alt="Tare Panda no Gunpey screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](Tare-Panda-no-Gunpey-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 54 pictures: [screenshot gallery](Tare-Panda-no-Gunpey-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -102,6 +102,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | score ranking | yes | easily |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- National ranking: hold A, Y1 and Y4 while switching on to turn on the online menu (the game remembers it); the game then sends its score and shows the rank our test server returns (rank 1 of 1). _Tested in Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="images/tare-panda-no-gunpey/online/national-ranking.png"><img src="images/tare-panda-no-gunpey/online/national-ranking.png" width="144" alt="National ranking: hold A, Y1 and Y4 while switching on to turn on the online menu (the game remembers it); the game then sends its score and shows the rank our test server returns (rank 1 of 1)."></a><br><sub>National ranking: hold A, Y1 and Y4 while switching on to turn on the online menu (the game remembers it); the game then sends its score and shows the rank our test server returns (rank 1 of 1).</sub></td></tr>
+</table>
+
 
 ## Controls
 

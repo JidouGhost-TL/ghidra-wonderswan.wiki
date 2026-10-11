@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f000968.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f000968.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f001544.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f001544.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002110.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002110.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002732.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002732.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f003134.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f003134.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 56 pictures: [screenshot gallery](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -57,6 +57,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | Feature | Needs data from the server | Could it work again? |
 |---|---|---|
 | net ranking | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Nationwide ranking: hold X1 and Y3 while switching on to turn on the online menu (the game remembers it); the game connects and shows the rankings for its three classes from our test server. _Tested in Mesen 2 with our serial-port addition._
+
+<table>
+<tr><td valign="top"><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/online/national-ranking.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/online/national-ranking.png" width="144" alt="Nationwide ranking: hold X1 and Y3 while switching on to turn on the online menu (the game remembers it); the game connects and shows the rankings for its three classes from our test server."></a><br><sub>Nationwide ranking: hold X1 and Y3 while switching on to turn on the online menu (the game remembers it); the game connects and shows the rankings for its three classes from our test server.</sub></td></tr>
+</table>
+
 
 ## Controls
 
