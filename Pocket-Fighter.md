@@ -154,7 +154,7 @@ Two players can play against each other with two consoles and a link cable.
 Modes: ともだちとたいせん, ともだちとトレード; WONDER GATE.
 Menu text: ともだちとたいせんだ！！; ともだちとトレードだ; つうしんケーブル.
 **Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
-Our emulator currently needs a small timing workaround for this game: without it both consoles froze at the round timer: our two emulated consoles send their ready signal at exactly the same moment, which two real consoles switched on by two people never do. This is a limit of our emulator, not a fault in the game; the fix belongs in the emulator.
+In our emulator it links only for some start timings of the two consoles, because one detail of the serial port is not documented: which byte is kept when a second byte arrives before the game has read the first. This is a limit of our emulator, not a fault in the game.
 
 Screenshots from the two-console test:
 

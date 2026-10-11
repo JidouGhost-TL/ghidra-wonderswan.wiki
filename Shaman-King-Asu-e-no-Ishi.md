@@ -71,7 +71,6 @@ Two players can trade or exchange with two consoles and a link cable.
 Modes: 通信 (record exchange?).
 Menu text: だれかと、通信するの？ 記録がないと通信は無理よ; 通信の確認中よ.
 **Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
-Our emulator currently needs a small timing workaround for this game: without it the connection gave up waiting for the other console's reply, most likely because our emulated cable answers more slowly than a real one. This is a limit of our emulator, not a fault in the game; the fix belongs in the emulator.
 
 Screenshots from the two-console test:
 

@@ -92,7 +92,6 @@ A developer screen titled == SCENARIO DEBUG == that runs any story scene by its 
 
 Two players can play against each other with two consoles and a link cable.
 **Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
-Our emulator currently needs a small timing workaround for this game: without it the two consoles kept calling each other at exactly the same moment, because our two emulated consoles start in perfect step, which two real consoles never do. This is a limit of our emulator, not a fault in the game; the fix belongs in the emulator.
 
 Screenshots from the two-console test:
 
