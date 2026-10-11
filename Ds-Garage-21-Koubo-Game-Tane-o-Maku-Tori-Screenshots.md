@@ -36,6 +36,12 @@ Part of [D's Garage 21 Koubo Game: Tane o Maku Tori](Ds-Garage-21-Koubo-Game-Tan
 <tr><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/playthrough/p022.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/playthrough/p022.png" width="144" alt="D's Garage 21 Koubo Game: Tane o Maku Tori"></a></td><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/playthrough/p023.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/playthrough/p023.png" width="144" alt="D's Garage 21 Koubo Game: Tane o Maku Tori"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleA.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleA.png" width="224" alt="Console A: clears the stage and is shown a win"></a><br><sub>Console A: clears the stage and is shown a win</sub></td><td valign="top"><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleB.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleB.png" width="224" alt="Console B: pressed nothing and is shown a loss"></a><br><sub>Console B: pressed nothing and is shown a loss</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

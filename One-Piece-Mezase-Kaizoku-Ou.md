@@ -42,7 +42,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 ## Link play
 
-Two players can play against each other with two consoles and a link cable.
+Data can be copied from one console to another with a link cable.
 Modes: Multiplayer.
 **Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
 

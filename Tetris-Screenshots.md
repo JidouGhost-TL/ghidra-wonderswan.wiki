@@ -21,6 +21,13 @@ Part of [Tetris](Tetris); all games: [Home](Home). Emulator screenshots of the u
 <tr><td><a href="images/tetris/playthrough/p001.png"><img src="images/tetris/playthrough/p001.png" width="144" alt="Tetris"></a></td><td><a href="images/tetris/playthrough/p002.png"><img src="images/tetris/playthrough/p002.png" width="144" alt="Tetris"></a></td><td><a href="images/tetris/playthrough/p003.png"><img src="images/tetris/playthrough/p003.png" width="144" alt="Tetris"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/tetris/link-play/consoleA.png"><img src="images/tetris/link-play/consoleA.png" width="224" alt="Console A: its stack has almost reached the top"></a><br><sub>Console A: its stack has almost reached the top</sub></td><td valign="top"><a href="images/tetris/link-play/consoleB.png"><img src="images/tetris/link-play/consoleB.png" width="224" alt="Console B: the enemy meter fills to match A's tall stack"></a><br><sub>Console B: the enemy meter fills to match A's tall stack</sub></td><td valign="top"><a href="images/tetris/link-play/consoleA-2.png"><img src="images/tetris/link-play/consoleA-2.png" width="224" alt="Console A: the stack topped out, so A loses"></a><br><sub>Console A: the stack topped out, so A loses</sub></td></tr>
+<tr><td valign="top"><a href="images/tetris/link-play/consoleB-2.png"><img src="images/tetris/link-play/consoleB-2.png" width="224" alt="Console B: without pressing anything, B is told YOU WIN"></a><br><sub>Console B: without pressing anything, B is told YOU WIN</sub></td></tr>
+</table>
+
 ## Debug and hidden features (1)
 
 <table>

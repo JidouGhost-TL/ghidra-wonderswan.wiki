@@ -41,6 +41,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 51 fields are mapped, including work memory, current episode, map number, player X, player Y, leader facing, party facing, party positions, episodes cleared, section signature, header checksum, mecha tune levels, money, item count and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

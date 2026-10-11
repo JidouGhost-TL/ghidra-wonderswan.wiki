@@ -23,3 +23,10 @@ Part of [Sangokushi for WonderSwan](Sangokushi-for-WonderSwan); all games: [Home
 <tr><td><a href="images/sangokushi-for-wonderswan/playthrough/p004.png"><img src="images/sangokushi-for-wonderswan/playthrough/p004.png" width="224" alt="Sangokushi for WonderSwan"></a></td><td><a href="images/sangokushi-for-wonderswan/playthrough/p005.png"><img src="images/sangokushi-for-wonderswan/playthrough/p005.png" width="224" alt="Sangokushi for WonderSwan"></a></td></tr>
 </table>
 
+## Link play (two consoles) (4)
+
+<table>
+<tr><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleA.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: waits while the other player's warlord plans his turn"></a><br><sub>Console A: waits while the other player's warlord plans his turn</sub></td><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleB.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: gives orders as that warlord"></a><br><sub>Console B: gives orders as that warlord</sub></td><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleA-2.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleA-2.png" width="224" alt="Console A: after B ends its turn, A's warlord takes command"></a><br><sub>Console A: after B ends its turn, A's warlord takes command</sub></td></tr>
+<tr><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleB-2.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleB-2.png" width="224" alt="Console B: now waits while A's warlord plans"></a><br><sub>Console B: now waits while A's warlord plans</sub></td></tr>
+</table>
+

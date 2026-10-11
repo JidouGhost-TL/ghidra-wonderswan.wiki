@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/tetris/title-menus/f000386.png"><img src="images/tetris/title-menus/f000386.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/opening/f000566.png"><img src="images/tetris/opening/f000566.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/title-menus/f000028.png"><img src="images/tetris/title-menus/f000028.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/title-menus/f003428.png"><img src="images/tetris/title-menus/f003428.png" width="144" alt="Tetris screenshot"></a> <a href="images/tetris/title-menus/f003458.png"><img src="images/tetris/title-menus/f003458.png" width="144" alt="Tetris screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 10 pictures: [screenshot gallery](Tetris-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 14 pictures: [screenshot gallery](Tetris-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -48,6 +48,19 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Checksum = XOR (16-bit, little-endian words) of the 57 data words (save bytes 0x00-0x71) and the 8 key words at ROM 5000:0d62, the UTF-16LE text "Vanguard" (net key contribution 0x003c); the result is stored at save bytes 0x74-0x75 (word 0x3a; word 0x39 is skipped by both writer and reader). Computed by 4000:7b0c on save, verified by 4000:7ad7 on load (returns 0 when valid); a mismatch makes the loader 4000:72cb silently install default options and ROM default rankings. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 54 fields are mapped, including ghost piece, hold, next piece, option cursor, bgm, se, marathon score, marathon time, marathon lines, 40lines score, 40lines time, 3min score, 3min lines, checksum.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/tetris/link-play/consoleA.png"><img src="images/tetris/link-play/consoleA.png" width="224" alt="Console A: its stack has almost reached the top"></a><br><sub>Console A: its stack has almost reached the top</sub></td><td valign="top"><a href="images/tetris/link-play/consoleB.png"><img src="images/tetris/link-play/consoleB.png" width="224" alt="Console B: the enemy meter fills to match A's tall stack"></a><br><sub>Console B: the enemy meter fills to match A's tall stack</sub></td><td valign="top"><a href="images/tetris/link-play/consoleA-2.png"><img src="images/tetris/link-play/consoleA-2.png" width="224" alt="Console A: the stack topped out, so A loses"></a><br><sub>Console A: the stack topped out, so A loses</sub></td></tr>
+<tr><td valign="top"><a href="images/tetris/link-play/consoleB-2.png"><img src="images/tetris/link-play/consoleB-2.png" width="224" alt="Console B: without pressing anything, B is told YOU WIN"></a><br><sub>Console B: without pressing anything, B is told YOU WIN</sub></td></tr>
+</table>
+
 
 ## Technical notes
 

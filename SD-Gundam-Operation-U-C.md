@@ -66,6 +66,11 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **What the save holds:** 25 fields are mapped, including resume checksum, resume magic, resume scenario, resume chapter, resume step, resume lives, resume suit, resume copy, system magic, system copy.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

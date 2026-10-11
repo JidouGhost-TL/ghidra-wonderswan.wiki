@@ -16,7 +16,19 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 <a href="images/mingle-magnet/title-menus/f000182.png"><img src="images/mingle-magnet/title-menus/f000182.png" width="144" alt="Mingle Magnet screenshot"></a> <a href="images/mingle-magnet/title-menus/f000364.png"><img src="images/mingle-magnet/title-menus/f000364.png" width="144" alt="Mingle Magnet screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 4 pictures: [screenshot gallery](Mingle-Magnet-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Mingle-Magnet-Screenshots).
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/mingle-magnet/link-play/consoleA.png"><img src="images/mingle-magnet/link-play/consoleA.png" width="224" alt="Console A: its board ends with YOU LOSE"></a><br><sub>Console A: its board ends with YOU LOSE</sub></td><td valign="top"><a href="images/mingle-magnet/link-play/consoleB.png"><img src="images/mingle-magnet/link-play/consoleB.png" width="224" alt="Console B: its board is still in play, and it is told YOU WIN"></a><br><sub>Console B: its board is still in play, and it is told YOU WIN</sub></td></tr>
+</table>
+
 
 ## Controls
 

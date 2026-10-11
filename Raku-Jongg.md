@@ -18,6 +18,13 @@ Contents: [Screenshots](#screenshots) · [Online features](#online-features) · 
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 48 pictures: [screenshot gallery](Raku-Jongg-Screenshots).
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+Modes: 対戦 (freezes single-unit); WG score ranking.
+Menu text: 物語/段位/対戦/教室.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

@@ -227,7 +227,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Two players can trade or exchange with two consoles and a link cable.
 Modes: COMM: copy opponent Digimon.
 Menu text: COMM.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
+Our scripted play did not reach the link mode the normal way, so the test used a one-byte shortcut that opens it directly. The link itself ran on unchanged game code.
 
 ## Controls
 

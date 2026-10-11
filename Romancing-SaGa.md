@@ -87,6 +87,10 @@ Draws a box reading IMAGE SWAP under the logo, over the katakana subtitle. The e
 
 **How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
+## Link play
+
+The cable port only sends a short fixed signal at start-up; no two-player mode was found in the menus we visited.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

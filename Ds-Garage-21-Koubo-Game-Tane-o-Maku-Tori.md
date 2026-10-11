@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000312.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f000968.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f000968.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f001544.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f001544.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002110.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002110.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002732.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f002732.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a> <a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f003134.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/opening/f003134.png" width="224" alt="D's Garage 21 Koubo Game: Tane o Maku Tori screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 54 pictures: [screenshot gallery](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 56 pictures: [screenshot gallery](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -41,7 +41,14 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 Two players can play against each other with two consoles and a link cable.
 Modes: たいせん.
 Menu text: おはなし/ずーっと/たいせん.
-**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleA.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleA.png" width="224" alt="Console A: clears the stage and is shown a win"></a><br><sub>Console A: clears the stage and is shown a win</sub></td><td valign="top"><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleB.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/link-play/consoleB.png" width="224" alt="Console B: pressed nothing and is shown a loss"></a><br><sub>Console B: pressed nothing and is shown a loss</sub></td></tr>
+</table>
+
 
 ## Online features
 

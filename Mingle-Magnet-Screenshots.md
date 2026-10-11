@@ -20,3 +20,9 @@ Part of [Mingle Magnet](Mingle-Magnet); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/mingle-magnet/playthrough/p001.png"><img src="images/mingle-magnet/playthrough/p001.png" width="144" alt="Mingle Magnet"></a></td></tr>
 </table>
 
+## Link play (two consoles) (2)
+
+<table>
+<tr><td valign="top"><a href="images/mingle-magnet/link-play/consoleA.png"><img src="images/mingle-magnet/link-play/consoleA.png" width="224" alt="Console A: its board ends with YOU LOSE"></a><br><sub>Console A: its board ends with YOU LOSE</sub></td><td valign="top"><a href="images/mingle-magnet/link-play/consoleB.png"><img src="images/mingle-magnet/link-play/consoleB.png" width="224" alt="Console B: its board is still in play, and it is told YOU WIN"></a><br><sub>Console B: its board is still in play, and it is told YOU WIN</sub></td></tr>
+</table>
+

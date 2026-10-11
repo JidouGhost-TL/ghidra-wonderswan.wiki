@@ -24,6 +24,10 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 - **Developer leftover** (not reachable yet; lead only)
 
+## Link play
+
+Its versus mode is against the computer; the cable is used for a separate download feature, not two-player play.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

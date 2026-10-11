@@ -49,6 +49,11 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 16 fields are mapped, including signature, checksum, endless ranking, time limited ranking, start level, unlocked level, backup copy.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.

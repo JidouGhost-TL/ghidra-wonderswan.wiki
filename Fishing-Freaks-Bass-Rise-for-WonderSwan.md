@@ -50,8 +50,7 @@ The game's save code uses battery-backed SRAM on the cartridge.
 Two players can play against each other with two consoles and a link cable.
 Modes: 通信対戦 (fishing match).
 Menu text: 通信対戦; 対戦相手を確認しています; 対戦相手から応答がありません.
-**Tested with two consoles:** the two consoles find each other and exchange data, but our test has not yet got into the linked game itself.
-They do agree on the lake, season and time limit over the cable; after that each console fishes on its own and the result exchange was not reached.
+**Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
 
 ## Technical notes
 

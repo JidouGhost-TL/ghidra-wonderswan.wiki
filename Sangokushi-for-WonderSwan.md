@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical n
 
 <a href="images/sangokushi-for-wonderswan/opening/f000072.png"><img src="images/sangokushi-for-wonderswan/opening/f000072.png" width="224" alt="Sangokushi for WonderSwan screenshot"></a> <a href="images/sangokushi-for-wonderswan/opening/f000734.png"><img src="images/sangokushi-for-wonderswan/opening/f000734.png" width="224" alt="Sangokushi for WonderSwan screenshot"></a> <a href="images/sangokushi-for-wonderswan/opening/f000914.png"><img src="images/sangokushi-for-wonderswan/opening/f000914.png" width="224" alt="Sangokushi for WonderSwan screenshot"></a> <a href="images/sangokushi-for-wonderswan/opening/f001460.png"><img src="images/sangokushi-for-wonderswan/opening/f001460.png" width="224" alt="Sangokushi for WonderSwan screenshot"></a> <a href="images/sangokushi-for-wonderswan/opening/f001640.png"><img src="images/sangokushi-for-wonderswan/opening/f001640.png" width="224" alt="Sangokushi for WonderSwan screenshot"></a> <a href="images/sangokushi-for-wonderswan/opening/f002058.png"><img src="images/sangokushi-for-wonderswan/opening/f002058.png" width="224" alt="Sangokushi for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 17 pictures: [screenshot gallery](Sangokushi-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Sangokushi-for-WonderSwan-Screenshots).
 
 ## Save data
 
@@ -40,6 +40,19 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. A slot is valid when its first 8 bytes match exactly (text "KOEI", publisher 4, game 2, format 0x10); the 3354 body bytes are never verified, so any body corruption still loads. The checker is at 9545:000e, the loader (check, then unconditional copy back) at 9545:016b, and a boot trace confirms only header and summary bytes are ever read before the file-select screen.
 
 **What the save holds:** 67 fields are mapped, including work area, slot, magic, maker code, game code, format code, provinces, gold, food, soldiers, land, flood control, people loyalty, population and more.
+
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleA.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: waits while the other player's warlord plans his turn"></a><br><sub>Console A: waits while the other player's warlord plans his turn</sub></td><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleB.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: gives orders as that warlord"></a><br><sub>Console B: gives orders as that warlord</sub></td><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleA-2.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleA-2.png" width="224" alt="Console A: after B ends its turn, A's warlord takes command"></a><br><sub>Console A: after B ends its turn, A's warlord takes command</sub></td></tr>
+<tr><td valign="top"><a href="images/sangokushi-for-wonderswan/link-play/consoleB-2.png"><img src="images/sangokushi-for-wonderswan/link-play/consoleB-2.png" width="224" alt="Console B: now waits while A's warlord plans"></a><br><sub>Console B: now waits while A's warlord plans</sub></td></tr>
+</table>
+
 
 ## Technical notes
 

@@ -196,7 +196,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Memories Off Festa](Memories-Off-Festa) | Memories Off Festa | Color | 2001 | **Save file + format** |
 | [Metakomi Therapy: Nee Kiite!](Metakomi-Therapy-Nee-Kiite) | メタコミセラピー ねぇ聞いて! | mono | 2000 | **Debug menus ×2** · **Save file + format** · **Link play (trade)** |
 | [Mikeneko Holmes: Ghost Panic](Mikeneko-Holmes-Ghost-Panic) | 三毛猫ホームズ ゴーストパニック | Color | 2001 | **Debug menus ×1** |
-| [Mingle Magnet](Mingle-Magnet) | ミングルマグネット | mono | 1999 | technical notes |
+| [Mingle Magnet](Mingle-Magnet) | ミングルマグネット | mono | 1999 | **Link play (versus)** |
 | [Mobile Suit Gundam MSVS](Mobile-Suit-Gundam-MSVS) | Mobile Suit GUNDAM MSVS | mono | 1999 | **Debug menus ×3** · **Hidden features ×1** · **Save file + format** · **Link play (versus)** |
 | [Mobile WonderGate](Mobile-WonderGate) | モバイルワンダーゲート | mono | 2000 | **Save file + format** · **Online (WonderGate)** |
 | [Moero!! Pro Yakyuu Rookies](Moero-Pro-Yakyuu-Rookies) | 燃えろ!!プロ野球 ルーキーズ | mono | 2000 | **Save file + format** · **Link play (versus)** |
@@ -222,7 +222,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [O-chan no Oekaki Logic](O-chan-no-Oekaki-Logic) | おーちゃんのお絵かきロジック | mono | 2000 | **Save file + format** |
 | [One Piece: Chopper no Daibouken](One-Piece-Chopper-no-Daibouken) | From TV animation ONE PIECE チョッパーの大冒険 | Color | 2003 | **Debug menus ×1** · **Save file + format** |
 | [One Piece: Grand Battle Swan Colosseum](One-Piece-Grand-Battle-Swan-Colosseum) | From TV animation ONE PIECE グランドバトル 〜スワンコロシアム〜 | Color | 2002 | **Debug menus ×3** · **Link play (versus)** |
-| [One Piece: Mezase Kaizoku Ou!](One-Piece-Mezase-Kaizoku-Ou) | From TV animation ONE PIECE 〜めざせ海賊王!〜 | mono | 2000 | **Debug menus ×1** · **Link play (versus)** |
+| [One Piece: Mezase Kaizoku Ou!](One-Piece-Mezase-Kaizoku-Ou) | From TV animation ONE PIECE 〜めざせ海賊王!〜 | mono | 2000 | **Debug menus ×1** · **Link play (copy)** |
 | [One Piece: Niji no Shima Densetsu](One-Piece-Niji-no-Shima-Densetsu) | From TV animation ONE PIECE 〜虹の島伝説〜 | Color | 2001 | **Debug menus ×3** · **Save file + format** |
 | [One Piece: Treasure Wars](One-Piece-Treasure-Wars) | From TV animation ONE PIECE トレジャーウォーズ | Color | 2002 | **Save file + format** · **Link play (versus)** |
 | [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso) | From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Link play (trade)** |
@@ -242,7 +242,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [Rainbow Islands: Putty's Party](Rainbow-Islands-Puttys-Party) | レインボーアイランド 〜パティーズ☆パーティ〜 | mono | 2000 | **Online (WonderGate)** |
-| [Raku Jongg](Raku-Jongg) | 落雀 | Color | 2001 | **Online (WonderGate)** |
+| [Raku Jongg](Raku-Jongg) | 落雀 | Color | 2001 | **Online (WonderGate)** · **Link play (versus)** |
 | [Rhyme Rider Kerorican](Rhyme-Rider-Kerorican) | ライムライダー・ケロリカン | Color | 2000 | technical notes |
 | [Ring Infinity](Ring-Infinity) | リング∞ | mono | 2000 | **Save file + format** · **Online (WonderGate)** |
 | [Riviera: The Promised Land](Riviera-The-Promised-Land) | Riviera 〜約束の地リヴィエラ〜 | Color | 2002 | **Save file + format** |
@@ -258,7 +258,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [Saint Seiya: Ougon Densetsu Hen Perfect Edition](Saint-Seiya-Ougon-Densetsu-Hen-Perfect-Edition) | 聖闘士星矢 黄金伝説編 Perfect Edition | Color | 2003 | technical notes |
-| [Sangokushi for WonderSwan](Sangokushi-for-WonderSwan) | 三國志 for ワンダースワン | mono | 1999 | **Save file + format** |
+| [Sangokushi for WonderSwan](Sangokushi-for-WonderSwan) | 三國志 for ワンダースワン | mono | 1999 | **Save file + format** · **Link play (versus)** |
 | [Sangokushi II for WonderSwan](Sangokushi-II-for-WonderSwan) | 三國志II for ワンダースワン | mono | 2000 | **Save file + format** |
 | [SD Gundam Eiyuuden: Kishi Densetsu](SD-Gundam-Eiyuuden-Kishi-Densetsu) | SDガンダム英雄伝 騎士伝説 | Color | 2001 | **Password entry** · **Save file + format** |
 | [SD Gundam Eiyuuden: Musha Densetsu](SD-Gundam-Eiyuuden-Musha-Densetsu) | SDガンダム英雄伝 武者伝説 | Color | 2001 | **Debug menus ×1** · **Save file + format** |
@@ -267,7 +267,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [SD Gundam G Generation: Mono-Eye Gundams](SD-Gundam-G-Generation-Mono-Eye-Gundams) | SDガンダム Gジェネレーション モノアイガンダムズ | Color | 2002 | **Save file + format** |
 | [SD Gundam Gashapon Senki: Episode One](SD-Gundam-Gashapon-Senki-Episode-One) | SDガンダム ガシャポン戦記 Episode One | mono | 1999 | **Online (WonderGate)** |
 | [SD Gundam: Emotional Jam](SD-Gundam-Emotional-Jam) | SDガンダム エモーショナルジャム | mono | 1999 | **Debug menus ×5** · **Save file + format** |
-| [SD Gundam: Operation U.C.](SD-Gundam-Operation-U-C) | SDガンダム オペレーションU.C. | Color | 2002 | **Hidden features ×1** · **Save file + format** |
+| [SD Gundam: Operation U.C.](SD-Gundam-Operation-U-C) | SDガンダム オペレーションU.C. | Color | 2002 | **Hidden features ×1** · **Save file + format** · **Link play (versus)** |
 | [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori) | 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜 | Color | 2000 | **Passwords ×1** · **Save file + format** · **Link play (versus)** |
 | [Senkaiden: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-TV-Animation-Senkaiden-Houshin-Engi-Yori) | 仙界伝 〜TVアニメーション仙界伝封神演義より〜 | mono | 2000 | **Link play (versus)** |
 | [Sennou Millennium](Sennou-Millennium) | 線脳 MILLENNIUM | mono | 2000 | **Save file + format** · **Online (WonderGate)** |
@@ -300,9 +300,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Tenori-on](Tenori-on) | TENORI-ON | mono | release date unknown | **Save file + format** · **Homebrew / exhibition release** |
 | [Terrors](Terrors) | TERRORS | mono | 1999 | **Save file + format** |
 | [Terrors 2](Terrors-2) | TERRORS2 | Color | 2000 | **Save file + format** · **Online (WonderGate)** |
-| [Tetris](Tetris) | テトリス | Color | 2002 | **Save file + format** |
+| [Tetris](Tetris) | テトリス | Color | 2002 | **Save file + format** · **Link play (versus)** |
 | [Tetsujin 28-gou](Tetsujin-28-gou) | 鉄人28号 | mono | 1999 | technical notes |
-| [Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo](Time-Bokan-Series-Bokan-Densetsu-Buta-mo-Odaterya-Doronboo) | ボカン伝説 ブタもおだてりゃドロンボー | mono | 2000 | **Save file + format** |
+| [Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo](Time-Bokan-Series-Bokan-Densetsu-Buta-mo-Odaterya-Doronboo) | ボカン伝説 ブタもおだてりゃドロンボー | mono | 2000 | **Save file + format** · **Link play (versus)** |
 | [Tokyo Majin Gakuen: Fuju Houroku](Tokyo-Majin-Gakuen-Fuju-Houroku) | 東京魔人学園符咒封録 | mono | 2000 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
 | [Tonpuusou](Tonpuusou) | 東風荘 | Color | 2001 | **Online (WonderGate)** |
 | [Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi](Trump-Collection-2-Bottom-Up-Teki-Sekai-Isshuu-no-Tabi) | トランプコレクション2 ボトムアップ的世界一周の旅 | mono | 2000 | **Save file + format** |
@@ -343,4 +343,4 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [X: Card of Fate](X-Card-of-Fate) | X CARD OF FATE | Color | 2002 | **Passwords ×258** · **Save file + format** · **Link play (versus)** |
-| [XI [sai] Little](XI-sai-Little) | Xi［sai］Little | Color | 2001 | **Save file + format** |
+| [XI [sai] Little](XI-sai-Little) | Xi［sai］Little | Color | 2001 | **Save file + format** · **Link play (versus)** |
