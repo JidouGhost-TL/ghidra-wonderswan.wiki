@@ -6,7 +6,7 @@ Many WonderSwan games still contain the tools their developers used while making
 
 **Test labels:** *Tested in Mesen 2* = we followed the steps in Mesen 2 and saw the screens shown; *Partly tested* = some of the menu was checked; *Patch not tested yet* = the patch is made from the game code but has not been run; *From the game code only* = known from reading the code, not seen running; *Found in the code; we could not trigger it in the emulator* = the code and the way in are known, but our emulator test did not show it.
 
-## Games with documented hidden features (83)
+## Games with documented hidden features (84)
 
 One row per cartridge version with a documented route or a patch with a route, as counted on Home. Test status does not imply hardware testing.
 
@@ -16,6 +16,7 @@ One row per cartridge version with a documented route or a patch with a route, a
 | <a href="images/armored-unit/debug/os-system-check.png"><img src="images/armored-unit/debug/os-system-check.png" width="224" alt="Armored Unit debug screen"></a> | [Armored Unit](Armored-Unit#hidden-features-and-debug-menus)<br>Armored Unit | [Developer menu tree (SampleMasterMode)](Armored-Unit#developer-menu-tree-samplemastermode) (patch); [Message test (IP_MES test program)](Armored-Unit#message-test-ip_mes-test-program) (patch); [Memory test program](Armored-Unit#memory-test-program) (patch); [Hardware check screen (Swan OS system check)](Armored-Unit#hardware-check-screen-swan-os-system-check) (patch) | yes |
 |  | [Bakusou Dekotora Densetsu for WonderSwan](Bakusou-Dekotora-Densetsu-for-WonderSwan#hidden-features-and-debug-menus)<br>爆走デコトラ伝説 for ワンダースワン | [Sound check script](Bakusou-Dekotora-Densetsu-for-WonderSwan#sound-check-script) (patch) | yes |
 |  | [beatmania for WonderSwan](beatmania-for-WonderSwan#hidden-features-and-debug-menus)<br>beatmania for WonderSwan | [Save reset button combo](beatmania-for-WonderSwan#save-reset-button-combo); [Unlock button combos (songs / progress)](beatmania-for-WonderSwan#unlock-button-combos-songs--progress); [A+B link-cable role setting](beatmania-for-WonderSwan#ab-link-cable-role-setting) | tried; could not trigger it |
+|  | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#hidden-features-and-debug-menus)<br>カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | [Hidden link card battle](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#hidden-link-card-battle) (patch) | not yet |
 | <a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-row.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-row.png" width="224" alt="Chou Aniki: Otoko no Tamafuda debug screen"></a> | [Chou Aniki: Otoko no Tamafuda](Chou-Aniki-Otoko-no-Tamafuda#hidden-features-and-debug-menus)<br>超兄貴 男の魂札 | [Fight test (闘う！テスト)](Chou-Aniki-Otoko-no-Tamafuda#fight-test-闘うテスト) (patch); [Sound test (サウンドテスト)](Chou-Aniki-Otoko-no-Tamafuda#sound-test-サウンドテスト) (patch) | yes |
 |  | [Densha de Go! 2](Densha-de-Go-2#hidden-features-and-debug-menus)<br>電車でGO!2 | [Hidden sound test](Densha-de-Go-2#hidden-sound-test) (patch); [Hidden bonus game](Densha-de-Go-2#hidden-bonus-game) (patch) | yes |
 |  | [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer#hidden-features-and-debug-menus)<br>デジモンアドベンチャー カソードテイマー | [Story event viewer](Digimon-Adventure-Cathode-Tamer#story-event-viewer) (patch) | yes |

@@ -6,15 +6,40 @@
 
 **Cardcaptor Sakura: Sakura to Fushigi na Clow Card** (Japanese: カードキャプターさくら 〜さくらとふしぎなクロウカード〜) is a WonderSwan game. **Release:** Japan: 2 December 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `39e9a897b681b2c326b052827d7c534f22290286`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** hidden link card battle that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f000624.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f000624.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot"></a> <a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001202.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001202.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot"></a> <a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001524.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f001524.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot"></a> <a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002396.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002396.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot"></a> <a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002576.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002576.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot"></a> <a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002834.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/opening/f002834.png" width="224" alt="Cardcaptor Sakura: Sakura to Fushigi na Clow Card screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card-Screenshots).
+
+## Hidden features and debug menus
+
+This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patching, check that your copy is the same retail ROM the patches were made for: [CRC32](Glossary#crc32-and-sha-256) `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. Then follow [How to apply a patch](How-to-apply-a-patch). Button names are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Hidden link card battle
+
+**Needs a patch:** [download hidden-link-battle.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/hidden-link-battle.ips) (14 bytes) · Tested with two linked consoles in the ghidra-wonderswan emulator.
+
+A two-player card battle over the link cable, left in the game but never reachable: no menu leads to it. Each player picks a card per turn; both consoles then show the round result (WIN or LOSE, mirrored on the other console) and the running score, until the cards run out. It is drawn in plain text and numbers, without the game's normal artwork.
+
+**How to get there** (with the patch applied):
+
+1. Apply the patch to the ROM for both consoles
+2. Connect the two consoles with the link cable and switch both on
+3. Each console starts on the hidden link screen; SEARCH blinks while it looks for the other console
+4. When both have found each other, pick a card and confirm with A
+
+**What you should see:** After each round one console shows WIN and the other LOSE, with the scores mirrored.
+
+**How to leave:** Press B on the SEARCH screen: the game goes to the normal title screen.
+
+<table>
+<tr><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png" width="224" alt="Hidden link card battle"></a></td><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png" width="224" alt="Hidden link card battle"></a></td></tr>
+</table>
 
 ## Save data
 
@@ -43,9 +68,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 38 fields are mapped, including working memory, diary record tag, diary payload length, money, derived value A, derived value B, bought items, captured cards, ability stats 1-, stat, month, day, weekday, week counter and more.
 
+## Link play
+
+Two players can play against each other with two consoles and a link cable.
+**Tested with two consoles** in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable, prepared input): a hidden link card battle left in the game works, with each console showing the mirrored result of the other. The normal link mode was not reached in our test.
+This uses the hidden link battle patch from the Debug section on both consoles.
+
+Screenshots from the two-console test:
+
+<table>
+<tr><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleA.png" width="224" alt="Console A: wins the round in the hidden test card battle"></a><br><sub>Console A: wins the round in the hidden test card battle</sub></td><td valign="top"><a href="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png"><img src="images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/link-play/consoleB.png" width="224" alt="Console B: the same round as a loss, with the numbers mirrored"></a><br><sub>Console B: the same round as a loss, with the numbers mirrored</sub></td></tr>
+</table>
+
+
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

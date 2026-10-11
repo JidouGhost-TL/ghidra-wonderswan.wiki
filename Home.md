@@ -16,7 +16,7 @@ Browse 204 cartridge versions of WonderSwan software: hidden debug menus and how
 
 This is a research selection, not a complete library list. It includes commercial cartridges and WonderWitch or homebrew releases; revisions and regional builds count separately. Missing titles are not evidence that a game was never released.
 
-**Browse by topic:** [Games by Japanese title](Japanese-Index) · [Debug menus](Debug-Menus) (83 versions) · [Passwords](Passwords) (18 versions) · [Save data](Save-Data) (141 versions) · [Emulation](Emulation) · [Screenshots](Screenshots) · [How to apply a patch](How-to-apply-a-patch)
+**Browse by topic:** [Games by Japanese title](Japanese-Index) · [Debug menus](Debug-Menus) (84 versions) · [Passwords](Passwords) (18 versions) · [Save data](Save-Data) (141 versions) · [Emulation](Emulation) · [Screenshots](Screenshots) · [How to apply a patch](How-to-apply-a-patch)
 
 **How counts work:** each topic counts cartridge versions, once per version. Debug menus counts versions with at least one documented hidden-feature route or a patch with a route; unconfirmed leads and ruled-out leads are excluded. Passwords counts versions with a documented code-entry screen, including screens with no known usable code. Save data counts versions with a save format or partial save-map notes. An ×N label counts documented feature entries or code rows on that version's page, not distinct games.
 
@@ -50,7 +50,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
-| [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | mono | 1999 | **Save file + format** |
+| [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | mono | 1999 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
 | [Chaos Gear: Michibikareshi Mono](Chaos-Gear-Michibikareshi-Mono) | カオスギア 〜導かれし者〜 | mono | 1999 | **Save file + format** · **Link play (trade)** |
 | [Chocobo no Fushigi na Dungeon for WonderSwan](Chocobo-no-Fushigi-na-Dungeon-for-WonderSwan) | チョコボの不思議なダンジョン for ワンダースワン | mono | 1999 | technical notes |
 | [Chou Aniki: Otoko no Tamafuda](Chou-Aniki-Otoko-no-Tamafuda) | 超兄貴 男の魂札 | mono | 2000 | **Debug menus ×2** · **Link play (versus)** |

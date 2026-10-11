@@ -43,7 +43,7 @@ The game's save code uses battery-backed SRAM on the cartridge.
 Two players can trade or exchange with two consoles and a link cable.
 Modes: link gift/mailbox.
 **Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
-In our test this needed a one-byte patch so Continue opens the link arena; the normal way in was not shown.
+Our scripted play did not reach the link mode the normal way, so the test used a one-byte shortcut that opens it directly. The link itself ran on unchanged game code.
 
 Screenshots from the two-console test:
 
