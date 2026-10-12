@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sd-gundam-gashapon-senki-episode-one/opening/f000498.png"><img src="images/sd-gundam-gashapon-senki-episode-one/opening/f000498.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot"></a> <a href="images/sd-gundam-gashapon-senki-episode-one/opening/f000960.png"><img src="images/sd-gundam-gashapon-senki-episode-one/opening/f000960.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot"></a> <a href="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000098.png"><img src="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000098.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot"></a> <a href="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png"><img src="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000278.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot"></a> <a href="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000570.png"><img src="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000570.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot"></a> <a href="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000604.png"><img src="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000604.png" width="224" alt="SD Gundam Gashapon Senki: Episode One screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 51 pictures: [screenshot gallery](SD-Gundam-Gashapon-Senki-Episode-One-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](SD-Gundam-Gashapon-Senki-Episode-One-Screenshots).
 
 ## Hidden features and debug menus
 
@@ -36,6 +36,15 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | index download: HEAD+GET INDEX.TXT; :MAP k=v to SRAM path table 0x5226 | yes | with moderate work |
 | map download: Per-map HEAD+GET, 1536B to SRAM slots; payload format game-side | yes | with moderate work |
+
+**Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
+
+- Map download: hold A, B, Y3 and Y4 while switching on to show the Download choice; the game downloads the map list and a preview from our test server and lists the entry. The entry is our placeholder; the original maps are lost. _Tested in Mesen 2 with our serial-port addition, connected to our stand-in for the WonderGate service._
+
+<table>
+<tr><td valign="top"><a href="images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png"><img src="images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png" width="224" alt="Map download: hold A, B, Y3 and Y4 while switching on to show the Download choice; the game downloads the map list and a preview from our test server and lists the entry. The entry is our placeholder; the original maps are lost."></a><br><sub>Map download: hold A, B, Y3 and Y4 while switching on to show the Download choice; the game downloads the map list and a preview from our test server and lists the entry. The entry is our placeholder; the original maps are lost.</sub></td></tr>
+</table>
+
 
 ## Controls
 

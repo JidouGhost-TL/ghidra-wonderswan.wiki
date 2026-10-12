@@ -34,6 +34,12 @@ Part of [SD Gundam Gashapon Senki: Episode One](SD-Gundam-Gashapon-Senki-Episode
 <tr><td><a href="images/sd-gundam-gashapon-senki-episode-one/playthrough/p028.png"><img src="images/sd-gundam-gashapon-senki-episode-one/playthrough/p028.png" width="224" alt="SD Gundam Gashapon Senki: Episode One"></a></td><td><a href="images/sd-gundam-gashapon-senki-episode-one/playthrough/p029.png"><img src="images/sd-gundam-gashapon-senki-episode-one/playthrough/p029.png" width="224" alt="SD Gundam Gashapon Senki: Episode One"></a></td><td><a href="images/sd-gundam-gashapon-senki-episode-one/playthrough/p030.png"><img src="images/sd-gundam-gashapon-senki-episode-one/playthrough/p030.png" width="224" alt="SD Gundam Gashapon Senki: Episode One"></a></td></tr>
 </table>
 
+## Online features working again (1)
+
+<table>
+<tr><td><a href="images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png"><img src="images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png" width="224" alt="SD Gundam Gashapon Senki: Episode One"></a></td></tr>
+</table>
+
 ## Debug and hidden features (2)
 
 <table>
