@@ -2,10 +2,11 @@
 
 Part of [Kidou Senshi Gundam Vol. 1: Side 7](Kidou-Senshi-Gundam-Vol-1-Side-7#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-vol-1-side-7/kidou-senshi-gundam-vol-1-side-7.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (30 fields, 17 confirmed)
 
@@ -46,15 +47,15 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (5)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xsram:0020 | 16 | save_magic | code d0a2:01F8; written on first power-on | d0a2:01EE (mismatch path) |
-| 0xsram:0030 | 221 | save_block | code f7c2:0340; 0->1 across the verified save | f7c2:0340,f7c2:050E,f7c2:052B |
-| 0xsram:010d | 221 | save_backup | code f7c2:0431/050E; identical to main in verified save | f7c2:0431 |
-| 0xsram:0034 | 1 | sv_game_cleared | code f7c2:0396,f7c2:110B | f7c2:0340 |
-| 0xsram:0035 | 1 | sv_bonus_record_ok | code f7c2:041E, d0a2:03C3 | f7c2:0340 |
+| sram:0020 | 16 | save_magic | code d0a2:01F8; written on first power-on | d0a2:01EE (mismatch path) |
+| sram:0030 | 221 | save_block | code f7c2:0340; 0->1 across the verified save | f7c2:0340,f7c2:050E,f7c2:052B |
+| sram:010d | 221 | save_backup | code f7c2:0431/050E; identical to main in verified save | f7c2:0431 |
+| sram:0034 | 1 | sv_game_cleared | code f7c2:0396,f7c2:110B | f7c2:0340 |
+| sram:0035 | 1 | sv_bonus_record_ok | code f7c2:041E, d0a2:03C3 | f7c2:0340 |
 
 ## Game code that changes saved values (21)
 

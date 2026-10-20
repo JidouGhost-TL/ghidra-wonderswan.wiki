@@ -2,10 +2,11 @@
 
 Part of [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (86 fields, 33 confirmed)
 
@@ -102,19 +103,19 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (9)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xSRAM 0010-001f | 16 | sram_magic | code 4000:0000 test, 4000:0024 init | 4000:0024 |
-| 0xSRAM 0020-0021 | 2 | sram_header_check | code 4000:00bc/4000:008e; recomputed 385/385 | 4000:00bc |
-| 0xSRAM 0032-004f | 30 | sram_hdr_shuffle | code 4000:00fa/4000:0144 | 4000:00fa |
-| 0xSRAM 0050-00af | 96 | sram_hdr_progress | code 4000:00fa/4000:0144 | 4000:00fa |
-| 0xSRAM 00b0-00bb | 12 | sram_hdr_system | code 4000:00fa/4000:0144 | 4000:00fa |
-| 0xSRAM 00bc-0b7a | 2751 | sram_slotA0 | code 4000:0182 AX=0 via 5000:2f38 from 5000:07d4; diff written once | 4000:0182 |
-| 0xSRAM 0b7b-1639 | 2751 | sram_slotA1 | code 4000:0182 AX=1 via 5000:2f38 from 5000:09a8 (AX=1) / 5000:0eb6 (AX=3); diff rewritten during play | 4000:0182 |
-| 0xSRAM 163a-20c2 | 2697 | sram_slotB0 | code 4000:031a/4000:03bc; in-use test 4000:0472 unreferenced | 4000:031a |
-| 0xSRAM 20c3-2b4b | 2697 | sram_slotB1 | code 4000:031a/4000:03bc | 4000:031a |
+| SRAM 0010-001f | 16 | sram_magic | code 4000:0000 test, 4000:0024 init | 4000:0024 |
+| SRAM 0020-0021 | 2 | sram_header_check | code 4000:00bc/4000:008e; recomputed 385/385 | 4000:00bc |
+| SRAM 0032-004f | 30 | sram_hdr_shuffle | code 4000:00fa/4000:0144 | 4000:00fa |
+| SRAM 0050-00af | 96 | sram_hdr_progress | code 4000:00fa/4000:0144 | 4000:00fa |
+| SRAM 00b0-00bb | 12 | sram_hdr_system | code 4000:00fa/4000:0144 | 4000:00fa |
+| SRAM 00bc-0b7a | 2751 | sram_slotA0 | code 4000:0182 AX=0 via 5000:2f38 from 5000:07d4; diff written once | 4000:0182 |
+| SRAM 0b7b-1639 | 2751 | sram_slotA1 | code 4000:0182 AX=1 via 5000:2f38 from 5000:09a8 (AX=1) / 5000:0eb6 (AX=3); diff rewritten during play | 4000:0182 |
+| SRAM 163a-20c2 | 2697 | sram_slotB0 | code 4000:031a/4000:03bc; in-use test 4000:0472 unreferenced | 4000:031a |
+| SRAM 20c3-2b4b | 2697 | sram_slotB1 | code 4000:031a/4000:03bc | 4000:031a |
 
 ## Game code that changes saved values (32)
 

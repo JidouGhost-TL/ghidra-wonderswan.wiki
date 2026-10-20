@@ -2,10 +2,11 @@
 
 Part of [Sangokushi II for WonderSwan](Sangokushi-II-for-WonderSwan#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sangokushi-ii-for-wonderswan/sangokushi-ii-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (78 fields, 36 confirmed)
 
@@ -94,9 +95,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (3)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
 | SRAM window 0x10478-12041 | 0x1bca | live_game_state | code a9e1:0346, bbfd:011a; diff a test save | new game 8000:7ef0.., month tick b000:0dfc, all game logic |
 | SRAM window 0x12716 | 2 | slot1_checksum | code a9e1:02a5, bbfd:00c0; recomputed test saves | a9e1:0346 |

@@ -2,10 +2,11 @@
 
 Part of [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shaman-king-asu-e-no-ishi/shaman-king-asu-e-no-ishi.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (58 fields, 27 confirmed)
 
@@ -74,9 +75,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (26)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
 | 0x0ef0 | 1 | save_number | code 4000:01da (from save_counter low byte); diff 1/2/3/4 | 4000:01da;4000:02cd(load) |
 | 0x0ef1 | 1 | scene_no | code 4000:8390 (script setter from DL); screenshot scene-1 title; ROM table | 4000:8390;4000:02cd(load) |
@@ -102,8 +103,8 @@ This count is the number of mapped field rows, not the number of bytes. Writers 
 | 0x0548 | 2 | map_event_flags | code 4000:3fea (0x80), 4621/478f/4797 (bit7), 4b07/4b1d (bits 0-4) | 4000:3fea;4000:4797(clear b7);4000:4b07 |
 | 0x054a | 1224 | flags_area | code 4000:026d/02e7/045e; diffs all zero | 4000:02e7(load);4000:045e(carry-over) |
 | 0x0a20 | 200 | counters | code 4000:8396/83a2 (+1), 5000:bc04 (branch reader), 4000:0482/04a4, 4000:8823 (new game zero) | 4000:83a2;4000:8823;4000:04bc(load) |
-| 0x10a4+0x34 | 1 | record_collect_id | code 4000:7c60/7c6c (find owner), 4000:d180 (lookup); FF in saves | (carry-over keeps; adder TBD) |
-| 0x10a4+0x5a | 2 | - | code 4000:4685/468e; diffs | - |
+| 10a4+0x34 | 1 | record_collect_id | code 4000:7c60/7c6c (find owner), 4000:d180 (lookup); FF in saves | (carry-over keeps; adder TBD) |
+| 10a4+0x5a | 2 | - | code 4000:4685/468e; diffs | - |
 
 ## Game code that changes saved values (57)
 

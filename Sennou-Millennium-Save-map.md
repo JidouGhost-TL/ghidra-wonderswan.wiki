@@ -2,10 +2,14 @@
 
 Part of [Sennou Millennium](Sennou-Millennium#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sennou-millennium/sennou-millennium.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+
+**Saved keypad entry:** In a prepared game state, entering 1 and entering 12 changed raw cartridge EEPROM offsets 0x0c and 0x0d, along with the checksum bytes at 0x7e and 0x7f. The game emitted the changed save memory, and a fresh start restored the selected entry.
+The starting state was prepared, rather than reached by playing from the beginning. Only these two entries were checked; this does not establish all accepted characters, maximum length, successful transmission or a ranking-service response.
 
 ## Save layout (24 fields, 10 confirmed)
 
@@ -40,24 +44,24 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (14)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xeeprom:14 | 4 | ee_endless_best_score | code c000:230c write+compare; 0 in saves with screen 00000000 | c000:230c |
-| 0xeeprom:18 | 2 | ee_endless_best_time | natural saves 243 s then 131 s matching screens; code c000:2342 | c000:2348 |
-| 0xeeprom:1a | 1 | ee_endless_best_level | natural saves 0 with screen 000; code c000:2358 | c000:235e |
-| 0xeeprom:1b | 1 | ee_endless_best_portrait | natural saves 0x41 = init values; code c000:234d | c000:235e |
-| 0xeeprom:00 | 8 | ee_ranking_values | code c000:e315 write, c000:cce7/cd22 display | c000:e315 c000:2368 c000:d8b2 |
-| 0xeeprom:08 | 4 | ee_ranking_date | code c000:e187 parse, c000:e346 write, c000:cd4b display | c000:e315 |
-| 0xeeprom:0c | 8 | ee_net_id_digits | code c000:c597 pack / c000:c573 unpack, c000:c512 write | c000:c512 |
-| 0xeeprom:1c | 8 | ee_mode2_record | code c000:32ff write, c000:d225 read | c000:32dd c000:32ff |
-| 0xeeprom:24 | 4 | ee_course_progress | code c000:7393 gate + c000:73a6 write | c000:73a6 |
-| 0xeeprom:28 | 66 | ee_versus_block | code c000:28e4 write, c000:cf0b/c000:d054 read | c000:28e4 |
-| 0xeeprom:74 | 2 | ee_option | natural boot experiment: buttons held -> word 0x3a = 1; code c000:01ff | c000:01ff |
-| 0xeeprom:7e | 2 | ee_checksum | recomputed over all 125 images: 124 OK | c000:144f c000:13ae |
-| 0xeeprom:6a | 10 | ee_unused_35_39 | audit of all 74 EEPROM call sites: no access; 0 in all saves | - |
-| 0xeeprom:76 | 8 | ee_unused_3b_3e | audit of all 74 EEPROM call sites: no access; 0 in all saves | - |
+| Cartridge EEPROM offset 0x14 | 4 | ee_endless_best_score | code c000:230c write+compare; 0 in saves with screen 00000000 | c000:230c |
+| Cartridge EEPROM offset 0x18 | 2 | ee_endless_best_time | natural saves 243 s then 131 s matching screens; code c000:2342 | c000:2348 |
+| Cartridge EEPROM offset 0x1a | 1 | ee_endless_best_level | natural saves 0 with screen 000; code c000:2358 | c000:235e |
+| Cartridge EEPROM offset 0x1b | 1 | ee_endless_best_portrait | natural saves 0x41 = init values; code c000:234d | c000:235e |
+| Cartridge EEPROM offset 0x00 | 8 | ee_ranking_values | code c000:e315 write, c000:cce7/cd22 display | c000:e315 c000:2368 c000:d8b2 |
+| Cartridge EEPROM offset 0x08 | 4 | ee_ranking_date | code c000:e187 parse, c000:e346 write, c000:cd4b display | c000:e315 |
+| Cartridge EEPROM offset 0x0c | 8 | ee_net_id_digits | code c000:c597 pack / c000:c573 unpack, c000:c512 write | c000:c512 |
+| Cartridge EEPROM offset 0x1c | 8 | ee_mode2_record | code c000:32ff write, c000:d225 read | c000:32dd c000:32ff |
+| Cartridge EEPROM offset 0x24 | 4 | ee_course_progress | code c000:7393 gate + c000:73a6 write | c000:73a6 |
+| Cartridge EEPROM offset 0x28 | 66 | ee_versus_block | code c000:28e4 write, c000:cf0b/c000:d054 read | c000:28e4 |
+| Cartridge EEPROM offset 0x74 | 2 | ee_option | natural boot experiment: buttons held -> word 0x3a = 1; code c000:01ff | c000:01ff |
+| Cartridge EEPROM offset 0x7e | 2 | ee_checksum | recomputed over all 125 images: 124 OK | c000:144f c000:13ae |
+| Cartridge EEPROM offset 0x6a | 10 | ee_unused_35_39 | audit of all 74 EEPROM call sites: no access; 0 in all saves | - |
+| Cartridge EEPROM offset 0x76 | 8 | ee_unused_3b_3e | audit of all 74 EEPROM call sites: no access; 0 in all saves | - |
 
 ## Game code that changes saved values (46)
 

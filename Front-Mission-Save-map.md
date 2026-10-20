@@ -2,10 +2,11 @@
 
 Part of [Front Mission](Front-Mission#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/front-mission/front-mission.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (40 fields, 24 confirmed)
 
@@ -56,20 +57,20 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (10)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xsram:75f2-7d31 | 1856 | sram_suspend_record | code f000:acfe/f000:b03d; checksum proof over 28 images | f000:acfe |
-| 0xsram:rec+000 | 2 | sram_record_sum | code f000:ad61 write, f000:acc9/f000:b069 check; recomputed | f000:acfe |
-| 0xsram:4cea-58a9 | 3008 | sram_suspend_units | code f000:b2f5/f000:b37e; move diffs; occupancy cross-check 8/8 | f000:b2f5 |
-| 0xsram:58aa-58b1 | 8 | sram_suspend_head | code f000:b2f5/f000:b37e; turn 4->5 diff | f000:b2f5 |
-| 0xsram:58b2-58f1 | 64 | sram_suspend_extra | code f000:b2f5/f000:b37e; always zero | f000:b2f5 |
-| 0xsram:7d32-7d39 | 8 | sram_signature | code f000:ad94; first-save diff | f000:ad94 |
-| 0xsram:7d3a-7d43 | 10 | sram_slot_used | code f000:acfe,f000:ab30,f000:b415; resume diffs | f000:acfe,f000:ad94,f000:ab30,f000:b415 |
-| 0xsram:7d44-7d48 | 5 | sram_slot_level | code f000:af14,f000:acfe,f000:53b7 | f000:af14,f000:acfe |
-| 0xsram:7e4c | 1 | sram_menu_mode | code f000:ab30; mode diffs | f000:ab30,f000:acfe,f000:ad94 |
-| 0xsram:7e4d | 1 | sram_last_slot | code f000:acfe,f000:ab30 | f000:acfe,f000:ab30,f000:ad94 |
+| sram:75f2-7d31 | 1856 | sram_suspend_record | code f000:acfe/f000:b03d; checksum proof over 28 images | f000:acfe |
+| sram:rec+000 | 2 | sram_record_sum | code f000:ad61 write, f000:acc9/f000:b069 check; recomputed | f000:acfe |
+| sram:4cea-58a9 | 3008 | sram_suspend_units | code f000:b2f5/f000:b37e; move diffs; occupancy cross-check 8/8 | f000:b2f5 |
+| sram:58aa-58b1 | 8 | sram_suspend_head | code f000:b2f5/f000:b37e; turn 4->5 diff | f000:b2f5 |
+| sram:58b2-58f1 | 64 | sram_suspend_extra | code f000:b2f5/f000:b37e; always zero | f000:b2f5 |
+| sram:7d32-7d39 | 8 | sram_signature | code f000:ad94; first-save diff | f000:ad94 |
+| sram:7d3a-7d43 | 10 | sram_slot_used | code f000:acfe,f000:ab30,f000:b415; resume diffs | f000:acfe,f000:ad94,f000:ab30,f000:b415 |
+| sram:7d44-7d48 | 5 | sram_slot_level | code f000:af14,f000:acfe,f000:53b7 | f000:af14,f000:acfe |
+| sram:7e4c | 1 | sram_menu_mode | code f000:ab30; mode diffs | f000:ab30,f000:acfe,f000:ad94 |
+| sram:7e4d | 1 | sram_last_slot | code f000:acfe,f000:ab30 | f000:acfe,f000:ab30,f000:ad94 |
 
 ## Game code that changes saved values (46)
 

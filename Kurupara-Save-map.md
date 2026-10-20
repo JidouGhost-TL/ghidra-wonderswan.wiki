@@ -2,10 +2,11 @@
 
 Part of [Kurupara](Kurupara#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kurupara/kurupara.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (18 fields, 5 confirmed)
 
@@ -34,26 +35,26 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (16)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xeeprom:0x00 | 2 | save_magic | boot CMP 5000:0010; blank->defaults diff | save_boot_load_init (5000:0000) |
-| 0xeeprom:0x02 | 2 | save_opt0 | 5000:00AB/021B, 7000:26BA/2704/2690-loop | save_boot_load_init, options_recompute_save (7000:2690), options_reset (7000:B1F6) |
-| 0xeeprom:0x04 | 2 | save_opt1 | 5000:00B6/0226, 7000:26C5/270F | boot init, 7000:2690, 7000:B1F6 |
-| 0xeeprom:0x06 | 2 | save_opt2 | 5000:00C1/0231, 7000:26D0/271A | boot init, 7000:2690, 7000:B1F6 |
-| 0xeeprom:0x08 | 2 | save_opt3 | 5000:00CC/023C, 7000:26DB/2725 | boot init, 7000:2690, 7000:B1F6 |
-| 0xeeprom:0x0A | 2 | save_opt4 | 5000:00D7/0247, 7000:26E6/2730 | boot init, 7000:2690, 7000:B1F6 |
-| 0xeeprom:0x0C | 1 | save_opt_cycle | 7000:CDEC/CDF2 write; timer 7000:CDA7 | save_boot_load_init, word6_timer_tick (7000:CDA7), menu saver (7000:3E8F) |
-| 0xeeprom:0x0D | 1 | save_opt_toggle | 7000:3E9D toggle + 3EB4 write | save_boot_load_init, menu toggle saver (7000:3E9D-3EB4) |
-| 0xeeprom:0x0E | 2 | save_progress | 7000:9E1C INC + 9F12 write; s-diff 1->2; ramwatch writer 7000:9E20 | progress_autosave (7000:9DF0), newgame resets (7000:33C4/3425/348D), boot init |
-| 0xeeprom:0x10 | 10 | save_scores | 4000:C913/C98A pair; boot init/load; b063 reset | score_save (4000:C913), score_reset (7000:B063), boot init |
-| 0xeeprom:0x1A | 10 | save_score_attrs | preserved by all score routines | score_save, score_reset, boot init |
-| 0xeeprom:0x24 | 2 | save_rank_index | dispatchers 4000:5C46/7000:A652; boot CMP 5000:02F0 | boot init, rank_reset (7000:B13C), rank writers (5000:76BB/956D/99F9) |
-| 0xeeprom:0x26 | 14 | save_rank_stats | rank writer clusters; b13c reset | rank writers (5000:72xx-95xx), rank_reset, boot init |
-| 0xeeprom:0x34 | 10 | save_rank_name | 5000:9DDA loop; observed decode ああ+spaces | rank_name_save (5000:9DDA), rank_reset, boot init |
-| 0xeeprom:0x3E | 2 | save_rank_field_1f | boot CMP 5000:0305 | boot init, rank_reset |
-| 0xeeprom:0x40 | 2 | save_stage | handlers EB40/A0A0/A650; dispatcher 8950 | stageN_clear (7000:EB40, 6000:A0A0, 6000:A650), boot init |
+| Cartridge EEPROM offset 0x0x00 | 2 | save_magic | boot CMP 5000:0010; blank->defaults diff | save_boot_load_init (5000:0000) |
+| Cartridge EEPROM offset 0x0x02 | 2 | save_opt0 | 5000:00AB/021B, 7000:26BA/2704/2690-loop | save_boot_load_init, options_recompute_save (7000:2690), options_reset (7000:B1F6) |
+| Cartridge EEPROM offset 0x0x04 | 2 | save_opt1 | 5000:00B6/0226, 7000:26C5/270F | boot init, 7000:2690, 7000:B1F6 |
+| Cartridge EEPROM offset 0x0x06 | 2 | save_opt2 | 5000:00C1/0231, 7000:26D0/271A | boot init, 7000:2690, 7000:B1F6 |
+| Cartridge EEPROM offset 0x0x08 | 2 | save_opt3 | 5000:00CC/023C, 7000:26DB/2725 | boot init, 7000:2690, 7000:B1F6 |
+| Cartridge EEPROM offset 0x0x0A | 2 | save_opt4 | 5000:00D7/0247, 7000:26E6/2730 | boot init, 7000:2690, 7000:B1F6 |
+| Cartridge EEPROM offset 0x0x0C | 1 | save_opt_cycle | 7000:CDEC/CDF2 write; timer 7000:CDA7 | save_boot_load_init, word6_timer_tick (7000:CDA7), menu saver (7000:3E8F) |
+| Cartridge EEPROM offset 0x0x0D | 1 | save_opt_toggle | 7000:3E9D toggle + 3EB4 write | save_boot_load_init, menu toggle saver (7000:3E9D-3EB4) |
+| Cartridge EEPROM offset 0x0x0E | 2 | save_progress | 7000:9E1C INC + 9F12 write; s-diff 1->2; ramwatch writer 7000:9E20 | progress_autosave (7000:9DF0), newgame resets (7000:33C4/3425/348D), boot init |
+| Cartridge EEPROM offset 0x0x10 | 10 | save_scores | 4000:C913/C98A pair; boot init/load; b063 reset | score_save (4000:C913), score_reset (7000:B063), boot init |
+| Cartridge EEPROM offset 0x0x1A | 10 | save_score_attrs | preserved by all score routines | score_save, score_reset, boot init |
+| Cartridge EEPROM offset 0x0x24 | 2 | save_rank_index | dispatchers 4000:5C46/7000:A652; boot CMP 5000:02F0 | boot init, rank_reset (7000:B13C), rank writers (5000:76BB/956D/99F9) |
+| Cartridge EEPROM offset 0x0x26 | 14 | save_rank_stats | rank writer clusters; b13c reset | rank writers (5000:72xx-95xx), rank_reset, boot init |
+| Cartridge EEPROM offset 0x0x34 | 10 | save_rank_name | 5000:9DDA loop; observed decode ああ+spaces | rank_name_save (5000:9DDA), rank_reset, boot init |
+| Cartridge EEPROM offset 0x0x3E | 2 | save_rank_field_1f | boot CMP 5000:0305 | boot init, rank_reset |
+| Cartridge EEPROM offset 0x0x40 | 2 | save_stage | handlers EB40/A0A0/A650; dispatcher 8950 | stageN_clear (7000:EB40, 6000:A0A0, 6000:A650), boot init |
 
 ## Game code that changes saved values (36)
 

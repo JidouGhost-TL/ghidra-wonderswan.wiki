@@ -2,10 +2,11 @@
 
 Part of [One Piece: Treasure Wars](One-Piece-Treasure-Wars#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.sram), [console's built-in EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars/one-piece-treasure-wars.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (125 fields, 32 confirmed)
 
@@ -141,18 +142,18 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (8)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xSRAM 0010-001f | 16 | sram_magic | code 4000:0206 test, 4000:0262 init | 4000:0262 |
-| 0xSRAM 0020-0021 | 2 | sram_header_check | code 4000:030c/4000:02a4; recomputed 159 states | 4000:030c |
-| 0xSRAM 0032-0037 | 6 | sram_header_flags | code 4000:1534/4000:1506 | 4000:1534 |
-| 0xSRAM 0092-0095 | 4 | sram_header_unlocks | code 4000:1534/4000:1506 | 4000:1534 |
-| 0xSRAM 0096-05a3 | 0x50e | sram_slot0 | code 4000:161c AX=0 (5000:2ada), 4000:1562 AX=0 (6000:4f8f); boot-time reads 4000:1594..1612 | 4000:161c,4000:033a |
-| 0xSRAM 05a4-0ab1 | 0x50e | sram_slot1 | code 4000:161c AX=1 (5000:2af2, 5000:108e, 5000:6133) | 4000:161c,4000:033a |
-| 0xSRAM 0ab2-0fbf | 0x50e | sram_slot2 | code 4000:161c AX=2 when 06B0=1; loader 6000:4a4e (AX=2 at 6000:4a4b) | 4000:161c,4000:033a |
-| 0xIEEP 000c-0017 | 12 | ieep_shared_record | code 5000:04c9 -> ff00:0890 fn 0x0B (F000:F66E) | 5000:04c9 |
+| SRAM 0010-001f | 16 | sram_magic | code 4000:0206 test, 4000:0262 init | 4000:0262 |
+| SRAM 0020-0021 | 2 | sram_header_check | code 4000:030c/4000:02a4; recomputed 159 states | 4000:030c |
+| SRAM 0032-0037 | 6 | sram_header_flags | code 4000:1534/4000:1506 | 4000:1534 |
+| SRAM 0092-0095 | 4 | sram_header_unlocks | code 4000:1534/4000:1506 | 4000:1534 |
+| SRAM 0096-05a3 | 0x50e | sram_slot0 | code 4000:161c AX=0 (5000:2ada), 4000:1562 AX=0 (6000:4f8f); boot-time reads 4000:1594..1612 | 4000:161c,4000:033a |
+| SRAM 05a4-0ab1 | 0x50e | sram_slot1 | code 4000:161c AX=1 (5000:2af2, 5000:108e, 5000:6133) | 4000:161c,4000:033a |
+| SRAM 0ab2-0fbf | 0x50e | sram_slot2 | code 4000:161c AX=2 when 06B0=1; loader 6000:4a4e (AX=2 at 6000:4a4b) | 4000:161c,4000:033a |
+| IEEP 000c-0017 | 12 | ieep_shared_record | code 5000:04c9 -> ff00:0890 fn 0x0B (F000:F66E) | 5000:04c9 |
 
 ## Game code that changes saved values (47)
 

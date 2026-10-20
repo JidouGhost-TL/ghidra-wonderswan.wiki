@@ -2,10 +2,17 @@
 
 Part of [Tokyo Majin Gakuen: Fuju Houroku](Tokyo-Majin-Gakuen-Fuju-Houroku#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/tokyo-majin-gakuen-fuju-houroku/tokyo-majin-gakuen-fuju-houroku.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+
+**Backup save records:** The save writer stores the same data in two cartridge SRAM records: 3,708 bytes at offset 0x1028 and another 3,708 bytes at 0x1ea4. Each contains 3,706 payload bytes followed by a two-byte checksum, at 0x1ea2 and 0x2d1e respectively. Treating a record as 1,854 little-endian two-byte values, the sum must be zero after keeping only the low 16 bits; the last value cancels the sum of the preceding 1,853 values.
+These details come from inspecting the save routines and checking record sums. A zero checksum alone does not establish that the game will accept the save; header and save-present conditions also matter. This review does not identify the individual character, name or progress fields.
+
+**Loading the backup records:** When the save-present and header checks select this loading path, the loader copies the first record into the working area and checks its checksum. If that check fails, it copies and checks the second record. If both checks fail, it clears bit 0 of the save-present flag at cartridge SRAM offset 0x1000. Clearing that flag does not undo the copies already made.
+This describes the inspected code. Successful normal loading, recovery using the second record and the both-damaged case have not yet been demonstrated through the game's normal loading path.
 
 ## Save layout (47 fields, 30 confirmed)
 
@@ -63,9 +70,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (0)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
 
 ## Game code that changes saved values (13)

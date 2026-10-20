@@ -44,6 +44,9 @@ The game's save code uses an EEPROM on the cartridge.
 
 **What the save holds:** 24 fields are mapped, including word scrambling, endless mode best score, endless mode record time, endless mode record level, endless mode result portrait, hidden option flag, checksum.
 
+**Saved keypad entry:** In a prepared game state, entering 1 and entering 12 changed raw cartridge EEPROM offsets 0x0c and 0x0d, along with the checksum bytes at 0x7e and 0x7f. The game emitted the changed save memory, and a fresh start restored the selected entry.
+The starting state was prepared, rather than reached by playing from the beginning. Only these two entries were checked; this does not establish all accepted characters, maximum length, successful transmission or a ranking-service response.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

@@ -2,10 +2,11 @@
 
 Part of [Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen](Super-Robot-Taisen-Compact-2-Dai-2-bu-Uchuu-Gekishin-Hen#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (108 fields, 29 confirmed)
 
@@ -124,46 +125,46 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (36)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xsram:33e7 | 2 | save_signature | code d000:af3c; 7b after boot | d000:af3c |
-| 0xsram:33e9 | 2 | save_area_sum | code d000:b0a6/c000:4d5a; recomputed on 302 saves | d000:a726,c000:4de2,d000:af3c |
-| 0xsram:33eb | 4 | susp_money | diff=screen funds; code d000:a726 <- 0244 | d000:a726 |
-| 0xsram:33ef | 4 | susp_counter | code d000:a726 <- 096b | d000:a726 |
-| 0xsram:33f3 | 2 | susp_battle_a | code d000:a4ac <- 096f | d000:a4ac |
-| 0xsram:33f5 | 2 | susp_battle_b | code d000:a4ac <- 0971 | d000:a4ac |
-| 0xsram:33f7 | 2 | susp_map_index | code d000:a4ac <- 0248; 0248 indexes tables in d000:68b0/b736 | d000:a4ac |
-| 0xsram:33f9 | 2 | susp_battle_flags | code d000:a4ac <- 024a; aa08 \|= 0400; f144 &= 7 | d000:a4ac |
-| 0xsram:33fb | 2 | susp_map_turn | diff 2->3 per turn; code d000:a4ac <- 0242 | d000:a4ac |
-| 0xsram:33fd | 32 | susp_battle_work | code d000:a4ac <- 08dc | d000:a4ac |
-| 0xsram:341d | 1 | susp_cursor_row | code d000:a4ac <- 02fc; c000:1310/03d8 row math; vertical-walk diff | d000:a4ac |
-| 0xsram:341e | 1 | susp_cursor_col | code d000:a4ac <- 02fb; c000:1310/03d8 column term; horizontal-walk diff | d000:a4ac |
-| 0xsram:341f | 12 | susp_battle_vals | code d000:a4ac <- 0179-0184 | d000:a4ac |
-| 0xsram:342b | 2 | susp_total_turns | diff=screen-1; code d000:a726 <- 0240 | d000:a726 |
-| 0xsram:342d | 32 | susp_story | code d000:a726 <- 08fc | d000:a726 |
-| 0xsram:344d | 16 | susp_owner_name | WONDERSWAN bytes; code d000:a726 <- 093b | d000:a726 |
-| 0xsram:345d | 6 | susp_owner_prof | code d000:a726 <- 094b-0950 | d000:a726 |
-| 0xsram:3463 | 3132 | susp_battle_units | code d000:a4ac <- sram 1515; equals live bytes; HP/EN proved by status screen | d000:a4ac |
-| 0xsram:409f | 896 | susp_battle_objs | code d000:a4ac <- sram 2151; equals live bytes | d000:a4ac |
-| 0xsram:441f | 2091 | susp_units | code d000:a726 <- sram 24d1; equals live bytes | d000:a726 |
-| 0xsram:4c4a | 855 | susp_pilots | code d000:a726 <- sram 2cfc; equals live bytes | d000:a726 |
-| 0xsram:4fa1 | 896 | susp_words | code d000:a726 <- sram 3053; nibble readers cap at 10 | d000:a726 |
-| 0xsram:5321 | 20 | susp_stock | code d000:a726 <- sram 33d3 | d000:a726 |
-| 0xsram:5335 | 136 | susp_names | renderer f000:550c; ROM d000:b89c; decode==setup screens | d000:a726 |
-| 0xsram:53bd | 1 | susp_group | code d000:a726 <- 0960 | d000:a726 |
-| 0xsram:53be | 2 | susp_marker | diff on save; code d000:b046; title-menu gate | d000:a726,d000:af3c |
-| 0xsram:53c0 | 2 | susp_sum | code d000:b0a6; recomputed on 3 battle saves | d000:a726,d000:af3c |
-| 0xsram:53c2 | 4063 | data1_body | code d000:a726 table d000:a43c; empty in all states | d000:a726 |
-| 0xsram:63a1 | 4 | data1_mark_sum | code d000:b046/b0a6; ffff in all states | d000:a726,d000:af3c |
-| 0xsram:63a5 | 4063 | data2_body | code d000:a726 table; empty in all states | d000:a726 |
-| 0xsram:7384 | 4 | data2_mark_sum | code d000:b046/b0a6; ffff in all states | d000:a726,d000:af3c |
-| 0xsram:7388 | 39 | clear1 | code c000:4de2 <- 0f19/0926; readers 4e73/4e94 | c000:4de2,d000:af3c |
-| 0xsram:73af | 39 | clear2 | code c000:4de2; empty in all states | c000:4de2,d000:af3c |
-| 0xsram:73d6 | 39 | clear3 | code c000:4de2; empty in all states | c000:4de2,d000:af3c |
-| 0xsram:73fd | 39 | clear4 | code c000:4de2; empty in all states | c000:4de2,d000:af3c |
-| 0xsram:7424 | 4 | save_sig_sum_copy | code d000:af3c; recomputed on 302 saves | d000:a726,c000:4de2,d000:af3c |
+| sram:33e7 | 2 | save_signature | code d000:af3c; 7b after boot | d000:af3c |
+| sram:33e9 | 2 | save_area_sum | code d000:b0a6/c000:4d5a; recomputed on 302 saves | d000:a726,c000:4de2,d000:af3c |
+| sram:33eb | 4 | susp_money | diff=screen funds; code d000:a726 <- 0244 | d000:a726 |
+| sram:33ef | 4 | susp_counter | code d000:a726 <- 096b | d000:a726 |
+| sram:33f3 | 2 | susp_battle_a | code d000:a4ac <- 096f | d000:a4ac |
+| sram:33f5 | 2 | susp_battle_b | code d000:a4ac <- 0971 | d000:a4ac |
+| sram:33f7 | 2 | susp_map_index | code d000:a4ac <- 0248; 0248 indexes tables in d000:68b0/b736 | d000:a4ac |
+| sram:33f9 | 2 | susp_battle_flags | code d000:a4ac <- 024a; aa08 \|= 0400; f144 &= 7 | d000:a4ac |
+| sram:33fb | 2 | susp_map_turn | diff 2->3 per turn; code d000:a4ac <- 0242 | d000:a4ac |
+| sram:33fd | 32 | susp_battle_work | code d000:a4ac <- 08dc | d000:a4ac |
+| sram:341d | 1 | susp_cursor_row | code d000:a4ac <- 02fc; c000:1310/03d8 row math; vertical-walk diff | d000:a4ac |
+| sram:341e | 1 | susp_cursor_col | code d000:a4ac <- 02fb; c000:1310/03d8 column term; horizontal-walk diff | d000:a4ac |
+| sram:341f | 12 | susp_battle_vals | code d000:a4ac <- 0179-0184 | d000:a4ac |
+| sram:342b | 2 | susp_total_turns | diff=screen-1; code d000:a726 <- 0240 | d000:a726 |
+| sram:342d | 32 | susp_story | code d000:a726 <- 08fc | d000:a726 |
+| sram:344d | 16 | susp_owner_name | WONDERSWAN bytes; code d000:a726 <- 093b | d000:a726 |
+| sram:345d | 6 | susp_owner_prof | code d000:a726 <- 094b-0950 | d000:a726 |
+| sram:3463 | 3132 | susp_battle_units | code d000:a4ac <- sram 1515; equals live bytes; HP/EN proved by status screen | d000:a4ac |
+| sram:409f | 896 | susp_battle_objs | code d000:a4ac <- sram 2151; equals live bytes | d000:a4ac |
+| sram:441f | 2091 | susp_units | code d000:a726 <- sram 24d1; equals live bytes | d000:a726 |
+| sram:4c4a | 855 | susp_pilots | code d000:a726 <- sram 2cfc; equals live bytes | d000:a726 |
+| sram:4fa1 | 896 | susp_words | code d000:a726 <- sram 3053; nibble readers cap at 10 | d000:a726 |
+| sram:5321 | 20 | susp_stock | code d000:a726 <- sram 33d3 | d000:a726 |
+| sram:5335 | 136 | susp_names | renderer f000:550c; ROM d000:b89c; decode==setup screens | d000:a726 |
+| sram:53bd | 1 | susp_group | code d000:a726 <- 0960 | d000:a726 |
+| sram:53be | 2 | susp_marker | diff on save; code d000:b046; title-menu gate | d000:a726,d000:af3c |
+| sram:53c0 | 2 | susp_sum | code d000:b0a6; recomputed on 3 battle saves | d000:a726,d000:af3c |
+| sram:53c2 | 4063 | data1_body | code d000:a726 table d000:a43c; empty in all states | d000:a726 |
+| sram:63a1 | 4 | data1_mark_sum | code d000:b046/b0a6; ffff in all states | d000:a726,d000:af3c |
+| sram:63a5 | 4063 | data2_body | code d000:a726 table; empty in all states | d000:a726 |
+| sram:7384 | 4 | data2_mark_sum | code d000:b046/b0a6; ffff in all states | d000:a726,d000:af3c |
+| sram:7388 | 39 | clear1 | code c000:4de2 <- 0f19/0926; readers 4e73/4e94 | c000:4de2,d000:af3c |
+| sram:73af | 39 | clear2 | code c000:4de2; empty in all states | c000:4de2,d000:af3c |
+| sram:73d6 | 39 | clear3 | code c000:4de2; empty in all states | c000:4de2,d000:af3c |
+| sram:73fd | 39 | clear4 | code c000:4de2; empty in all states | c000:4de2,d000:af3c |
+| sram:7424 | 4 | save_sig_sum_copy | code d000:af3c; recomputed on 302 saves | d000:a726,c000:4de2,d000:af3c |
 
 ## Game code that changes saved values (34)
 

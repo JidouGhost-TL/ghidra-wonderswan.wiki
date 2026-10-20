@@ -2,10 +2,11 @@
 
 Part of [Nazo-Ou Pocket](Nazo-Ou-Pocket#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/nazo-ou-pocket/nazo-ou-pocket.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (48 fields, 14 confirmed)
 
@@ -64,58 +65,58 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (48)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xeeprom:0000 | 0x2 | eep_hp | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 0); reader 4000:bfbb; status page 4000:468a prints it; diff test save: 50 matches screen [confirmed] | 4000:bf2c |
-| 0xeeprom:0002 | 0x2 | eep_hp_max | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 1); reader 4000:bfbb; new-game init 4000:6535 sets 50; diff test save: 50 [confirmed] | 4000:bf2c |
-| 0xeeprom:0004 | 0x2 | eep_map_id | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 2); reader 4000:bfbb; set by map change 4000:6004; start point lookup 4000:1d71; test save: 2 [likely] | 4000:bf2c |
-| 0xeeprom:0006 | 0x2 | eep_area_id | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 3); reader 4000:bfbb; copied from map_id at 4000:3150/34a4/564f; read at 4000:65e0 (value AND 0x1F indexes table 4000:51f3); test save: 8 [likely] | 4000:bf2c |
-| 0xeeprom:0008 | 0x2 | eep_map_state | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 4); reader 4000:bfbb; set 0/1/2/3 at 4000:1d8f,2764,397c,399f; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:000a | 0x2 | eep_flags_12a | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 5); reader 4000:bfbb; test 4000:2738, or 4000:27cb; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:000c | 0x2 | eep_flags_7c4 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 6); reader 4000:bfbb; or 4000:1e62, tests 4000:38f1/3914/3a70; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:000e | 0x2 | eep_flag_130 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 7); reader 4000:bfbb; set 0/1 at 4000:1d96,27e5,3998; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:0010 | 0x2 | eep_flags_7b2 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 8); reader 4000:bfbb; 4000:26f5 (=3), 4000:1e9e/1ea8 (clear bits); test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:0012 | 0x2 | eep_state_7ac | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 9); reader 4000:bfbb; about 70 references in bank 4; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:0014 | 0x2 | eep_flags_132 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 10); reader 4000:bfbb; 4000:3c96/3c9d; cleared 4000:0047; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:0016 | 0x2 | eep_count_136 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 11); reader 4000:bfbb; inc 4000:1e6e; printed (low byte) by status page 4000:468a; all saves 0 [likely] | 4000:bf2c |
-| 0xeeprom:0018 | 0x2 | eep_value_138 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 12); reader 4000:bfbb; read 4000:02be; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:001a | 0x2 | eep_story_flags | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 13); reader 4000:bfbb; or at 4000:1ee2,2bb1,5d95,7302,c451,c46e,c4eb,c542; test save: 0 [likely] | 4000:bf2c |
-| 0xeeprom:001c | 0x2 | eep_item_11e | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 14); reader 4000:bfbb; +5 at 4000:55e9; status page 4000:468a; new game 0 (4000:6560) [likely] | 4000:bf2c |
-| 0xeeprom:001e | 0x2 | eep_item_120 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 15); reader 4000:bfbb; +5 at 4000:55f2, dec 4000:22f6; status page 4000:468a; new game 0 [likely] | 4000:bf2c |
-| 0xeeprom:0020 | 0x2 | eep_item_122 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 16); reader 4000:bfbb; +2 at 4000:55e0; dec with life refill 4000:4fa3/4fa7; new game 0 [likely] | 4000:bf2c |
-| 0xeeprom:0022 | 0x2 | eep_item_124 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 17); reader 4000:bfbb; inc 4000:04e4/42ae, dec 4000:4286; printed (low byte) by status page 4000:468a; all saves 0 [likely] | 4000:bf2c |
-| 0xeeprom:0024 | 0x2 | eep_mask_126 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 18); reader 4000:bfbb; new game 4000:6544 sets 0xFF; and 4000:04da; test save: 0x00FF [likely] | 4000:bf2c |
-| 0xeeprom:0026 | 0x2 | eep_state_7c2 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 19); reader 4000:bfbb; set 4000:254c,3967,39a9; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:0028 | 0x2 | eep_sages_count | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 20); reader 4000:bfbb; cmp 7 at 4000:1db5/1ecc, inc 4000:1ed4; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:002a | 0x2 | eep_player_x | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 21); reader 4000:bfbb; copied from the player object X (RAM 0x60C) at 4000:5197; new game 4000:654b; diff a test save 0x298 / a test save 0x290 [confirmed] | 4000:bf2c |
-| 0xeeprom:002c | 0x2 | eep_player_y | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 22); reader 4000:bfbb; copied from the player object Y (RAM 0x610) at 4000:519e; new game 4000:6552; diff a test save 0x2B0 / a test save 0x2C0 / a test save 0x2A0 [confirmed] | 4000:bf2c |
-| 0xeeprom:002e | 0x4 | eep_play_time | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 23); reader 4000:bfbb and 24; +1 per frame in the vertical-blank handler 4000:9747; shown by 4000:4c7f (frames / 4528 = minutes); diff a test save 10058, a test save 12359, a test save 17773, a test save 19405, a test save 19395 frames = 4 min, matches 0時間 4分 on screen [confirmed] | 4000:bf2c |
-| 0xeeprom:0032 | 0x2 | eep_value_75e | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 25); reader 4000:bfbb; inc 4000:cea0; test save: 0 [guessed] | 4000:bf2c |
-| 0xeeprom:0034 | 0x4 | eep_quiz_sports | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 26); reader 4000:bfbb and 27; percentage routine 4000:516c called with RAM 0x106 at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
-| 0xeeprom:0038 | 0x4 | eep_quiz_arts | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 28); reader 4000:bfbb and 29; percentage routine 4000:516c called with RAM 0x10a at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
-| 0xeeprom:003c | 0x4 | eep_quiz_science | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 30); reader 4000:bfbb and 31; percentage routine 4000:516c called with RAM 0x10e at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
-| 0xeeprom:0040 | 0x4 | eep_quiz_society | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 32); reader 4000:bfbb and 33; percentage routine 4000:516c called with RAM 0x112 at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
-| 0xeeprom:0044 | 0x4 | eep_quiz_literature_history | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 34); reader 4000:bfbb and 35; percentage routine 4000:516c called with RAM 0x116 at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
-| 0xeeprom:0048 | 0x2 | eep_percent_sports | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 36); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
-| 0xeeprom:004a | 0x2 | eep_percent_arts | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 37); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
-| 0xeeprom:004c | 0x2 | eep_percent_science | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 38); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
-| 0xeeprom:004e | 0x2 | eep_percent_society | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 39); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
-| 0xeeprom:0050 | 0x2 | eep_percent_literature_history | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 40); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
-| 0xeeprom:0052 | 0x2 | eep_unused_52 | writer list stops at 0x51; diff all states 0 [confirmed] | - |
-| 0xeeprom:0054 | 0x2 | eep_magic | writer 4000:bf4b; check 4000:bff8 (callers 4000:6598, 4000:65c2); test save: 0x0710 [confirmed] | 4000:bf4b |
-| 0xeeprom:0056 | 0x2a | eep_unused_56 | writers cover 0x00-0x51, 0x54, 0x80-0x211 only; diff all states 0 [confirmed] | - |
-| 0xeeprom:0080 | 0x3c | eep_quiz_cat_state | writer 4000:bf61 (copies RAM 0x140-0x2D1, 0xC9 words); question picker 4000:0384 uses table 4000:0333 (0x140+4n); a test save all zero (no question answered yet) [likely] | 4000:bf2c,4000:bf4b |
-| 0xeeprom:00bc | 0x14a | eep_quiz_used_bitmaps | writer 4000:bf61; bitmap pointers table 4000:0351 (RAM 0x17C-0x2C5); picker sets bit at 4000:0453; a test save all zero [likely] | 4000:bf2c,4000:bf4b |
-| 0xeeprom:0190 | 0x2 | eep_clear_marker | writer 4000:c020 (called 4000:e748 after 4000:e745); reader 4000:c036 (called 4000:edbf); not seen in any state [likely] | 4000:c020 |
-| 0xeeprom:0206 | 0x2 | eep_quiz_cycle_flags | writer 4000:bf61 (RAM 0x2C6); xor 4000:03e1 [likely] | 4000:bf2c,4000:bf4b |
-| 0xeeprom:0208 | 0x4 | eep_quiz_cycle_seen | writer 4000:bf61 (RAM 0x2C8, 0x2CA); 4000:03ed-03fc, test 4000:0461 [likely] | 4000:bf2c,4000:bf4b |
-| 0xeeprom:020c | 0x2 | eep_questions_seen | writer 4000:bf61 (RAM 0x2CC); inc + cap 0x1388 at 4000:0468-0477; compared at 4000:4e06 on the time page [likely] | 4000:bf2c,4000:bf4b |
-| 0xeeprom:020e | 0x2 | eep_clear_flag | writer 4000:bf61 (RAM 0x2CE); set at 4000:c02e/c063, read 4000:ee20 [guessed] | 4000:bf2c,4000:bf4b |
-| 0xeeprom:0210 | 0x2 | eep_value_2d0 | writer 4000:bf61 (RAM 0x2D0) [guessed] | 4000:bf2c,4000:bf4b |
-| 0xeeprom:0212 | 0x5ec | eep_unused_212 | no writer covers it; diff all states 0 [confirmed] | - |
-| 0xeeprom:07fe | 0x2 | eep_test_word | 4000:be7c (write), 4000:bead (read); no call sites found; test save: 0 [guessed] | - |
+| Cartridge EEPROM offset 0x0000 | 0x2 | eep_hp | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 0); reader 4000:bfbb; status page 4000:468a prints it; diff test save: 50 matches screen [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0002 | 0x2 | eep_hp_max | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 1); reader 4000:bfbb; new-game init 4000:6535 sets 50; diff test save: 50 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0004 | 0x2 | eep_map_id | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 2); reader 4000:bfbb; set by map change 4000:6004; start point lookup 4000:1d71; test save: 2 [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0006 | 0x2 | eep_area_id | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 3); reader 4000:bfbb; copied from map_id at 4000:3150/34a4/564f; read at 4000:65e0 (value AND 0x1F indexes table 4000:51f3); test save: 8 [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0008 | 0x2 | eep_map_state | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 4); reader 4000:bfbb; set 0/1/2/3 at 4000:1d8f,2764,397c,399f; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x000a | 0x2 | eep_flags_12a | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 5); reader 4000:bfbb; test 4000:2738, or 4000:27cb; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x000c | 0x2 | eep_flags_7c4 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 6); reader 4000:bfbb; or 4000:1e62, tests 4000:38f1/3914/3a70; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x000e | 0x2 | eep_flag_130 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 7); reader 4000:bfbb; set 0/1 at 4000:1d96,27e5,3998; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0010 | 0x2 | eep_flags_7b2 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 8); reader 4000:bfbb; 4000:26f5 (=3), 4000:1e9e/1ea8 (clear bits); test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0012 | 0x2 | eep_state_7ac | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 9); reader 4000:bfbb; about 70 references in bank 4; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0014 | 0x2 | eep_flags_132 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 10); reader 4000:bfbb; 4000:3c96/3c9d; cleared 4000:0047; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0016 | 0x2 | eep_count_136 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 11); reader 4000:bfbb; inc 4000:1e6e; printed (low byte) by status page 4000:468a; all saves 0 [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0018 | 0x2 | eep_value_138 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 12); reader 4000:bfbb; read 4000:02be; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x001a | 0x2 | eep_story_flags | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 13); reader 4000:bfbb; or at 4000:1ee2,2bb1,5d95,7302,c451,c46e,c4eb,c542; test save: 0 [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x001c | 0x2 | eep_item_11e | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 14); reader 4000:bfbb; +5 at 4000:55e9; status page 4000:468a; new game 0 (4000:6560) [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x001e | 0x2 | eep_item_120 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 15); reader 4000:bfbb; +5 at 4000:55f2, dec 4000:22f6; status page 4000:468a; new game 0 [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0020 | 0x2 | eep_item_122 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 16); reader 4000:bfbb; +2 at 4000:55e0; dec with life refill 4000:4fa3/4fa7; new game 0 [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0022 | 0x2 | eep_item_124 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 17); reader 4000:bfbb; inc 4000:04e4/42ae, dec 4000:4286; printed (low byte) by status page 4000:468a; all saves 0 [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0024 | 0x2 | eep_mask_126 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 18); reader 4000:bfbb; new game 4000:6544 sets 0xFF; and 4000:04da; test save: 0x00FF [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0026 | 0x2 | eep_state_7c2 | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 19); reader 4000:bfbb; set 4000:254c,3967,39a9; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0028 | 0x2 | eep_sages_count | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 20); reader 4000:bfbb; cmp 7 at 4000:1db5/1ecc, inc 4000:1ed4; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x002a | 0x2 | eep_player_x | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 21); reader 4000:bfbb; copied from the player object X (RAM 0x60C) at 4000:5197; new game 4000:654b; diff a test save 0x298 / a test save 0x290 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x002c | 0x2 | eep_player_y | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 22); reader 4000:bfbb; copied from the player object Y (RAM 0x610) at 4000:519e; new game 4000:6552; diff a test save 0x2B0 / a test save 0x2C0 / a test save 0x2A0 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x002e | 0x4 | eep_play_time | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 23); reader 4000:bfbb and 24; +1 per frame in the vertical-blank handler 4000:9747; shown by 4000:4c7f (frames / 4528 = minutes); diff a test save 10058, a test save 12359, a test save 17773, a test save 19405, a test save 19395 frames = 4 min, matches 0時間 4分 on screen [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0032 | 0x2 | eep_value_75e | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 25); reader 4000:bfbb; inc 4000:cea0; test save: 0 [guessed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0034 | 0x4 | eep_quiz_sports | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 26); reader 4000:bfbb and 27; percentage routine 4000:516c called with RAM 0x106 at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0038 | 0x4 | eep_quiz_arts | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 28); reader 4000:bfbb and 29; percentage routine 4000:516c called with RAM 0x10a at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x003c | 0x4 | eep_quiz_science | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 30); reader 4000:bfbb and 31; percentage routine 4000:516c called with RAM 0x10e at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0040 | 0x4 | eep_quiz_society | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 32); reader 4000:bfbb and 33; percentage routine 4000:516c called with RAM 0x112 at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0044 | 0x4 | eep_quiz_literature_history | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 34); reader 4000:bfbb and 35; percentage routine 4000:516c called with RAM 0x116 at 4000:7309.. and status page; new game 0 [confirmed] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0048 | 0x2 | eep_percent_sports | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 36); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x004a | 0x2 | eep_percent_arts | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 37); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x004c | 0x2 | eep_percent_science | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 38); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x004e | 0x2 | eep_percent_society | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 39); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0050 | 0x2 | eep_percent_literature_history | writer 4000:bf2c (RAM pointer table at 4000:bed4, entry 40); reader 4000:bfbb; written at 4000:730f-7337 from 4000:516c; summed at 4000:784c/d2db [likely] | 4000:bf2c |
+| Cartridge EEPROM offset 0x0052 | 0x2 | eep_unused_52 | writer list stops at 0x51; diff all states 0 [confirmed] | - |
+| Cartridge EEPROM offset 0x0054 | 0x2 | eep_magic | writer 4000:bf4b; check 4000:bff8 (callers 4000:6598, 4000:65c2); test save: 0x0710 [confirmed] | 4000:bf4b |
+| Cartridge EEPROM offset 0x0056 | 0x2a | eep_unused_56 | writers cover 0x00-0x51, 0x54, 0x80-0x211 only; diff all states 0 [confirmed] | - |
+| Cartridge EEPROM offset 0x0080 | 0x3c | eep_quiz_cat_state | writer 4000:bf61 (copies RAM 0x140-0x2D1, 0xC9 words); question picker 4000:0384 uses table 4000:0333 (0x140+4n); a test save all zero (no question answered yet) [likely] | 4000:bf2c,4000:bf4b |
+| Cartridge EEPROM offset 0x00bc | 0x14a | eep_quiz_used_bitmaps | writer 4000:bf61; bitmap pointers table 4000:0351 (RAM 0x17C-0x2C5); picker sets bit at 4000:0453; a test save all zero [likely] | 4000:bf2c,4000:bf4b |
+| Cartridge EEPROM offset 0x0190 | 0x2 | eep_clear_marker | writer 4000:c020 (called 4000:e748 after 4000:e745); reader 4000:c036 (called 4000:edbf); not seen in any state [likely] | 4000:c020 |
+| Cartridge EEPROM offset 0x0206 | 0x2 | eep_quiz_cycle_flags | writer 4000:bf61 (RAM 0x2C6); xor 4000:03e1 [likely] | 4000:bf2c,4000:bf4b |
+| Cartridge EEPROM offset 0x0208 | 0x4 | eep_quiz_cycle_seen | writer 4000:bf61 (RAM 0x2C8, 0x2CA); 4000:03ed-03fc, test 4000:0461 [likely] | 4000:bf2c,4000:bf4b |
+| Cartridge EEPROM offset 0x020c | 0x2 | eep_questions_seen | writer 4000:bf61 (RAM 0x2CC); inc + cap 0x1388 at 4000:0468-0477; compared at 4000:4e06 on the time page [likely] | 4000:bf2c,4000:bf4b |
+| Cartridge EEPROM offset 0x020e | 0x2 | eep_clear_flag | writer 4000:bf61 (RAM 0x2CE); set at 4000:c02e/c063, read 4000:ee20 [guessed] | 4000:bf2c,4000:bf4b |
+| Cartridge EEPROM offset 0x0210 | 0x2 | eep_value_2d0 | writer 4000:bf61 (RAM 0x2D0) [guessed] | 4000:bf2c,4000:bf4b |
+| Cartridge EEPROM offset 0x0212 | 0x5ec | eep_unused_212 | no writer covers it; diff all states 0 [confirmed] | - |
+| Cartridge EEPROM offset 0x07fe | 0x2 | eep_test_word | 4000:be7c (write), 4000:bead (read); no call sites found; test save: 0 [guessed] | - |
 
 ## Game code that changes saved values (28)
 

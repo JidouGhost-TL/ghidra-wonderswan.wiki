@@ -2,10 +2,11 @@
 
 Part of [Digital Partner](Digital-Partner#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-partner/digital-partner.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (58 fields, 10 confirmed)
 
@@ -74,9 +75,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (26)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
 | 0x0100-0245 | 326 | save_image | code 4000:0331-0346 (save), 4000:036D-037C (load) | 4000:0367 |
 | 0x0100 | 1 | sv_gender | code 4000:203F/2046 (from owner profile), 4000:230A (toggle) | 4000:2027,4000:230A |
@@ -98,9 +99,9 @@ This count is the number of mapped field rows, not the number of bytes. Writers 
 | 0x05E5 | 1 | option_level | code 4000:12CE site | 4000:12CE site |
 | 0x05F1-05F9 | 9 | list_push_buf | code 4000:BFCD | 4000:BFCD |
 | 0x07F9-0801 | 9 | list_shift_buf | code 4000:B30D | 4000:B23A |
-| 0xSRAM 0010-41CD | 16830 | char_lists | code 4000:A550,4000:B23A/B260/B30D/BE33/BFCD | 4000:A550,4000:B260,4000:B30D |
-| 0xSRAM 7810-7857 | 72 | album_flags | code 4000:2E23 site, 4000:3495, 4000:3362 site | 4000:0421,4000:2E23 site,4000:3495 |
-| 0xSRAM 6C44-6C8A | 71 | name_history_work | code 4000:9377 | 4000:9377 |
+| SRAM 0010-41CD | 16830 | char_lists | code 4000:A550,4000:B23A/B260/B30D/BE33/BFCD | 4000:A550,4000:B260,4000:B30D |
+| SRAM 7810-7857 | 72 | album_flags | code 4000:2E23 site, 4000:3495, 4000:3362 site | 4000:0421,4000:2E23 site,4000:3495 |
+| SRAM 6C44-6C8A | 71 | name_history_work | code 4000:9377 | 4000:9377 |
 | SRAM window 0x10000-101D9 | 474 | sram_0000 | superseded by char_lists | 2 |
 | SRAM window 0x101DA-101E7 | 14 | sram_01da..sram_01e6 | code 4000:03A1-03A5 sets DS=ES=0 | - |
 | SRAM window 0x10D81 | 1 | sram_0d81 | code 4000:0294-02BE; boot reads 4000:02C2 | - |

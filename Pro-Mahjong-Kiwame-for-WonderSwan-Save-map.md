@@ -2,10 +2,11 @@
 
 Part of [Pro Mahjong Kiwame for WonderSwan](Pro-Mahjong-Kiwame-for-WonderSwan#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/pro-mahjong-kiwame-for-wonderswan/pro-mahjong-kiwame-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (76 fields, 20 confirmed)
 
@@ -92,9 +93,9 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (69)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
 | 0x0367 | 1 | tile_wall | code 4000:a652 (shuffle), 6000:2dcc table entry 17; earlier per-byte split of 0367-03EF kept as rows but DISPROVEN below | 5 |
 | 0x0368 | 1 | sram_0c27 | earlier writers write RAM 0480+ with base register 0100 (e.g. 4000:09a9 INC [BX+380] = RAM 0480), not this byte | 3 |
@@ -163,8 +164,8 @@ This count is the number of mapped field rows, not the number of bytes. Writers 
 | 0x04E9 | 1 | hand_state_04e9 | code snapshot table entry 16 | hand logic (not traced) |
 | 0x04EA | 1 | hand_state_04ea | code snapshot table entry 14 | hand logic (not traced) |
 | 0x03F0-03F7 | 8 | player_name_codes | code 4000:1a35 | name entry screen |
-| 0xROM5000:F1F0 | 72 | snapshot_table | ROM bytes verified against code + boot-time reads | - |
-| 0xROM5000:EED8 | 136 | wall_tile_table | ROM histogram 34x4; code 4000:a652 | - |
+| ROM5000:F1F0 | 72 | snapshot_table | ROM bytes verified against code + boot-time reads | - |
+| ROM5000:EED8 | 136 | wall_tile_table | ROM histogram 34x4; code 4000:a652 | - |
 
 ## Game code that changes saved values (66)
 

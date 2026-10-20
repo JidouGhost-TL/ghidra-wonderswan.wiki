@@ -37,6 +37,9 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **What the save holds:** 55 fields are mapped, including work and scratch, koikoi signature, koikoi match length, koikoi moon viewing rule, koikoi dealer draw rule, koikoi character ids, koikoi random seed, koikoi month scores p, koikoi total p, koikoi dealer, koikoi last winner, koikoi month, koikoi year, koikoi end flag and more.
 
+**Two koi-koi settings:** The one-byte match-length setting at cartridge SRAM offset 0x415d and viewing-bonus setting at 0x415e each accept menu choices 0, 1 and 2. Ordinary menu input, saving and a fresh start restored those choices into working SRAM offsets 0x19cb and 0x19cc. The viewing-bonus choices select 3 points, 5 points or no bonus; flower-viewing sake was observed adding 3 or 5 points to the computer opponent's monthly and cumulative scores.
+These checks do not establish complete match endings or year rollover. Unknown raw setting values remain unknown; they should be preserved when editing rather than silently replaced with a menu choice.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

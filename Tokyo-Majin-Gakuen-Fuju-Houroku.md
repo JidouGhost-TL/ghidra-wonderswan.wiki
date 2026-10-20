@@ -68,11 +68,17 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 The game's save code uses battery-backed SRAM on the cartridge.
 
-**Checksum:** Each of the two redundant records (A at 0x1028, B at 0x1EA4, 3708 bytes each) ends with a 16-bit checksum word equal to the negated sum of the other 1853 little-endian words, so the word sum over a valid record is zero (writer 4000:34C5, loader 4000:354C). The save counts as present only when header bit0 at 0x1000 is set and a record sums to zero; the loader tries record A first, then record B, and clears the flag if both fail. A second checksum of the same style covers the late-game data areas (backup code 4000:3612, checker 4000:3659) but is never valid in this early save.
+**Checksum:** Each of the two backup records contains 3,706 payload bytes and a two-byte checksum. Read the record as 1,854 little-endian two-byte values: their sum, keeping only the low 16 bits, must be zero. The last value cancels the sum of the preceding 1,853 values. A zero sum alone does not establish save validity: header and save-present conditions also matter. Successful loading and recovery from damaged records have not yet been tested through the game's normal loading path.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`; reads not found.
 
 **What the save holds:** 47 fields are mapped, including rng, progress flag, slot order, slot1 label, slot1 data, slot2 label, slot2 data, flag, progress, name, sys2 checksum, record a body, record a head, record a checksum and more.
+
+**Backup save records:** The save writer stores the same data in two cartridge SRAM records: 3,708 bytes at offset 0x1028 and another 3,708 bytes at 0x1ea4. Each contains 3,706 payload bytes followed by a two-byte checksum, at 0x1ea2 and 0x2d1e respectively. Treating a record as 1,854 little-endian two-byte values, the sum must be zero after keeping only the low 16 bits; the last value cancels the sum of the preceding 1,853 values.
+These details come from inspecting the save routines and checking record sums. A zero checksum alone does not establish that the game will accept the save; header and save-present conditions also matter. This review does not identify the individual character, name or progress fields.
+
+**Loading the backup records:** When the save-present and header checks select this loading path, the loader copies the first record into the working area and checks its checksum. If that check fails, it copies and checks the second record. If both checks fail, it clears bit 0 of the save-present flag at cartridge SRAM offset 0x1000. Clearing that flag does not undo the copies already made.
+This describes the inspected code. Successful normal loading, recovery using the second record and the both-damaged case have not yet been demonstrated through the game's normal loading path.
 
 ## Link play
 

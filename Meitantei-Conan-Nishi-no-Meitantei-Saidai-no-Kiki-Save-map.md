@@ -2,10 +2,11 @@
 
 Part of [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/meitantei-conan-nishi-no-meitantei-saidai-no-kiki.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (33 fields, 16 confirmed)
 
@@ -49,22 +50,22 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (12)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0x1000:2af0-2b7b | 140 | sv_profile | diff on registration confirm; code 2000:98ec | 2000:98ec |
-| 0x1000:2000-2aef | 2800 | sv_friends | code 2000:6b14,2000:964e | 2000:6b14,2000:964e,2000:98ec,2000:5704,2000:5917,2000:57fd,2000:b46a |
-| 0x1000:0e00-1f7f | 4480 | sv_cast | diff; recomputed equality with ROM | 2000:57ab,2000:5862 |
-| 0x1000:0000-008b | 140 | sv_recv_buf | code 2000:6c90 | 2000:6c90 |
-| 0x1000:6000-62ff | 768 | sv_suspend | code 2000:6726,2000:c615 | 2000:6726,2000:c615 |
-| 0x1000:6389 | 5 | sv_chapter_rank | code 2000:01f0; diff | 2000:01f0,2000:76bb |
-| 0x1000:638e | 2 | sv_progress | code 2000:0677,2000:01f0,2000:57b0 | 2000:0677,2000:01f0,2000:57b0 |
-| 0x1000:6390 | 29 | sv_case_rank | code 2000:025a | 2000:025a |
-| 0x1000:63b0 | 37 | sv_pictures | diff flag0 0->1; code 2000:33dd | 2000:33dd,2000:349f |
-| 0x1000:63e0 | 16 | sv_magic | boot read 2000:0340 | 2000:76cf,2000:8202 |
-| 0x1000:63f0 | 16 | sv_suspend_marker | boot read 2000:6724 | 2000:6743,2000:c635,2000:01dd,2000:57bf |
-| 0x1000:6400 | 42 | sv_board | code 2000:e5b4 | 2000:e5d1,2000:e67f,2000:b486 |
+| 1000:2af0-2b7b | 140 | sv_profile | diff on registration confirm; code 2000:98ec | 2000:98ec |
+| 1000:2000-2aef | 2800 | sv_friends | code 2000:6b14,2000:964e | 2000:6b14,2000:964e,2000:98ec,2000:5704,2000:5917,2000:57fd,2000:b46a |
+| 1000:0e00-1f7f | 4480 | sv_cast | diff; recomputed equality with ROM | 2000:57ab,2000:5862 |
+| 1000:0000-008b | 140 | sv_recv_buf | code 2000:6c90 | 2000:6c90 |
+| 1000:6000-62ff | 768 | sv_suspend | code 2000:6726,2000:c615 | 2000:6726,2000:c615 |
+| 1000:6389 | 5 | sv_chapter_rank | code 2000:01f0; diff | 2000:01f0,2000:76bb |
+| 1000:638e | 2 | sv_progress | code 2000:0677,2000:01f0,2000:57b0 | 2000:0677,2000:01f0,2000:57b0 |
+| 1000:6390 | 29 | sv_case_rank | code 2000:025a | 2000:025a |
+| 1000:63b0 | 37 | sv_pictures | diff flag0 0->1; code 2000:33dd | 2000:33dd,2000:349f |
+| 1000:63e0 | 16 | sv_magic | boot read 2000:0340 | 2000:76cf,2000:8202 |
+| 1000:63f0 | 16 | sv_suspend_marker | boot read 2000:6724 | 2000:6743,2000:c635,2000:01dd,2000:57bf |
+| 1000:6400 | 42 | sv_board | code 2000:e5b4 | 2000:e5d1,2000:e67f,2000:b486 |
 
 ## Game code that changes saved values (29)
 

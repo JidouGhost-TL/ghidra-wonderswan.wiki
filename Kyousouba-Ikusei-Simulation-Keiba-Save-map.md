@@ -2,10 +2,11 @@
 
 Part of [Kyousouba Ikusei Simulation: Keiba](Kyousouba-Ikusei-Simulation-Keiba#save-data); all games: [Home](Home), [Save data](Save-Data).
 
-Mapped saved fields, with their working CPU addresses where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
+Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
 **Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON and checks the checksums; `--fix <in> <out>` rewrites the checksums after an edit). Licence: MIT OR Apache-2.0.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kyousouba-ikusei-simulation-keiba/kyousouba-ikusei-simulation-keiba.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
 
 ## Save layout (72 fields, 27 confirmed)
 
@@ -88,41 +89,41 @@ Where each value sits in the save memory itself, worked out from a real save mad
 
 ## Saved fields (31)
 
-This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
+This count is the number of mapped field rows, not the number of bytes. Writers are shown as code addresses where known; otherwise a number gives the count of recorded writer routines, with zero meaning none was recorded. EEPROM offsets refer to the named save memory, not CPU addresses. CPU addresses 0x10000–0x1ffff are the cartridge SRAM window, not internal RAM.
 
-| CPU address | Size | Name | Meaning | Writer routines or count |
+| Location | Size | Name | Meaning | Writer routines or count |
 |---|---|---|---|---|
-| 0xsram:0000 | 2 | hdr_magic | compared at 4000:70BD; 00 on blank | new-game init 4000:6F72 (writes ACE6?) |
-| 0xsram:008E | 280 | stable_slots | slot 0 = first horse name once training starts | training entry (by s100); retirement |
-| 0xsram:01A6 | 280 | race_roster | zero until first race, set by a test save | race-entry code |
-| 0xsram:02BE | 2 | save_cksum | sum proven on 208 images | save 4000:9BA7 |
-| 0xsram:02C0 | 2 | save_magic | loader compares at 4000:9BD9 | new-game init 4000:6F72 |
-| 0xsram:02C2 | 28 | bloodline_tbl | 80-pattern gen1, 90-pattern gen2 | breeding code |
-| 0xsram:02DE | 3 | funds | dec carry code 4000:7597/7600; 8 screenshots | funds_add 7597; funds_sub 7600; prize code; upkeep |
-| 0xsram:02E2 | 2 | gen_funds | 480 gen2 / 0 gen1 | funds_backup 4000:6203 |
-| 0xsram:02E4 | 3 | prize_total | accrual 4000:75DD; 100 in a test save | prize_total_add 75DD |
-| 0xsram:02E7 | 3 | prize_year | accrual 4000:75BA; thresholds in 65B8/9D03 | prize_year_add 75BA |
-| 0xsram:02EC | 2 | week_counter | INC at 7102; display 8920; 7 screenshots | week_advance 7102 (param AL); init 0x0C |
-| 0xsram:02EE | 1 | race_class | set by rules in 65B8; 1 in a test save | class_update 65B8 |
-| 0xsram:02EF | 21 | wflags | monthly copy 7121 | weekly events |
-| 0xsram:036F | 21 | mflags | copy target of wflags | monthly copy 7121 |
-| 0xsram:0386 | 2 | entered_race | used as ROM-table index by many readers | race entry |
-| 0xsram:0388 | 1 | raced_flag | FF->00 at first race, FF for foal | race completion |
-| 0xsram:0389 | 32 | race_calendar | set from first race on | season setup |
-| 0xsram:04D4 | 1 | race_flag | 1->2 in month_advance 713B; 2 in a test save | race entry; month_advance |
-| 0xsram:04D9 | 1 | weekly_sel | reset at week_advance 7171; CMP at 6932 | menu/training code 7456 |
-| 0xsram:04DA | 1 | save_trigger | save writes AL here; dispatch index at 9B56 | save 9BA7 |
-| 0xsram:04EB | 64 | horse_registry | set at foaling | breeding/foal code |
-| 0xsram:052D | 2 | ui_scratch | menu values break checksum; bootread skip | menu/text code |
-| 0xsram:0530 | 1 | rest_weeks | DEC monthly at 7145; CMP gates | injury/rest events |
-| 0xsram:0531 | 10 | horse_name | 8 screenshots; entry writes at 1259 | name entry 1259; new-game/foal init |
-| 0xsram:0544 | 2 | sire_id | set at birth 9260/7649 | breeding select |
-| 0xsram:0546 | 2 | dam_id | set at birth 9260/7649 | breeding select |
-| 0xsram:0575 | 294 | career_rivals | set at new game; katakana names | new-game init |
-| 0xsram:069B | 35 | retired_horse | matches retired horse exactly | retirement (by s177) |
-| 0xsram:06FD | 5980 | static_table | FF+0x0040 init loop; static across tree | init loop 7078 |
-| 0xsram:1E59 | 77 | meet_data | set from first race on | race setup |
-| 0xsram:4000 | 7150 | backup_block | restored on primary failure at 9B81 | save 9BA7 |
+| sram:0000 | 2 | hdr_magic | compared at 4000:70BD; 00 on blank | new-game init 4000:6F72 (writes ACE6?) |
+| sram:008E | 280 | stable_slots | slot 0 = first horse name once training starts | training entry (by s100); retirement |
+| sram:01A6 | 280 | race_roster | zero until first race, set by a test save | race-entry code |
+| sram:02BE | 2 | save_cksum | sum proven on 208 images | save 4000:9BA7 |
+| sram:02C0 | 2 | save_magic | loader compares at 4000:9BD9 | new-game init 4000:6F72 |
+| sram:02C2 | 28 | bloodline_tbl | 80-pattern gen1, 90-pattern gen2 | breeding code |
+| sram:02DE | 3 | funds | dec carry code 4000:7597/7600; 8 screenshots | funds_add 7597; funds_sub 7600; prize code; upkeep |
+| sram:02E2 | 2 | gen_funds | 480 gen2 / 0 gen1 | funds_backup 4000:6203 |
+| sram:02E4 | 3 | prize_total | accrual 4000:75DD; 100 in a test save | prize_total_add 75DD |
+| sram:02E7 | 3 | prize_year | accrual 4000:75BA; thresholds in 65B8/9D03 | prize_year_add 75BA |
+| sram:02EC | 2 | week_counter | INC at 7102; display 8920; 7 screenshots | week_advance 7102 (param AL); init 0x0C |
+| sram:02EE | 1 | race_class | set by rules in 65B8; 1 in a test save | class_update 65B8 |
+| sram:02EF | 21 | wflags | monthly copy 7121 | weekly events |
+| sram:036F | 21 | mflags | copy target of wflags | monthly copy 7121 |
+| sram:0386 | 2 | entered_race | used as ROM-table index by many readers | race entry |
+| sram:0388 | 1 | raced_flag | FF->00 at first race, FF for foal | race completion |
+| sram:0389 | 32 | race_calendar | set from first race on | season setup |
+| sram:04D4 | 1 | race_flag | 1->2 in month_advance 713B; 2 in a test save | race entry; month_advance |
+| sram:04D9 | 1 | weekly_sel | reset at week_advance 7171; CMP at 6932 | menu/training code 7456 |
+| sram:04DA | 1 | save_trigger | save writes AL here; dispatch index at 9B56 | save 9BA7 |
+| sram:04EB | 64 | horse_registry | set at foaling | breeding/foal code |
+| sram:052D | 2 | ui_scratch | menu values break checksum; bootread skip | menu/text code |
+| sram:0530 | 1 | rest_weeks | DEC monthly at 7145; CMP gates | injury/rest events |
+| sram:0531 | 10 | horse_name | 8 screenshots; entry writes at 1259 | name entry 1259; new-game/foal init |
+| sram:0544 | 2 | sire_id | set at birth 9260/7649 | breeding select |
+| sram:0546 | 2 | dam_id | set at birth 9260/7649 | breeding select |
+| sram:0575 | 294 | career_rivals | set at new game; katakana names | new-game init |
+| sram:069B | 35 | retired_horse | matches retired horse exactly | retirement (by s177) |
+| sram:06FD | 5980 | static_table | FF+0x0040 init loop; static across tree | init loop 7078 |
+| sram:1E59 | 77 | meet_data | set from first race on | race setup |
+| sram:4000 | 7150 | backup_block | restored on primary failure at 9B81 | save 9BA7 |
 
 ## Game code that changes saved values (41)
 
