@@ -68,7 +68,7 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 The game's save code uses battery-backed SRAM on the cartridge.
 
-**Checksum:** Each of the two backup records contains 3,706 payload bytes and a two-byte checksum. Read the record as 1,854 little-endian two-byte values: their sum, keeping only the low 16 bits, must be zero. The last value cancels the sum of the preceding 1,853 values. A zero sum alone does not establish save validity: header and save-present conditions also matter. Successful loading and recovery from damaged records have not yet been tested through the game's normal loading path.
+**Checksum:** Each of the two backup records contains 3,706 payload bytes and a two-byte checksum. Read the record as 1,854 little-endian two-byte values: their sum, keeping only the low 16 bits, must be zero. The last value cancels the sum of the preceding 1,853 values. A zero sum alone does not establish save validity: header and save-present conditions also matter. Startup recovery was tested as described below. Loading from the title menu has not yet been tested.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`; reads not found.
 
@@ -78,7 +78,10 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 These details come from inspecting the save routines and checking record sums. A zero checksum alone does not establish that the game will accept the save; header and save-present conditions also matter. This review does not identify the individual character, name or progress fields.
 
 **Loading the backup records:** When the save-present and header checks select this loading path, the loader copies the first record into the working area and checks its checksum. If that check fails, it copies and checks the second record. If both checks fail, it clears bit 0 of the save-present flag at cartridge SRAM offset 0x1000. Clearing that flag does not undo the copies already made.
-This describes the inspected code. Successful normal loading, recovery using the second record and the both-damaged case have not yet been demonstrated through the game's normal loading path.
+The code path was tested during startup as described below. Loading from the title menu remains untested; these results do not establish how a damaged save is presented in that menu.
+
+**Backup record recovery at startup:** Startup was tested with an unchanged saved-memory image and three prepared versions, each for 600 frames without button input. The unchanged image accepted the first record. Damaging only the first record's checksum made the loader retry and accept the second record. Damaging both checksums cleared bit 0 of the save-present flag at cartridge SRAM offset 0x1000 in the live working area. Restoring the checksums reproduced the unchanged image byte for byte and returned to accepting the first record.
+These are startup recovery tests, not tests of Load from the title menu. The damaged versions changed only the low checksum byte at SRAM offset 0x1ea2, or that byte and 0x2d1e, from 0xf4 to 0xf5. They do not establish field meanings or how a damaged save appears in the menu.
 
 ## Link play
 
