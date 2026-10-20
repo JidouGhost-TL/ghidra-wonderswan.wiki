@@ -11,6 +11,12 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Two koi-koi settings:** The one-byte match-length setting at cartridge SRAM offset 0x415d and viewing-bonus setting at 0x415e each accept menu choices 0, 1 and 2. Ordinary menu input, saving and a fresh start restored those choices into working SRAM offsets 0x19cb and 0x19cc. The viewing-bonus choices select 3 points, 5 points or no bonus; flower-viewing sake was observed adding 3 or 5 points to the computer opponent's monthly and cumulative scores.
 These checks do not establish complete match endings or year rollover. Unknown raw setting values remain unknown; they should be preserved when editing rather than silently replaced with a menu choice.
 
+**Checksum validity and dealer values:** A correct checksum does not guarantee a usable dealer value. Both game modes were tested with dealer bytes 0, 1, 2, 3, 127, 128, 254 and 255. With the selected block's checksum repaired, all eight tested bytes in each mode passed validation and were copied unchanged into working SRAM. Two-player koi-koi samples with 0 or 1 and three-player hana-awase samples with 0, 1 or 2 showed dealt card layouts. Several other tested values produced partial, displaced or missing cards.
+The hana-awase starting image was prepared. These finite tests do not cover all 256 byte values or identify the cause of the abnormal displays; passing the checksum is separate from normal gameplay validity.
+
+**The two saves are checked separately:** In matched tests with dealer value 1, leaving the selected block's checksum stale prevented that block from loading. In a prepared image containing both game saves, a stale hana-awase checksum left the intact koi-koi save available, and it loaded.
+This checks the separate blocks in these prepared samples. It does not establish how a new hana-awase save is created.
+
 ## Save layout (55 fields, 26 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.

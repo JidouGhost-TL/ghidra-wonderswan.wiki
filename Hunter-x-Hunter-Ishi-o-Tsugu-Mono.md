@@ -208,7 +208,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 No checksum over the save blocks was found.
 
-Save code (segment:offset): writes not found; reads `4000:43ad`.
+Save code (segment:offset): reads `4000:43ad`.
 
 **What the save holds:** 25 fields are mapped, including slot marker, location, days, money, party size, party slot, portrait, slot, mobile state, pending days, fare, location word, map mode, member stat and more.
 

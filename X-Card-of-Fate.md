@@ -88,7 +88,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Checksum:** None. There is no checksum: a save is accepted when the word at 0x7fe is 0x55AA (checked by 5000:8c84 at power-on) and bytes 0x7f6-0x7fd read "C of F X" (checked by 5000:1e9c against ROM 5000:c269). If either check fails the game treats the cartridge as empty: it zeroes the progress bytes and deals fresh decks, and the title menu does not offer LOAD.
 
-Save code (segment:offset): writes `5000:7ebc`; reads not found.
+Save code (segment:offset): writes `5000:7ebc`.
 
 **What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, ward occupants, player character, maximum life, current life, characters completed, events seen, card list of current character, deck, card slot: card number and more.
 

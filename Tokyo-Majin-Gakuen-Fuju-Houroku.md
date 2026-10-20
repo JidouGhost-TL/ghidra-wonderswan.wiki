@@ -70,7 +70,7 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **Checksum:** Each of the two backup records contains 3,706 payload bytes and a two-byte checksum. Read the record as 1,854 little-endian two-byte values: their sum, keeping only the low 16 bits, must be zero. The last value cancels the sum of the preceding 1,853 values. A zero sum alone does not establish save validity: header and save-present conditions also matter. Startup recovery was tested as described below. Loading from the title menu has not yet been tested.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`; reads not found.
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:230f`, `4000:2317`.
 
 **What the save holds:** 47 fields are mapped, including rng, progress flag, slot order, slot1 label, slot1 data, slot2 label, slot2 data, flag, progress, name, sys2 checksum, record a body, record a head, record a checksum and more.
 

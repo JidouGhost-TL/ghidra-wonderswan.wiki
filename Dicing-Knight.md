@@ -37,7 +37,7 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `fd90:1121`; reads not found.
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `fd90:1121`.
 
 **What the save holds:** 1 fields are mapped; their meanings are not named yet.
 

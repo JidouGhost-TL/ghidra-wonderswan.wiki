@@ -24,7 +24,7 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:9bb3`, `d000:9bc1`, `d000:9bcf`, `d000:9bdd`, `d000:9beb`, `d000:9bf9`; reads not found.
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:9bb3`, `d000:9bc1`, `d000:9bcf`, `d000:9bdd`, `d000:9beb`, `d000:9bf9`.
 
 **What the save holds:** 87 fields are mapped; their meanings are not named yet.
 

@@ -43,7 +43,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Checksum:** Each of the five save files carries a 16-bit checksum: the plain sum of all 0xA80 bytes of the file (status byte included), stored little-endian at 0x1021 + 2*file (writer 4000:c13a/c1a4, checker 4000:c0c0/c114). If a used file fails the check when CONTINUE is opened, the game restores it from its backup copy at +0x3480 and checks again; if it still fails, the file is marked damaged (status bit 0x10).
 
-Save code (segment:offset): writes `4000:c13a`; reads not found.
+Save code (segment:offset): writes `4000:c13a`.
 
 **What the save holds:** 69 fields are mapped, including signature, last slot, slot checksums, slot status, scenario, year, month, ckpt year month, player name, gold, cc9e castle income, cca0 unit cost, cca2 castles, cca3 units and more.
 

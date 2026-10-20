@@ -33,12 +33,18 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 The game's save code uses battery-backed SRAM on the cartridge.
 
-**Checksum:** Each save block is protected by a signature (ALREADYSAVED plus a zero byte at the block start) and a check byte: the low 8 bits of the sum of (byte XOR its index) over the block, stored right after the blocks (koi-koi block at 0x4150 checked at 0x43ea, hana-awase block at 0x4289 checked at 0x43eb). The check routine is at 8000:81ab, called by the writers (8000:81cf/822d) and the title-screen validators (8000:828b/82e0). If either the signature or the check byte mismatches, that block is treated as no save and the title screen offers only a new game.
+**Checksum:** Each save block is protected by a signature (ALREADYSAVED plus a zero byte at the block start) and a check byte: the low 8 bits of the sum of (byte XOR its index) over the block, stored right after the blocks (koi-koi block at 0x4150 checked at 0x43ea, hana-awase block at 0x4289 checked at 0x43eb). The check routine is at 8000:81ab, called by the writers (8000:81cf/822d) and the title-screen validators (8000:828b/82e0). If either the signature or the check byte mismatches, that mode's saved match is unavailable. The other mode is checked separately: in the prepared tests, an intact koi-koi save still loaded when the hana-awase check failed. A correct check does not guarantee a usable dealer value.
 
 **What the save holds:** 55 fields are mapped, including work and scratch, koikoi signature, koikoi match length, koikoi moon viewing rule, koikoi dealer draw rule, koikoi character ids, koikoi random seed, koikoi month scores p, koikoi total p, koikoi dealer, koikoi last winner, koikoi month, koikoi year, koikoi end flag and more.
 
 **Two koi-koi settings:** The one-byte match-length setting at cartridge SRAM offset 0x415d and viewing-bonus setting at 0x415e each accept menu choices 0, 1 and 2. Ordinary menu input, saving and a fresh start restored those choices into working SRAM offsets 0x19cb and 0x19cc. The viewing-bonus choices select 3 points, 5 points or no bonus; flower-viewing sake was observed adding 3 or 5 points to the computer opponent's monthly and cumulative scores.
 These checks do not establish complete match endings or year rollover. Unknown raw setting values remain unknown; they should be preserved when editing rather than silently replaced with a menu choice.
+
+**Checksum validity and dealer values:** A correct checksum does not guarantee a usable dealer value. Both game modes were tested with dealer bytes 0, 1, 2, 3, 127, 128, 254 and 255. With the selected block's checksum repaired, all eight tested bytes in each mode passed validation and were copied unchanged into working SRAM. Two-player koi-koi samples with 0 or 1 and three-player hana-awase samples with 0, 1 or 2 showed dealt card layouts. Several other tested values produced partial, displaced or missing cards.
+The hana-awase starting image was prepared. These finite tests do not cover all 256 byte values or identify the cause of the abnormal displays; passing the checksum is separate from normal gameplay validity.
+
+**The two saves are checked separately:** In matched tests with dealer value 1, leaving the selected block's checksum stale prevented that block from loading. In a prepared image containing both game saves, a stale hana-awase checksum left the intact koi-koi save available, and it loaded.
+This checks the separate blocks in these prepared samples. It does not establish how a new hana-awase save is created.
 
 ## Link play
 

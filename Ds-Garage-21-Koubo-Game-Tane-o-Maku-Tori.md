@@ -32,7 +32,7 @@ The game's save code uses an EEPROM on the cartridge.
 
 No checksum over the save blocks was found.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8fda`; reads not found.
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8fda`.
 
 **What the save holds:** 11 fields are mapped; their meanings are not named yet.
 

@@ -53,7 +53,7 @@ The game's save code uses an EEPROM on the cartridge.
 
 No checksum over the save blocks was found.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes not found; reads `4000:070f`.
+Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): reads `4000:070f`.
 
 **What the save holds:** 16 fields are mapped; their meanings are not named yet.
 
