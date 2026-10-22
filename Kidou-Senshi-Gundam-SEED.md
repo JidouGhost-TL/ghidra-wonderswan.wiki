@@ -51,6 +51,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 24 fields are mapped, including signature, format version, story save present, suspended game present, story: total score, suspend: scene number, suspend: game work memory, suspend: work memory, suspend: colour palettes, suspend: tile graphics, suspend: object list, suspend: settings and milestones, suspend: total score.
 
+**Loading saved data:** In a prepared-save emulator test, the loading code read 32 bytes through the cartridge SRAM window and wrote them to internal RAM at 0xc5d1–0xc5f0. With the declared 32 KiB save-memory mapping, these correspond to save-file offsets 0x19–0x38; offset 0x33 reaches RAM 0xc5eb.
+These are 32 observed iterations of a longer copy, not its complete length. The prepared save’s earlier origin is unknown. Field meanings and writing these values back to the save have not been verified.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

@@ -8,6 +8,9 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kidou-senshi-gundam-seed/kidou-senshi-gundam-seed.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Loading saved data:** In a prepared-save emulator test, the loading code read 32 bytes through the cartridge SRAM window and wrote them to internal RAM at 0xc5d1–0xc5f0. With the declared 32 KiB save-memory mapping, these correspond to save-file offsets 0x19–0x38; offset 0x33 reaches RAM 0xc5eb.
+These are 32 observed iterations of a longer copy, not its complete length. The prepared save’s earlier origin is unknown. Field meanings and writing these values back to the save have not been verified.
+
 ## Save layout (24 fields, 15 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
