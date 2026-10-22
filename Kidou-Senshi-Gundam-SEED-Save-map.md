@@ -11,6 +11,12 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Loading saved data:** In a prepared-save emulator test, the loading code read 32 bytes through the cartridge SRAM window and wrote them to internal RAM at 0xc5d1–0xc5f0. With the declared 32 KiB save-memory mapping, these correspond to save-file offsets 0x19–0x38; offset 0x33 reaches RAM 0xc5eb.
 These are 32 observed iterations of a longer copy, not its complete length. The prepared save’s earlier origin is unknown. Field meanings and writing these values back to the save have not been verified.
 
+**An observed save-byte write:** In a prepared-save emulator test, save-file byte 0x07 changed from 0x01 to 0x00. The captured byte store was at 5000:eb6f (ROM offset 0x35eb6f), writing to ES:SI+7 with ES=0x1000 and SI=0. The save-file offset assumes the declared 32 KiB save-memory mapping.
+This test does not establish the field's meaning or the source of the written value. It also does not establish whether the change survives loading the save again.
+
+**Following one loaded byte:** In a prepared-save emulator test, value 0x02 at save-file offset 0x33 loaded into RAM 0xc5eb. Code at 4000:aaa0 read that RAM byte, then directly called the routine at 4000:0562 with 0x02 in register AL. A later observed store wrote 0x02 to RAM 0xc5eb.
+This follows the observed value 0x02 only; it does not establish a rule for other values, the field's meaning or writing byte 0x33 back to the save. The file offset assumes the declared 32 KiB save-memory mapping. The prepared save's earlier origin is unknown.
+
 ## Save layout (24 fields, 15 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
