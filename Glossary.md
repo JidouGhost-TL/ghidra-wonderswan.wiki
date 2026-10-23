@@ -66,6 +66,26 @@ The cartridge chip that selects ROM banks and save memory. 2001 and 2003 are chi
 
 A tile is an 8 × 8 pixel graphics block. Bits per pixel (bpp) determines how many colour indices a pixel can hold: 2bpp has four, 4bpp has sixteen. Planar formats store the bits in separate planes; packed formats put adjacent pixels in one byte. The original WonderSwan uses 2bpp; colour models also support 4bpp.
 
+## Little-endian
+
+A multi-byte number stored with its least significant byte first. For example, bytes `34 12` represent hexadecimal `0x1234`. This specifies byte order, not the order of bits in a compression flag word.
+
+## Glyph
+
+The drawn form of a character. A game may store each glyph as one or more tiles, or as a smaller bitmap expanded when drawing. Character codes, glyph indices and variable-width spacing are separate parts of a text format.
+
+## Records and pointers
+
+A record is a group of related fields, such as an offset, size and destination. Its stride is the distance between consecutive records. A pointer identifies data using the reader's address rules; it may be a ROM offset, a segment and offset, a bank plus offset, or a relative value.
+
+## Run-length encoding and backward-copy compression
+
+Run-length encoding represents repeated values or patterns with a value and count. Backward-copy compression reuses bytes already decoded, using a distance and length. Literal commands store bytes directly. Flag order, count units, end conditions and required earlier output can differ between games.
+
+## PCM, waveforms and music sequences
+
+PCM stores sound as amplitude samples over time. Bit depth, signedness, packing and playback rate define how to interpret those samples. A short waveform can be repeated to make a tone. A music sequence instead contains commands for a sound driver, such as notes, timing and volume changes.
+
 ## Tilemap
 
 A grid of tile references that builds a background screen. Each entry selects a tile, a palette and attributes such as horizontal or vertical flipping. It is separate from the tile pixels.

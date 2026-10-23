@@ -21,6 +21,7 @@
 - [Passwords](Passwords)
 - [Save data](Save-Data)
 - [Asset maps (graphics and text)](Asset-maps)
+- [Common data formats and identification](Common-Data-Formats)
 - [Emulation](Emulation)
 - [Screenshots](Screenshots)
 - [How to apply a patch](How-to-apply-a-patch)

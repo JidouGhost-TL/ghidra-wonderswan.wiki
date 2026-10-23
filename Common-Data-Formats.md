@@ -1,0 +1,113 @@
+# Common data formats and how to identify them
+
+WonderSwan games often store pictures, text and sound as resource blocks inside the ROM, without filenames or a standard file header. A useful identification describes **where a block starts and ends, how it is decoded, and which game code uses it**. A recognisable picture alone does not establish those boundaries.
+
+This guide covers recurring layouts and recognition methods. Hardware display layouts are shared across games; compression, resource directories, text commands and music sequences can be game-specific. See [Asset maps](Asset-maps) for describing located resources and [Getting started](Getting-Started) for inspecting a ROM in Ghidra.
+
+## Quick recognition table
+
+Use these signs to choose what to inspect next. None is a unique byte signature.
+
+| Candidate | Signs worth investigating | What confirms it | Common false lead |
+| --- | --- | --- | --- |
+| Tile graphics | Repeated 16-byte or 32-byte blocks; coherent 8 × 8 shapes under a suitable pixel layout | Source reads, tile-copy or expansion code, destination placement and matching decoded bytes | Blank data, code or the wrong bit-plane order can still make patterns |
+| Tilemap | Little-endian words with small tile indices and repeated attribute bits; a grid becomes coherent with known tiles | The map reader, row stride, tile base and palette selection | Attribute bits mistaken for extra tile-number bits |
+| Colour palette | Groups of 16 little-endian colour words, often with the upper four bits clear | Palette-copy code or the exact conversion used before display | Small integers and lookup tables also resemble colours |
+| Font | Repeated glyph-sized records, consistent strokes and spacing across many adjacent records | Character lookup, glyph addressing, expansion and drawing code | A picture containing lettering is not necessarily a reusable alphabet |
+| Text or script | Repeated terminators, recurring short tokens, pointer tables and control-like bytes | Character mapping plus the reader's command and end rules | Plausible Shift-JIS or isolated readable words in unrelated data |
+| Compressed block | A reader alternates literal copies with repeated-byte or backward-copy commands | Command grammar, stop condition, exact input consumption and full output comparison | High apparent randomness, one successful decode or one matching prefix |
+| Pointer directory | Regular record stride; fields resolve to plausible resource starts under the reader's arithmetic | Count or sentinel, field widths, selected ROM banks and consumers | Treating every pair of bytes as an absolute ROM offset |
+| Sampled sound or waveforms | Sample-copy code, sound-register writes, repeated short wave records or longer amplitude-like data | Driver interpretation, signedness, packing, playback rate and complete source span | Smooth-looking bytes can be graphics or numeric tables |
+| Save data | Repeated blocks, changing counters, flags and checksum-like fields | Save/load routines and controlled changes followed through RAM | Assuming repeated blocks are interchangeable backups |
+
+## Tiles: separate pixel depth from byte layout
+
+A hardware [tile](Glossary#tile-and-bpp) is 8 × 8 pixels. Its decoded size is 16 bytes at 2 bits per pixel, or 32 bytes at 4 bits per pixel. A one-bit glyph mask can occupy only 8 bytes and be expanded by software before display. These sizes are clues to **decoded** storage, not necessarily to compressed ROM lengths.
+
+For the usual planar layout, each row stores one byte for each bit plane: two bytes per row at 2bpp, four at 4bpp. Bits from corresponding positions in those bytes combine into a pixel's colour index; the most significant bit describes the leftmost pixel. For colour 4bpp packed tiles, each byte contains two adjacent pixels, with the left pixel in the high nibble. Selecting the wrong layout can turn valid graphics into stripes or noise. [Tile layout reference](https://ws.nesdev.org/wiki/Display/Tile_Data).
+
+Try several sheet widths while inspecting adjacent tiles, then check the loading code and display mode. A viewer's sheet width is a preview choice; it does not prove how a character or picture is assembled. Keep palette selection separate: correct tile indices can look wrong with the wrong colours.
+
+## Tilemaps: indices and attributes share a word
+
+The hardware screen-map entry is one [little-endian](Glossary#little-endian) 16-bit word. The full hardware screen grid is 32 × 32 entries, but a game may store a small rectangle, a compact byte-index map or a compressed map and expand it later.
+
+| Bits | Mask | Meaning in a hardware screen-map entry |
+| --- | --- | --- |
+| 0–8 | `0x01FF` | Tile index |
+| 9–12 | `0x1E00` | Palette number |
+| 13 | `0x2000` | Tile bank on colour models |
+| 14 | `0x4000` | Horizontal flip |
+| 15 | `0x8000` | Vertical flip |
+
+For an invented example, bytes `34 52` form word `0x5234`: tile 52, palette 9, horizontal flip, no vertical flip and bank bit clear. A tile-index mask of `0x03FF` would wrongly include a palette bit. [Screen-map reference](https://ws.nesdev.org/wiki/Display/Screen).
+
+Follow the tile upload as well as the map copy. Tile numbers refer to where tiles are loaded in video memory, not directly to their order in a ROM file. Check destination row stride: a narrow rectangle can be copied into a wider screen grid. Sprite records have a different attribute layout; do not parse every display-related word as a background-map entry.
+
+## Palettes: plausible colours need a consumer
+
+Colour-mode palettes use 16 entries of two bytes each: 32 bytes per palette. The meaningful colour is RGB444, with four bits each for red, green and blue. Read a little-endian word as `0x0RGB`; the upper nibble is unused for colour. For an invented example, `23 01` represents `0x0123`, with red 1, green 2 and blue 3. A simple preview expands each component by multiplying it by 17. [Palette reference](https://ws.nesdev.org/wiki/Display/Palette).
+
+Many words below `0x1000` suggest a palette, but can equally be coordinates or lookup values. Find code that copies them to palette memory, or establishes how they are transformed first. Monochrome palettes select shades through registers rather than using the same RGB layout.
+
+Record which palette belongs to each picture and under what conditions. Two selectors can share tile and map bytes while choosing different or dynamically generated colours. A matching picture with a guessed palette is weaker evidence than a complete source-and-display match.
+
+## Fonts and text: find the relationship
+
+A [glyph](Glossary#glyph) may be one tile, several tiles, or a one-bit mask expanded by the renderer. Look for fixed record spacing and consistent strokes across a substantial adjacent range. Recover the glyph index calculation, record size, tile arrangement and any width table from the reader. A 16 × 16 image does not by itself tell you whether its four tiles are arranged by row or column.
+
+Text need not be ASCII or Shift-JIS. Games can use custom byte or word codes, bank-selecting prefixes and embedded drawing commands. Locate the routine that reads codes and selects glyphs. Determine its terminator, control parameters, pointer encoding and maximum span before declaring a string decoded. Preserve unknown codes rather than silently dropping them.
+
+A font table can contain blank slots, control entries or unused glyphs. Likewise, a pointer list can share string suffixes. Counting glyph-shaped records does not establish an alphabet, and a few readable strings do not establish the complete script format.
+
+## Compression: identify the reader, not just a header
+
+[Run-length encoding](Glossary#run-length-encoding-and-backward-copy-compression) repeats a value or short pattern. Backward-copy compression reuses bytes already produced. Games can combine these operations with literals and choose different flags, counts and end markers. A compressed picture can therefore have the same command grammar as a compressed map or another resource type.
+
+Recurring reader structures include:
+
+| Reader structure | Signs in the code | Detail that must be established |
+| --- | --- | --- |
+| Byte commands | Branches on command-byte ranges, literal-copy loops and repeat/copy loops | Range boundaries, count biases and termination |
+| Flag groups | A control byte or word is shifted while the reader chooses literal versus match | 8 or 16 flags; low-bit or high-bit first; when the next flag group is fetched |
+| Length-prefixed stream | An initial count controls output or a literal section | Whether the count measures bytes, words, commands or something else |
+| Counted word commands with a separate literal area | An initial count bounds a word table; another source pointer supplies literals after it | Table size, word-scaled lengths/distances, literal-area consumption and source-bank limits |
+| External-length stream | A caller supplies size or stopping state outside the payload | The caller's descriptor, source mapping, destination and any prior history |
+
+These are descriptive families, not universal WonderSwan file standards. A leading zero, a short length or an all-zero word cannot identify one by itself. Similar-looking readers can differ in bit order, distance arithmetic or initial history.
+
+Confirm a decoder against the **entire output**, with the exact source start, consumed length and required entry state. A reader that needs earlier destination bytes may fail on an isolated block without the stream being corrupt. Keep a surrounding resource header separate from the compressed payload unless the decoder actually reads it. Successful extraction also does not guarantee that a replacement can fit back into the original allocation.
+
+## Directories, pointers and family boundaries
+
+A [record](Glossary#records-and-pointers) can combine a resource selector, ROM bank, offset, size and destination. Find the loop that walks it. Establish the stride, fields and termination rule: a fixed count, a sentinel or a caller-selected sublist. A maximum accepted input value is not necessarily the number of meaningful resources.
+
+CPU addresses and ROM file offsets are different. A segment:offset pointer needs CPU address arithmetic, and the selected ROM bank determines which file bytes are visible. Some tables store a separate bank byte, a relative offset or an index into another table. Verify that arithmetic before following pointers. See [bank-qualified addresses](Glossary#bank-qualified-addresses) and the [memory map](https://ws.nesdev.org/wiki/Memory_map).
+
+Related routines across games are useful leads. Identical loader code does not prove identical directories, counts, wrappers or asset meanings. Verify the fields and resource bytes separately in each game. One complete selected list establishes that list; other lists may remain unknown.
+
+## Sound: distinguish samples, waveforms and sequences
+
+The sound generator uses short 32-sample, 4-bit waveforms: 16 bytes of packed sample values per waveform. That byte size also equals a 2bpp tile, so destination and consumer matter. A driver can also play longer [PCM](Glossary#pcm-waveforms-and-music-sequences) material or interpret music commands that change notes, volume, timing and waveform selection. [Sound reference](https://ws.nesdev.org/wiki/Sound).
+
+For a longer sample, establish signedness, bit depth, packing and rate from the driver. An eight-bit software sample buffer is not proof that the native waveform format is eight-bit. WAV is a useful export container; its header need not exist anywhere in the ROM.
+
+A sequence is a program for the sound driver, not necessarily MIDI or any other standard music file. Pointer tables, repeated channel records and sound-register activity help locate it; command meanings, loops and timing still need separate checking. Decoding some reachable samples does not establish a complete soundtrack or sequence parser.
+
+## Saves: separate storage from logical format
+
+[SRAM](Glossary#sram) and [EEPROM](Glossary#eeprom) describe storage. The game's field layout, repeated copies, counters and [checksum](Glossary#checksum-in-a-save) are a separate format. A declared save capacity or a plausible checksum field is a starting clue, not a complete parser.
+
+Follow loading and saving code, compare controlled changes, and connect stored bytes to the RAM values and routines that update them. Establish which copy is selected and what the checksum covers. A prepared save must be labelled as such; a successful edit does not prove that every value in the field's numerical range is valid. See [Save data](Save-Data) for per-game findings.
+
+## A practical identification checklist
+
+1. **Identify the exact ROM version.** Record its hash and distinguish file offsets from CPU addresses.
+2. **Find the consumer.** Follow code that copies, decodes, draws, plays or loads the candidate data. Record bank settings and any required RAM state.
+3. **Recover boundaries.** Establish start, length, count, stride, terminator and exceptions from the reader and caller.
+4. **Separate the layers.** Identify the directory or header, compression, decoded resource layout, and display or playback settings independently.
+5. **Compare complete results.** Match decoded bytes to a complete observed output. Use a screenshot to check composition and colours, not to substitute for ROM-source identification.
+6. **Check more than one distinct entry.** Include nonblank data and differing lengths or attributes where available. Preserve failures and exceptional paths.
+7. **State the scope.** Distinguish a candidate, a source-described layout and a fully compared output. Say whether you identified one record, a selected list or a whole bounded family.
+
+A strong result lets another reader find and decode the same bounded resource from the same ROM version. Coverage of one picture, font or list does not establish every asset in the game. [Asset maps](Asset-maps) provide a way to record the location, format and relationships without distributing the resource bytes.
