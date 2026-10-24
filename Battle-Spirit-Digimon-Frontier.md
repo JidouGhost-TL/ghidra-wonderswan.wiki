@@ -55,6 +55,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 26 fields are mapped, including work area low, work difficulty, work match time, magic, rank n kind, rank n name, rank n score, wins, match time, difficulty, work area high, console profile.
 
+**Saved match-time setting:** On the OPTION screen, a prepared save with the match-time choice changed from 90 to 120 seconds showed 120; an unedited save showed 90. A no-save start also showed 120 seconds by default, so the screen alone cannot distinguish the saved value from the default.
+This checks two values on the OPTION screen only. It does not measure match duration or test other saved settings. The edited save is not included.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

@@ -42,6 +42,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 50 fields are mapped, including slots copy A, slots copy B, slots copy C, slot magic, char mp max, char carried items, slot money, slot accepted requests, slot event flags, slot days left, slot request count, slot checksum, slot end marker, slot2 copy A and more.
 
+**Prepared calendar setting:** On a prepared copy of the first save slot, setting the days-left value to 720 in all three saved copies and updating their checksums made the slot list show year 1, month 1, day 30. Leaving the checksums unchanged made the save unavailable.
+This checks one prepared value on the slot-list screen. It does not test ordinary day-by-day progression, the ends of the date range, or every slot. The edited save is not included.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

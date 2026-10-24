@@ -8,6 +8,9 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/alchemist-marie-and-elie-futari-no-atelier/alchemist-marie-and-elie-futari-no-atelier.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Prepared calendar setting:** On a prepared copy of the first save slot, setting the days-left value to 720 in all three saved copies and updating their checksums made the slot list show year 1, month 1, day 30. Leaving the checksums unchanged made the save unavailable.
+This checks one prepared value on the slot-list screen. It does not test ordinary day-by-day progression, the ends of the date range, or every slot. The edited save is not included.
+
 ## Save layout (50 fields, 25 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
