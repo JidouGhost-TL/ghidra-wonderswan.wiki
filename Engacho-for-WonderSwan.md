@@ -73,6 +73,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 14 fields are mapped, including magic, control style, match length, com level, sound test, checksum.
 
+## Sampled sound
+
+**Sampled voice playback:** In one observed voice path, 5,695 bytes of unsigned 8-bit [PCM](Glossary#pcm-waveforms-and-music-sequences) from the cartridge are written to sound channel 2 at 6,000 samples per second. Every byte of the channel input matched the corresponding cartridge data.
+
+The menu selection has not been linked to this sample. The other streams' formats and rates, and the final mixed audio output, remain unknown.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

@@ -92,6 +92,13 @@ The sound generator uses short 32-sample, 4-bit waveforms: 16 bytes of packed sa
 
 For a longer sample, establish signedness, bit depth, packing and rate from the driver. An eight-bit software sample buffer is not proof that the native waveform format is eight-bit. WAV is a useful export container; its header need not exist anywhere in the ROM.
 
+Raw unsigned 8-bit PCM has no self-describing header. Each byte is a value from 0 to 255, centered at 128.
+For conversion to signed 16-bit PCM, map a value `u` to `(u - 128) × 256`; this describes the export,
+not necessarily the game's stored format. Establish the sample's meaning by following the loader, sound channel,
+enable controls and timer or update cadence. Compare the complete source span with the bytes delivered to that
+channel. A byte match and a proven input rate establish that one channel path; they do not identify a menu selector,
+explain other streams, or prove the final mixed output.
+
 A sequence is a program for the sound driver, not necessarily MIDI or any other standard music file. Pointer tables, repeated channel records and sound-register activity help locate it; command meanings, loops and timing still need separate checking. Decoding some reachable samples does not establish a complete soundtrack or sequence parser.
 
 ## Saves: separate storage from logical format
