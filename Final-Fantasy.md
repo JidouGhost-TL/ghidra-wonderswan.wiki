@@ -61,10 +61,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **What the save holds:** 57 fields are mapped, including signature, cart id, slots, slot magic, map id, map pos b, chest flags, event flags, key items, inventory, gil, steps, time hours, time minutes and more.
 
 **Prepared step-counter movement tests:** In a prepared, checksum-correct save clone changed from 53 to 54 steps, loading followed by one Down movement increased the in-memory counter to 55; the recorded save copy remained at 54 during the capture. Separate prepared-memory tests showed the counter increment carrying across the tested byte and word boundaries, including wrap from 0xFFFFFFFF to zero.
-These tests cover working memory. Saving and reloading the changed values, or reaching the boundary values in normal play, remain unverified.
+In this earlier movement test, the starting count was prepared; the changed count was not saved and reloaded.
 
 **Prepared step-counter save and reload:** In a prepared test, 78 steps already in working memory were saved to slot 1 with a valid checksum. After a fresh power-on, loading that slot restored 78 steps to working memory.
-This confirms saving and restoring that prepared value only. How the value was reached, whether boundary values can be saved, and the full movement-to-save sequence remain unverified.
+This test confirms saving and restoring the prepared value 78 only; how it was reached was not established.
+
+**Prepared step-counter save/load range tests:** In separate prepared tests, the step counts 0, 255, 256, 65,535 and 65,536 were saved with valid checksums and restored to the same values after a fresh-power load. Three larger prepared counts—2,147,483,647, 2,147,483,648 and 4,294,967,295—were stored exactly with valid checksums, but the tested fresh-power load sequence did not reach gameplay during the capture.
+These values were prepared in working memory, not reached by movement. The cause of the three incomplete load attempts and a safe upper limit remain unknown.
 
 ## Controls
 
