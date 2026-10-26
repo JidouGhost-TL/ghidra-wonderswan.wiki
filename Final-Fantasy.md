@@ -63,6 +63,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Prepared step-counter movement tests:** In a prepared, checksum-correct save clone changed from 53 to 54 steps, loading followed by one Down movement increased the in-memory counter to 55; the recorded save copy remained at 54 during the capture. Separate prepared-memory tests showed the counter increment carrying across the tested byte and word boundaries, including wrap from 0xFFFFFFFF to zero.
 These tests cover working memory. Saving and reloading the changed values, or reaching the boundary values in normal play, remain unverified.
 
+**Prepared step-counter save and reload:** In a prepared test, 78 steps already in working memory were saved to slot 1 with a valid checksum. After a fresh power-on, loading that slot restored 78 steps to working memory.
+This confirms saving and restoring that prepared value only. How the value was reached, whether boundary values can be saved, and the full movement-to-save sequence remain unverified.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
