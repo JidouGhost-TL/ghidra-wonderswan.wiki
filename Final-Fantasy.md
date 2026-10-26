@@ -69,6 +69,9 @@ This test confirms saving and restoring the prepared value 78 only; how it was r
 **Prepared step-counter save/load range tests:** In separate prepared tests, the step counts 0, 255, 256, 65,535 and 65,536 were saved with valid checksums and restored to the same values after a fresh-power load. Three larger prepared counts—2,147,483,647, 2,147,483,648 and 4,294,967,295—were stored exactly with valid checksums, but the tested fresh-power load sequence did not reach gameplay during the capture.
 These values were prepared in working memory, not reached by movement. The cause of the three incomplete load attempts and a safe upper limit remain unknown.
 
+**Prepared step-count boundary save and reload:** In prepared tests, 655,359,999 steps were saved with a valid checksum and restored to working memory after a fresh power-on. Prepared counts of 655,360,000 and 655,360,001 were also saved with valid checksums, but the tested load sequence did not restore those values to working memory; the captured screens were black.
+These results cover the tested prepared values and load route. They do not establish an intended maximum, normal gameplay reachability, or the cause of the unsuccessful restores.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
