@@ -28,6 +28,12 @@ For the usual planar layout, each row stores one byte for each bit plane: two by
 
 Try several sheet widths while inspecting adjacent tiles, then check the loading code and display mode. A viewer's sheet width is a preview choice; it does not prove how a character or picture is assembled. Keep palette selection separate: correct tile indices can look wrong with the wrong colours.
 
+### `SGD1` tile-grid records
+
+In [Sotsugyou for WonderSwan](Sotsugyou-for-WonderSwan), selected records begin with the ASCII tag `SGD1` and a 16-byte header. Positive values at bytes 4 and 5 fit a tentative 14-column by 18-row tile grid; bytes 6–13 are unknown. The little-endian 16-bit value at byte 14 matches a total length of `16 + w × h × 16` bytes, assuming 16 bytes per 2bpp tile. For the selected 14 × 18 record, that is 4,048 bytes including the header and 4,032 bytes of tile data. The width and height interpretation remains provisional.
+
+To test a candidate, check for the exact tag, positive values at bytes 4 and 5, a matching total length, and a complete span within the available data. A following `SGD1` tag can corroborate the boundary but is not required. Under this layout, the selected 14 × 18 tile body gives a 112 × 144 raw 2bpp view. The original palette and the game's reader are still unknown, so this candidate should not be assumed for other titles.
+
 ## Tilemaps: indices and attributes share a word
 
 The hardware screen-map entry is one [little-endian](Glossary#little-endian) 16-bit word. The full hardware screen grid is 32 × 32 entries, but a game may store a small rectangle, a compact byte-index map or a compressed map and expand it later.
