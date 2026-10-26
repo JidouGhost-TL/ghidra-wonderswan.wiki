@@ -70,6 +70,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 48 fields are mapped, including console settings, work memory, signature, clock hour, clock minute, clock ticks, time of day, clock speed, current area, player x, player y, player facing, partner, Digimon slot 1: kind and more.
 
+## Graphics format findings
+
+**Captured tile-bank match:** At ROM offset 0x216E6E, a 6,616-byte block decodes to 16,384 bytes, exactly matching the complete tile bank at 0x8000–0xBFFF in a captured title screen. The capture used packed 4bpp color mode, and the screen map refers to tiles in that bank.
+
+This is a capture-backed match, not a traced original loader call or source-bank selector. Palette provenance and safe replacement remain unknown.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

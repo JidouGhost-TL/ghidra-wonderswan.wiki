@@ -46,6 +46,16 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **What the save holds:** 53 fields are mapped, including work area low, signature, roster, rec name, rec level, rec hp, rec hp max, rec ac base, rec ac mods, rec ac, rec stats, rec alignment, rec age, rec race and more.
 
+## Graphics format findings
+
+**First packed graphics block:** At ROM offset 0x190AD0, 2,152 stored bytes expand to 8,192 bytes: 256 packed 4bpp tiles, each 8×8 pixels. The packed color graphics mode was active during the read, which wrote the output starting at 0x4000. A captured screen map refers to tile numbers in this block.
+
+This identifies one block and references in one captured map. Its palette source and safe replacement are unverified.
+
+**Second packed graphics block:** At ROM offset 0xC9B61, 5,289 stored bytes expand to 16,128 bytes: 504 packed 4bpp tiles, each 8×8 pixels. The packed color graphics mode was active during the read, which wrote the output starting at 0x4000.
+
+This identifies one block only. Its visible use and selection route have not been established; palette source and safe replacement are unknown.
+
 ## Link play
 
 Data can be copied from one console to another with a link cable.

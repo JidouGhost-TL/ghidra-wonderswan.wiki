@@ -44,6 +44,8 @@ For an invented example, bytes `34 52` form word `0x5234`: tile 52, palette 9, h
 
 Follow the tile upload as well as the map copy. Tile numbers refer to where tiles are loaded in video memory, not directly to their order in a ROM file. Check destination row stride: a narrow rectangle can be copied into a wider screen grid. Sprite records have a different attribute layout; do not parse every display-related word as a background-map entry.
 
+To qualify a particular stored tile block, pin its source interval, compare the complete decoded output with its destination range, and confirm the graphics mode active during the read. A screen map that refers to tile numbers in that range supports its use in that captured scene. If a captured tile bank matches decoded bytes but no original reader call is traced, describe it as a capture match; byte equality alone does not identify the game's loader, selector, palette source or replacement safety.
+
 ## Palettes: plausible colours need a consumer
 
 Colour-mode palettes use 16 entries of two bytes each: 32 bytes per palette. The meaningful colour is RGB444, with four bits each for red, green and blue. Read a little-endian word as `0x0RGB`; the upper nibble is unused for colour. For an invented example, `23 01` represents `0x0123`, with red 1, green 2 and blue 3. A simple preview expands each component by multiplying it by 17. [Palette reference](https://ws.nesdev.org/wiki/Display/Palette).
