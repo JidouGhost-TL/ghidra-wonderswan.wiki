@@ -60,6 +60,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 57 fields are mapped, including signature, cart id, slots, slot magic, map id, map pos b, chest flags, event flags, key items, inventory, gil, steps, time hours, time minutes and more.
 
+**Prepared step-counter movement tests:** In a prepared, checksum-correct save clone changed from 53 to 54 steps, loading followed by one Down movement increased the in-memory counter to 55; the recorded save copy remained at 54 during the capture. Separate prepared-memory tests showed the counter increment carrying across the tested byte and word boundaries, including wrap from 0xFFFFFFFF to zero.
+These tests cover working memory. Saving and reloading the changed values, or reaching the boundary values in normal play, remain unverified.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
