@@ -45,6 +45,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 58 fields are mapped, including game save, copy B, game save: signature, game save: checksum, game save: payload length, game save: format byte, game save: block number, game save: valid flag, program deck slots, chip folder, chip collection, money, play time ticks, system data, copy B, system data: header and more.
 
+**Prepared money load results:** In prepared save copies with a valid primary checksum, stored money values 0x7FFF and 0x8000 reached the game's live money field during loading. The corresponding later screen captures displayed “276700Z” and “0Z”.
+These tests covered loading and display only. They did not exercise a normal money-changing or saving action, or establish how the display formats these values.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
