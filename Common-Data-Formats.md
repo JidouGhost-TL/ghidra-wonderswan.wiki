@@ -94,6 +94,14 @@ CPU addresses and ROM file offsets are different. A segment:offset pointer needs
 
 Related routines across games are useful leads. Identical loader code does not prove identical directories, counts, wrappers or asset meanings. Verify the fields and resource bytes separately in each game. One complete selected list establishes that list; other lists may remain unknown.
 
+### Counted-unit records in an offset table
+
+An offset table can point to records whose leading little-endian word counts fixed-size units rather than bytes. Check the address arithmetic and the reader's count multiplier, then test whether each record stays within its containing region and agrees with adjacent boundaries. A unit size that resembles a tile or sample is only a clue; it does not identify the contents.
+
+In [Langrisser Millennium WS: The Last Century](Langrisser-Millennium-WS-The-Last-Century), the group-0C pointer at ROM offset `0x50030` resolves to `0x80000`. Seven 16-bit offsets point to counted records that fill the region from `0x8000E` to just before `0x873EC`. The first record starts at `0x83476` with the little-endian count `0x0164` (356); the reader copies 356 16-byte units, or 5,696 bytes, from `0x83478`. One captured copy confirms that the source and RAM destination bytes match. A captured screen also shows 77 distinct 8 × 8 pixel patterns from this record at 77 separate background positions. The other six records were checked against ROM boundaries, not observed in use.
+
+This table is specific to this title, not a shared WonderSwan format. ROM boundaries support entries 0–6. The lookup reads an 8-bit index without checking that range, so higher values overlap record data and are not confirmed entries. The screen matches do not establish the original palette, display settings, or the full record's meaning.
+
 ## Sound: distinguish samples, waveforms and sequences
 
 The sound generator uses short 32-sample, 4-bit waveforms: 16 bytes of packed sample values per waveform. That byte size also equals a 2bpp tile, so destination and consumer matter. A driver can also play longer [PCM](Glossary#pcm-waveforms-and-music-sequences) material or interpret music commands that change notes, volume, timing and waveform selection. [Sound reference](https://ws.nesdev.org/wiki/Sound).

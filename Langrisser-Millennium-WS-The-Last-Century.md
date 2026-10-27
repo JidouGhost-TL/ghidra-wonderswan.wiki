@@ -41,6 +41,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 33 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally list, battle tally count, sortie record: mercenary type, sortie record: mercenary count, character record: level, slot checksum and more.
 
+## Graphics format findings
+
+**Counted group-0C records:** The group-0C pointer at ROM offset 0x50030 resolves to 0x80000, where seven little-endian 16-bit offsets point to counted records covering the region from 0x8000E to just before 0x873EC. During one captured run, the index-0 record at 0x83476 began with the little-endian count 0x0164 (356); the game copied 356 16-byte units (5,696 bytes) from 0x83478 through 0x84AB7 to RAM 0x2010 through 0x364F, with the complete source and destination body matching. A captured screen shows 77 distinct 8 × 8 pixel patterns from this record at 77 separate background positions.
+
+Only index 0 has been observed being copied; the other six records are supported by static table and boundary checks. The screen matches do not establish the original palette, display settings, or the meaning of the full record.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
