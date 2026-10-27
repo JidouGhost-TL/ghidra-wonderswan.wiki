@@ -45,6 +45,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 30 fields are mapped, including magic, save present, episode, furthest episode, bonus record ok, shooting level, melee level, reaction level, shooting total, melee total, reaction total, trust, kills, event flags and more.
 
+**Prepared WONDERGATE menu route:** In a prepared-save test, the game-clear flag was set while current and furthest episode stayed at 2. WONDERGATE appeared as the third title-menu option. From CONTINUE, pressing Down and then A opened a device panel followed by dialogue.
+Normal progression and service connectivity were not tested.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
