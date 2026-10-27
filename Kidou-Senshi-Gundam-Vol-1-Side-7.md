@@ -48,6 +48,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Prepared WONDERGATE menu route:** In a prepared-save test, the game-clear flag was set while current and furthest episode stayed at 2. WONDERGATE appeared as the third title-menu option. From CONTINUE, pressing Down and then A opened a device panel followed by dialogue.
 Normal progression and service connectivity were not tested.
 
+## Graphics format findings
+
+**Rectangular word grid:** At ROM offset `0x284450`, a four-byte header is `00 00 12 0b`, read as origin `(0,0)` and grid size `18 × 11`. The next 396 bytes are read as 198 contiguous little-endian 16-bit words, so the full span is 400 bytes. The copy routine uses a 64-byte row stride. In the captured first output row, 17 source-word/write pairs matched; the pair at ROM offset `0x284456` and VRAM address `0x3802` was verified.
+
+This is one observed layout. How the game selects this record, the visual meaning of its words, the palette, and the other destination writes are not established; this does not explain the full screen.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

@@ -52,6 +52,12 @@ Follow the tile upload as well as the map copy. Tile numbers refer to where tile
 
 To qualify a particular stored tile block, pin its source interval, compare the complete decoded output with its destination range, and confirm the graphics mode active during the read. A screen map that refers to tile numbers in that range supports its use in that captured scene. If a captured tile bank matches decoded bytes but no original reader call is traced, describe it as a capture match; byte equality alone does not identify the game's loader, selector, palette source or replacement safety.
 
+## Rectangular word grids: check the header and row stride
+
+Some routines copy a rectangular grid without a standard tag. In [Kidou Senshi Gundam Vol. 1: Side 7](Kidou-Senshi-Gundam-Vol-1-Side-7), one observed four-byte header is read as x origin, y origin, width and height, followed by contiguous little-endian 16-bit words. For dimensions `w` by `h`, this layout occupies `4 + 2 × w × h` bytes. The example at ROM offset `0x284450` begins `00 00 12 0b`: origin `(0,0)`, width 18 and height 11. Its 198 words occupy 396 bytes; including the header, the full span is 400 bytes.
+
+The copy routine reads and writes two-byte words, with each destination row starting 64 bytes after the previous one. In the captured first output row, the word at ROM offset `0x284456` matched the write to VRAM address `0x3802`; 17 first-row source-to-write pairs were matched, and other destination writes were not established. Check the reader's entry count, complete body length and destination row stride before interpreting similar bytes. This is one observed layout, not a format signature or cross-game rule; the words' visual meaning, palette and complete screen composition remain unknown.
+
 ## Palettes: plausible colours need a consumer
 
 Colour-mode palettes use 16 entries of two bytes each: 32 bytes per palette. The meaningful colour is RGB444, with four bits each for red, green and blue. Read a little-endian word as `0x0RGB`; the upper nibble is unused for colour. For an invented example, `23 01` represents `0x0123`, with red 1, green 2 and blue 3. A simple preview expands each component by multiplying it by 17. [Palette reference](https://ws.nesdev.org/wiki/Display/Palette).
