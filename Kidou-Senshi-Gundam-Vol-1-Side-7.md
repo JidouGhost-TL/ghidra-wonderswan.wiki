@@ -50,9 +50,9 @@ Normal progression and service connectivity were not tested.
 
 ## Graphics format findings
 
-**Rectangular word grid:** At ROM offset `0x284450`, a four-byte header is `00 00 12 0b`, read as origin `(0,0)` and grid size `18 × 11`. The next 396 bytes are read as 198 contiguous little-endian 16-bit words, so the full span is 400 bytes. The copy routine uses a 64-byte row stride. In the captured first output row, 17 source-word/write pairs matched; the pair at ROM offset `0x284456` and VRAM address `0x3802` was verified.
+**Rectangular word grid:** At ROM offset `0x284450`, a four-byte header is `00 00 12 0b`, read as origin `(0,0)` and grid size `18 × 11`. The next 396 bytes are read as 198 contiguous little-endian 16-bit words, so the full span is 400 bytes. The copy routine uses a 64-byte row stride. In the unmodified-game capture, all 198 source-word reads matched 198 destination writes with the same values. The source word at ROM offset `0x284456` matched the write to VRAM address `0x3802`. In tests with a modified copy of the game, changing the width from 18 to 17 reduced the copied grid to 187 words and visibly scrambled the portrait rows; changing the height from 11 to 10 reduced it to 180 words and shortened the lower row. Changing the x origin from 0 to 1 kept all 198 words but moved each destination two bytes to the right, shifting the upper portrait 8 pixels to the right.
 
-This is one observed layout. How the game selects this record, the visual meaning of its words, the palette, and the other destination writes are not established; this does not explain the full screen.
+This is one observed layout. How the game selects this record, the meaning of individual words and the palette remain unknown; these observations describe the portrait layout, not other screen elements.
 
 ## Online features
 
