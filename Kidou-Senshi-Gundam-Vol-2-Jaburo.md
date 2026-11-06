@@ -47,6 +47,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 23 fields are mapped, including signature, record in use, current episode, furthest episode, last mission result, previous-volume bonus, game cleared, clear data exported, score A, this episode, score A, total, score B, this episode, score B, total, score C, this episode, score C, total and more.
 
+## Graphics format findings
+
+**Rectangular word grid and reader:** The 100-byte routine at ROM offset `0x7B820D` reads a four-byte header as x origin, y origin, width and height, then copies width 16-bit words per row, advancing the destination by 64 bytes between rows. A selection argument combines a ROM bank in its high byte with a table index in its low byte; the reader writes the bank to port `0xC3` and obtains a far pointer from the selected table. A separate layer argument chooses destination base `0x3000` for value 1, otherwise `0x3800`. The record at `0x7227A0` has origin `(0,0)` and size `32 × 32`; its 2,048-byte body starts at `0x7227A4` and exactly matches captured memory at `0x3000`.
+
+This establishes the reader and one ROM-to-memory body match separately. The call selecting this particular record has not been observed. The complete selector domain, palette, individual word meanings and safe replacement remain unknown.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

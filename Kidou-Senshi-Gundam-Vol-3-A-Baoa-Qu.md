@@ -71,6 +71,20 @@ Draws a small box reading IMAGE SWAP over the mobile suit art in the upper left 
 
 **How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
+## Graphics format findings
+
+**Rectangular word-grid reader:** The 100-byte routine at ROM offset `0x7B837B` has the same instruction bytes as the rectangular-grid reader in [Kidou Senshi Gundam Vol. 2: Jaburo](Kidou-Senshi-Gundam-Vol-2-Jaburo). It reads x origin, y origin, width and height as four bytes, followed by little-endian 16-bit words. It copies width words per row and advances the destination by 64 bytes between rows. Its selection argument uses the high byte for ROM bank port `0xC3` and the low byte for a table index; layer value 1 selects destination base `0x3000`, otherwise `0x3800`.
+
+The shared routine does not establish that all graphics use this layout or share the same tiles and palettes. Its behavior differs from Side 7, whose reader masks each destination x and y coordinate to five bits.
+
+**Grid record selected by 0xF101:** The call at ROM offset `0x7F6F43` supplies selection `0xF101` and layer 1. Bank value `0xF1` selects physical ROM bank `0x71` in this cartridge; table entry 1 resolves to the record at `0x712110`. Its origin is `(0,0)`, size `28 × 12`, and its 672-byte body starts at `0x712114`. The complete body matches captured memory at `0x3000`, the base selected by layer 1.
+
+This is a source-code selection path and an independent body match. The captured scene does not establish execution of this particular call. Palette, tile sources, visible identity and safe replacement remain unknown.
+
+**Grid record selected by 0x8803:** The call at ROM offset `0x7F6F50` supplies selection `0x8803` and layer 2. Bank value `0x88` selects physical ROM bank `0x08` in this cartridge; table entry 3 resolves to the record at `0x0805B0`. Its origin is `(0,0)`, size `28 × 12`, and its 672-byte body starts at `0x0805B4`. The complete body matches captured memory at `0x3800`, the base selected by layer 2.
+
+This is a source-code selection path and an independent body match. The captured scene does not establish execution of this particular call. The four-byte header and possible following padding are outside the extracted body; padding ownership and relocation have not been established.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

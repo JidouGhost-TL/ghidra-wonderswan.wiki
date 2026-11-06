@@ -54,6 +54,10 @@ Normal progression and service connectivity were not tested.
 
 This is one observed layout. How the game selects this record, the meaning of individual words and the palette remain unknown; these observations describe the portrait layout, not other screen elements.
 
+**Additional rectangular word grid:** At ROM offset `0x2815F0`, the four-byte header gives origin `(0,0)` and size `28 × 12`. Its body starts at `0x2815F4` and contains 672 bytes, or 336 little-endian words. The complete body matches captured memory at `0x3000`, with rows 64 bytes apart. The body can be extracted directly from the ROM without interpreting its individual words.
+
+The call that selects this record has not been established. Its tile sources, palette, visible meaning and safe replacement remain unknown. The four-byte header and following padding are outside the extracted body.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
