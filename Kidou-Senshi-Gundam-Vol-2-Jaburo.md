@@ -53,6 +53,14 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 This establishes the reader and one ROM-to-memory body match separately. The call selecting this particular record has not been observed. The complete selector domain, palette, individual word meanings and safe replacement remain unknown.
 
+**ROM-only shared background composition:** Three source-selected records provide one stored background layer: the tile record at `0x719450` has an 8,416-byte body at `0x719454`; the map record at `0x71B540` has a 672-byte body at `0x71B544`; and the palette record at `0x71B7F0` has a 32-byte body at `0x71B7F4`. Each body excludes its four-byte header. Using the stored 4bpp planar tile interpretation, tile bank 1 starting at slot 512, and RGB444 palette 5, these 9,120 source bytes compose an opaque `224 × 96` layer from a `28 × 12` map and 263 tiles. All 21,504 decoded pixels match an independent calculation from Jaburo’s original ROM. After deriving them from this game’s own source, all three complete payloads were found byte-identical to the separately documented layer in [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu).
+
+This establishes a shared stored layer and a bounded software extraction. It does not establish Jaburo’s observed display mode, execution route, native colors, foregrounds, transparency or a complete graphics family. Identical stored art is not a second distinct picture or proof of a shared whole-game engine. Safe editing, growth, padding ownership and relocation remain unverified.
+
+**Record selection and palette staging:** The checked source supplies packed selectors `0xF111`, `0xF112` and `0xF113`: bank byte `0xF1` selects physical ROM bank `0x71` in this cartridge, and table indices 17, 18 and 19 resolve the tile, map and palette records above through the table at `0x71FDE0`. The map call supplies layer 1, selecting destination base `0x3000` with 64-byte rows. The palette header gives destination `0xFEA0` and length 32. Jaburo’s palette wrapper stages those bytes using the formula `DS:(0xFEA0 - 0xFE00 + 0x0EE5)`, or `DS:0x0F85`. Its caller supplies flag 0, which skips the wrapper’s conditional immediate hardware-transfer block.
+
+These are original-source selection and transfer-programming facts, not observed transfers on a Jaburo gameplay route. The historical DS value and later palette-transfer timing remain unknown. Jaburo’s staging bias `0x0EE5` differs from A Baoa Qu’s `0x1F01`; display state from that game must not be treated as Jaburo evidence.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.
