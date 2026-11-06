@@ -79,11 +79,15 @@ The shared routine does not establish that all graphics use this layout or share
 
 **Grid record selected by 0xF101:** The call at ROM offset `0x7F6F43` supplies selection `0xF101` and layer 1. Bank value `0xF1` selects physical ROM bank `0x71` in this cartridge; table entry 1 resolves to the record at `0x712110`. Its origin is `(0,0)`, size `28 × 12`, and its 672-byte body starts at `0x712114`. The complete body matches captured memory at `0x3000`, the base selected by layer 1.
 
-This is a source-code selection path and an independent body match. The captured scene does not establish execution of this particular call. Palette, tile sources, visible identity and safe replacement remain unknown.
+This is a source-code selection path and an independent body match; execution of this particular call on the captured route remains unproven. The ROM-only composition below now identifies a tile set and palette for this body. Exact native screenshot colors, complete scene reproduction and safe replacement remain unverified.
 
 **Grid record selected by 0x8803:** The call at ROM offset `0x7F6F50` supplies selection `0x8803` and layer 2. Bank value `0x88` selects physical ROM bank `0x08` in this cartridge; table entry 3 resolves to the record at `0x0805B0`. Its origin is `(0,0)`, size `28 × 12`, and its 672-byte body starts at `0x0805B4`. The complete body matches captured memory at `0x3800`, the base selected by layer 2.
 
 This is a source-code selection path and an independent body match. The captured scene does not establish execution of this particular call. The four-byte header and possible following padding are outside the extracted body; padding ownership and relocation have not been established.
+
+**ROM-only background composition:** One `28 × 12` word grid can be composed entirely from three distinct ROM ranges: the 672-byte map at `0x712114`, 263 planar 4bpp tiles occupying 8,416 bytes at `0x710024`, and a 32-byte RGB444 palette at `0x7123C4`. The map uses tile bank 1 with the tile set starting at slot 512 and palette 5. These 9,120 source bytes produce one opaque `224 × 96` background layer. All 21,504 decoded pixels match an independent calculation from the original ROM, including the horizontal and vertical flip cases present in this map.
+
+This confirms one ROM-backed composition, not the whole scene or a complete graphics family. A separate full-screen RGB comparison still differs from the native screenshot; native color output, layer transparency and display timing remain unresolved. Palette transfer timing is also unproven. The other grid at `0x0805B0` has 149 cells whose tile source remains unknown. No decoded picture or ROM bytes are included here, and no safe replacement or padding ownership is asserted.
 
 ## Online features
 

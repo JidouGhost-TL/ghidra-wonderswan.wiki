@@ -74,6 +74,8 @@ Many words below `0x1000` suggest a palette, but can equally be coordinates or l
 
 Record which palette belongs to each picture and under what conditions. Two selectors can share tile and map bytes while choosing different or dynamically generated colours. A matching picture with a guessed palette is weaker evidence than a complete source-and-display match.
 
+A complete stored layer needs separate source bindings for its map, tiles and palette. In [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu), one 28 × 12 map body at `0x712114` uses 263 planar 4bpp tiles at `0x710024` and one RGB444 palette at `0x7123C4`. The three distinct ranges total 9,120 bytes and compose an opaque 224 × 96 layer. All 21,504 pixels agree with an independent original-ROM calculation. This settles the bounded software composition; a separate full-screen RGB comparison still differs from the native screenshot, and display timing, transparency and palette-transfer timing remain open. Another map in the same game still has cells without a proven tile source. A working recipe for one layer must not fill those gaps by assuming that all nearby resources share its ownership or palette.
+
 ## Fonts and text: find the relationship
 
 A [glyph](Glossary#glyph) may be one tile, several tiles, or a one-bit mask expanded by the renderer. Look for fixed record spacing and consistent strokes across a substantial adjacent range. Recover the glyph index calculation, record size, tile arrangement and any width table from the reader. A 16 × 16 image does not by itself tell you whether its four tiles are arranged by row or column.
