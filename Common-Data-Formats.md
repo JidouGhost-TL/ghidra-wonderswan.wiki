@@ -104,6 +104,14 @@ These are descriptive families, not universal WonderSwan file standards. A leadi
 
 Confirm a decoder against the **entire output**, with the exact source start, consumed length and required entry state. A reader that needs earlier destination bytes may fail on an isolated block without the stream being corrupt. Keep a surrounding resource header separate from the compressed payload unless the decoder actually reads it. Successful extraction also does not guarantee that a replacement can fit back into the original allocation.
 
+### Flagged carriers before a compressed or raw body
+
+A directory record can start with a carrier word that selects a reader, rather than with the compressed stream itself. In one source-checked layout, the high two bits are flags and the low 14 bits are a count of 16-byte units. The raw-copy arm is selected by high bits `0x8000`. In [Moero!! Pro Yakyuu Rookies](Moero-Pro-Yakyuu-Rookies), the word `0x8200` at ROM offset `0xD000C` therefore declares 512 units: the 8,192-byte body starts at `0xD000E` and ends exactly at the next record, `0xD200E`. Treating the full word as an ordinary unit count gives the wrong extent. These units do not establish tiles, samples or visible meaning by themselves.
+
+In separately checked readers, high bits `0xC000` with a zero low-14-bit count dispatch a compressed arm. Its body begins after that two-byte carrier, with a little-endian 16-bit decoded-byte length, followed by groups of eight least-significant-bit-first flags. A flag bit of 1 selects a literal; a match token is little-endian, with distance in its high 12 bits and length `(low four bits) + 3`. Apply this description only when the original dispatch and token reader agree. The carrier, decoded length and consumed encoded length are three separate boundaries; neither the carrier value nor a plausible length identifies the grammar alone.
+
+Matching token fields does not settle the behavior before the destination start. A reader can combine a five-bit prefix counter with a stop at that start, while a decoder with the same counter but no such stop disagrees on a boundary case. Check the original destination, required prior bytes and both stopping rules. Also test a zero-distance token and a token that would pass the declared output end: an original routine can read unknown existing RAM or finish a whole token where a bounded standalone decoder refuses. Agreement on ordinary streams does not make those histories or refusal rules interchangeable. Preserve unknown initial RAM instead of inventing bytes to make a candidate decode.
+
 ## Directories, pointers and family boundaries
 
 A [record](Glossary#records-and-pointers) can combine a resource selector, ROM bank, offset, size and destination. Find the loop that walks it. Establish the stride, fields and termination rule: a fixed count, a sentinel or a caller-selected sublist. A maximum accepted input value is not necessarily the number of meaningful resources.
@@ -111,6 +119,12 @@ A [record](Glossary#records-and-pointers) can combine a resource selector, ROM b
 CPU addresses and ROM file offsets are different. A segment:offset pointer needs CPU address arithmetic, and the selected ROM bank determines which file bytes are visible. Some tables store a separate bank byte, a relative offset or an index into another table. Verify that arithmetic before following pointers. See [bank-qualified addresses](Glossary#bank-qualified-addresses) and the [memory map](https://ws.nesdev.org/wiki/Memory_map).
 
 Related routines across games are useful leads. Identical loader code does not prove identical directories, counts, wrappers or asset meanings. Verify the fields and resource bytes separately in each game. One complete selected list establishes that list; other lists may remain unknown.
+
+### Two-level bank and offset directories
+
+One recurring constructor uses the selector's high byte to choose a four-byte group: a little-endian table-offset word followed by a bank word. It selects that ROM bank, then uses the selector's low byte to index a table of little-endian 16-bit source offsets. Look for the two distinct index multipliers, four and two, together with the bank-register write. Keep literal segment overrides in the proof: an `ES`-qualified group lookup may read ROM, even when an incomplete view makes the bare offset look like RAM. The source segment, bank arithmetic and caller arguments must be established before following the resulting pointer. This structure does not supply the number of valid groups or entries by itself.
+
+When converting CPU addresses to ROM file offsets, distinguish the standard mapper's linear CPU window `0x40000–0xFFFFF` from the separately banked `0x20000` and `0x30000` windows. With a power-of-two ROM image at most 1 MiB, no leading padding or boot overlay, masking a linear-window address to the image size removes the bits contributed by register `C0`. That narrow image model can therefore make a selected file offset independent of `C0`; it does not remove the bank requirements of the separate windows, larger images or other geometries. Record actual file length and header-declared size separately. The checked [Hanafuda Shiyouyo](Hanafuda-Shiyouyo) image is 1 MiB while its header declares 512 KiB, and its two halves differ. Offsets derived using the actual image size do not establish physical cartridge capacity.
 
 ### Counted-unit records in an offset table
 
