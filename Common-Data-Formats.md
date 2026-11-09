@@ -48,7 +48,9 @@ The hardware screen-map entry is one [little-endian](Glossary#little-endian) 16-
 
 For an invented example, bytes `34 52` form word `0x5234`: tile 52, palette 9, horizontal flip, no vertical flip and bank bit clear. A tile-index mask of `0x03FF` would wrongly include a palette bit. [Screen-map reference](https://ws.nesdev.org/wiki/Display/Screen).
 
-Follow the tile upload as well as the map copy. Tile numbers refer to where tiles are loaded in video memory, not directly to their order in a ROM file. Check destination row stride: a narrow rectangle can be copied into a wider screen grid. Sprite records have a different attribute layout; do not parse every display-related word as a background-map entry.
+Follow the tile upload as well as the map copy. Tile numbers refer to where tiles are loaded in video memory, not directly to their order in a ROM file. Check destination row stride: a narrow rectangle can be copied into a wider screen grid. Do not infer bytes in unwritten destination gaps from the packed source rectangle. Sprite records have a different attribute layout; do not parse every display-related word as a background-map entry.
+
+Compare map words and their decoded attributes as well as rendered pixels. Adding a bias to the whole map word can change its palette selection while leaving its tile index unchanged. If all palettes in a control render contain identical colours, the wrong selection can produce the same pixels. Check the attributes directly, or use distinct control palettes to expose that difference; those control colours do not establish the original palette.
 
 To qualify a particular stored tile block, pin its source interval, compare the complete decoded output with its destination range, and confirm the graphics mode active during the read. A screen map that refers to tile numbers in that range supports its use in that captured scene. If a captured tile bank matches decoded bytes but no original reader call is traced, describe it as a capture match; byte equality alone does not identify the game's loader, selector, palette source or replacement safety.
 
