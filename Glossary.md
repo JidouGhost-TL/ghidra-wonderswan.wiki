@@ -82,6 +82,14 @@ A record is a group of related fields, such as an offset, size and destination. 
 
 Run-length encoding represents repeated values or patterns with a value and count. Backward-copy compression reuses bytes already decoded, using a distance and length. Literal commands store bytes directly. Flag order, count units, end conditions and required earlier output can differ between games.
 
+## Carrier word
+
+A 16-bit value in a resource header that tells the loader how to handle the following body, for example whether to copy it or call a decompressor. A compressed body may then begin with its own encoded-stream header, such as a decoded length. Locate that stream start from the reader rather than automatically passing the carrier word to the decoder. See [Common data formats](Common-Data-Formats#flagged-carriers-before-a-compressed-or-raw-body).
+
+## Prefix counter
+
+A counter used by some decompressors when a backward reference points before the start of newly decoded output. It may limit how many leading bytes, such as zeros, are emitted before ordinary copying resumes. Its bit width and stopping conditions belong to that reader's exact behavior; it is not the stream's declared decoded length and does not imply a universal initial-history rule.
+
 ## PCM, waveforms and music sequences
 
 PCM stores sound as amplitude samples over time. Bit depth, signedness, packing and playback rate define how to interpret those samples. A short waveform can be repeated to make a tone. A music sequence instead contains commands for a sound driver, such as notes, timing and volume changes.
