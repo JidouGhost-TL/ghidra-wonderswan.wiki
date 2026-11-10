@@ -101,6 +101,7 @@ Recurring reader structures include:
 | Fill-and-mask groups | A group combines one fill byte with a 16-bit mask | Whether the count is groups, mask byte order, flag bit order, set/clear meaning and exact input extent |
 | Length-prefixed stream | An initial count controls output or a literal section | Whether the count measures bytes, words, commands or something else |
 | Counted word commands with a separate literal area | An initial count bounds a word table; another source pointer supplies literals after it | Table size, word-scaled lengths/distances, literal-area consumption and source-bank limits |
+| Command-counted stream with interleaved flags | A two-byte command count and low-bit-first decisions mixed with command data | Count byte order, both decision bits, prior history and exact consumed length |
 | External-length stream | A caller supplies size or stopping state outside the payload | The caller's descriptor, source mapping, destination and any prior history |
 
 These are descriptive families, not universal WonderSwan file standards. A leading zero, a short length or an all-zero word cannot identify one by itself. Similar-looking readers can differ in bit order, distance arithmetic or initial history.
@@ -108,6 +109,24 @@ These are descriptive families, not universal WonderSwan file standards. A leadi
 In one fill-and-mask reader, a nonzero one-byte group count is followed by groups that each produce 16 bytes. Each group has a fill byte and a little-endian 16-bit mask. The reader checks the low mask byte first, then the high byte, testing `0x80` down to `0x01` in each byte. A set bit emits the fill byte; a clear bit consumes and emits the next source byte. No output is copied from earlier decoded bytes. For example, the synthetic four-byte stream `01 A5 FF FF` selects one group, consumes all four bytes and produces sixteen `A5` bytes. [Flag bit order](Glossary#flag-bit-order) is separate from the mask word's little-endian byte order. These clues do not uniquely identify a format; confirm the caller, stream start and consumed extent. For this reader, a zero count makes the original loop run 65,536 groups; the bounded decoder refuses zero before reading group data or creating output, so zero does not mean an empty stream here.
 
 Confirm a decoder against the **entire output**, with the exact source start, consumed length and required entry state. A reader that needs earlier destination bytes may fail on an isolated block without the stream being corrupt. Keep a surrounding resource header separate from the compressed payload unless the decoder actually reads it. Successful extraction also does not guarantee that a replacement can fit back into the original allocation.
+
+### Command counts and interleaved flags
+
+One reader family starts with a two-byte, high-byte-first (big-endian) **command count**. A command is one unpacking action; its output can be one byte or many. The count therefore does not give the decoded byte length.
+
+Flag bits are read [least-significant bit first](Glossary#flag-bit-order). Flag bytes and command data share one source cursor. A new flag byte is fetched only when the next decision needs a bit and none remain; the two decisions for one command can straddle flag bytes.
+
+| Flag decisions, in reading order | Action |
+| --- | --- |
+| `0` | Copy the next literal byte directly to the output. |
+| `1`, then `0` | Read one unsigned byte `n`, then copy the next `n + 11` literal bytes: 11–266 bytes. |
+| `1`, then `1` | Read a little-endian 16-bit backward-copy token, with the fields below. |
+
+For a backward copy, the token's low 12 bits give the distance minus one: distances are 1–4,096 bytes. Its high four bits give the length: values 1–15 mean 3–17 bytes; zero consumes another unsigned byte `e` and gives `e + 18`, or 18–273 bytes. Copies proceed forward and can overlap, reusing bytes just produced. A reference before the new output requires known preceding bytes. Record that history explicitly; unknown history remains unknown.
+
+An invented example, `00 02 06 41 00 10`, counts two commands and produces `AAAA`: one literal `A`, followed by a three-byte copy at distance one. For this grammar, a zero command count stops after the two count bytes and produces nothing; no flag byte is fetched. Stopping follows the command count, rather than a fixed output length or end marker.
+
+There is no fixed magic value or unique header signature. Confirm the caller and the original reader, then compare the whole decoded output and exact consumed input under the established bank and history conditions. Some original routines restore their source cursor before returning, so measure consumption from the reads made during decoding. RAM and screen captures are comparison evidence; label them as captures, with ROM-derived asset dumps kept separate.
 
 ### Flagged carriers before a compressed or raw body
 
