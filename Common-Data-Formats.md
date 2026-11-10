@@ -151,6 +151,32 @@ explain other streams, or prove the final mixed output.
 
 A sequence is a program for the sound driver, not necessarily MIDI or any other standard music file. Pointer tables, repeated channel records and sound-register activity help locate it; command meanings, loops and timing still need separate checking. Decoding some reachable samples does not establish a complete soundtrack or sequence parser.
 
+### Two-byte event records and numeric lookups
+
+Some sound readers keep a 16-bit record number, a 16-bit source base and an 8-bit ROM bank selector in their channel state. Record-number and source-address arithmetic wraps at 16 bits. A useful recognition clue is code that doubles the record number, adds the source base and reads a command or value byte there. The following byte can carry an argument. This suggests [two-byte slots](Glossary#records-and-pointers), rather than a stream that advances one byte after every read. Confirm the selected bank and the code that updates the record number.
+
+Two-byte spacing does not mean every command reads two bytes or always visits the next slot:
+
+| Reader action | What to check |
+| --- | --- |
+| Ordinary value or parameter command | Which bytes are read, how they change channel state, and whether the record number advances by one |
+| Repeat command with an extra target word | A conditional four-byte form: the extra little-endian 16-bit word gives a byte offset relative to the source base. Shifting it right by one gives the record number, discarding an odd low bit; the final repeat can instead skip that word without reading it |
+| Saved marker or loop | The saved record number and repeat counter; their existing values affect the next record |
+| End command | It may read only the command byte and mark the channel finished; a nearby end byte alone does not establish a whole sequence's length |
+
+As a synthetic address example, base `0x1000` and record number 2 select byte offset `0x1004`. Advancing one slot selects `0x1006`; advancing past an extra word selects `0x1008`. A branch can select somewhere else. Keep the **bytes actually read**, the **space occupied by a command**, and the **path followed through the sequence** separate. Unknown loop state is not a zero counter.
+
+Similar command readers can use different calculations for ordinary numeric tokens. The following calculations apply to the path with a token below `0xA0` and a low nibble below 12; other token cases need their own handlers. Lookup words and results are 16-bit values; the result keeps the low 16 bits.
+
+| Lookup style | Distinguishing calculation |
+| --- | --- |
+| Nibble and octave | The low nibble chooses one of 12 entries; a channel flag selects the other half of a table of 24 16-bit words. The high nibble supplies a right shift, followed by subtraction from `0x800`. |
+| Full token | The complete token is doubled using eight-bit arithmetic to form a table byte offset. One flagged path adds a second entry before doubling the result. This is not the same calculation applied to a larger table. |
+
+Check those operations in the value consumer, including flags, overflow and exceptional token values. For example, doubling the synthetic byte `0x81` in an eight-bit register gives `0x02`, not `0x102`. Do not assume every word between the lowest and highest reachable offsets is read, or treat that interval as the table's allocated size.
+
+A matching command prefix or jump table is a starting clue. Confirm each command target and numeric calculation separately: a missing handler cannot be supplied from a similar game. To decode a complete sequence, also establish its actual start, bank settings, initial channel and loop state, and every reachable command path. These recognition clues alone do not identify a standard music format, a shared development kit, or a complete playback decoder.
+
 ## Saves: separate storage from logical format
 
 [SRAM](Glossary#sram) and [EEPROM](Glossary#eeprom) describe storage. The game's field layout, repeated copies, counters and [checksum](Glossary#checksum-in-a-save) are a separate format. A declared save capacity or a plausible checksum field is a starting clue, not a complete parser.
