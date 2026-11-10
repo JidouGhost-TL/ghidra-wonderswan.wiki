@@ -102,6 +102,7 @@ Recurring reader structures include:
 | Length-prefixed stream | An initial count controls output or a literal section | Whether the count measures bytes, words, commands or something else |
 | Counted word commands with a separate literal area | An initial count bounds a word table; another source pointer supplies literals after it | Table size, word-scaled lengths/distances, literal-area consumption and source-bank limits |
 | Command-counted stream with interleaved flags | A two-byte command count and low-bit-first decisions mixed with command data | Count byte order, both decision bits, prior history and exact consumed length |
+| Output-sized stream with high-bit-first flags | A flag byte selects a literal or a two-byte backward copy | Count source, flag order, token fields, last-match clipping and exact consumed length |
 | External-length stream | A caller supplies size or stopping state outside the payload | The caller's descriptor, source mapping, destination and any prior history |
 
 These are descriptive families, not universal WonderSwan file standards. A leading zero, a short length or an all-zero word cannot identify one by itself. Similar-looking readers can differ in bit order, distance arithmetic or initial history.
@@ -127,6 +128,16 @@ For a backward copy, the token's low 12 bits give the distance minus one: distan
 An invented example, `00 02 06 41 00 10`, counts two commands and produces `AAAA`: one literal `A`, followed by a three-byte copy at distance one. For this grammar, a zero command count stops after the two count bytes and produces nothing; no flag byte is fetched. Stopping follows the command count, rather than a fixed output length or end marker.
 
 There is no fixed magic value or unique header signature. Confirm the caller and the original reader, then compare the whole decoded output and exact consumed input under the established bank and history conditions. Some original routines restore their source cursor before returning, so measure consumption from the reads made during decoding. RAM and screen captures are comparison evidence; label them as captures, with ROM-derived asset dumps kept separate.
+
+### High-bit-first flags with an external output size
+
+This reader gets the decoded byte count from outside the stream. The stream starts at its first flag byte. Read each byte's [flag bits](Glossary#flag-bit-order) from high to low. A zero bit copies the next byte as a literal. A one bit reads a two-byte token, low byte first.
+
+The token's high twelve bits store the backward distance minus one, giving distances from 1 to 4,096 bytes. Its low four bits store the copy length minus three, giving lengths from 3 to 18 bytes. Copy forward so a match can reuse bytes it has just produced. A reference before the start of the output requires known preceding bytes.
+
+Stop at the declared output count. If the last match would run past it, read both token bytes and copy only the remaining output bytes. A zero output count consumes no stream bytes. For an invented example, `40 41 03 00` with an output count of five produces `AAAAA`. The literal supplies the first `A`, and the six-byte match supplies the four bytes still needed. All four input bytes are consumed.
+
+Check where the caller obtains the output count and where the reader fetches its first flag byte. A nearby length word or similar-looking token fields alone cannot establish the grammar. Compare the full decoded result and the consumed source range before identifying the resource format.
 
 ### Flagged carriers before a compressed or raw body
 
