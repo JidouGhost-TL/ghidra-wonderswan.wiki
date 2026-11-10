@@ -70,6 +70,10 @@ A tile is an 8 × 8 pixel graphics block. Bits per pixel (bpp) determines how ma
 
 A multi-byte number stored with its least significant byte first. For example, bytes `34 12` represent hexadecimal `0x1234`. This specifies byte order, not the order of bits in a compression flag word.
 
+## Flag bit order
+
+The order in which a reader checks positions in a control byte or word. It may test `0x80` down to `0x01` (most-significant bit first) or `0x01` up to `0x80` (least-significant bit first). For a multi-byte flag word, the low or high byte may be checked first. This is separate from [little-endian](Glossary#little-endian) byte order.
+
 ## Glyph
 
 The drawn form of a character. A game may store each glyph as one or more tiles, or as a smaller bitmap expanded when drawing. Character codes, glyph indices and variable-width spacing are separate parts of a text format.

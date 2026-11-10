@@ -98,11 +98,14 @@ Recurring reader structures include:
 | --- | --- | --- |
 | Byte commands | Branches on command-byte ranges, literal-copy loops and repeat/copy loops | Range boundaries, count biases and termination |
 | Flag groups | A control byte or word is shifted while the reader chooses literal versus match | 8 or 16 flags; low-bit or high-bit first; when the next flag group is fetched |
+| Fill-and-mask groups | A group combines one fill byte with a 16-bit mask | Whether the count is groups, mask byte order, flag bit order, set/clear meaning and exact input extent |
 | Length-prefixed stream | An initial count controls output or a literal section | Whether the count measures bytes, words, commands or something else |
 | Counted word commands with a separate literal area | An initial count bounds a word table; another source pointer supplies literals after it | Table size, word-scaled lengths/distances, literal-area consumption and source-bank limits |
 | External-length stream | A caller supplies size or stopping state outside the payload | The caller's descriptor, source mapping, destination and any prior history |
 
 These are descriptive families, not universal WonderSwan file standards. A leading zero, a short length or an all-zero word cannot identify one by itself. Similar-looking readers can differ in bit order, distance arithmetic or initial history.
+
+In one fill-and-mask reader, a nonzero one-byte group count is followed by groups that each produce 16 bytes. Each group has a fill byte and a little-endian 16-bit mask. The reader checks the low mask byte first, then the high byte, testing `0x80` down to `0x01` in each byte. A set bit emits the fill byte; a clear bit consumes and emits the next source byte. No output is copied from earlier decoded bytes. For example, the synthetic four-byte stream `01 A5 FF FF` selects one group, consumes all four bytes and produces sixteen `A5` bytes. [Flag bit order](Glossary#flag-bit-order) is separate from the mask word's little-endian byte order. These clues do not uniquely identify a format; confirm the caller, stream start and consumed extent. For this reader, a zero count makes the original loop run 65,536 groups; the bounded decoder refuses zero before reading group data or creating output, so zero does not mean an empty stream here.
 
 Confirm a decoder against the **entire output**, with the exact source start, consumed length and required entry state. A reader that needs earlier destination bytes may fail on an isolated block without the stream being corrupt. Keep a surrounding resource header separate from the compressed payload unless the decoder actually reads it. Successful extraction also does not guarantee that a replacement can fit back into the original allocation.
 
