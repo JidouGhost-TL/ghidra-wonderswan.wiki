@@ -151,6 +151,8 @@ explain other streams, or prove the final mixed output.
 
 A sequence is a program for the sound driver, not necessarily MIDI or any other standard music file. Pointer tables, repeated channel records and sound-register activity help locate it; command meanings, loops and timing still need separate checking. Decoding some reachable samples does not establish a complete soundtrack or sequence parser.
 
+Check transformations and cursor order before identifying markers or record boundaries. For example, if a reader decrements a 16-bit word and compares only its low byte, stored `0xFF` is tested as `0xFE`, while `0xFE` is tested as `0xFD`. Comparing the raw byte instead gives the wrong result. Also check whether the cursor advances before fetching: advancing four bytes from the start of a four-byte header makes the first fetch begin after it. Confirm the arithmetic, comparison width and first fetch in the particular reader.
+
 ### Two-byte event records and numeric lookups
 
 Some sound readers keep a 16-bit record number, a 16-bit source base and an 8-bit ROM bank selector in their channel state. Record-number and source-address arithmetic wraps at 16 bits. A useful recognition clue is code that doubles the record number, adds the source base and reads a command or value byte there. The following byte can carry an argument. This suggests [two-byte slots](Glossary#records-and-pointers), rather than a stream that advances one byte after every read. Confirm the selected bank and the code that updates the record number.
