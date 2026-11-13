@@ -70,6 +70,26 @@ A tile is an 8 × 8 pixel graphics block. Bits per pixel (bpp) determines how ma
 
 A multi-byte number stored with its least significant byte first. For example, bytes `34 12` represent hexadecimal `0x1234`. This specifies byte order, not the order of bits in a compression flag word.
 
+## Big-endian
+
+A multi-byte number stored with its most significant byte first. For example, bytes `12 34` represent hexadecimal `0x1234`. Byte order is separate from the order in which flag bits are checked.
+
+## Segment paragraph
+
+A 16-byte address unit. Multiply a segment value by 16, then add the offset to obtain the CPU address. Mapping that address to ROM bytes additionally requires the relevant bank selection and image geometry.
+
+## Pointer alias
+
+A second pointer entry that resolves to the same stored record as another entry. Several entries can describe one target; counting entries does not count distinct resources.
+
+## Row permutation
+
+A reordering of a table's rows. Two tables can contain exactly the same rows with the same repetition counts while their indices select different data. Preserve row order as well as byte equality.
+
+## Search completeness
+
+Whether a search performed all of its configured work. A work limit, skipped comparison or interrupted input can leave it incomplete. No match in that case is not proof that the sought object is absent.
+
 ## Flag bit order
 
 The order in which a reader checks positions in a control byte or word. It may test `0x80` down to `0x01` (most-significant bit first) or `0x01` up to `0x80` (least-significant bit first). For a multi-byte flag word, the low or high byte may be checked first. This is separate from [little-endian](Glossary#little-endian) byte order.

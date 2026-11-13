@@ -70,6 +70,12 @@ An ordinary SOUND TEST row on the game's own OPTION screen that plays any sound 
 <tr><td valign="top"><a href="images/golden-axe/debug/ga-sound-test-select.png"><img src="images/golden-axe/debug/ga-sound-test-select.png" width="224" alt="X2 steps to the next sound, SELECT; A plays it"></a><br><sub>X2 steps to the next sound, SELECT; A plays it</sub></td></tr>
 </table>
 
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x3DB465` (16-byte units, 16-bit count arithmetic); `0x3DB870` (32-byte units, 16-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](Common-Data-Formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

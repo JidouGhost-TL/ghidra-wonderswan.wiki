@@ -51,6 +51,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 45 fields are mapped, including start marker, body length, magic, id list count, player name, story progress, party x, party y, event flag word, timer seconds, timer minutes, end marker, checksum, cleared area and more.
 
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x3BB6B6` (16-byte units, 16-bit count arithmetic); `0x3BBBDA` (32-byte units, 16-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](Common-Data-Formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

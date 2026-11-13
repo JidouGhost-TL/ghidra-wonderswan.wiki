@@ -69,6 +69,12 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **What the save holds:** 86 fields are mapped, including game work memory, copy start marker, copy length, game tag, active tamer, Ryo Digimon party, record: in use, record: species, record: name, record: byte 1D, record: flags, record: step counter, Ken Digimon party, Ryo party count and more.
 
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x1ECD68` (16-byte units, 16-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](Common-Data-Formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, A, B individually; Y4, START are read but no individual check for them was found.

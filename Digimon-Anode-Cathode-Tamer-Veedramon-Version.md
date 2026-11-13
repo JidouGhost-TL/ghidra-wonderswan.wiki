@@ -38,6 +38,12 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **What the save holds:** 66 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, record: name, record: DP, record: AP, record: PP, record: SP, record: VP, record: steps in cycle and more.
 
+## Data readers and layouts
+
+**Unit-count backward-copy readers:** The checked backward-copy routines contain match-decoding code at ROM offsets `0x3DEB00` (16-byte units, 16-bit count arithmetic); `0x3DF0B9` (32-byte units, 16-bit count arithmetic); `0x3DF8C6` (32-byte units, 32-bit count arithmetic). Each reads a two-byte big-endian decoded-unit count. Flag bytes are checked from the low bit upward; a set bit selects a literal. For match bytes a then b, the direct backward distance is `(a << 4) | (b >> 4)` and the length is `(b & 15) + 3`. The selected routine supplies the unit size, rather than a tag in the stream. See the [unit-count grammar](Common-Data-Formats#low-bit-first-flags-with-a-unit-count-header).
+
+These are static instruction facts; the listed offsets identify match code, not routine entry points or compressed resources. The resource-selection path, stream starts, invocation and media purpose remain unestablished. Count wrapping, prior output history, pointer helpers and end behavior must be checked for the selected routine. No complete asset inventory or safe replacement is claimed.
+
 ## Link play
 
 Two players can trade or exchange with two consoles and a link cable.

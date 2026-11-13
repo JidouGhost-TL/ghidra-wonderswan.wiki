@@ -139,6 +139,18 @@ Stop at the declared output count. If the last match would run past it, read bot
 
 Check where the caller obtains the output count and where the reader fetches its first flag byte. A nearby length word or similar-looking token fields alone cannot establish the grammar. Compare the full decoded result and the consumed source range before identifying the resource format.
 
+### Low-bit-first flags with a unit-count header
+
+Another reader family starts with a two-byte [big-endian](Glossary#big-endian) count of decoded units. The selected routine determines whether a unit is 16 or 32 bytes: a count of 3 therefore requests 48 or 96 decoded bytes. The count is not the compressed length and does not select the unit size by itself.
+
+After the header, each flag byte is checked from bit `0x01` through `0x80`. A set bit consumes one literal byte. A clear bit consumes two match bytes, `a` followed by `b`, giving backward distance `(a << 4) | (b >> 4)` and length `(b & 15) + 3`. This is a **direct** distance, with nonzero values 1–4,095; the length is 3–18 bytes. Copy forward so a match can reuse bytes it has just produced.
+
+The invented stream `00 01 01 41 00 1C`, with 16-byte units, produces sixteen `41` bytes. The header requests 16 bytes. Flag bit 0 is set, so `41` is a literal; bit 1 is clear, so `00 1C` supplies distance 1 and length 15. The remaining six flag bits are unused. The stream consumes six bytes including its header; a following byte is not consumed merely because the input buffer contains it.
+
+Token encodings with the same distance and length are not interchangeable. For a representation storing distance minus one in the low twelve bits and length minus three in the high four, this match becomes word `0xC000`, stored little-endian as `00 C0`. Such a conversion must also preserve flag decisions, strip only the actual header and count original and converted consumption separately. The [high-bit-first external-size grammar](#high-bit-first-flags-with-an-external-output-size) checks flags in the opposite direction, uses the opposite literal decision and has different token fields; the [command-counted grammar](#command-counts-and-interleaved-flags) has another stopping rule.
+
+These examples use a positive, nonwrapping decoded size, no earlier output history and an exact final token. A bounded decoder can refuse zero distance, missing earlier bytes or a match that would pass the requested end. Original routines can instead wrap a 16-bit count, use existing memory, clip a copy or advance a mapped pointer differently. Confirm the selected routine's count width, helpers and stopping behavior before claiming equivalence. A successful parameterized decode identifies bytes under those conditions; it does not locate the original resource or establish whether it is graphics, text or sound.
+
 ### Flagged carriers before a compressed or raw body
 
 A directory record can start with a [carrier word](Glossary#carrier-word) that selects a reader, rather than with the compressed stream itself. In one source-checked layout, the high two bits are flags and the low 14 bits are a count of 16-byte units. The raw-copy arm is selected by high bits `0x8000`. In [Moero!! Pro Yakyuu Rookies](Moero-Pro-Yakyuu-Rookies), the word `0x8200` at ROM offset `0xD000C` therefore declares 512 units: the 8,192-byte body starts at `0xD000E` and ends exactly at the next record, `0xD200E`. Treating the full word as an ordinary unit count gives the wrong extent. These units do not establish tiles, samples or visible meaning by themselves.
@@ -154,6 +166,28 @@ A [record](Glossary#records-and-pointers) can combine a resource selector, ROM b
 CPU addresses and ROM file offsets are different. A segment:offset pointer needs CPU address arithmetic, and the selected ROM bank determines which file bytes are visible. Some tables store a separate bank byte, a relative offset or an index into another table. Verify that arithmetic before following pointers. See [bank-qualified addresses](Glossary#bank-qualified-addresses) and the [memory map](https://ws.nesdev.org/wiki/Memory_map).
 
 Related routines across games are useful leads. Identical loader code does not prove identical directories, counts, wrappers or asset meanings. Verify the fields and resource bytes separately in each game. One complete selected list establishes that list; other lists may remain unknown.
+
+### Segment paragraphs and ROM bank context
+
+A segment is measured in 16-byte [paragraphs](Glossary#segment-paragraph), not 64 KiB banks. For invented pointer `9123:0040`, calculate `0x9123 × 16 + 0x0040 = 0x91270`. Keeping only the offset `0x0040` loses the segment contribution; replacing the segment with `9000` also gives the wrong address. The CPU has a 20-bit address space, and offset arithmetic can wrap at 16 bits before address mapping, so preserve both widths.
+
+That CPU address still is not a ROM file offset. Register `C0` selects the large ROM region visible at CPU addresses `0x40000` and above; registers `C2` and `C3` independently select the windows at `0x20000` and `0x30000`. Record the relevant register values, image geometry and the code's source segment. A source-to-file relation derived from the executing code's bank also assumes that code is really mapped there and that the relevant selection remains unchanged. Do not extend that relation across independently selected windows. [Memory map reference](https://ws.nesdev.org/wiki/Memory_map).
+
+### Indexed sixteen-byte records
+
+An eight-word copy reads sixteen bytes. One recurring pattern first selects a source offset with an 8-bit value, then copies eight consecutive little-endian words. On a path that shifts a descriptor byte left four places **in an 8-bit register**, only the low eight result bits survive. For example, `0x12 << 4` becomes `0x20`, not `0x120`. This gives sixteen possible aligned starts, `0x00, 0x10, …, 0xF0`, relative to the source base.
+
+For an invented base offset `0x1200`, those aligned copies cover `0x1200–0x12FF`: sixteen rows of sixteen bytes, or 256 bytes. An alternative entry that supplies any 8-bit value can start at every offset through `0x12FF`; its last sixteen-byte read ends at `0x130E`. The union is then 271 bytes, with overlapping reads, not a table of 256 distinct sixteen-byte records. These contiguous ranges assume no 16-bit offset wrap or mapping-window crossing. Map each fragment separately if either occurs.
+
+Check which entry path reaches the copy. Another branch can bypass it entirely. Source and destination offsets can use different 8-bit arithmetic, and a segment override can change where words are read or written. The copy's shape alone does not make the data waveforms, graphics or a named resource.
+
+Repeated rows and [row permutations](Glossary#row-permutation) need separate comparisons. Invented row lists `[A, B, A, C]` and `[C, A, B, A]` contain the same rows with the same repetition counts, but index 0 selects different data. Keep the original order and each index-to-row relationship. Equality of rows or a complete shared record is a useful lead; its consumer determines the meaning and does not follow from byte equality alone.
+
+### Aliases and incomplete searches
+
+Two pointer entries can resolve to the same stored record: a [pointer alias](Glossary#pointer-alias). Count the entries and the distinct targets separately. Reordered entries may still point to valid records, so a directory need not be sorted by source address. Conversely, repeated values or an exact record shared by several games do not establish a common loader or a resource's purpose.
+
+A search that stops at its work limit is [incomplete](Glossary#search-completeness). Its retained matches can still be useful, but an empty result does not establish absence. Separate limits can let one kind of search finish while another remains incomplete. The same caution applies when a tool finds a compressed candidate but skips searching for references to its decoded output: no recorded reference can mean that the search was not performed. Check the completion information before treating either list as a negative result.
 
 ### Two-level bank and offset directories
 
