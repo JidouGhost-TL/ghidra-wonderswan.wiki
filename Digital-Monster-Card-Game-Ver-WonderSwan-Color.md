@@ -87,6 +87,12 @@ The game's save code uses an EEPROM on the cartridge.
 
 **What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
 
+## Sampled sound
+
+**Four-bit sound waveforms:** A 16-byte sound waveform record at ROM offset `0x3F0BA6` was copied into four waveform slots beginning at RAM addresses `0x00C0`, `0x00D0`, `0x00E0`, `0x00F0`. The bytes in each slot matched that single cartridge record. The sound waveform base register (`0x8F`) was `0x03` at the observed copies. Each record holds 32 four-bit samples, with the low four bits of each byte first.
+
+These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

@@ -36,6 +36,12 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 
 **What the save holds:** 11 fields are mapped; their meanings are not named yet.
 
+## Sampled sound
+
+**Four-bit sound waveforms:** Four distinct 16-byte sound waveform records were copied from ROM into RAM waveform slots: ROM `0xF0B28` to RAM `0x0040`; ROM `0xF0B48` to RAM `0x0050`; ROM `0xF0B38` to RAM `0x0060`; ROM `0xF0AF8` to RAM `0x0070`. Each slot matched its selected cartridge record. The sound waveform base register (`0x8F`) was `0x01` at the observed copies. Each record holds 32 four-bit samples, with the low four bits of each byte first.
+
+These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.
