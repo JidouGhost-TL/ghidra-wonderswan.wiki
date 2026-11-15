@@ -8,6 +8,15 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/lode-runner-for-wonderswan/lode-runner-for-wonderswan.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**MAP 2 record and music provenance:** The checked MAP 2 record occupies cartridge EEPROM offsets `0x0400–0x05FF`: 504 map bytes at `0x0400–0x05F7`, a two-byte music value at `0x05F8–0x05F9`, a four-byte checksum at `0x05FA–0x05FD`, and marker bytes `4C 97` at `0x05FE–0x05FF` (little-endian word `0x974C`). The checksum input is the preceding 506 bytes. With segment register `ES` equal to zero in these checks, working music byte RAM `0x058D` is read at ROM offset `0x861EE`; the writer clears the high byte and stages the word at RAM `0x17F8` before saving it at `0x05F8`. The checked loader code at ROM offset `0x86282` restores the low byte to RAM `0x058D`.
+These coordinates describe the selected MAP 2 path. They do not establish every save slot or field. The stored two-byte width does not establish the allowed music-value range.
+
+**Changed music value survives a fresh start:** An unchanged value-0 load, genuine save and fresh-start reload provided the control. A prepared save then changed the music byte from 0 to 1 and repaired its checksum: five EEPROM bytes changed in total. The game loaded value 1, genuinely saved it through the map editor, and restored it in a new emulator process using only the resulting save memory, without an emulator save state. All 504 map bytes stayed unchanged.
+Only values 0 and 1 were tested in this experiment. This proves persistence for this selected record, not audible playback, the complete menu range or general validity of other values. The starting edited save was prepared.
+
+**Bad-checksum fallback and subsequent repair:** A second prepared input changed only the music byte at `0x05F8` to 1 while keeping the old checksum. The checked load took the checksum-mismatch branch and the editor received a fallback map with music value 0; loading alone left the incoming save memory unchanged. Saving that fallback through the editor changed nine EEPROM bytes: four map bytes, the music byte and four checksum bytes. A fresh process then restored the newly valid fallback save and value 0.
+The final reload tested the repaired valid save, not the original damaged input again. One damaged record was tested; this does not prove universal rejection of corrupt saves. The fallback helper’s complete execution was not recorded.
+
 ## Save layout (18 fields, 5 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
