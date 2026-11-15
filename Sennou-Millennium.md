@@ -47,6 +47,12 @@ The game's save code uses an EEPROM on the cartridge.
 **Saved keypad entry:** In a prepared game state, entering 1 and entering 12 changed raw cartridge EEPROM offsets 0x0c and 0x0d, along with the checksum bytes at 0x7e and 0x7f. The game emitted the changed save memory, and a fresh start restored the selected entry.
 The starting state was prepared, rather than reached by playing from the beginning. Only these two entries were checked; this does not establish all accepted characters, maximum length, successful transmission or a ranking-service response.
 
+## Data readers and layouts
+
+**Four selected entries and two sixteen-byte sources:** The call at ROM offset `0xF9BCE` supplies index 0 and count 4 to the loader at `0xF00AD`. Four selected six-byte entries lead through mode-0 descriptors to two distinct 16-byte source records: `0xF0AC9` has three selected references and `0xF0AD9` has one. The copy block at ROM offset `0xF0175` fixes the extent at eight words; the descriptor’s first byte is not the length. This establishes the selected entries and source ranges in the checked program path.
+
+This is a source-code relationship; execution of that call and the identity and lifetime of its state pointer remain unobserved. The data segment, stack segment, active sound-memory base and selection state at use remain unknown. Four selected entries do not establish the complete allocated table, audible output, exclusive ownership or safe replacement.
+
 ## Online features
 
 Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The original service is shut down; the last column says how hard it would be to make each one work again with a replacement server.

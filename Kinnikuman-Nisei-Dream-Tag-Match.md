@@ -50,6 +50,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
 
+## Data readers and layouts
+
+**Shared 1,216-byte copy source:** The instruction sequence ending at ROM offset `0x1500A0` programs a forward copy of 608 two-byte words from `5000:023C` to `0000:2200`. With the ROM bank mapping required by those code bytes held unchanged, the complete 1,216-byte source begins at ROM offset `0x15023C`. This whole source block is byte-identical to the separately checked block in [Ultraman: Hikari no Kuni no Shisha](Ultraman-Hikari-no-Kuni-no-Shisha). See [how to investigate shared blocks](Common-Data-Formats#shared-byte-blocks-need-independent-readers).
+
+This establishes a conditional copy program and an exact stored-byte relationship, not an observed transfer. The entry route and uninterrupted bank state remain unobserved. The block’s graphics, font, palette or other meaning, the displayed scene, library ancestry and safe replacement remain unestablished.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

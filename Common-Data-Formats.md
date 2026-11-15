@@ -167,6 +167,14 @@ CPU addresses and ROM file offsets are different. A segment:offset pointer needs
 
 Related routines across games are useful leads. Identical loader code does not prove identical directories, counts, wrappers or asset meanings. Verify the fields and resource bytes separately in each game. One complete selected list establishes that list; other lists may remain unknown.
 
+### Shared byte blocks need independent readers
+
+A complete identical block in two games is a stronger lead than a matching short signature. Record each block’s own offset and full length, then compare every byte. A shared prefix, repeated fill value or similar-looking decoded preview is not the same evidence. Look for the reader in each game separately: where does its source pointer come from, how is its count measured, and what stops the copy or decode?
+
+Counts need units. In an invented example, a repeat count of 32 with a two-byte word copy means 64 source bytes. A byte copy with the same count means 32. Confirm the direction flag and all relevant segment registers. Then map the CPU source to cartridge bytes using that game’s ROM geometry and the selected bank registers; keep separately selected source and code regions separate. A correct source range under one mapping does not prove that mapping was active on a particular route.
+
+An exact common block does not transfer the surrounding claims from one game to the other. Prove each consumer, destination and record boundary independently. Identify a font through character-to-glyph use, graphics through tile/map/palette relationships, and a waveform through its sound-memory consumer. Matching stored bytes alone does not establish a shared library, developer, displayed scene or safe editing space. Keep the block as a bounded, unnamed source record while those relationships remain unknown.
+
 ### Segment paragraphs and ROM bank context
 
 A segment is measured in 16-byte [paragraphs](Glossary#segment-paragraph), not 64 KiB banks. For invented pointer `9123:0040`, calculate `0x9123 × 16 + 0x0040 = 0x91270`. Keeping only the offset `0x0040` loses the segment contribution; replacing the segment with `9000` also gives the wrong address. The CPU has a 20-bit address space, and offset arithmetic can wrap at 16 bits before address mapping, so preserve both widths.
