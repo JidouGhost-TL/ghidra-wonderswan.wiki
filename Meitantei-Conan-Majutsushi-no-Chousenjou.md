@@ -45,6 +45,12 @@ A hidden maintenance screen, <データ消去モード>, that erases the game's 
 <tr><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png" width="224" alt="X4 moves the cursor to はい"></a><br><sub>X4 moves the cursor to はい</sub></td><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png" width="224" alt="A continues into the normal game (opening story, then the title)"></a><br><sub>A continues into the normal game (opening story, then the title)</sub></td></tr>
 </table>
 
+## Data readers and layouts
+
+**Note period table:** A sound routine reads two groups of twelve little-endian 16-bit period values at ROM offset 0x807F5. The low four bits of the note select an entry from 0 through 11, and a separate flag selects the group.
+
+This describes the table and its reader. It does not identify which tracks use each group or establish their audible output.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y2, Y4, A, B, START individually; X1, X2, Y1, Y3 are read but no individual check for them was found.

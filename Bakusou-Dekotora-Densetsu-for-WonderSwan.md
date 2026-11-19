@@ -60,6 +60,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 33 fields are mapped, including signature, current town, destination town, origin town, cargo kind of job, route leg, money (BP), player name, truck name, auto-save setting, loaded cargo, cargo kind, checksum.
 
+**Race cargo parameter:** The race setup code takes the high byte of the selected cargo table word and stages it at RAM address 0x03E0. The save writer copies that byte to cartridge SRAM offset 0x0008. Two checksum-valid saves hold value 5 there.
+One save records cargo kind 14 even though table row 14 supplies 10. A save can therefore show a cargo kind and a parameter that differ from that row. The selection at race setup remains unverified for that save.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
