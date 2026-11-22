@@ -1,14 +1,18 @@
 # ghidra-wonderswan
 
-Welcome to the wiki for [ghidra-wonderswan](https://github.com/JidouGhost-TL/ghidra-wonderswan), an open-source Ghidra extension for studying Bandai WonderSwan and WonderSwan Color software. The wiki has two parts: a guide to using the extension, and research on the games.
+Welcome to the wiki for [ghidra-wonderswan](https://github.com/JidouGhost-TL/ghidra-wonderswan), an open-source Ghidra extension for studying Bandai WonderSwan and WonderSwan Color software. The wiki includes guides for the extension and Swankit, with research on the games.
 
 ## Using the extension
 
 The extension adds a cartridge loader, the V30MZ CPU language, analyzers, an emulator, and graphics tools. Start with [Installation](Installation), then follow [Getting started](Getting-Started) to import a cartridge and inspect the results. The [extension overview](Extension-Home) links to the full guide; [FAQ and troubleshooting](FAQ) covers common problems.
 
+## Using Swankit
+
+[Swankit](Swankit) is a toolkit for checking cartridge images, reading and editing saves, and extracting or replacing mapped assets. The [getting started guide](Swankit-Getting-Started) covers the CLI, Rust library and Python wheel.
+
 > **Scope of this wiki**
 > **Covered:** hidden features, passwords, save formats, screenshots and the Ghidra extension; for a few games, [asset maps](Asset-maps) of where graphics and text are stored, with example patches that change them.
-> **Not covered:** text and translation workflows; asset maps for most games; locating or replacing sound or compressed assets; online servers or a player setup for link play; cartridge backup and restore. ROM hackers can use the code-analysis tools and the asset maps as a starting point, but complete asset and script editing guides are not provided.
+> Coverage varies by game and asset format. The game pages describe the available maps and save notes.
 
 ## Game research
 

@@ -13,6 +13,13 @@
 - [FAQ and troubleshooting](FAQ)
 - [Contributing](Contributing)
 
+**Swankit**
+
+- [Overview](Swankit)
+- [Getting started](Swankit-Getting-Started)
+- [Read and edit saves](Swankit-Saves)
+- [Work with assets](Swankit-Assets)
+
 **Game research**
 
 - [All games](Home#all-games)
