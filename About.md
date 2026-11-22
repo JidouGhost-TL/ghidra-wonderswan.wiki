@@ -1,6 +1,6 @@
 # About this wiki
 
-This wiki is a by-product of [ghidra-wonderswan](https://github.com/JidouGhost-TL/ghidra-wonderswan), an open-source extension for studying WonderSwan games in Ghidra. While building it we ran every licensed game we could check against the reference emulator and wrote down what we found.
+This wiki documents WonderSwan games and how they work. It brings together game research, the [Swankit toolkit](Swankit), and the [ghidra-wonderswan extension](Extension-Home).
 
 ## How the information was gathered
 
