@@ -52,7 +52,7 @@ Together the entries span 19,856 of the ROM's 8,388,608 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet.
 
-**Download the map:** [asset map (JSON, 3,615 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. It is a plain text file; a tool that reads it to extract and replace graphics and text will be released later. The examples below were made with it.
+**Download the map:** [asset map (JSON, 3,615 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. It is a plain text file; See [working with assets in Swankit](Swankit-Assets) for verification, extraction and replacement steps.
 
 ### Example: image swap
 

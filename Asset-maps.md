@@ -2,7 +2,7 @@
 
 An asset map describes one cartridge version of a game: for every picture, screen layout, palette, font and piece of text it knows, it says where the bytes are in the ROM, how many there are, how they are encoded and which other places in the ROM point at them. It holds no game data at all, only positions, sizes and formats. Put the map next to your own copy of the game and every listed item can be found, viewed and replaced.
 
-Maps are plain JSON text files, one per cartridge version, published on the game pages next to ready-made example patches. A tool that reads a map to extract every item (pictures as PNG, text as UTF-8) and to write an edited item back (with a patched ROM and an [IPS patch](Glossary#ips-patch) as output) will be released later. Until then the maps can be read in any text editor or script, and the example patches work with any IPS patcher.
+Maps are plain JSON text files, one per cartridge version, published on the game pages next to ready-made example patches. [Swankit](Swankit-Assets) can verify compatible maps, extract listed items and write replacements. The maps can also be read in a text editor, and the example patches work with any IPS patcher.
 
 For recognition clues and confirmation methods, see [Common data formats](Common-Data-Formats).
 
