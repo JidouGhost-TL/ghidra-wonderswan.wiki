@@ -6,7 +6,7 @@
 
 **Nazo-Ou Pocket** (Japanese: 謎王pocket) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was probably developed by Avit and published by Bandai Visual. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b358c65bae818c4b3de6bf668d16c311534036c2`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** save deletion prompt that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -17,6 +17,23 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Nazo-Ou-Pocket-Screenshots).
 
 ## Hidden features and debug menus
+
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
+
+### Save deletion prompt
+
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+The unmodified game has a hidden confirmation screen for deleting its save data. We checked the screen by stopping before confirmation.
+
+**How to get there**:
+
+1. Tap START through the opening until PUSH START BUTTON appears
+2. Hold Y1, then tap B while still holding Y1
+
+**What you should see:** セーブデータを削除しますか？ (“Delete the save data?”). The cursor starts on いいえ (No). The same title inputs without B leave the title screen open.
+
+**How to leave:** For a prompt-only check, stop with いいえ (No) selected.
 
 ### Unconfirmed leads
 
@@ -52,7 +69,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
 ## Technical notes
 

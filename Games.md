@@ -51,7 +51,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Dicing Knight.](Dicing-Knight) | Dicing Knight. | Color | 2004 | **Save notes** · **WonderWitch retail release** |
 | [Digimon Adventure (Campaign Limited Version)](Digimon-Adventure-Campaign-Limited-Version) | デジモンアドベンチャー キャンペーン限定バージョン | mono | release date unknown | **Save file + format** · **Link play (trade)** |
 | [Digimon Adventure 02: D1 Tamers](Digimon-Adventure-02-D1-Tamers) | デジモンアドベンチャー02 ディーワンテイマーズ | Color | 2000 | **Save file + format** · **Online (WonderGate)** |
-| [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers) | デジモンアドベンチャー02 タッグテイマーズ | mono | 2000 | **Passwords ×4** · **Save file + format** |
+| [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers) | デジモンアドベンチャー02 タッグテイマーズ | mono | 2000 | **Hidden features ×1** · **Passwords ×4** · **Save file + format** |
 | [Digimon Adventure: Anode Tamer](Digimon-Adventure-Anode-Tamer) | デジモンアドベンチャー アノードテイマー | mono | 1999 (uncertain) | **Save file + format** · **Link play (trade)** |
 | [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer) | デジモンアドベンチャー カソードテイマー | mono | 2000 | **Debug menus ×1** · **Save file + format** · **Link play (trade)** |
 | [Digimon Anode/Cathode Tamer: Veedramon Version](Digimon-Anode-Cathode-Tamer-Veedramon-Version) | – | Color | 2001 (uncertain) | **Save file + format** · **Link play (trade)** |
@@ -191,7 +191,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 |---|---|---|---|---|
 | [Namco Super Wars](Namco-Super-Wars) | ナムコスーパーウォーズ | Color | 2002 | **Save notes** |
 | [Naruto: Konoha Ninpouchou](Naruto-Konoha-Ninpouchou) | NARUTO -ナルト- 木ノ葉忍法帖 | Color | 2003 | technical notes |
-| [Nazo-Ou Pocket](Nazo-Ou-Pocket) | 謎王pocket | mono | 1999 | **Save file + format** |
+| [Nazo-Ou Pocket](Nazo-Ou-Pocket) | 謎王pocket | mono | 1999 | **Hidden features ×1** · **Save file + format** |
 | [Neon Genesis Evangelion: Shito Ikusei](Neon-Genesis-Evangelion-Shito-Ikusei) | 新世紀エヴァンゲリオン シト育成 | mono | 1999 | **Debug menus ×1** · **Save file + format** |
 | [Nice On](Nice-On) | ナイスオン | mono | 1999 | **Link play (versus)** |
 | [Nihon Pro Mahjong Renmei Kounin: Tetsuman](Nihon-Pro-Mahjong-Renmei-Kounin-Tetsuman) | 日本プロ麻雀連盟公認 徹萬 | mono | 1999 | **Save file + format** · **Link play (versus)** |
@@ -259,7 +259,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Shougi Touryuumon](Shougi-Touryuumon) | 将棋登龍門 | mono | 1999 (uncertain) | **Debug menus ×2** · **Save file + format** · **Link play (versus)** |
 | [Side Pocket for WonderSwan](Side-Pocket-for-WonderSwan) | サイドポケット for ワンダースワン | mono | 1999 | **Debug menus ×1** |
 | [Slither Link](Slither-Link) | スリザーリンク | mono | 2000 | technical notes |
-| [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World) | サッカーやろう! 〜Challenge The World〜 | mono | 1999 | technical notes |
+| [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World) | サッカーやろう! 〜Challenge The World〜 | mono | 1999 | **Hidden features ×1** |
 | [Sorobang](Sorobang) | そろばんぐ | Color | 2000 | **Save file + format** · **Link play (versus)** |
 | [Sotsugyou for WonderSwan](Sotsugyou-for-WonderSwan) | 卒業 〜Graduation〜 for ワンダースワン | mono | 1999 | **Save file + format** |
 | [Space Invaders](Space-Invaders) | スペースインベーダー | mono | 1999 | **Hidden features ×2** · **Link play (versus)** |

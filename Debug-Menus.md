@@ -6,7 +6,7 @@ Many WonderSwan games still contain the tools their developers used while making
 
 **Test labels:** *Tested in Mesen 2* = we followed the steps in Mesen 2 and saw the screens shown; *Partly tested* = some of the menu was checked; *Patch not tested yet* = the patch is made from the game code but has not been run; *From the game code only* = known from reading the code, not seen running; *Found in the code; we could not trigger it in the emulator* = the code and the way in are known, but our emulator test did not show it.
 
-## Games with documented hidden features (84)
+## Games with documented hidden features (87)
 
 One row per cartridge version with a documented route or a patch with a route, as counted on Home. Test status does not imply hardware testing.
 
@@ -19,6 +19,7 @@ One row per cartridge version with a documented route or a patch with a route, a
 |  | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#hidden-features-and-debug-menus)<br>カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | [Hidden link card battle](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#hidden-link-card-battle) (patch) | not yet |
 | <a href="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-row.png"><img src="images/chou-aniki-otoko-no-tamafuda/debug/ca-fight-row.png" width="224" alt="Chou Aniki: Otoko no Tamafuda debug screen"></a> | [Chou Aniki: Otoko no Tamafuda](Chou-Aniki-Otoko-no-Tamafuda#hidden-features-and-debug-menus)<br>超兄貴 男の魂札 | [Fight test (闘う！テスト)](Chou-Aniki-Otoko-no-Tamafuda#fight-test-闘うテスト) (patch); [Sound test (サウンドテスト)](Chou-Aniki-Otoko-no-Tamafuda#sound-test-サウンドテスト) (patch) | yes |
 |  | [Densha de Go! 2](Densha-de-Go-2#hidden-features-and-debug-menus)<br>電車でGO!2 | [Hidden sound test](Densha-de-Go-2#hidden-sound-test) (patch); [Hidden bonus game](Densha-de-Go-2#hidden-bonus-game) (patch) | yes |
+|  | [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers#hidden-features-and-debug-menus)<br>デジモンアドベンチャー02 タッグテイマーズ | [Opening story skip](Digimon-Adventure-02-Tag-Tamers#opening-story-skip) | yes |
 |  | [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer#hidden-features-and-debug-menus)<br>デジモンアドベンチャー カソードテイマー | [Story event viewer](Digimon-Adventure-Cathode-Tamer#story-event-viewer) (patch) | yes |
 |  | [Digimon Ver. WonderSwan](Digimon-Ver-WonderSwan#hidden-features-and-debug-menus)<br>デジタルモンスター Ver. ワンダースワン | [Creature parameter editor](Digimon-Ver-WonderSwan#creature-parameter-editor) (patch) | yes |
 | <a href="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png"><img src="images/digital-monster-card-game-ver-wonderswan-color/debug/dejimon-debug-menu.png" width="144" alt="Digital Monster Card Game Ver. WonderSwan Color debug screen"></a> | [Digital Monster Card Game Ver. WonderSwan Color](Digital-Monster-Card-Game-Ver-WonderSwan-Color#hidden-features-and-debug-menus)<br>デジタルモンスター カードゲーム Ver. WonderSwanColor | [Developer debug menu (DEJIMON DEBUG MENU)](Digital-Monster-Card-Game-Ver-WonderSwan-Color#developer-debug-menu-dejimon-debug-menu) (patch); [Memory dump screen (DUMP TEST)](Digital-Monster-Card-Game-Ver-WonderSwan-Color#memory-dump-screen-dump-test) (patch) | yes |
@@ -61,6 +62,7 @@ One row per cartridge version with a documented route or a patch with a route, a
 | <a href="images/mikeneko-holmes-ghost-panic/debug/debug-mode-menu-boot.png"><img src="images/mikeneko-holmes-ghost-panic/debug/debug-mode-menu-boot.png" width="224" alt="Mikeneko Holmes: Ghost Panic debug screen"></a> | [Mikeneko Holmes: Ghost Panic](Mikeneko-Holmes-Ghost-Panic#hidden-features-and-debug-menus)<br>三毛猫ホームズ ゴーストパニック | [Developer debug menu](Mikeneko-Holmes-Ghost-Panic#developer-debug-menu) (patch) | yes |
 | <a href="images/mobile-suit-gundam-msvs/debug/msvs-option-select.png"><img src="images/mobile-suit-gundam-msvs/debug/msvs-option-select.png" width="144" alt="Mobile Suit Gundam MSVS debug screen"></a> | [Mobile Suit Gundam MSVS](Mobile-Suit-Gundam-MSVS#hidden-features-and-debug-menus)<br>Mobile Suit GUNDAM MSVS | [Full option menu with developer rows](Mobile-Suit-Gundam-MSVS#full-option-menu-with-developer-rows) (patch); [Ending test](Mobile-Suit-Gundam-MSVS#ending-test) (patch); [Graphics test](Mobile-Suit-Gundam-MSVS#graphics-test) (patch); [Sound test](Mobile-Suit-Gundam-MSVS#sound-test) | yes |
 |  | [Mr. Driller](Mr-Driller#hidden-features-and-debug-menus)<br>ミスタードリラー | [Save reset button combo](Mr-Driller#save-reset-button-combo) | tried; could not trigger it |
+|  | [Nazo-Ou Pocket](Nazo-Ou-Pocket#hidden-features-and-debug-menus)<br>謎王pocket | [Save deletion prompt](Nazo-Ou-Pocket#save-deletion-prompt) | yes |
 | <a href="images/neon-genesis-evangelion-shito-ikusei/debug/debug-select.png"><img src="images/neon-genesis-evangelion-shito-ikusei/debug/debug-select.png" width="224" alt="Neon Genesis Evangelion: Shito Ikusei debug screen"></a> | [Neon Genesis Evangelion: Shito Ikusei](Neon-Genesis-Evangelion-Shito-Ikusei#hidden-features-and-debug-menus)<br>新世紀エヴァンゲリオン シト育成 | [Developer debug menu](Neon-Genesis-Evangelion-Shito-Ikusei#developer-debug-menu) (patch) | yes |
 |  | [Nobunaga no Yabou for WonderSwan](Nobunaga-no-Yabou-for-WonderSwan#hidden-features-and-debug-menus)<br>信長の野望 for ワンダースワン | [Unused help screen](Nobunaga-no-Yabou-for-WonderSwan#unused-help-screen) (patch) | yes |
 | <a href="images/one-piece-chopper-no-daibouken/debug/debug-menu.png"><img src="images/one-piece-chopper-no-daibouken/debug/debug-menu.png" width="224" alt="One Piece: Chopper no Daibouken debug screen"></a> | [One Piece: Chopper no Daibouken](One-Piece-Chopper-no-Daibouken#hidden-features-and-debug-menus)<br>From TV animation ONE PIECE チョッパーの大冒険 | [Developer debug menu](One-Piece-Chopper-no-Daibouken#developer-debug-menu) (patch) | yes |
@@ -81,6 +83,7 @@ One row per cartridge version with a documented route or a patch with a route, a
 | <a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/debug-mode-top.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/debug-mode-top.png" width="224" alt="Shin Nihon Pro Wrestling: Toukon Retsuden debug screen"></a> | [Shin Nihon Pro Wrestling: Toukon Retsuden](Shin-Nihon-Pro-Wrestling-Toukon-Retsuden#hidden-features-and-debug-menus)<br>新日本プロレスリング闘魂烈伝 | [Developer debug menu](Shin-Nihon-Pro-Wrestling-Toukon-Retsuden#developer-debug-menu) (patch) | yes |
 | <a href="images/shougi-touryuumon/debug/samplemaster-scene-list.png"><img src="images/shougi-touryuumon/debug/samplemaster-scene-list.png" width="224" alt="Shougi Touryuumon debug screen"></a> | [Shougi Touryuumon](Shougi-Touryuumon#hidden-features-and-debug-menus)<br>将棋登龍門 | [Scene select menu](Shougi-Touryuumon#scene-select-menu) (patch); [System, pad and sound check](Shougi-Touryuumon#system-pad-and-sound-check) (patch) | yes |
 | <a href="images/side-pocket-for-wonderswan/debug/sp-sound-test.png"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test.png" width="224" alt="Side Pocket for WonderSwan debug screen"></a> | [Side Pocket for WonderSwan](Side-Pocket-for-WonderSwan#hidden-features-and-debug-menus)<br>サイドポケット for ワンダースワン | [Sound test](Side-Pocket-for-WonderSwan#sound-test) (patch) | yes |
+|  | [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World#hidden-features-and-debug-menus)<br>サッカーやろう! 〜Challenge The World〜 | [Sound Monitor](Soccer-Yarou-Challenge-the-World#sound-monitor) | yes |
 | <a href="images/space-invaders/debug/si-code2-shot.png"><img src="images/space-invaders/debug/si-code2-shot.png" width="224" alt="Space Invaders debug screen"></a> | [Space Invaders](Space-Invaders#hidden-features-and-debug-menus)<br>スペースインベーダー | [Developer display codes](Space-Invaders#developer-display-codes); [Debug mode pause menu](Space-Invaders#debug-mode-pause-menu) | yes |
 |  | [Super Robot Taisen Compact](Super-Robot-Taisen-Compact#hidden-features-and-debug-menus)<br>スーパーロボット大戦COMPACT | [Flag editor](Super-Robot-Taisen-Compact#flag-editor) (patch) | yes |
 |  | [Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen#hidden-features-and-debug-menus)<br>スーパーロボット大戦COMPACT2 第1部:地上激動編 | [Battle setup screen](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen#battle-setup-screen) (patch) | yes |
@@ -97,7 +100,7 @@ One row per cartridge version with a documented route or a patch with a route, a
 |  | [Wild Card](Wild-Card#hidden-features-and-debug-menus)<br>ワイルドカード | [Developer select menu](Wild-Card#developer-select-menu) (patch) | yes |
 | <a href="images/wonder-classic/debug/wc-debug-menu.png"><img src="images/wonder-classic/debug/wc-debug-menu.png" width="144" alt="Wonder Classic debug screen"></a> | [Wonder Classic](Wonder-Classic#hidden-features-and-debug-menus)<br>ナムコワンダークラシック | [Developer debug menu](Wonder-Classic#developer-debug-menu) (patch); [Debug game settings](Wonder-Classic#debug-game-settings) (patch); [Colour / black-and-white switch](Wonder-Classic#colour--black-and-white-switch) (patch); [Save data reset](Wonder-Classic#save-data-reset) (patch) | yes |
 
-## Unconfirmed leads (76 entries across 51 versions)
+## Unconfirmed leads (74 entries across 49 versions)
 
 Lead only, not a feature: these have no documented working route, and are excluded from the total above and from Home's feature labels. A version can have both documented features and leads. Ruled-out leads are described only on the game's page.
 
@@ -109,7 +112,6 @@ Lead only, not a feature: these have no documented working route, and are exclud
 - [Densha de Go!](Densha-de-Go#unconfirmed-leads) · 電車でGO! (cheat code)
 - [Densha de Go! 2](Densha-de-Go-2#unconfirmed-leads) · 電車でGO!2 (cheat code)
 - [Dicing Knight.](Dicing-Knight#unconfirmed-leads) · Dicing Knight. (internal error messages, removed command shell)
-- [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers#unconfirmed-leads) · デジモンアドベンチャー02 タッグテイマーズ (cheat code)
 - [Digimon Tamers: Battle Spirit](Digimon-Tamers-Battle-Spirit#unconfirmed-leads) · デジモンテイマーズ バトルスピリット (developer scene jumper and link sync test)
 - [Digimon Tamers: Battle Spirit Ver. 1.5](Digimon-Tamers-Battle-Spirit-Ver-1-5#unconfirmed-leads) · デジモンテイマーズ バトルスピリットVer.1.5 (leftover "DEBUG FONT" / "TEST MESSAGE" labels)
 - [Digimon Tamers: Brave Tamer](Digimon-Tamers-Brave-Tamer#unconfirmed-leads) · デジモンテイマーズ ブレイブテイマー (developer leftover, cheat code)
@@ -139,7 +141,6 @@ Lead only, not a feature: these have no documented working route, and are exclud
 - [SD Gundam Gashapon Senki: Episode One](SD-Gundam-Gashapon-Senki-Episode-One#unconfirmed-leads) · SDガンダム ガシャポン戦記 Episode One (developer leftover)
 - [Senkaiden: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-TV-Animation-Senkaiden-Houshin-Engi-Yori#unconfirmed-leads) · 仙界伝 〜TVアニメーション仙界伝封神演義より〜 (debug mode message)
 - [Shougi Touryuumon](Shougi-Touryuumon#unconfirmed-leads) · 将棋登龍門 (IP_MES test program, memory test program, error screen (SYSTEM HALT!!))
-- [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World#unconfirmed-leads) · サッカーやろう! 〜Challenge The World〜 (sound test)
 - [Sorobang](Sorobang#unconfirmed-leads) · そろばんぐ (developer leftover)
 - [Tare Panda no Gunpey](Tare-Panda-no-Gunpey#unconfirmed-leads) · たれぱんだのぐんぺい (test mode)
 - [Tenori-on](Tenori-on#unconfirmed-leads) · TENORI-ON (system error messages, freya monitor console)

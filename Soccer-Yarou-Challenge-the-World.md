@@ -6,7 +6,7 @@
 
 **Soccer Yarou!: Challenge the World** (Japanese: サッカーやろう! 〜Challenge The World〜) is a WonderSwan game. **Release:** Japan: 12 August 1999. It was probably developed and published by Coconuts Japan. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `435f207cce79ad6ac5b564e8a37e0d4395bd3739`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** sound Monitor that work on the unmodified game; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,15 +18,28 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-### Unconfirmed leads
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+### Sound Monitor
 
-- **Sound test** (not reachable yet; lead only)
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+A hidden title-screen menu displays separate BGM and SE fields.
+
+**How to get there**:
+
+1. Wait for the title screen
+2. Tap X1, X3, X1, X3, X4, X2, X4 and X3 in that order, releasing each button before the next
+3. Press START. SOUND MONITOR appears with BGM and SE both at 00
+4. With BGM selected, tap X2 once to display BGM 01, then press A to submit it
+
+**What you should see:** The full code opens SOUND MONITOR. Leaving out just the last X3 and pressing START opens the ordinary menu. At BGM 01, pressing A sends request 01 and the game writes to the sound registers, including a byte value of 40 (hex) to port 90 (hex). With A omitted, both fields look the same. The test verified the request and register writes. Audible output is unverified.
+
+**How to leave:** Restart and press START without entering the code to use the ordinary menu.
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
 ## Technical notes
 

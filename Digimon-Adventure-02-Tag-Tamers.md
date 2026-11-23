@@ -6,7 +6,7 @@
 
 **Digimon Adventure 02: Tag Tamers** (Japanese: デジモンアドベンチャー02 タッグテイマーズ) is a WonderSwan game. **Release:** Japan: 3 August 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `44a5502b70ea75926b87377e3f634c8093bc574a`).
 
-**What's documented here:** 4 passwords with their effects; a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** opening story skip that work on the unmodified game; 4 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
@@ -18,11 +18,23 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 ## Hidden features and debug menus
 
-### Unconfirmed leads
+These work on the unmodified game. Button names (X1-X4, Y1-Y4) are explained in the [glossary](Glossary#buttons-x1-x4-y1-y4-a-b-start).
 
-Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
+### Opening story skip
 
-- **Cheat code** (not reachable yet; lead only)
+**Hidden in the unmodified game** (no patch needed) · Tested in Mesen 2.
+
+On the Japan revision 1 cartridge, holding Y1 alone during the opening script skips ahead to town.
+
+**How to get there**:
+
+1. Hold Y1 from power-on
+2. Tap START twice and use short A presses to advance the opening. Keep Y1 held between taps
+3. Once you reach town, press A to open the field menu
+
+**What you should see:** Holding Y1 reaches town before the later A press. That press opens the field menu. Without that later press, you stay in town with the menu closed. In the matched opening without Y1, the story is still playing. During the skip, the original routine writes byte 05 (hex) to 1000:4740 in cartridge work memory. Without Y1, it remains FF (hex) at the same checkpoint.
+
+**How to leave:** The town uses the normal field menu.
 
 ## Passwords and codes
 
@@ -77,7 +89,7 @@ These are static instruction facts; the listed offsets identify match code, not 
 
 ## Controls
 
-The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, A, B individually; Y4, START are read but no individual check for them was found.
+The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, A, B individually; Y4, START are read but no individual check for them was found.
 
 ## Technical notes
 
