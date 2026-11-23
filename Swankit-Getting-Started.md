@@ -10,7 +10,7 @@ Download `SHA256SUMS` from the same release. Before using an archive or wheel, r
 - On macOS, run `shasum -a 256 "DOWNLOAD"`
 - In Windows PowerShell, run `Get-FileHash -Algorithm SHA256 -LiteralPath "DOWNLOAD"`
 
-Extract the CLI archive and open a terminal in that folder to check the executable.
+Extract the CLI archive, then open a terminal in the folder that contains the extracted executable.
 
 - On Linux or macOS, run `./swankit --version` and `./swankit --help`.
 - On Windows, run `.\swankit.exe --version` and `.\swankit.exe --help` in PowerShell.
@@ -23,11 +23,20 @@ To use the Python wheel, install the wheel file into your chosen Python environm
 
 ## Inspect a cartridge
 
-In the following examples, `swankit` means the executable you just extracted. Replace capitalized argument names with your own paths. Use quotes if a path contains spaces.
+From the same folder, replace `ROM` with your cartridge file's path. Keep the quotes so paths containing spaces work.
 
-```text
-swankit info "ROM" --json
-swankit detect "ROM" --json
+**Linux and macOS**
+
+```sh
+./swankit info "ROM" --json
+./swankit detect "ROM" --json
+```
+
+**Windows PowerShell**
+
+```powershell
+.\swankit.exe info "ROM" --json
+.\swankit.exe detect "ROM" --json
 ```
 
 `info` reports cartridge metadata, including the checksum result. `detect` looks for recognizable formats in the bytes. Some formats need a map or explicitly chosen decoder.
@@ -36,8 +45,20 @@ swankit detect "ROM" --json
 
 Check the source revision and checksum shown on the game's page before applying a patch. Write the result to a separate file.
 
-```text
-swankit patch apply "PATCH" "ORIGINAL" --output "PATCHED"
+Replace `PATCH`, `ORIGINAL` and `PATCHED` with your file paths, keeping the quotes.
+
+**Linux and macOS**
+
+```sh
+./swankit patch apply "PATCH" "ORIGINAL" --output "PATCHED"
 ```
+
+**Windows PowerShell**
+
+```powershell
+.\swankit.exe patch apply "PATCH" "ORIGINAL" --output "PATCHED"
+```
+
+Other Swankit guides use `swankit` as shorthand. Use that bare command when the executable is on your `PATH`. From the extracted folder, use `./swankit` on Linux or macOS and `.\swankit.exe` in Windows PowerShell.
 
 See [How to apply a patch](How-to-apply-a-patch) for the checksum checks and [the Swankit overview](Swankit) for the save and asset guides.
