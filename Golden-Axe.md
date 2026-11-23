@@ -6,7 +6,7 @@
 
 **Golden Axe** (Japanese: ゴールデンアックス) is a WonderSwan Color game. **Release:** Japan: 28 February 2002. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `87661841ca63e99b04c0f6dc4ba3454c897e0c6d`).
 
-**What's documented here:** hidden stage select that you can open with a patch from this page; sound test (Option menu) that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** how to open Hidden stage select with a patch from this page; how to reach Sound test (Option menu) in the unmodified game; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

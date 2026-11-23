@@ -6,7 +6,7 @@
 
 **Puyo Puyo Tsuu** (Japanese: ぷよぷよ通) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed by Compile and published by Bandai. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`).
 
-**What's documented here:** input test, hidden option menu, sound test that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Input test, Hidden option menu, Sound test with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

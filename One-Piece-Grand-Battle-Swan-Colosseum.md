@@ -6,7 +6,7 @@
 
 **One Piece: Grand Battle Swan Colosseum** (Japanese: From TV animation ONE PIECE グランドバトル 〜スワンコロシアム〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `01e765bf356cdcb413bfd27c6321f7449465766a`).
 
-**What's documented here:** link cable test, build version screen, stage select (battle test) that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Link cable test, Build version screen, Stage select (battle test) with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

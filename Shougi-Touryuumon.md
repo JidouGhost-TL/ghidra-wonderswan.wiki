@@ -6,7 +6,7 @@
 
 **Shougi Touryuumon** (Japanese: 将棋登龍門) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0bc88b0affa97225e22c531306e9930ddb8f8905`).
 
-**What's documented here:** scene select menu, system, pad and sound check that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Scene select menu, System, pad and sound check with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

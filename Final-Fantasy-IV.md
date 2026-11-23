@@ -6,7 +6,7 @@
 
 **Final Fantasy IV** (Japanese: ファイナルファンタジーIV) is a WonderSwan Color game. **Release:** Japan: 29 March 2002. It was developed by Sting and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6d707e88c85d1b5ef708631e709668006a9ee244`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

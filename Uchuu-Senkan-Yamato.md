@@ -6,7 +6,7 @@
 
 **Uchuu Senkan Yamato** (Japanese: 宇宙戦艦ヤマト) is a WonderSwan Color game. **Release:** Japan: 8 February 2001. It was published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`).
 
-**What's documented here:** developer debug menu, combat setup editor and combat demo, event debug mode, bonus sound and demo test and more that you can open with a patch from this page; how its code entry works; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Combat setup editor and combat demo, Event debug mode, Bonus sound and demo test and more with a patch from this page; how its code entry works; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

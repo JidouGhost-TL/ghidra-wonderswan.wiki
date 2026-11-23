@@ -6,7 +6,7 @@
 
 **Rockman EXE WS** (Japanese: ロックマンエグゼ WS) is a WonderSwan Color game. **Release:** Japan: 8 February 2003. It was developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`).
 
-**What's documented here:** developer debug menu, face check, sound check, stage background check that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Face check, Sound check, Stage background check with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
 

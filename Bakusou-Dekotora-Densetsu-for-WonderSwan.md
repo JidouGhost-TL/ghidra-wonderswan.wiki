@@ -6,7 +6,7 @@
 
 **Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
 
-**What's documented here:** sound check script that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Sound check script with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 

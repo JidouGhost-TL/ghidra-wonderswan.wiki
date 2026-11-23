@@ -6,7 +6,7 @@
 
 **Taikyoku Igo: Heisei Kiin** (Japanese: 対局囲碁 平成棋院) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was developed by Success and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (128 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `636395a62d16f31cac845fef1927dda3890d3f0c`).
 
-**What's documented here:** unused settings screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Unused settings screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

@@ -6,7 +6,7 @@
 
 **Inuyasha: Kagome no Yume Nikki** (Japanese: 犬夜叉 〜かごめの夢日記〜) is a WonderSwan Color game. **Release:** Japan: 16 November 2002. It was developed by Tomcat System and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`).
 
-**What's documented here:** hidden save erase screen that work on the unmodified game; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+**What's documented here:** how to reach Hidden save erase screen in the unmodified game; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

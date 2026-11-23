@@ -6,7 +6,7 @@
 
 **Chou Aniki: Otoko no Tamafuda** (Japanese: 超兄貴 男の魂札) is a WonderSwan game. **Release:** Japan: 10 February 2000. It was developed by C.P. Brain and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`).
 
-**What's documented here:** fight test (闘う！テスト), sound test (サウンドテスト) that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Fight test (闘う！テスト), Sound test (サウンドテスト) with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
 

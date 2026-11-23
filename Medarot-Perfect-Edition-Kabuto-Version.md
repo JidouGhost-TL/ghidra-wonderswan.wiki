@@ -6,7 +6,7 @@
 
 **Medarot Perfect Edition: Kabuto Version** (Japanese: メダロット・パーフェクトエディション カブトバージョン) is a WonderSwan game. **Release:** Japan: 4 May 1999. It was developed by Natsume and published by Imagineer. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `509e5748e5efdfb56093c78ae886153dd1838215`).
 
-**What's documented here:** battle setup menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Battle setup menu with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

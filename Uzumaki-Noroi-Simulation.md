@@ -6,7 +6,7 @@
 
 **Uzumaki: Noroi Simulation** (Japanese: うずまき 〜呪いシミュレーション〜) is a WonderSwan game. **Release:** Japan: 4 March 2000. It was developed and published by Omega Micott. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`).
 
-**What's documented here:** save memory error screen, EEPROM read-error screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Save memory error screen, EEPROM read-error screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

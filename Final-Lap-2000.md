@@ -6,7 +6,7 @@
 
 **Final Lap 2000** (Japanese: ファイナルラップ2000) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cfcb14be6d2f1dbffdfcefb8c8d83b4f39bc102b`).
 
-**What's documented here:** link/save-chip status screen that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Link/save-chip status screen with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

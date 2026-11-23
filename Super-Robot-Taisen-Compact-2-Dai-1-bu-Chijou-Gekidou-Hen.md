@@ -6,7 +6,7 @@
 
 **Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen** (Japanese: スーパーロボット大戦COMPACT2 第1部:地上激動編) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was developed by TOSE and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e6911e5bb0a742ba299e05b20ee81f2faa4854a5`).
 
-**What's documented here:** battle setup screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Battle setup screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

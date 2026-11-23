@@ -6,7 +6,7 @@
 
 **Hunter × Hunter: Sorezore no Ketsui** (Japanese: HUNTER×HUNTER 〜それぞれの決意〜) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`).
 
-**What's documented here:** developer options menu, developer options menu (hold-B version), scene viewer (SCLEEN) that you can open with a patch from this page; sound test that work on the unmodified game; 30 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer options menu, Developer options menu (hold-B version), Scene viewer (SCLEEN) with a patch from this page; how to reach Sound test in the unmodified game; 30 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

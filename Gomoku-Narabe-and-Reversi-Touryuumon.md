@@ -6,7 +6,7 @@
 
 **Gomoku Narabe & Reversi Touryuumon** (Japanese: 五目並べ&リバーシ 登龍門) is a WonderSwan game. **Release:** Japan: 13 January 2000. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`).
 
-**What's documented here:** message system test, system check screen, developer console list that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Message system test, System check screen, Developer console list with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

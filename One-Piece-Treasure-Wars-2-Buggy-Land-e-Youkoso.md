@@ -6,7 +6,7 @@
 
 **One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
 
-**What's documented here:** event script self-test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+**What's documented here:** how to open Event script self-test with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and sampled sound](#graphics-and-sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

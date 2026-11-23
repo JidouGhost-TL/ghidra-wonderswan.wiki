@@ -6,7 +6,7 @@
 
 **Pocket Fighter** (Japanese: ポケットファイター) is a WonderSwan game. **Release:** Japan: 6 April 2000. It was developed by Soft Machine and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fb8d0f4e58a4192989ec71eb6e392d182aaa3eec`).
 
-**What's documented here:** event test, EXTRA menu (all extras unlocked), sound test, training mode that you can open with a patch from this page; how its code entry works; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Event test, EXTRA menu (all extras unlocked), Sound test, Training mode with a patch from this page; how its code entry works; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 

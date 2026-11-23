@@ -6,7 +6,7 @@
 
 **beatmania for WonderSwan** (Japanese: beatmania for WonderSwan) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was probably developed and published by Konami. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`).
 
-**What's documented here:** save reset button combo, unlock button combos (songs / progress), A+B link-cable role setting found in the code, which we could not trigger in the emulator; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** what the code reveals about Save reset button combo, Unlock button combos (songs / progress), A+B link-cable role setting (could not be triggered in the emulator); a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

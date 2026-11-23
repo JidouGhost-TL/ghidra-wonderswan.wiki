@@ -6,7 +6,7 @@
 
 **Front Mission** (Japanese: FRONT MISSION) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Tom Create and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`).
 
-**What's documented here:** developer debug menu (scene select) that you can open with a patch from this page; debug quick-start code (Y4+X1+A) that work on the unmodified game; how its code entry works; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu (scene select) with a patch from this page; how to reach Debug quick-start code (Y4+X1+A) in the unmodified game; how its code entry works; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

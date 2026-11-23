@@ -6,7 +6,7 @@
 
 **Gunpey** (Japanese: GUNPEY) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ee4b777f029bac9561e60c19407d08360e733822`).
 
-**What's documented here:** 8 × 16 graphic viewer, 8 × 32 graphic viewer, sound test, test selector that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open 8 × 16 graphic viewer, 8 × 32 graphic viewer, Sound test, Test selector with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

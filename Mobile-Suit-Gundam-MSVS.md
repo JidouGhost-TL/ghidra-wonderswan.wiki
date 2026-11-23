@@ -6,7 +6,7 @@
 
 **Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
 
-**What's documented here:** full option menu with developer rows, ending test, graphics test that you can open with a patch from this page; sound test that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Full option menu with developer rows, Ending test, Graphics test with a patch from this page; how to reach Sound test in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

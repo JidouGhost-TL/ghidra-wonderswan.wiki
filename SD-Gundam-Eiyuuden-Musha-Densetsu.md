@@ -6,7 +6,7 @@
 
 **SD Gundam Eiyuuden: Musha Densetsu** (Japanese: SDガンダム英雄伝 武者伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Bec and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d8097e25431f0ad5183b2479ee0837599677a300`).
 
-**What's documented here:** fixed test battle that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Fixed test battle with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

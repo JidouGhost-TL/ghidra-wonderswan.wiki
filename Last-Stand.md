@@ -6,7 +6,7 @@
 
 **Last Stand** (Japanese: LAST STAND ラストスタンド) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Soft Machine and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`).
 
-**What's documented here:** developer settings menu (デバッグ設定), sound test (サウンドテスト) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer settings menu (デバッグ設定), Sound test (サウンドテスト) with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
 

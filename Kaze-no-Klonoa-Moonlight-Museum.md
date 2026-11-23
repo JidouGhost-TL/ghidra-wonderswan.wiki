@@ -6,7 +6,7 @@
 
 **Kaze no Klonoa: Moonlight Museum** (Japanese: 風のクロノア ムーンライトミュージアム) is a WonderSwan game. **Release:** Japan: 20 May 1999. It was developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `207a3ceb9a09eabca6e455deeb7035e7e04c9795`).
 
-**What's documented here:** hidden sound test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Hidden sound test with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

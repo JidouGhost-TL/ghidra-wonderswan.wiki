@@ -6,7 +6,7 @@
 
 **Magical Drop for WonderSwan** (Japanese: マジカルドロップ for ワンダースワン) is a WonderSwan game. **Release:** Japan: 14 October 1999. It was developed by Gai Brain and published by Data East. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`).
 
-**What's documented here:** font test screen (LOGO TEST), screen line counter test that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Font test screen (LOGO TEST), Screen line counter test with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

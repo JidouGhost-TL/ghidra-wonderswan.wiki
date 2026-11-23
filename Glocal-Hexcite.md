@@ -6,7 +6,7 @@
 
 **Glocal Hexcite** (Japanese: グローカルヘキサイト) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Gu Inc and published by Kaga Tech. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`).
 
-**What's documented here:** sound test that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Sound test with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

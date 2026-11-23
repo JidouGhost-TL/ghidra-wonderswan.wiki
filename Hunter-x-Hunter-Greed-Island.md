@@ -6,7 +6,7 @@
 
 **Hunter × Hunter: Greed Island** (Japanese: HUNTER×HUNTER G・I) is a WonderSwan Color game. **Release:** Japan: 24 April 2003. It was developed by Access and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`).
 
-**What's documented here:** developer debug menu, debug Chrollo, debug puppet in Dorias, debug puppet in Rubicuta that you can open with a patch from this page; password screen, sound test, colour test pattern that work on the unmodified game; 251 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Debug Chrollo, Debug puppet in Dorias, Debug puppet in Rubicuta with a patch from this page; how to reach Password screen, Sound test, Colour test pattern in the unmodified game; 251 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

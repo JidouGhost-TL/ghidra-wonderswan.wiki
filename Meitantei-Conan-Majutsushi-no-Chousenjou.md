@@ -6,7 +6,7 @@
 
 **Meitantei Conan: Majutsushi no Chousenjou!** (Japanese: 名探偵コナン 魔術師の挑戦状!) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`).
 
-**What's documented here:** hidden save erase screen (データ消去モード) that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** how to reach Hidden save erase screen (データ消去モード) in the unmodified game; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

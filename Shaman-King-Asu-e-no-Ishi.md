@@ -6,7 +6,7 @@
 
 **Shaman King: Asu e no Ishi** (Japanese: シャーマンキング 未来への意志) is a WonderSwan Color game. **Release:** Japan: 29 August 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `473195666a633573c777d3be98d7e8f46569c84b`).
 
-**What's documented here:** unfinished battle scene that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+**What's documented here:** how to open Unfinished battle scene with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

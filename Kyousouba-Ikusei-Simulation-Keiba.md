@@ -6,7 +6,7 @@
 
 **Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
 
-**What's documented here:** 1 password with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** 1 password with its effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

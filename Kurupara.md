@@ -6,7 +6,7 @@
 
 **Kurupara** (Japanese: くるパラ) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed and published by Tom Create. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9942d1b7d1c00126b9891e560e6a3e264f8fdc2e`).
 
-**What's documented here:** hidden save reset that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Hidden save reset in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

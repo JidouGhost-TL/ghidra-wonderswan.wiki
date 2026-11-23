@@ -6,7 +6,7 @@
 
 **Nazo-Ou Pocket** (Japanese: 謎王pocket) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was probably developed by Avit and published by Bandai Visual. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b358c65bae818c4b3de6bf668d16c311534036c2`).
 
-**What's documented here:** save deletion prompt that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Save deletion prompt in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

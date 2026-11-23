@@ -6,7 +6,7 @@
 
 **Final Lap Special** (Japanese: ファイナルラップスペシャル) is a WonderSwan Color game. **Release:** Japan: 15 November 2001. It was probably developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`).
 
-**What's documented here:** build date screen that you can open with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+**What's documented here:** how to open Build date screen with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

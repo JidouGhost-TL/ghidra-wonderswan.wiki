@@ -6,7 +6,7 @@
 
 **Fire Pro Wrestling for WonderSwan** (Japanese: ファイヤープロレスリング for ワンダースワン) is a WonderSwan game. **Release:** Japan: 31 August 2000. It was developed by Human Entertainment and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 5 ([retail ROM](Glossary#retail-rom) SHA-1 `fbb745b016cc710ff6f82ec3091a181415d8de61`).
 
-**What's documented here:** debug name codes (デバッグ１/２/３), music test that work on the unmodified game; partial notes on its save data; screenshots and technical notes.
+**What's documented here:** how to reach Debug name codes (デバッグ１/２/３), Music test in the unmodified game; partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

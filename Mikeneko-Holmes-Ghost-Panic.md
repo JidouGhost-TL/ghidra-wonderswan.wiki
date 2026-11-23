@@ -6,7 +6,7 @@
 
 **Mikeneko Holmes: Ghost Panic** (Japanese: 三毛猫ホームズ ゴーストパニック) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was probably developed by Koto Laboratory and published by Kobunsha. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

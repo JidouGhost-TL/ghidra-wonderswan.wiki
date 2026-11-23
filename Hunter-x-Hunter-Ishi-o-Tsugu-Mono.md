@@ -6,7 +6,7 @@
 
 **Hunter × Hunter: Ishi o Tsugu Mono** (Japanese: HUNTER×HUNTER 〜意志を継ぐ者〜) is a WonderSwan game. **Release:** Japan: 1 June 2000. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`).
 
-**What's documented here:** sound test (MUSIC TEST) that you can open with a patch from this page; developer debug menu, unlock all keywords switch (KEYWORD), picture viewer, portrait viewer that work on the unmodified game; manual choice cursor switch (CURSOL) found in the code, which we could not trigger in the emulator; 431 passwords with their effects; partial notes on its save data; screenshots and technical notes.
+**What's documented here:** how to open Sound test (MUSIC TEST) with a patch from this page; how to reach Developer debug menu, Unlock all keywords switch (KEYWORD), Picture viewer, Portrait viewer in the unmodified game; what the code reveals about Manual choice cursor switch (CURSOL) (could not be triggered in the emulator); 431 passwords with their effects; partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

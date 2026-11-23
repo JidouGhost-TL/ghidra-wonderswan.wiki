@@ -6,7 +6,7 @@
 
 **Ganso Jajamaru-kun** (Japanese: 元祖じゃじゃ丸くん) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was probably developed by TOSE and published by Jaleco. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`).
 
-**What's documented here:** hidden stage select that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Hidden stage select with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

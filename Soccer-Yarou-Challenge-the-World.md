@@ -6,7 +6,7 @@
 
 **Soccer Yarou!: Challenge the World** (Japanese: サッカーやろう! 〜Challenge The World〜) is a WonderSwan game. **Release:** Japan: 12 August 1999. It was probably developed and published by Coconuts Japan. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `435f207cce79ad6ac5b564e8a37e0d4395bd3739`).
 
-**What's documented here:** sound Monitor that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** how to reach Sound Monitor in the unmodified game; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

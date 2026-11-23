@@ -6,7 +6,7 @@
 
 **Vaitz Blade** (Japanese: ヴァイツブレイド) is a WonderSwan game. **Release:** Japan: 24 June 1999. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `cfb877f0988920c8fe4da5cdd7583197799df621`).
 
-**What's documented here:** developer scene select that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer scene select with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

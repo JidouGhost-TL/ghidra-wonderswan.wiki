@@ -6,7 +6,7 @@
 
 **Side Pocket for WonderSwan** (Japanese: サイドポケット for ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 November 1999. It was probably developed and published by Data East. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4a756dab81e0101475dc2e5494270f3df7dac1e6`).
 
-**What's documented here:** sound test that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Sound test with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

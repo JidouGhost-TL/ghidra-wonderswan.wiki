@@ -6,7 +6,7 @@
 
 **Umizuri ni Ikou!** (Japanese: 海釣りに行こう!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Coconuts Japan. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4f739292d11a45490851eaf40c0a7081824ad75a`).
 
-**What's documented here:** developer scene select, scene cycle button code that you can open with a patch from this page; 7 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer scene select, Scene cycle button code with a patch from this page; 7 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

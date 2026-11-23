@@ -6,7 +6,7 @@
 
 **Tare Panda no Gunpey** (Japanese: たれぱんだのぐんぺい) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was probably developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9622c65c939f05a9dfae288919ec5bd15c348f14`).
 
-**What's documented here:** developer debug menu, face viewer, pattern viewer, sound test that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Face viewer, Pattern viewer, Sound test with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

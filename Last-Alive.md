@@ -6,7 +6,7 @@
 
 **Last Alive** (Japanese: LAST ALIVE) is a WonderSwan Color game. **Release:** Japan: 26 July 2001. It was probably developed by Daidalos and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`).
 
-**What's documented here:** hidden island selector that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
+**What's documented here:** how to open Hidden island selector with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

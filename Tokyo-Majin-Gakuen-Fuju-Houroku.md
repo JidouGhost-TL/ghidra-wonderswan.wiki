@@ -6,7 +6,7 @@
 
 **Tokyo Majin Gakuen: Fuju Houroku** (Japanese: 東京魔人学園符咒封録) is a WonderSwan game. **Release:** Japan: 12 October 2000. It was probably developed by Shout! Design Works and published by Asmik Ace. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `866c67737a4fbb5f09a0b13bbdb89397bcab1f55`).
 
-**What's documented here:** battle test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Battle test with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

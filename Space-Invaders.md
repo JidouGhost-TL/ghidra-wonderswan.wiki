@@ -6,7 +6,7 @@
 
 **Space Invaders** (Japanese: スペースインベーダー) is a WonderSwan game. **Release:** Japan: 13 May 1999. It was developed by Taito and published by Sunsoft. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `54dd6e3fe81a8a384a0ffdd7a39211a5de9174c7`).
 
-**What's documented here:** developer display codes, debug mode pause menu that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** how to reach Developer display codes, Debug mode pause menu in the unmodified game; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

@@ -6,7 +6,7 @@
 
 **Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
 
-**What's documented here:** animation test, secret information viewer that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Animation test, Secret information viewer with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

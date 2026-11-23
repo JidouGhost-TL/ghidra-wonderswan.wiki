@@ -6,7 +6,7 @@
 
 **SD Gundam: Operation U.C.** (Japanese: SDガンダム オペレーションU.C.) is a WonderSwan Color game. **Release:** Japan: 16 February 2002. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `152c4d63b1b17f2c717a43efc75d718b614f9ddc`).
 
-**What's documented here:** save clear button combo that work on the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Save clear button combo in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

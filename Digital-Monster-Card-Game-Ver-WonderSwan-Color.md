@@ -6,7 +6,7 @@
 
 **Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
 
-**What's documented here:** developer debug menu (DEJIMON DEBUG MENU), memory dump screen (DUMP TEST) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu (DEJIMON DEBUG MENU), Memory dump screen (DUMP TEST) with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

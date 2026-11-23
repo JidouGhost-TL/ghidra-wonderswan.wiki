@@ -6,7 +6,7 @@
 
 **Mr. Driller** (Japanese: ミスタードリラー) is a WonderSwan Color game. **Release:** Japan: 15 April 2001. It was developed and published by Namco. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `209232f1e91c05140529d466c0ef6b7ad3386de1`).
 
-**What's documented here:** save reset button combo found in the code, which we could not trigger in the emulator; partial notes on its save data; screenshots and technical notes.
+**What's documented here:** what the code reveals about Save reset button combo (could not be triggered in the emulator); partial notes on its save data; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

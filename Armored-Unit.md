@@ -6,7 +6,7 @@
 
 **Armored Unit** (Japanese: Armored Unit) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`).
 
-**What's documented here:** developer menu tree (SampleMasterMode), message test (IP_MES test program), memory test program, hardware check screen (Swan OS system check) that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer menu tree (SampleMasterMode), Message test (IP_MES test program), Memory test program, Hardware check screen (Swan OS system check) with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

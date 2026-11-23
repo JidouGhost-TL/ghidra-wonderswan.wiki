@@ -6,7 +6,7 @@
 
 **Dark Eyes: Battle Gate** (Japanese: ダークアイズ 〜バトルゲート〜) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Nextech and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c2188171dc0f78fb6a13bbb55b4e85bdf7b82fd5`).
 
-**What's documented here:** 1 password with their effects; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** 1 password with its effects; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

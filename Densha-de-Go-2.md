@@ -6,7 +6,7 @@
 
 **Densha de Go! 2** (Japanese: 電車でGO!2) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed by Taito and published by Cyber Front. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c07f776ac4374b648d1a49efd9d6fcd0db2ac1fa`).
 
-**What's documented here:** hidden sound test, hidden bonus game that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Hidden sound test, Hidden bonus game with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

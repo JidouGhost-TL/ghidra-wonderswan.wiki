@@ -6,7 +6,7 @@
 
 **Puzzle Bobble** (Japanese: パズルボブル) is a WonderSwan game. **Release:** Japan: 1 July 1999. It was probably developed by Yoshidayama Workshop and published by Sunsoft. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`).
 
-**What's documented here:** developer test menu, key check, sprite check that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer test menu, Key check, Sprite check with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

@@ -6,7 +6,7 @@
 
 **Uzumaki: Denshi Kaiki Hen** (Japanese: うずまき 〜電視怪奇篇〜) is a WonderSwan game. **Release:** Japan: 3 February 2000. It was probably developed and published by Omega Micott. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `4c8166e0632bdb8c098d586a7b1522ed7b63b5f7`).
 
-**What's documented here:** save memory error screen that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Save memory error screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

@@ -6,7 +6,7 @@
 
 **Shin Nihon Pro Wrestling: Toukon Retsuden** (Japanese: 新日本プロレスリング闘魂烈伝) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was probably developed by TOSE and published by Tomy. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`).
 
-**What's documented here:** developer debug menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

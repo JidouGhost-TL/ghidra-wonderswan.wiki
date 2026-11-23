@@ -6,7 +6,7 @@
 
 **Arc the Lad: Kishin Fukkatsu** (Japanese: アークザラッド 機神復活) is a WonderSwan Color game. **Release:** Japan: 4 July 2002. It was probably developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`).
 
-**What's documented here:** developer debug menu (DEBUG MODE SELECT), battle setup (BATTLE DEBUG MODE), effect viewer (EFFECT DEBUG MODE), map and character warp (MAP & CHARA DEBUG MODE) and more that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu (DEBUG MODE SELECT), Battle setup (BATTLE DEBUG MODE), Effect viewer (EFFECT DEBUG MODE), Map and character warp (MAP & CHARA DEBUG MODE) and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

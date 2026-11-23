@@ -6,7 +6,7 @@
 
 **One Piece: Mezase Kaizoku Ou!** (Japanese: From TV animation ONE PIECE 〜めざせ海賊王!〜) is a WonderSwan game. **Release:** Japan: 19 July 2000. It was developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99c831c27c478064e3d3fa8f9f089cc28f0e946f`).
 
-**What's documented here:** hidden extra-game menu that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Hidden extra-game menu with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

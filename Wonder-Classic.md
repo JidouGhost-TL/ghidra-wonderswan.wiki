@@ -6,7 +6,7 @@
 
 **Wonder Classic** (Japanese: ナムコワンダークラシック) is a WonderSwan Color game. **Release:** Japan: 18 January 2001. It was developed by Yoshidayama Workshop and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`).
 
-**What's documented here:** developer debug menu, debug game settings, colour / black-and-white switch, save data reset that you can open with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Debug game settings, Colour / black-and-white switch, Save data reset with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 

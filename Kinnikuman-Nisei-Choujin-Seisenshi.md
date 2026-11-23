@@ -6,7 +6,7 @@
 
 **Kinnikuman Nisei: Choujin Seisenshi** (Japanese: キン肉マンII世 超人聖戦史) is a WonderSwan Color game. **Release:** Japan: 30 January 2003. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`).
 
-**What's documented here:** developer debug mode select, sound test (NIKU NIKU SOUND DEBUG MODE), story scene jump (SCENARIO DEBUG) that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug mode select, Sound test (NIKU NIKU SOUND DEBUG MODE), Story scene jump (SCENARIO DEBUG) with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 

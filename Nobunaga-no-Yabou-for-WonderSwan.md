@@ -6,7 +6,7 @@
 
 **Nobunaga no Yabou for WonderSwan** (Japanese: 信長の野望 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 11 March 1999. It was developed and published by Koei. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `785ebb7528f5268e1a1fc10dffbe95ccf6d39560`).
 
-**What's documented here:** unused help screen that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Unused help screen with a patch from this page; screenshots and technical notes.
 
 Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
 
