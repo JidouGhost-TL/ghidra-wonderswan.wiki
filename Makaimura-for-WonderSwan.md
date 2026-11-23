@@ -40,10 +40,10 @@ X1 / X3 move between rows, X2 / X4 change the stage or area. The stage numbers u
 2. In the title menu (CONTINUE / NEW GAME / LIBRARY / OPTION / EXIT) press X3 three times to OPTION and press A
 3. On the OPTION screen press X3 three times to the EXIT row
 4. Hold Y2 and Y4 together for about three seconds: the selector replaces the OPTION screen
-5. Press X2 / X4 to change STAGE; press X3, then X2 / X4 to change AREA
+5. From STAGE 1, press X2 twice to reach 3A. Press X3 to move to AREA and X2 once to change A to B
 6. Press X3 to GO! and press A
 
-**What you should see:** The STAGE / AREA / GO! / EXIT selector; GO! starts the chosen stage and area (for example stage 2, area B is a cave, with TIME 3:00).
+**What you should see:** STAGE 3A, AREA B starts in a cave with TIME 3:00. STAGE 2, AREA B starts outdoors with TIME 3:30.
 
 **How to leave:** Choose EXIT in the selector (not tested).
 

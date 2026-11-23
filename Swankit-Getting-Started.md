@@ -2,12 +2,12 @@
 
 ## Get the version you need
 
-For command-line use, get the archive for your operating system and architecture from a Swankit binary release you can access. Extract it and open a terminal in the extracted folder to check the executable.
+Download the command-line archive for your operating system and architecture from [GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases). [Version 0.1.1](https://github.com/JidouGhost-TL/swankit/releases/tag/v0.1.1) includes Linux x86-64, Windows x86-64, macOS Apple Silicon and macOS Intel builds. Extract the archive and open a terminal in the extracted folder to check the executable.
 
 - On Linux or macOS, run `./swankit --version` and `./swankit --help`.
-- On Windows, run `.\swankit.exe --version` and `.\swankit.exe --help` in PowerShell when a Windows archive is available.
+- On Windows, run `.\swankit.exe --version` and `.\swankit.exe --help` in PowerShell.
 
-The first binary release includes a Linux x86-64 CLI and a Python 3.11 or newer Linux x86-64 wheel. Check the assets and platform list for the release you are using.
+The release also includes a Linux x86-64 wheel for Python 3.11 and newer.
 
 For a Rust project, run `cargo add swankit@0.1.0` to add the library with its default save support. See the [Rust API reference](https://docs.rs/swankit). The library is a dependency for your project and does not install the CLI executable.
 
