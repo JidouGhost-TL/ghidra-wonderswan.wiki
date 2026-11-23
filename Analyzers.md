@@ -215,6 +215,14 @@ split into its own function, a direct jump to a separate executed function is sh
 and a switch statement that remained unproven is locked to the targets execution took, or treated as
 an opaque jump when none were seen. Functions and signatures you defined are not changed.
 
+## If switch analysis stalls
+
+If auto-analysis stalls at **Decompiler Switch Analysis**, retry on a scratch copy of the program with your existing evidence. In **Analysis → Auto Analyze...**, clear **Decompiler Switch Analysis**. Keep **Recover jump tables (rule J1)** enabled under **WonderSwan Execution Evidence (repair)**.
+
+The saved switch can still list only some destinations. Compare the copy’s listing and references with the original evidence, and leave selector values without matching evidence unresolved. [Record observed destinations with bookmarks](Getting-Started#record-an-observed-indirect-branch).
+
+Clearing **Recover jump tables (rule J1)** as well can remove previously listed switch targets or leave extra references to other ROM banks at the same CPU address. Check which bank was active before relying on a destination reference.
+
 ## The evidence report
 
 Set *Evidence report file* to a path, for example `evidence.jsonl`. Each line is one JSON object
