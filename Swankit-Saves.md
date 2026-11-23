@@ -54,10 +54,12 @@ Confirm which medium the backup came from, use the matching definition explicitl
 swankit save fix "DEFINITION" "DAMAGED" --output "REPAIRED"
 ```
 
-Repair can rewrite checksums or redundant records. A repaired file can pass the selected definition's checks even if the input came from the wrong medium. Decode the result, compare it to the original, then test a copy in the game. Game logic can impose additional conditions.
+Repair can rewrite checksums or redundant records. A same-size export from the wrong medium can pass a named decode or repair. Decode the result, compare it to the original, then test a copy in the game. Game logic can impose additional conditions.
 
 ## Check individual records
 
 A single save can hold several checksummed records. Compare the per-record flags in the decoded output before and after an edit. In [Digimon Adventure 02: D1 Tamers](Digimon-Adventure-02-D1-Tamers), either of two copies can have a matching checksum while the other fails. In [SD Gundam G Generation: Gather Beat](SD-Gundam-G-Generation-Gather-Beat), unused slots in a naturally played save can show failed checks even when a populated slot is valid. Use the game-specific save notes to interpret these flags before deciding whether to repair the file.
+
+For a one-use suspend save, check that the restored file matches the backup byte for byte before booting. Then resume and confirm that the expected scene or game state appears. The game may consume the suspend record and change the file during this check.
 
 [Swankit overview](Swankit) · [Save data](Save-Data) · [Glossary](Glossary)
