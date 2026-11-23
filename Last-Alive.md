@@ -6,9 +6,9 @@
 
 **Last Alive** (Japanese: LAST ALIVE) is a WonderSwan Color game. **Release:** Japan: 26 July 2001. It was probably developed by Daidalos and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b019f41207e396d9fe3509dccdbe1cc6e7ac46bb`).
 
-**What's documented here:** hidden island selector that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** hidden island selector that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -65,6 +65,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 16-byte group of the 512-byte save block ends with a 16-bit sum of the seven words before it (32 sums per copy, stored at group offset +0x0E). A mismatch in the first copy at word 0xA8 or earlier makes the loader restart from the backup copy; a later mismatch, or any backup mismatch, plus wrong magic words (0xDCA5/0x97FC), makes the loader discard the save and build a fresh one (no bookmark). Writer 4000:909F, verifier 4000:9173.
 
 **What the save holds:** 39 fields are mapped, including magic word, bookmark present, bookmarked scene, text speed, hint system, checksum (group 0), checksum (group 1), checksum (group 2), checksum (group 3), checksum (group 4), checksum (group 5), checksum (group 18), checksum words, backup copy and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Fourteen uncompressed four-bit planar tile ranges from the Japanese cartridge, covering 353 distinct 8×8 tile locations and 11,296 cartridge bytes. The game copied the selected tiles into video memory, and their patterns were visible at one verified checkpoint in emulation. The map gives the exact cartridge offset and length for each range. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one tile sheet per range and an index of their source offsets.
+
+| What | Entries |
+|---|---|
+| Tile sets | 14 |
+
+Together the entries span 11,296 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,956 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/asset-map.json), for the retail ROM with CRC32 `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, sprite assignments, other scenes and editing are outside the evidence for these ranges.
 
 ## Online features
 

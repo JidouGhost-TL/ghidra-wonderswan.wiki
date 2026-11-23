@@ -1,0 +1,20 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"sha256": "ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9", "size": 4194304, "label": "Last Alive"},
+  "assets": [
+    {"id": "visible-tile-slice-00a5d5", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 32}, "references_complete": false, "offset": "0xa5d5", "length": "0x400"},
+    {"id": "visible-tile-slice-00af35", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 32}, "references_complete": false, "offset": "0xaf35", "length": "0x400"},
+    {"id": "visible-tile-slice-00b335", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 32}, "references_complete": false, "offset": "0xb335", "length": "0x400"},
+    {"id": "visible-tile-slice-00c075", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 32}, "references_complete": false, "offset": "0xc075", "length": "0x400"},
+    {"id": "visible-tile-slice-00c475", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 32}, "references_complete": false, "offset": "0xc475", "length": "0x400"},
+    {"id": "visible-tile-slice-00c875", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 32}, "references_complete": false, "offset": "0xc875", "length": "0x400"},
+    {"id": "visible-tile-slice-00cc75", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 32}, "references_complete": false, "offset": "0xcc75", "length": "0x400"},
+    {"id": "visible-tile-slice-00a9d5", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 27}, "references_complete": false, "offset": "0xa9d5", "length": "0x360"},
+    {"id": "visible-tile-slice-00b855", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 25}, "references_complete": false, "offset": "0xb855", "length": "0x320"},
+    {"id": "visible-tile-slice-00d075", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 25}, "references_complete": false, "offset": "0xd075", "length": "0x320"},
+    {"id": "visible-tile-slice-00bbb5", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 16}, "references_complete": false, "offset": "0xbbb5", "length": "0x200"},
+    {"id": "visible-tile-slice-00ad55", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 14}, "references_complete": false, "offset": "0xad55", "length": "0x1c0"},
+    {"id": "visible-tile-slice-00bdd5", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 14}, "references_complete": false, "offset": "0xbdd5", "length": "0x1c0"},
+    {"id": "visible-tile-slice-00b735", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 8}, "references_complete": false, "offset": "0xb735", "length": "0x100"}
+  ]
+}

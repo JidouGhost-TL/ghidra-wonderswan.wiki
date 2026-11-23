@@ -157,7 +157,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [Langrisser Millennium WS: The Last Century](Langrisser-Millennium-WS-The-Last-Century) | ラングリッサーミレニアム WS 〜The Last Century〜 | mono | 2000 | **Save file + format** |
-| [Last Alive](Last-Alive) | LAST ALIVE | Color | 2001 | **Debug menus ×1** · **Save file + format** · **Online (WonderGate)** |
+| [Last Alive](Last-Alive) | LAST ALIVE | Color | 2001 | **Debug menus ×1** · **Save file + format** · **Online (WonderGate)** · **Asset map** |
 | [Last Stand](Last-Stand) | LAST STAND ラストスタンド | mono | 1999 | **Debug menus ×2** · **Save file + format** |
 | [Lode Runner for WonderSwan](Lode-Runner-for-WonderSwan) | ロードランナー for ワンダースワン | mono | 2000 | **Save file + format** · **Online (WonderGate)** |
 
