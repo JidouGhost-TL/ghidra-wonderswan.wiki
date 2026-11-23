@@ -41,6 +41,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 27 fields are mapped, including signature, main copy, event flags, money, month, check main, backup copy, check backup, not used.
 
+**Editing club money and saving it:** Keep an untouched cartridge save backup. In Swankit v0.1.1, replace `"DEFINITION"` with this game’s bundled save-definition ID as described in the [Swankit save guide](Swankit-Saves). On a copy named `original.sram`, run `swankit save set "DEFINITION" original.sram --field 16 --value 3500 --output edited.sram`. This updates active club money and its checksum in a separate file. The club schedule changed from ¥3,400 to ¥3,500 in the tested save. From the club menu, choose Save (6th item) and confirm with Yes (はい). The game also made the edited record the previous save. A fresh load kept ¥3,500. Restoring the untouched backup brought back the original save bytes and ¥3,400. In the stale-checksum test, the game restored the older record during startup and showed a warning. After dismissing the warning and choosing Load, the schedule showed ¥5,000.
+Checked with this club-money edit and a save that contained a distinct previous record on the Japanese release.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

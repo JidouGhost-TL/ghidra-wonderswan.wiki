@@ -8,6 +8,9 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gekitou-crush-gear-turbo-gear-champion-league/gekitou-crush-gear-turbo-gear-champion-league.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Editing club money and saving it:** Keep an untouched cartridge save backup. In Swankit v0.1.1, replace `"DEFINITION"` with this game’s bundled save-definition ID as described in the [Swankit save guide](Swankit-Saves). On a copy named `original.sram`, run `swankit save set "DEFINITION" original.sram --field 16 --value 3500 --output edited.sram`. This updates active club money and its checksum in a separate file. The club schedule changed from ¥3,400 to ¥3,500 in the tested save. From the club menu, choose Save (6th item) and confirm with Yes (はい). The game also made the edited record the previous save. A fresh load kept ¥3,500. Restoring the untouched backup brought back the original save bytes and ¥3,400. In the stale-checksum test, the game restored the older record during startup and showed a warning. After dismissing the warning and choosing Load, the schedule showed ¥5,000.
+Checked with this club-money edit and a save that contained a distinct previous record on the Japanese release.
+
 ## Save layout (27 fields, 12 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.
