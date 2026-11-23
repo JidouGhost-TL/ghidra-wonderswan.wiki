@@ -102,6 +102,8 @@ Modes: 2P (ふたりで).
 Menu text: ひとりで あそぼうよ / (2P icon) / とことん.
 **Tested with two consoles:** linked play works in the ghidra-wonderswan emulator (two emulated consoles connected by an emulated cable). These tests used prepared input; this is not a live two-player emulator setup.
 
+[Replay a complete scripted round](Scripts#play-a-scripted-puyo-puyo-tsuu-round).
+
 Screenshots from the two-console test:
 
 <table>

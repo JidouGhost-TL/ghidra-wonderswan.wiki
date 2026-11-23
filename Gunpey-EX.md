@@ -77,6 +77,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 - Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001). _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
+[Run the offline ranking and check persistence](Scripts#check-gunpey-ex-rankings-with-an-offline-server).
 <table>
 <tr><td valign="top"><a href="images/gunpey-ex/online/score-ranking.png"><img src="images/gunpey-ex/online/score-ranking.png" width="144" alt="Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001)."></a><br><sub>Score ranking: the game sends its score and shows the rank our test server returns (rank 0001 of 0001).</sub></td></tr>
 </table>

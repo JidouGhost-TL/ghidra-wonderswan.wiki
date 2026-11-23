@@ -70,7 +70,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Graphics and text
 
-This game has an [asset map](Asset-maps): a list of where its graphics and text are stored in the ROM and how they are encoded. The map holds no game data, only positions, sizes and formats; together with your own copy of the game it is enough to find a picture or a line of text and write an edited version back.
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
 **What the map covers:** The pictures the game loads from its graphics banks (tile sets, the tilemaps drawn with them and their palettes), every string of the story and menus together with every pointer that leads to it, and the five fonts. Each entry was found through the game code that loads it. Sprite animation frames, event scripts, sound and the program code are not mapped yet.
 
@@ -91,7 +91,7 @@ Together the entries span 1,060,420 of the ROM's 2,097,152 bytes.
 - **Font:** Five 1-bit fonts sit together near the end of the ROM: an 8 x 8 set at 0x1F0010 (138 characters), the main 16 x 16 set at 0x1F04E0 (210 characters), a narrow 8 x 16 set at 0x1F1F20 (39 characters) and two more 16 x 16 sets at 0x1F2560 (256) and 0x1F4560 (216).
 - **Text:** The story and menu text fills banks 0x10 to 0x12 (ROM 0x100000-0x12FFFF), with a few hundred more strings in bank 0x1F. Each string is reached through a table of segment:offset pointers; the map lists every one of them. The game uses its own character code: one byte per character, with prefix bytes that switch between two character banks, and the voicing marks of kana stored as separate characters.
 
-**Download the map:** [asset map (JSON, 5,040,024 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. It is a plain text file; See [working with assets in Swankit](Swankit-Assets) for verification, extraction and replacement steps.
+**Download the map:** [asset map (JSON, 5,040,024 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
 ### Example: image swap
 

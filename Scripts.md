@@ -150,6 +150,53 @@ Example: two copies of the same cartridge, each with its own saves, for 3000 fra
 Even when the run stops with an error, the output folders, `serial.tsv` and `summary.txt` are
 written.
 
+#### Play a scripted Puyo Puyo Tsuu round
+
+Use Ghidra 12.1.3 with both WonderSwan extension ZIPs from release v0.1.0. Use your own copy of the [Japanese cartridge](Puyo-Puyo-Tsuu) with SHA-1
+`d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`. Start with a new project, empty output and no loaded saves.
+
+Make these two plain-text input files. Each line gives the first and last frame, inclusive, and a hexadecimal button mask. The inputs start the game, choose the second icon for two-player play and advance both menus. After the match starts, the first player holds down.
+
+`input-a.txt`
+
+```text
+100 102 002
+200 202 020
+240 242 004
+500 502 004
+750 752 004
+1000 1002 004
+1100 1599 040
+1600 2799 040
+```
+
+`input-b.txt`
+
+```text
+110 112 002
+210 212 020
+250 252 004
+510 512 004
+760 762 004
+1010 1012 004
+1200 1599 040
+1250 1252 020
+```
+
+Set `ROM_IMAGE` to the full path of your cartridge file. Set `SCRIPT_DIR` to the installed WonderSwan extension's `ghidra_scripts` folder.
+
+```sh
+mkdir -p project
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" project PuyoLink \
+  -import "$ROM_IMAGE" -noanalysis -loader WonderSwanLoader \
+  -processor V30MZ:LE:16:default -cspec default -scriptPath "$SCRIPT_DIR" \
+  -postScript WSLinkEmulate.java "$ROM_IMAGE" round 2800 100 input-a.txt input-b.txt - - auto auto
+```
+
+Open `round/A/shot_01700.png` and `round/B/shot_01700.png`. On each console, the left playfield is its own. The first loses and the second wins. By frame 2000 both are choosing the next round's level. The log should show received traffic in both directions. The consoles play from the scripts supplied above.
+
+To check that the second console participates, repeat in a new project and output folder with `-` in place of `input-b.txt`. At frame 1500 the second console is still at its title screen and no match has started.
+
 ### WSSerialEndpointRun
 
 Runs the current program as one console whose serial port is a raw byte stream over a TCP network
@@ -204,6 +251,77 @@ Examples:
   endpoint here. This has not yet been tested on hardware.
 - **A program that reads and writes serial bytes on its standard input and output**:
   `socat TCP-LISTEN:4300,reuseaddr EXEC:<program>`, with `tcp:127.0.0.1:4300` as the endpoint.
+
+
+#### Check Gunpey EX rankings with an offline server
+
+Use Ghidra 12.1.3 with both WonderSwan extension ZIPs from release v0.1.0, the Swankit Linux x86-64 CLI and your own copy of the [Japanese cartridge](Gunpey-EX) with SHA-1
+`1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`. Use a new project and empty output and data directories. This example uses no save file. Run all three processes in the same isolated environment with loopback networking only.
+
+Save this as `adapter.ini`. The account values belong to the local test. Both mappings point back to the same environment.
+
+```ini
+[pdc]
+reception = 15
+[ppp]
+user = username
+pass = password
+[bpl_proxy]
+enabled = 0
+[socket_hack]
+127.0.0.1:80 = 127.0.0.1:8080
+127.0.0.1:5555 = 127.0.0.1:5556
+[swankit]
+profile = revival
+probe = ignore
+header = zero-then-len8
+resolve_all = 127.0.0.1
+```
+
+Save this as `gunpey.keys`. Each line gives the first and last frame, inclusive, and a hexadecimal button mask.
+
+```text
+479 484 800
+532 537 800
+585 590 800
+639 644 800
+692 697 40
+768 773 40
+844 849 2
+```
+
+Start the server in one terminal. Let it print its two loopback addresses. Then start the relay in a separate terminal.
+
+```sh
+swankit wg-server --bind 127.0.0.1 --http-port 8080 --bpl-port 5556 --data ranking-data --wire ranking-wire
+```
+
+```sh
+swankit link listen:127.0.0.1:4300 wondergate:adapter.ini --log ranking-relay.log
+```
+
+Set `ROM_IMAGE` to your cartridge path. Set `SCRIPT_DIR` to the installed WonderSwan extension's `ghidra_scripts` folder. Run the cartridge in a third terminal.
+
+```sh
+mkdir -p project
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" project GunpeyRanking \
+  -import "$ROM_IMAGE" -noanalysis -loader WonderSwanLoader \
+  -processor V30MZ:LE:16:default -cspec default -scriptPath "$SCRIPT_DIR" \
+  -postScript WSSerialEndpointRun.java tcp:127.0.0.1:4300 ranking 1700 100 gunpey.keys - color pull realtime
+```
+
+The rotated portrait image at `ranking/final.png` should show **0001 out of 0001**. There should be one completed HTTP exchange in `ranking-wire/wire.jsonl` and five course submissions in `ranking-data/journal.jsonl`. The ranking is for the local service.
+
+To check persistence, stop only the server you started and restart it with the same `--data ranking-data` and a new `--wire lookup-wire` directory. This request fetches ranks from the new process without submitting another score. It connects to loopback. The Host header selects the game's bundled rules.
+
+```sh
+curl --noproxy '*' --http1.1 --fail \
+  -H 'Host: gunpeyex.wgg.channel.or.jp' \
+  --data-raw '*=000000&owner=++++++++++++++++&list=RANK|1|3' \
+  http://127.0.0.1:8080/swan-ranking
+```
+
+The reply contains `course=1|3|01|0|0|01` and the course-3 score `00010060`. The journal still contains five entries. If the same lookup uses a server with an empty data directory, the course-3 position and entry count are both zero.
 
 ## Trace import
 
