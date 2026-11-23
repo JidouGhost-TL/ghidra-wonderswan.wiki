@@ -143,7 +143,7 @@ The PARAMETER row opens an editor for a character record: NO picks the record, t
 
 **What you should see:** The editor screen shows the record's fields (NO, AIJYO, GOKIGEN, BATTLE, WIN, TIME, INT, RET) with the new values.
 
-**How to leave:** Probably the RET row + A, as in the other editors (not tested).
+**How to leave:** Press X3 until RET is highlighted, then press A. The editor closes and a forest scene appears.
 
 <table>
 <tr><td valign="top"><a href="images/digital-partner/debug/dp-parameter.png"><img src="images/digital-partner/debug/dp-parameter.png" width="224" alt="PARAMETER: the character record editor (NO, AIJYO, GOKIGEN, BATTLE, WIN, TIME, INT)."></a><br><sub>PARAMETER: the character record editor (NO, AIJYO, GOKIGEN, BATTLE, WIN, TIME, INT).</sub></td></tr>
