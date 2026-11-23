@@ -190,6 +190,20 @@ See [Analyzers](Analyzers) for the details and the options.
 If the emulator stops with an error part-way, the evidence collected before the error is still used
 and an error bookmark at the program's first address explains what happened.
 
+### Record an observed indirect branch
+
+If Ghidra leaves an indirect branch unresolved, you can record a destination you have confirmed.
+Work in a copy of the project.
+
+1. In the Listing, check the ROM banks at the branch and destination. Confirm that the destination
+   is an instruction start.
+2. At the branch, right-click and choose **Bookmark**. Record the bank, destination address,
+   selector or inputs, and how you verified the jump. Label any prepared save or state.
+3. Open **Window → Bookmarks** and click the bookmark’s row to return to the branch.
+
+The note describes one observed destination. A complete switch needs evidence for every possible
+selector and destination.
+
 ### Recommended follow-up (headless)
 
 Run the two clean-up steps in a **separate** headless process after the analysis has been saved,

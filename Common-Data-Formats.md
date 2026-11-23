@@ -139,6 +139,35 @@ Stop at the declared output count. If the last match would run past it, read bot
 
 Check where the caller obtains the output count and where the reader fetches its first flag byte. A nearby length word or similar-looking token fields alone cannot establish the grammar. Compare the full decoded result and the consumed source range before identifying the resource format.
 
+### LZS2 framing around high-bit-first tokens
+
+An LZS2 block has a 16-byte header. The current reader uses these fields, with byte positions counted from the start of the block.
+
+| Bytes | Meaning |
+| --- | --- |
+| 0–3 | The four ASCII bytes `LZS2` |
+| 4–5 | Little-endian 16-bit decoded byte count |
+| 6–7 | Skipped by the reader |
+| 8–9 | Little-endian 16-bit stored token-body byte count |
+| 10–15 | Skipped by the reader |
+
+The token body starts after the header and uses the [high-bit-first grammar above](#high-bit-first-flags-with-an-external-output-size). A zero flag bit reads a literal. A one flag bit reads a two-byte little-endian match, with distance equal to the high twelve bits plus one and length equal to the low four bits plus three. The copy may overlap. This block decoder starts without previous output history. It stops at the decoded byte count, clipping the final match's output if necessary while still consuming both token bytes.
+
+The exact stored span is 16 bytes plus the stored body count. To accept that span, the reader must find every declared body byte and consume the entire body while producing the declared output. Bytes after the span belong to the surrounding data. Extra bytes *inside* the declared body fail the check, as do missing bytes or a token cut by the body boundary.
+
+Here is an invented example. The last byte is outside the block.
+
+```text
+4C 5A 53 32 05 00 00 00 05 00 00 00 00 00 00 00
+20 41 42 10 00 A5
+```
+
+The body contains two literals (`A`, `B`) and a match at distance two and length three. It produces `ABABA` and consumes 21 bytes including the header, leaving `A5` outside. Setting the stored count to six includes that extra byte and fails because only five body bytes are consumed. Setting it to four cuts the match. Removing the final match byte also fails with the original five-byte count.
+
+A signature scan yields candidates. Find the original caller that selects the block and establish its source mapping. Confirm the ordered input reads and compare the entire decoded output with the bytes the original routine writes. A matching decoded block can still contain unidentified data. For visible graphics, follow those bytes into the tile or image layout and verify where the result is displayed.
+
+The published Swankit 0.1.1 CLI does not support LZS2 extraction.
+
 ### Low-bit-first flags with a unit-count header
 
 Another reader family starts with a two-byte [big-endian](Glossary#big-endian) count of decoded units. The selected routine determines whether a unit is 16 or 32 bytes: a count of 3 therefore requests 48 or 96 decoded bytes. The count is not the compressed length and does not select the unit size by itself.
