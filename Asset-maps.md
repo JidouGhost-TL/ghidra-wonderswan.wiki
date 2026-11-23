@@ -12,6 +12,7 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 |---|---|---|
 | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#graphics-and-text) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | image swap, text edit in place |
 | [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#graphics-and-text) | 機動戦士ガンダムVol.3 A BAOA QU | image swap |
+| [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso#sampled-sound) | From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ | Extraction |
 | [Romancing SaGa](Romancing-SaGa#graphics-and-text) | ロマンシング サ・ガ | image swap |
 | [XI [sai] Little](XI-sai-Little#sampled-sound) | Xi［sai］Little | Extraction |
 

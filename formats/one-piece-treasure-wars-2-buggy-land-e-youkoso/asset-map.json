@@ -1,0 +1,21 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"label": "One Piece: Treasure Wars 2: Buggy Land e Youkoso", "sha256": "0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812", "size": "0x800000"},
+  "assets": [
+    {"id": "sample-000", "kind": "pcm", "offset": "0xd002c", "length": "0x4b0", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-004", "kind": "pcm", "offset": "0xd57aa", "length": "0x1922", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-005", "kind": "pcm", "offset": "0xd70f8", "length": "0x1323", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-010", "kind": "pcm", "offset": "0xddca4", "length": "0x1924", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-012", "kind": "pcm", "offset": "0xe12ea", "length": "0x1c82", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-036", "kind": "pcm", "offset": "0x16237c", "length": "0x6", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-064", "kind": "pcm", "offset": "0x18678a", "length": "0xb1f", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-068", "kind": "pcm", "offset": "0x18c9c6", "length": "0xb8f", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-075", "kind": "pcm", "offset": "0x19745a", "length": "0x8bd", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-078", "kind": "pcm", "offset": "0x1990ca", "length": "0xddc", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-079", "kind": "pcm", "offset": "0x199ed2", "length": "0xebd", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-080", "kind": "pcm", "offset": "0x19adbc", "length": "0xee8", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-101", "kind": "pcm", "offset": "0x1ae1a2", "length": "0x121d", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-113", "kind": "pcm", "offset": "0x1bb66e", "length": "0xf40", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-114", "kind": "pcm", "offset": "0x1bc5da", "length": "0x555", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false}
+  ]
+}
