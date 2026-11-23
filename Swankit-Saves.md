@@ -28,6 +28,8 @@ swankit save decode "DEFINITION" "OUTPUT" --json
 
 The editor checks declared ranges and value encodings. When the definition lists a copy group and the game expects those copies to agree, `--all-copies` edits the explicitly grouped copies together. The default edit also runs the definition's repair rules. `--no-repair` disables automatic repair while still requiring a usable result. `--skip-validation` bypasses semantic checks and the post-edit usability check, while storage bounds and byte encoding still apply. Use that override only on an experimental copy.
 
+For the [Tetris Ghost Piece setting](Tetris-Save-map), use `0` for `ON` and `1` for `OFF`. Swankit v0.1.1 can write `2` with a matching checksum. Decode reports that value as `INVALID(2)`. Before loading the edited cartridge EEPROM, run the decode command above and confirm that `options.ghost_piece.raw` matches your intended `0` or `1`.
+
 ## Worked example with Gather Beat
 
 Use a copy of a natural cartridge SRAM save with slot 1 populated. Keep the original backup and any internal EEPROM file in a separate location. The [game page](SD-Gundam-G-Generation-Gather-Beat#save-data) has a matching sample and explains the in-game controls.
