@@ -62,6 +62,9 @@ The cartridge header declares EEPROM on the cartridge (2 KB).
 
 **What the save holds:** 18 fields are mapped, including magic, progress, rank name.
 
+**Editing and resuming the problem collection:** An edited cartridge save opened Problem 1. Solving it advanced the game to Problem 2, which appeared again after a fresh start. Leaving out the final move kept the save at Problem 1. Restoring the original cartridge save also brought back Problem 2.
+Checked on the Japanese revision 1 through Problem 2.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

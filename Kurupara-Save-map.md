@@ -8,6 +8,9 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kurupara/kurupara.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Editing and resuming the problem collection:** An edited cartridge save opened Problem 1. Solving it advanced the game to Problem 2, which appeared again after a fresh start. Leaving out the final move kept the save at Problem 1. Restoring the original cartridge save also brought back Problem 2.
+Checked on the Japanese revision 1 through Problem 2.
+
 ## Save layout (18 fields, 5 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.

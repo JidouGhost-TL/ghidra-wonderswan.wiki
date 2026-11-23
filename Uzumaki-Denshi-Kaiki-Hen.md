@@ -75,6 +75,9 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 22 fields are mapped, including format mark, save magic, current page, read position, resume point, text speed, background brightness, checksum, pages read.
 
+**Editing background brightness:** Changing the cartridge save from Light to Dark, with its checksum updated, made the game display the darker background. After advancing the story, confirming Save and Quit saved the new position and kept Dark on the next start. Skipping the final confirmation left the save unchanged. Restoring the original cartridge save brought back Light.
+Checked on the Japanese revision 4.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).

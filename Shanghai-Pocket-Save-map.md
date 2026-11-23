@@ -8,6 +8,8 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Editing Shanghai difficulty:** Changing the cartridge save from Hard to Easy made the Shanghai CONFIG screen show Easy on a fresh start. Selecting LEVEL and pressing Right changed it to Normal. A fresh start from the game’s updated save still showed Normal. With the Right press omitted, LEVEL stayed at Easy. Restoring the original save brought back Hard.
+
 ## Save layout (22 fields, 9 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.

@@ -90,6 +90,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 22 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: TIME, Shanghai: LEVEL, Shanghai: ROW1 tile design, Shanghai: ROW2 tile design, console owner data.
 
+**Editing Shanghai difficulty:** Changing the cartridge save from Hard to Easy made the Shanghai CONFIG screen show Easy on a fresh start. Selecting LEVEL and pressing Right changed it to Normal. A fresh start from the game’s updated save still showed Normal. With the Right press omitted, LEVEL stayed at Easy. Restoring the original save brought back Hard.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
