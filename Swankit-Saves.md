@@ -4,6 +4,8 @@ A save definition specifies stored values, the records that contain them, and an
 
 ## Choose and inspect a definition
 
+Check the emulator’s save settings or the export record to confirm where the file came from. For a cartridge edit, use a copy of the intended game’s cartridge save. The console’s internal EEPROM can have the same size and yield a single detection match for a different game.
+
 Use a bundled definition ID or the path to a matching Swankit definition. In the examples, replace `DEFINITION` with that ID or path and `INPUT` with a copy of your save.
 
 ```text
