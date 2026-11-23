@@ -116,6 +116,8 @@ Draws a box reading IMAGE SWAP over the middle of the title picture. The edited 
 
 Replaces Sakura's first line in the kitchen at the start of a new game with HEY! in full-width letters. The new line takes exactly as many bytes as the old one (9), so it is written in place and no pointer changes; the cartridge checksum is updated.
 
+For your own edit, use the downloaded map and the ROM matching its SHA-256. Save your replacement as UTF-8 in `line.txt`. The sample uses `0ＨＥＹ！`. The string and its terminator must fit in the nine encoded bytes of map entry `text.111178` at ROM offset `0x111178`. Choose new paths for `OUTPUT` and `UPDATED-MAP`. Run `swankit assets replace "ROM" "MAP" --id text.111178 --from line.txt -o "OUTPUT" --map-out "UPDATED-MAP"`, then check the new image with `swankit assets verify "OUTPUT" "UPDATED-MAP"`. Start the new image and follow steps 2 through 5 below.
+
 **How to see it:**
 
 1. Apply the patch to your copy of the game and start it.
@@ -130,7 +132,7 @@ Replaces Sakura's first line in the kitchen at the start of a new game with HEY!
 
 **How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
-**Not possible yet:** Only same-size edits work so far: the text banks have no free space, so a longer line cannot be moved elsewhere yet. Some pictures start with a count word or size header that is not part of the map entry, so a picture cannot change its size either.
+**Not possible yet:** Text edits in this example keep the allocated slot at nine bytes. Shorter replacements leave the unused bytes in the slot unchanged. Moving a longer replacement to another slot has yet to be verified. Some pictures start with a count word or size header outside the map entry, which limits picture edits to the existing size.
 
 ## Link play
 
