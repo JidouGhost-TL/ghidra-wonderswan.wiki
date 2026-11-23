@@ -116,7 +116,7 @@ Draws a box reading IMAGE SWAP over the middle of the title picture. The edited 
 
 Replaces Sakura's first line in the kitchen at the start of a new game with HEY! in full-width letters. The new line takes exactly as many bytes as the old one (9), so it is written in place and no pointer changes; the cartridge checksum is updated.
 
-For your own edit, use the downloaded map and the ROM matching its SHA-256. Save your replacement as UTF-8 in `line.txt`. The sample uses `0ＨＥＹ！`. The string and its terminator must fit in the nine encoded bytes of map entry `text.111178` at ROM offset `0x111178`. Choose new paths for `OUTPUT` and `UPDATED-MAP`. Run `swankit assets replace "ROM" "MAP" --id text.111178 --from line.txt -o "OUTPUT" --map-out "UPDATED-MAP"`, then check the new image with `swankit assets verify "OUTPUT" "UPDATED-MAP"`. Start the new image and follow steps 2 through 5 below.
+For your own edit, use the downloaded map and the ROM matching its SHA-256. Run `swankit assets extract "ROM" "MAP" "EXTRACTED"`, choosing a new output folder for `EXTRACTED`. Copy `text.111178.txt` from that folder to `line.txt` and edit the copy as UTF-8. Keep the leading `0` from the extracted line and leave room for it and the terminator. The sample uses `0ＨＥＹ！`. The string and its terminator must fit in the nine encoded bytes of map entry `text.111178` at ROM offset `0x111178`. Choose new paths for `OUTPUT` and `UPDATED-MAP`. Run `swankit assets replace "ROM" "MAP" --id text.111178 --from line.txt -o "OUTPUT" --map-out "UPDATED-MAP"`, then check the new image with `swankit assets verify "OUTPUT" "UPDATED-MAP"`. Start the new image and follow steps 2 through 5 below.
 
 **How to see it:**
 
