@@ -152,7 +152,10 @@ written.
 
 #### Play a scripted Puyo Puyo Tsuu round
 
-Use Ghidra 12.1.3 with both WonderSwan extension ZIPs from release v0.1.0. Use your own copy of the [Japanese cartridge](Puyo-Puyo-Tsuu) with SHA-1
+Use Ghidra 12.1.3 with the v0.1.0 extension files `ghidra-wonderswan-v0.1.0-v30mz-ghidra_12.1.3.zip` and
+`ghidra-wonderswan-v0.1.0-wonderswan-ghidra_12.1.3.zip`. Follow the [extension download, checksum and installation steps](Installation#installing-the-extension-zips).
+
+Use your own copy of the [Japanese cartridge](Puyo-Puyo-Tsuu) with SHA-1
 `d72c1221c2ce3e281a0ee288a3d079aa8e1b714b`. Start with a new project, empty output and no loaded saves.
 
 Make these two plain-text input files. Each line gives the first and last frame, inclusive, and a hexadecimal button mask. The inputs start the game, choose the second icon for two-player play and advance both menus. After the match starts, the first player holds down.
@@ -183,7 +186,7 @@ Make these two plain-text input files. Each line gives the first and last frame,
 1250 1252 020
 ```
 
-Set `ROM_IMAGE` to the full path of your cartridge file. Set `SCRIPT_DIR` to the installed WonderSwan extension's `ghidra_scripts` folder.
+Set `ROM_IMAGE` to the full path of your cartridge file. Set `SCRIPT_DIR` to the `ghidra_scripts` folder installed from the WonderSwan ZIP.
 
 ```sh
 mkdir -p project
@@ -193,9 +196,19 @@ mkdir -p project
   -postScript WSLinkEmulate.java "$ROM_IMAGE" round 2800 100 input-a.txt input-b.txt - - auto auto
 ```
 
-Open `round/A/shot_01700.png` and `round/B/shot_01700.png`. On each console, the left playfield is its own. The first loses and the second wins. By frame 2000 both are choosing the next round's level. The log should show received traffic in both directions. The consoles play from the scripts supplied above.
+Open `round/A/shot_01700.png` and `round/B/shot_01700.png`. On each console, the left playfield is its own. The first loses and the second wins. The next round's level selection is visible in `round/A/shot_02000.png` and `round/B/shot_02000.png`. In `round/serial.tsv`, look for `RECEIVED` rows in both directions during the round. The consoles play from the scripts supplied above.
 
-To check that the second console participates, repeat in a new project and output folder with `-` in place of `input-b.txt`. At frame 1500 the second console is still at its title screen and no match has started.
+For a control, run only console A's input schedule in a new project and output folder. Keep both simulated consoles connected.
+
+```sh
+mkdir -p project-no-peer
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" project-no-peer PuyoLinkControl \
+  -import "$ROM_IMAGE" -noanalysis -loader WonderSwanLoader \
+  -processor V30MZ:LE:16:default -cspec default -scriptPath "$SCRIPT_DIR" \
+  -postScript WSLinkEmulate.java "$ROM_IMAGE" no-peer 1600 100 input-a.txt - - - auto auto
+```
+
+Open `no-peer/A/shot_01500.png` and `no-peer/B/shot_01500.png`. A is still at mode selection and B is still at the title screen. In the control, `no-peer/serial.tsv` contained one received byte in each direction and no match started.
 
 ### WSSerialEndpointRun
 
@@ -255,7 +268,9 @@ Examples:
 
 #### Check Gunpey EX rankings with an offline server
 
-Use Ghidra 12.1.3 with both WonderSwan extension ZIPs from release v0.1.0, the Swankit Linux x86-64 CLI and your own copy of the [Japanese cartridge](Gunpey-EX) with SHA-1
+Use Ghidra 12.1.3 with both [v0.1.0 extension ZIPs](Installation#installing-the-extension-zips). This recipe uses the Swankit v0.1.1 Linux x86-64 archive `swankit-0.1.1-linux-x86_64.tar.gz`. Follow the [Swankit download and checksum steps](Swankit-Getting-Started#get-the-version-you-need) before extracting it.
+
+Use your own copy of the [Japanese cartridge](Gunpey-EX) with SHA-1
 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`. Use a new project and empty output and data directories. This example uses no save file. Run all three processes in the same isolated environment with loopback networking only.
 
 Save this as `adapter.ini`. The account values belong to the local test. Both mappings point back to the same environment.
@@ -310,9 +325,9 @@ mkdir -p project
   -postScript WSSerialEndpointRun.java tcp:127.0.0.1:4300 ranking 1700 100 gunpey.keys - color pull realtime
 ```
 
-The rotated portrait image at `ranking/final.png` should show **0001 out of 0001**. There should be one completed HTTP exchange in `ranking-wire/wire.jsonl` and five course submissions in `ranking-data/journal.jsonl`. The ranking is for the local service.
+The rotated portrait image at `ranking/final.png` should show **0001 out of 0001**. The ranking is for the local service. Count the records with `wc -l ranking-wire/wire.jsonl ranking-data/journal.jsonl`. A fresh run records one completed HTTP exchange and five course submissions.
 
-To check persistence, stop only the server you started and restart it with the same `--data ranking-data` and a new `--wire lookup-wire` directory. This request fetches ranks from the new process without submitting another score. It connects to loopback. The Host header selects the game's bundled rules.
+To check persistence, restart the server with the same `--data ranking-data` and a new `--wire lookup-wire` directory. Run the lookup below with just the restarted server. It fetches the existing ranks without submitting another score. It connects to loopback. The Host header selects the game's bundled rules.
 
 ```sh
 curl --noproxy '*' --http1.1 --fail \

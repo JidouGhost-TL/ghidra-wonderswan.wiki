@@ -4,20 +4,22 @@ A save definition specifies stored values, the records that contain them, and an
 
 ## Choose and inspect a definition
 
-Check the emulator’s save settings or the export record to confirm where the file came from. For a cartridge edit, use a copy of the intended game’s cartridge save. The console’s internal EEPROM can have the same size and yield a single detection match for a different game.
+Use the emulator's save settings or the export record to identify the game's cartridge save and the console's internal EEPROM. Keep the two backups separate. They can have the same file size. If the origin is unclear, make a fresh export of the save medium listed on the game's save page.
 
-Use a bundled definition ID or the path to a matching Swankit definition. In the examples, replace `DEFINITION` with that ID or path and `INPUT` with a copy of your save.
+Use `detect` to see possible save media and definitions. It checks file size and the definitions' validity rules. Even one eligible match can belong to a different game or medium. `auto` uses a single eligible definition and refuses if there are none or several.
+
+Choose the definition for the confirmed game and save medium. Replace `DEFINITION` with that bundled ID or definition file, and `INPUT` with a copy of the confirmed backup. Decode the copy before editing.
 
 ```text
 swankit detect "INPUT" --json
 swankit save decode "DEFINITION" "INPUT" --json
 ```
 
-You can pass `auto` as the decode definition when detection yields exactly one eligible match. Games can share media sizes and validity markers. If several definitions qualify, select the one for your game and save format. Some definitions require explicit lookup tables or companion files supplied with `--context`.
+Some definitions require explicit lookup tables or companion files supplied with `--context`.
 
 ## Change one value
 
-Find the stored field's zero-based index and supported values in its definition. Replace `FIELD`, `VALUE` and `OUTPUT` before running the command. Keep the original save so you can compare the two files or restore it later.
+Find the stored field's zero-based index and supported values in its definition. Replace `FIELD` and `VALUE`, and choose a new path for `OUTPUT`. Keep the original backup for comparison and restoration.
 
 ```text
 swankit save set "DEFINITION" "INPUT" --field FIELD --value VALUE --output "OUTPUT"
@@ -44,11 +46,13 @@ Close the emulator, put the edited SRAM copy in its cartridge save location, and
 
 ## Repair a damaged save
 
+Confirm which medium the backup came from, use the matching definition explicitly, and choose a new output path.
+
 ```text
 swankit save fix "DEFINITION" "DAMAGED" --output "REPAIRED"
 ```
 
-Repair follows the rules in the selected definition and can change checksum or redundant-record bytes. Decode the result, compare it to the original, then test a copy in the game. Game logic can impose additional conditions even when the saved record passes the definition's checks.
+Repair can rewrite checksums or redundant records. A repaired file can pass the selected definition's checks even if the input came from the wrong medium. Decode the result, compare it to the original, then test a copy in the game. Game logic can impose additional conditions.
 
 ## Check individual records
 
