@@ -4,7 +4,7 @@ Browse 204 researched cartridge versions, including commercial and homebrew titl
 
 ## All games
 
-Games are listed by their English title, with the Japanese title beside it; [Games by Japanese title](Japanese-Index) lists them in Japanese (gojūon) order. Labels: **Debug menus ×N** = documented features needing a patch with a route; **Hidden features ×N** = documented button or menu routes in the unmodified game (see the game page for test status). **Passwords ×N** = code rows, including untested or unenterable codes; **Password entry** = a screen with no known codes. **Save format** / **Save file + format** = a decoded layout, with a sample file where stated; **Save notes** = partial documentation. **Online (WonderGate)** = a documented feature using the mobile adapter, not a working service today; an unused library alone does not qualify. **Asset map** = a map of where the game's graphics and text are stored, with example patches that change them. **Link play (versus)** = two-player competition; **Link play (trade)** = exchanging records or items; **Link play (copy)** = transferring data. Link labels describe the game capability; check the page for whether it was demonstrated or inferred.
+Games are listed by their English title, with the Japanese title beside it; [Games by Japanese title](Japanese-Index) lists them in Japanese (gojūon) order. Labels: **Debug menus ×N** = documented features needing a patch with a route; **Hidden features ×N** = documented button or menu routes in the unmodified game (see the game page for test status). **Passwords ×N** = code rows, including untested or unenterable codes; **Password entry** = a screen with no known codes. **Save format** / **Save file + format** = a decoded layout, with a sample file where stated; **Save notes** = partial documentation. **Online (WonderGate)** = a documented feature using the mobile adapter, not a working service today; an unused library alone does not qualify. **Asset map** = locations and formats for selected cartridge data, such as graphics, text or sound. Game pages describe what can be extracted or edited. **Link play (versus)** = two-player competition; **Link play (trade)** = exchanging records or items; **Link play (copy)** = transferring data. Link labels describe the game capability; check the page for whether it was demonstrated or inferred.
 
 Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i) [J](#j) [K](#k) [L](#l) [M](#m) [N](#n) [O](#o) [P](#p) [R](#r) [S](#s) [T](#t) [U](#u) [V](#v) [W](#w) [X](#x)
 
@@ -207,7 +207,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [One Piece: Mezase Kaizoku Ou!](One-Piece-Mezase-Kaizoku-Ou) | From TV animation ONE PIECE 〜めざせ海賊王!〜 | mono | 2000 | **Debug menus ×1** · **Link play (copy)** |
 | [One Piece: Niji no Shima Densetsu](One-Piece-Niji-no-Shima-Densetsu) | From TV animation ONE PIECE 〜虹の島伝説〜 | Color | 2001 | **Debug menus ×3** · **Save file + format** |
 | [One Piece: Treasure Wars](One-Piece-Treasure-Wars) | From TV animation ONE PIECE トレジャーウォーズ | Color | 2002 | **Save file + format** · **Link play (versus)** |
-| [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso) | From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Link play (trade)** |
+| [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso) | From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Asset map** · **Link play (trade)** |
 
 ### P
 
@@ -325,4 +325,4 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [X: Card of Fate](X-Card-of-Fate) | X CARD OF FATE | Color | 2002 | **Passwords ×258** · **Save file + format** · **Link play (versus)** |
-| [XI [sai] Little](XI-sai-Little) | Xi［sai］Little | Color | 2001 | **Save file + format** · **Link play (versus)** |
+| [XI [sai] Little](XI-sai-Little) | Xi［sai］Little | Color | 2001 | **Save file + format** · **Asset map** · **Link play (versus)** |

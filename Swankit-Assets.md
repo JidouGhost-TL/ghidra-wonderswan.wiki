@@ -4,7 +4,7 @@ An [asset map](Asset-maps) lists data locations and formats for an exact cartrid
 
 ## Verify and extract
 
-Find your game in the [asset-map index](Asset-maps) and download the map from its Graphics and text section. Pass your cartridge image as `ROM`, the downloaded file as `MAP`, and a new folder as `OUTPUT-DIRECTORY`.
+Find your game in the [asset-map index](Asset-maps), follow the link to its map section, and download the JSON map. Pass your cartridge image as `ROM`, the downloaded file as `MAP`, and a new folder as `OUTPUT-DIRECTORY`.
 
 ```text
 swankit assets verify "ROM" "MAP" --json
