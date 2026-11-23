@@ -6,9 +6,9 @@
 
 **Final Lap Special** (Japanese: ファイナルラップスペシャル) is a WonderSwan Color game. **Release:** Japan: 15 November 2001. It was probably developed by Soft Machine and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4c3f092b095bdb0afdaf8d32d4c54b4d6c209c96`).
 
-**What's documented here:** build date screen that you can open with a patch from this page; screenshots and technical notes.
+**What's documented here:** build date screen that you can open with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -41,6 +41,23 @@ A leftover developer start-up check from a separate, unused part of the program.
 <table>
 <tr><td valign="top"><a href="images/final-lap-special/debug/fl-build-date.png"><img src="images/final-lap-special/debug/fl-build-date.png" width="224" alt="The build date screen: MAKE DATE 2001-10-19-10:43."></a><br><sub>The build date screen: MAKE DATE 2001-10-19-10:43.</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Twelve uncompressed four-bit packed tile ranges from the Japanese cartridge, covering seventeen 8×8 tiles and 544 cartridge bytes. At one verified emulated checkpoint, cells in the second background layer (BG2) referenced these tiles and their complete patterns were visible. The map gives the exact cartridge offset and length for each range. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one tile sheet per range and an index of their source offsets.
+
+| What | Entries |
+|---|---|
+| Tile sets | 12 |
+
+Together the entries span 544 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,568 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-lap-special/asset-map.json), for the retail ROM with CRC32 `b07e6a56`, SHA-256 `0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, complete scene assembly, any in-game selection method and editing are outside this extraction check.
 
 ## Link play
 

@@ -83,7 +83,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Final Fantasy II](Final-Fantasy-II) | ファイナルファンタジーII | Color | 2001 (uncertain) | technical notes |
 | [Final Fantasy IV](Final-Fantasy-IV) | ファイナルファンタジーIV | Color | 2002 | **Debug menus ×1** · **Save file + format** |
 | [Final Lap 2000](Final-Lap-2000) | ファイナルラップ2000 | mono | 2000 | **Debug menus ×1** · **Online (WonderGate)** · **Link play (copy)** |
-| [Final Lap Special](Final-Lap-Special) | ファイナルラップスペシャル | Color | 2001 | **Debug menus ×1** · **Link play (versus)** |
+| [Final Lap Special](Final-Lap-Special) | ファイナルラップスペシャル | Color | 2001 | **Debug menus ×1** · **Asset map** · **Link play (versus)** |
 | [Fire Pro Wrestling for WonderSwan](Fire-Pro-Wrestling-for-WonderSwan) | ファイヤープロレスリング for ワンダースワン | mono | 2000 | **Hidden features ×2** · **Save notes** · **Link play (versus)** |
 | [Fishing Freaks: Bass Rise for WonderSwan](Fishing-Freaks-Bass-Rise-for-WonderSwan) | FISHING FREAKS Bass Rise for WonderSwan | mono | 2000 | **Save file + format** · **Link play (versus)** |
 | [Flash Koibito-kun](Flash-Koibito-kun) | FLASH 恋人クン | Color | 2000 | **Save file + format** |

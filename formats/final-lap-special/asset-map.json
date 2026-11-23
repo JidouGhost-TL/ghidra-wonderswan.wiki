@@ -1,0 +1,18 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"sha256": "0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554", "size": 4194304, "label": "Final Lap Special"},
+  "assets": [
+    {"id": "visible-bg2-packed-30827a", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 2}, "references_complete": false, "offset": "0x30827a", "length": "0x40"},
+    {"id": "visible-bg2-packed-3082fa", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x3082fa", "length": "0x20"},
+    {"id": "visible-bg2-packed-30837a", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x30837a", "length": "0x20"},
+    {"id": "visible-bg2-packed-3083da", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x3083da", "length": "0x20"},
+    {"id": "visible-bg2-packed-30853a", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x30853a", "length": "0x20"},
+    {"id": "visible-bg2-packed-3085ba", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 4}, "references_complete": false, "offset": "0x3085ba", "length": "0x80"},
+    {"id": "visible-bg2-packed-308c82", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 2}, "references_complete": false, "offset": "0x308c82", "length": "0x40"},
+    {"id": "visible-bg2-packed-308d82", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308d82", "length": "0x20"},
+    {"id": "visible-bg2-packed-308dc2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308dc2", "length": "0x20"},
+    {"id": "visible-bg2-packed-308ea2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308ea2", "length": "0x20"},
+    {"id": "visible-bg2-packed-308ee2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308ee2", "length": "0x20"},
+    {"id": "visible-bg2-packed-308fa2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308fa2", "length": "0x20"}
+  ]
+}

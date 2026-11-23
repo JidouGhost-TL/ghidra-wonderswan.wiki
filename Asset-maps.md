@@ -11,6 +11,7 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | Game | Japanese title | Verified use |
 |---|---|---|
 | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#graphics-and-text) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | image swap, text edit in place |
+| [Final Lap Special](Final-Lap-Special#graphics-and-text) | ファイナルラップスペシャル | Extraction |
 | [Inuyasha: Kagome no Yume Nikki](Inuyasha-Kagome-no-Yume-Nikki#graphics-and-text) | 犬夜叉 〜かごめの夢日記〜 | Extraction |
 | [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#graphics-and-text) | 機動戦士ガンダムVol.3 A BAOA QU | image swap |
 | [Last Alive](Last-Alive#graphics-and-text) | LAST ALIVE | Extraction |
