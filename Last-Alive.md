@@ -71,17 +71,17 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Fourteen uncompressed four-bit planar tile ranges from the Japanese cartridge, covering 353 distinct 8×8 tile locations and 11,296 cartridge bytes. The game copied the selected tiles into video memory, and their patterns were visible at one verified checkpoint in emulation. The map gives the exact cartridge offset and length for each range. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one tile sheet per range and an index of their source offsets.
+**What the map covers:** Thirty-five uncompressed four-bit planar tile ranges from the Japanese cartridge, covering 655 distinct 8×8 source tiles and 20,960 cartridge bytes. The first verified checkpoint covers 353 tiles in 14 ranges. Separate emulated checkpoints cover another 302 tiles in 21 ranges. The game copied these tiles into video memory, and their patterns were visible at the checked checkpoints. The map gives the exact cartridge offset and length for each range. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one tile sheet per range and an index of their source offsets.
 
 | What | Entries |
 |---|---|
-| Tile sets | 14 |
+| Tile sets | 35 |
 
-Together the entries span 11,296 of the ROM's 4,194,304 bytes.
+Together the entries span 20,960 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 2,956 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/asset-map.json), for the retail ROM with CRC32 `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 7,126 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/asset-map.json), for the retail ROM with CRC32 `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
-**Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, sprite assignments, other scenes and editing are outside the evidence for these ranges.
+**Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, sprite assignments, full-screen composition and editing are outside the evidence for these ranges.
 
 ## Online features
 

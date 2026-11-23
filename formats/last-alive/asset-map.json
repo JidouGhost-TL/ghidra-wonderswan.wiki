@@ -15,6 +15,27 @@
     {"id": "visible-tile-slice-00bbb5", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 16}, "references_complete": false, "offset": "0xbbb5", "length": "0x200"},
     {"id": "visible-tile-slice-00ad55", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 14}, "references_complete": false, "offset": "0xad55", "length": "0x1c0"},
     {"id": "visible-tile-slice-00bdd5", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 14}, "references_complete": false, "offset": "0xbdd5", "length": "0x1c0"},
-    {"id": "visible-tile-slice-00b735", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 8}, "references_complete": false, "offset": "0xb735", "length": "0x100"}
+    {"id": "visible-tile-slice-00b735", "kind": "tiles", "codec": "raw", "format": {"layout": "planar", "bpp": 4, "width": 8}, "references_complete": false, "offset": "0xb735", "length": "0x100"},
+    {"id": "wait-visible-tiles-00ad35", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 1}, "references_complete": false, "offset": "0xad35", "length": "0x20"},
+    {"id": "wait-visible-tiles-00af15", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 1}, "references_complete": false, "offset": "0xaf15", "length": "0x20"},
+    {"id": "wait-visible-tiles-00bb75", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 2}, "references_complete": false, "offset": "0xbb75", "length": "0x40"},
+    {"id": "wait-visible-tiles-00bdb5", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 1}, "references_complete": false, "offset": "0xbdb5", "length": "0x20"},
+    {"id": "wait-visible-tiles-00bf95", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 7}, "references_complete": false, "offset": "0xbf95", "length": "0xe0"},
+    {"id": "wait-visible-tiles-3f1115", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 5}, "references_complete": false, "offset": "0x3f1115", "length": "0xa0"},
+    {"id": "wait-visible-tiles-3f1275", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 10}, "references_complete": false, "offset": "0x3f1275", "length": "0x140"},
+    {"id": "wait-visible-tiles-3f1475", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 6}, "references_complete": false, "offset": "0x3f1475", "length": "0xc0"},
+    {"id": "wait-visible-tiles-3f1575", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 2}, "references_complete": false, "offset": "0x3f1575", "length": "0x40"},
+    {"id": "wait-visible-tiles-3f1675", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 32}, "references_complete": false, "offset": "0x3f1675", "length": "0x400"},
+    {"id": "wait-visible-tiles-3f1a75", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 32}, "references_complete": false, "offset": "0x3f1a75", "length": "0x400"},
+    {"id": "wait-visible-tiles-3f1e75", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 32}, "references_complete": false, "offset": "0x3f1e75", "length": "0x400"},
+    {"id": "wait-visible-tiles-3f2275", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 32}, "references_complete": false, "offset": "0x3f2275", "length": "0x400"},
+    {"id": "wait-visible-tiles-3f2675", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 32}, "references_complete": false, "offset": "0x3f2675", "length": "0x400"},
+    {"id": "wait-visible-tiles-3f2a75", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 32}, "references_complete": false, "offset": "0x3f2a75", "length": "0x400"},
+    {"id": "wait-visible-tiles-3f2e75", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 29}, "references_complete": false, "offset": "0x3f2e75", "length": "0x3a0"},
+    {"id": "wait-visible-tiles-3f4b46", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 9}, "references_complete": false, "offset": "0x3f4b46", "length": "0x120"},
+    {"id": "wait-visible-tiles-3f4ca6", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 9}, "references_complete": false, "offset": "0x3f4ca6", "length": "0x120"},
+    {"id": "wait-visible-tiles-3f4e06", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 9}, "references_complete": false, "offset": "0x3f4e06", "length": "0x120"},
+    {"id": "wait-visible-tiles-3f4f66", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 9}, "references_complete": false, "offset": "0x3f4f66", "length": "0x120"},
+    {"id": "wait-visible-tiles-3f50a6", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 10}, "references_complete": false, "offset": "0x3f50a6", "length": "0x140"}
   ]
 }
