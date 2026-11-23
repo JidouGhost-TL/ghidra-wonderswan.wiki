@@ -70,15 +70,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Six consecutive 8×8 tiles from the opening transition in the Japanese revision 1 cartridge. They occupy 192 uncompressed bytes from ROM offset `0x3900e0` through `0x39019f` (inclusive) in four-bit planar order. Each 32-byte tile stores four bitplanes, which combine into a color index for each pixel. The game was observed copying these bytes into video memory and displaying those six tile patterns on the top row. Swankit 0.1.1 can extract the six tiles as a single 48×8 PNG named `opening-transition-layer1-tiles-3-8.png`. The output index records the 192-byte source extent. With Swankit installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+**What the map covers:** 202 8×8 tiles in 45 uncompressed four-bit planar ranges, covering 6,464 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. The earlier entry remains available in the same map. It covers six consecutive 8×8 tiles from the opening transition in the Japanese revision 1 cartridge. They occupy 192 uncompressed bytes from ROM offset `0x3900e0` through `0x39019f` (inclusive) in four-bit planar order. Each 32-byte tile stores four bitplanes, which combine into a color index for each pixel. The game was observed copying these bytes into video memory and displaying those six tile patterns on the top row. Swankit 0.1.1 can extract the six tiles as a single 48×8 PNG named `opening-transition-layer1-tiles-3-8.png`. The output index records the 192-byte source extent. With Swankit installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 46 |
 
-Together the entries span 192 of the ROM's 4,194,304 bytes.
+Together the entries span 6,656 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 409 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/asset-map.json), for the retail ROM with CRC32 `34908cb4`, SHA-256 `97f77e0401d4d2e42e83aa21b04e8a29a90ac76d94f0666bc28cca59e0dddb47`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 9,328 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/asset-map.json), for the retail ROM with CRC32 `34908cb4`, SHA-256 `97f77e0401d4d2e42e83aa21b04e8a29a90ac76d94f0666bc28cca59e0dddb47`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 **Limits:** The PNG uses a fallback palette to show the tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 

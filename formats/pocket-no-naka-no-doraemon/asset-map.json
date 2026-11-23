@@ -1,0 +1,9 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"sha256": "599e43a86f4942d8689450050bed827e20ceda672ca4c0f5cfd47cfdce579077", "size": 4194304, "label": "Pocket no Naka no Doraemon"},
+  "assets": [
+    {"id": "visible-tile-slice-22ee08", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 3}, "references_complete": false, "offset": "0x22ee08", "length": "0x60"},
+    {"id": "visible-tile-slice-22eda8", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 2}, "references_complete": false, "offset": "0x22eda8", "length": "0x40"},
+    {"id": "visible-tile-slice-22ef48", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 2}, "references_complete": false, "offset": "0x22ef48", "length": "0x40"}
+  ]
+}

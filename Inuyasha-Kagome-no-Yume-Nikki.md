@@ -6,9 +6,9 @@
 
 **Inuyasha: Kagome no Yume Nikki** (Japanese: 犬夜叉 〜かごめの夢日記〜) is a WonderSwan Color game. **Release:** Japan: 16 November 2002. It was developed by Tomcat System and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f7c8f8b6b6d036df8fc4bde72fcfac2846dffe35`).
 
-**What's documented here:** hidden save erase screen that work on the unmodified game; screenshots and technical notes.
+**What's documented here:** hidden save erase screen that work on the unmodified game; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -44,6 +44,23 @@ A hidden maintenance screen, カートリッジ初期化 (initialise cartridge),
 <table>
 <tr><td valign="top"><a href="images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png"><img src="images/inuyasha-kagome-no-yume-nikki/debug/screen-e31b280692.png" width="224" alt="The hidden cartridge reset screen (カートリッジ初期化): はい erases everything."></a><br><sub>The hidden cartridge reset screen (カートリッジ初期化): はい erases everything.</sub></td><td valign="top"><a href="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-prompt.png"><img src="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-prompt.png" width="224" alt="Holding Y1-Y4+A+B at power-on: the カートリッジ初期化 (erase cartridge?) prompt, cursor on いいえ."></a><br><sub>Holding Y1-Y4+A+B at power-on: the カートリッジ初期化 (erase cartridge?) prompt, cursor on いいえ.</sub></td><td valign="top"><a href="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-yes.png"><img src="images/inuyasha-kagome-no-yume-nikki/debug/iky-init-yes.png" width="224" alt="X1 moves the cursor to はい; A now erases the save."></a><br><sub>X1 moves the cursor to はい; A now erases the save.</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** The Japanese cartridge has 2 8×8 tiles in 1 uncompressed four-bit planar range, covering 64 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 64 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 403 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-kagome-no-yume-nikki/asset-map.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 
 ## Controls
 

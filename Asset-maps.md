@@ -11,8 +11,10 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | Game | Japanese title | Verified use |
 |---|---|---|
 | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#graphics-and-text) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | image swap, text edit in place |
+| [Inuyasha: Kagome no Yume Nikki](Inuyasha-Kagome-no-Yume-Nikki#graphics-and-text) | 犬夜叉 〜かごめの夢日記〜 | Extraction |
 | [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#graphics-and-text) | 機動戦士ガンダムVol.3 A BAOA QU | image swap |
-| [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso#sampled-sound) | From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ | Extraction |
+| [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso#graphics-and-sampled-sound) | From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ | Extraction |
+| [Pocket no Naka no Doraemon](Pocket-no-Naka-no-Doraemon#graphics-and-text) | ポケットの中のDoraemon | Extraction |
 | [Romancing SaGa](Romancing-SaGa#graphics-and-text) | ロマンシング サ・ガ | image swap |
 | [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi#graphics-and-text) | シャーマンキング 未来への意志 | Extraction |
 | [XI [sai] Little](XI-sai-Little#sampled-sound) | Xi［sai］Little | Extraction |

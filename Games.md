@@ -125,7 +125,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 |---|---|---|---|---|
 | [Inuyasha: Fuuun Emaki](Inuyasha-Fuuun-Emaki) | 犬夜叉 〜風雲絵巻〜 | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
 | [Inuyasha: Kagome no Sengoku Nikki](Inuyasha-Kagome-no-Sengoku-Nikki) | 犬夜叉 〜かごめの戦国日記〜 | Color | 2001 | technical notes |
-| [Inuyasha: Kagome no Yume Nikki](Inuyasha-Kagome-no-Yume-Nikki) | 犬夜叉 〜かごめの夢日記〜 | Color | 2002 | **Hidden features ×1** |
+| [Inuyasha: Kagome no Yume Nikki](Inuyasha-Kagome-no-Yume-Nikki) | 犬夜叉 〜かごめの夢日記〜 | Color | 2002 | **Hidden features ×1** · **Asset map** |
 
 ### J
 
@@ -214,7 +214,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [Pocket Fighter](Pocket-Fighter) | ポケットファイター | mono | 2000 | **Debug menus ×4** · **Password entry** · **Online (WonderGate)** · **Link play (versus)** |
-| [Pocket no Naka no Doraemon](Pocket-no-Naka-no-Doraemon) | ポケットの中のDoraemon | Color | 2001 | **Save file + format** |
+| [Pocket no Naka no Doraemon](Pocket-no-Naka-no-Doraemon) | ポケットの中のDoraemon | Color | 2001 | **Save file + format** · **Asset map** |
 | [Pro Mahjong Kiwame for WonderSwan](Pro-Mahjong-Kiwame-for-WonderSwan) | プロ麻雀 極 for ワンダースワン | mono | 1999 | **Save file + format** |
 | [Puyo Puyo Tsuu](Puyo-Puyo-Tsuu) | ぷよぷよ通 | mono | 1999 | **Debug menus ×3** · **Link play (versus)** |
 | [Puzzle Bobble](Puzzle-Bobble) | パズルボブル | mono | 1999 | **Debug menus ×3** · **Link play (versus)** |

@@ -1,0 +1,7 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"sha256": "ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98", "size": 4194304, "label": "Inuyasha: Kagome no Yume Nikki"},
+  "assets": [
+    {"id": "visible-tile-slice-2032c0", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 2}, "references_complete": false, "offset": "0x2032c0", "length": "0x40"}
+  ]
+}

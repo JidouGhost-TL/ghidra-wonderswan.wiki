@@ -16,6 +16,8 @@
     {"id": "sample-080", "kind": "pcm", "offset": "0x19adbc", "length": "0xee8", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
     {"id": "sample-101", "kind": "pcm", "offset": "0x1ae1a2", "length": "0x121d", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
     {"id": "sample-113", "kind": "pcm", "offset": "0x1bb66e", "length": "0xf40", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
-    {"id": "sample-114", "kind": "pcm", "offset": "0x1bc5da", "length": "0x555", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false}
+    {"id": "sample-114", "kind": "pcm", "offset": "0x1bc5da", "length": "0x555", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "visible-tile-slice-12ae2c", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 15}, "references_complete": false, "offset": "0x12ae2c", "length": "0x1e0"},
+    {"id": "visible-tile-slice-12accc", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "planar", "width": 10}, "references_complete": false, "offset": "0x12accc", "length": "0x140"}
   ]
 }

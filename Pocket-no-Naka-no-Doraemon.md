@@ -6,9 +6,9 @@
 
 **Pocket no Naka no Doraemon** (Japanese: ポケットの中のDoraemon) is a WonderSwan Color game. **Release:** Japan: 24 May 2001. It was developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `57338999b949589c36ce116a30f433e9618685e4`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -43,6 +43,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `d000:9dfb`; reads `d000:68ef`.
 
 **What the save holds:** 56 fields are mapped, including copy A chapter, copy B resume, magic, checksum, current scene, birthday, date text template, checkpoint, script position, meter, mood, checkpoint script position.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** The Japanese cartridge has 7 8×8 tiles in 3 uncompressed four-bit planar ranges, covering 224 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+
+Together the entries span 224 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 795 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `2b61bb2b`, SHA-256 `599e43a86f4942d8689450050bed827e20ceda672ca4c0f5cfd47cfdce579077`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 
 ## Online features
 

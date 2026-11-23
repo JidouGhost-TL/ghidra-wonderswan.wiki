@@ -6,9 +6,9 @@
 
 **One Piece: Treasure Wars 2: Buggy Land e Youkoso** (Japanese: From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ) is a WonderSwan Color game. **Release:** Japan: 20 December 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b7775e8f60fd62dc07f2865f8fad29a11e12dbb5`).
 
-**What's documented here:** event script self-test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected sound samples are stored, with a map for extracting them; screenshots and technical notes.
+**What's documented here:** event script self-test that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Sampled sound](#sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and sampled sound](#graphics-and-sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -71,20 +71,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 86 fields are mapped, including magic, header check, header sys spare, slotA0 check, slotA0 in use, slotA0 game mode, slotA0 resume state, slotA0 progress copy, slotA1 check, slotA1 in use, slotA1 game mode, slotA1 sysbits copy, slotA1 resume state, slotA1 board ff and more.
 
-## Sampled sound
+## Graphics and sampled sound
 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
-This download has been checked for extracting the listed samples.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Fifteen mono samples stored as unsigned 8-bit PCM at 6 kHz. In emulated runs, the game read each entire sample from the cartridge through its sound transfer unit. Fourteen samples were observed in runs that started from power-on. Sample `sample-078` was observed in a separate replay from a prepared save state. Swankit 0.1.1 writes one WAV per entry from those source bytes. The exported samples represent the sound inputs before mixing.
+### Sampled sound
+
+**What the map covers:** Fifteen mono samples stored as unsigned 8-bit PCM at 6 kHz. In emulated runs, the game read each entire sample from the cartridge through its sound transfer unit. Fourteen samples were observed in runs that started from power-on. Sample `sample-078` was observed in a separate replay from a prepared save state. Swankit 0.1.1 writes one WAV per sound entry from those source bytes. The exported samples represent the sound inputs before mixing.
+
+### Graphics tiles
+
+25 8×8 tiles in 2 uncompressed four-bit planar ranges, covering 800 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. The same download extracts both tile sheets and WAVs. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+
+### Extract the tiles and samples
 
 | What | Entries |
 |---|---|
+| Tile sets | 2 |
 | Sampled sounds | 15 |
 
-Together the entries span 55,359 of the ROM's 8,388,608 bytes.
+Together the entries span 56,159 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 2,639 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,039 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 
 ## Link play
 
