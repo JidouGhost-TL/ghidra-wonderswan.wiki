@@ -51,11 +51,14 @@ A hidden shortcut in the unmodified game: holding a button combination while swi
 
 The game's save code uses an EEPROM on the cartridge.
 
-No checksum over the save blocks was found.
+**Checksum:** Each record stores a little-endian 16-bit sum at `+0x10E`. Add the first 135 little-endian words and keep the result modulo 65,536. The game checks the marker and checksum when it loads a record and recomputes the checksum when it writes one.
 
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): reads `4000:070f`.
 
 **What the save holds:** 16 fields are mapped; their meanings are not named yet.
+
+**Cartridge EEPROM records:** The 1,024-byte cartridge EEPROM holds three complete 272-byte records at byte offsets `0x000`, `0x140`, and `0x280`. Each starts with the little-endian marker `0x4454`. The original game wrote each record through its file erase menu and accepted the record written from blank EEPROM on a cold restart.
+Separate tests with prepared records exercised the valid, bad-marker and bad-checksum paths. The meanings of the gameplay fields remain open.
 
 ## Controls
 
