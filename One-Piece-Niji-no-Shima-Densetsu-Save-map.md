@@ -8,6 +8,9 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-niji-no-shima-densetsu/one-piece-niji-no-shima-densetsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Editing the first voyage log’s name:** Keep an untouched backup of the cartridge SRAM before editing. Changing the first voyage log’s name from アアアイ to イアアイ and updating its checksum changed copy A. The game showed the new name in the logbook. Load that log, open 航海日誌 from the field, choose the first log and confirm the overwrite with はい. The game writes the new name to all three copies. A fresh start kept the edited name. Restoring the original cartridge backup brought back the old name. When copy A still had its old checksum, the game recovered the old name from copy B.
+Checked with the first voyage log and this name change on the Japanese release.
+
 ## Save layout (36 fields, 25 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.

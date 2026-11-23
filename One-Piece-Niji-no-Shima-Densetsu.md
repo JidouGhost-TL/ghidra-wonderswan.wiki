@@ -109,6 +109,9 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **What the save holds:** 36 fields are mapped, including slots, chapter, map id, hero name, rank, fame, stamina, attack, defense, knockback, endurance, speed, techniques, player pos and more.
 
+**Editing the first voyage log’s name:** Keep an untouched backup of the cartridge SRAM before editing. Changing the first voyage log’s name from アアアイ to イアアイ and updating its checksum changed copy A. The game showed the new name in the logbook. Load that log, open 航海日誌 from the field, choose the first log and confirm the overwrite with はい. The game writes the new name to all three copies. A fresh start kept the edited name. Restoring the original cartridge backup brought back the old name. When copy A still had its old checksum, the game recovered the old name from copy B.
+Checked with the first voyage log and this name change on the Japanese release.
+
 ## Controls
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
