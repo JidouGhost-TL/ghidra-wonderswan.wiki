@@ -242,6 +242,11 @@ Output files: `shot_NNNNN.png`, `final.png`, `ram.bin`, `saves/`, `summary.txt` 
 `SENT`, or `CANCELLED` if the port was turned off while the byte was on the wire) and `RX` lines
 (`RECEIVED`, `OVERRUN` or `DISABLED`).
 
+For an unattended run, check `summary.txt`. Both frame counts must match the requested
+count (for example, `frames=2800/2800`), and the summary must show `error=null`.
+A script error can leave no summary while `analyzeHeadless` still exits with code zero.
+Treat a missing summary or a `SCRIPT ERROR` in the log as a failed run.
+
 Examples:
 
 - **Two consoles in separate processes** (or on two computers): run one with `listen:4300` and the
