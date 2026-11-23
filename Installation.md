@@ -15,6 +15,21 @@ You need **both** extensions:
 1. **V30MZ**: the processor module (CPU language).
 2. **WonderSwan**: the loader, analyzers, emulator and scripts. It needs V30MZ.
 
+## macOS: build Ghidra’s native components
+
+The [Ghidra 12.1.3 archive](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.1.3_build) has no native decompiler binary for Apple Silicon or Intel Macs. Build Ghidra’s native components locally before using the decompiler.
+
+Install a 64-bit JDK 21 for your Mac and select it in Terminal through `JAVA_HOME` or `PATH`. Install either Xcode or the Command Line Tools for Xcode. If you need only the Command Line Tools, run `xcode-select --install` and complete the installation prompt.
+
+Open Terminal in the extracted Ghidra folder that contains `ghidraRun`. Run the bundled Gradle wrapper with Internet access so it can download Gradle.
+
+```sh
+cd support/gradle
+./gradlew buildNatives
+```
+
+This builds components for the Mac you are using. Return to the extracted Ghidra folder before launching it. The steps below install V30MZ and WonderSwan separately. For details, see **Building Native Components** in the Getting Started guide in Ghidra’s `docs` folder.
+
 ## Installing the extension zips
 
 Download both extension ZIPs for Ghidra 12.1.3 from the [v0.1.0 release](https://github.com/JidouGhost-TL/ghidra-wonderswan/releases/tag/v0.1.0). Use the release’s SHA256SUMS file to check the downloads. You can also [build the ZIPs from source](#building-from-source).
