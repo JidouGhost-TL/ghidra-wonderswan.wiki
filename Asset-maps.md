@@ -1,18 +1,19 @@
 # Asset maps
 
-An asset map describes one cartridge version of a game: for every picture, screen layout, palette, font and piece of text it knows, it says where the bytes are in the ROM, how many there are, how they are encoded and which other places in the ROM point at them. It holds no game data at all, only positions, sizes and formats. Put the map next to your own copy of the game and every listed item can be found, viewed and replaced.
+An asset map identifies locations and formats of selected pictures, screen layouts, palettes, fonts, text or sampled sounds in one cartridge version. It gives the byte ranges, encoding, and which other places in the ROM point at them when those references are known. It contains location and format metadata. Use the map with your own copy of the matching cartridge image.
 
-Maps are plain JSON text files, one per cartridge version, published on the game pages next to ready-made example patches. [Swankit](Swankit-Assets) can verify compatible maps, extract listed items and write replacements. The maps can also be read in a text editor, and the example patches work with any IPS patcher.
+Follow the game link below to download its JSON map. [Swankit](Swankit-Assets) verifies the cartridge image and extracts the listed items. Some maps include the information needed to preview a complete screen or edit an item. Games with a tested example patch show it beside the map.
 
 For recognition clues and confirmation methods, see [Common data formats](Common-Data-Formats).
 
 ## Games with a map
 
-| Game | Japanese title | Examples |
+| Game | Japanese title | Verified use |
 |---|---|---|
 | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#graphics-and-text) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | image swap, text edit in place |
 | [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#graphics-and-text) | 機動戦士ガンダムVol.3 A BAOA QU | image swap |
 | [Romancing SaGa](Romancing-SaGa#graphics-and-text) | ロマンシング サ・ガ | image swap |
+| [XI [sai] Little](XI-sai-Little#sampled-sound) | Xi［sai］Little | Extraction |
 
 Maps grow as more of each game is understood. Some maps cover a large part of a game's graphics and text and were built from the game code that loads each item; others cover only the title screen and were found automatically, by matching what the emulator showed against the bytes in the ROM. Each game page says which.
 

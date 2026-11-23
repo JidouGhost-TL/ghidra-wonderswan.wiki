@@ -6,9 +6,9 @@
 
 **XI [sai] Little** (Japanese: Xi［sai］Little) is a WonderSwan Color game. **Release:** Japan: 20 December 2001. It was probably developed by MBI and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `97c29917a78918a6905fd61a1466971cfd2a33c6`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected sound samples are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Sampled sound](#sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -48,6 +48,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** 16-bit sum of the 0x528 payload bytes at block offsets +0x10..+0x537, stored little-endian at offset +0x0e; written by f000:85f2-860b (twin f000:8d5a-8d73) and checked by f000:80ec-8105 (twin f000:8e0c-8e25). On mismatch the loader copies the backup block over the main block and retries; if the checksum still fails after 2 tries it shows a bad-data message and returns to the LOAD DATA? prompt, and if the title text is bad in both copies it boots with default records as if no save existed.
 
 **What the save holds:** 16 fields are mapped, including signature, checksum, endless ranking, time limited ranking, start level, unlocked level, backup copy.
+
+## Sampled sound
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extracting the listed samples.
+
+**What the map covers:** Five 6 kHz mono sound samples from the Japanese cartridge. During emulated play, the game read each complete five-byte sample record and all of its sample data. The playback code sets the sample rate. Swankit 0.1.1 writes one WAV per entry from those cartridge bytes. The exported samples are the inputs to the sound system, before mixing.
+
+| What | Entries |
+|---|---|
+| Sampled sounds | 5 |
+
+Together the entries span 27,096 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 992 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `25e2ba75`, SHA-256 `ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 ## Link play
 

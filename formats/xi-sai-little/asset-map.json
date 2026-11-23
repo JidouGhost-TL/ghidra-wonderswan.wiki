@@ -1,0 +1,11 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"label": "XI [sai] Little", "sha256": "ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70", "size": "0x200000"},
+  "assets": [
+    {"id": "sample-45", "kind": "pcm", "offset": "0x3002c", "length": "0x154c", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-46", "kind": "pcm", "offset": "0x10002c", "length": "0x700", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-48", "kind": "pcm", "offset": "0x315a4", "length": "0x2455", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-57", "kind": "pcm", "offset": "0x353cc", "length": "0x1d4f", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "sample-63", "kind": "pcm", "offset": "0x3cdac", "length": "0xbe8", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false}
+  ]
+}
