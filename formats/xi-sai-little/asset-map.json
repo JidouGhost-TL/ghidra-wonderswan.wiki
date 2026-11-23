@@ -6,6 +6,9 @@
     {"id": "sample-46", "kind": "pcm", "offset": "0x10002c", "length": "0x700", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
     {"id": "sample-48", "kind": "pcm", "offset": "0x315a4", "length": "0x2455", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
     {"id": "sample-57", "kind": "pcm", "offset": "0x353cc", "length": "0x1d4f", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
-    {"id": "sample-63", "kind": "pcm", "offset": "0x3cdac", "length": "0xbe8", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false}
+    {"id": "sample-63", "kind": "pcm", "offset": "0x3cdac", "length": "0xbe8", "codec": "raw", "format": {"sample_rate": 6000}, "references_complete": false},
+    {"id": "xi-stored-pcm-36", "kind": "pcm", "codec": "raw", "offset": 1253755, "length": 13453, "references_complete": false, "format": {"sample_rate": 6000}},
+    {"id": "xi-stored-pcm-38", "kind": "pcm", "codec": "raw", "offset": 1276674, "length": 11779, "references_complete": false, "format": {"sample_rate": 6000}},
+    {"id": "xi-stored-pcm-55", "kind": "pcm", "codec": "raw", "offset": 215873, "length": 636, "references_complete": false, "format": {"sample_rate": 6000}}
   ]
 }

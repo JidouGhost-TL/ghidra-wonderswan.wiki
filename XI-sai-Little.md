@@ -54,15 +54,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extracting the listed samples.
 
-**What the map covers:** Five 6 kHz mono sound samples from the Japanese cartridge. During emulated play, the game read each complete five-byte sample record and all of its sample data. The playback code sets the sample rate. Swankit 0.1.1 writes one WAV per entry from those cartridge bytes. The exported samples are the inputs to the sound system, before mixing.
+**What the map covers:** Eight 6 kHz mono samples from the Japanese cartridge. For five earlier entries, emulated play showed the game reading each complete five-byte sample record and its data. The other three extract only the stored PCM in the RIFF data chunks. They exclude metadata carried by the sound transfer and do not reproduce the game’s rendered or mixed audio. Swankit 0.1.1 writes a WAV for each entry. With Swankit 0.1.1 on your PATH, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "sound-out"`. Replace ROM with your own cartridge image and MAP with the downloaded map.
 
 | What | Entries |
 |---|---|
-| Sampled sounds | 5 |
+| Sampled sounds | 8 |
 
-Together the entries span 27,096 of the ROM's 2,097,152 bytes.
+Together the entries span 52,964 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 992 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `25e2ba75`, SHA-256 `ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,475 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `25e2ba75`, SHA-256 `ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 ## Link play
 
