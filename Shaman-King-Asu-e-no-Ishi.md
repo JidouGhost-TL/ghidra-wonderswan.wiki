@@ -6,9 +6,9 @@
 
 **Shaman King: Asu e no Ishi** (Japanese: シャーマンキング 未来への意志) is a WonderSwan Color game. **Release:** Japan: 29 August 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `473195666a633573c777d3be98d7e8f46569c84b`).
 
-**What's documented here:** unfinished battle scene that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** unfinished battle scene that you can open with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -64,6 +64,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each slot ends with a 16-bit check word: the sum of (little-endian word[i] + i) over the slot's 0x4CD words, mod 0x10000, stored at slot+0x99A; a second word at 0x1358 protects both slots plus their checks (0x99C words from 0x20) with the same algorithm (computed by 4000:01a2, stored by 4000:012e, verified at power-on by 4000:00e2 from 5000:0c0a). At power-on a slot whose check fails is erased; the slot-1 check also covers the total, so one corrupt slot wipes both saves. The signature '- Shaman King !-' at 0x10 guards the whole area (mismatch reformats everything); the 200 counter bytes and internal EEPROM are unprotected/unused.
 
 **What the save holds:** 58 fields are mapped, including signature, slots, save no, party, roster, roster[n] number, roster[n] id, roster[n] flags, roster[n] smp, roster[n] waza, roster[n] tai, roster[n] kokoro, roster[n] gp, roster[n] element levels and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Six consecutive 8×8 tiles from the opening transition in the Japanese revision 1 cartridge. They occupy 192 uncompressed bytes from ROM offset `0x3900e0` through `0x39019f` (inclusive) in four-bit planar order. Each 32-byte tile stores four bitplanes, which combine into a color index for each pixel. The game was observed copying these bytes into video memory and displaying those six tile patterns on the top row. Swankit 0.1.1 can extract the six tiles as a single 48×8 PNG named `opening-transition-layer1-tiles-3-8.png`. The output index records the 192-byte source extent. With Swankit installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 192 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 409 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/asset-map.json), for the retail ROM with CRC32 `34908cb4`, SHA-256 `97f77e0401d4d2e42e83aa21b04e8a29a90ac76d94f0666bc28cca59e0dddb47`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The PNG uses a fallback palette to show the tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 
 ## Link play
 

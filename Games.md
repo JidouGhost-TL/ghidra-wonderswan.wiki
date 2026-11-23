@@ -253,7 +253,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori) | 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜 | Color | 2000 | **Passwords ×1** · **Save file + format** · **Link play (versus)** |
 | [Senkaiden: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-TV-Animation-Senkaiden-Houshin-Engi-Yori) | 仙界伝 〜TVアニメーション仙界伝封神演義より〜 | mono | 2000 | **Link play (versus)** |
 | [Sennou Millennium](Sennou-Millennium) | 線脳 MILLENNIUM | mono | 2000 | **Save file + format** · **Online (WonderGate)** |
-| [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi) | シャーマンキング 未来への意志 | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Link play (trade)** |
+| [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi) | シャーマンキング 未来への意志 | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Asset map** · **Link play (trade)** |
 | [Shanghai Pocket](Shanghai-Pocket) | 上海Pocket | mono | 1999 | **Debug menus ×2** · **Save file + format** |
 | [Shin Nihon Pro Wrestling: Toukon Retsuden](Shin-Nihon-Pro-Wrestling-Toukon-Retsuden) | 新日本プロレスリング闘魂烈伝 | mono | 1999 | **Debug menus ×1** |
 | [Shougi Touryuumon](Shougi-Touryuumon) | 将棋登龍門 | mono | 1999 (uncertain) | **Debug menus ×2** · **Save file + format** · **Link play (versus)** |
