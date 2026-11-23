@@ -140,6 +140,19 @@ programs. On this code it tends to mark routines as "never returns" even though 
 them returning, and then removes the real code that follows the call. You can turn it back on in
 Analysis Options if you want it.
 
+## Try a banked call
+
+The exercise generates three original WonderSwan cartridges. Each makes the same far call from
+`F000:010D` to `2000:0069`. A different bank selector can make that CPU address refer to a
+different offset in the cartridge file. The headless walkthrough checks the saved project's
+cartridge hash, call references, cartridge bytes and decompiled marker store. [Generate the cartridges and follow the exercise](https://github.com/JidouGhost-TL/ghidra-wonderswan/tree/main/examples/banked-call)
+
+The two constant selector values, `0xFE` and `0xFF`, lead to file offsets `0x69` and `0x10069`
+with execution evidence enabled. The third cartridge selects a bank at runtime. The default
+analysis in extension v0.1.0 observes one selector value for that run. In a separate import with
+execution evidence disabled, the project retains the raw reference to the bank window and has
+no physical call override for any of the three examples.
+
 ## The first analysis run
 
 With default settings, auto-analysis does the following on top of Ghidra's normal analyzers:

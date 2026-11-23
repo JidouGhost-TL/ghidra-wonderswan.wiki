@@ -166,6 +166,10 @@ These rules keep the listing and the decompiler from following code that is not 
 
 ### ROM bank views
 
+[Try a banked call](Getting-Started#try-a-banked-call) to compare a saved bank-qualified call
+with the raw window reference. The synthetic exercise also gives you the file offsets and
+expected decompiler output to check.
+
 The CPU sees two switchable 64 KiB windows at `2000:0000` and `3000:0000`; which ROM bank appears in
 them depends on bank ports the game writes at run time. The execution-evidence analyzer (B2/B2R), after import, adds a **view of every
 ROM bank in both windows** (`ROM0_BANK_xxxx` at `2000:0000`, `ROM1_BANK_xxxx` at `3000:0000`, where

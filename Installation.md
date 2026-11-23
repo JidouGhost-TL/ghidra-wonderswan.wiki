@@ -17,10 +17,10 @@ You need **both** extensions:
 
 ## Installing the extension zips
 
-There are currently no packaged GitHub releases. [Build the two extension zips from source](#building-from-source), then install them as follows.
+Download both extension ZIPs for Ghidra 12.1.3 from the [v0.1.0 release](https://github.com/JidouGhost-TL/ghidra-wonderswan/releases/tag/v0.1.0). Use the release’s SHA256SUMS file to check the downloads. You can also [build the ZIPs from source](#building-from-source).
 
-Each extension is a zip named like `ghidra_12.1.3_PUBLIC_<date>_v30mz.zip` and
-`ghidra_12.1.3_PUBLIC_<date>_wonderswan.zip`.
+For v0.1.0 the release assets are `ghidra-wonderswan-v0.1.0-v30mz-ghidra_12.1.3.zip` and
+`ghidra-wonderswan-v0.1.0-wonderswan-ghidra_12.1.3.zip`.
 
 1. Start Ghidra.
 2. In the project window choose **File → Install Extensions**.
@@ -86,4 +86,4 @@ Also note that an installed copy of a script takes precedence over a copy you pa
   *WonderSwan Execution Evidence (repair)*.
 - **Window → WonderSwan Asset Viewer** should appear in the CodeBrowser after enabling **WSAssetPlugin** in **File → Configure → Configure All Plugins** (see [Emulator](Emulator#the-asset-viewer)).
 
-If the format is missing, see [FAQ](FAQ).
+If the format is missing, see [FAQ](FAQ). For a first import with cartridges you generate locally, try the [banked-call exercise](Getting-Started#try-a-banked-call).
