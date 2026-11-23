@@ -45,7 +45,7 @@ X1 / X3 move between rows, X2 / X4 change the stage or area. The stage numbers u
 
 **What you should see:** STAGE 3A, AREA B starts in a cave with TIME 3:00. STAGE 2, AREA B starts outdoors with TIME 3:30.
 
-**How to leave:** Choose EXIT in the selector (not tested).
+**How to leave:** From STAGE, press X3 three times to highlight EXIT, then press A. The selector closes and you return to the OPTION screen.
 
 <table>
 <tr><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-stage-select-areaB.png"><img src="images/makaimura-for-wonderswan/debug/maka-stage-select-areaB.png" width="224" alt="The hidden stage select: STAGE and AREA values, GO! starts the chosen stage."></a><br><sub>The hidden stage select: STAGE and AREA values, GO! starts the chosen stage.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/debug/screen-f35dc068e8.png"><img src="images/makaimura-for-wonderswan/debug/screen-f35dc068e8.png" width="224" alt="GO! on the stage select: the chosen stage (stage 2, part B) starts."></a><br><sub>GO! on the stage select: the chosen stage (stage 2, part B) starts.</sub></td><td valign="top"><a href="images/makaimura-for-wonderswan/debug/maka-option-exit.png"><img src="images/makaimura-for-wonderswan/debug/maka-option-exit.png" width="224" alt="The OPTION screen with the cursor on EXIT, where Y2+Y4 is held."></a><br><sub>The OPTION screen with the cursor on EXIT, where Y2+Y4 is held.</sub></td></tr>
