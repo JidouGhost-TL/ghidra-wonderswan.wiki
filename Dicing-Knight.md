@@ -27,19 +27,19 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 ### Ruled-out leads
 
-- **Save data names (not a feature):** Not a debug feature: internal names of the save files the game uses for dice and map data during normal saving.
+- **Save data names (not a feature):** The program contains save-file names. The observed cartridge directory and files are described under Save data.
 
 ## Save data
 
-**Detailed save map:** [Dicing Knight. save map](Dicing-Knight-Save-map): every field, where it sits and what it means.
+**Save map:** [Dicing Knight. save map](Dicing-Knight-Save-map) documents the verified file directory.
 
-The game's save code uses battery-backed SRAM on the cartridge.
+**Checksum:** A checksum for Dicing Knight's gameplay file contents remains unverified.
 
-No checksum over the save blocks was found.
+**Cartridge SRAM file directory:** In the checked 256 KiB cartridge SRAM images, the `ram0` file directory is in bank 3 and the file contents are in bank 0. The directory uses 64-byte entries and allocates space in 128-byte blocks. Each entry records the file's actual length separately from its allocated space.
+The 112-byte `dicedata.dat` file was all zero in all four checked original-game captures. Other named files occupied separate directory entries. The meanings of the gameplay fields remain open.
 
-Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `fd90:1121`.
-
-**What the save holds:** 1 fields are mapped; their meanings are not named yet.
+**Startup writes:** Earlier startup captures recorded working RAM at `0x2182`–`0x2310` and writes to cartridge SRAM at `0xE082` and `0xE083`.
+These are initialization observations. They do not identify a gameplay field in the named file.
 
 ## Controls
 

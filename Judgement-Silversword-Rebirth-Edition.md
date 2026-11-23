@@ -6,9 +6,9 @@
 
 **Judgement Silversword: Rebirth Edition** (Japanese: JUDGEMENT SILVERSWORD -Rebirth Edition-) is a WonderSwan Color game. **Release:** Japan: 2 February 2004. It was developed by M-KAI and published by Qute. A WonderWitch homebrew project later published as a retail cartridge by Qute; it is listed here as a WonderWitch retail release. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, revision 4321 ([retail ROM](Glossary#retail-rom) SHA-1 `1dc66ac8ac21eb651723428657c9b18cb80d9ee0`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** reviewed notes on its data readers and layouts; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Data readers and layouts](#data-readers-and-layouts) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -26,8 +26,16 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 ### Ruled-out leads
 
-- **Save error messages (not a debug feature):** Error messages for failures while writing save data to the cartridge's flash memory, such as *** FLASH WRITE ERROR and *** TIMEOUT, plus a TEST FLASH # message. They belong to the normal save code. Found in the code; we could not trigger them in the emulator: only a failing flash chip shows them, and saved data cannot cause it.
+- **Save error messages (not a debug feature):** The program contains flash-write and timeout error messages. The conditions that display them remain unverified. The observed save file is in cartridge SRAM, as described under Data readers and layouts.
 - **Internal error messages (not a debug feature):** Error messages from the game's built-in script system, for example Internal Error: proc_exit and IL cannot exec. They appear only if the game's scripts fail.
+
+## Data readers and layouts
+
+**Cartridge SRAM file directory:** In the checked 256 KiB cartridge SRAM images, the `ram0` file directory is in bank 3 and the file contents are in bank 0. The directory uses 64-byte entries and allocates space in 128-byte blocks. Each entry records the file's actual length separately from its allocated space.
+
+**Save file and checksums:** The observed `JSS2` file with extension `SAV` is 1,738 bytes. The first two bytes hold checks and the third holds the seed. To decode byte `i` of the remaining 1,735 bytes, subtract `0x4C + (i + 1) × ((seed & 0x7F) + 0x40)` from the stored byte and keep the low eight bits, with `i` starting at zero. For the first check, subtract the sum of the decoded bytes from `0x357` and keep the low byte. For the second, XOR the decoded bytes together, XOR the result with `0x2B9`, and keep the low byte.
+
+Both checks matched in four original-game archive samples using seeds `0x51` and `0xF0`. They decoded to the same bytes. The meanings of the gameplay fields and the effects of changing them remain open.
 
 ## Controls
 
