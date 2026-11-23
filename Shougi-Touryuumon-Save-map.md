@@ -8,6 +8,9 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shougi-touryuumon/shougi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Continuing a standard game against the computer:** An edited cartridge save changed the displayed move count from 004 to 006 on the same board. After a pawn move and the computer’s reply, the game saved the new board and move count 008. Both returned when continuing from a fresh start. Skipping the pawn move confirmation kept the same board and 006. Restoring the original save brought back the 004 board.
+Checked on one standard game against the computer.
+
 ## Save layout (26 fields, 9 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.

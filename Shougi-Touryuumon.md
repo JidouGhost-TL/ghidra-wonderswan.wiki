@@ -97,6 +97,9 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **What the save holds:** 26 fields are mapped, including working memory, signature, standard shogi vs computer: game saved, standard shogi: computer level, standard shogi: player moves first/second, standard shogi: board, standard shogi: bottom side controller, standard shogi: top side controller, standard shogi: move count.
 
+**Continuing a standard game against the computer:** An edited cartridge save changed the displayed move count from 004 to 006 on the same board. After a pawn move and the computer’s reply, the game saved the new board and move count 008. Both returned when continuing from a fresh start. Skipping the pawn move confirmation kept the same board and 006. Restoring the original save brought back the 004 board.
+Checked on one standard game against the computer.
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

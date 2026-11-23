@@ -8,6 +8,8 @@ Mapped saved fields, with their CPU addresses or save-memory offsets where recor
 **Sample save file:** [cartridge SRAM (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 
+**Re-saving a suspended match:** After editing Black’s clock in a suspended match, confirming Save and Quit made a new suspend save. The next start resumed the board with Black’s clock at 00:01:06. Starting again from the save after that resume, without suspending again, went to the tutorial. Skipping the Save and Quit confirmation did not create another suspend.
+
 ## Save layout (60 fields, 29 confirmed)
 
 Where each value sits in the save memory itself, worked out from a real save made by playing. **Certainty:** *confirmed* = shown by comparing saves and by the game code; *likely* = one of the two; *guessed* = inferred. Offsets are hexadecimal from the start of the chip; sizes are in bytes. Unknown areas are listed, not hidden.

@@ -58,6 +58,8 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 33 fields are mapped, including current program name (work), name entry buffer (work), file name, file in-use marker, file entry, program in editor (work), file program, signature, console owner data (not used by the game).
 
+**Editing one file name and saving another:** An edited cartridge save changed the name shown for FILE 01. Using SAVE to create FILE 02 kept the edited FILE 01 name, and both files appeared on the list after a fresh start. Skipping the final confirmation left FILE 02 empty. Restoring the original save brought back the original file list.
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
