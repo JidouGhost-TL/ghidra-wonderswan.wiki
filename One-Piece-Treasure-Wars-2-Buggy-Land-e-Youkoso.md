@@ -78,7 +78,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 ### Sampled sound
 
-**What the map covers:** Fifteen mono samples stored as unsigned 8-bit PCM at 6 kHz. In emulated runs, the game read each entire sample from the cartridge through its sound transfer unit. Fourteen samples were observed in runs that started from power-on. Sample `sample-078` was observed in a separate replay from a prepared save state. Swankit 0.1.1 writes one WAV per sound entry from those source bytes. The exported samples represent the sound inputs before mixing.
+**What the map covers:** The map lists 119 mono samples stored as unsigned 8-bit PCM at 6 kHz. For 15 earlier entries, emulated runs showed the game reading each entire sample through its sound transfer unit. Fourteen were observed in runs from power-on. Sample `sample-078` was observed in a replay from a prepared save state. The 104 additional entries are stored PCM in RIFF data chunks. Their use by the game has not been established. Swankit 0.1.1 writes a WAV per sound entry from the stored samples. This recipe does not verify rendered or mixed game audio.
 
 ### Graphics tiles
 
@@ -89,11 +89,11 @@ This download has been checked for extraction. Screen composition and editing ar
 | What | Entries |
 |---|---|
 | Tile sets | 2 |
-| Sampled sounds | 15 |
+| Sampled sounds | 119 |
 
-Together the entries span 56,159 of the ROM's 8,388,608 bytes.
+Together the entries span 568,474 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 3,039 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 19,658 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 **Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 
