@@ -6,9 +6,9 @@
 
 **Hunter × Hunter: Greed Island** (Japanese: HUNTER×HUNTER G・I) is a WonderSwan Color game. **Release:** Japan: 24 April 2003. It was developed by Access and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e26410d4eee4cc8cec5e2e369604aedf26d69d0c`).
 
-**What's documented here:** how to open Developer debug menu, Debug Chrollo, Debug puppet in Dorias, Debug puppet in Rubicuta with a patch from this page; how to reach Password screen, Sound test, Colour test pattern in the unmodified game; 251 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Debug Chrollo, Debug puppet in Dorias, Debug puppet in Rubicuta with a patch from this page; how to reach Password screen, Sound test, Colour test pattern in the unmodified game; 251 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -295,6 +295,43 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 0x364-byte slot copy is protected by a 16-bit sum of its 0x362 payload bytes, stored little-endian in the last 2 bytes (writer d000:2086; power-on/title checks f000:4160/d000:21f2; loader d000:1fdc). On mismatch the main copy is repaired from the backup (or vice versa); if both fail the slot is zeroed and reported damaged, and a failed save is erased by e000:4e9a/d000:2168. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 71 fields are mapped, including work area (not save data), last-saved byte, slot main copy (FILE 01), slot main copy (FILE 02), slot backup copy (FILE 01), slot backup copy (FILE 02), signature, program version, save layout version, month, day, areaBank, party[3], money and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Selected graphics, screen layouts, palettes, a font and mapped text ranges from the cartridge.
+
+| What | Entries |
+|---|---|
+| Tile sets | 158 |
+| Tilemaps (screen layouts) | 144 |
+| Palettes | 86 |
+| Fonts | 1 |
+| Text strings | 7,406 |
+
+Together the entries span 1,656,321 of the ROM's 8,388,608 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Font:** The font at ROM offset 0x760000 has 2,048 glyph slots. Each slot stores a 16 × 16 one-bit glyph in four tiles.
+
+**Download the map:** [asset map (JSON, 1,326,003 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/asset-map.json), for the retail ROM with CRC32 `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The text entries are stored ranges and may overlap. The separate card-art and sampled-sound tables described below have their own formats.
+
+## Data readers and layouts
+
+**Card picture directory:** The picture table at ROM offset 0x771000 contains 222 word pointers in card order. Each points to a six-byte record used by the card picture loader.
+
+This describes the directory and its record count. The download does not supply assembled card images.
+
+## Sampled sound
+
+**Sample directory:** The sampled-sound table at ROM offset 0x74D1F8 holds 30 nine-byte records. The records give the bank, offset, segment, rate and length for unsigned 8-bit samples. The documented records use 12 or 24 kHz.
+
+The table describes the stored samples. It does not identify every sound event or reproduce the mixed output.
 
 ## Controls
 

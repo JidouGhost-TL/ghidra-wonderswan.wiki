@@ -52,7 +52,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 ## Graphics and text
 
-This game has an [asset map](Asset-maps): a list of where its graphics and text are stored in the ROM and how they are encoded. The map holds no game data, only positions, sizes and formats; together with your own copy of the game it is enough to find a picture or a line of text and write an edited version back.
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
 **What the map covers:** Only the title screen so far. It was found automatically, by matching what the emulator showed on the title screen against the bytes in the ROM: the background tile set, the logo tilemap and five palettes. The NEW GAME / LOAD menu and the copyright lines are drawn by the game code from consecutive tiles, not stored as a tilemap. Sprites, text and the rest of the game are not mapped yet.
 
@@ -70,7 +70,7 @@ Together the entries span 31,496 of the ROM's 4,194,304 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
 
-**Download the map:** [asset map (JSON, 2,649 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. It is a plain text file; See [working with assets in Swankit](Swankit-Assets) for verification, extraction and replacement steps.
+**Download the map:** [asset map (JSON, 2,649 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
 ### Example: image swap
 

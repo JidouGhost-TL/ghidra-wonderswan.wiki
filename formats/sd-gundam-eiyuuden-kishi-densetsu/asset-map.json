@@ -1,0 +1,1868 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "9cebbb4e8baf720b817e5863193dcc087dce66bdac87490bb24ea0f79024961e",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "eiyuu-reader.001094",
+      "kind": "tiles",
+      "offset": 4244,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.001114",
+      "kind": "tiles",
+      "offset": 4372,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.001134",
+      "kind": "tiles",
+      "offset": 4404,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.001214",
+      "kind": "tiles",
+      "offset": 4628,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.001234",
+      "kind": "tiles",
+      "offset": 4660,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.001314",
+      "kind": "tiles",
+      "offset": 4884,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.001334",
+      "kind": "tiles",
+      "offset": 4916,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0032b3",
+      "kind": "tiles",
+      "offset": 12979,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0032d3",
+      "kind": "tiles",
+      "offset": 13011,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0032f3",
+      "kind": "tiles",
+      "offset": 13043,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.003313",
+      "kind": "tiles",
+      "offset": 13075,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0033b3",
+      "kind": "tiles",
+      "offset": 13235,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0033d3",
+      "kind": "tiles",
+      "offset": 13267,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0033f3",
+      "kind": "tiles",
+      "offset": 13299,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.003413",
+      "kind": "tiles",
+      "offset": 13331,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0034b3",
+      "kind": "tiles",
+      "offset": 13491,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0034d3",
+      "kind": "tiles",
+      "offset": 13523,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.0034f3",
+      "kind": "tiles",
+      "offset": 13555,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.003513",
+      "kind": "tiles",
+      "offset": 13587,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.01ae23",
+      "kind": "tiles",
+      "offset": 110115,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.01ae43",
+      "kind": "tiles",
+      "offset": 110147,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.01b023",
+      "kind": "tiles",
+      "offset": 110627,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.01b043",
+      "kind": "tiles",
+      "offset": 110659,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268105",
+      "kind": "tiles",
+      "offset": 2523397,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268125",
+      "kind": "tiles",
+      "offset": 2523429,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268145",
+      "kind": "tiles",
+      "offset": 2523461,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268165",
+      "kind": "tiles",
+      "offset": 2523493,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268185",
+      "kind": "tiles",
+      "offset": 2523525,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2681a5",
+      "kind": "tiles",
+      "offset": 2523557,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2681c5",
+      "kind": "tiles",
+      "offset": 2523589,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2681e5",
+      "kind": "tiles",
+      "offset": 2523621,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268205",
+      "kind": "tiles",
+      "offset": 2523653,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268225",
+      "kind": "tiles",
+      "offset": 2523685,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268245",
+      "kind": "tiles",
+      "offset": 2523717,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2682c5",
+      "kind": "tiles",
+      "offset": 2523845,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268505",
+      "kind": "tiles",
+      "offset": 2524421,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268525",
+      "kind": "tiles",
+      "offset": 2524453,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268545",
+      "kind": "tiles",
+      "offset": 2524485,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268565",
+      "kind": "tiles",
+      "offset": 2524517,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268585",
+      "kind": "tiles",
+      "offset": 2524549,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2685a5",
+      "kind": "tiles",
+      "offset": 2524581,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2685c5",
+      "kind": "tiles",
+      "offset": 2524613,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2685e5",
+      "kind": "tiles",
+      "offset": 2524645,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268605",
+      "kind": "tiles",
+      "offset": 2524677,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268625",
+      "kind": "tiles",
+      "offset": 2524709,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268645",
+      "kind": "tiles",
+      "offset": 2524741,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268665",
+      "kind": "tiles",
+      "offset": 2524773,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268685",
+      "kind": "tiles",
+      "offset": 2524805,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2686a5",
+      "kind": "tiles",
+      "offset": 2524837,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2686c5",
+      "kind": "tiles",
+      "offset": 2524869,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2686e5",
+      "kind": "tiles",
+      "offset": 2524901,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268705",
+      "kind": "tiles",
+      "offset": 2524933,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268725",
+      "kind": "tiles",
+      "offset": 2524965,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268745",
+      "kind": "tiles",
+      "offset": 2524997,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268765",
+      "kind": "tiles",
+      "offset": 2525029,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268785",
+      "kind": "tiles",
+      "offset": 2525061,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2687a5",
+      "kind": "tiles",
+      "offset": 2525093,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2687c5",
+      "kind": "tiles",
+      "offset": 2525125,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2687e5",
+      "kind": "tiles",
+      "offset": 2525157,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268805",
+      "kind": "tiles",
+      "offset": 2525189,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268825",
+      "kind": "tiles",
+      "offset": 2525221,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268845",
+      "kind": "tiles",
+      "offset": 2525253,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268865",
+      "kind": "tiles",
+      "offset": 2525285,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268885",
+      "kind": "tiles",
+      "offset": 2525317,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2688a5",
+      "kind": "tiles",
+      "offset": 2525349,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2688c5",
+      "kind": "tiles",
+      "offset": 2525381,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2688e5",
+      "kind": "tiles",
+      "offset": 2525413,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268905",
+      "kind": "tiles",
+      "offset": 2525445,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268925",
+      "kind": "tiles",
+      "offset": 2525477,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268945",
+      "kind": "tiles",
+      "offset": 2525509,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268965",
+      "kind": "tiles",
+      "offset": 2525541,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268985",
+      "kind": "tiles",
+      "offset": 2525573,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2689c5",
+      "kind": "tiles",
+      "offset": 2525637,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2689e5",
+      "kind": "tiles",
+      "offset": 2525669,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268a05",
+      "kind": "tiles",
+      "offset": 2525701,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268a25",
+      "kind": "tiles",
+      "offset": 2525733,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268a45",
+      "kind": "tiles",
+      "offset": 2525765,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268a65",
+      "kind": "tiles",
+      "offset": 2525797,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268a85",
+      "kind": "tiles",
+      "offset": 2525829,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268aa5",
+      "kind": "tiles",
+      "offset": 2525861,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ac5",
+      "kind": "tiles",
+      "offset": 2525893,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ae5",
+      "kind": "tiles",
+      "offset": 2525925,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268b05",
+      "kind": "tiles",
+      "offset": 2525957,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268b25",
+      "kind": "tiles",
+      "offset": 2525989,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268b45",
+      "kind": "tiles",
+      "offset": 2526021,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268b65",
+      "kind": "tiles",
+      "offset": 2526053,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268b85",
+      "kind": "tiles",
+      "offset": 2526085,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ba5",
+      "kind": "tiles",
+      "offset": 2526117,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268bc5",
+      "kind": "tiles",
+      "offset": 2526149,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268be5",
+      "kind": "tiles",
+      "offset": 2526181,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268c05",
+      "kind": "tiles",
+      "offset": 2526213,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268c25",
+      "kind": "tiles",
+      "offset": 2526245,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268c45",
+      "kind": "tiles",
+      "offset": 2526277,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268c65",
+      "kind": "tiles",
+      "offset": 2526309,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268c85",
+      "kind": "tiles",
+      "offset": 2526341,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ca5",
+      "kind": "tiles",
+      "offset": 2526373,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268cc5",
+      "kind": "tiles",
+      "offset": 2526405,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ce5",
+      "kind": "tiles",
+      "offset": 2526437,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268d05",
+      "kind": "tiles",
+      "offset": 2526469,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268d25",
+      "kind": "tiles",
+      "offset": 2526501,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268d45",
+      "kind": "tiles",
+      "offset": 2526533,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268d65",
+      "kind": "tiles",
+      "offset": 2526565,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268d85",
+      "kind": "tiles",
+      "offset": 2526597,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268da5",
+      "kind": "tiles",
+      "offset": 2526629,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268dc5",
+      "kind": "tiles",
+      "offset": 2526661,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268de5",
+      "kind": "tiles",
+      "offset": 2526693,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268e05",
+      "kind": "tiles",
+      "offset": 2526725,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268e25",
+      "kind": "tiles",
+      "offset": 2526757,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268e45",
+      "kind": "tiles",
+      "offset": 2526789,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268e65",
+      "kind": "tiles",
+      "offset": 2526821,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268e85",
+      "kind": "tiles",
+      "offset": 2526853,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ea5",
+      "kind": "tiles",
+      "offset": 2526885,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ec5",
+      "kind": "tiles",
+      "offset": 2526917,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268ee5",
+      "kind": "tiles",
+      "offset": 2526949,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268f05",
+      "kind": "tiles",
+      "offset": 2526981,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268f25",
+      "kind": "tiles",
+      "offset": 2527013,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268f45",
+      "kind": "tiles",
+      "offset": 2527045,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268f65",
+      "kind": "tiles",
+      "offset": 2527077,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268f85",
+      "kind": "tiles",
+      "offset": 2527109,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268fa5",
+      "kind": "tiles",
+      "offset": 2527141,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.268fc5",
+      "kind": "tiles",
+      "offset": 2527173,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269105",
+      "kind": "tiles",
+      "offset": 2527493,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269125",
+      "kind": "tiles",
+      "offset": 2527525,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269145",
+      "kind": "tiles",
+      "offset": 2527557,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269165",
+      "kind": "tiles",
+      "offset": 2527589,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269185",
+      "kind": "tiles",
+      "offset": 2527621,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2691a5",
+      "kind": "tiles",
+      "offset": 2527653,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2691c5",
+      "kind": "tiles",
+      "offset": 2527685,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269305",
+      "kind": "tiles",
+      "offset": 2528005,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269325",
+      "kind": "tiles",
+      "offset": 2528037,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269345",
+      "kind": "tiles",
+      "offset": 2528069,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269365",
+      "kind": "tiles",
+      "offset": 2528101,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269385",
+      "kind": "tiles",
+      "offset": 2528133,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2693a5",
+      "kind": "tiles",
+      "offset": 2528165,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2693c5",
+      "kind": "tiles",
+      "offset": 2528197,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2693e5",
+      "kind": "tiles",
+      "offset": 2528229,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269405",
+      "kind": "tiles",
+      "offset": 2528261,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269425",
+      "kind": "tiles",
+      "offset": 2528293,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269445",
+      "kind": "tiles",
+      "offset": 2528325,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269465",
+      "kind": "tiles",
+      "offset": 2528357,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.269485",
+      "kind": "tiles",
+      "offset": 2528389,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2694a5",
+      "kind": "tiles",
+      "offset": 2528421,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.2694c5",
+      "kind": "tiles",
+      "offset": 2528453,
+      "length": 32,
+      "codec": "raw",
+      "references_complete": false,
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    }
+  ]
+}

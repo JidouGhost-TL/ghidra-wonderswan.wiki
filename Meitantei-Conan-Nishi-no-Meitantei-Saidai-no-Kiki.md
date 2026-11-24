@@ -76,6 +76,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 33 fields are mapped, including cast table, profile header, profile family name, profile given name, profile birth day, profile birth month, profile gender, profile phone, magic.
 
+## Data readers and layouts
+
+**Compressed resource reader:** A reader at ROM offset 0x3BAB reads the decoded length from the header at byte four. Starting at byte 16, it uses each flag byte from high bit to low bit to choose literal bytes or copies from the output already written. A 7,328-byte block at ROM offset 0x188047 reproduces all 8,192 bytes of one captured memory region.
+
+This establishes a complete decode for that block. The captured memory does not identify the exact loader call or the block's role on screen.
+
 ## Link play
 
 Two players can trade or exchange with two consoles and a link cable.

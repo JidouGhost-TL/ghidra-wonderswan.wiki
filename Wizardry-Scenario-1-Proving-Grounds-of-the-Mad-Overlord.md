@@ -87,7 +87,7 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 **Working again (tested):** in an emulator connected to our own stand-in for the shut-down WonderGate service. Server replies come from our stand-in, not the original service.
 
-- Stock list download: the game downloads the list from our test server and reports success. _Tested in Mednafen and Mesen 2 with our serial-port addition._
+- Stock list download: the game downloads the list from our test server and reports success. Replayed with Swankit 0.1.1, the downloaded reply persists in cartridge SRAM across a cold reload (while connecting to a closed port leaves SRAM unchanged), but this is byte-level persistence only: new stock is not shown in the shop. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 - Ranking: a record is sent and the game shows the ranking our test server returns. This test used a prepared save: 4 bytes changed in a normal save to set the game's ranking-eligibility flags (and their checksums), the state a player reaches deeper in the maze. _Tested in Mednafen and Mesen 2 with our serial-port addition._
 
 <table>

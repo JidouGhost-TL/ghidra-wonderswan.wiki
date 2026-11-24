@@ -6,9 +6,9 @@
 
 **SD Gundam Eiyuuden: Kishi Densetsu** (Japanese: SDガンダム英雄伝 騎士伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was probably developed by Bec and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ebd4b37ade6df717f7b637747a4d3c45a6cca037`).
 
-**What's documented here:** how its code entry works; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how its code entry works; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -61,6 +61,23 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save copy carries a 16-bit checksum: the plain sum of its 0xA7C data bytes (the three B/E/C markers excluded), stored little-endian right after the C marker. At boot the title event handler runs the check command (d000:9136), which recomputes the sum over copy 0 and compares the markers; on mismatch it branches to the no-save path, so the title cursor starts on New Game instead of Continue. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 77 fields are mapped, including work memory low, copy0 marker B, script result, script pc, script stack, stack index, copy0 marker E, team count, money, char rec 0a, char rec 0c, char rec, char rec 1a, item count and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** 143 uncompressed 8×8 tiles in four-bit planar order from the Japanese cartridge. Each tile occupies 32 bytes, for 4,576 cartridge bytes in all. The game was observed copying these exact source bytes into video memory. The map lists one exact source offset and length per tile. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one 8×8 PNG per tile and an index with the source offsets.
+
+| What | Entries |
+|---|---|
+| Tile sets | 143 |
+
+Together the entries span 4,576 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 38,020 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c60e5162`, SHA-256 `9cebbb4e8baf720b817e5863193dcc087dce66bdac87490bb24ea0f79024961e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, the on-screen placement of these tiles, full scene assembly and editing remain unverified.
 
 ## Controls
 

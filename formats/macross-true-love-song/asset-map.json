@@ -1,0 +1,23 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {"sha256": "1525b91faedc9e0713c59830114bbecaf84c924b8daccca24b2aba2092448fe8", "size": "0x400000", "label": "Macross - True Love Song"},
+  "coverage": {"notes": "Sixteen selected stored tilemaps. Verified for extraction."},
+  "assets": [
+    {"id": "tilemap.mode0.282c3a", "kind": "tilemap", "codec": "raw", "offset": "0x282c3a", "length": "0x2d8", "references_complete": false, "format": {"width": 28, "height": 13, "entry": "ws-word"}},
+    {"id": "tilemap.mode0.282f17", "kind": "tilemap", "codec": "raw", "offset": "0x282f17", "length": "0x118", "references_complete": false, "format": {"width": 28, "height": 5, "entry": "ws-word"}},
+    {"id": "tilemap.mode1.283429", "kind": "tilemap", "codec": "raw", "offset": "0x283429", "length": "0x400", "references_complete": false, "format": {"width": 32, "height": 32, "entry": "byte"}},
+    {"id": "tilemap.mode0.283c23", "kind": "tilemap", "codec": "raw", "offset": "0x283c23", "length": "0x118", "references_complete": false, "format": {"width": 28, "height": 5, "entry": "ws-word"}},
+    {"id": "tilemap.mode0.29628e", "kind": "tilemap", "codec": "raw", "offset": "0x29628e", "length": "0x2d8", "references_complete": false, "format": {"width": 28, "height": 13, "entry": "ws-word"}},
+    {"id": "tilemap.mode0.2b39f9", "kind": "tilemap", "codec": "raw", "offset": "0x2b39f9", "length": "0x2d8", "references_complete": false, "format": {"width": 28, "height": 13, "entry": "ws-word"}},
+    {"id": "tilemap.mode1.2d04e7", "kind": "tilemap", "codec": "raw", "offset": "0x2d04e7", "length": "0x90", "references_complete": false, "format": {"width": 12, "height": 12, "entry": "byte"}},
+    {"id": "tilemap.mode0.2de15b", "kind": "tilemap", "codec": "raw", "offset": "0x2de15b", "length": "0x120", "references_complete": false, "format": {"width": 12, "height": 12, "entry": "ws-word"}},
+    {"id": "tilemap.mode0.2f0be2", "kind": "tilemap", "codec": "raw", "offset": "0x2f0be2", "length": "0x134", "references_complete": false, "format": {"width": 14, "height": 11, "entry": "ws-word"}},
+    {"id": "tilemap.mode1.2f199c", "kind": "tilemap", "codec": "raw", "offset": "0x2f199c", "length": "0x90", "references_complete": false, "format": {"width": 12, "height": 12, "entry": "byte"}},
+    {"id": "tilemap.mode0.2f8b55", "kind": "tilemap", "codec": "raw", "offset": "0x2f8b55", "length": "0x120", "references_complete": false, "format": {"width": 12, "height": 12, "entry": "ws-word"}},
+    {"id": "tilemap.mode1.321262", "kind": "tilemap", "codec": "raw", "offset": "0x321262", "length": "0xe0", "references_complete": false, "format": {"width": 28, "height": 8, "entry": "byte"}},
+    {"id": "tilemap.mode1.32aa6f", "kind": "tilemap", "codec": "raw", "offset": "0x32aa6f", "length": "0xe0", "references_complete": false, "format": {"width": 28, "height": 8, "entry": "byte"}},
+    {"id": "tilemap.mode0.33eda7", "kind": "tilemap", "codec": "raw", "offset": "0x33eda7", "length": "0x3f0", "references_complete": false, "format": {"width": 28, "height": 18, "entry": "ws-word"}},
+    {"id": "tilemap.mode0.35516d", "kind": "tilemap", "codec": "raw", "offset": "0x35516d", "length": "0x3f0", "references_complete": false, "format": {"width": 28, "height": 18, "entry": "ws-word"}},
+    {"id": "tilemap.mode0.370005", "kind": "tilemap", "codec": "raw", "offset": "0x370005", "length": "0x100", "references_complete": false, "format": {"width": 32, "height": 4, "entry": "ws-word"}}
+  ]
+}

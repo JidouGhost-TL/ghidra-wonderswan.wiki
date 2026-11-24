@@ -99,6 +99,12 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **What the save holds:** 85 fields are mapped, including work area, slot n, year, month, player name, home kingdom, victories, story step, event id, story flags, evflags c, ally table, class id, rec name and more.
 
+## Data readers and layouts
+
+**Shift-JIS text reader:** The text reader at 2000:9C4F (ROM offset 0x129C4F) reads plain Shift-JIS strings terminated by the two-byte word 0xFFFF, dispatches '$' control codes through a table at CS:9D0C, and looks up each character by a linear first-match search of the glyph table at 8000:0000. In an emulated test, an in-place same-length edit of one four-character opening string (at ROM offset 0x1809FB, updating only that eight-byte slot and the cartridge checksum) changed only that displayed line during its active frames and matched the unmodified game from frame 2380 onward; over-length replacement was refused.
+
+This documents the verified text reader behavior and a single same-length in-place edit using characters already in the glyph table. Because glyph lookup is linear, replacing characters with different table positions can change rendering timing; strings that end on an odd byte count also require care around word boundaries. Full script coverage, pointer repointing, and arbitrary text expansion remain unverified.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

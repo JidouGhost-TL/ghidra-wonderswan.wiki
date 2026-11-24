@@ -6,9 +6,9 @@
 
 **Macross: True Love Song** (Japanese: 超時空要塞マクロス 〜トゥルー・ラブソング〜) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Lay-Up and published by Layup. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `211e051db3fd4d7ae1ea143e043f87cfbcec5f1c`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -47,6 +47,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save has no checksum: the writer (4000:14CC) and loader (4000:1493) are plain 0x100-word copies between RAM 0200-03FF and the slot, and a census of all 14 cartridge-memory access sites in the code shows no summing routine anywhere. The only protection is the 8-byte format mark at SRAM 0x1400 (compared against ROM 4000:1364 by 4000:1337 at power-on); on any mismatch 4000:1370 clears SRAM 0x0000-0x17FF, rewrites the mark, and sets all 5 slot headers (0x1410/0x1420/0x1430/0x1440/0x1450) to 0x63 empty.
 
 **What the save holds:** 73 fields are mapped, including slot, fighter, gerwalk, battroid, schedule, day, month, popularity, hp max, hp, week, mission count x, week start day, week start month and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Sixteen stored tilemaps. Eleven store 16-bit cells and five store one byte per cell. The maps cover 4,710 cells across the selected grids.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 16 |
+
+Together the entries span 7,660 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 3,481 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62d419cd`, SHA-256 `1525b91faedc9e0713c59830114bbecaf84c924b8daccca24b2aba2092448fe8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The download supplies the stored grids. Displaying complete scenes requires tile sets, palettes and the base values used when the grids are loaded.
+
+## Graphics format findings
+
+**Two stored tilemap layouts:** Sixteen ROM ranges reproduce 4,710 tilemap cells in captured video memory. Eleven store 16-bit cells and five store one byte per cell. The reader expands byte cells to words, adds a base value and advances 64 bytes between destination rows. Two ROM ranges contain identical cell data.
+
+These matches identify stored grids. The exact loader call and tile and palette assignments for each remain open. A third storage mode uses a separate bit stream and has yet to be verified against captured output.
 
 ## Controls
 

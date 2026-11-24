@@ -6,9 +6,9 @@
 
 **Hunter × Hunter: Ishi o Tsugu Mono** (Japanese: HUNTER×HUNTER 〜意志を継ぐ者〜) is a WonderSwan game. **Release:** Japan: 1 June 2000. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `57b4278fc5812f52413ca65f45225922d4f2ec3d`).
 
-**What's documented here:** how to open Sound test (MUSIC TEST) with a patch from this page; how to reach Developer debug menu, Unlock all keywords switch (KEYWORD), Picture viewer, Portrait viewer in the unmodified game; what the code reveals about Manual choice cursor switch (CURSOL) (could not be triggered in the emulator); 431 passwords with their effects; partial notes on its save data; screenshots and technical notes.
+**What's documented here:** how to open Sound test (MUSIC TEST) with a patch from this page; how to reach Developer debug menu, Unlock all keywords switch (KEYWORD), Picture viewer, Portrait viewer in the unmodified game; what the code reveals about Manual choice cursor switch (CURSOL) (could not be triggered in the emulator); 431 passwords with their effects; partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -211,6 +211,35 @@ No checksum over the save blocks was found.
 Save code (segment:offset): reads `4000:43ad`.
 
 **What the save holds:** 25 fields are mapped, including slot marker, location, days, money, party size, party slot, portrait, slot, mobile state, pending days, fare, location word, map mode, member stat and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Selected 2-bit tile sets, monochrome palette tables and stored screen layouts, including a grid used on the title screen.
+
+| What | Entries |
+|---|---|
+| Tile sets | 68 |
+| Tilemaps (screen layouts) | 105 |
+| Palettes | 41 |
+
+Together the entries span 207,804 of the ROM's 4,194,304 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Title screen:** A stored 32 × 18 title-screen grid starts at ROM offset 0x197E8. The map includes its 1,152 bytes.
+
+**Download the map:** [asset map (JSON, 43,443 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-ishi-o-tsugu-mono/asset-map.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The download covers the listed graphics. It does not include a readable script, full screen reconstructions or editing examples.
+
+## Data readers and layouts
+
+**Monochrome graphics and text:** The graphics reader at 4000:070B copies tiles and screen cells from the cartridge. A monochrome tile occupies 16 bytes. The text reader switches between character pages and uses byte 0xFF to end a string.
+
+These are rules for the selected readers. A stored screen grid still needs the tile and palette assignments used at draw time.
 
 ## Controls
 

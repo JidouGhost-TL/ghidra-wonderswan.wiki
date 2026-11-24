@@ -114,10 +114,10 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!](Hanjuku-Hero-Aa-Sekai-yo-Hanjuku-Nare) | 半熟英雄 ああ、世界よ半熟なれ…!! | Color | 2002 | **Save file + format** |
 | [Harobots](Harobots) | Harobots 〜ハロボッツ〜 | mono | 1999 | **Save notes** · **Link play (copy)** |
 | [Hataraku Chocobo](Hataraku-Chocobo) | はたらくチョコボ | Color | 2000 | **Save file + format** · **Link play (trade)** |
-| [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island) | HUNTER×HUNTER G・I | Color | 2003 | **Debug menus ×4** · **Hidden features ×3** · **Passwords ×251** · **Save file + format** |
-| [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono) | HUNTER×HUNTER 〜意志を継ぐ者〜 | mono | 2000 | **Debug menus ×1** · **Hidden features ×5** · **Passwords ×431** · **Save notes** |
-| [Hunter × Hunter: Michibikareshi Mono](Hunter-x-Hunter-Michibikareshi-Mono) | HUNTER×HUNTER 〜導かれし者〜 | Color | 2001 | **Debug menus ×6** · **Passwords ×35** · **Save file + format** |
-| [Hunter × Hunter: Sorezore no Ketsui](Hunter-x-Hunter-Sorezore-no-Ketsui) | HUNTER×HUNTER 〜それぞれの決意〜 | Color | 2001 | **Debug menus ×3** · **Hidden features ×1** · **Passwords ×30** · **Save file + format** |
+| [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island) | HUNTER×HUNTER G・I | Color | 2003 | **Debug menus ×4** · **Hidden features ×3** · **Passwords ×251** · **Save file + format** · **Asset map** |
+| [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono) | HUNTER×HUNTER 〜意志を継ぐ者〜 | mono | 2000 | **Debug menus ×1** · **Hidden features ×5** · **Passwords ×431** · **Save notes** · **Asset map** |
+| [Hunter × Hunter: Michibikareshi Mono](Hunter-x-Hunter-Michibikareshi-Mono) | HUNTER×HUNTER 〜導かれし者〜 | Color | 2001 | **Debug menus ×6** · **Passwords ×35** · **Save file + format** · **Asset map** |
+| [Hunter × Hunter: Sorezore no Ketsui](Hunter-x-Hunter-Sorezore-no-Ketsui) | HUNTER×HUNTER 〜それぞれの決意〜 | Color | 2001 | **Debug menus ×3** · **Hidden features ×1** · **Passwords ×30** · **Save file + format** · **Asset map** |
 
 ### I
 
@@ -165,7 +165,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
-| [Macross: True Love Song](Macross-True-Love-Song) | 超時空要塞マクロス 〜トゥルー・ラブソング〜 | mono | 2000 | **Save file + format** |
+| [Macross: True Love Song](Macross-True-Love-Song) | 超時空要塞マクロス 〜トゥルー・ラブソング〜 | mono | 2000 | **Save file + format** · **Asset map** |
 | [Magical Drop for WonderSwan](Magical-Drop-for-WonderSwan) | マジカルドロップ for ワンダースワン | mono | 1999 | **Debug menus ×2** · **Link play (versus)** |
 | [Mahjong Touryuumon](Mahjong-Touryuumon) | 麻雀登龍門 | mono | 1999 | **Debug menus ×2** · **Save file + format** · **Link play (versus)** |
 | [Makai Toushi SaGa](Makai-Toushi-SaGa) | 魔界塔士Sa・Ga | Color | 2002 | **Save file + format** |
@@ -242,7 +242,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Saint Seiya: Ougon Densetsu Hen Perfect Edition](Saint-Seiya-Ougon-Densetsu-Hen-Perfect-Edition) | 聖闘士星矢 黄金伝説編 Perfect Edition | Color | 2003 | technical notes |
 | [Sangokushi for WonderSwan](Sangokushi-for-WonderSwan) | 三國志 for ワンダースワン | mono | 1999 | **Save file + format** · **Link play (versus)** |
 | [Sangokushi II for WonderSwan](Sangokushi-II-for-WonderSwan) | 三國志II for ワンダースワン | mono | 2000 | **Save file + format** |
-| [SD Gundam Eiyuuden: Kishi Densetsu](SD-Gundam-Eiyuuden-Kishi-Densetsu) | SDガンダム英雄伝 騎士伝説 | Color | 2001 | **Password entry** · **Save file + format** |
+| [SD Gundam Eiyuuden: Kishi Densetsu](SD-Gundam-Eiyuuden-Kishi-Densetsu) | SDガンダム英雄伝 騎士伝説 | Color | 2001 | **Password entry** · **Save file + format** · **Asset map** |
 | [SD Gundam Eiyuuden: Musha Densetsu](SD-Gundam-Eiyuuden-Musha-Densetsu) | SDガンダム英雄伝 武者伝説 | Color | 2001 | **Debug menus ×1** · **Save file + format** |
 | [SD Gundam G Generation: Gather Beat](SD-Gundam-G-Generation-Gather-Beat) | SDガンダム Gジェネレーション ギャザービート | mono | 2000 | **Debug menus ×1** · **Save file + format** · **Online (WonderGate)** |
 | [SD Gundam G Generation: Gather Beat 2](SD-Gundam-G-Generation-Gather-Beat-2) | SDガンダム Gジェネレーション ギャザービート2 | Color | 2001 | **Save file + format** · **Online (WonderGate)** |

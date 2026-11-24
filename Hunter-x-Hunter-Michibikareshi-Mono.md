@@ -6,9 +6,9 @@
 
 **Hunter × Hunter: Michibikareshi Mono** (Japanese: HUNTER×HUNTER 〜導かれし者〜) is a WonderSwan Color game. **Release:** Japan: 23 August 2001. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bc591fc24d3f8e94b70503fd8b6a35fa58151139`).
 
-**What's documented here:** how to open Developer options menu, Developer options menu (hold-B version), Control all battle slots (BATTL), Nen mini-game: opponent frozen (MINI) and more with a patch from this page; 35 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer options menu, Developer options menu (hold-B version), Control all battle slots (BATTL), Nen mini-game: opponent frozen (MINI) and more with a patch from this page; 35 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -243,6 +243,43 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `4000:8c39`; reads `4000:8bde`.
 
 **What the save holds:** 44 fields are mapped, including slot AUTO SAVE, slot FILE I, slot FILE II, slot FILE III, slot marker, game state at save time, month, day, hour, minute, time points left, location, event script segment, event script position and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Selected tile sets, screen layouts and palettes from the game loaders, plus the horizontal and vertical fonts.
+
+| What | Entries |
+|---|---|
+| Tile sets | 633 |
+| Tilemaps (screen layouts) | 682 |
+| Palettes | 773 |
+| Fonts | 2 |
+
+Together the entries span 2,596,325 of the ROM's 4,194,304 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Title screen:** A stored 28 × 18 title-screen grid starts at ROM offset 0xA1B2.
+- **Font:** Font banks at ROM offsets 0x3A0000 and 0x3B0000 each contain 512 glyph slots in 16 × 16 cells.
+
+**Download the map:** [asset map (JSON, 411,350 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/asset-map.json), for the retail ROM with CRC32 `9402bca9`, SHA-256 `a24d5b98e6657b2f14ba914712558dc2bbf07239de3af33cb5b0c41de70a2009`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The map covers the listed graphics and fonts. The script and sound formats described below have separate readers.
+
+## Data readers and layouts
+
+**Banked graphics records:** The loader at 4000:0B2D reads the target, count, destination and banked source from memory. In linear mode a zero count selects the compressed stream reader at 4000:0913. A rectangular map instead carries its width and height in the count field.
+
+These layouts cover the documented loader paths. The map download identifies individual stored assets; tiles and palette choices for a full scene depend on its callers.
+
+## Sampled sound
+
+**Unsigned sampled sound:** A sound-track command sends 8-bit samples to the sound DMA at 6 or 12 kHz. The sample inventory identifies 26 original-ROM sample spans.
+
+This is the sampled-sound path. The music and effects can also use the console's tone channels.
 
 ## Controls
 

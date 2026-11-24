@@ -34,7 +34,7 @@ No checksum over the save blocks was found.
 
 ## Graphics and text
 
-This game has an [asset map](Asset-maps): a list of where its graphics and text are stored in the ROM and how they are encoded. The map holds no game data, only positions, sizes and formats; together with your own copy of the game it is enough to find a picture or a line of text and write an edited version back.
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
 **What the map covers:** Only the title screen so far. It was found automatically, by matching what the emulator showed on the title screen against the bytes in the ROM: two tile sets, the background tilemap, the logo tilemap and five palettes. The New Game marker in the top corner is a sprite and is not included. Text and the rest of the game are not mapped yet.
 
@@ -52,7 +52,7 @@ Together the entries span 19,856 of the ROM's 8,388,608 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet.
 
-**Download the map:** [asset map (JSON, 3,615 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. It is a plain text file; See [working with assets in Swankit](Swankit-Assets) for verification, extraction and replacement steps.
+**Download the map:** [asset map (JSON, 3,615 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
 ### Example: image swap
 

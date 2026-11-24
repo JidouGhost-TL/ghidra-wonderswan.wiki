@@ -6,9 +6,9 @@
 
 **Hunter × Hunter: Sorezore no Ketsui** (Japanese: HUNTER×HUNTER 〜それぞれの決意〜) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2da2a9bcff4813abcb5b2c88095258d89a575378`).
 
-**What's documented here:** how to open Developer options menu, Developer options menu (hold-B version), Scene viewer (SCLEEN) with a patch from this page; how to reach Sound test in the unmodified game; 30 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer options menu, Developer options menu (hold-B version), Scene viewer (SCLEEN) with a patch from this page; how to reach Sound test in the unmodified game; 30 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -198,6 +198,37 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. A cartridge slot is valid only when its first byte equals the slot number + 1 and its last word (slot+0xC8) equals 0xAA55; anything else shows as NO FILE and cannot be loaded (checked by 5000:70bc, written by 5000:7117); the block copies (4000:2060 write, 4000:2120 read) move 0x65 words with no accumulator, so no checksum is computed or stored.
 
 **What the save holds:** 43 fields are mapped, including slot (AUTO SAVE), slot (FILE I), slot (FILE II), slot marker, game state, previous game state, route, chapter per route, level per route, HP per route, story script segment, story script position, node argument, text record and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Selected tile sets, screen layouts, palettes and both orientations of the font, plus mapped text ranges from the cartridge.
+
+| What | Entries |
+|---|---|
+| Tile sets | 71 |
+| Tilemaps (screen layouts) | 136 |
+| Palettes | 78 |
+| Fonts | 2 |
+| Text strings | 3,972 |
+
+Together the entries span 1,729,072 of the ROM's 4,194,304 bytes.
+
+**Where things are** (ROM offsets):
+
+- **Font:** The horizontal font starts at ROM offset 0x320000. A second bank at 0x330000 stores the glyphs used for vertical play.
+
+**Download the map:** [asset map (JSON, 735,198 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/asset-map.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+**Limits:** The text entries are stored ranges, so their count does not measure dialogue lines or story coverage. The map extracts individual resources.
+
+## Data readers and layouts
+
+**Graphics compression and text descriptors:** The graphics decoder starts at 4000:07AA and uses the same compression as Michibikareshi Mono. The text reader at 4000:A36A takes a descriptor that selects the ROM bank and address, then reads a stream of 16-bit words.
+
+The descriptor and word layout describe how the game reads text. One script can contain several displayed passages and commands.
 
 ## Controls
 
