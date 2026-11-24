@@ -38,9 +38,11 @@ Cut settings screen (cursor style, BGM on/off, SE on/off, finish); static displa
 
 **Detailed save map:** [Taikyoku Igo: Heisei Kiin save map](Taikyoku-Igo-Heisei-Kiin-Save-map): every field, where it sits and what it means.
 
-**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to the output file). Licence: MIT OR Apache-2.0.
+**Save format files:** [save.h](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/save.h) (C structs of the whole save, every field commented) and [parse_save.py](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/taikyoku-igo-heisei-kiin/parse_save.py) (Python 3.11+, no dependencies: `python3 parse_save.py <save file>` prints every field as JSON. There is no checksum; `--fix <in> <out>` does nothing to the save data and copies it unchanged to a new output file, and refuses to overwrite the input). Licence: MIT OR Apache-2.0.
 
 **Sample save file:** [cartridge SRAM (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/taikyoku-igo-heisei-kiin/taikyoku-igo-heisei-kiin.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
+
+**Editing status:** Tested edit: Black's clock in the suspended game (field 33), 7 to 4507 ticks, with Swankit v0.1.1. Give it as `--value` `4507`. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
 **How to save and load:**
 

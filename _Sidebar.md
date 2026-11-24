@@ -19,7 +19,7 @@
 
 - [Overview](Swankit)
 - [Getting started](Swankit-Getting-Started)
-- [Read and edit saves](Swankit-Saves)
+- [Read and check saves; tested edits](Swankit-Saves)
 - [Work with assets](Swankit-Assets)
 
 **Ghidra extension**

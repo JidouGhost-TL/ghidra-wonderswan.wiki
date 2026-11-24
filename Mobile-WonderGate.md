@@ -30,6 +30,8 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge SRAM (524,288 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-wondergate/mobile-wondergate.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
+**Editing status:** Tested edit: Text encoding (field 14), Automatic (2) to S-JIS (0), with Swankit v0.1.1 and `--no-repair`. Give it as `--value` `0`. With the default repair, the game resets the setting to Automatic. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
 **How to save and load:**
 
 - There is no save command: the settings are kept in the cartridge's battery-backed memory as soon as you change them.

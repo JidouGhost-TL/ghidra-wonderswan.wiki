@@ -3,7 +3,7 @@
 Swankit reads WonderSwan and WonderSwan Color cartridge data and helps you work with saves and mapped graphics, text and sound. Its command-line tool can check a cartridge, apply an IPS patch, decode a save using a definition, or extract the items listed in an asset map.
 
 - [Install Swankit and try the CLI](Swankit-Getting-Started)
-- [Read, edit and repair a save](Swankit-Saves)
+- [Read and check a save; tested edits](Swankit-Saves)
 - [Find, extract and replace assets](Swankit-Assets)
 
 The [Rust library on crates.io](https://crates.io/crates/swankit) includes APIs for cartridge data, graphics, compression, text, sound, patches and saves. Its [API reference](https://docs.rs/swankit) documents the library types. [Download the command-line tool or Linux Python wheel from GitHub Releases](https://github.com/JidouGhost-TL/swankit/releases).

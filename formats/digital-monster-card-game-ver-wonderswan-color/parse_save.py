@@ -173,5 +173,26 @@ def main(argv):
     return 0
 
 
+def _refuse_same_file_fix(args):
+    """--fix never overwrites the input save: refuse when the output is the input file."""
+    import os
+    if "--fix" not in args:
+        return
+    i = args.index("--fix")
+    if len(args) < i + 3:
+        return
+    src, dst = args[i + 1], args[i + 2]
+    same = os.path.realpath(src) == os.path.realpath(dst)
+    if not same and os.path.exists(src) and os.path.exists(dst):
+        same = os.path.samefile(src, dst)
+    if same:
+        raise SystemExit(f"parse_save.py: refusing --fix: the output {dst!r} is the input file; "
+                         "write to a new file and keep the original save")
+
+
+if __name__ == "__main__":
+    _refuse_same_file_fix(__import__("sys").argv[1:])
+
+
 if __name__ == "__main__":
     sys.exit(main(sys.argv))

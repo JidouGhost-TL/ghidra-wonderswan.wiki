@@ -5,7 +5,7 @@
 
 Usage:
   python3 parse_save.py save.sram            # pretty JSON to stdout
-  python3 parse_save.py save.sram --fix      # recompute + rewrite checksums in place
+  python3 parse_save.py save.sram --fix      # refused: --fix needs -o <new file>
   python3 parse_save.py save.sram --fix -o out.sram  # write fixed copy
 
 Stdlib only, Python 3.11. Exit 0 when the image is valid, 1 otherwise
@@ -176,8 +176,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Parse TW2 Buggy Land SRAM saves.")
     ap.add_argument("sram", help="input .sram image (32 KiB)")
     ap.add_argument("--fix", action="store_true",
-                    help="rewrite block checksums (in place or to -o)")
-    ap.add_argument("-o", "--output", help="output path for --fix (default: in place)")
+                    help="rewrite block checksums (written to the -o file)")
+    ap.add_argument("-o", "--output", help="output path for --fix (required; must not be the input file)")
     args = ap.parse_args(argv)
     with open(args.sram, "rb") as f:
         raw = f.read()
@@ -190,6 +190,40 @@ def main(argv=None) -> int:
         rep["repaired"] = True
     print(json.dumps(rep, indent=2))
     return 0 if rep["valid"] else 1
+
+
+def _refuse_same_file_fix(args):
+    """--fix never overwrites the input save: refuse when the output is the input file."""
+    import os
+    if "--fix" not in args:
+        return
+    dst, rest, i = None, [], 0
+    while i < len(args):
+        a = args[i]
+        if a in ("-o", "--output") and i + 1 < len(args):
+            dst, i = args[i + 1], i + 2
+            continue
+        if a.startswith("--output="):
+            dst = a[len("--output="):]
+        elif not a.startswith("-"):
+            rest.append(a)
+        i += 1
+    if not rest:
+        return
+    src = rest[0]
+    if dst is None:
+        raise SystemExit("parse_save.py: refusing --fix without -o: name a new output file and keep "
+                         "the original save")
+    same = os.path.realpath(src) == os.path.realpath(dst)
+    if not same and os.path.exists(src) and os.path.exists(dst):
+        same = os.path.samefile(src, dst)
+    if same:
+        raise SystemExit(f"parse_save.py: refusing --fix: the output {dst!r} is the input file; "
+                         "write to a new file and keep the original save")
+
+
+if __name__ == "__main__":
+    _refuse_same_file_fix(__import__("sys").argv[1:])
 
 
 if __name__ == "__main__":
