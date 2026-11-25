@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/space-invaders/opening/f000684.png"><img src="images/space-invaders/opening/f000684.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f001224.png"><img src="images/space-invaders/opening/f001224.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f002254.png"><img src="images/space-invaders/opening/f002254.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f002626.png"><img src="images/space-invaders/opening/f002626.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f004022.png"><img src="images/space-invaders/opening/f004022.png" width="224" alt="Space Invaders screenshot"></a> <a href="images/space-invaders/opening/f004100.png"><img src="images/space-invaders/opening/f004100.png" width="224" alt="Space Invaders screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Space-Invaders-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Space-Invaders-Screenshots).
 
 ## Hidden features and debug menus
 

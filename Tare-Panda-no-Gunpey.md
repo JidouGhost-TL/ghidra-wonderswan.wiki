@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/tare-panda-no-gunpey/opening/f004296.png"><img src="images/tare-panda-no-gunpey/opening/f004296.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f004896.png"><img src="images/tare-panda-no-gunpey/opening/f004896.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f007092.png"><img src="images/tare-panda-no-gunpey/opening/f007092.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f008032.png"><img src="images/tare-panda-no-gunpey/opening/f008032.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f008340.png"><img src="images/tare-panda-no-gunpey/opening/f008340.png" width="224" alt="Tare Panda no Gunpey screenshot"></a> <a href="images/tare-panda-no-gunpey/opening/f014574.png"><img src="images/tare-panda-no-gunpey/opening/f014574.png" width="224" alt="Tare Panda no Gunpey screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 54 pictures: [screenshot gallery](Tare-Panda-no-Gunpey-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 56 pictures: [screenshot gallery](Tare-Panda-no-Gunpey-Screenshots).
 
 ## Hidden features and debug menus
 

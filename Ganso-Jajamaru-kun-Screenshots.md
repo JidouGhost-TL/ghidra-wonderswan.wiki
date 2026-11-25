@@ -35,9 +35,10 @@ Part of [Ganso Jajamaru-kun](Ganso-Jajamaru-kun); all games: [Home](Home). Emula
 <tr><td><a href="images/ganso-jajamaru-kun/playthrough/p028.png"><img src="images/ganso-jajamaru-kun/playthrough/p028.png" width="224" alt="Ganso Jajamaru-kun"></a></td><td><a href="images/ganso-jajamaru-kun/playthrough/p029.png"><img src="images/ganso-jajamaru-kun/playthrough/p029.png" width="224" alt="Ganso Jajamaru-kun"></a></td><td><a href="images/ganso-jajamaru-kun/playthrough/p030.png"><img src="images/ganso-jajamaru-kun/playthrough/p030.png" width="224" alt="Ganso Jajamaru-kun"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/ganso-jajamaru-kun/debug/screen-7bf3d99083.png"><img src="images/ganso-jajamaru-kun/debug/screen-7bf3d99083.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/ganso-jajamaru-kun/debug/screen-7bf3d99083.png"><img src="images/ganso-jajamaru-kun/debug/screen-7bf3d99083.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/ganso-jajamaru-kun/debug/fuzz-row1_sub_val_p5.png"><img src="images/ganso-jajamaru-kun/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/ganso-jajamaru-kun/debug/fuzz-val_p10.png"><img src="images/ganso-jajamaru-kun/debug/fuzz-val_p10.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/ganso-jajamaru-kun/debug/fuzz-row1_confirm.png"><img src="images/ganso-jajamaru-kun/debug/fuzz-row1_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

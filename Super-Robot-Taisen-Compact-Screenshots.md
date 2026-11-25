@@ -32,9 +32,10 @@ Part of [Super Robot Taisen Compact](Super-Robot-Taisen-Compact); all games: [Ho
 <tr><td><a href="images/super-robot-taisen-compact/playthrough/p028.png"><img src="images/super-robot-taisen-compact/playthrough/p028.png" width="224" alt="Super Robot Taisen Compact"></a></td><td><a href="images/super-robot-taisen-compact/playthrough/p029.png"><img src="images/super-robot-taisen-compact/playthrough/p029.png" width="224" alt="Super Robot Taisen Compact"></a></td><td><a href="images/super-robot-taisen-compact/playthrough/p030.png"><img src="images/super-robot-taisen-compact/playthrough/p030.png" width="224" alt="Super Robot Taisen Compact"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/super-robot-taisen-compact/debug/screen-2dc8f1e0b2.png"><img src="images/super-robot-taisen-compact/debug/screen-2dc8f1e0b2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/super-robot-taisen-compact/debug/screen-2dc8f1e0b2.png"><img src="images/super-robot-taisen-compact/debug/screen-2dc8f1e0b2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/super-robot-taisen-compact/debug/fuzz-row0_confirm.png"><img src="images/super-robot-taisen-compact/debug/fuzz-row0_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/super-robot-taisen-compact/debug/fuzz-row1_confirm.png"><img src="images/super-robot-taisen-compact/debug/fuzz-row1_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/super-robot-taisen-compact/debug/fuzz-row1_sub_val_p5.png"><img src="images/super-robot-taisen-compact/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

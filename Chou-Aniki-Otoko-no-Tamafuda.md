@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/chou-aniki-otoko-no-tamafuda/opening/f000060.png"><img src="images/chou-aniki-otoko-no-tamafuda/opening/f000060.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/opening/f001918.png"><img src="images/chou-aniki-otoko-no-tamafuda/opening/f001918.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/opening/f002060.png"><img src="images/chou-aniki-otoko-no-tamafuda/opening/f002060.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f000420.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f001244.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f001244.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a> <a href="images/chou-aniki-otoko-no-tamafuda/title-menus/f001596.png"><img src="images/chou-aniki-otoko-no-tamafuda/title-menus/f001596.png" width="224" alt="Chou Aniki: Otoko no Tamafuda screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](Chou-Aniki-Otoko-no-Tamafuda-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Chou-Aniki-Otoko-no-Tamafuda-Screenshots).
 
 ## Hidden features and debug menus
 

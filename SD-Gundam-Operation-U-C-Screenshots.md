@@ -30,9 +30,9 @@ Part of [SD Gundam: Operation U.C.](SD-Gundam-Operation-U-C); all games: [Home](
 <tr><td><a href="images/sd-gundam-operation-u-c/playthrough/p028.png"><img src="images/sd-gundam-operation-u-c/playthrough/p028.png" width="224" alt="SD Gundam: Operation U.C."></a></td><td><a href="images/sd-gundam-operation-u-c/playthrough/p029.png"><img src="images/sd-gundam-operation-u-c/playthrough/p029.png" width="224" alt="SD Gundam: Operation U.C."></a></td><td><a href="images/sd-gundam-operation-u-c/playthrough/p030.png"><img src="images/sd-gundam-operation-u-c/playthrough/p030.png" width="224" alt="SD Gundam: Operation U.C."></a></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (3)
 
 <table>
-<tr><td><a href="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png"><img src="images/sd-gundam-operation-u-c/debug/sduc-after-clear.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-operation-u-c/title-menus/f000356.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000356.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/uchuu-senkan-yamato/opening/f000106.png"><img src="images/uchuu-senkan-yamato/opening/f000106.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f000646.png"><img src="images/uchuu-senkan-yamato/opening/f000646.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f001014.png"><img src="images/uchuu-senkan-yamato/opening/f001014.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f001226.png"><img src="images/uchuu-senkan-yamato/opening/f001226.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f002120.png"><img src="images/uchuu-senkan-yamato/opening/f002120.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a> <a href="images/uchuu-senkan-yamato/opening/f002430.png"><img src="images/uchuu-senkan-yamato/opening/f002430.png" width="224" alt="Uchuu Senkan Yamato screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 101 pictures: [screenshot gallery](Uchuu-Senkan-Yamato-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 104 pictures: [screenshot gallery](Uchuu-Senkan-Yamato-Screenshots).
 
 ## Hidden features and debug menus
 

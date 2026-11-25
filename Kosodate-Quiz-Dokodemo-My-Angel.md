@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f000044.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002462.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f002870.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003256.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003334.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a> <a href="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png"><img src="images/kosodate-quiz-dokodemo-my-angel/opening/f003850.png" width="224" alt="Kosodate Quiz: Dokodemo My Angel screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](Kosodate-Quiz-Dokodemo-My-Angel-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 60 pictures: [screenshot gallery](Kosodate-Quiz-Dokodemo-My-Angel-Screenshots).
 
 ## Hidden features and debug menus
 

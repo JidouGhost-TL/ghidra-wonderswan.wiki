@@ -32,9 +32,9 @@ Part of [Nobunaga no Yabou for WonderSwan](Nobunaga-no-Yabou-for-WonderSwan); al
 <tr><td valign="top"><a href="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA.png"><img src="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: picks its lord on the map"></a><br><sub>Both consoles show the same screen: picks its lord on the map</sub></td><td valign="top"><a href="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleB.png"><img src="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: told to please wait"></a><br><sub>Console B: told to please wait</sub></td><td valign="top"><a href="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA-2.png"><img src="images/nobunaga-no-yabou-for-wonderswan/link-play/consoleA-2.png" width="224" alt="Console A: now told to wait"></a><br><sub>Console A: now told to wait</sub></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/nobunaga-no-yabou-for-wonderswan/debug/screen-f07d305bf7.png"><img src="images/nobunaga-no-yabou-for-wonderswan/debug/screen-f07d305bf7.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/nobunaga-no-yabou-for-wonderswan/debug/screen-f07d305bf7.png"><img src="images/nobunaga-no-yabou-for-wonderswan/debug/screen-f07d305bf7.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/nobunaga-no-yabou-for-wonderswan/debug/fuzz-val_p3.png"><img src="images/nobunaga-no-yabou-for-wonderswan/debug/fuzz-val_p3.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

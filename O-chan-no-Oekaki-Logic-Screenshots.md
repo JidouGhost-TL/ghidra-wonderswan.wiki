@@ -24,9 +24,10 @@ Part of [O-chan no Oekaki Logic](O-chan-no-Oekaki-Logic); all games: [Home](Home
 <tr><td><a href="images/o-chan-no-oekaki-logic/playthrough/p007.png"><img src="images/o-chan-no-oekaki-logic/playthrough/p007.png" width="224" alt="O-chan no Oekaki Logic"></a></td><td><a href="images/o-chan-no-oekaki-logic/playthrough/p008.png"><img src="images/o-chan-no-oekaki-logic/playthrough/p008.png" width="224" alt="O-chan no Oekaki Logic"></a></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (5)
 
 <table>
-<tr><td><a href="images/o-chan-no-oekaki-logic/debug/screen-5901d02103.png"><img src="images/o-chan-no-oekaki-logic/debug/screen-5901d02103.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/o-chan-no-oekaki-logic/debug/screen-83678b0a22.png"><img src="images/o-chan-no-oekaki-logic/debug/screen-83678b0a22.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/o-chan-no-oekaki-logic/debug/screen-5901d02103.png"><img src="images/o-chan-no-oekaki-logic/debug/screen-5901d02103.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/o-chan-no-oekaki-logic/debug/screen-83678b0a22.png"><img src="images/o-chan-no-oekaki-logic/debug/screen-83678b0a22.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/o-chan-no-oekaki-logic/debug/fuzz-row1_confirm.png"><img src="images/o-chan-no-oekaki-logic/debug/fuzz-row1_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/o-chan-no-oekaki-logic/debug/fuzz-row1_sub_val_p5.png"><img src="images/o-chan-no-oekaki-logic/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/o-chan-no-oekaki-logic/debug/fuzz-row0_confirm.png"><img src="images/o-chan-no-oekaki-logic/debug/fuzz-row0_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

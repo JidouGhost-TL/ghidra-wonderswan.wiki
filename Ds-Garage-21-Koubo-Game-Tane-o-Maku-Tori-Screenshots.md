@@ -48,9 +48,9 @@ Part of [D's Garage 21 Koubo Game: Tane o Maku Tori](Ds-Garage-21-Koubo-Game-Tan
 <tr><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/online/national-ranking.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/online/national-ranking.png" width="144" alt="D's Garage 21 Koubo Game: Tane o Maku Tori"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/screen-d7eff3430e.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/screen-d7eff3430e.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/screen-d7eff3430e.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/debug/screen-d7eff3430e.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000592.png"><img src="images/ds-garage-21-koubo-game-tane-o-maku-tori/title-menus/f000592.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

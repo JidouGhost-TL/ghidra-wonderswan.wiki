@@ -33,9 +33,10 @@ Part of [Final Fantasy](Final-Fantasy); all games: [Home](Home). Emulator screen
 <tr><td><a href="images/final-fantasy/playthrough/p028.png"><img src="images/final-fantasy/playthrough/p028.png" width="224" alt="Final Fantasy"></a></td><td><a href="images/final-fantasy/playthrough/p029.png"><img src="images/final-fantasy/playthrough/p029.png" width="224" alt="Final Fantasy"></a></td><td><a href="images/final-fantasy/playthrough/p030.png"><img src="images/final-fantasy/playthrough/p030.png" width="224" alt="Final Fantasy"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/final-fantasy/debug/screen-79e3680cbd.png"><img src="images/final-fantasy/debug/screen-79e3680cbd.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/final-fantasy/debug/screen-79e3680cbd.png"><img src="images/final-fantasy/debug/screen-79e3680cbd.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/final-fantasy/title-menus/f000872.png"><img src="images/final-fantasy/title-menus/f000872.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/final-fantasy/debug/fuzz-row1_sub_val_p5.png"><img src="images/final-fantasy/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/final-fantasy/debug/fuzz-row0_altconfirm.png"><img src="images/final-fantasy/debug/fuzz-row0_altconfirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

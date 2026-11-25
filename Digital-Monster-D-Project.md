@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/digital-monster-d-project/title-menus/f000100.png"><img src="images/digital-monster-d-project/title-menus/f000100.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000732.png"><img src="images/digital-monster-d-project/opening/f000732.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f000780.png"><img src="images/digital-monster-d-project/opening/f000780.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f003660.png"><img src="images/digital-monster-d-project/opening/f003660.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f004362.png"><img src="images/digital-monster-d-project/opening/f004362.png" width="224" alt="Digital Monster: D-Project screenshot"></a> <a href="images/digital-monster-d-project/opening/f005082.png"><img src="images/digital-monster-d-project/opening/f005082.png" width="224" alt="Digital Monster: D-Project screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Digital-Monster-D-Project-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 60 pictures: [screenshot gallery](Digital-Monster-D-Project-Screenshots).
 
 ## Hidden features and debug menus
 

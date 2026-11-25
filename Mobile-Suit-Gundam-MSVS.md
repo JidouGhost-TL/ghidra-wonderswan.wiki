@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/mobile-suit-gundam-msvs/opening/f000064.png"><img src="images/mobile-suit-gundam-msvs/opening/f000064.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000758.png"><img src="images/mobile-suit-gundam-msvs/opening/f000758.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f000904.png"><img src="images/mobile-suit-gundam-msvs/opening/f000904.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001048.png"><img src="images/mobile-suit-gundam-msvs/opening/f001048.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001192.png"><img src="images/mobile-suit-gundam-msvs/opening/f001192.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a> <a href="images/mobile-suit-gundam-msvs/opening/f001626.png"><img src="images/mobile-suit-gundam-msvs/opening/f001626.png" width="144" alt="Mobile Suit Gundam MSVS screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Mobile-Suit-Gundam-MSVS-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](Mobile-Suit-Gundam-MSVS-Screenshots).
 
 ## Hidden features and debug menus
 

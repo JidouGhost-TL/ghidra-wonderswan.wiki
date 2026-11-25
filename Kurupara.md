@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kurupara/opening/f000140.png"><img src="images/kurupara/opening/f000140.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000592.png"><img src="images/kurupara/opening/f000592.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/title-menus/f000738.png"><img src="images/kurupara/title-menus/f000738.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f000910.png"><img src="images/kurupara/opening/f000910.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f003280.png"><img src="images/kurupara/opening/f003280.png" width="144" alt="Kurupara screenshot"></a> <a href="images/kurupara/opening/f005268.png"><img src="images/kurupara/opening/f005268.png" width="144" alt="Kurupara screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Kurupara-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Kurupara-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -32,9 +32,10 @@ Part of [Densha de Go!](Densha-de-Go); all games: [Home](Home). Emulator screens
 <tr><td><a href="images/densha-de-go/playthrough/p028.png"><img src="images/densha-de-go/playthrough/p028.png" width="224" alt="Densha de Go!"></a></td><td><a href="images/densha-de-go/playthrough/p029.png"><img src="images/densha-de-go/playthrough/p029.png" width="224" alt="Densha de Go!"></a></td><td><a href="images/densha-de-go/playthrough/p030.png"><img src="images/densha-de-go/playthrough/p030.png" width="224" alt="Densha de Go!"></a></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (5)
 
 <table>
-<tr><td><a href="images/densha-de-go/debug/screen-fb80d19640.png"><img src="images/densha-de-go/debug/screen-fb80d19640.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go/debug/screen-5714fad5f8.png"><img src="images/densha-de-go/debug/screen-5714fad5f8.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/densha-de-go/debug/screen-fb80d19640.png"><img src="images/densha-de-go/debug/screen-fb80d19640.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go/debug/screen-5714fad5f8.png"><img src="images/densha-de-go/debug/screen-5714fad5f8.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go/debug/fuzz-row1_confirm.png"><img src="images/densha-de-go/debug/fuzz-row1_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/densha-de-go/debug/fuzz-row1_sub_val_p5.png"><img src="images/densha-de-go/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go/debug/fuzz-row2_confirm.png"><img src="images/densha-de-go/debug/fuzz-row2_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

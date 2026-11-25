@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000152.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000152.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000332.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000332.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f000452.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f000452.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png"><img src="images/kinnikuman-nisei-dream-tag-match/title-menus/f000420.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f002350.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f002350.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a> <a href="images/kinnikuman-nisei-dream-tag-match/opening/f004900.png"><img src="images/kinnikuman-nisei-dream-tag-match/opening/f004900.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Kinnikuman-Nisei-Dream-Tag-Match-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Kinnikuman-Nisei-Dream-Tag-Match-Screenshots).
 
 ## Hidden features and debug menus
 

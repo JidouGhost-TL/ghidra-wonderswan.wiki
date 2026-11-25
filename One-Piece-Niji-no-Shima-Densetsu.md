@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/one-piece-niji-no-shima-densetsu/opening/f000062.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f000062.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f000328.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f000328.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001472.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001472.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001752.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001752.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f001780.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f001780.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a> <a href="images/one-piece-niji-no-shima-densetsu/opening/f002374.png"><img src="images/one-piece-niji-no-shima-densetsu/opening/f002374.png" width="224" alt="One Piece: Niji no Shima Densetsu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 38 pictures: [screenshot gallery](One-Piece-Niji-no-Shima-Densetsu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](One-Piece-Niji-no-Shima-Densetsu-Screenshots).
 
 ## Hidden features and debug menus
 

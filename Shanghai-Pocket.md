@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/shanghai-pocket/opening/f000048.png"><img src="images/shanghai-pocket/opening/f000048.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000208.png"><img src="images/shanghai-pocket/title-menus/f000208.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000414.png"><img src="images/shanghai-pocket/title-menus/f000414.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f000538.png"><img src="images/shanghai-pocket/title-menus/f000538.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f001002.png"><img src="images/shanghai-pocket/title-menus/f001002.png" width="224" alt="Shanghai Pocket screenshot"></a> <a href="images/shanghai-pocket/title-menus/f001364.png"><img src="images/shanghai-pocket/title-menus/f001364.png" width="224" alt="Shanghai Pocket screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Shanghai-Pocket-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Shanghai-Pocket-Screenshots).
 
 ## Hidden features and debug menus
 

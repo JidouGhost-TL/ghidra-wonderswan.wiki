@@ -33,9 +33,10 @@ Part of [Mr. Driller](Mr-Driller); all games: [Home](Home). Emulator screenshots
 <tr><td><a href="images/mr-driller/playthrough/p025.png"><img src="images/mr-driller/playthrough/p025.png" width="224" alt="Mr. Driller"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/mr-driller/opening/f000230.png"><img src="images/mr-driller/opening/f000230.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/mr-driller/opening/f000230.png"><img src="images/mr-driller/opening/f000230.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/mr-driller/title-menus/f001280.png"><img src="images/mr-driller/title-menus/f001280.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/mr-driller/debug/fuzz-row1_sub_val_p5.png"><img src="images/mr-driller/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/mr-driller/debug/fuzz-val_p1.png"><img src="images/mr-driller/debug/fuzz-val_p1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

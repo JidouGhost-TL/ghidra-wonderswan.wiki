@@ -29,9 +29,10 @@ Part of [Nazo-Ou Pocket](Nazo-Ou-Pocket); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/nazo-ou-pocket/playthrough/p013.png"><img src="images/nazo-ou-pocket/playthrough/p013.png" width="224" alt="Nazo-Ou Pocket"></a></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/nazo-ou-pocket/debug/screen-765d7402cc.png"><img src="images/nazo-ou-pocket/debug/screen-765d7402cc.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/nazo-ou-pocket/debug/screen-d097a31f7b.png"><img src="images/nazo-ou-pocket/debug/screen-d097a31f7b.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/nazo-ou-pocket/debug/screen-765d7402cc.png"><img src="images/nazo-ou-pocket/debug/screen-765d7402cc.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/nazo-ou-pocket/debug/screen-d097a31f7b.png"><img src="images/nazo-ou-pocket/debug/screen-d097a31f7b.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/nazo-ou-pocket/debug/fuzz-val_p1.png"><img src="images/nazo-ou-pocket/debug/fuzz-val_p1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/nazo-ou-pocket/debug/fuzz-row1_confirm.png"><img src="images/nazo-ou-pocket/debug/fuzz-row1_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/last-alive/opening/f000136.png"><img src="images/last-alive/opening/f000136.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f000316.png"><img src="images/last-alive/title-menus/f000316.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f000608.png"><img src="images/last-alive/title-menus/f000608.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001188.png"><img src="images/last-alive/title-menus/f001188.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001660.png"><img src="images/last-alive/title-menus/f001660.png" width="224" alt="Last Alive screenshot"></a> <a href="images/last-alive/title-menus/f001994.png"><img src="images/last-alive/title-menus/f001994.png" width="224" alt="Last Alive screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Last-Alive-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Last-Alive-Screenshots).
 
 ## Hidden features and debug menus
 

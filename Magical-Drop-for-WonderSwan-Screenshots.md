@@ -37,9 +37,10 @@ Part of [Magical Drop for WonderSwan](Magical-Drop-for-WonderSwan); all games: [
 <tr><td valign="top"><a href="images/magical-drop-for-wonderswan/link-play/consoleB-2.png"><img src="images/magical-drop-for-wonderswan/link-play/consoleB-2.png" width="224" alt="Console B: the same match, with the two characters swapped"></a><br><sub>Console B: the same match, with the two characters swapped</sub></td></tr>
 </table>
 
-## Debug and hidden features (3)
+## Debug and hidden features (5)
 
 <table>
 <tr><td><a href="images/magical-drop-for-wonderswan/debug/md-logo-test.png"><img src="images/magical-drop-for-wonderswan/debug/md-logo-test.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/magical-drop-for-wonderswan/debug/md-logo-exit.png"><img src="images/magical-drop-for-wonderswan/debug/md-logo-exit.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png"><img src="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/magical-drop-for-wonderswan/debug/fuzz-row0_altconfirm.png"><img src="images/magical-drop-for-wonderswan/debug/fuzz-row0_altconfirm.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/magical-drop-for-wonderswan/debug/fuzz-row1_sub_val_p5.png"><img src="images/magical-drop-for-wonderswan/debug/fuzz-row1_sub_val_p5.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

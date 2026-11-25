@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/digimon-adventure-cathode-tamer/opening/f000114.png"><img src="images/digimon-adventure-cathode-tamer/opening/f000114.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f000544.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f000544.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f000624.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f000624.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f001216.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f001216.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f001280.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f001280.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a> <a href="images/digimon-adventure-cathode-tamer/title-menus/f003710.png"><img src="images/digimon-adventure-cathode-tamer/title-menus/f003710.png" width="224" alt="Digimon Adventure: Cathode Tamer screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Digimon-Adventure-Cathode-Tamer-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 45 pictures: [screenshot gallery](Digimon-Adventure-Cathode-Tamer-Screenshots).
 
 ## Hidden features and debug menus
 

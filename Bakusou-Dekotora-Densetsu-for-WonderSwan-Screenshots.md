@@ -32,9 +32,9 @@ Part of [Bakusou Dekotora Densetsu for WonderSwan](Bakusou-Dekotora-Densetsu-for
 <tr><td valign="top"><a href="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleA.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleA.png" width="224" alt="Console A: the two-truck race, same clock on both consoles"></a><br><sub>Console A: the two-truck race, same clock on both consoles</sub></td><td valign="top"><a href="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleB.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/link-play/consoleB.png" width="224" alt="Console B: the same moment, with the two trucks in swapped lanes"></a><br><sub>Console B: the same moment, with the two trucks in swapped lanes</sub></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/debug/screen-beaab89371.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/debug/screen-beaab89371.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/debug/screen-beaab89371.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/debug/screen-beaab89371.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/bakusou-dekotora-densetsu-for-wonderswan/debug/fuzz-row0_confirm.png"><img src="images/bakusou-dekotora-densetsu-for-wonderswan/debug/fuzz-row0_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

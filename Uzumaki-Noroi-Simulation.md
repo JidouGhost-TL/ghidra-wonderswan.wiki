@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/uzumaki-noroi-simulation/opening/f000170.png"><img src="images/uzumaki-noroi-simulation/opening/f000170.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/opening/f000380.png"><img src="images/uzumaki-noroi-simulation/opening/f000380.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/title-menus/f000810.png"><img src="images/uzumaki-noroi-simulation/title-menus/f000810.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/title-menus/f004644.png"><img src="images/uzumaki-noroi-simulation/title-menus/f004644.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a> <a href="images/uzumaki-noroi-simulation/title-menus/f005564.png"><img src="images/uzumaki-noroi-simulation/title-menus/f005564.png" width="224" alt="Uzumaki: Noroi Simulation screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](Uzumaki-Noroi-Simulation-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Uzumaki-Noroi-Simulation-Screenshots).
 
 ## Hidden features and debug menus
 

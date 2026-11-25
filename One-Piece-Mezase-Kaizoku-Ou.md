@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/one-piece-mezase-kaizoku-ou/opening/f000118.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f000118.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f000654.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f000654.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f001346.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f001346.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f001936.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f001936.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f002466.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f002466.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a> <a href="images/one-piece-mezase-kaizoku-ou/opening/f003366.png"><img src="images/one-piece-mezase-kaizoku-ou/opening/f003366.png" width="224" alt="One Piece: Mezase Kaizoku Ou! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 58 pictures: [screenshot gallery](One-Piece-Mezase-Kaizoku-Ou-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 59 pictures: [screenshot gallery](One-Piece-Mezase-Kaizoku-Ou-Screenshots).
 
 ## Hidden features and debug menus
 

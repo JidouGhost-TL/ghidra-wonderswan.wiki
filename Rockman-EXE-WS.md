@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/rockman-exe-ws/opening/f000102.png"><img src="images/rockman-exe-ws/opening/f000102.png" width="224" alt="Rockman EXE WS screenshot"></a> <a href="images/rockman-exe-ws/opening/f002880.png"><img src="images/rockman-exe-ws/opening/f002880.png" width="224" alt="Rockman EXE WS screenshot"></a> <a href="images/rockman-exe-ws/title-menus/f000544.png"><img src="images/rockman-exe-ws/title-menus/f000544.png" width="224" alt="Rockman EXE WS screenshot"></a> <a href="images/rockman-exe-ws/title-menus/f000706.png"><img src="images/rockman-exe-ws/title-menus/f000706.png" width="224" alt="Rockman EXE WS screenshot"></a> <a href="images/rockman-exe-ws/title-menus/f001570.png"><img src="images/rockman-exe-ws/title-menus/f001570.png" width="224" alt="Rockman EXE WS screenshot"></a> <a href="images/rockman-exe-ws/title-menus/f002116.png"><img src="images/rockman-exe-ws/title-menus/f002116.png" width="224" alt="Rockman EXE WS screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 65 pictures: [screenshot gallery](Rockman-EXE-WS-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 67 pictures: [screenshot gallery](Rockman-EXE-WS-Screenshots).
 
 ## Hidden features and debug menus
 

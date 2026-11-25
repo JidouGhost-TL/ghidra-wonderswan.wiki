@@ -30,9 +30,9 @@ Part of [SD Gundam G Generation: Gather Beat](SD-Gundam-G-Generation-Gather-Beat
 <tr><td><a href="images/sd-gundam-g-generation-gather-beat/playthrough/p028.png"><img src="images/sd-gundam-g-generation-gather-beat/playthrough/p028.png" width="224" alt="SD Gundam G Generation: Gather Beat"></a></td><td><a href="images/sd-gundam-g-generation-gather-beat/playthrough/p029.png"><img src="images/sd-gundam-g-generation-gather-beat/playthrough/p029.png" width="224" alt="SD Gundam G Generation: Gather Beat"></a></td><td><a href="images/sd-gundam-g-generation-gather-beat/playthrough/p030.png"><img src="images/sd-gundam-g-generation-gather-beat/playthrough/p030.png" width="224" alt="SD Gundam G Generation: Gather Beat"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (3)
 
 <table>
-<tr><td><a href="images/sd-gundam-g-generation-gather-beat/debug/screen-d252f2f0c1.png"><img src="images/sd-gundam-g-generation-gather-beat/debug/screen-d252f2f0c1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/sd-gundam-g-generation-gather-beat/debug/screen-d252f2f0c1.png"><img src="images/sd-gundam-g-generation-gather-beat/debug/screen-d252f2f0c1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-g-generation-gather-beat/title-menus/f001354.png"><img src="images/sd-gundam-g-generation-gather-beat/title-menus/f001354.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-g-generation-gather-beat/debug/fuzz-val_p1.png"><img src="images/sd-gundam-g-generation-gather-beat/debug/fuzz-val_p1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

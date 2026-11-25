@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/gunpey/opening/f000282.png"><img src="images/gunpey/opening/f000282.png" width="224" alt="Gunpey screenshot"></a> <a href="images/gunpey/opening/f001498.png"><img src="images/gunpey/opening/f001498.png" width="224" alt="Gunpey screenshot"></a> <a href="images/gunpey/opening/f001626.png"><img src="images/gunpey/opening/f001626.png" width="224" alt="Gunpey screenshot"></a> <a href="images/gunpey/opening/f002646.png"><img src="images/gunpey/opening/f002646.png" width="224" alt="Gunpey screenshot"></a> <a href="images/gunpey/opening/f003140.png"><img src="images/gunpey/opening/f003140.png" width="224" alt="Gunpey screenshot"></a> <a href="images/gunpey/opening/f003746.png"><img src="images/gunpey/opening/f003746.png" width="224" alt="Gunpey screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 80 pictures: [screenshot gallery](Gunpey-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 83 pictures: [screenshot gallery](Gunpey-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -30,9 +30,10 @@ Part of [With You: Mitsumete Itai](With-You-Mitsumete-Itai); all games: [Home](H
 <tr><td><a href="images/with-you-mitsumete-itai/playthrough/p028.png"><img src="images/with-you-mitsumete-itai/playthrough/p028.png" width="224" alt="With You: Mitsumete Itai"></a></td><td><a href="images/with-you-mitsumete-itai/playthrough/p029.png"><img src="images/with-you-mitsumete-itai/playthrough/p029.png" width="224" alt="With You: Mitsumete Itai"></a></td><td><a href="images/with-you-mitsumete-itai/playthrough/p030.png"><img src="images/with-you-mitsumete-itai/playthrough/p030.png" width="224" alt="With You: Mitsumete Itai"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/with-you-mitsumete-itai/debug/screen-1cc5a5f1e3.png"><img src="images/with-you-mitsumete-itai/debug/screen-1cc5a5f1e3.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/with-you-mitsumete-itai/debug/screen-1cc5a5f1e3.png"><img src="images/with-you-mitsumete-itai/debug/screen-1cc5a5f1e3.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/with-you-mitsumete-itai/playthrough/p001.png"><img src="images/with-you-mitsumete-itai/playthrough/p001.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/with-you-mitsumete-itai/title-menus/f001708.png"><img src="images/with-you-mitsumete-itai/title-menus/f001708.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/with-you-mitsumete-itai/debug/fuzz-row2_confirm.png"><img src="images/with-you-mitsumete-itai/debug/fuzz-row2_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

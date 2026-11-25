@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/ganso-jajamaru-kun/opening/f000030.png"><img src="images/ganso-jajamaru-kun/opening/f000030.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000456.png"><img src="images/ganso-jajamaru-kun/opening/f000456.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000524.png"><img src="images/ganso-jajamaru-kun/opening/f000524.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000894.png"><img src="images/ganso-jajamaru-kun/opening/f000894.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f000970.png"><img src="images/ganso-jajamaru-kun/opening/f000970.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a> <a href="images/ganso-jajamaru-kun/opening/f001550.png"><img src="images/ganso-jajamaru-kun/opening/f001550.png" width="224" alt="Ganso Jajamaru-kun screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 53 pictures: [screenshot gallery](Ganso-Jajamaru-kun-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 56 pictures: [screenshot gallery](Ganso-Jajamaru-kun-Screenshots).
 
 ## Hidden features and debug menus
 

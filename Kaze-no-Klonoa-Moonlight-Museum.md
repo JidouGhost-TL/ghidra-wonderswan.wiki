@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000126.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000126.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000386.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000386.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/opening/f000478.png"><img src="images/kaze-no-klonoa-moonlight-museum/opening/f000478.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f000654.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f000748.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a> <a href="images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png"><img src="images/kaze-no-klonoa-moonlight-museum/title-menus/f001956.png" width="224" alt="Kaze no Klonoa: Moonlight Museum screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](Kaze-no-Klonoa-Moonlight-Museum-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 43 pictures: [screenshot gallery](Kaze-no-Klonoa-Moonlight-Museum-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/inuyasha-fuuun-emaki/opening/f000166.png"><img src="images/inuyasha-fuuun-emaki/opening/f000166.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/opening/f000346.png"><img src="images/inuyasha-fuuun-emaki/opening/f000346.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f000600.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f000600.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f000884.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f000884.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f001096.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f001096.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a> <a href="images/inuyasha-fuuun-emaki/title-menus/f001194.png"><img src="images/inuyasha-fuuun-emaki/title-menus/f001194.png" width="224" alt="Inuyasha: Fuuun Emaki screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Inuyasha-Fuuun-Emaki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 52 pictures: [screenshot gallery](Inuyasha-Fuuun-Emaki-Screenshots).
 
 ## Hidden features and debug menus
 

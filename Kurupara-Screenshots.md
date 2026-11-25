@@ -38,9 +38,10 @@ Part of [Kurupara](Kurupara); all games: [Home](Home). Emulator screenshots of t
 <tr><td valign="top"><a href="images/kurupara/link-play/consoleB-2.png"><img src="images/kurupara/link-play/consoleB-2.png" width="224" alt="Console B: a different board, with both players shown at the side"></a><br><sub>Console B: a different board, with both players shown at the side</sub></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (5)
 
 <table>
-<tr><td><a href="images/kurupara/debug/kuru-after-clear.png"><img src="images/kurupara/debug/kuru-after-clear.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kurupara/debug/screen-01f97c8156.png"><img src="images/kurupara/debug/screen-01f97c8156.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/kurupara/debug/kuru-after-clear.png"><img src="images/kurupara/debug/kuru-after-clear.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kurupara/debug/screen-01f97c8156.png"><img src="images/kurupara/debug/screen-01f97c8156.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kurupara/debug/fuzz-val_p10.png"><img src="images/kurupara/debug/fuzz-val_p10.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/kurupara/debug/fuzz-val_p3.png"><img src="images/kurupara/debug/fuzz-val_p3.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kurupara/debug/fuzz-row2_confirm.png"><img src="images/kurupara/debug/fuzz-row2_confirm.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/shougi-touryuumon/opening/f000050.png"><img src="images/shougi-touryuumon/opening/f000050.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000254.png"><img src="images/shougi-touryuumon/title-menus/f000254.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000574.png"><img src="images/shougi-touryuumon/title-menus/f000574.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000732.png"><img src="images/shougi-touryuumon/title-menus/f000732.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f000830.png"><img src="images/shougi-touryuumon/title-menus/f000830.png" width="224" alt="Shougi Touryuumon screenshot"></a> <a href="images/shougi-touryuumon/title-menus/f001180.png"><img src="images/shougi-touryuumon/title-menus/f001180.png" width="224" alt="Shougi Touryuumon screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](Shougi-Touryuumon-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Shougi-Touryuumon-Screenshots).
 
 ## Hidden features and debug menus
 

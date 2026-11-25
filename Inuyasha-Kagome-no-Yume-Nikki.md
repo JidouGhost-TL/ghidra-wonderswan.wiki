@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/inuyasha-kagome-no-yume-nikki/opening/f000070.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f000070.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f000632.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f000632.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f001144.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f001144.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f001966.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f001966.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f002072.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f002072.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-yume-nikki/opening/f002806.png"><img src="images/inuyasha-kagome-no-yume-nikki/opening/f002806.png" width="224" alt="Inuyasha: Kagome no Yume Nikki screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](Inuyasha-Kagome-no-Yume-Nikki-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Inuyasha-Kagome-no-Yume-Nikki-Screenshots).
 
 ## Hidden features and debug menus
 

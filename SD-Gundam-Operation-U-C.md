@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sd-gundam-operation-u-c/title-menus/f000092.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000092.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f000356.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000356.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f000450.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000450.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f000548.png"><img src="images/sd-gundam-operation-u-c/title-menus/f000548.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f001016.png"><img src="images/sd-gundam-operation-u-c/title-menus/f001016.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a> <a href="images/sd-gundam-operation-u-c/title-menus/f001484.png"><img src="images/sd-gundam-operation-u-c/title-menus/f001484.png" width="224" alt="SD Gundam: Operation U.C. screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](SD-Gundam-Operation-U-C-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 40 pictures: [screenshot gallery](SD-Gundam-Operation-U-C-Screenshots).
 
 ## Hidden features and debug menus
 

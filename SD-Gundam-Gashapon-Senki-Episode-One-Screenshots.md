@@ -40,9 +40,9 @@ Part of [SD Gundam Gashapon Senki: Episode One](SD-Gundam-Gashapon-Senki-Episode
 <tr><td><a href="images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png"><img src="images/sd-gundam-gashapon-senki-episode-one/online/map-download-list.png" width="224" alt="SD Gundam Gashapon Senki: Episode One"></a></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (3)
 
 <table>
-<tr><td><a href="images/sd-gundam-gashapon-senki-episode-one/debug/screen-e02c35216d.png"><img src="images/sd-gundam-gashapon-senki-episode-one/debug/screen-e02c35216d.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-gashapon-senki-episode-one/debug/screen-56194b6894.png"><img src="images/sd-gundam-gashapon-senki-episode-one/debug/screen-56194b6894.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/sd-gundam-gashapon-senki-episode-one/debug/screen-e02c35216d.png"><img src="images/sd-gundam-gashapon-senki-episode-one/debug/screen-e02c35216d.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-gashapon-senki-episode-one/debug/screen-56194b6894.png"><img src="images/sd-gundam-gashapon-senki-episode-one/debug/screen-56194b6894.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000742.png"><img src="images/sd-gundam-gashapon-senki-episode-one/title-menus/f000742.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

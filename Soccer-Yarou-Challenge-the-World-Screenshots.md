@@ -33,9 +33,9 @@ Part of [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World); 
 <tr><td><a href="images/soccer-yarou-challenge-the-world/playthrough/p028.png"><img src="images/soccer-yarou-challenge-the-world/playthrough/p028.png" width="224" alt="Soccer Yarou!: Challenge the World"></a></td><td><a href="images/soccer-yarou-challenge-the-world/playthrough/p029.png"><img src="images/soccer-yarou-challenge-the-world/playthrough/p029.png" width="224" alt="Soccer Yarou!: Challenge the World"></a></td><td><a href="images/soccer-yarou-challenge-the-world/playthrough/p030.png"><img src="images/soccer-yarou-challenge-the-world/playthrough/p030.png" width="224" alt="Soccer Yarou!: Challenge the World"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (3)
 
 <table>
-<tr><td><a href="images/soccer-yarou-challenge-the-world/debug/screen-17ac8b0a83.png"><img src="images/soccer-yarou-challenge-the-world/debug/screen-17ac8b0a83.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/soccer-yarou-challenge-the-world/debug/screen-17ac8b0a83.png"><img src="images/soccer-yarou-challenge-the-world/debug/screen-17ac8b0a83.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/soccer-yarou-challenge-the-world/debug/fuzz-val_p1.png"><img src="images/soccer-yarou-challenge-the-world/debug/fuzz-val_p1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/soccer-yarou-challenge-the-world/debug/fuzz-row0_confirm.png"><img src="images/soccer-yarou-challenge-the-world/debug/fuzz-row0_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

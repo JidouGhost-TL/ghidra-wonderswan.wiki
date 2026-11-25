@@ -48,10 +48,11 @@ Part of [Gunpey](Gunpey); all games: [Home](Home). Emulator screenshots of the u
 <tr><td valign="top"><a href="images/gunpey/link-play/consoleA.png"><img src="images/gunpey/link-play/consoleA.png" width="224" alt="Console A: character select, showing the partner's pick"></a><br><sub>Console A: character select, showing the partner's pick</sub></td><td valign="top"><a href="images/gunpey/link-play/consoleB.png"><img src="images/gunpey/link-play/consoleB.png" width="224" alt="Console B: character select, showing the partner's pick"></a><br><sub>Console B: character select, showing the partner's pick</sub></td></tr>
 </table>
 
-## Debug and hidden features (4)
+## Debug and hidden features (7)
 
 <table>
 <tr><td><a href="images/gunpey/debug/screen-8674abf215.png"><img src="images/gunpey/debug/screen-8674abf215.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/gunpey/debug/screen-1260a297fb.png"><img src="images/gunpey/debug/screen-1260a297fb.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/gunpey/debug/screen-13fcd5cae1.png"><img src="images/gunpey/debug/screen-13fcd5cae1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
-<tr><td><a href="images/gunpey/debug/screen-ae662dc295.png"><img src="images/gunpey/debug/screen-ae662dc295.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/gunpey/debug/screen-ae662dc295.png"><img src="images/gunpey/debug/screen-ae662dc295.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/gunpey/debug/fuzz-row1_sub_val_p5.png"><img src="images/gunpey/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/gunpey/debug/fuzz-row2_confirm.png"><img src="images/gunpey/debug/fuzz-row2_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/gunpey/debug/fuzz-row3_confirm.png"><img src="images/gunpey/debug/fuzz-row3_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

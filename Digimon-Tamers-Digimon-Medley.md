@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/digimon-tamers-digimon-medley/opening/f000062.png"><img src="images/digimon-tamers-digimon-medley/opening/f000062.png" width="224" alt="Digimon Tamers: Digimon Medley screenshot"></a> <a href="images/digimon-tamers-digimon-medley/title-menus/f000276.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f000276.png" width="224" alt="Digimon Tamers: Digimon Medley screenshot"></a> <a href="images/digimon-tamers-digimon-medley/title-menus/f000464.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f000464.png" width="224" alt="Digimon Tamers: Digimon Medley screenshot"></a> <a href="images/digimon-tamers-digimon-medley/title-menus/f000706.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f000706.png" width="224" alt="Digimon Tamers: Digimon Medley screenshot"></a> <a href="images/digimon-tamers-digimon-medley/title-menus/f001272.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f001272.png" width="224" alt="Digimon Tamers: Digimon Medley screenshot"></a> <a href="images/digimon-tamers-digimon-medley/title-menus/f001342.png"><img src="images/digimon-tamers-digimon-medley/title-menus/f001342.png" width="224" alt="Digimon Tamers: Digimon Medley screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Digimon-Tamers-Digimon-Medley-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 24 pictures: [screenshot gallery](Digimon-Tamers-Digimon-Medley-Screenshots).
 
 ## Hidden features and debug menus
 

@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/final-fantasy/opening/f001152.png"><img src="images/final-fantasy/opening/f001152.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f002052.png"><img src="images/final-fantasy/opening/f002052.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f002412.png"><img src="images/final-fantasy/opening/f002412.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f003454.png"><img src="images/final-fantasy/opening/f003454.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f004504.png"><img src="images/final-fantasy/opening/f004504.png" width="224" alt="Final Fantasy screenshot"></a> <a href="images/final-fantasy/opening/f005584.png"><img src="images/final-fantasy/opening/f005584.png" width="224" alt="Final Fantasy screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Final-Fantasy-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Final-Fantasy-Screenshots).
 
 ## Hidden features and debug menus
 

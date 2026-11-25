@@ -28,9 +28,10 @@ Part of [Wild Card](Wild-Card); all games: [Home](Home). Emulator screenshots of
 <tr><td><a href="images/wild-card/playthrough/p022.png"><img src="images/wild-card/playthrough/p022.png" width="224" alt="Wild Card"></a></td><td><a href="images/wild-card/playthrough/p023.png"><img src="images/wild-card/playthrough/p023.png" width="224" alt="Wild Card"></a></td><td><a href="images/wild-card/playthrough/p024.png"><img src="images/wild-card/playthrough/p024.png" width="224" alt="Wild Card"></a></td></tr>
 </table>
 
-## Debug and hidden features (3)
+## Debug and hidden features (5)
 
 <table>
 <tr><td><a href="images/wild-card/debug/screen-e46c8730a2.png"><img src="images/wild-card/debug/screen-e46c8730a2.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/wild-card/debug/screen-620e79ed91.png"><img src="images/wild-card/debug/screen-620e79ed91.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/wild-card/debug/screen-5f9e18906b.png"><img src="images/wild-card/debug/screen-5f9e18906b.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/wild-card/debug/fuzz-val_p1.png"><img src="images/wild-card/debug/fuzz-val_p1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/wild-card/debug/fuzz-row1_confirm.png"><img src="images/wild-card/debug/fuzz-row1_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

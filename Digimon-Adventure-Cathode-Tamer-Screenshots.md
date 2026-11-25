@@ -37,9 +37,10 @@ Part of [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer); all
 <tr><td valign="top"><a href="images/digimon-adventure-cathode-tamer/link-play/consoleA.png"><img src="images/digimon-adventure-cathode-tamer/link-play/consoleA.png" width="224" alt="Console A: its turn, with the movement range shown"></a><br><sub>Console A: its turn, with the movement range shown</sub></td><td valign="top"><a href="images/digimon-adventure-cathode-tamer/link-play/consoleB.png"><img src="images/digimon-adventure-cathode-tamer/link-play/consoleB.png" width="224" alt="Console B: the same battlefield, told it is the opponent's turn"></a><br><sub>Console B: the same battlefield, told it is the opponent's turn</sub></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/digimon-adventure-cathode-tamer/debug/screen-4c7285b745.png"><img src="images/digimon-adventure-cathode-tamer/debug/screen-4c7285b745.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-adventure-cathode-tamer/debug/screen-4c7285b745.png"><img src="images/digimon-adventure-cathode-tamer/debug/screen-4c7285b745.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-adventure-cathode-tamer/debug/fuzz-row3_confirm.png"><img src="images/digimon-adventure-cathode-tamer/debug/fuzz-row3_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-adventure-cathode-tamer/debug/fuzz-row2_confirm.png"><img src="images/digimon-adventure-cathode-tamer/debug/fuzz-row2_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-adventure-cathode-tamer/debug/fuzz-row7_confirm.png"><img src="images/digimon-adventure-cathode-tamer/debug/fuzz-row7_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

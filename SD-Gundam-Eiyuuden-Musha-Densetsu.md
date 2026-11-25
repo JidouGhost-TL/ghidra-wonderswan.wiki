@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f000602.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f000602.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f001236.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f001236.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/opening/f002954.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/opening/f002954.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000824.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000824.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000078.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000078.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a> <a href="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000310.png"><img src="images/sd-gundam-eiyuuden-musha-densetsu/title-menus/f000310.png" width="224" alt="SD Gundam Eiyuuden: Musha Densetsu screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 42 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Musha-Densetsu-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 44 pictures: [screenshot gallery](SD-Gundam-Eiyuuden-Musha-Densetsu-Screenshots).
 
 ## Hidden features and debug menus
 

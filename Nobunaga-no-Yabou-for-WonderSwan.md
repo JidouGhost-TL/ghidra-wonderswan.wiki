@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000070.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000790.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f000970.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001134.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001214.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a> <a href="images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png"><img src="images/nobunaga-no-yabou-for-wonderswan/opening/f001394.png" width="224" alt="Nobunaga no Yabou for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 28 pictures: [screenshot gallery](Nobunaga-no-Yabou-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Nobunaga-no-Yabou-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

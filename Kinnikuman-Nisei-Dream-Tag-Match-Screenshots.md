@@ -34,9 +34,9 @@ Part of [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match); a
 <tr><td><a href="images/kinnikuman-nisei-dream-tag-match/playthrough/p007.png"><img src="images/kinnikuman-nisei-dream-tag-match/playthrough/p007.png" width="224" alt="Kinnikuman Nisei: Dream Tag Match"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (3)
 
 <table>
-<tr><td><a href="images/kinnikuman-nisei-dream-tag-match/debug/screen-e1af239593.png"><img src="images/kinnikuman-nisei-dream-tag-match/debug/screen-e1af239593.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/kinnikuman-nisei-dream-tag-match/debug/screen-e1af239593.png"><img src="images/kinnikuman-nisei-dream-tag-match/debug/screen-e1af239593.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kinnikuman-nisei-dream-tag-match/debug/fuzz-val_p1.png"><img src="images/kinnikuman-nisei-dream-tag-match/debug/fuzz-val_p1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/kinnikuman-nisei-dream-tag-match/debug/fuzz-row0_confirm.png"><img src="images/kinnikuman-nisei-dream-tag-match/debug/fuzz-row0_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

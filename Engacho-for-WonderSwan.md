@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/engacho-for-wonderswan/opening/f000058.png"><img src="images/engacho-for-wonderswan/opening/f000058.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f000734.png"><img src="images/engacho-for-wonderswan/opening/f000734.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f001010.png"><img src="images/engacho-for-wonderswan/opening/f001010.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f002304.png"><img src="images/engacho-for-wonderswan/opening/f002304.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f002444.png"><img src="images/engacho-for-wonderswan/opening/f002444.png" width="224" alt="Engacho! for WonderSwan screenshot"></a> <a href="images/engacho-for-wonderswan/opening/f004604.png"><img src="images/engacho-for-wonderswan/opening/f004604.png" width="224" alt="Engacho! for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Engacho-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 33 pictures: [screenshot gallery](Engacho-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

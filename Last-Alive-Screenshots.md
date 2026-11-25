@@ -28,9 +28,10 @@ Part of [Last Alive](Last-Alive); all games: [Home](Home). Emulator screenshots 
 <tr><td><a href="images/last-alive/playthrough/p022.png"><img src="images/last-alive/playthrough/p022.png" width="144" alt="Last Alive"></a></td><td><a href="images/last-alive/playthrough/p023.png"><img src="images/last-alive/playthrough/p023.png" width="144" alt="Last Alive"></a></td><td><a href="images/last-alive/playthrough/p024.png"><img src="images/last-alive/playthrough/p024.png" width="144" alt="Last Alive"></a></td></tr>
 </table>
 
-## Debug and hidden features (2)
+## Debug and hidden features (5)
 
 <table>
-<tr><td><a href="images/last-alive/debug/screen-7933022cf7.png"><img src="images/last-alive/debug/screen-7933022cf7.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/last-alive/debug/screen-c0f86b93b1.png"><img src="images/last-alive/debug/screen-c0f86b93b1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/last-alive/debug/screen-7933022cf7.png"><img src="images/last-alive/debug/screen-7933022cf7.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/last-alive/debug/screen-c0f86b93b1.png"><img src="images/last-alive/debug/screen-c0f86b93b1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/last-alive/title-menus/f000608.png"><img src="images/last-alive/title-menus/f000608.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/last-alive/debug/fuzz-row0_altconfirm.png"><img src="images/last-alive/debug/fuzz-row0_altconfirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/last-alive/debug/fuzz-row1_confirm.png"><img src="images/last-alive/debug/fuzz-row1_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

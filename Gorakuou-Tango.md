@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/gorakuou-tango/title-menus/f000362.png"><img src="images/gorakuou-tango/title-menus/f000362.png" width="224" alt="Gorakuou Tango! screenshot"></a> <a href="images/gorakuou-tango/opening/f001706.png"><img src="images/gorakuou-tango/opening/f001706.png" width="224" alt="Gorakuou Tango! screenshot"></a> <a href="images/gorakuou-tango/title-menus/f000542.png"><img src="images/gorakuou-tango/title-menus/f000542.png" width="224" alt="Gorakuou Tango! screenshot"></a> <a href="images/gorakuou-tango/title-menus/f000602.png"><img src="images/gorakuou-tango/title-menus/f000602.png" width="224" alt="Gorakuou Tango! screenshot"></a> <a href="images/gorakuou-tango/title-menus/f000756.png"><img src="images/gorakuou-tango/title-menus/f000756.png" width="224" alt="Gorakuou Tango! screenshot"></a> <a href="images/gorakuou-tango/title-menus/f001008.png"><img src="images/gorakuou-tango/title-menus/f001008.png" width="224" alt="Gorakuou Tango! screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 26 pictures: [screenshot gallery](Gorakuou-Tango-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 29 pictures: [screenshot gallery](Gorakuou-Tango-Screenshots).
 
 ## Hidden features and debug menus
 

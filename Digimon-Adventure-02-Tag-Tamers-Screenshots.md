@@ -33,9 +33,9 @@ Part of [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers); all
 <tr><td><a href="images/digimon-adventure-02-tag-tamers/playthrough/p028.png"><img src="images/digimon-adventure-02-tag-tamers/playthrough/p028.png" width="224" alt="Digimon Adventure 02: Tag Tamers"></a></td><td><a href="images/digimon-adventure-02-tag-tamers/playthrough/p029.png"><img src="images/digimon-adventure-02-tag-tamers/playthrough/p029.png" width="224" alt="Digimon Adventure 02: Tag Tamers"></a></td><td><a href="images/digimon-adventure-02-tag-tamers/playthrough/p030.png"><img src="images/digimon-adventure-02-tag-tamers/playthrough/p030.png" width="224" alt="Digimon Adventure 02: Tag Tamers"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (2)
 
 <table>
-<tr><td><a href="images/digimon-adventure-02-tag-tamers/debug/screen-f177438c58.png"><img src="images/digimon-adventure-02-tag-tamers/debug/screen-f177438c58.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/digimon-adventure-02-tag-tamers/debug/screen-f177438c58.png"><img src="images/digimon-adventure-02-tag-tamers/debug/screen-f177438c58.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/digimon-adventure-02-tag-tamers/debug/fuzz-row0_confirm.png"><img src="images/digimon-adventure-02-tag-tamers/debug/fuzz-row0_confirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

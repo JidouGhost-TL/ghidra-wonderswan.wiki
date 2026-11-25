@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/beatmania-for-wonderswan/opening/f000036.png"><img src="images/beatmania-for-wonderswan/opening/f000036.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000482.png"><img src="images/beatmania-for-wonderswan/title-menus/f000482.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f000914.png"><img src="images/beatmania-for-wonderswan/title-menus/f000914.png" width="144" alt="beatmania for WonderSwan screenshot"></a> <a href="images/beatmania-for-wonderswan/title-menus/f001010.png"><img src="images/beatmania-for-wonderswan/title-menus/f001010.png" width="144" alt="beatmania for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 25 pictures: [screenshot gallery](beatmania-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](beatmania-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

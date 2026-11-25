@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/wild-card/opening/f000104.png"><img src="images/wild-card/opening/f000104.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/opening/f000222.png"><img src="images/wild-card/opening/f000222.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/opening/f000274.png"><img src="images/wild-card/opening/f000274.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f000720.png"><img src="images/wild-card/title-menus/f000720.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f001308.png"><img src="images/wild-card/title-menus/f001308.png" width="224" alt="Wild Card screenshot"></a> <a href="images/wild-card/title-menus/f003422.png"><img src="images/wild-card/title-menus/f003422.png" width="224" alt="Wild Card screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 34 pictures: [screenshot gallery](Wild-Card-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 36 pictures: [screenshot gallery](Wild-Card-Screenshots).
 
 ## Hidden features and debug menus
 

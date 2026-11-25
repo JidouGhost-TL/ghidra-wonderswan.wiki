@@ -25,9 +25,10 @@ Part of [Glocal Hexcite](Glocal-Hexcite); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/glocal-hexcite/playthrough/p010.png"><img src="images/glocal-hexcite/playthrough/p010.png" width="224" alt="Glocal Hexcite"></a></td><td><a href="images/glocal-hexcite/playthrough/p011.png"><img src="images/glocal-hexcite/playthrough/p011.png" width="224" alt="Glocal Hexcite"></a></td><td><a href="images/glocal-hexcite/playthrough/p012.png"><img src="images/glocal-hexcite/playthrough/p012.png" width="224" alt="Glocal Hexcite"></a></td></tr>
 </table>
 
-## Debug and hidden features (1)
+## Debug and hidden features (4)
 
 <table>
-<tr><td><a href="images/glocal-hexcite/debug/screen-98abd23706.png"><img src="images/glocal-hexcite/debug/screen-98abd23706.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/glocal-hexcite/debug/screen-98abd23706.png"><img src="images/glocal-hexcite/debug/screen-98abd23706.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/glocal-hexcite/debug/fuzz-row1_sub_val_p5.png"><img src="images/glocal-hexcite/debug/fuzz-row1_sub_val_p5.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/glocal-hexcite/debug/fuzz-val_p1.png"><img src="images/glocal-hexcite/debug/fuzz-val_p1.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/glocal-hexcite/debug/fuzz-row0_altconfirm.png"><img src="images/glocal-hexcite/debug/fuzz-row0_altconfirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

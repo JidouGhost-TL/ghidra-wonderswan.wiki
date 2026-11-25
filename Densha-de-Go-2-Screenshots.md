@@ -33,9 +33,10 @@ Part of [Densha de Go! 2](Densha-de-Go-2); all games: [Home](Home). Emulator scr
 <tr><td><a href="images/densha-de-go-2/playthrough/p028.png"><img src="images/densha-de-go-2/playthrough/p028.png" width="224" alt="Densha de Go! 2"></a></td><td><a href="images/densha-de-go-2/playthrough/p029.png"><img src="images/densha-de-go-2/playthrough/p029.png" width="224" alt="Densha de Go! 2"></a></td><td><a href="images/densha-de-go-2/playthrough/p030.png"><img src="images/densha-de-go-2/playthrough/p030.png" width="224" alt="Densha de Go! 2"></a></td></tr>
 </table>
 
-## Debug and hidden features (3)
+## Debug and hidden features (6)
 
 <table>
 <tr><td><a href="images/densha-de-go-2/debug/screen-f559f0ca5a.png"><img src="images/densha-de-go-2/debug/screen-f559f0ca5a.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go-2/debug/screen-e842358a63.png"><img src="images/densha-de-go-2/debug/screen-e842358a63.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go-2/debug/screen-160692117f.png"><img src="images/densha-de-go-2/debug/screen-160692117f.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/densha-de-go-2/debug/fuzz-val_p25.png"><img src="images/densha-de-go-2/debug/fuzz-val_p25.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go-2/debug/fuzz-row0_altconfirm.png"><img src="images/densha-de-go-2/debug/fuzz-row0_altconfirm.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/densha-de-go-2/opening/f000418.png"><img src="images/densha-de-go-2/opening/f000418.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

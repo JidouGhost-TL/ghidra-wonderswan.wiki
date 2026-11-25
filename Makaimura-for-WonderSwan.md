@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/makaimura-for-wonderswan/opening/f000002.png"><img src="images/makaimura-for-wonderswan/opening/f000002.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f000376.png"><img src="images/makaimura-for-wonderswan/opening/f000376.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f001276.png"><img src="images/makaimura-for-wonderswan/opening/f001276.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/opening/f021950.png"><img src="images/makaimura-for-wonderswan/opening/f021950.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/title-menus/f000240.png"><img src="images/makaimura-for-wonderswan/title-menus/f000240.png" width="224" alt="Makaimura for WonderSwan screenshot"></a> <a href="images/makaimura-for-wonderswan/title-menus/f000336.png"><img src="images/makaimura-for-wonderswan/title-menus/f000336.png" width="224" alt="Makaimura for WonderSwan screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 61 pictures: [screenshot gallery](Makaimura-for-WonderSwan-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 63 pictures: [screenshot gallery](Makaimura-for-WonderSwan-Screenshots).
 
 ## Hidden features and debug menus
 

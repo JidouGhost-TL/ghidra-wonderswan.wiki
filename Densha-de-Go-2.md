@@ -14,7 +14,7 @@ Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidd
 
 <a href="images/densha-de-go-2/opening/f000058.png"><img src="images/densha-de-go-2/opening/f000058.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f000418.png"><img src="images/densha-de-go-2/opening/f000418.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f005080.png"><img src="images/densha-de-go-2/opening/f005080.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007460.png"><img src="images/densha-de-go-2/opening/f007460.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007596.png"><img src="images/densha-de-go-2/opening/f007596.png" width="224" alt="Densha de Go! 2 screenshot"></a> <a href="images/densha-de-go-2/opening/f007732.png"><img src="images/densha-de-go-2/opening/f007732.png" width="224" alt="Densha de Go! 2 screenshot"></a>
 
-Emulator screenshots of the unmodified game, from power-on and the first menus. All 47 pictures: [screenshot gallery](Densha-de-Go-2-Screenshots).
+Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Densha-de-Go-2-Screenshots).
 
 ## Hidden features and debug menus
 

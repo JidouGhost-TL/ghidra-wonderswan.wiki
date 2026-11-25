@@ -30,10 +30,10 @@ Part of [beatmania for WonderSwan](beatmania-for-WonderSwan); all games: [Home](
 <tr><td valign="top"><a href="images/beatmania-for-wonderswan/link-play/consoleA.png"><img src="images/beatmania-for-wonderswan/link-play/consoleA.png" width="224" alt="Both consoles show the same screen: versus play in progress"></a><br><sub>Both consoles show the same screen: versus play in progress</sub></td></tr>
 </table>
 
-## Debug and hidden features (4)
+## Debug and hidden features (6)
 
 <table>
 <tr><td><a href="images/beatmania-for-wonderswan/opening/f000216.png"><img src="images/beatmania-for-wonderswan/opening/f000216.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/opening/f000428.png"><img src="images/beatmania-for-wonderswan/opening/f000428.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
-<tr><td><a href="images/beatmania-for-wonderswan/debug/screen-2c69f6fa84.png"><img src="images/beatmania-for-wonderswan/debug/screen-2c69f6fa84.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/beatmania-for-wonderswan/debug/screen-2c69f6fa84.png"><img src="images/beatmania-for-wonderswan/debug/screen-2c69f6fa84.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/debug/fuzz-row0_altconfirm.png"><img src="images/beatmania-for-wonderswan/debug/fuzz-row0_altconfirm.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/beatmania-for-wonderswan/debug/fuzz-val_p1.png"><img src="images/beatmania-for-wonderswan/debug/fuzz-val_p1.png" width="144" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 

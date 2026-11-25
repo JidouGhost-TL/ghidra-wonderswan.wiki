@@ -43,9 +43,10 @@ Part of [Final Lap 2000](Final-Lap-2000); all games: [Home](Home). Emulator scre
 <tr><td><a href="images/final-lap-2000/online/dial-config.png"><img src="images/final-lap-2000/online/dial-config.png" width="224" alt="Final Lap 2000"></a></td><td><a href="images/final-lap-2000/online/ranking-communication.png"><img src="images/final-lap-2000/online/ranking-communication.png" width="224" alt="Final Lap 2000"></a></td><td><a href="images/final-lap-2000/online/ranking-table.png"><img src="images/final-lap-2000/online/ranking-table.png" width="224" alt="Final Lap 2000"></a></td></tr>
 </table>
 
-## Debug and hidden features (3)
+## Debug and hidden features (4)
 
 <table>
 <tr><td><a href="images/final-lap-2000/debug/debug-boot-continues-course-select.png"><img src="images/final-lap-2000/debug/debug-boot-continues-course-select.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/final-lap-2000/debug/debug-boot-continues-title.png"><img src="images/final-lap-2000/debug/debug-boot-continues-title.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td><td><a href="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png"><img src="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
+<tr><td><a href="images/final-lap-2000/title-menus/f000698.png"><img src="images/final-lap-2000/title-menus/f000698.png" width="224" alt="Debug or hidden feature (may show a patched game)"></a><br><sub>Debug or hidden feature (may show a patched game)</sub></td></tr>
 </table>
 
