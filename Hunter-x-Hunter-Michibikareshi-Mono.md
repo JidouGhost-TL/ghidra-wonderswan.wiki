@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-force.ips" "<rom>" --output "<patched>"
+```
+
 A debug version of the OPTION screen. Instead of COLOR BAR, MINI GAME LEVEL and PASSWORD it lists SOUND (BGM/SE sound test: X2/X4 change the number, X3 moves to SE, A plays), BATTL and MINI (ON/OFF cheat switches), KEY and EVENT (editors for the game's story switches: X2/X4 step the switch number by 1, X1/X3 by 10, and the switch's OFF/ON state is shown) and SCLEEN (A shows colour bars, A again plays an event scene). X1/X3 move between rows, A enters a row, B leaves it. Debug mode also shows the hidden hunter/spider/Jenny point counters as numbers. The game disables it with a skipped check that set it when B was held at power-on; this patch forces it on, another patch restores the hold-B check (see below).
 
 **How to get there** (with the patch applied):
@@ -49,6 +53,10 @@ A debug version of the OPTION screen. Instead of COLOR BAR, MINI GAME LEVEL and 
 
 **Needs a patch:** [download debug-bootcombo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-bootcombo.ips) (15 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-bootcombo.ips" "<rom>" --output "<patched>"
+```
+
 The same debug OPTION screen as above, but this patch restores the game's own switch instead of forcing debug mode on: the game turns debug mode on only when B is held at power-on, so with this patch applied the game plays normally unless you hold B.
 
 **How to get there** (with the patch applied):
@@ -64,6 +72,10 @@ The same debug OPTION screen as above, but this patch restores the game's own sw
 ### Control all battle slots (BATTL)
 
 **Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
+
+```sh
+swankit patch apply "debug-force.ips" "<rom>" --output "<patched>"
+```
 
 The BATTL switch on the debug options screen. With it ON, the player gives commands for all four battle slots, including those normally run by the game.
 
@@ -86,6 +98,10 @@ The BATTL switch on the debug options screen. With it ON, the player gives comma
 
 **Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
 
+```sh
+swankit patch apply "debug-force.ips" "<rom>" --output "<patched>"
+```
+
 With the MINI switch ON on the debug options screen, the opponent in the Nen push mini-game never pushes back.
 
 **How to get there** (with the patch applied):
@@ -107,6 +123,10 @@ With the MINI switch ON on the debug options screen, the opponent in the Nen pus
 
 **Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
 
+```sh
+swankit patch apply "debug-force.ips" "<rom>" --output "<patched>"
+```
+
 In debug mode the slot mini-game shows its hidden bonus lamps; with the MINI switch ON you can also pick the bonus yourself.
 
 **How to get there** (with the patch applied):
@@ -127,6 +147,10 @@ In debug mode the slot mini-game shows its hidden bonus lamps; with the MINI swi
 ### Tailing and auction mini-games: fast step (MINI)
 
 **Needs a patch:** [download debug-force.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-michibikareshi-mono/debug-force.ips) (14 bytes) · From the game code only, not tested in play.
+
+```sh
+swankit patch apply "debug-force.ips" "<rom>" --output "<patched>"
+```
 
 With the MINI switch ON on the debug options screen, the tailing and auction mini-games advance in fast steps.
 
@@ -222,6 +246,12 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Hunter_X_Hunter_-_Michibikareshi_Mono_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game has four save files: AUTO SAVE and FILE I, II and III, kept on the cartridge.
@@ -266,6 +296,11 @@ Together the entries span 2,596,325 of the ROM's 4,194,304 bytes.
 - **Font:** Font banks at ROM offsets 0x3A0000 and 0x3B0000 each contain 512 glyph slots in 16 × 16 cells.
 
 **Download the map:** [asset map (JSON, 411,350 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-michibikareshi-mono/asset-map.json), for the retail ROM with CRC32 `9402bca9`, SHA-256 `a24d5b98e6657b2f14ba914712558dc2bbf07239de3af33cb5b0c41de70a2009`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
 
 **Limits:** The map covers the listed graphics and fonts. The script and sound formats described below have separate readers.
 

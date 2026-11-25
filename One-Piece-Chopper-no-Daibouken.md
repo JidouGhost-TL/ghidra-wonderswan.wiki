@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-chopper-no-daibouken/debug-menu.ips) (17 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
+
 A complete developer menu titled "Debug Menu", stamped 2003/09/13, with the rows Game, Action, MiniGame, Boss, Option, Sound and SRAM. Game starts the normal game; Action opens a Scene Menu (scene, floor and companion) to start any stage; MiniGame lists the mini-games with their levels; Boss opens a Boss Select list that starts a boss fight; Option opens the in-game menu (items, mixing, settings); Sound opens a sound test for music and effects; SRAM erases all save data after a confirmation.
 
 **How to get there** (with the patch applied):
@@ -64,6 +68,12 @@ A complete developer menu titled "Debug Menu", stamped 2003/09/13, with the rows
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-chopper-no-daibouken/one-piece-chopper-no-daibouken.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "From_TV_Animation_One_Piece_-_Chopper_no_Daibouken_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

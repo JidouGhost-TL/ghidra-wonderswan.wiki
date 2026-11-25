@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/inuyasha-fuuun-emaki/debug.ips) (50 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
 A complete developer test program left in the cartridge, dated 2002-06-24 on its screen. Its menu offers Graphic Test (a viewer for player, enemy and effect sprites and their animations), Sound Test, Normal Game Start (pick a field, enemy type, enemy, player character and team option, then fight that battle), Battle Game Start (a two-player link battle) and Exit, plus a DebugFlag value whose bits switch on slow, sound all off, 2p pad emu, invincible and max magic. The released game never starts it; the patch makes the console start it when START is held at power-on.
 
 **How to get there** (with the patch applied):
@@ -57,6 +61,12 @@ A complete developer test program left in the cartridge, dated 2002-06-24 on its
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Inuyasha_-_Fuuun_Emaki_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - This game saves by itself at story points; there is no save menu.
@@ -72,6 +82,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:834d`; reads `4000:84f8`.
 
 **What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char level (x5), char record +06  +0D (x5), char XP to next level (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

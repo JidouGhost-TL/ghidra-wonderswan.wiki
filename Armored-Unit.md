@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
 A text list of developer shortcuts headed "Alpha->SampleMasterMode": jumps to game parts (Debug->Logo, Title, Menu, Mgame, Tuneup, UnitSelect, StageSelect, Story, Ending), OS return entries (OS->Return.Main, OS->Return.BOM) and system tools (Sys->ipmes, debug, console, memory). The list scrolls; X1 / X3 move the cursor and A runs a row. The console entry opens a "SW8000EX Console Ver 1.00b" login prompt; Debug->Title jumps to the normal title screen; StageSelect only gives a white screen.
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ A text list of developer shortcuts headed "Alpha->SampleMasterMode": jumps to ga
 ### Message test (IP_MES test program)
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
 
 A developer test program titled "IP_MES test program level1.00", opened from the developer menu tree. It shows an EntryList and an "Initialize" option (RIGHT+LEFT+A); what it tests in detail is not recorded.
 
@@ -70,6 +78,10 @@ A developer test program titled "IP_MES test program level1.00", opened from the
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
 A developer memory test titled "Memory test program level1.00" that shows the memory size (1024 bytes), the save RAM address (096Eh) and a list of memory blocks, with an "Initialize" option (RIGHT+LEFT+A).
 
 **How to get there** (with the patch applied):
@@ -90,6 +102,10 @@ A developer memory test titled "Memory test program level1.00" that shows the me
 ### Hardware check screen (Swan OS system check)
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/armored-unit/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
 
 A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Special Version" / "Swan OS level2.13". It has three live sections: "pad check!!" (button input), "system check!!" (counters) and "sound check!!".
 
@@ -114,6 +130,13 @@ A hidden check screen from Sammy's shared "Swan OS" system, headed "Sammy Specia
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/armored-unit/armored-unit.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** Tested edit: Music (BGM) (field 3), on (1) to off (0), with Swankit v0.1.1. Give it as `--value` `[0]`. Restore from your backup: reversing the edit after the game has saved again does not undo the game's other changes. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Armored_Unit_Japan" "<save-file>" --json
+swankit save set "Armored_Unit_Japan" "<save-file>" --field 3 --value '[0]' --output "<edited-save>"
+```
 
 **How to save and load:**
 

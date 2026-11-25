@@ -32,6 +32,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Wasabi_Produce_-_Street_Dancer_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game keeps everything in battery-backed cartridge memory; story progress is kept automatically after each cleared stage, and CONTINUE on the title menu resumes it.
@@ -45,6 +51,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** None. The save has no checksum or CRC: power-on validation is only the 5-byte signature "UCHI!" at SRAM 0x958 (checked by 4000:b730, called from boot code 4000:00dd); any mismatch wipes the whole save area to defaults via 4000:b764, which writes the signature last.
 
 **What the save holds:** 48 fields are mapped, including work memory, frame counter, signature, learned moves, level, score table, score, score dancer, score name, step data slots, slot used, slot rating, slot name, slot routine and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

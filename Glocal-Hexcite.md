@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download scene1-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/glocal-hexcite/scene1-boot.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene1-boot.ips" "<rom>" --output "<patched>"
+```
+
 SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
 
 **How to get there** (with the patch applied):
@@ -33,6 +37,19 @@ SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
 **What you should see:** SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
 
 **How to leave:** not recorded; switching the console off always works.
+
+## Sampled sound
+
+**SDK two-byte-cell sound driver:** Uses the standard WonderSwan SDK two-byte-cell sound driver. Verified tick-for-tick against Mesen 2 across nine music and sound-effect sequences.
+
+Verified on captured sequences; uncaptured tracks or interactive transitions remain unchecked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

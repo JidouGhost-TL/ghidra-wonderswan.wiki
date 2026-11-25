@@ -69,6 +69,12 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Adventure_02_-_Tag_Tamers_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - In the field, press A with nothing to talk to: the menu opens (じょうたい / じんけい / アイテム / セーブ / アーマー / やめる).

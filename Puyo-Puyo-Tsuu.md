@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "service-menu.ips" "<rom>" --output "<patched>"
+```
+
 An INPUT TEST screen inside the hidden option menu. It lists UP, DOWN, LEFT, RIGHT, START, TRG-A and TRG-B and shows ON next to each button while it is held, plus a COMU STATUS line for the link cable.
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ An INPUT TEST screen inside the hidden option menu. It lists UP, DOWN, LEFT, RIG
 ### Hidden option menu
 
 **Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "service-menu.ips" "<rom>" --output "<patched>"
+```
 
 A hidden OPTION MODE menu with EXIT, VS.COM (computer strength), NUMBER OF SETS, KEY ASSIGNMENT, I/O TEST (input test, sound test and more) and GAME SETTING (rule settings such as MARGIN, RULE HENKA, SOUSAI, TOKOTON ITEM/HARD and CUSTOM). The code is complete in the game; the patch points the game's start-up at it. X1 / X3 choose a row, X2 / X4 change a setting, A opens a sub-menu.
 
@@ -70,6 +78,10 @@ A hidden OPTION MODE menu with EXIT, VS.COM (computer strength), NUMBER OF SETS,
 ### Sound test
 
 **Needs a patch:** [download service-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puyo-puyo-tsuu/service-menu.ips) (15 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "service-menu.ips" "<rom>" --output "<patched>"
+```
 
 The SOUND TEST row of the hidden I/O TEST menu plays music and sounds by number.
 

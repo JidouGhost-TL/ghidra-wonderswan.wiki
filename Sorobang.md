@@ -34,6 +34,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Sorobang_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves by itself to the cartridge; there is no save command.
@@ -45,6 +51,15 @@ Lead only, not a usable feature. A working route has not been documented; these 
 The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 **What the save holds:** 15 fields are mapped, including magic, rank tables, controls, block type, difficulty, sound select, sound test, bgm off, bgm seg, checksum, last mode, n/a.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

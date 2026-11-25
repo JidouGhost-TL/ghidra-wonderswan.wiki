@@ -20,7 +20,7 @@ One row per cartridge version with a save format or partial save-map notes, as c
 | [Chaos Gear: Michibikareshi Mono](Chaos-Gear-Michibikareshi-Mono#save-data) | battery-backed SRAM on the cartridge | [save map](Chaos-Gear-Michibikareshi-Mono-Save-map) | untested |
 | [Chou Denki Card Battle: Youfu Makai](Chou-Denki-Card-Battle-Youfu-Makai#save-data) | battery-backed SRAM on the cartridge | [save map](Chou-Denki-Card-Battle-Youfu-Makai-Save-map) | – |
 | [D's Garage 21 Koubo Game: Tane o Maku Tori](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori#save-data) | an EEPROM on the cartridge | [save map](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Save-map) | – |
-| [Dicing Knight.](Dicing-Knight#save-data) | battery-backed SRAM on the cartridge | [save map](Dicing-Knight-Save-map) | – |
+| [Dicing Knight.](Dicing-Knight#save-data) | battery-backed SRAM on the cartridge | [save map](Dicing-Knight-Save-map) | untested |
 | [Digimon Adventure (Campaign Limited Version)](Digimon-Adventure-Campaign-Limited-Version#save-data) | battery-backed SRAM on the cartridge | [save map](Digimon-Adventure-Campaign-Limited-Version-Save-map) | untested |
 | [Digimon Adventure 02: D1 Tamers](Digimon-Adventure-02-D1-Tamers#save-data) | battery-backed SRAM on the cartridge | [save map](Digimon-Adventure-02-D1-Tamers-Save-map) | [tested, later build](Swankit-Saves#tested-edits) |
 | [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers#save-data) | battery-backed SRAM on the cartridge | [save map](Digimon-Adventure-02-Tag-Tamers-Save-map) | untested |
@@ -46,7 +46,7 @@ One row per cartridge version with a save format or partial save-map notes, as c
 | [Front Mission](Front-Mission#save-data) | battery-backed SRAM on the cartridge | [save map](Front-Mission-Save-map) | untested |
 | [Gekitou! Crush Gear Turbo: Gear Champion League](Gekitou-Crush-Gear-Turbo-Gear-Champion-League#save-data) | battery-backed SRAM on the cartridge | [save map](Gekitou-Crush-Gear-Turbo-Gear-Champion-League-Save-map) | [tested, v0.1.1](Swankit-Saves#tested-edits) |
 | [Gomoku Narabe & Reversi Touryuumon](Gomoku-Narabe-and-Reversi-Touryuumon#save-data) | battery-backed SRAM on the cartridge | [save map](Gomoku-Narabe-and-Reversi-Touryuumon-Save-map) | untested |
-| [Gorakuou Tango!](Gorakuou-Tango#save-data) | an EEPROM on the cartridge | [save map](Gorakuou-Tango-Save-map) | – |
+| [Gorakuou Tango!](Gorakuou-Tango#save-data) | an EEPROM on the cartridge | [save map](Gorakuou-Tango-Save-map) | untested |
 | [Gransta Chronicle](Gransta-Chronicle#save-data) | battery-backed SRAM on the cartridge | [save map](Gransta-Chronicle-Save-map) | untested |
 | [Guilty Gear Petit 2](Guilty-Gear-Petit-2#save-data) | battery-backed SRAM on the cartridge | [save map](Guilty-Gear-Petit-2-Save-map) | – |
 | [Gunpey EX](Gunpey-EX#save-data) | an EEPROM on the cartridge | [save map](Gunpey-EX-Save-map) | [tested, v0.1.1](Swankit-Saves#tested-edits) |

@@ -60,7 +60,21 @@ Together the entries span 64 of the ROM's 4,194,304 bytes.
 
 **Download the map:** [asset map (JSON, 403 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-kagome-no-yume-nikki/asset-map.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
 **Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

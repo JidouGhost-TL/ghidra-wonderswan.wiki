@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Dokodemo_Hamster_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game has one save. In the cage, press A to open the action bar, choose the System icon (far right), then Save and answer Yes.
@@ -42,6 +48,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. There is no checksum: the only protection is a 5-byte marker (2F 40 19 1F F7) at save offset 0x320, written from the game program on every save (8000:7025) and compared at the title screen (8000:6FEB). If the marker matches, the title cursor starts on Continue; if not, it starts on New game. Loading is a plain copy with no validation.
 
 **What the save holds:** 39 fields are mapped, including word table, word text, word meaning, save magic, word count, fullness, happiness, room dirt, clock, day, hamster name, tricks learned, seen letters, mail name and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mikeneko-holmes-ghost-panic/debug.ips) (51 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
 A hidden menu headed "DEBUG_MODE" with four rows: JUMP (start the game at a chosen story scene, picked by an area letter and a number), SOUND (pick a music track, shown as S011 and up), F L G (listed, but A does nothing on it) and EXIT. The menu code is complete in the game but nothing calls it; the patch adds the missing call during start-up. There are 13 areas: K, SA, E, A2X, SSA, A3Y, SB, B, B3X, A, D, D2Y and OP. The number is a three-digit scene and a two-digit variant; numbers that work include K 001 01, K 001 02, K 002 01, SA 002 01 and E 002 01. A number that does not exist in that area does nothing.
 
 **How to get there** (with the patch applied):
@@ -49,6 +53,19 @@ A hidden menu headed "DEBUG_MODE" with four rows: JUMP (start the game at a chos
 <tr><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/sound-edit.png"><img src="images/mikeneko-holmes-ghost-panic/debug/sound-edit.png" width="224" alt="SOUND: the sound number S011 selected."></a><br><sub>SOUND: the sound number S011 selected.</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png"><img src="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png" width="224" alt="EXIT: the normal start-up follows (the publisher logo)."></a><br><sub>EXIT: the normal start-up follows (the publisher logo).</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-002-01.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-002-01.png" width="224" alt="JUMP set to area SA, scene 002, variant 01."></a><br><sub>JUMP set to area SA, scene 002, variant 01.</sub></td></tr>
 <tr><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-landed.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-landed.png" width="224" alt="A on SA 002 01: the game jumps to a story scene of area SA."></a><br><sub>A on SA 002 01: the game jumps to a story scene of area SA.</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-e-landed.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-e-landed.png" width="224" alt="JUMP E 002 01 lands in a story scene of area E."></a><br><sub>JUMP E 002 01 lands in a story scene of area E.</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-invalid.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-invalid.png" width="224" alt="K 003 01 does not exist in area K: A does nothing and the menu stays."></a><br><sub>K 003 01 does not exist in area K: A does nothing and the menu stays.</sub></td></tr>
 </table>
+
+## Sampled sound
+
+**SDK two-byte-cell sound driver:** Uses the standard WonderSwan SDK two-byte-cell sound driver. Verified tick-for-tick against Mesen 2 across captured music and sound-effect sequences.
+
+Verified on captured sequences; full soundtrack coverage outside those captures remains unchecked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

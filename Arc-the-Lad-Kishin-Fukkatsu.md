@@ -29,6 +29,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-mode-select.ips" "<rom>" --output "<patched>"
+```
+
 A leftover developer hub titled "== DEBUG MODE SELECT ==" with the build date and time at the top. It picks one of seven modes by number: 00 AREAMAP (the normal game, world map), 01 MAP & CHARACTER, 02 EFFECT, 03 MESSAGE VIEW (empty, does nothing), 04 V&P DEMO, 05 SOUND and 06 BATTLE. X2 / X4 change MODE NO.; START enters the mode shown.
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ A leftover developer hub titled "== DEBUG MODE SELECT ==" with the build date an
 ### Battle setup (BATTLE DEBUG MODE)
 
 **Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-mode-select.ips" "<rom>" --output "<patched>"
+```
 
 Starts any battle directly: choose the battle map, three party members with their levels, and a battle mode. Default shows MAP NOARISU NO MORI with ELC, LIEZA and SHU. X3 moves between rows and X2 / X4 change the value.
 
@@ -70,6 +78,10 @@ Starts any battle directly: choose the battle map, three party members with thei
 
 **Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-mode-select.ips" "<rom>" --output "<patched>"
+```
+
 A test screen for spell and battle effects: pick an effect number (EFCT NO., each with a name such as 0010 SLEEPWIND3, 0020 CONFUSION3, 0021 FORCERING1) plus the map and character to show it on, then play it.
 
 **How to get there** (with the patch applied):
@@ -90,6 +102,10 @@ A test screen for spell and battle effects: pick an effect number (EFCT NO., eac
 ### Map and character warp (MAP & CHARA DEBUG MODE)
 
 **Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-mode-select.ips" "<rom>" --output "<patched>"
+```
 
 A warp screen: choose a map type and number, X/Y start position, the character and an action type, then jump straight onto that map. Example fields: MAP TYPE 02 - TOWN, MAP NO. 00 - RINO, CHR NO. 00 - ELC. X1 / X3 move the cursor; A raises the selected value by one and B lowers it (X2 / X4 do nothing here). Changing MAP TYPE or MAP NO. also sets MAP X/Y to that map's start point; unused map numbers are skipped.
 
@@ -113,6 +129,10 @@ A warp screen: choose a map type and number, X/Y start position, the character a
 
 **Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-mode-select.ips" "<rom>" --output "<patched>"
+```
+
 A sound test with a BGM (music) number and an SE (sound effect) number. As the on-screen help "A:Y4<BGM>Y2 / B:X4<SE>X2" says: Y4 / Y2 change the BGM number and A plays it; X4 / X2 change the SE number and B plays it.
 
 **How to get there** (with the patch applied):
@@ -133,6 +153,10 @@ A sound test with a BGM (music) number and an SE (sound effect) number. As the o
 ### Demo player (V&P DEMO DEBUG MODE)
 
 **Needs a patch:** [download debug-mode-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/arc-the-lad-kishin-fukkatsu/debug-mode-select.ips) (290 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-mode-select.ips" "<rom>" --output "<patched>"
+```
 
 A screen that selects a story demo by number (DEMO NO.) and plays it.
 
@@ -167,6 +191,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/arc-the-lad-kishin-fukkatsu/arc-the-lad-kishin-fukkatsu.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Arc_the_Lad_-_Kishin_Fukkatsu_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

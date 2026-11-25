@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "combined-v2.ips" "<rom>" --output "<patched>"
+```
+
 A developer screen titled "DEBUG NETWORK" for testing two consoles over the link cable. It shows READY; pressing A switches to WAIT NET SYNC while it waits for the other console.
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ A developer screen titled "DEBUG NETWORK" for testing two consoles over the link
 
 **Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "combined-v2.ips" "<rom>" --output "<patched>"
+```
+
 A leftover developer screen showing the build label "ROM VER.0.031 02/05/27" and a six-digit number whose meaning is not known. With this patch it is also the starting point for the other two developer screens: START opens the stage select, A the link cable test.
 
 **How to get there** (with the patch applied):
@@ -66,6 +74,10 @@ A leftover developer screen showing the build label "ROM VER.0.031 02/05/27" and
 ### Stage select (battle test)
 
 **Needs a patch:** [download combined-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-grand-battle-swan-colosseum/combined-v2.ips) (70 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combined-v2.ips" "<rom>" --output "<patched>"
+```
 
 A developer screen that lists 12 stages, each started by its own button: STAGE01-04 by Y1-Y4, STAGE05-08 by X1-X4, STAGE09 by A, STAGE10 by B, STAGE11 by START+A, STAGE12 by START+B. The battle starts at once on the chosen stage.
 
@@ -92,6 +104,15 @@ A developer screen that lists 12 stages, each started by its own button: STAGE01
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Developer switch names (no way in)**: The game still holds the names of 12 developer switches, such as skipping scenes, showing everything, playing every sound, a fixed random seed, a maximum gauge setting and a link-play counter. The code that reads these switches has not been found, so they cannot be turned on yet. (not reachable yet; lead only)
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

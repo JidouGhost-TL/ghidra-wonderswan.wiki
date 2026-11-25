@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Super_Robot_Taisen_Compact_2_-_Dai-3-bu_-_Ginga_Kessen_Hen_Japan_Rev_2" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Save between battles: on the intermission screen choose Data Save (データセーブ), pick Data 1 or Data 2 and answer Yes (はい).

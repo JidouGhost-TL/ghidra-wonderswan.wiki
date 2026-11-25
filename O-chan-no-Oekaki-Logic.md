@@ -34,6 +34,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Ou-chan_no_Oekaki_Logic_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge only when you choose to; there is no automatic save.

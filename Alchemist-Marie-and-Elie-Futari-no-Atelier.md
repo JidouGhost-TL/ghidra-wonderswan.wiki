@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Alchemist_Marie_Elie_-_Futari_no_Atelier_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Save from the workshop: open the command menu, choose System, then Save.

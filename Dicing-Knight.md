@@ -33,6 +33,14 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Save map:** [Dicing Knight. save map](Dicing-Knight-Save-map) documents the verified file directory.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Dicing_Knight_Japan" "<save-file>" --json
+```
+
 **Checksum:** A checksum for Dicing Knight's gameplay file contents remains unverified.
 
 **Cartridge SRAM file directory:** In the checked 256 KiB cartridge SRAM images, the `ram0` file directory is in bank 3 and the file contents are in bank 0. The directory uses 64-byte entries and allocates space in 128-byte blocks. Each entry records the file's actual length separately from its allocated space.

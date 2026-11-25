@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download menu-wrap-scene4.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digimon-ver-wonderswan/menu-wrap-scene4.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "menu-wrap-scene4.ips" "<rom>" --output "<patched>"
+```
+
 18-field digimon record editor (cage, status, lifespan, training, hunger, sleep, battles, wins ...) with SET!! feedback.
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,12 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-ver-wonderswan/digimon-ver-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_-_Ver_WonderSwan_Hong_Kong_En" "<save-file>" --json
+```
 
 **How to save and load:**
 

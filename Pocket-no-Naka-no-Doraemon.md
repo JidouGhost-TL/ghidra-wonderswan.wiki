@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Pocket_no_Naka_no_Doraemon_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves by itself: the cartridge memory is updated automatically each time the story reaches a checkpoint. There is no save menu to use.
@@ -61,7 +67,21 @@ Together the entries span 224 of the ROM's 4,194,304 bytes.
 
 **Download the map:** [asset map (JSON, 795 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `2b61bb2b`, SHA-256 `599e43a86f4942d8689450050bed827e20ceda672ca4c0f5cfd47cfdce579077`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
 **Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Online features
 

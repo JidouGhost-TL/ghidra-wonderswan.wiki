@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download debug-script.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-stand/debug-script.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-script.ips" "<rom>" --output "<patched>"
+```
+
 A developer settings menu titled デバッグ設定 with the rows 設定おわり (done), シナリオ開始章 (starting chapter: chapters ① to ⑦, ラストバトルから or エンディング), てきのつよさ (enemy strength: ふつう or よわい), おんがく (music: ならす or ならさない) and サウンドテスト. The menu is still in the game but never shown; the patch (1 byte) makes the game start it instead of the title at every power-on.
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ A developer settings menu titled デバッグ設定 with the rows 設定おわ�
 ### Sound test (サウンドテスト)
 
 **Needs a patch:** [download debug-script.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-stand/debug-script.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-script.ips" "<rom>" --output "<patched>"
+```
 
 The サウンドテスト item of the developer settings menu lists the game's music by name over five pages (タイトル, オープニング, ロワ城 and more, then numbered entries 201-209), followed by sound-effect pages (SE00 with +0 to +4, SE05 with +5 to +9, and so on). 次のページ moves to the next page.
 
@@ -78,6 +86,12 @@ The サウンドテスト item of the developer settings menu lists the game's m
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Last_Stand_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Last Stand saves to battery memory in the cartridge; it has four save files.
@@ -104,6 +118,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Shift-JIS text reader:** The text reader at 2000:9C4F (ROM offset 0x129C4F) reads plain Shift-JIS strings terminated by the two-byte word 0xFFFF, dispatches '$' control codes through a table at CS:9D0C, and looks up each character by a linear first-match search of the glyph table at 8000:0000. In an emulated test, an in-place same-length edit of one four-character opening string (at ROM offset 0x1809FB, updating only that eight-byte slot and the cartridge checksum) changed only that displayed line during its active frames and matched the unmodified game from frame 2380 onward; over-length replacement was refused.
 
 This documents the verified text reader behavior and a single same-length in-place edit using characters already in the glyph table. Because glyph lookup is linear, replacing characters with different table positions can change rendering timing; strings that end on an odd byte count also require care around word boundaries. Full script coverage, pointer repointing, and arbitrary text expansion remain unverified.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Technical notes
 

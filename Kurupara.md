@@ -52,6 +52,13 @@ A hidden button combination at power-on that erases the game's save data on the 
 
 **Editing status:** Tested edit: Problem progress (field 8), 2 to 1, with Swankit v0.1.1. Give it as `--value` `[1,0]`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kurupara_Japan_Rev_1" "<save-file>" --json
+swankit save set "Kurupara_Japan_Rev_1" "<save-file>" --field 8 --value '[1,0]' --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - Kurupara! saves automatically to the cartridge. Solving a problem in the
@@ -66,6 +73,15 @@ The cartridge header declares EEPROM on the cartridge (2 KB).
 
 **Editing and resuming the problem collection:** An edited cartridge save opened Problem 1. Solving it advanced the game to Problem 2, which appeared again after a fresh start. Leaving out the final move kept the save at Problem 1. Restoring the original cartridge save also brought back Problem 2.
 Checked on the Japanese revision 1 through Problem 2.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

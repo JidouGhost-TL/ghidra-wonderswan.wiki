@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "From_TV_Animation_One_Piece_-_Treasure_Wars_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the battery memory in the cartridge (a small record of progress flags is also stored in the console).

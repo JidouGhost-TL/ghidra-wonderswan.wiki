@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Langrisser_Millennium_WS_-_The_Last_Century_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Saving is done by hand from the preparation menu before each battle: choose Save, then Yes; the game answers that it saved. No file choice is offered there; it always uses the first save file.
@@ -48,6 +54,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Counted group-0C records:** The group-0C pointer at ROM offset 0x50030 resolves to 0x80000, where seven little-endian 16-bit offsets point to counted records covering the region from 0x8000E to just before 0x873EC. During one captured run, the index-0 record at 0x83476 began with the little-endian count 0x0164 (356); the game copied 356 16-byte units (5,696 bytes) from 0x83478 through 0x84AB7 to RAM 0x2010 through 0x364F, with the complete source and destination body matching. A captured screen shows 77 distinct 8 × 8 pixel patterns from this record at 77 separate background positions.
 
 Only index 0 has been observed being copied; the other six records are supported by static table and boundary checks. The screen matches do not establish the original palette, display settings, or the meaning of the full record.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

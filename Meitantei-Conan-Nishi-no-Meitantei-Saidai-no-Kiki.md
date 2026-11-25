@@ -57,6 +57,12 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Meitantei_Conan_-_Nishi_no_Meitantei_Saidai_no_Kiki_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge's battery-backed memory automatically; there is no save menu.
@@ -81,6 +87,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Compressed resource reader:** A reader at ROM offset 0x3BAB reads the decoded length from the header at byte four. Starting at byte 16, it uses each flag byte from high bit to low bit to choose literal bytes or copies from the output already written. A 7,328-byte block at ROM offset 0x188047 reproduces all 8,192 bytes of one captured memory region.
 
 This establishes a complete decode for that block. The captured memory does not identify the exact loader call or the block's role on screen.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

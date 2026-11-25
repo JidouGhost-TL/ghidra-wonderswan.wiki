@@ -29,6 +29,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
 An eight-row developer menu: GAME MODE, an unnamed row (------), MAIN MAP, SUB MAP, BGM TEST, SE TEST, TELOP MODE and BATTLE MODE, each with a number beside it. X1 / X3 choose a row, X2 / X4 change its number, A enters it. GAME MODE opens a field map with a unit on it; A on the unnamed row does nothing. The menu is complete in the game; the patch changes one start-up value so the game opens in it.
 
 **How to get there** (with the patch applied):
@@ -49,6 +53,10 @@ An eight-row developer menu: GAME MODE, an unnamed row (------), MAIN MAP, SUB M
 ### Battle setup
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
 
 The BATTLE MODE row of the developer menu opens a battle setup sheet with two sides, each with MS (mobile suit), PILOT, COMMAND, BG (background) and LEVEL, plus SCENARIO, EVENT, TURN and HOUI rows. X1 / X3 move between rows (X1 from MS wraps to HOUI). On the MS row, X2 opens an information window for the suit (for example God Gundam with its attacks). A starts the battle as set up.
 
@@ -71,6 +79,10 @@ The BATTLE MODE row of the developer menu opens a battle setup sheet with two si
 ### Map viewers
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
 
 The MAIN MAP and SUB MAP rows of the developer menu show a chosen map by number, with a coordinate box on screen. Inside a map, X2 scrolls the view and A switches to a darker palette. It does not start the game on that map.
 
@@ -95,6 +107,10 @@ The MAIN MAP and SUB MAP rows of the developer menu show a chosen map by number,
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
 The BGM TEST (music) and SE TEST (sound effects) rows of the developer menu play a sound by number.
 
 **How to get there** (with the patch applied):
@@ -115,6 +131,10 @@ The BGM TEST (music) and SE TEST (sound effects) rows of the developer menu play
 ### Debug mode select (story scenes)
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-emotional-jam/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
 
 The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the hint "[PUSH A ... RUN]". X3 / X1 step through the choices TITLE, SCENARIO, START1-1, START1-2, START1-3 and more; A runs the chosen one. TITLE goes to the normal title menu, SCENARIO plays the opening narration, START1-1 a scrolling story text.
 
@@ -144,6 +164,12 @@ The TELOP MODE row opens a screen headed "DEBUG MODE" with a SELECT box and the 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_-_Emotional_Jam_Japan_Rev_3" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - This game saves to the cartridge's battery-backed memory, one save only.
@@ -165,6 +191,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. Validity is a 10-byte magic 'ｺﾝﾃｨﾆｭｰ･OK' at SRAM 0x5E60, written last by the save routine (e000:cb17) and compared against ROM e000:cba1 by the checker (e000:caed), with a mismatch or blank memory making the title Continue option do nothing; a separate 20-byte format signature at 0x7FEC is checked at reset (e000:c920), and on mismatch the whole 32 KB is wiped and reformatted (e000:c960).
 
 **What the save holds:** 51 fields are mapped, including live battle state, resume magic, resume screen, scenario number, funds side, income structures, income record7 trunc, turns left, battle state, unlock flags, format signature, not used.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

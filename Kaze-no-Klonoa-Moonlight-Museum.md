@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download soundtest-ab-hook.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kaze-no-klonoa-moonlight-museum/soundtest-ab-hook.ips) (59 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "soundtest-ab-hook.ips" "<rom>" --output "<patched>"
+```
+
 Orphan sound-test digit menu drawn over gameplay.
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,12 @@ Orphan sound-test digit menu drawn over gameplay.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/kaze-no-klonoa-moonlight-museum/kaze-no-klonoa-moonlight-museum.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kaze_no_Klonoa_-_Moonlight_Museum_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

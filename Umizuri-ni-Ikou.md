@@ -24,6 +24,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download scene2-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/umizuri-ni-ikou/scene2-boot.ips) (20 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene2-boot.ips" "<rom>" --output "<patched>"
+```
+
 14-row developer scene select (fishing spots, monster, title, ending, BGM test, SE test, stage start).
 
 **How to get there** (with the patch applied):
@@ -37,6 +41,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 ### Scene cycle button code
 
 **Needs a patch:** [download combo7d00.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/umizuri-ni-ikou/combo7d00.ips) (15 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combo7d00.ips" "<rom>" --output "<patched>"
+```
 
 Revives a dead START+Y1 routine that steps through the major scenes (two taps from boot reach the debug menu).
 
@@ -98,6 +106,12 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Umizuri_ni_Ikou_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - This game saves its continue password in the WonderSwan's own built-in memory, not in the cartridge.
@@ -116,6 +130,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. No checksum is stored in save memory: an entry counts as a valid save when the game finds its key (0x000A) in the shared table and the entry's last byte is the 0xAA marker (loader f000:9f4d, marker test f000:9f58; anything else boots as if no save exists and the password screen opens empty). The shown 10-character password carries its own check digit instead (10th character = sum of the first 9 digits mod 64, verified by f000:a80e along with a longest-run-of-4 and key>=8 test), but that digit is recomputed for display, never stored.
 
 **What the save holds:** 16 fields are mapped, including shared-table ages, table header spare byte, game key, progress record, password key, stage, catch record, current stage, items, valid marker, other shared-table entries.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

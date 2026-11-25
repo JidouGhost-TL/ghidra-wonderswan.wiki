@@ -6,9 +6,9 @@
 
 **Digimon Adventure 02: D1 Tamers** (Japanese: デジモンアドベンチャー02 ディーワンテイマーズ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `6fbb07bfefac7832436ec56e4d95678428b0f7ba`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -26,6 +26,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** Tested edit: Player X position (field 62), 11 to 9 in both save copies, only with a later save definition (not released yet) and `--all-copies`. Give it as `--value` `9`. In Swankit v0.1.1, field 62 changes only the copy the game ignores when both copies are valid, so the edit has no effect. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Adventure_02_-_D1_Tamers_Japan_Rev_1" "<save-file>" --json
+swankit save set "Digimon_Adventure_02_-_D1_Tamers_Japan_Rev_1" "<save-file>" --field 62 --value 9 --all-copies --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
 **How to save and load:**
 
 - Save from the field menu: press A on the field to open the menu, pick セーブ, answer the question with OK.
@@ -42,6 +49,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** It uses CRC-16/KERMIT (reflected polynomial 0x1021, initial value 0, no final xor) computed over copy+0x001 through copy+0x906 (length, body and 03 end marker), stored little-endian at copy+0x907, via the table routine at a000:2169/2195 (tables at a000:21A9/22A9). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 71 fields are mapped, including work memory, start marker, body length, magic, party records, rec species, rec name, rec hp, rec hp max, rec d, rec d max, party count, species seen bits, formation and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Seventeen uncompressed tile ranges from the cartridge, covering 4,480 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+
+| What | Entries |
+|---|---|
+| Tile sets | 17 |
+
+Together the entries span 4,480 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,447 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62f4e4b4`, SHA-256 `af76f179f51a9ea96184960616f24b1c08bfe4cb141a5bf53adcb5f2f0132bad`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers raw tile ranges observed during playback. Palettes, screen layouts, sprite assembly and editing are outside this extraction scope.
 
 ## Data readers and layouts
 

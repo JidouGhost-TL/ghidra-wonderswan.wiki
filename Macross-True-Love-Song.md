@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Macross_-_True_Love_Song_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge's battery memory, which has 5 save slots.
@@ -63,6 +69,11 @@ Together the entries span 7,660 of the ROM's 4,194,304 bytes.
 
 **Download the map:** [asset map (JSON, 3,481 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62d419cd`, SHA-256 `1525b91faedc9e0713c59830114bbecaf84c924b8daccca24b2aba2092448fe8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
 **Limits:** The download supplies the stored grids. Displaying complete scenes requires tile sets, palettes and the base values used when the grids are loaded.
 
 ## Graphics format findings
@@ -70,6 +81,15 @@ Together the entries span 7,660 of the ROM's 4,194,304 bytes.
 **Two stored tilemap layouts:** Sixteen ROM ranges reproduce 4,710 tilemap cells in captured video memory. Eleven store 16-bit cells and five store one byte per cell. The reader expands byte cells to words, adds a base value and advances 64 bytes between destination rows. Two ROM ranges contain identical cell data.
 
 These matches identify stored grids. The exact loader call and tile and palette assignments for each remain open. A third storage mode uses a separate bit stream and has yet to be verified against captured output.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

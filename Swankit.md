@@ -3,6 +3,7 @@
 Swankit reads WonderSwan and WonderSwan Color cartridge data and helps you work with saves and mapped graphics, text and sound. Its command-line tool can check a cartridge, apply an IPS patch, decode a save using a definition, or extract the items listed in an asset map.
 
 - [Install Swankit and try the CLI](Swankit-Getting-Started)
+- [Real-game CLI examples](Swankit-Examples)
 - [Read and check a save; tested edits](Swankit-Saves)
 - [Find, extract and replace assets](Swankit-Assets)
 

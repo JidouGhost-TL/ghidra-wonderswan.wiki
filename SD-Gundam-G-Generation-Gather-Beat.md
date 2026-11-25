@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download call-37c7-orphan-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-g-generation-gather-beat/call-37c7-orphan-menu.ips) (18 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "call-37c7-orphan-menu.ips" "<rom>" --output "<patched>"
+```
+
 Uncalled MAP SELECT grid of 14 battlefields (Side 7 ... A Baoa Qu).
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,13 @@ Uncalled MAP SELECT grid of 14 battlefields (Side 7 ... A Baoa Qu).
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/sd-gundam-g-generation-gather-beat/sd-gundam-g-generation-gather-beat.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** Tested edit: Supply points, slot 1 (field 5), 0 to 34567, with Swankit v0.1.1. Give it as `--value` `34567`. Stay at or below 999999: v0.1.1 also accepts larger values. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_G_Generation_-_Gather_Beat_Japan" "<save-file>" --json
+swankit save set "SD_Gundam_G_Generation_-_Gather_Beat_Japan" "<save-file>" --field 5 --value 34567 --output "<edited-save>"
+```
 
 **How to save and load:**
 

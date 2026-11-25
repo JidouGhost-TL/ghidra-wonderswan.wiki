@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Memories_Off_-_Festa_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves by itself; there is no save menu.
@@ -46,6 +52,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the two save blocks (5-byte story, 68-byte collection) plus its backup carries a 2-byte header: 8-bit sum then 8-bit XOR of the payload, written by the save routine (f000:2855) and rechecked on load (f000:2874); on mismatch the game falls back to the backup copy, and if both fail it treats the block as empty (range-checking code at ROM 0x1c81c8/0x1c821f also validates collection values). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 25 fields are mapped, including progress sum, progress xor, story chapter, heroine, last match result, progress backup check, progress backup, collection sum, collection xor, last heroine, collection backup check, collection backup, scratch hand check, not used.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

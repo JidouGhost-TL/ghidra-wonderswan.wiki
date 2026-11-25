@@ -35,6 +35,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Tenori-on_Japan_En" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Press START to open the menu. LEFT/RIGHT picks FILE NO. 01-50; the right-hand box shows what that file holds.

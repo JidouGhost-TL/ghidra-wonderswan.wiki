@@ -6,9 +6,9 @@
 
 **Battle Spirit: Digimon Frontier** (Japanese: バトルスピリット デジモンフロンティア) is a WonderSwan Color game. **Release:** Japan: 7 December 2002. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `fffb1aea34e0a96113cd10ba9de515000d27bfe6`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -38,6 +38,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** Tested edit: Difficulty (field 17), Normal (1) to Hard (2), with Swankit v0.1.1. Give it as `--value` `2`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Battle_Spirit_-_Digimon_Frontier_Japan_Rev_1" "<save-file>" --json
+swankit save set "Battle_Spirit_-_Digimon_Frontier_Japan_Rev_1" "<save-file>" --field 17 --value 2 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - The game saves by itself; there is no save menu and no save slot to choose.
@@ -62,6 +69,37 @@ This checks two values on the OPTION screen only. It does not measure match dura
 
 **Editing difficulty and saving match time:** An edited cartridge save changed difficulty from Normal to Hard. On OPTION, pressing Right on match time and leaving the menu saved 120 seconds and kept Hard. Both settings returned on a fresh start. Leaving OPTION without pressing Right kept 90 seconds and Hard. Restoring the original cartridge save brought back 90 seconds and Normal.
 Checked on the Japanese revision 1.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Six uncompressed tile ranges from the cartridge, covering 39,840 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+
+| What | Entries |
+|---|---|
+| Tile sets | 6 |
+
+Together the entries span 39,840 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 985 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8ba49dab`, SHA-256 `28342e990e5d9789205c8ae2ea79e7dbe995d3cdd17076737e7aebcd0bd15834`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers raw tile ranges observed during playback. Palettes, screen layouts, sprite assembly and editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

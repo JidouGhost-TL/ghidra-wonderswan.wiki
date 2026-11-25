@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Pro_Mahjong_Kiwame_for_WonderSwan_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves by itself to the cartridge; there is no save menu.
@@ -50,6 +56,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save is protected only by the two magic bytes "KW" at SRAM 0000: at power-on 4000:0102-0104 compares SRAM word 0 with 0x574B and, on mismatch, 4000:010c wipes SRAM 0000-1FFF and boots as a new player (no checksum, sum or CRC exists anywhere: the boot reads only the magic, then loads individual fields on demand).
 
 **What the save holds:** 76 fields are mapped, including magic, player name, player level, tip pages seen, turn counter, type A, match scores, type A, work memory (task slots), work memory (screen backup), work memory (sprite backup), suspend valid, type A, game step at suspend, opponents, seat order, match type and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

@@ -33,6 +33,15 @@ Save code (segment:offset): writes `8000:5c8f`; reads `8000:59c7`, `8000:5a0a`, 
 
 **What the save holds:** 8 fields are mapped, including owner_gap008b(contains var_0098,var_0099,var_009a), ieep_00c, ieep_gap00ca.
 
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

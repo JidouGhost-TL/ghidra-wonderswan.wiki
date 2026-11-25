@@ -53,6 +53,12 @@ A hidden start-up button combination that runs the game's own save-reset routine
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_-_Operation_U.C_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves automatically to the cartridge: when you start a story, and at fixed points between stages as the story goes on.
@@ -67,6 +73,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each record starts with a little-endian 16-bit checksum equal to the sum of the little-endian words that follow it (15 words for the resume record, bytes 0x02-0x1F); a 16-byte signature check and a 2-of-3 copy vote also happen on load at 2000:1ac7. The system record uses the same algorithm, though it has only ever been seen blank. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 25 fields are mapped, including resume checksum, resume magic, resume scenario, resume chapter, resume step, resume lives, resume suit, resume copy, system magic, system copy.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

@@ -26,6 +26,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** Tested edit: MAP 2 tiles (field 12), one tile (row 2, column 4) from 0 to 5, with Swankit v0.1.1. Give it as `--value` a JSON array of all 504 MAP 2 bytes, with item 60 (row 2, column 4) set to `5`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Lode_Runner_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Lode_Runner_for_WonderSwan_Japan" "<save-file>" --field 12 --value '[<504-byte-array>]' --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - This game keeps its saved data on the cartridge (no battery: the data survives without power).

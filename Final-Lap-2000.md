@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download debug-eep-rom-screen.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-2000/debug-eep-rom-screen.ips) (16 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-eep-rom-screen.ips" "<rom>" --output "<patched>"
+```
+
 A leftover developer screen titled "DEBUG EEP ROM". The game also holds the lines "STATUS MASTER", "STATUS SLAVE" and "STATUS NON CONNECT" next to it, so it was most likely used to check the link cable role and the save chip. Nothing in the unmodified game calls it; the patch makes the start-up code show it once.
 
 **How to get there** (with the patch applied):
@@ -41,6 +45,15 @@ A leftover developer screen titled "DEBUG EEP ROM". The game also holds the line
 <table>
 <tr><td valign="top"><a href="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png"><img src="images/final-lap-2000/debug/debug-debug-eep-rom-screen.png" width="224" alt="DEBUG EEP ROM with a number: the link/save-chip status screen."></a><br><sub>DEBUG EEP ROM with a number: the link/save-chip status screen.</sub></td><td valign="top"><a href="images/final-lap-2000/debug/debug-boot-continues-title.png"><img src="images/final-lap-2000/debug/debug-boot-continues-title.png" width="224" alt="The game continues past the status screen to its opening."></a><br><sub>The game continues past the status screen to its opening.</sub></td><td valign="top"><a href="images/final-lap-2000/debug/debug-boot-continues-course-select.png"><img src="images/final-lap-2000/debug/debug-boot-continues-course-select.png" width="224" alt="Then on to COURSE SELECT as normal."></a><br><sub>Then on to COURSE SELECT as normal.</sub></td></tr>
 </table>
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

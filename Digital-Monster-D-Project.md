@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download boot-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-d-project/boot-debug-menu.ips) (15 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "boot-debug-menu.ips" "<rom>" --output "<patched>"
+```
+
 7-item developer menu (map, digitama maker, message check, battle, link, digimon, SRAM wipe; ROM 0821-A / SRAM 0628) with flag editor and sound test on page 2.
 
 **How to get there** (with the patch applied):
@@ -52,6 +56,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digital-monster-d-project/digital-monster-d-project.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digital_Monster_-_D-Project_Japan_Rev_2" "<save-file>" --json
+```
 
 **How to save and load:**
 

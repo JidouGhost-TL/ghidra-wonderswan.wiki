@@ -34,6 +34,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Wizardry_Scenario_1_-_Proving_Grounds_of_the_Mad_Overlord_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - This game has no save command and no Continue item: the cartridge's battery-backed memory always holds the live roster.
@@ -57,6 +63,15 @@ This identifies one block and references in one captured map. Its palette source
 **Second packed graphics block:** At ROM offset 0xC9B61, 5,289 stored bytes expand to 16,128 bytes: 504 packed 4bpp tiles, each 8×8 pixels. The packed color graphics mode was active during the read, which wrote the output starting at 0x4000.
 
 This identifies one block only. Its visible use and selection route have not been established; palette source and safe replacement are unknown.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

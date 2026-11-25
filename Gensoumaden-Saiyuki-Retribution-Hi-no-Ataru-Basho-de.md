@@ -18,6 +18,15 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Gensoumaden-Saiyuki-Retribution-Hi-no-Ataru-Basho-de-Screenshots).
 
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
 ## Controls
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).

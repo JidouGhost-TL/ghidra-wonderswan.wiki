@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download orphan-task-visible.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/sd-gundam-eiyuuden-musha-densetsu/orphan-task-visible.ips) (19 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "orphan-task-visible.ips" "<rom>" --output "<patched>"
+```
+
 Boots straight into a fixed test battle (forest arena, no party setup).
 
 **How to get there** (with the patch applied):
@@ -44,6 +48,12 @@ Boots straight into a fixed test battle (forest arena, no party setup).
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_Eiyuu_Den_-_Musha_Densetsu_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Save from the field menu: press B to open MENU, choose SAVE, then press A on the travel-record prompt (do not switch off while it writes).
@@ -63,6 +73,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save copy is protected by a 16-bit byte sum (sum of all 0x424 + 0x658 = 2666 data bytes, markers excluded, mod 0x10000) stored little-endian right after the 'C' marker (slot 0 at 0x1777, slot 1 at 0x21F8), plus three marker bytes 'B'/'E'/'C' framing the two blocks. On mismatch (or a bad marker) the verify handler (d000:9136, event command 0x2C) jumps execution to its fail address instead of continuing, so the continue option cannot load that copy.
 
 **What the save holds:** 58 fields are mapped, including work memory low, live party block, slot0 marker B, slot0 world block, obj x, obj tile x, obj facing, slot0 marker E, slot0 party block, party members, unit records, unit hp, unit hp max, unit en and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **Meitantei Conan: Yuugure no Oujo** (Japanese: 名探偵コナン 夕暮れの皇女) is a WonderSwan Color game. **Release:** Japan: 15 April 2001. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `36d8bc2ce7920d940943358d48f056f81055ab34`).
 
-**What's documented here:** how to reach Hidden save transfer menu in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Hidden save transfer menu in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -57,6 +57,12 @@ A hidden menu for copying the whole save memory to or from another console over 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Meitantei_Conan_-_Yuugure_no_Oujo_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge's memory by itself; there is no save slot to pick.
@@ -77,6 +83,35 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. There is no checksum: at power-on (2000:0485) the game accepts the save when the 16-byte signature at 0x63E0 equals 'WONDERSWANCONAN3' (compared by 2000:43B2) and the own card status at 0x2AF0 is not FFFF; otherwise it plays the opening scene and re-initialises the save (2000:393F). The suspend snapshot at 0x6000 is validated the same way, by a second copy of the signature at 0x63F0 (2000:43E2/4382).
 
 **What the save holds:** 41 fields are mapped, including cast table, cast status, cast fields, profile slots, own status, own family name, own given name, own birth day, own birth month, own gender, own fav food, own fav colour, own fav sport, colour hw flag and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Four LZS2-compressed tile ranges from the cartridge, each verified with its LZS2 header and uncompressed length (3,648 to 11,904 bytes decoded).
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+
+**Download the map:** [asset map (JSON, 642 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/asset-map.json), for the retail ROM with CRC32 `9f6e3f8d`, SHA-256 `ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers selected compressed tile ranges. Palettes, screen layouts, text and editing are outside this extraction scope.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

@@ -4,6 +4,8 @@ Part of [Gorakuou Tango!](Gorakuou-Tango#save-data); all games: [Home](Home), [S
 
 Mapped saved fields, with their CPU addresses or save-memory offsets where recorded, their sizes in bytes, names and meanings. A working address can be in internal RAM or in the cartridge's SRAM window; it is separate from the save-file offset. Names come from how the game's code uses the field; names marked *(guessed)* are inferred from the code that writes them. Addresses like `c000:4532` point to the game code that uses the field ([how to read addresses](Glossary#addresses-c0002837-0x0500-0x32078a)).
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
 
 **Cartridge EEPROM records:** The 1,024-byte cartridge EEPROM holds three complete 272-byte records at byte offsets `0x000`, `0x140`, and `0x280`. Each starts with the little-endian marker `0x4454`. The original game wrote each record through its file erase menu and accepted the record written from blank EEPROM on a cold restart.
 Separate tests with prepared records exercised the valid, bad-marker and bad-checksum paths. The meanings of the gameplay fields remain open.

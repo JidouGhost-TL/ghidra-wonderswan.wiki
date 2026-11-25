@@ -38,6 +38,15 @@ No checksum over the save blocks was found.
 
 **What the save holds:** 180 fields are mapped; their meanings are not named yet.
 
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

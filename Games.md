@@ -23,7 +23,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [Bakusou Dekotora Densetsu for WonderSwan](Bakusou-Dekotora-Densetsu-for-WonderSwan) | 爆走デコトラ伝説 for ワンダースワン | mono | 1999 | **Debug menus ×1** · **Save file + format** |
-| [Battle Spirit: Digimon Frontier](Battle-Spirit-Digimon-Frontier) | バトルスピリット デジモンフロンティア | Color | 2002 | **Save file + format** · **Link play (versus)** |
+| [Battle Spirit: Digimon Frontier](Battle-Spirit-Digimon-Frontier) | バトルスピリット デジモンフロンティア | Color | 2002 | **Save file + format** · **Asset map** · **Link play (versus)** |
 | [beatmania for WonderSwan](beatmania-for-WonderSwan) | beatmania for WonderSwan | mono | 1999 | **Hidden features ×3** · **Save file + format** · **Link play (versus)** |
 | [Blue Wing Blitz](Blue-Wing-Blitz) | ブルーウィングブリッツ | Color | 2001 | **Save file + format** |
 | [Buffers Evolution](Buffers-Evolution) | BUFFERS EVOLUTION | mono | 1999 | **Online (WonderGate)** |
@@ -50,11 +50,11 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Densha de Go! 2](Densha-de-Go-2) | 電車でGO!2 | mono | 1999 | **Debug menus ×2** |
 | [Dicing Knight.](Dicing-Knight) | Dicing Knight. | Color | 2004 | **Save notes** · **WonderWitch retail release** |
 | [Digimon Adventure (Campaign Limited Version)](Digimon-Adventure-Campaign-Limited-Version) | デジモンアドベンチャー キャンペーン限定バージョン | mono | release date unknown | **Save file + format** · **Link play (trade)** |
-| [Digimon Adventure 02: D1 Tamers](Digimon-Adventure-02-D1-Tamers) | デジモンアドベンチャー02 ディーワンテイマーズ | Color | 2000 | **Save file + format** · **Online (WonderGate)** |
+| [Digimon Adventure 02: D1 Tamers](Digimon-Adventure-02-D1-Tamers) | デジモンアドベンチャー02 ディーワンテイマーズ | Color | 2000 | **Save file + format** · **Online (WonderGate)** · **Asset map** |
 | [Digimon Adventure 02: Tag Tamers](Digimon-Adventure-02-Tag-Tamers) | デジモンアドベンチャー02 タッグテイマーズ | mono | 2000 | **Hidden features ×1** · **Passwords ×4** · **Save file + format** |
 | [Digimon Adventure: Anode Tamer](Digimon-Adventure-Anode-Tamer) | デジモンアドベンチャー アノードテイマー | mono | 1999 (uncertain) | **Save file + format** · **Link play (trade)** |
 | [Digimon Adventure: Cathode Tamer](Digimon-Adventure-Cathode-Tamer) | デジモンアドベンチャー カソードテイマー | mono | 2000 | **Debug menus ×1** · **Save file + format** · **Link play (trade)** |
-| [Digimon Anode/Cathode Tamer: Veedramon Version](Digimon-Anode-Cathode-Tamer-Veedramon-Version) | – | Color | 2001 (uncertain) | **Save file + format** · **Link play (trade)** |
+| [Digimon Anode/Cathode Tamer: Veedramon Version](Digimon-Anode-Cathode-Tamer-Veedramon-Version) | – | Color | 2001 (uncertain) | **Save file + format** · **Asset map** · **Link play (trade)** |
 | [Digimon Tamers: Battle Spirit](Digimon-Tamers-Battle-Spirit) | デジモンテイマーズ バトルスピリット | Color | Japan: 2001; Korea: release date unknown | **Link play (versus)** |
 | [Digimon Tamers: Battle Spirit Ver. 1.5](Digimon-Tamers-Battle-Spirit-Ver-1-5) | デジモンテイマーズ バトルスピリットVer.1.5 | Color | 2002 | **Save notes** · **Link play (versus)** |
 | [Digimon Tamers: Brave Tamer](Digimon-Tamers-Brave-Tamer) | デジモンテイマーズ ブレイブテイマー | Color | 2001 | **Save file + format** · **Online (WonderGate)** |
@@ -124,7 +124,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
 | [Inuyasha: Fuuun Emaki](Inuyasha-Fuuun-Emaki) | 犬夜叉 〜風雲絵巻〜 | Color | 2002 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
-| [Inuyasha: Kagome no Sengoku Nikki](Inuyasha-Kagome-no-Sengoku-Nikki) | 犬夜叉 〜かごめの戦国日記〜 | Color | 2001 | technical notes |
+| [Inuyasha: Kagome no Sengoku Nikki](Inuyasha-Kagome-no-Sengoku-Nikki) | 犬夜叉 〜かごめの戦国日記〜 | Color | 2001 | **Asset map** |
 | [Inuyasha: Kagome no Yume Nikki](Inuyasha-Kagome-no-Yume-Nikki) | 犬夜叉 〜かごめの夢日記〜 | Color | 2002 | **Hidden features ×1** · **Asset map** |
 
 ### J
@@ -172,9 +172,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Makaimura for WonderSwan](Makaimura-for-WonderSwan) | 魔界村 for ワンダースワン | mono | 1999 | **Debug menus ×1** · **Passwords ×49** · **Save file + format** |
 | [Medarot Perfect Edition: Kabuto Version](Medarot-Perfect-Edition-Kabuto-Version) | メダロット・パーフェクトエディション カブトバージョン | mono | 1999 | **Debug menus ×1** |
 | [Medarot Perfect Edition: Kuwagata Version](Medarot-Perfect-Edition-Kuwagata-Version) | メダロット・パーフェクトエディション クワガタバージョン | mono | 1999 | technical notes |
-| [Meitantei Conan: Majutsushi no Chousenjou!](Meitantei-Conan-Majutsushi-no-Chousenjou) | 名探偵コナン 魔術師の挑戦状! | mono | 1999 | **Hidden features ×1** |
+| [Meitantei Conan: Majutsushi no Chousenjou!](Meitantei-Conan-Majutsushi-no-Chousenjou) | 名探偵コナン 魔術師の挑戦状! | mono | 1999 | **Hidden features ×1** · **Asset map** |
 | [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki) | 名探偵コナン 西の名探偵 最大の危機!? | mono | 2000 | **Hidden features ×1** · **Save file + format** · **Link play (trade)** |
-| [Meitantei Conan: Yuugure no Oujo](Meitantei-Conan-Yuugure-no-Oujo) | 名探偵コナン 夕暮れの皇女 | Color | 2001 | **Hidden features ×1** · **Save file + format** · **Link play (copy)** |
+| [Meitantei Conan: Yuugure no Oujo](Meitantei-Conan-Yuugure-no-Oujo) | 名探偵コナン 夕暮れの皇女 | Color | 2001 | **Hidden features ×1** · **Save file + format** · **Asset map** · **Link play (copy)** |
 | [Memories Off Festa](Memories-Off-Festa) | Memories Off Festa | Color | 2001 | **Save file + format** |
 | [Metakomi Therapy: Nee Kiite!](Metakomi-Therapy-Nee-Kiite) | メタコミセラピー ねぇ聞いて! | mono | 2000 | **Debug menus ×2** · **Save file + format** · **Link play (trade)** |
 | [Mikeneko Holmes: Ghost Panic](Mikeneko-Holmes-Ghost-Panic) | 三毛猫ホームズ ゴーストパニック | Color | 2001 | **Debug menus ×1** |
@@ -286,7 +286,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Tetsujin 28-gou](Tetsujin-28-gou) | 鉄人28号 | mono | 1999 | technical notes |
 | [Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo](Time-Bokan-Series-Bokan-Densetsu-Buta-mo-Odaterya-Doronboo) | ボカン伝説 ブタもおだてりゃドロンボー | mono | 2000 | **Save file + format** · **Link play (versus)** |
 | [Tokyo Majin Gakuen: Fuju Houroku](Tokyo-Majin-Gakuen-Fuju-Houroku) | 東京魔人学園符咒封録 | mono | 2000 | **Debug menus ×1** · **Save file + format** · **Link play (versus)** |
-| [Tonpuusou](Tonpuusou) | 東風荘 | Color | 2001 | **Online (WonderGate)** |
+| [Tonpuusou](Tonpuusou) | 東風荘 | Color | 2001 | **Online (WonderGate)** · **Asset map** |
 | [Trump Collection 2: Bottom-Up Teki Sekai Isshuu no Tabi](Trump-Collection-2-Bottom-Up-Teki-Sekai-Isshuu-no-Tabi) | トランプコレクション2 ボトムアップ的世界一周の旅 | mono | 2000 | **Save file + format** |
 | [Trump Collection: Bottom-Up Teki Trump Seikatsu](Trump-Collection-Bottom-Up-Teki-Trump-Seikatsu) | トランプコレクション ボトムアップ的トランプ生活 | mono | 1999 | **Save notes** |
 | [Turntablist: DJ Battle](Turntablist-DJ-Battle) | TURNTABLIST －DJバトル－ | mono | 1999 | technical notes |
@@ -324,5 +324,5 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
-| [X: Card of Fate](X-Card-of-Fate) | X CARD OF FATE | Color | 2002 | **Passwords ×258** · **Save file + format** · **Link play (versus)** |
+| [X: Card of Fate](X-Card-of-Fate) | X CARD OF FATE | Color | 2002 | **Passwords ×258** · **Save file + format** · **Asset map** · **Link play (versus)** |
 | [XI [sai] Little](XI-sai-Little) | Xi［sai］Little | Color | 2001 | **Save file + format** · **Asset map** · **Link play (versus)** |

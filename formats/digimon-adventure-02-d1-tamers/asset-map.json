@@ -1,0 +1,128 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "af76f179f51a9ea96184960616f24b1c08bfe4cb141a5bf53adcb5f2f0132bad",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "tiles.7ce06",
+      "kind": "tiles",
+      "offset": "0x7ce06",
+      "codec": "raw",
+      "length": 96
+    },
+    {
+      "id": "tiles.16eb10",
+      "kind": "tiles",
+      "offset": "0x16eb10",
+      "codec": "raw",
+      "length": 320
+    },
+    {
+      "id": "tiles.16ec52",
+      "kind": "tiles",
+      "offset": "0x16ec52",
+      "codec": "raw",
+      "length": 320
+    },
+    {
+      "id": "tiles.16ed94",
+      "kind": "tiles",
+      "offset": "0x16ed94",
+      "codec": "raw",
+      "length": 320
+    },
+    {
+      "id": "tiles.16eef6",
+      "kind": "tiles",
+      "offset": "0x16eef6",
+      "codec": "raw",
+      "length": 320
+    },
+    {
+      "id": "tiles.16f058",
+      "kind": "tiles",
+      "offset": "0x16f058",
+      "codec": "raw",
+      "length": 320
+    },
+    {
+      "id": "tiles.16f19a",
+      "kind": "tiles",
+      "offset": "0x16f19a",
+      "codec": "raw",
+      "length": 320
+    },
+    {
+      "id": "tiles.1d814e",
+      "kind": "tiles",
+      "offset": "0x1d814e",
+      "codec": "raw",
+      "length": 64
+    },
+    {
+      "id": "tiles.1dacee",
+      "kind": "tiles",
+      "offset": "0x1dacee",
+      "codec": "raw",
+      "length": 288
+    },
+    {
+      "id": "tiles.1df34c",
+      "kind": "tiles",
+      "offset": "0x1df34c",
+      "codec": "raw",
+      "length": 64
+    },
+    {
+      "id": "tiles.274b18",
+      "kind": "tiles",
+      "offset": "0x274b18",
+      "codec": "raw",
+      "length": 256
+    },
+    {
+      "id": "tiles.274fa0",
+      "kind": "tiles",
+      "offset": "0x274fa0",
+      "codec": "raw",
+      "length": 320
+    },
+    {
+      "id": "tiles.279ade",
+      "kind": "tiles",
+      "offset": "0x279ade",
+      "codec": "raw",
+      "length": 288
+    },
+    {
+      "id": "tiles.2fa6fa",
+      "kind": "tiles",
+      "offset": "0x2fa6fa",
+      "codec": "raw",
+      "length": 192
+    },
+    {
+      "id": "tiles.2fa7bc",
+      "kind": "tiles",
+      "offset": "0x2fa7bc",
+      "codec": "raw",
+      "length": 192
+    },
+    {
+      "id": "tiles.323dfe",
+      "kind": "tiles",
+      "offset": "0x323dfe",
+      "codec": "raw",
+      "length": 288
+    },
+    {
+      "id": "tiles.3373a8",
+      "kind": "tiles",
+      "offset": "0x3373a8",
+      "codec": "raw",
+      "length": 512
+    }
+  ]
+}

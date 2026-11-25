@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
+
 A hidden entry "闘う！テスト" (fight test) on the GAME MODE SELECT screen. It opens an enemy selector headed "敵を選んでよぉ～～ん" with an enemy portrait and name; after you accept, a VS screen appears and a card fight against that enemy starts. The retail game hides the entry behind a condition that has not been worked out; the patch (it unlocks both hidden entries) makes it selectable.
 
 **How to get there** (with the patch applied):
@@ -50,6 +54,10 @@ A hidden entry "闘う！テスト" (fight test) on the GAME MODE SELECT screen.
 ### Sound test (サウンドテスト)
 
 **Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/chou-aniki-otoko-no-tamafuda/combined.ips) (26 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
 
 A hidden entry "サウンドテスト" on the GAME MODE SELECT screen. It opens a small window with a BGM (music) number and an SE (sound effect) number and plays the chosen piece with the game's own player. The hidden entries have no button of their own on the screen; only the description box text changes when the cursor reaches them. The retail game hides them behind a condition that has not been worked out; the patch (it unlocks both hidden entries) makes them selectable.
 
@@ -78,6 +86,13 @@ A hidden entry "サウンドテスト" on the GAME MODE SELECT screen. It opens 
 **Four-bit sound waveforms:** A 16-byte sound waveform record at ROM offset `0xF0B01` was copied into four waveform slots beginning at RAM addresses `0x00C0`, `0x00D0`, `0x00E0`, `0x00F0`. The bytes in each slot matched that single cartridge record. The sound waveform base register (`0x8F`) was `0x03` at the observed copies. Each record holds 32 four-bit samples, with the low four bits of each byte first.
 
 These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

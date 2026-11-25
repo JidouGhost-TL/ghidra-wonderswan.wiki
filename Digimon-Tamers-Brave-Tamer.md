@@ -35,6 +35,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_Tamers_-_Brave_Tamer_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - On the field, press A to open the menu, move down to セーブ (Save) and press A, then move up to YES and press A. The game shows "セーブしました!".

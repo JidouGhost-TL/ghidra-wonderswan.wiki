@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download omake-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-mezase-kaizoku-ou/omake-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "omake-menu.ips" "<rom>" --output "<patched>"
+```
+
 Hidden omake menu (scene 0x22): BGM test, SE test, numbered minigame select.
 
 **How to get there** (with the patch applied):
@@ -39,6 +43,15 @@ Hidden omake menu (scene 0x22): BGM test, SE test, numbered minigame select.
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Sound test** (not reachable yet; lead only)
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "extra-all.ips" "<rom>" --output "<patched>"
+```
+
 An EVENT TEST screen in the EXTRA menu that replays the game's story scenes: OPNING DEMO, FINAL DEMO, ENDING DEMO and STAFF ROLL, each with a number.
 
 **How to get there** (with the patch applied):
@@ -52,6 +56,10 @@ An EVENT TEST screen in the EXTRA menu that replays the game's story scenes: OPN
 
 **Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "extra-all.ips" "<rom>" --output "<patched>"
+```
+
 The EXTRA MENU in the options holds six extras: TRAINING MODE, SOUND TEST, EVENT TEST, RESET MODE (five save-reset switches: digital card, personal score and point, official score and character), COMMAND LIST (the move list of each fighter) and PASSWORD FIGHTER (AUTO 1 / AUTO 2 code grids and SETUP CHARACTER). In a new game every row reads NOTHING until it is unlocked through play; the patch skips both unlock checks so all six show and can be chosen.
 
 **How to get there** (with the patch applied):
@@ -74,6 +82,10 @@ The EXTRA MENU in the options holds six extras: TRAINING MODE, SOUND TEST, EVENT
 ### Sound test
 
 **Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "extra-all.ips" "<rom>" --output "<patched>"
+```
 
 A SOUND TEST screen in the EXTRA menu with four groups: SCENE BGM, STAGE BGM, SE (sound effects) and ENDING BGM, each with its own number.
 
@@ -98,6 +110,10 @@ A SOUND TEST screen in the EXTRA menu with four groups: SCENE BGM, STAGE BGM, SE
 ### Training mode
 
 **Needs a patch:** [download extra-all.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/pocket-fighter/extra-all.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "extra-all.ips" "<rom>" --output "<patched>"
+```
 
 A practice mode from the EXTRA menu. A settings page sets the stage, your fighter and gauges, and the computer fighter's character, action, guard and recovery (UKEMI); then you fight freely. It is an ordinary unlockable extra.
 
@@ -147,6 +163,15 @@ No working codes are known yet; the entry screen was found in the game code.
 <table>
 <tr><td valign="top"><a href="images/pocket-fighter/passwords/pf-pw-option.png"><img src="images/pocket-fighter/passwords/pf-pw-option.png" width="224" alt="Unmodified game: OPTION MODE, where EXTRA is the fourth item"></a><br><sub>Unmodified game: OPTION MODE, where EXTRA is the fourth item</sub></td><td valign="top"><a href="images/pocket-fighter/passwords/pf-pw-extra-locked.png"><img src="images/pocket-fighter/passwords/pf-pw-extra-locked.png" width="224" alt="Unmodified game with no progress: all six EXTRA rows read NOTHING"></a><br><sub>Unmodified game with no progress: all six EXTRA rows read NOTHING</sub></td></tr>
 </table>
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

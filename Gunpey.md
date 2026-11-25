@@ -24,6 +24,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download scene22-matrix16.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gunpey/scene22-matrix16.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene22-matrix16.ips" "<rom>" --output "<patched>"
+```
+
 8x16 graphic viewer.
 
 **How to get there** (with the patch applied):
@@ -37,6 +41,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 ### 8 × 32 graphic viewer
 
 **Needs a patch:** [download scene1-matrix32.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gunpey/scene1-matrix32.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene1-matrix32.ips" "<rom>" --output "<patched>"
+```
 
 8x32 graphic viewer (row/column/flag counters, draws the chosen graphic).
 
@@ -52,6 +60,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download scene0-sound.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gunpey/scene0-sound.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene0-sound.ips" "<rom>" --output "<patched>"
+```
+
 Two-counter sound test.
 
 **How to get there** (with the patch applied):
@@ -65,6 +77,10 @@ Two-counter sound test.
 ### Test selector
 
 **Needs a patch:** [download scene2-selector.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gunpey/scene2-selector.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene2-selector.ips" "<rom>" --output "<patched>"
+```
 
 Hex test selector 0-F (0-D test runner, E sound test, F 8x32 viewer).
 
@@ -81,6 +97,19 @@ Hex test selector 0-F (0-D test runner, E sound test, F 8x32 viewer).
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Test mode** (not reachable yet; lead only)
+
+## Sampled sound
+
+**SDK jump-table sound driver:** Uses an extended jump-table variant of the WonderSwan SDK two-byte-cell sound driver with an indirect envelope-group table, channel 3 noise-on-note and hold updates, and channel 2 hardware sweep. Verified tick-for-tick against Mesen 2 across six background-music and sound-effect sequences (both tone/noise ports and waveform RAM).
+
+Verified on the captured sound-test sequences; other runtime sound effects or custom transitions outside those captures have not been checked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

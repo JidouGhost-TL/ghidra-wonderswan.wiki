@@ -32,6 +32,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "XI_Little_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge only when you ask it to.
@@ -65,6 +71,20 @@ This download has been checked for extracting the listed samples.
 Together the entries span 250,049 of the ROM's 2,097,152 bytes.
 
 **Download the map:** [asset map (JSON, 8,828 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `25e2ba75`, SHA-256 `ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

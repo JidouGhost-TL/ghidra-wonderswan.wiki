@@ -24,6 +24,15 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 - **Developer scene jumper and link sync test**: Leftover developer screens with labels such as TEST MESSAGE, DEBUG FONT, COMPANY LOGO, PUSH A, TITLE DEMO, NAME ENTRY, ENDHING, PUSH B, SYNC WAIT, SYNC OK, SYNC FALSE and CANCEL: apparently a jumper to parts of the game, a link-cable sync tester and a font test. The code is still in the game but nothing calls it. (not reachable yet; lead only)
 
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

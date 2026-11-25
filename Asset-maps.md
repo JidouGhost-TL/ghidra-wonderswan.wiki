@@ -10,21 +10,29 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 
 | Game | Japanese title | Verified use |
 |---|---|---|
+| [Battle Spirit: Digimon Frontier](Battle-Spirit-Digimon-Frontier#graphics-and-text) | バトルスピリット デジモンフロンティア | Extraction |
 | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#graphics-and-text) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | Extraction and editing examples (image swap, text edit in place) |
+| [Digimon Adventure 02: D1 Tamers](Digimon-Adventure-02-D1-Tamers#graphics-and-text) | デジモンアドベンチャー02 ディーワンテイマーズ | Extraction |
+| [Digimon Anode/Cathode Tamer: Veedramon Version](Digimon-Anode-Cathode-Tamer-Veedramon-Version#graphics-and-text) | – | Extraction |
 | [Final Lap Special](Final-Lap-Special#graphics-and-text) | ファイナルラップスペシャル | Extraction |
 | [Hunter × Hunter: Greed Island](Hunter-x-Hunter-Greed-Island#graphics-and-text) | HUNTER×HUNTER G・I | Extraction |
 | [Hunter × Hunter: Ishi o Tsugu Mono](Hunter-x-Hunter-Ishi-o-Tsugu-Mono#graphics-and-text) | HUNTER×HUNTER 〜意志を継ぐ者〜 | Extraction |
 | [Hunter × Hunter: Michibikareshi Mono](Hunter-x-Hunter-Michibikareshi-Mono#graphics-and-text) | HUNTER×HUNTER 〜導かれし者〜 | Extraction |
 | [Hunter × Hunter: Sorezore no Ketsui](Hunter-x-Hunter-Sorezore-no-Ketsui#graphics-and-text) | HUNTER×HUNTER 〜それぞれの決意〜 | Extraction |
+| [Inuyasha: Kagome no Sengoku Nikki](Inuyasha-Kagome-no-Sengoku-Nikki#graphics-and-text) | 犬夜叉 〜かごめの戦国日記〜 | Extraction |
 | [Inuyasha: Kagome no Yume Nikki](Inuyasha-Kagome-no-Yume-Nikki#graphics-and-text) | 犬夜叉 〜かごめの夢日記〜 | Extraction |
 | [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#graphics-and-text) | 機動戦士ガンダムVol.3 A BAOA QU | Extraction and editing examples (image swap) |
 | [Last Alive](Last-Alive#graphics-and-text) | LAST ALIVE | Extraction |
 | [Macross: True Love Song](Macross-True-Love-Song#graphics-and-text) | 超時空要塞マクロス 〜トゥルー・ラブソング〜 | Extraction |
+| [Meitantei Conan: Majutsushi no Chousenjou!](Meitantei-Conan-Majutsushi-no-Chousenjou#graphics-and-text) | 名探偵コナン 魔術師の挑戦状! | Extraction |
+| [Meitantei Conan: Yuugure no Oujo](Meitantei-Conan-Yuugure-no-Oujo#graphics-and-text) | 名探偵コナン 夕暮れの皇女 | Extraction |
 | [One Piece: Treasure Wars 2: Buggy Land e Youkoso](One-Piece-Treasure-Wars-2-Buggy-Land-e-Youkoso#graphics-and-sampled-sound) | From TV animation ONE PIECE トレジャーウォーズ2 バギーランドへようこそ | Extraction |
 | [Pocket no Naka no Doraemon](Pocket-no-Naka-no-Doraemon#graphics-and-text) | ポケットの中のDoraemon | Extraction |
 | [Romancing SaGa](Romancing-SaGa#graphics-and-text) | ロマンシング サ・ガ | Extraction and editing examples (image swap) |
 | [SD Gundam Eiyuuden: Kishi Densetsu](SD-Gundam-Eiyuuden-Kishi-Densetsu#graphics-and-text) | SDガンダム英雄伝 騎士伝説 | Extraction |
 | [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi#graphics-and-text) | シャーマンキング 未来への意志 | Extraction |
+| [Tonpuusou](Tonpuusou#graphics-and-text) | 東風荘 | Extraction |
+| [X: Card of Fate](X-Card-of-Fate#sampled-sound) | X CARD OF FATE | Extraction |
 | [XI [sai] Little](XI-sai-Little#sampled-sound) | Xi［sai］Little | Extraction |
 
 Maps grow as more of each game is understood. Some maps cover a large part of a game's graphics and text and were built from the game code that loads each item; others cover only the title screen and were found automatically, by matching what the emulator showed against the bytes in the ROM. Each game page says which.

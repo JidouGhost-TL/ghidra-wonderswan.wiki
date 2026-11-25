@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
 A framework test screen titled "IP_MES test program level1.00", showing an entry list with used/free/max counts and the prompt "Initialize RIGHT+LEFT+A button push". Holding X2+X4+A (right + left + A) runs the initialise: an "Ipmes Init." line appears at the top.
 
 **How to get there** (with the patch applied):
@@ -50,6 +54,10 @@ A framework test screen titled "IP_MES test program level1.00", showing an entry
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
 A leftover check screen from the software framework the game is built on, headed "Sammy Special Version" and "Swan OS level2.12". It shows a pad check, a system check (timers and counters) and a sound check.
 
 **How to get there** (with the patch applied):
@@ -69,6 +77,10 @@ A leftover check screen from the software framework the game is built on, headed
 ### Developer console list
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/gomoku-narabe-and-reversi-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
 
 A developer list headed "Alpha->SampleMasterMode" from the game's software framework. Its rows run parts of the game directly: Sys->Sleep, Title, Menu (the game menu), Ending (the reversi ending and staff roll), Ending2 (staff roll only), several Return.Main rows, Return.BOM (a system halt screen), Sys->ipmes (a message-system test), debug (a dump of 16 memory values), console (a "SW8000EX Console" login prompt) and memory (a memory test program).
 
@@ -105,6 +117,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/gomoku-narabe-and-reversi-touryuumon/gomoku-narabe-and-reversi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Gomoku_Narabe_Reversi_-_Touryuumon_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

@@ -8,7 +8,7 @@ Start with the [game index](Games). Find [debug menus and hidden features](Debug
 
 ## Work with saves and cartridge assets
 
-[Swankit](Swankit) can inspect cartridge files, apply IPS patches, decode and check saves, edit the save values listed as tested in the save guide, and extract or replace mapped assets. Follow the [setup guide](Swankit-Getting-Started), [save guide](Swankit-Saves), or [asset guide](Swankit-Assets). For game-specific details, browse the [save notes](Save-Data) and [asset maps](Asset-maps).
+[Swankit](Swankit) can inspect cartridge files, apply IPS patches, decode and check saves, edit the save values listed as tested in the save guide, and extract or replace mapped assets. Follow the [setup guide](Swankit-Getting-Started), [real-game examples](Swankit-Examples), [save guide](Swankit-Saves), or [asset guide](Swankit-Assets). For game-specific details, browse the [save notes](Save-Data) and [asset maps](Asset-maps).
 
 ## Study code and emulation
 

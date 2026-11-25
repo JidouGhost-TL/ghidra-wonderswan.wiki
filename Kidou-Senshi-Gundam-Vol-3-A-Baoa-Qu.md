@@ -54,6 +54,12 @@ Together the entries span 19,856 of the ROM's 8,388,608 bytes.
 
 **Download the map:** [asset map (JSON, 3,615 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
+```
+
 ### Example: image swap
 
 **Patch:** [download image-swap-example.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kidou-senshi-gundam-vol-3-a-baoa-qu/image-swap-example.ips) (770 bytes) · Tested in Mesen 2. Apply it like any other [IPS patch](Glossary#ips-patch) ([How to apply a patch](How-to-apply-a-patch)).

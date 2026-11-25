@@ -6,9 +6,9 @@
 
 **Meitantei Conan: Majutsushi no Chousenjou!** (Japanese: 名探偵コナン 魔術師の挑戦状!) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `8f3f97be31f3bd0e6922ab7795aa6f04bc5cfe2a`).
 
-**What's documented here:** how to reach Hidden save erase screen (データ消去モード) in the unmodified game; screenshots and technical notes.
+**What's documented here:** how to reach Hidden save erase screen (データ消去モード) in the unmodified game; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -45,11 +45,42 @@ A hidden maintenance screen, <データ消去モード>, that erases the game's 
 <tr><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-clear-yes.png" width="224" alt="X4 moves the cursor to はい"></a><br><sub>X4 moves the cursor to はい</sub></td><td valign="top"><a href="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png"><img src="images/meitantei-conan-majutsushi-no-chousenjou/debug/conan-after-clear.png" width="224" alt="A continues into the normal game (opening story, then the title)"></a><br><sub>A continues into the normal game (opening story, then the title)</sub></td></tr>
 </table>
 
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Two uncompressed tile ranges from the cartridge, covering 192 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 192 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 437 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-majutsushi-no-chousenjou/asset-map.json), for the retail ROM with CRC32 `92fbf7fb`, SHA-256 `9b33f0b32048eb534f439f2109043e409bbfc1a17906ecbbd0dcc24bc07afaa8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers two raw tile ranges observed during playback. Palettes, screen layouts and editing are outside this extraction scope.
+
 ## Data readers and layouts
 
 **Note period table:** A sound routine reads two groups of twelve little-endian 16-bit period values at ROM offset 0x807F5. The low four bits of the note select an entry from 0 through 11, and a separate flag selects the group.
 
 This describes the table and its reader. It does not identify which tracks use each group or establish their audible output.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

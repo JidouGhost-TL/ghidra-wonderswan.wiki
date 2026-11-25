@@ -42,6 +42,13 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 
 These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
 
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
 ## Link play
 
 Two players can play against each other with two consoles and a link cable.

@@ -29,6 +29,18 @@ Lead only, not a usable feature. A working route has not been documented; these 
 - **Save error messages (not a debug feature):** The program contains flash-write and timeout error messages. The conditions that display them remain unverified. The observed save file is in cartridge SRAM, as described under Data readers and layouts.
 - **Internal error messages (not a debug feature):** Error messages from the game's built-in script system, for example Internal Error: proc_exit and IL cannot exec. They appear only if the game's scripts fail.
 
+## Save data
+
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Judgement_Silversword_-_Rebirth_Edition_Japan_Rev_4321" "<save-file>" --json
+```
+
+The cartridge header declares battery-backed SRAM on the cartridge (256 KB).
+
 ## Data readers and layouts
 
 **Cartridge SRAM file directory:** In the checked 256 KiB cartridge SRAM images, the `ram0` file directory is in bank 3 and the file contents are in bank 0. The directory uses 64-byte entries and allocates space in 128-byte blocks. Each entry records the file's actual length separately from its allocated space.

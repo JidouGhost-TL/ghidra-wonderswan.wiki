@@ -42,6 +42,13 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Editing status:** Tested edit: FILE 01 name (field 3), first two characters swapped, with Swankit v0.1.1. Give it as `--value` the 8 name bytes as a JSON array with the first two swapped; for the sample save `[115,80,115,115,115,115,115,115]`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Robot_Works_Japan" "<save-file>" --json
+swankit save set "Robot_Works_Japan" "<save-file>" --field 3 --value '[115,80,115,115,115,115,115,115]' --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - The game keeps robot programs in the cartridge memory; you save by hand.
@@ -61,6 +68,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **What the save holds:** 33 fields are mapped, including current program name (work), name entry buffer (work), file name, file in-use marker, file entry, program in editor (work), file program, signature, console owner data (not used by the game).
 
 **Editing one file name and saving another:** An edited cartridge save changed the name shown for FILE 01. Using SAVE to create FILE 02 kept the edited FILE 01 name, and both files appeared on the list after a fresh start. Skipping the final confirmation left FILE 02 empty. Restoring the original save brought back the original file list.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download unlock-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/unlock-combo.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "unlock-combo.ips" "<rom>" --output "<patched>"
+```
+
 A developer button code on the in-game START menu that switches on 64 of the game's progress flags at once. The unmodified game has the code but ignores it because a developer switch is off; the patch turns that switch on. Nothing on screen shows that it worked: the menu, logbook, status and crest pages look exactly the same as without the code. In an emulator the game's memory showed all 64 flags set (the same input on the unpatched game sets none). What the flags change later in the story or the collections was not checked.
 
 **How to get there** (with the patch applied):
@@ -50,6 +54,10 @@ A developer button code on the in-game START menu that switches on 64 of the gam
 
 **Needs a patch:** [download background-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/background-viewer.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "background-viewer.ips" "<rom>" --output "<patched>"
+```
+
 A developer picture browser that shows the game's 90 background pictures one by one, such as sea charts, the island town, a whale-shaped bay and a castle. A shows the next picture, B the previous one.
 
 **How to get there** (with the patch applied):
@@ -70,6 +78,10 @@ A developer picture browser that shows the game's 90 background pictures one by 
 ### Character picture viewer
 
 **Needs a patch:** [download character-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-niji-no-shima-densetsu/character-viewer.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "character-viewer.ips" "<rom>" --output "<patched>"
+```
 
 A developer browser for the game's 52 character cut-in pictures. A shows the next picture, B the previous one.
 
@@ -98,6 +110,13 @@ A developer browser for the game's 52 character cut-in pictures. A shows the nex
 
 **Editing status:** Tested edit: First voyage log name (slot 1) (field 5), アアアイ to イアアイ, with Swankit v0.1.1. Give it as `--value` `[91,0,90,0,90,0,91,0]`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "From_TV_Animation_One_Piece_-_Niji_no_Shima_Densetsu_Japan" "<save-file>" --json
+swankit save set "From_TV_Animation_One_Piece_-_Niji_no_Shima_Densetsu_Japan" "<save-file>" --field 5 --value '[91,0,90,0,90,0,91,0]' --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - Saving: on the field press START, choose the logbook (航海日誌), pick one of the three voyage logs and press A. Writing over a used log asks for confirmation (はい = yes).
@@ -113,6 +132,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **Editing the first voyage log’s name:** Keep an untouched backup of the cartridge SRAM before editing. Changing the first voyage log’s name from アアアイ to イアアイ and updating its checksum changed copy A. The game showed the new name in the logbook. Load that log, open 航海日誌 from the field, choose the first log and confirm the overwrite with はい. The game writes the new name to all three copies. A fresh start kept the edited name. Restoring the original cartridge backup brought back the old name. When copy A still had its old checksum, the game recovered the old name from copy B.
 Checked with the first voyage log and this name change on the Japanese release.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

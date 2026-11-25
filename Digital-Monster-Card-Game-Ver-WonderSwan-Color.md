@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dejimon-debug-menu.ips" "<rom>" --output "<patched>"
+```
+
 A developer menu shown on the vertical screen, with a build date stamp. SCENE jumps to any of the game's screens by number (for example 129 = the intro and title, 119 = the deck-name entry screen, 4 = a font test, 5 = DUMP TEST); BGM and SE pick music and sound effects; SE_CT and BGM_CT are counters. X1 and X3 move the cursor between rows, X2 and X4 raise and lower the value by 1, Y2 and Y4 by 10, and A on SCENE opens that scene.
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ A developer menu shown on the vertical screen, with a build date stamp. SCENE ju
 ### Memory dump screen (DUMP TEST)
 
 **Needs a patch:** [download dejimon-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-monster-card-game-ver-wonderswan-color/dejimon-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dejimon-debug-menu.ips" "<rom>" --output "<patched>"
+```
 
 A developer screen titled "DUMP TEST" that shows a grid of memory values in hexadecimal. It is opened from the debug menu as scene 5.
 
@@ -75,6 +83,12 @@ A developer screen titled "DUMP TEST" that shows a grid of memory values in hexa
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digital_Monster_Card_Game_-_Ver_WonderSwan_Color_Japan_Rev_2" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - In Story Mode, before a battle the game offers save-then-battle; choosing it writes your story progress to the cartridge.
@@ -94,6 +108,13 @@ The game's save code uses an EEPROM on the cartridge.
 **Four-bit sound waveforms:** A 16-byte sound waveform record at ROM offset `0x3F0BA6` was copied into four waveform slots beginning at RAM addresses `0x00C0`, `0x00D0`, `0x00E0`, `0x00F0`. The bytes in each slot matched that single cartridge record. The sound waveform base register (`0x8F`) was `0x03` at the observed copies. Each record holds 32 four-bit samples, with the low four bits of each byte first.
 
 These checks identify the selected waveform records and their observed copies. The corresponding tune or sound effect, the full waveform collection and the final mixed sound remain unidentified. The observations do not establish safe replacement or relocation.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

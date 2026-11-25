@@ -28,6 +28,10 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 **Needs a patch:** [download stage-select-minimal.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/golden-axe/stage-select-minimal.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "stage-select-minimal.ips" "<rom>" --output "<patched>"
+```
+
 A stage select left unused in the title screen code. It lists STAGE1 to STAGE6 and the bonus maps (ST1 BONUS ...) and starts the game at the chosen stage. The linked minimal patch opens this selector at power-on; the PRESS START heading is unchanged.
 
 **How to get there** (with the patch applied):

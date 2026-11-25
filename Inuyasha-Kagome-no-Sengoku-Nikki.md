@@ -6,17 +6,37 @@
 
 **Inuyasha: Kagome no Sengoku Nikki** (Japanese: 犬夜叉 〜かごめの戦国日記〜) is a WonderSwan Color game. **Release:** Japan: 2 November 2001. It was developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4fbea1a2c50d8566685f72820b360af4b54f82f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f000050.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/title-menus/f000440.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003114.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003140.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f003638.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a> <a href="images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png"><img src="images/inuyasha-kagome-no-sengoku-nikki/opening/f004784.png" width="224" alt="Inuyasha: Kagome no Sengoku Nikki screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 30 pictures: [screenshot gallery](Inuyasha-Kagome-no-Sengoku-Nikki-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** One uncompressed tile range from the cartridge (128 bytes) observed being copied into video memory. The map gives the exact cartridge offset and length.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 128 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 306 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-kagome-no-sengoku-nikki/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0c23d551`, SHA-256 `fed9cc4ff15e7e6a2de7ae5863df38ac2816c856d979e7bd535c97d3b4e14616`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers a single raw tile range observed during playback. Palettes, screen layouts and editing are outside this extraction scope.
 
 ## Data readers and layouts
 

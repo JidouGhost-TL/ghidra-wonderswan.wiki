@@ -6,9 +6,9 @@
 
 **X: Card of Fate** (Japanese: X CARD OF FATE) is a WonderSwan Color game. **Release:** Japan: 27 June 2002. It was developed by Access and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ab4e24f261615ca59f937b866fcf7047b67796`).
 
-**What's documented here:** 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** 258 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected sound samples are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Sampled sound](#sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -74,6 +74,12 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "X_-_Card_of_Fate_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Save on the Tokyo ward map: press START ("START TO SAVE"), then A to answer yes to "セーブしますか?".
@@ -93,6 +99,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `5000:7ebc`.
 
 **What the save holds:** 36 fields are mapped, including current scene, return scene, map page, ward list row, selected ward, ward occupants, player character, maximum life, current life, characters completed, events seen, card list of current character, deck, card slot: card number and more.
+
+## Sampled sound
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extracting the listed samples.
+
+**What the map covers:** Three unsigned 8-bit PCM sample ranges (4,992, 16,109 and 10,055 bytes; 31,156 bytes in all) observed being read in full through the console's sound DMA unit.
+
+| What | Entries |
+|---|---|
+| Sampled sounds | 3 |
+
+Together the entries span 31,156 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 734 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map uses 6 kHz as a provisional sample rate; the driver's exact playback rate, in-game trigger cues and mixed audio output remain unverified.
 
 ## Link play
 

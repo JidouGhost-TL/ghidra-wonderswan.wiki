@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/neon-genesis-evangelion-shito-ikusei/debug.ips) (57 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
 A hidden "Debug Select" menu with five choices shown one at a time: Adv Test (an "Evs Map Select" list that starts a chosen event map with its scripted scene), Normal Game, EventCutTest (a viewer for the event still pictures, numbered SN000 and up), Sound Test (music numbered bgm01 and up) and Ending Select (pick an ending, such as ICSEA, and watch it). 
 
 The menu is complete in the game but nothing calls it; the patch adds a call during start-up. In Debug Select, X1 and X3 change the choice and A opens it.
@@ -64,6 +68,12 @@ The menu is complete in the game but nothing calls it; the patch adds a call dur
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Neon_Genesis_Evangelion_-_Shito_Ikusei_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge on its own after scheduled events during the day, so progress is kept as you play.
@@ -77,6 +87,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each 0x461-byte save copy ends with a one-byte XOR checksum: XOR of bytes 0x000-0x45F, then XOR 0x04, stored at +0x460 (computed by the routine at 4000:2a8c). At the title screen the game verifies the first copy, falls back to the second copy if the first fails, and offers Continue only when at least one copy verifies (4000:284f/28c4); otherwise the menu has New Game only. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 51 fields are mapped, including work area, clock flags, clock subtick, clock ticks, clock seconds, clock minutes, clock hours, clock day, minute count, minutes meter d empty, hourly totals, save counter, check, backup copy.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

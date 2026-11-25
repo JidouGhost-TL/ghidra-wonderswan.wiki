@@ -29,6 +29,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
 A ten-row developer menu left in the game: BGM, SE, PARAMETER, TALK, BATTLE, ENDING, ITEM, COMM, TIME and RET. BGM, SE and TIME are values you change right on the menu; the other rows open a test or editor screen. X1/X3 move between rows, X2/X4 change a value, A enters or plays, B stops the music.
 
 **How to get there** (with the patch applied):
@@ -47,6 +51,10 @@ A ten-row developer menu left in the game: BGM, SE, PARAMETER, TALK, BATTLE, END
 ### Battle test
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
 
 The BATTLE row sets up a fight: NO, COM and MAP choose the battle, and RET starts it. The fight is a real battle with the normal command list.
 
@@ -71,6 +79,10 @@ The BATTLE row sets up a fight: NO, COM and MAP choose the battle, and RET start
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
 The BGM and SE rows of the developer menu pick a music track or sound effect by number and play it.
 
 **How to get there** (with the patch applied):
@@ -90,6 +102,10 @@ The BGM and SE rows of the developer menu pick a music track or sound effect by 
 ### Ending launcher
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
 
 The ENDING row jumps to the game's ending sequence.
 
@@ -112,6 +128,10 @@ The ENDING row jumps to the game's ending sequence.
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
 The ITEM row opens an editor with NO (which item) and NUM (how many). Whether the items then turn up in the normal game was not checked.
 
 **How to get there** (with the patch applied):
@@ -133,6 +153,10 @@ The ITEM row opens an editor with NO (which item) and NUM (how many). Whether th
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
 The PARAMETER row opens an editor for a character record: NO picks the record, then AIJYO, GOKIGEN, BATTLE, WIN, TIME and INT are its values. Values change on screen; their later effect on gameplay was not checked.
 
 **How to get there** (with the patch applied):
@@ -152,6 +176,10 @@ The PARAMETER row opens an editor for a character record: NO picks the record, t
 ### Talk character setup
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
 
 The TALK row sets which two characters appear together, with two NO selectors; RET then opens a forest scene with those two characters. It was expected to be a dialogue viewer, but no dialogue started in our test.
 
@@ -173,6 +201,10 @@ The TALK row sets which two characters appear together, with two NO selectors; R
 ### Time editor
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/digital-partner/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
 
 The TIME row of the developer menu changes the game's stored time value right on the menu (no screen of its own).
 
@@ -206,6 +238,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digital_Partner_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves by itself; there is no save menu.
@@ -223,6 +261,19 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The save block is protected by a 16-bit byte-sum: the writer (4000:0348-035F) sums SRAM bytes 0x6000-0x6155 (344 bytes, magic included) and stores the total little-endian at 0x6156; the loader (4000:0308-0315) recomputes it after checking the "-DIGITALPARTNER-" magic. On a magic or checksum mismatch the continue option starts a new game instead (4000:185E sets mode 8). The character queues (0x0010) and album flags (0x7800) are not checksummed.
 
 **What the save holds:** 58 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
+
+## Sampled sound
+
+**SDK two-byte-cell sound driver:** Uses the standard WonderSwan SDK two-byte-cell sound driver driving the four hardware tone/noise channels and waveform RAM. Verified tick-for-tick against Mesen 2 on captured sequences.
+
+Verified on captured music sequences; full soundtrack coverage and custom sound triggers outside those captures remain unchecked.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

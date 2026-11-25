@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download eeprom-init-error.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uzumaki-denshi-kaiki-hen/eeprom-init-error.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "eeprom-init-error.ips" "<rom>" --output "<patched>"
+```
+
 An English error screen, "EEPROM Init Error. Press Button to Continue.", shown at power-on when the cartridge's save memory cannot be set up. On a working cartridge it never appears; the patch forces the error so the screen can be seen.
 
 **How to get there** (with the patch applied):
@@ -57,6 +61,13 @@ An English error screen, "EEPROM Init Error. Press Button to Continue.", shown a
 
 **Editing status:** Tested edit: Background brightness (field 10), Light (0) to Dark (1), with Swankit v0.1.1. Give it as `--value` `1`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Uzumaki_-_Denshi_Kaiki_Hen_Japan_Rev_4" "<save-file>" --json
+swankit save set "Uzumaki_-_Denshi_Kaiki_Hen_Japan_Rev_4" "<save-file>" --field 10 --value 1 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - There is one save. While reading, press START to open the menu and choose the bottom item Save and quit.
@@ -79,6 +90,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Editing background brightness:** Changing the cartridge save from Light to Dark, with its checksum updated, made the game display the darker background. After advancing the story, confirming Save and Quit saved the new position and kept Dark on the next start. Skipping the final confirmation left the save unchanged. Restoring the original cartridge save brought back Light.
 Checked on the Japanese revision 4.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

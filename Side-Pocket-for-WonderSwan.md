@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download sound-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/side-pocket-for-wonderswan/sound-test.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "sound-test.ips" "<rom>" --output "<patched>"
+```
+
 A plain "SOUND NO." screen left in the game that plays its music and sound numbers 0 to 19. Y1-Y4 switch sound-channel settings; nothing changes on screen and what they do to the sound has not been checked.
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,15 @@ A plain "SOUND NO." screen left in the game that plays its music and sound numbe
 <table>
 <tr><td valign="top"><a href="images/side-pocket-for-wonderswan/debug/sp-sound-test.png"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test.png" width="224" alt="SOUND NO. 0000 at power-on"></a><br><sub>SOUND NO. 0000 at power-on</sub></td><td valign="top"><a href="images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png" width="224" alt="X1 twice: SOUND NO. 0002 (A plays it)"></a><br><sub>X1 twice: SOUND NO. 0002 (A plays it)</sub></td></tr>
 </table>
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

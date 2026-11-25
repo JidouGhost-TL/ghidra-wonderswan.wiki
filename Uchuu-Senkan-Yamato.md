@@ -29,6 +29,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-keys.ips" "<rom>" --output "<patched>"
+```
+
 The "YAMATO DEBUG MENU" with SCENE, BGM and SE numbers and a build date "00/12/10 18:18:01". SCENE jumps to any part of the game: 2 tactical map, 3 game debug, 4 event debug, 22 combat setup, 40 and 41 the bonus sound and demo test, 43 combat demo; numbers outside the list run garbage. The same patch also restores three other in-game button codes: hold A+B and press Y3 for 7x fast forward, A+B+Y1 to jump to scene 5, A+B+Y2 to switch between black-and-white and colour.
 
 **How to get there** (with the patch applied):
@@ -49,6 +53,10 @@ The "YAMATO DEBUG MENU" with SCENE, BGM and SE numbers and a build date "00/12/1
 ### Combat setup editor and combat demo
 
 **Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-keys.ips" "<rom>" --output "<patched>"
+```
 
 Two developer scenes reached from the debug menu. SCENE 22 is an editor for a test battle: the attacking unit (先手ユニット) and its weapon (武装), the background (背景), attack states, specials, advantage (有利不利) and the defending unit (後手ユニット). SCENE 43 plays a battle animation.
 
@@ -74,6 +82,10 @@ Two developer scenes reached from the debug menu. SCENE 22 is an editor for a te
 
 **Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-keys.ips" "<rom>" --output "<patched>"
+```
+
 An "EVENT DEBUG MODE" screen for playing any story event: choose STAGE, SCENE and EVENT, set story flags (FLAG-H, FLAG-L) and a COUNT value, then press A to run the event.
 
 **How to get there** (with the patch applied):
@@ -97,6 +109,10 @@ An "EVENT DEBUG MODE" screen for playing any story event: choose STAGE, SCENE an
 ### Bonus sound and demo test
 
 **Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-keys.ips" "<rom>" --output "<patched>"
+```
 
 A finished-looking "オマケ" (bonus) screen with BGM, SE and DEMO numbers, player buttons and EXIT; the help line reads "音楽のテストを行います" for music and "デモのテストを行います" for demos. It may be a bonus mode that was cut rather than a pure developer tool.
 
@@ -122,6 +138,10 @@ A finished-looking "オマケ" (bonus) screen with BGM, SE and DEMO numbers, pla
 ### Tactical map and game debug mode
 
 **Needs a patch:** [download debug-keys.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uchuu-senkan-yamato/debug-keys.ips) (20 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-keys.ips" "<rom>" --output "<patched>"
+```
 
 TACTICAL MAP (SCENE 2) and "GAME DEBUG MODE" (SCENE 3) screens with STAGE, SCENE, MAP and ID values; A starts the tactical map battle of the chosen stage, so any stage can be played directly.
 
@@ -175,6 +195,12 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Uchuu_Senkan_Yamato_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Saving is manual from the INTERMISSION menu between stages: pick save, choose FILE1 or FILE2, and confirm ("Done. Save complete." means it worked).
@@ -192,6 +218,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each file record starts with a 16-bit check word: the low byte is the XOR of the 0x1A3 bytes after it and the high byte is their 8-bit sum (computed by c000:CA85); the suspend record uses the same scheme over 0xCEE bytes (c000:CE42). A record counts as valid only when the check word matches and the next 6 bytes read "YAMATO" (c000:CAC6/c000:CE5A). At power-on (c000:CD4F, called from reset 4000:4222) a file that fails is restored from its backup copy, a good file refreshes its backup, and a file whose backup fails too is erased.
 
 **What the save holds:** 51 fields are mapped, including file1 check, file1 magic, f1 stage, f1 turn, f1 units pct, f1 days left, f1 year, f1 month, f1 day, f1 materials, f1 crew, f1 lost, file, file1 backup and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Online features
 

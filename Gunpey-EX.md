@@ -26,6 +26,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** Tested edit: Suspended game scene (field 40), 5 to 10, with Swankit v0.1.1. Give it as `--value` `10`. Use a cartridge EEPROM backup and name the definition: v0.1.1 also writes a same-size console EEPROM file without complaint. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "GunPey_EX_Japan" "<save-file>" --json
+swankit save set "GunPey_EX_Japan" "<save-file>" --field 40 --value 10 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - GunPey EX saves to the cartridge's built-in memory; there are no save slots.
@@ -52,6 +59,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a).
 
 **What the save holds:** 97 fields are mapped, including magic, endless best score, endless best panels, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, play counter copy, panel count and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

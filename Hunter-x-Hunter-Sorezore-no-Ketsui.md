@@ -28,6 +28,10 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 **Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-always.ips" "<rom>" --output "<patched>"
+```
+
 A debug version of the OPTION screen with six rows: SOUND (sound test: X2/X4 change the music number, X3 moves to SE, A plays), BATTL and MINI (ON/OFF switches: BATTL lets you control the enemy side in battle, MINI disables the Nen mini-game opponent), KEY and EVENT (editors for the game's story switches: A enters, X2/X4 change the number by 1, X1/X3 by 10) and SCLEEN (scene viewer). X1/X3 move between rows, A enters a row, B leaves it. Debug mode also adds title shortcuts (Y1 opens the options screen directly) and extra choices on the route and area select screens. The game skips the check that turned it on when B was held at power-on; this patch forces debug mode on, another restores the hold-B check (see below).
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ A debug version of the OPTION screen with six rows: SOUND (sound test: X2/X4 cha
 
 **Needs a patch:** [download debug-combo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-combo.ips) (15 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-combo.ips" "<rom>" --output "<patched>"
+```
+
 The same debug OPTION screen as above, but this patch restores the game's own switch instead of forcing debug mode on: the game turns debug mode on only when B is held at power-on, so with this patch applied the game plays normally unless you hold B.
 
 **How to get there** (with the patch applied):
@@ -63,6 +71,10 @@ The same debug OPTION screen as above, but this patch restores the game's own sw
 ### Scene viewer (SCLEEN)
 
 **Needs a patch:** [download debug-always.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-sorezore-no-ketsui/debug-always.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-always.ips" "<rom>" --output "<patched>"
+```
 
 The SCLEEN row of the debug options screen opens a viewer for the game's event scenes (backgrounds with character pictures); it can also show battle scenes.
 
@@ -177,6 +189,12 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Hunter_X_Hunter_-_Sorezore_no_Ketsui_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge by itself: the AUTO SAVE file is updated as the story advances and whenever you reach the area map.
@@ -221,6 +239,11 @@ Together the entries span 1,729,072 of the ROM's 4,194,304 bytes.
 - **Font:** The horizontal font starts at ROM offset 0x320000. A second bank at 0x330000 stores the glyphs used for vertical play.
 
 **Download the map:** [asset map (JSON, 735,198 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/asset-map.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
 
 **Limits:** The text entries are stored ranges, so their count does not measure dialogue lines or story coverage. The map extracts individual resources.
 

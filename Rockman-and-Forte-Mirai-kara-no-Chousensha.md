@@ -18,6 +18,15 @@ Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical not
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Rockman-and-Forte-Mirai-kara-no-Chousensha-Screenshots).
 
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
 ## Controls
 
 The game reads Y1, Y2, Y3, Y4, A, B, START. Its code checks Y1, Y2, A, B, START individually; Y3, Y4 are read but no individual check for them was found.

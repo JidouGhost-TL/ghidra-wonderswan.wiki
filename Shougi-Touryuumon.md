@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
 A developer list titled "SampleMasterMode" (15 rows) that jumps straight to parts of the game: Shogi, HasamiShogi, Logo, Title, Menu, Menu2, Senpoo, SenpooDisplay, Level, TaisenG, Mairimashita, Ending, Continew, plus "OS->Return.Main" rows that go back to the system check.
 
 **How to get there** (with the patch applied):
@@ -50,6 +54,10 @@ A developer list titled "SampleMasterMode" (15 rows) that jumps straight to part
 ### System, pad and sound check
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shougi-touryuumon/systemcheck.ips) (55 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
 
 A hidden hardware check screen from the game's underlying Sammy "Swan OS" framework. It shows a credit header ("Sammy Special Version / Swan OS level2.11") and live "pad check!!", "system check!!" and "sound check!!" sections (sound counters SD1P, SD2P, Seri, IPSR, IPSW).
 
@@ -84,6 +92,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shougi-touryuumon/shougi-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** Tested edit: Standard shogi move count (field 15), 4 to 6, with Swankit v0.1.1. Give it as `--value` `6`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Shougi_Touryuumon_Japan" "<save-file>" --json
+swankit save set "Shougi_Touryuumon_Japan" "<save-file>" --field 15 --value 6 --output "<edited-save>"
+```
 
 **How to save and load:**
 

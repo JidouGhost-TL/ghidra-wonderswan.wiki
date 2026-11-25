@@ -51,6 +51,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Nazo_Ou_Pocket_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Saving is done by hand: during play press START to open the status pages, flip with left/right to the page that asks セーブしますか？, move to セーブする and press A.

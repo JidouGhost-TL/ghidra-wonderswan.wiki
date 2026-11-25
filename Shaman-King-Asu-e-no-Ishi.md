@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download go-scene11.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shaman-king-asu-e-no-ishi/go-scene11.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "go-scene11.ips" "<rom>" --output "<patched>"
+```
+
 Unfinished scene 11: placeholder choices and an UNDER CONSTRUCTION script.
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,12 @@ Unfinished scene 11: placeholder choices and an UNDER CONSTRUCTION script.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shaman-king-asu-e-no-ishi/shaman-king-asu-e-no-ishi.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Shaman_King_-_Asu_e_no_Ishi_Japan_Rev_1" "<save-file>" --json
+```
 
 **How to save and load:**
 
@@ -81,6 +91,11 @@ This download has been checked for extraction. Screen composition and editing ar
 Together the entries span 6,656 of the ROM's 4,194,304 bytes.
 
 **Download the map:** [asset map (JSON, 9,328 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shaman-king-asu-e-no-ishi/asset-map.json), for the retail ROM with CRC32 `34908cb4`, SHA-256 `97f77e0401d4d2e42e83aa21b04e8a29a90ac76d94f0666bc28cca59e0dddb47`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
 
 **Limits:** The PNG uses a fallback palette to show the tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 

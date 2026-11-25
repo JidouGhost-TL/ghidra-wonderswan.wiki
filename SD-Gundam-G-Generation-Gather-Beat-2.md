@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_G_Generation_-_Gather_Beat_2_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - During a battle, press START to open the battle menu and choose Save, then pick one of three files (DATA1-DATA3). Saves made between stages use the same three files (seen in the game code, not yet tried in play).

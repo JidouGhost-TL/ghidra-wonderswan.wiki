@@ -32,6 +32,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Chaos_Gear_-_Michibikareshi_Mono_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Saving is manual. On the campaign field map, press Y3 to bring up the save prompt ("Do you want to save?"), choose yes, and wait for "Saved.".

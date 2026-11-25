@@ -8,3 +8,5 @@ The 112-byte `dicedata.dat` file was all zero in all four checked original-game 
 
 **Startup writes:** Earlier startup captures recorded working RAM at `0x2182`–`0x2310` and writes to cartridge SRAM at `0xE082` and `0xE083`.
 These are initialization observations. They do not identify a gameplay field in the named file.
+
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.

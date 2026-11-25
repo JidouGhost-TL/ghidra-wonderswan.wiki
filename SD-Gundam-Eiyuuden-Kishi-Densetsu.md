@@ -42,6 +42,12 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "SD_Gundam_Eiyuu_Den_-_Kishi_Densetsu_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Press B on the field to open the menu book, move to SAVE and press A, then press A again on the confirmation screen; the game writes the travel record into the travel book.
@@ -77,7 +83,21 @@ Together the entries span 4,576 of the ROM's 4,194,304 bytes.
 
 **Download the map:** [asset map (JSON, 38,020 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c60e5162`, SHA-256 `9cebbb4e8baf720b817e5863193dcc087dce66bdac87490bb24ea0f79024961e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
 **Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, the on-screen placement of these tiles, full scene assembly and editing remain unverified.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

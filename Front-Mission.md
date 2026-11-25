@@ -28,6 +28,10 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 **Needs a patch:** [download fm-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/front-mission/fm-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "fm-debug-menu.ips" "<rom>" --output "<patched>"
+```
+
 A developer menu titled "FM DEBUG MENU", stamped 02/06/05 14:27:18, with SCENE, BGM and SE rows. SCENE jumps straight to any numbered part of the game: for example 2 is a font test page, 41 is the bar talk screen, 111 is the game menu (NEW GAME / LOAD GAME). Many numbers open screens without the story data they expect, so some look garbled or stay black. The cursor cannot be moved off SCENE, so the BGM and SE rows look unused.
 
 **How to get there** (with the patch applied):
@@ -100,6 +104,12 @@ No fixed codes are listed for this screen; we reached it in Mesen 2.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/front-mission/front-mission.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Front_Mission_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

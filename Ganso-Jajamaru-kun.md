@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download scene11-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ganso-jajamaru-kun/scene11-boot.ips) (16 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene11-boot.ips" "<rom>" --output "<patched>"
+```
+
 STAGE (01-25) / PLAYER (lives 01-99) select.
 
 **How to get there** (with the patch applied):
@@ -33,6 +37,15 @@ STAGE (01-25) / PLAYER (lives 01-99) select.
 **What you should see:** STAGE (01-25) / PLAYER (lives 01-99) select.
 
 **How to leave:** not recorded; switching the console off always works.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

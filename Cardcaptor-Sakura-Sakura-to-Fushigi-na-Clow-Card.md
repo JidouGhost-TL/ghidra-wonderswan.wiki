@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download hidden-link-battle.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/hidden-link-battle.ips) (14 bytes) · Tested with two linked consoles in the ghidra-wonderswan emulator.
 
+```sh
+swankit patch apply "hidden-link-battle.ips" "<rom>" --output "<patched>"
+```
+
 A two-player card battle over the link cable, left in the game but never reachable: no menu leads to it. Each player picks a card per turn; both consoles then show the round result (WIN or LOSE, mirrored on the other console) and the running score, until the cards run out. It is drawn in plain text and numbers, without the game's normal artwork.
 
 **How to get there** (with the patch applied):
@@ -50,6 +54,12 @@ A two-player card battle over the link cable, left in the game but never reachab
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/cardcaptor-sakura-sakura-to-fushigi-na-clow-card.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Cardcaptor_Sakura_-_Sakura_to_Fushigi_na_Clow_Card_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 
@@ -95,6 +105,12 @@ Together the entries span 1,060,420 of the ROM's 2,097,152 bytes.
 
 **Download the map:** [asset map (JSON, 5,040,024 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
+```
+
 ### Example: image swap
 
 **Patch:** [download image-swap-example.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/image-swap-example.ips) (757 bytes) · Tested in Mesen 2. Apply it like any other IPS patch ([How to apply a patch](How-to-apply-a-patch)).
@@ -135,6 +151,18 @@ For your own edit, use the downloaded map and the ROM matching its SHA-256. Run 
 **How it was tested:** In Mesen 2, we ran the patched game and the unmodified game with the same button presses and compared the screens: they differ only where the patch says, and the later screens we checked are identical.
 
 **Not possible yet:** Text edits in this example keep the allocated slot at nine bytes. Shorter replacements leave the unused bytes in the slot unchanged. Moving a longer replacement to another slot has yet to be verified. Some pictures start with a count word or size header outside the map entry, which limits picture edits to the existing size.
+
+## Sampled sound
+
+**Four-byte-cell ADSR sound driver:** Uses a custom four-byte-cell sound driver with eight slots (four music channels plus four sound-effect overlay slots), a four-stage ADSR envelope state machine, a 16 × 16 volume-curve table, waveform RAM reloads, and channel 4 noise control. Verified tick-for-tick against Mesen 2 across four music and menu sound-effect sequences on the unmodified cartridge.
+
+Verified on the captured music and menu-effect sequences; PCM voice triggers and uncaptured songs outside those checks remain outside this scope.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound cell-render --rom "<rom>" --link "cell-link.json" --song 6 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

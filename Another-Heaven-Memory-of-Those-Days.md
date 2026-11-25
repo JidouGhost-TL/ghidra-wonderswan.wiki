@@ -33,6 +33,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** Tested edit: Notebook entry 1 play time (field 16), 0:10 to 0:42, with Swankit v0.1.1. Give it as `--value` `42` (and `42` for field 5). Change field 5 (the overall play clock) to the same time as well; only the two edits together were tested. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Another_Heaven_-_Memory_of_those_Days_Japan" "<save-file>" --json
+swankit save set "Another_Heaven_-_Memory_of_those_Days_Japan" "<save-file>" --field 16 --value 42 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - Press START during the story to open the notebook menu and choose Save, then pick one of the three notes (search notes 1-3) and answer Yes.
@@ -52,6 +59,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 32-byte record (the shared "SY" settings at 0x004 and each "AH" slot at 0x200/0x400/0x600) stores a 16-bit sum of its 16 words with the check word itself (+2) counted as 0, written by 4200:800d/4200:7e77 and verified by 4200:8093/4200:7f0f; a slot with a bad marker or sum is listed as empty (0xffff), and bad settings at boot are replaced with defaults and re-saved. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 35 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Online features
 

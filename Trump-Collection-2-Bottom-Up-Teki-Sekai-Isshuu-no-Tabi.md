@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Trump_Collection_2_-_Bottom-Up_Teki_Sekaiisshuu_no_Tabi_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves only when you choose it: on the COMMAND screen pick セーブ, answer ほんとうにセーブする? with はい (the cursor starts on いいえ, so press left first), and セーブしました。 confirms it.
@@ -44,6 +50,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save is protected only by the slot key 0x0017 and the game-marker byte 2: the loader (8000:0465, via 8000:0ca0/0cd6) accepts any slot whose key matches and whose marker is 2, with no check value anywhere in the 10-byte record. The only internal-EEPROM accesses are a word read (8000:0e52) and word write (8000:0e7f), and the load/save functions are called only from 8000:015e/0172, so no hidden checksum path exists.
 
 **What the save holds:** 12 fields are mapped, including slot age, slot1 key, game marker, rules, exp, slots 2, owner profile.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download scene-10-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kosodate-quiz-dokodemo-my-angel/scene-10-boot.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene-10-boot.ips" "<rom>" --output "<patched>"
+```
+
 8-row debug selector (title / event / mole / cosmo / face check 1-2 / message / event) with test values 1999/223/1600.
 
 **How to get there** (with the patch applied):
@@ -50,6 +54,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kosodate_Quiz_-_Dokodemo_My_Angel_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Between quiz rounds, and once right after the family is created, the game asks whether to save: answer yes, then pick one of three slots. A used slot asks for confirmation before it is overwritten.
@@ -62,6 +72,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each slot is protected by a 16-bit sum (plain wraparound addition) of the 142 little-endian words of the slot body, stored at slot offset 0x0E (link-play slots also add their 26-word extra block). The sum is computed at save time (code f000:c704) and recomputed and compared at load (f000:c812); on mismatch the game shows an error message (screen 0x12) and returns to the slot list instead of loading.
 
 **What the save holds:** 44 fields are mapped, including slots home, magic, checksum, file id, age, family name, daughter name, birth day, birth month blood, hearts, hearts max, personality type, money, missed count and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download scene-select.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/vaitz-blade/scene-select.ips) (28 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene-select.ips" "<rom>" --output "<patched>"
+```
+
 A 22-entry developer menu (build date "99/05/22 18:57:10") that jumps to any part of the game: MAP SELECT, TRADE CENTER, GAME START, SHOOTING, ENDING, BABEL TOWER DEMO, ARENA, AUCTION, ITEM DEBUG, CLIFF DEMO, BABEL MAP DEMO, CHR LIST CHECK (character records), ITEM LIST CHECK (item records), FACE TEST (character faces), ITEM SHOP, INN, END ROLL, WAR DEMO, FILE SELECT, TITLE, CAB TEST and BATTLE DEBUG. MAP SELECT is a warp editor (map, event, flags, X and Y position, encounters, music, effects); CAB TEST opens a battle test menu (effect check, ability check and more) and BATTLE DEBUG a battle setup page. The same patch restores two other button codes: A+B+START runs the game at 7x speed, and A+B+Y4 jumps to another scene (not identified).
 
 **How to get there** (with the patch applied):
@@ -53,6 +57,15 @@ A 22-entry developer menu (build date "99/05/22 18:57:10") that jumps to any par
 ### Ruled-out leads
 
 - **Link error message (not a debug feature):** 通信エラーです。 is an ordinary message shown to players when a link-cable connection fails. It is not a developer feature.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

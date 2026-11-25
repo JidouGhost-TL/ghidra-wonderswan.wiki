@@ -54,6 +54,12 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Senkaiden_Ni_-_TV_Animation_Senkaiden_Houshin_Engi_Yori_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Senkaiden Ni keeps one save in the cartridge's battery-backed memory.

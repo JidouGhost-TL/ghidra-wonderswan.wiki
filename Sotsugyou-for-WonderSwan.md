@@ -32,6 +32,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Sotsugyou_for_WonderSwan_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Saving is manual: on the main schedule screen choose System, then Save, and pick one of the four slots.

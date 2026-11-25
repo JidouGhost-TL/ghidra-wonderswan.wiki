@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
+
 A "DEBUG_MENU" screen (version "VER 10_01") left in the golf game with the settings RAND, COLOR (or MONO), SRAM_INIT, CHARA, COURSE, NEO, CLUB, BALL, GLOBE and SHOES. It sets starting values for the game and then goes on to the title screen.
 
 **How to get there** (with the patch applied):
@@ -48,6 +52,10 @@ A "DEBUG_MENU" screen (version "VER 10_01") left in the golf game with the setti
 ### Debug game settings
 
 **Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
 
 The number settings on the debug menu. RAND, CHARA and COURSE were changed and seen to change on screen; CHARA sets how many golfers are enabled (not which golfer you play). What NEO, CLUB, BALL, GLOBE and SHOES (equipment) and the other values do in play has not been checked.
 
@@ -72,6 +80,10 @@ The number settings on the debug menu. RAND, CHARA and COURSE were changed and s
 
 **Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
+
 The COLOR line of the debug menu switches the game between colour and black-and-white display (COLOR or MONO). Accepting with MONO set makes the game continue in black and white.
 
 **How to get there** (with the patch applied):
@@ -92,6 +104,10 @@ The COLOR line of the debug menu switches the game between colour and black-and-
 ### Save data reset
 
 **Needs a patch:** [download debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wonder-classic/debug-menu.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug-menu.ips" "<rom>" --output "<patched>"
+```
 
 The SRAM_INIT line of the debug menu runs the game's own save-data setup, putting the saved data back to its starting state (it rebuilds the save rather than blanking it). Debug values changed before it, such as CHARA, go back to their defaults.
 

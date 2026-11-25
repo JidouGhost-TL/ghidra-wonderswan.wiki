@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kiss_Yori.._-_Seaside_Serenade_Japan_Rev_2" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Kiss yori... Seaside Serenade keeps its saves in the cartridge's battery-backed memory: four save files plus one AUTO file.
@@ -39,6 +45,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each 768-byte file is protected by a 16-bit sum of its 384 little-endian words stored in the header (files 1-4 at 0x1012/14/16/18, AUTO at 0x101A); the 32-byte profile and 36-byte shared block are each protected by an 8-bit byte sum (at 0x101C/0x101D). A file whose sum mismatches reports status 2 (bad sum) and is not offered for loading; a bad profile/shared sum reports status 4, a missing signature reformats the whole area (f000:0466 check, f000:0571/0685 writers, f000:030B formatter). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 47 fields are mapped, including signature, slot-used bits, file checksum, AUTO file checksum, profile checksum, shared settings checksum, last file saved, file, AUTO file, file: copy of player profile, file: day number, file: place, file: player name, profile: player name.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

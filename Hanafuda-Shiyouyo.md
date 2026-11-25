@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Hanafuda_Shiyouyo_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves by itself during a match: each time a month (round) ends and you press A on the score table to go on, the match is saved.

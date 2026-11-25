@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download script-selftest-v2.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/one-piece-treasure-wars-2-buggy-land-e-youkoso/script-selftest-v2.ips) (16 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "script-selftest-v2.ips" "<rom>" --output "<patched>"
+```
+
 A block of developer test messages for the game's event script system, left unused in the game. It prints a page for each check: バンクジャンプせいこう (bank jump success), a text-display test that names an item (レッドピース, Red Piece), a flag jump test, then "flag was off", "setting the flag", "flag was on" and "resetting the flag", and starts over.
 
 **How to get there** (with the patch applied):
@@ -55,6 +59,12 @@ A block of developer test messages for the game's event script system, left unus
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/one-piece-treasure-wars-2-buggy-land-e-youkoso/one-piece-treasure-wars-2-buggy-land-e-youkoso.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "From_TV_Animation_One_Piece_-_Treasure_Wars_2_-_Buggy_Land_e_Youkoso_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 
@@ -96,6 +106,11 @@ This download has been checked for extraction. Screen composition and editing ar
 Together the entries span 568,474 of the ROM's 8,388,608 bytes.
 
 **Download the map:** [asset map (JSON, 19,658 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
 
 **Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
 

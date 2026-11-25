@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download logo-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/logo-test.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "logo-test.ips" "<rom>" --output "<patched>"
+```
+
 A leftover test screen labelled LOGO TEST that draws the game's character set (letters, digits and symbols) as a grid. The game skips it at power-on; the patch (1 byte) shows it first. The text appears sideways because it uses the game's rotated letters.
 
 **How to get there** (with the patch applied):
@@ -46,6 +50,10 @@ A leftover test screen labelled LOGO TEST that draws the game's character set (l
 ### Screen line counter test
 
 **Needs a patch:** [download beam-test-final.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/magical-drop-for-wonderswan/beam-test-final.ips) (27 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "beam-test-final.ips" "<rom>" --output "<patched>"
+```
 
 A small leftover test routine that reads the console's current screen drawing line several times and prints the readings as hexadecimal numbers along the edge of the LOGO TEST grid. Nothing in the game calls it; the patch (4 bytes) runs it once when the LOGO TEST screen opens. It takes one set of readings and does not keep updating.
 

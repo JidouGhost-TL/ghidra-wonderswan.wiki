@@ -6,9 +6,9 @@
 
 **Digimon Anode/Cathode Tamer: Veedramon Version** is a WonderSwan Color game. **Release:** Hong Kong: 18 September 2001 (date not certain). It was developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `7a6411cf8a4d91e8a4e0532779f11bdd25b92363`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Digimon_-_Anode_Tamer_Cathode_Tamer_-_Veedramon_Version_Hong_Kong_En" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Save from the field menu: on the map press A to open the menu (Unit / Item / Save / End), move to Save and press A.
@@ -39,6 +45,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each of the two save copies is protected by a CRC-16/KERMIT (reflected poly 0x1021, init 0) over the length field, the 2847 data bytes and the 03 end marker, stored low byte first right after the end marker. The writer (d000:5703) computes it with the table routine d000:05f7 and re-validates the copy; the loader (d000:5850) rejects a copy whose start/end markers or CRC are wrong (codes 1/2/3) and falls back to the second copy. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 66 fields are mapped, including game work memory, copy start marker, copy length, game tag, Digimon list, record: in use, record: species, record: name, record: DP, record: AP, record: PP, record: SP, record: VP, record: steps in cycle and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Thirty-six uncompressed tile ranges from the cartridge, covering 10,048 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+
+| What | Entries |
+|---|---|
+| Tile sets | 36 |
+
+Together the entries span 10,048 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 4,995 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-anode-cathode-tamer-veedramon-version/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `77689273`, SHA-256 `72243cc16128c1de928b774dbf0a5fadd147204aa59ac2e213319f206d7a7632`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers raw tile ranges observed during playback. Palettes, screen layouts, sprite assembly and editing are outside this extraction scope.
 
 ## Data readers and layouts
 

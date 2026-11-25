@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download b83menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/last-alive/b83menu.ips) (20 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "b83menu.ips" "<rom>" --output "<patched>"
+```
+
 Island choice on the map screen: South, North and a third island; the third island starts a separate story opening.
 
 **How to get there** (with the patch applied):
@@ -49,6 +53,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/last-alive/last-alive.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Last_Alive_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 
@@ -82,6 +92,11 @@ This download has been checked for extraction. Screen composition and editing ar
 Together the entries span 20,960 of the ROM's 4,194,304 bytes.
 
 **Download the map:** [asset map (JSON, 7,126 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/asset-map.json), for the retail ROM with CRC32 `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
 
 **Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, sprite assignments, full-screen composition and editing are outside the evidence for these ranges.
 

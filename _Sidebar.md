@@ -19,6 +19,7 @@
 
 - [Overview](Swankit)
 - [Getting started](Swankit-Getting-Started)
+- [Real-game examples](Swankit-Examples)
 - [Read and check saves; tested edits](Swankit-Saves)
 - [Work with assets](Swankit-Assets)
 

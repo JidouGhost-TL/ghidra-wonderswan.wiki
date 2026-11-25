@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
 A developer menu titled == DEBUG MODE SELECT == with the build date 02/11/28. MODE NO. picks one of three modes: 00 SOUND (sound test), 01 BATTLE and 02 SCENARIO (story scene jump). The released game never opens it; the patch opens it when START is held at power-on. BATTLE mode does not work even with the patch (its code is missing from the game and the screen comes out garbled).
 
 **How to get there** (with the patch applied):
@@ -49,6 +53,10 @@ A developer menu titled == DEBUG MODE SELECT == with the build date 02/11/28. MO
 
 **Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
 A sound test titled NIKU NIKU SOUND DEBUG MODE with BGM (music) and SE (sound effect) numbers. Its on-screen key guide reads A:Y4<BGM>Y2 / B:X4<SE>X2. In our test Y4 raised the BGM number by 1 and Y2 lowered it, A played the music; X1 raised the SE number by 10 and B played the sound effect (X2 did not raise it from 000). The patch reconnects this mode to the debug mode select.
 
 **How to get there** (with the patch applied):
@@ -69,6 +77,10 @@ A sound test titled NIKU NIKU SOUND DEBUG MODE with BGM (music) and SE (sound ef
 ### Story scene jump (SCENARIO DEBUG)
 
 **Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/kinnikuman-nisei-choujin-seisenshi/debug.ips) (93 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
 
 A developer screen titled == SCENARIO DEBUG == that runs any story scene by its LOGIC NO. (starting at 50), placing you at that scene's location. The patch reconnects this mode to the debug mode select.
 

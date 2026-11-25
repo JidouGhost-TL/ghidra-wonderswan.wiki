@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download battle-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tokyo-majin-gakuen-fuju-houroku/battle-test.ips) (19 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "battle-test.ips" "<rom>" --output "<patched>"
+```
+
 A developer test that skips the story and starts a fixed card battle straight away: 常世の使者 against 緋勇 龍麻. It is the part of the developer test mode that survived; the menu that once led to it is gone.
 
 **How to get there** (with the patch applied):
@@ -62,6 +66,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Tokyo_Majin_Gakuen_-_Fuju_Houroku_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Open the main menu (after character creation) and choose Save (top row, left).
@@ -84,6 +94,15 @@ The code path was tested during startup as described below. Loading from the tit
 
 **Backup record recovery at startup:** Startup was tested with an unchanged saved-memory image and three prepared versions, each for 600 frames without button input. The unchanged image accepted the first record. Damaging only the first record's checksum made the loader retry and accept the second record. Damaging both checksums cleared bit 0 of the save-present flag at cartridge SRAM offset 0x1000 in the live working area. Restoring the checksums reproduced the unchanged image byte for byte and returned to accepting the first record.
 These are startup recovery tests, not tests of Load from the title menu. The damaged versions changed only the low checksum byte at SRAM offset 0x1ea2, or that byte and 0x2d1e, from 0xf4 to 0xf5. They do not establish field meanings or how a damaged save appears in the menu.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download dekotora-sound-p1.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/bakusou-dekotora-densetsu-for-wonderswan/dekotora-sound-p1.ips) (15 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dekotora-sound-p1.ips" "<rom>" --output "<patched>"
+```
+
 Unused BGM check script runs over the truck-name entry screen with developer labels (BGM 09/18/20/22 names); stalls before its SE part.
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,12 @@ Unused BGM check script runs over the truck-name entry screen with developer lab
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/bakusou-dekotora-densetsu-for-wonderswan/bakusou-dekotora-densetsu-for-wonderswan.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Bakusou_Dekotora_Densetsu_for_WonderSwan_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 
@@ -64,6 +74,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Race cargo parameter:** The race setup code takes the high byte of the selected cargo table word and stages it at RAM address 0x03E0. The save writer copies that byte to cartridge SRAM offset 0x0008. Two checksum-valid saves hold value 5 there.
 One save records cargo kind 14 even though table row 14 supplies 10. A save can therefore show a cargo kind and a parameter that differ from that row. The selection at race setup remains unverified for that save.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Technical notes
 

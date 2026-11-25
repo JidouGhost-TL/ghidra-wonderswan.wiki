@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
 A hidden hardware check screen from the game's underlying Sammy "Swan OS" framework. It shows a credit header ("Sammy Special Version / Swan OS level2.11 / Swan Shanghai Program / By SUNSOFT") and three live sections: pad check (the buttons you hold show in this row), system check (timer and counter values) and sound check.
 
 **How to get there** (with the patch applied):
@@ -46,6 +50,10 @@ A hidden hardware check screen from the game's underlying Sammy "Swan OS" framew
 ### Scene select menu
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shanghai-pocket/systemcheck.ips) (58 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
 
 A developer list titled "SampleMasterMode" that jumps straight to any part of the game: Title, MainMenu, ShangHaiMode, StageSelectAndMode, StageClearGraphics, ChallengeMode, ChallengeGame, ChallengeClear, KongKongMode, KongKongRanking, GoldRushMode, GoldRushRanking, Configuretion, "Sample->Level Selecter" and "OS.Return->Main". X1 / X3 move the cursor and START runs the highlighted entry.
 
@@ -74,6 +82,13 @@ A developer list titled "SampleMasterMode" that jumps straight to any part of th
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shanghai-pocket/shanghai-pocket.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** Tested edit: Shanghai difficulty (LEVEL) (field 5), Hard (2) to Easy (0), with Swankit v0.1.1. Give it as `--value` `0`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Shanghai_Pocket_Japan" "<save-file>" --json
+swankit save set "Shanghai_Pocket_Japan" "<save-file>" --field 5 --value 0 --output "<edited-save>"
+```
 
 **How to save and load:**
 

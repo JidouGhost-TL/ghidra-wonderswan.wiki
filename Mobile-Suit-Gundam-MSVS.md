@@ -28,6 +28,10 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 **Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
+
 The OPTION SELECT screen can show six rows: SAVE and EXIT, DATA ALL CLEAR, SOUND TEST, ENDING TEST, STAGE SELECT and GRAPHICS TEST. The last three are hidden until the save reaches certain progress levels; the patch lowers those three level checks so every row shows. The game is played with the console held vertically.
 
 **How to get there** (with the patch applied):
@@ -49,6 +53,10 @@ The OPTION SELECT screen can show six rows: SAVE and EXIT, DATA ALL CLEAR, SOUND
 
 **Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
+
 The ENDING TEST row of the option menu plays the game's staff roll straight away.
 
 **How to get there** (with the patch applied):
@@ -69,6 +77,10 @@ The ENDING TEST row of the option menu plays the game's staff roll straight away
 ### Graphics test
 
 **Needs a patch:** [download combined.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mobile-suit-gundam-msvs/combined.ips) (33 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "combined.ips" "<rom>" --output "<patched>"
+```
 
 A viewer for the game's robot, tank and option artwork. CHAR GR NUM picks the picture group (0 shows NO PICTURE) and CHAR SEG NUM the picture; A switches which of the two numbers you edit.
 
@@ -125,6 +137,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mobile-suit-gundam-msvs/mobile-suit-gundam-msvs.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Mobile_Suit_Gundam_MSVS_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

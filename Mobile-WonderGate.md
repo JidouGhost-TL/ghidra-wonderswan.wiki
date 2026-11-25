@@ -32,6 +32,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** Tested edit: Text encoding (field 14), Automatic (2) to S-JIS (0), with Swankit v0.1.1 and `--no-repair`. Give it as `--value` `0`. With the default repair, the game resets the setting to Automatic. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "MobileWonderGate_Japan_Rev_1" "<save-file>" --json
+swankit save set "MobileWonderGate_Japan_Rev_1" "<save-file>" --field 14 --value 0 --no-repair --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - There is no save command: the settings are kept in the cartridge's battery-backed memory as soon as you change them.

@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Rockman_EXE_-_N1_Battle_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves to the cartridge when you choose to: open the PET menu and pick セーブ (Save), then confirm with A.

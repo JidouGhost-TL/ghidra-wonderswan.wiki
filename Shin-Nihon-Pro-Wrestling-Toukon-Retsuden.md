@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download debug.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/shin-nihon-pro-wrestling-toukon-retsuden/debug.ips) (58 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug.ips" "<rom>" --output "<patched>"
+```
+
 A "DEBUG MODE" screen left in the game. GOTO PROGRAM jumps to a part of the game by number (PRGNO: 0 = the normal start-up, 1 = a match, 2 = the staff roll, 3 = back to DEBUG MODE); SPRITE TEST shows the wrestler sprites and their animations by number; SOUND TEST plays music (BGMNO) and sound effects (SENO); - RETURN - leaves the debug screen.
 
 **How to get there** (with the patch applied):
@@ -47,6 +51,15 @@ A "DEBUG MODE" screen left in the game. GOTO PROGRAM jumps to a part of the game
 <tr><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sprite-test.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sprite-test.png" width="224" alt="The sprite test: wrestler animations chosen by number."></a><br><sub>The sprite test: wrestler animations chosen by number.</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sound-test.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sound-test.png" width="224" alt="SOUND TEST: BGM and SE numbers."></a><br><sub>SOUND TEST: BGM and SE numbers.</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return.png" width="224" alt="The DEBUG MODE item - RETURN - (X4 from GOTO PROGRAM)"></a><br><sub>The DEBUG MODE item - RETURN - (X4 from GOTO PROGRAM)</sub></td></tr>
 <tr><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return-exit.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return-exit.png" width="224" alt="A on - RETURN - restarts the normal start-up (TOMY logo, then the story intro)"></a><br><sub>A on - RETURN - restarts the normal start-up (TOMY logo, then the story intro)</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-staff.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-staff.png" width="224" alt="GOTO PROGRAM with PRGNO 2 and START plays the staff roll (-STAFF-)"></a><br><sub>GOTO PROGRAM with PRGNO 2 and START plays the staff roll (-STAFF-)</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-credits.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-credits.png" width="224" alt="The staff roll goes on with the producer credits"></a><br><sub>The staff roll goes on with the producer credits</sub></td></tr>
 </table>
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

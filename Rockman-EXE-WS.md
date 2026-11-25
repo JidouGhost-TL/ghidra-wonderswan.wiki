@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download dev-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/dev-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dev-menu.ips" "<rom>" --output "<patched>"
+```
+
 A two-column developer menu with 16 entries. The left column jumps to parts of the game: GAME (the field), MENU, OPENING (opening, then title), CM (the TV-commercial banner loop), VB (a MegaMan record screen, then STYLE GET), STYLEGET (the style-get sequence, then the save screen), EXTRA MENU and ENDING (the staff roll). The right column holds test screens: SPR CHECK, STGBG CHECK, MSG CHECK, FACE CHECK, SOUND CHECK, BTLCHIP CHECK, DEMO CHECK and DUMMY. FACE, SOUND and STGBG CHECK work (see below); SPR, MSG, BTLCHIP and DEMO CHECK show number selectors, but A had no visible effect in them. The menu is complete in the game; the patch changes the start-up so the game opens in it.
 
 **How to get there** (with the patch applied):
@@ -53,6 +57,10 @@ A two-column developer menu with 16 entries. The left column jumps to parts of t
 
 **Needs a patch:** [download face-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/face-check.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "face-check.ips" "<rom>" --output "<patched>"
+```
+
 FACE CHECK is a portrait viewer with MAIN NO and SUB NO numbers; pressing A loads the character portrait for the chosen numbers.
 
 **How to get there** (with the patch applied):
@@ -75,6 +83,10 @@ FACE CHECK is a portrait viewer with MAIN NO and SUB NO numbers; pressing A load
 
 **Needs a patch:** [download sound-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/sound-check.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "sound-check.ips" "<rom>" --output "<patched>"
+```
+
 SOUND CHECK has a BGM NO (music) and an SE NO (sound effect) number; A plays the chosen sound. The numbers are changed with the Y buttons for BGM and the X buttons for SE.
 
 **How to get there** (with the patch applied):
@@ -95,6 +107,10 @@ SOUND CHECK has a BGM NO (music) and an SE NO (sound effect) number; A plays the
 ### Stage background check
 
 **Needs a patch:** [download stage-bg-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/rockman-exe-ws/stage-bg-check.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "stage-bg-check.ips" "<rom>" --output "<patched>"
+```
 
 STGBG CHECK shows an animated stage background with the player character running, chosen by STAGE NO and AREA NO.
 

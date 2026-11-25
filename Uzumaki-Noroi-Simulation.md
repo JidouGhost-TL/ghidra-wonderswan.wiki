@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download eeprom-init-error.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uzumaki-noroi-simulation/eeprom-init-error.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "eeprom-init-error.ips" "<rom>" --output "<patched>"
+```
+
 An English error screen, "EEPROM Init Error. Press Button to Continue.", shown at power-on when the console's save memory cannot be read. On a working console it never appears; the patch forces the error so the screen can be seen.
 
 **How to get there** (with the patch applied):
@@ -45,6 +49,10 @@ An English error screen, "EEPROM Init Error. Press Button to Continue.", shown a
 ### EEPROM read-error screen
 
 **Needs a patch:** [download eeprom-read-error.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/uzumaki-noroi-simulation/eeprom-read-error.ips) (15 bytes), for the ROM with CRC32 `CA3F0B00` · Tested in Mesen 2.
+
+```sh
+swankit patch apply "eeprom-read-error.ips" "<rom>" --output "<patched>"
+```
 
 The patch forces the original EEPROM read-error message to appear briefly at power-on. It does not simulate a failing physical EEPROM chip.
 
@@ -72,6 +80,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Uzumaki_-_Noroi_Simulation_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Saving is manual. On the town map press A to open the command menu, scroll down to System, choose Save, pick one of the three slots and confirm.
@@ -91,6 +105,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each story slot stores a 16-bit sum (mod 0x10000) of all 109 little-endian words of the slot with the checksum word itself treated as zero; the sum lives at slot offset +02 and a slot whose sum mismatches is treated as empty. The saver (4000:bc5b) stamps "UZ" at RAM 04e1, zeroes 04e3, sums words 04e1-05ba and stores the result at 04e3 before writing words to EEPROM word address (slot+1)*0x100, corresponding to byte offset (slot+1)*0x200; the checker (4000:bce3) requires the "UZ" mark and equality of mark + words 2..108 against word 1, returning the scenario byte or 0xFFFF. The snail record uses the same sum over 23 words at 0004-0031, stored at +02 (saver 4000:bd3f, checker 4000:bdbd returning 1/0).
 
 **What the save holds:** 37 fields are mapped, including format mark, snail-raising record: mark, save slot n (n=1  3), slot mark, slot checksum, scenario, current location, lives, item table at scenario start, script base, not used.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

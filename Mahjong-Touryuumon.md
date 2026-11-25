@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
+
 A developer check screen from the game's underlying system software (it reads Sammy Special Version, Swan OS level 2.10 and a 1998 copyright line). It shows live values under pad check!!, system check!! and sound check!!. The released game is never built in the mode that shows it; the patch shows it when START is held at power-on.
 
 **How to get there** (with the patch applied):
@@ -45,6 +49,10 @@ A developer check screen from the game's underlying system software (it reads Sa
 ### Scene select list (@sample)
 
 **Needs a patch:** [download systemcheck.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/mahjong-touryuumon/systemcheck.ips) (56 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "systemcheck.ips" "<rom>" --output "<patched>"
+```
 
 A developer list, headed @sample, that starts any of the game's screens directly. Left column: TITLE, MENU, BG, BG2-BG5, LINE, TENJIKU, TENSUU, TONAMENT, FREE_T, NAMEIN, Ending, Taisenkiroku; right column: Rule setup, Taisen mode, Option mode, Logo Display, File Mode, MAIN return and BOM return. X3 moves down one row (after Taisenkiroku it continues at the top of the right column); START runs the row. It follows the system check screen once the patch is applied.
 
@@ -79,6 +87,12 @@ A developer list, headed @sample, that starts any of the game's screens directly
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/mahjong-touryuumon/mahjong-touryuumon.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Mahjong_Touryuumon_Japan_Rev_3" "<save-file>" --json
+```
 
 **How to save and load:**
 

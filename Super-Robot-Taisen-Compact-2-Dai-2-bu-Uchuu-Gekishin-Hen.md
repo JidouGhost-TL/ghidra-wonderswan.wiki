@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download combo-scene21.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/combo-scene21.ips) (20 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "combo-scene21.ips" "<rom>" --output "<patched>"
+```
+
 Orphan scene 21 editor: six rows of unlabeled bars with page/index cursor.
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,12 @@ Orphan scene 21 editor: six rows of unlabeled bars with page/index cursor.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Super_Robot_Taisen_Compact_2_-_Dai-2-bu_-_Uchuu_Gekishin_Hen_Japan_Rev_4" "<save-file>" --json
+```
 
 **How to save and load:**
 

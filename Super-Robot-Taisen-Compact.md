@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download gate-to-scene15.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/super-robot-taisen-compact/gate-to-scene15.ips) (41 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "gate-to-scene15.ips" "<rom>" --output "<patched>"
+```
+
 Orphan 4-row binary flag editor (scene 0x15); START launches a scenario.
 
 **How to get there** (with the patch applied):
@@ -43,6 +47,12 @@ Orphan 4-row binary flag editor (scene 0x15); START launches a scenario.
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact/super-robot-taisen-compact.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Super_Robot_Taisen_Compact_Japan_Rev_2" "<save-file>" --json
+```
 
 **How to save and load:**
 

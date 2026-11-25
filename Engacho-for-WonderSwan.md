@@ -57,6 +57,13 @@ The game's own Game Option screen has a BGM test row ("BGMテスト") that plays
 
 **Editing status:** Tested edit: Computer level (field 10), 0 to 2, with Swankit v0.1.1. Give it as `--value` `2`. Swankit v0.1.1 shows value 2 as unknown. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Engacho_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Engacho_for_WonderSwan_Japan" "<save-file>" --field 10 --value 2 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - Engacho! saves automatically to the cartridge's built-in memory; there is no save menu and only one save.
@@ -80,6 +87,13 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Sampled voice playback:** In one observed voice path, 5,695 bytes of unsigned 8-bit [PCM](Glossary#pcm-waveforms-and-music-sequences) from the cartridge are written to sound channel 2 at 6,000 samples per second. Every byte of the channel input matched the corresponding cartridge data.
 
 The menu selection has not been linked to this sample. The other streams' formats and rates, and the final mixed audio output, remain unknown.
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

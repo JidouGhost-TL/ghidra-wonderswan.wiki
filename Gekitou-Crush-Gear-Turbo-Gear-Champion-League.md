@@ -26,6 +26,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** Tested edit: Club money (current record) (field 16), 3400 to 3500, with Swankit v0.1.1. Give it as `--value` `3500`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Gekitou_Crash_Gear_Turbo_-_Gear_Champion_League_Japan" "<save-file>" --json
+swankit save set "Gekitou_Crash_Gear_Turbo_-_Gear_Champion_League_Japan" "<save-file>" --field 16 --value 3500 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - Save from the club menu: choose Save (6th item), then Yes. The game confirms the save and returns to the title screen.

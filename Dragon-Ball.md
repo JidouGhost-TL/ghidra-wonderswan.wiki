@@ -76,6 +76,12 @@ No working codes are known yet; the entry screen was found in the game code.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Dragon_Ball_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Dragon Ball keeps your progress as a 44-character password; it can also store that password in the WonderSwan's own built-in memory (not in the cartridge).

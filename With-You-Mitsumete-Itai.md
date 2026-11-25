@@ -34,6 +34,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "With_You_-_Mitsumete_Itai_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Saving is manual. During the story press START to open the settings screen, choose SAVE and press A.
@@ -47,6 +53,15 @@ The game's save code uses an EEPROM on the cartridge.
 **Checksum:** None. The 2048-byte cart EEPROM holds raw 16-bit words with no checksum: the writer (f000:1d78/1cf4) stores the header and file bytes as-is and the readers (f000:1cba/1e18) load them back unchecked; the only validity tests are the "WY" magic at byte 0x20 and a non-zero first byte (chapter+1) per file, and a bad magic makes the game clear the header and report every file empty (f000:1c92).
 
 **What the save holds:** 53 fields are mapped, including header magic, last file used, file used / chapter, month, day, first name, last name, story variable (return point), story variable (date), scene number, script bank, script start, message counter, message speed and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

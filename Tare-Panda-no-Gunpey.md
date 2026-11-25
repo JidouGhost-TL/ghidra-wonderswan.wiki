@@ -24,6 +24,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download scene2-selector.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene2-selector.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene2-selector.ips" "<rom>" --output "<patched>"
+```
+
 TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
 
 **How to get there** (with the patch applied):
@@ -37,6 +41,10 @@ TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
 ### Face viewer
 
 **Needs a patch:** [download scene22-matrix16.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene22-matrix16.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene22-matrix16.ips" "<rom>" --output "<patched>"
+```
 
 8x16 face (icon) viewer.
 
@@ -52,6 +60,10 @@ TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
 
 **Needs a patch:** [download scene1-matrix32.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene1-matrix32.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "scene1-matrix32.ips" "<rom>" --output "<patched>"
+```
+
 8x32 pattern viewer.
 
 **How to get there** (with the patch applied):
@@ -65,6 +77,10 @@ TAREPANDA DEBUG MODE (PATTERN / FACE / SOUND / DEMO 1-1).
 ### Sound test
 
 **Needs a patch:** [download scene0-sound.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/tare-panda-no-gunpey/scene0-sound.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "scene0-sound.ips" "<rom>" --output "<patched>"
+```
 
 SOUND TEST (BGM NO 0-23, SE NO 0-81).
 
@@ -81,6 +97,15 @@ SOUND TEST (BGM NO 0-23, SE NO 0-81).
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Test mode** (not reachable yet; lead only)
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

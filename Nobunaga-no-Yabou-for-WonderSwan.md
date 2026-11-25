@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download ddf2-boot.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/nobunaga-no-yabou-for-wonderswan/ddf2-boot.ips) (15 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "ddf2-boot.ips" "<rom>" --output "<patched>"
+```
+
 Unused full-screen help page (market price / gold / rice / soldiers / weapons icons with labels).
 
 **How to get there** (with the patch applied):

@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download animation-viewer.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/animation-viewer.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "animation-viewer.ips" "<rom>" --output "<patched>"
+```
+
 A leftover developer screen headed "ANIM TEST MODE" with a NO. counter that plays the game's character animations one by one. The original screen code is still in the game; the patch only makes the game start in it.
 
 **How to get there** (with the patch applied):
@@ -47,6 +51,10 @@ A leftover developer screen headed "ANIM TEST MODE" with a NO. counter that play
 ### Secret information viewer
 
 **Needs a patch:** [download secret-information.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/metakomi-therapy-nee-kiite/secret-information.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "secret-information.ips" "<rom>" --output "<patched>"
+```
 
 A hidden read-only screen that lists the saved records as columns of numbers, with an alternate view headed "!!秘密情報". It only displays data; it does not edit or save anything.
 
@@ -73,6 +81,12 @@ A hidden read-only screen that lists the saved records as columns of numbers, wi
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.sram), [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/metakomi-therapy-nee-kiite/metakomi-therapy-nee-kiite.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Metakomi_Theraphy_-_Nee_Kiite_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

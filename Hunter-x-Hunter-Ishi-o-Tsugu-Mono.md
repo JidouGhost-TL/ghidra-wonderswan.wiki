@@ -138,6 +138,10 @@ A second hidden viewer, opened from the picture viewer, that shows the character
 
 **Needs a patch:** [download soundtest-trackselect.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-ishi-o-tsugu-mono/soundtest-trackselect.ips) (22 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "soundtest-trackselect.ips" "<rom>" --output "<patched>"
+```
+
 A hidden MUSIC TEST screen with BGM 00-19 and SE 00-17. X1/X3 switch between music and sound effects, A plays, B stops. In the unmodified game X2/X4 do nothing, so only track 00 can be played; the patch restores track selection (X2 up, X4 down).
 
 **How to get there** (with the patch applied):
@@ -232,6 +236,11 @@ Together the entries span 207,804 of the ROM's 4,194,304 bytes.
 - **Title screen:** A stored 32 × 18 title-screen grid starts at ROM offset 0x197E8. The map includes its 1,152 bytes.
 
 **Download the map:** [asset map (JSON, 43,443 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-ishi-o-tsugu-mono/asset-map.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
 
 **Limits:** The download covers the listed graphics. It does not include a readable script, full screen reconstructions or editing examples.
 

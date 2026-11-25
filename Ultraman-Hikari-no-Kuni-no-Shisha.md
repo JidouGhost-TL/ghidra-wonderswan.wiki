@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download ultraman-debug-menu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/ultraman-hikari-no-kuni-no-shisha/ultraman-debug-menu.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "ultraman-debug-menu.ips" "<rom>" --output "<patched>"
+```
+
 The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04/10 15:45:36" (the same menu style as the Uchuu Senkan Yamato debug menu). X1 / X3 move between SCENE, BGM and SE; X2 / X4 change the number; A starts the scene or plays the sound. SCENE jumps to a part of the game: SCENE 12 opens a battle settings screen (stage, the two fighters CHR_ID1 and CHR_ID2 with their levels, status, trigger, technique and more) that then runs a battle; SCENE 14 is a demo player; SCENE 8 starts the normal game.
 
 **How to get there** (with the patch applied):
@@ -57,6 +61,12 @@ The "ULTRAMAN DEBUG MENU" with SCENE, BGM and SE numbers and a build date "01/04
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Ultraman_-_Hikari_no_Kuni_no_Shisha_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Story Mode: when you lose a battle the game asks Continue (yes/no) and then Save (yes/no); choose Save "yes" to record the stage you reached.
@@ -83,6 +93,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Shared 1,216-byte copy source:** The instruction sequence ending at ROM offset `0x1E51BA` programs a forward copy of 608 two-byte words from `E000:5356` to `0000:2200`. With the ROM bank mapping required by those code bytes held unchanged, the complete 1,216-byte source begins at ROM offset `0x1E5356`. This whole source block is byte-identical to the separately checked block in [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match). See [how to investigate shared blocks](Common-Data-Formats#shared-byte-blocks-need-independent-readers).
 
 This establishes a conditional copy program and an exact stored-byte relationship, not an observed transfer. The entry route and uninterrupted bank state remain unobserved. The block’s graphics, font, palette or other meaning, the displayed scene, library ancestry and safe replacement remain unestablished.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Technical notes
 

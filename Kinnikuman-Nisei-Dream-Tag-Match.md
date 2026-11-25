@@ -34,6 +34,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** Tested edit: AUTO SAVE option (field 4), OFF (0) to ON (2), with Swankit v0.1.1. Give it as `--value` `[2]`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Kinnikuman_II-Sei_-_Dream_Tag_Match_Japan" "<save-file>" --json
+swankit save set "Kinnikuman_II-Sei_-_Dream_Tag_Match_Japan" "<save-file>" --field 4 --value '[2]' --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - The game saves by itself to the cartridge; there is no save menu.

@@ -34,6 +34,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** Tested edit: Ghost Piece setting (field 0), ON (0) to OFF (1), with Swankit v0.1.1. Give it as `--value` `1`. Use only 0 or 1: v0.1.1 also writes 2, which the game does not use. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Tetris_Japan" "<save-file>" --json
+swankit save set "Tetris_Japan" "<save-file>" --field 0 --value 1 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - Tetris saves automatically to the cartridge's built-in memory; there is no save menu.
@@ -50,6 +57,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Checksum = XOR (16-bit, little-endian words) of the 57 data words (save bytes 0x00-0x71) and the 8 key words at ROM 5000:0d62, the UTF-16LE text "Vanguard" (net key contribution 0x003c); the result is stored at save bytes 0x74-0x75 (word 0x3a; word 0x39 is skipped by both writer and reader). Computed by 4000:7b0c on save, verified by 4000:7ad7 on load (returns 0 when valid); a mismatch makes the loader 4000:72cb silently install default options and ROM default rankings. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 54 fields are mapped, including ghost piece, hold, next piece, option cursor, bgm, se, marathon score, marathon time, marathon lines, 40lines score, 40lines time, 3min score, 3min lines, checksum.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

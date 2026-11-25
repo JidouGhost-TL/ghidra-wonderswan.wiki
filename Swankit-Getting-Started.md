@@ -61,4 +61,4 @@ Replace `PATCH`, `ORIGINAL` and `PATCHED` with your file paths, keeping the quot
 
 Other Swankit guides use `swankit` as shorthand. Use that bare command when the executable is on your `PATH`. From the extracted folder, use `./swankit` on Linux or macOS and `.\swankit.exe` in Windows PowerShell.
 
-See [How to apply a patch](How-to-apply-a-patch) for the checksum checks and [the Swankit overview](Swankit) for the save and asset guides.
+See [How to apply a patch](How-to-apply-a-patch) for the checksum checks, [real-game CLI examples](Swankit-Examples) for complete command walkthroughs, and [the Swankit overview](Swankit) for the save and asset guides.

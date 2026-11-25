@@ -6,17 +6,37 @@
 
 **Tonpuusou** (Japanese: 東風荘) is a WonderSwan Color game. **Release:** Japan: 28 June 2001. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fb53c28bd48174d3829467f1ab81d3f87f9a7f5b`).
 
-**What's documented here:** its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/tonpuusou/opening/f000082.png"><img src="images/tonpuusou/opening/f000082.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f001702.png"><img src="images/tonpuusou/opening/f001702.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f003858.png"><img src="images/tonpuusou/opening/f003858.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f003900.png"><img src="images/tonpuusou/opening/f003900.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f005632.png"><img src="images/tonpuusou/opening/f005632.png" width="224" alt="Tonpuusou screenshot"></a> <a href="images/tonpuusou/opening/f007314.png"><img src="images/tonpuusou/opening/f007314.png" width="224" alt="Tonpuusou screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Tonpuusou-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Three uncompressed tile ranges from the cartridge, covering 24,800 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+
+Together the entries span 24,800 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 577 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tonpuusou/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `47659b2c`, SHA-256 `fad9520384d224cfbea7ad8c4f3b3d4dcfb6bfacec73ed6995eca974ca7a4952`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers raw tile ranges observed during playback. Palettes, screen layouts and editing are outside this extraction scope.
 
 ## Online features
 

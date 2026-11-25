@@ -28,6 +28,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download test-menu-restored.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/test-menu-restored.ips) (28 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "test-menu-restored.ips" "<rom>" --output "<patched>"
+```
+
 A TEST_MODE menu with ten rows: DISPLAY CHECK, SCREEN CHECK, SPRITE CHECK, SOUND CHECK, KEY CHECK, GAME CHECK, ANIM CHECK, VS CHECK, PLAYDEMO and ENDSEQ01 CHECK. The menu code is in the game but cannot be reached; the patch starts the game in it. SPRITE CHECK and KEY CHECK work (use the combined patch to have both); PLAYDEMO opens a replay sub-menu (MODE, STAGE, START, RAM CLEAR, EXIT); DISPLAY, SCREEN and SOUND have no working handler in the game, ANIM is empty, and GAME, VS and ENDSEQ01 do nothing.
 
 **How to get there** (with the patch applied):
@@ -47,6 +51,10 @@ A TEST_MODE menu with ten rows: DISPLAY CHECK, SCREEN CHECK, SPRITE CHECK, SOUND
 ### Key check
 
 **Needs a patch:** [download key-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/key-check.ips) (35 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "key-check.ips" "<rom>" --output "<patched>"
+```
 
 The KEY CHECK screen of the test menu lists START, A, B, UP_1, DOWN_1, LEFT_1, RIGHT_1, UP_2, DOWN_2, LEFT_2 and RIGHT_2 and shows ON or OFF for each as you press the console's buttons.
 
@@ -68,6 +76,10 @@ The KEY CHECK screen of the test menu lists START, A, B, UP_1, DOWN_1, LEFT_1, R
 ### Sprite check
 
 **Needs a patch:** [download sprite-check.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/puzzle-bobble/sprite-check.ips) (35 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "sprite-check.ips" "<rom>" --output "<patched>"
+```
 
 The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at a time by SPR_NUM (lightning, CONTINUE?, the GAME OVER sign, a small character).
 

@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download boot-mode10.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/medarot-perfect-edition-kabuto-version/boot-mode10.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "boot-mode10.ips" "<rom>" --output "<patched>"
+```
+
 A developer battle setup menu with PART, RANK, LEVEL, FIELD-NO, TEKI-NO and SPEED settings. The linked patch opens the menu and can launch a battle. Its native Y1 sound test was not testable in the recorded emulator run.
 
 **How to get there** (with the patch applied):
@@ -40,6 +44,15 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 - **Test mode** (not reachable yet; lead only)
 - **Sound test** (not reachable yet; lead only)
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Hanjuku_Hero_-_Ah_Sekai_yo_Hanjuku_Nare.._Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - On the map, press Y1 for the main menu, choose セーブ (Save), pick one of the

@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download debug-flag.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/wild-card/debug-flag.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "debug-flag.ips" "<rom>" --output "<patched>"
+```
+
 SELECT MENU with build date 00/12/19 16:20:06 (card viewer, event test, event game, mono display check); LAST CODE readout.
 
 **How to get there** (with the patch applied):
@@ -50,6 +54,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/wild-card/wild-card.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI**:
+
+```sh
+swankit save decode "Wild_Card_Japan" "<save-file>" --json
+```
 
 **How to save and load:**
 

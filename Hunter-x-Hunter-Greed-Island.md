@@ -29,6 +29,10 @@ Some of these need a small [IPS patch](Glossary#ips-patch) to the game. Before p
 
 **Needs a patch:** [download devmenu.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/devmenu.ips) (57 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "devmenu.ips" "<rom>" --output "<patched>"
+```
+
 A developer-only debug module left in the game. After a splash screen (デバッグモード / かいはつスタッフオンリー, with build stamps), the DEBUG MAIN MENU offers four working items: ステータスへんこう (a money editor: X2 on a digit row adds and X4 subtracts that power of ten; the edited amount stays after you leave), グラフィックテスト (キャラクタチェック, a character sprite viewer where X2/X4 change the character, colour, action and direction, and カードチェック, a card viewer where X2/X4 change the card number), モノクロがめん (restarts the console in black-and-white mode, which shows the game's colour-only warning これは白黒じゃないよ!; switch off and on to recover) and サウンドテスト (music, jingles and sound effects: X2/X4 change the number, A plays, ストップ stops). 
 
 X1/X3 move the cursor, A opens an item, B goes back. The デバッグモード / しょりゲージ switches and the オープニング / イベント / バトル / エンディング items are drawn but cannot be selected in this build.
@@ -55,6 +59,10 @@ X1/X3 move the cursor, A opens an item, B goes back. The デバッグモード /
 ### Debug Chrollo
 
 **Needs a patch:** [download chrollo.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/chrollo.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "chrollo.ips" "<rom>" --output "<patched>"
+```
 
 An unused debug event with Chrollo (デバッグ用クロロ) asking whether you want power or all flags on, then a menu: 群狼の長カード, モンスター4種, レベル&回復. The patch puts it on a cave entrance in place of the normal "enter the cave" event.
 
@@ -100,6 +108,10 @@ A password screen in the Option menu that accepts 239 codes: card codes, all-car
 
 **Needs a patch:** [download dorias-puppet.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/dorias-puppet.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "dorias-puppet.ips" "<rom>" --output "<patched>"
+```
+
 An unused debug event: a puppet says it is for debugging (デバック用パペットだよ バグシートはあげないでね!) and offers a menu that grants items and story flags: リスキーダイス, 99億ジ, クマノイ, 南の森フラグ, 珍獣フラグ, ギャンブルチップ. The patch puts it on the Dorias exit in place of the normal "leaving Dorias" message.
 
 **How to get there** (with the patch applied):
@@ -122,6 +134,10 @@ An unused debug event: a puppet says it is for debugging (デバック用パペ�
 ### Debug puppet in Rubicuta
 
 **Needs a patch:** [download rubicuta-puppet.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/hunter-x-hunter-greed-island/rubicuta-puppet.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "rubicuta-puppet.ips" "<rom>" --output "<patched>"
+```
 
 A second unused debug puppet with a grant menu (アナリシス / モンスター / リスト / 顔パス回数券 / リーブ / もどる). The patch puts it on the hotel sign in Rubicuta in place of the sign's text.
 
@@ -272,6 +288,12 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Hunter_X_Hunter_-_Greed_Island_Japan_Rev_1" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Press START during play to open the SAVE screen, pick 01 FILE, 02 FILE or 03 FILE with the D-pad, press A and answer Yes to the confirm question; a "saved" message confirms it.
@@ -318,6 +340,11 @@ Together the entries span 1,656,321 of the ROM's 8,388,608 bytes.
 - **Font:** The font at ROM offset 0x760000 has 2,048 glyph slots. Each slot stores a 16 × 16 one-bit glyph in four tiles.
 
 **Download the map:** [asset map (JSON, 1,326,003 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/asset-map.json), for the retail ROM with CRC32 `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
 
 **Limits:** The text entries are stored ranges and may overlap. The separate card-art and sampled-sound tables described below have their own formats.
 

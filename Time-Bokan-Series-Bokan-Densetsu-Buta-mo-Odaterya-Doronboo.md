@@ -26,6 +26,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Time_Bokan_Series_-_Bokan_Densetsu_-_Buta_mo_Odaterya_Doronboo_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Save from the field menu: press START, choose セーブ, then はい ("save?"). The game says セーブしました.

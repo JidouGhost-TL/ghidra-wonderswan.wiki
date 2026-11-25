@@ -24,6 +24,10 @@ These need a small [IPS patch](Glossary#ips-patch) to the game. Before patching,
 
 **Needs a patch:** [download seq7-sound-test.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/seq7-sound-test.ips) (14 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "seq7-sound-test.ips" "<rom>" --output "<patched>"
+```
+
 Hidden boxed track selector (sound test).
 
 **How to get there** (with the patch applied):
@@ -37,6 +41,10 @@ Hidden boxed track selector (sound test).
 ### Hidden bonus game
 
 **Needs a patch:** [download orphan-checker-revive.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/densha-de-go-2/orphan-checker-revive.ips) (14 bytes) · Tested in Mesen 2.
+
+```sh
+swankit patch apply "orphan-checker-revive.ips" "<rom>" --output "<patched>"
+```
 
 Revives an orphaned OPTION cheat: BONUS GAME ready screen with 15-second countdown.
 
@@ -53,6 +61,15 @@ Revives an orphaned OPTION cheat: BONUS GAME ready screen with 15-second countdo
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Cheat code** (not reachable yet; lead only)
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 

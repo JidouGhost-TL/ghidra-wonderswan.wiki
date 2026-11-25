@@ -34,6 +34,12 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Nihon_Pro_Mahjong_Renmei_Kounin_-_Tetsuman_Japan_Rev_2" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - The game saves by itself; there is no save command. It saves after name, gender and rules are set, after every settings change, and repeatedly during play (every hand start and logged action).

@@ -24,6 +24,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download orphan-menu-aa19.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/taikyoku-igo-heisei-kiin/orphan-menu-aa19.ips) (72 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "orphan-menu-aa19.ips" "<rom>" --output "<patched>"
+```
+
 Cut settings screen (cursor style, BGM on/off, SE on/off, finish); static display only.
 
 **How to get there** (with the patch applied):
@@ -44,6 +48,13 @@ Cut settings screen (cursor style, BGM on/off, SE on/off, finish); static displa
 
 **Editing status:** Tested edit: Black's clock in the suspended game (field 33), 7 to 4507 ticks, with Swankit v0.1.1. Give it as `--value` `4507`. Continuing uses up the suspend save. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Taikyoku_Igo_-_Heisei_Kiin_Japan" "<save-file>" --json
+swankit save set "Taikyoku_Igo_-_Heisei_Kiin_Japan" "<save-file>" --field 33 --value 4507 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - This game has one suspend save, not save slots. During a match press START to open the function menu, choose the save-and-quit entry and answer yes; the game stops and you can switch off.
@@ -62,6 +73,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **What the save holds:** 60 fields are mapped, including init data a, random seed, display layers, resume key, halted after save, resumed flag, frame counter, menu task, board, size record ptr, black is computer, com level, board size index, handicap index and more.
 
 **Re-saving a suspended match:** After editing Black’s clock in a suspended match, confirming Save and Quit made a new suspend save. The next start resumed the board with Black’s clock at 00:01:06. Starting again from the save after that resume, without suspending again, went to the tutorial. Skipping the Save and Quit confirmation did not create another suspend.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

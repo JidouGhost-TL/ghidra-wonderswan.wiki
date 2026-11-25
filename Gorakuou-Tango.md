@@ -49,6 +49,14 @@ A hidden shortcut in the unmodified game: holding a button combination while swi
 
 **Detailed save map:** [Gorakuou Tango! save map](Gorakuou-Tango-Save-map): every field, where it sits and what it means.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Goraku_Ou_Tango_Japan_Rev_2" "<save-file>" --json
+```
+
 The game's save code uses an EEPROM on the cartridge.
 
 **Checksum:** Each record stores a little-endian 16-bit sum at `+0x10E`. Add the first 135 little-endian words and keep the result modulo 65,536. The game checks the marker and checksum when it loads a record and recomputes the checksum when it writes one.

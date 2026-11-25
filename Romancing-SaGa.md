@@ -32,6 +32,12 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Romancing_Sa-Ga_Japan" "<save-file>" --json
+```
+
 **How to save and load:**
 
 - Save from the field menu: press START, open the command menu, pick Save, choose one of 4 slots and answer Yes.
@@ -71,6 +77,12 @@ Together the entries span 31,496 of the ROM's 4,194,304 bytes.
 - **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
 
 **Download the map:** [asset map (JSON, 2,649 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
+```
 
 ### Example: image swap
 

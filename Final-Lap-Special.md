@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download build-check-v3.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/final-lap-special/build-check-v3.ips) (24 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "build-check-v3.ips" "<rom>" --output "<patched>"
+```
+
 A leftover developer start-up check from a separate, unused part of the program. It loads a font and prints the date and time the game was built. It is not an interactive menu: A, START and the other buttons do nothing.
 
 **How to get there** (with the patch applied):
@@ -57,7 +61,21 @@ Together the entries span 544 of the ROM's 4,194,304 bytes.
 
 **Download the map:** [asset map (JSON, 2,568 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-lap-special/asset-map.json), for the retail ROM with CRC32 `b07e6a56`, SHA-256 `0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
 **Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, complete scene assembly, any in-game selection method and editing are outside this extraction check.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Link play
 

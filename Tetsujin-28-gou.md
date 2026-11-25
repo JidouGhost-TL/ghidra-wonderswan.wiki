@@ -18,6 +18,15 @@ Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · 
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Tetsujin-28-gou-Screenshots).
 
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -28,6 +28,10 @@ This one needs a small [IPS patch](Glossary#ips-patch) to the game. Before patch
 
 **Needs a patch:** [download stage-unlock.ips](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/patches/makaimura-for-wonderswan/stage-unlock.ips) (15 bytes) · Tested in Mesen 2.
 
+```sh
+swankit patch apply "stage-unlock.ips" "<rom>" --output "<patched>"
+```
+
 A hidden stage and area select in the Option menu (rows STAGE, AREA, GO!, EXIT). 
 
 On the unmodified game it only opens when a flag in your save data is set (what sets it is not confirmed; the TIPS code No. 10 in the Library describes a one-stage select entered on the same EXIT row); the patch removes that check, the button code stays the same. 
@@ -103,6 +107,13 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Editing status:** Tested edit: Option level (field 7), 1 to 2, with Swankit v0.1.1. Give it as `--value` `2`. Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
+**Swankit CLI**:
+
+```sh
+swankit save decode "Makaimura_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Makaimura_for_WonderSwan_Japan" "<save-file>" --field 7 --value 2 --output "<edited-save>"
+```
+
 **How to save and load:**
 
 - There is no save command: the game saves by itself to the cartridge's battery memory as you play.
@@ -116,6 +127,15 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** None. The save has no checksum: the only boot-time integrity check is the 9-byte "MAKAIMURA" signature at SRAM 0x0000 (compared with ROM 4000:c970 by 4000:093b), plus range checks on area (0..17), weapon (0..7) and lives (0..8) in 4000:053f/4000:0653/d000:11ba; on a signature mismatch the game rewrites the signature and wipes all progress and records (4000:053f -> 4000:075f/078a/07ab), and out-of-range area/weapon/lives are silently reset to defaults.
 
 **What the save holds:** 78 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint score, checkpoint lives, demon book seen, item book seen and more.
+
+## Sound
+
+**Swankit sound CLI (Swankit v0.1.2+ / source build):**
+
+```sh
+swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
+swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
+```
 
 ## Controls
 
