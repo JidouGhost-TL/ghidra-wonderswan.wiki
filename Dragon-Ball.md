@@ -6,9 +6,9 @@
 
 **Dragon Ball** (Japanese: ドラゴンボール) is a WonderSwan Color game. **Release:** Japan: 20 November 2003. It was probably developed by TOSE and published by Bandai. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5384f9974c66e5e26129a4709976de0bb1ae1f17`).
 
-**What's documented here:** 3 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** 3 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -103,6 +103,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The save is protected by a plain 16-bit byte sum (u16le at 0x2e) over the 40 password bytes in slots 4-7 plus the 8 header bytes "WSDB" and chars 40-43 (writer f000:0628 via f000:06da, loader f000:054e). At load the game also requires the "WSDB" magic and the 0x0101 owner tags on slots 3-7 (f000:071b at power-on); a bad sum or missing magic means "no save" and the game stays on a new-game path. A second, inner check - an 8-bit hash of password chars 0-41 kept in chars 42-43 (d000:382e, ROM table at file 0x1ca773) - is verified only for hand-typed passwords, never on the memory load path.
 
 **What the save holds:** 48 fields are mapped, including slot age table, slots 1, slot3 owner, magic, password chars 40, checksum, slot4 owner, password chars 0, slot5 owner, password chars 10, slot6 owner, password chars 20, slot7 owner, password chars 30 and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (6 palettes), stored uncompressed, spanning 320 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 6 |
+
+Together the entries span 320 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,358 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dragon-ball/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `067238d1`, SHA-256 `eb500b4d8caaa4ae43c15ebef4a62e3655a0cd43f40349341eaf082eb9d28146`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **Wonder Classic** (Japanese: ナムコワンダークラシック) is a WonderSwan Color game. **Release:** Japan: 18 January 2001. It was developed by Yoshidayama Workshop and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `55b54944efd6e277fa7140925ed2457a8cfb40b8`).
 
-**What's documented here:** how to open Developer debug menu, Debug game settings, Colour / black-and-white switch, Save data reset with a patch from this page; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Debug game settings, Colour / black-and-white switch, Save data reset with a patch from this page; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -125,6 +125,29 @@ The SRAM_INIT line of the debug menu runs the game's own save-data setup, puttin
 <tr><td valign="top"><a href="images/wonder-classic/debug/screen-d7377ff888.png"><img src="images/wonder-classic/debug/screen-d7377ff888.png" width="144" alt="DEBUG_MENU with CHARA changed to 3."></a><br><sub>DEBUG_MENU with CHARA changed to 3.</sub></td><td valign="top"><a href="images/wonder-classic/debug/screen-0706f5d040.png"><img src="images/wonder-classic/debug/screen-0706f5d040.png" width="144" alt="The cursor on SRAM_INIT, which resets the save data."></a><br><sub>The cursor on SRAM_INIT, which resets the save data.</sub></td><td valign="top"><a href="images/wonder-classic/debug/wc-sram-init-before.png"><img src="images/wonder-classic/debug/wc-sram-init-before.png" width="144" alt="Cursor on SRAM_INIT with CHARA 0003 and COURSE 0002 changed"></a><br><sub>Cursor on SRAM_INIT with CHARA 0003 and COURSE 0002 changed</sub></td></tr>
 <tr><td valign="top"><a href="images/wonder-classic/debug/wc-sram-init-after.png"><img src="images/wonder-classic/debug/wc-sram-init-after.png" width="144" alt="After X3 on SRAM_INIT the save is set up again and CHARA / COURSE are back to 0002 / 0001"></a><br><sub>After X3 on SRAM_INIT the save is set up again and CHARA / COURSE are back to 0002 / 0001</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 tile set and 1 palette), stored uncompressed, spanning 12,736 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Palettes | 1 |
+
+Together the entries span 12,736 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,035 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonder-classic/asset-map.json), for the retail ROM with CRC32 `12f10b27`, SHA-256 `ac3bd2bc8742c074e8cd6a4fac5607bec6d9da7e7dbbe9492035256d1754fc73`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 

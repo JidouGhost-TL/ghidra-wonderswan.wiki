@@ -6,9 +6,9 @@
 
 **Rockman EXE WS** (Japanese: ロックマンエグゼ WS) is a WonderSwan Color game. **Release:** Japan: 8 February 2003. It was developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b4a3ff3b72639f27d1a6f449b0335074aeb9e603`).
 
-**What's documented here:** how to open Developer debug menu, Face check, Sound check, Stage background check with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Face check, Sound check, Stage background check with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -128,6 +128,28 @@ STGBG CHECK shows an animated stage background with the player character running
 <table>
 <tr><td valign="top"><a href="images/rockman-exe-ws/debug/rx-stgbg-stage00.png"><img src="images/rockman-exe-ws/debug/rx-stgbg-stage00.png" width="224" alt="STGBG CHECK: the chosen stage and area with MegaMan running across it."></a><br><sub>STGBG CHECK: the chosen stage and area with MegaMan running across it.</sub></td><td valign="top"><a href="images/rockman-exe-ws/debug/rx-stgbg-stage02.png"><img src="images/rockman-exe-ws/debug/rx-stgbg-stage02.png" width="224" alt="Y1 twice sets STAGE NO 02 and A loads it (a cyber background)"></a><br><sub>Y1 twice sets STAGE NO 02 and A loads it (a cyber background)</sub></td><td valign="top"><a href="images/rockman-exe-ws/debug/rx-stgbg-stage02-area01.png"><img src="images/rockman-exe-ws/debug/rx-stgbg-stage02-area01.png" width="224" alt="Y2 sets AREA NO 01 and A loads that area"></a><br><sub>Y2 sets AREA NO 01 and A loads that area</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 palettes), stored uncompressed, spanning 288 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 2 |
+
+Together the entries span 288 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 573 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-ws/asset-map.json), for the retail ROM with CRC32 `658c4b98`, SHA-256 `29850bc0cea6bb64fe683162f821acef116a50f9fb9bb9a7789e1271d6df64de`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Technical notes
 

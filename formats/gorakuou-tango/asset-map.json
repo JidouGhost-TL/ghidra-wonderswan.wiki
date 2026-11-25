@@ -1,0 +1,111 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "4dfade25e3b91f66e02bad479ef3b1c2a2d3e722d4427d521ce374e6d0ce8a63",
+    "size": 1048576
+  },
+  "palettes": {
+    "preview": {
+      "colors": [
+        "#000000",
+        "#111111",
+        "#222222",
+        "#333333",
+        "#444444",
+        "#555555",
+        "#666666",
+        "#777777",
+        "#888888",
+        "#999999",
+        "#aaaaaa",
+        "#bbbbbb",
+        "#cccccc",
+        "#dddddd",
+        "#eeeeee",
+        "#ffffff"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "tiles.64410",
+      "kind": "tiles",
+      "offset": "0x64410",
+      "length": 496,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.70298",
+      "kind": "tiles",
+      "offset": "0x70298",
+      "length": 128,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.70318",
+      "kind": "tiles",
+      "offset": "0x70318",
+      "length": 128,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.88000",
+      "kind": "tiles",
+      "offset": "0x88000",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "palette.935e8",
+      "kind": "palette",
+      "offset": "0x935e8",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "mono-lut",
+        "shades": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          15
+        ]
+      }
+    }
+  ]
+}

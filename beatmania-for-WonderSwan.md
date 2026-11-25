@@ -6,9 +6,9 @@
 
 **beatmania for WonderSwan** (Japanese: beatmania for WonderSwan) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was probably developed and published by Konami. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `544e76133fa53fc0ae5e00e3465b9cf634f14fd0`).
 
-**What's documented here:** what the code reveals about Save reset button combo, Unlock button combos (songs / progress), A+B link-cable role setting (could not be triggered in the emulator); a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** what the code reveals about Save reset button combo, Unlock button combos (songs / progress), A+B link-cable role setting (could not be triggered in the emulator); a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -106,6 +106,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** None. The only integrity check is the 4-byte magic "Beat" at SRAM 0x0002: at power-on (f000:ff00, reached from fff0:0000) the game keeps the save when the magic matches, and otherwise clears 0x0000-0x03FF, restores default rankings/unlocks and writes the magic; out-of-range values are clamped on load (7000:1774), never checksummed.
 
 **What the save holds:** 60 fields are mapped, including magic, songs unlocked, stage in progress, game mode, current stage, stage score, stage notes, total score, grade, stage percents, stage songs, stage judgements, ranking normal, rank name and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 8,048 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 8,048 of the ROM's 16,777,216 bytes.
+
+**Download the map:** [asset map (JSON, 835 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/beatmania-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `324622c9`, SHA-256 `a48176858a6d7c2efd8d114197b7f8ab8cf3a87a7095c2681a5e0770f1cef8e2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

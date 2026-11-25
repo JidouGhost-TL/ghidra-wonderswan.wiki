@@ -6,9 +6,9 @@
 
 **Clock Tower for WonderSwan** (Japanese: クロックタワー for ワンダースワン) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was developed by Human Entertainment and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `db9b3308336b59aeff7bd173d687953a37739381`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -21,6 +21,28 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 ### Ruled-out leads
 
 - **Developer picture paths in the title data (not a feature):** Not a debug feature: the title-screen data still names the developers' original picture files for the logos and title screen (in a TITLE folder). The normal start-up reads this data, so nothing extra appears on screen.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 12 non-overlapping entries (12 tile sets), stored uncompressed, spanning 736 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 12 |
+
+Together the entries span 736 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 3,969 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/clock-tower-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `4e8909d1`, SHA-256 `dbd2162f783a77453ac85416abe0a289f79a04a4c6c909cbb6408158740b2cde`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

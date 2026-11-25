@@ -1,0 +1,211 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "dbd2162f783a77453ac85416abe0a289f79a04a4c6c909cbb6408158740b2cde",
+    "size": 4194304
+  },
+  "palettes": {
+    "preview": {
+      "colors": [
+        "#000000",
+        "#111111",
+        "#222222",
+        "#333333",
+        "#444444",
+        "#555555",
+        "#666666",
+        "#777777",
+        "#888888",
+        "#999999",
+        "#aaaaaa",
+        "#bbbbbb",
+        "#cccccc",
+        "#dddddd",
+        "#eeeeee",
+        "#ffffff"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "tiles.2f0162",
+      "kind": "tiles",
+      "offset": "0x2f0162",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f019e",
+      "kind": "tiles",
+      "offset": "0x2f019e",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f01ce",
+      "kind": "tiles",
+      "offset": "0x2f01ce",
+      "length": 144,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f0284",
+      "kind": "tiles",
+      "offset": "0x2f0284",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f03a0",
+      "kind": "tiles",
+      "offset": "0x2f03a0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f03cc",
+      "kind": "tiles",
+      "offset": "0x2f03cc",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f041c",
+      "kind": "tiles",
+      "offset": "0x2f041c",
+      "length": 112,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f0542",
+      "kind": "tiles",
+      "offset": "0x2f0542",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f057c",
+      "kind": "tiles",
+      "offset": "0x2f057c",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f0608",
+      "kind": "tiles",
+      "offset": "0x2f0608",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f0634",
+      "kind": "tiles",
+      "offset": "0x2f0634",
+      "length": 96,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.2f06cc",
+      "kind": "tiles",
+      "offset": "0x2f06cc",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    }
+  ]
+}

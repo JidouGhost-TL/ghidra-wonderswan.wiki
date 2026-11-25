@@ -17,14 +17,18 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Armored Unit](Armored-Unit#graphics-and-text) | Armored Unit | Extraction |
 | [Bakusou Dekotora Densetsu for WonderSwan](Bakusou-Dekotora-Densetsu-for-WonderSwan#graphics-and-text) | 爆走デコトラ伝説 for ワンダースワン | Extraction |
 | [Battle Spirit: Digimon Frontier](Battle-Spirit-Digimon-Frontier#graphics-and-text) | バトルスピリット デジモンフロンティア | Extraction |
+| [beatmania for WonderSwan](beatmania-for-WonderSwan#graphics-and-text) | beatmania for WonderSwan | Extraction |
 | [Blue Wing Blitz](Blue-Wing-Blitz#graphics-and-text) | ブルーウィングブリッツ | Extraction |
 | [Buffers Evolution](Buffers-Evolution#graphics-and-text) | BUFFERS EVOLUTION | Extraction |
 | [Cardcaptor Sakura: Sakura to Fushigi na Clow Card](Cardcaptor-Sakura-Sakura-to-Fushigi-na-Clow-Card#graphics-and-text) | カードキャプターさくら 〜さくらとふしぎなクロウカード〜 | Extraction and editing examples (image swap, text edit in place) |
+| [Chaos Gear: Michibikareshi Mono](Chaos-Gear-Michibikareshi-Mono#graphics-and-text) | カオスギア 〜導かれし者〜 | Extraction |
 | [Chocobo no Fushigi na Dungeon for WonderSwan](Chocobo-no-Fushigi-na-Dungeon-for-WonderSwan#graphics-and-text) | チョコボの不思議なダンジョン for ワンダースワン | Extraction |
 | [Chou Aniki: Otoko no Tamafuda](Chou-Aniki-Otoko-no-Tamafuda#graphics-and-text) | 超兄貴 男の魂札 | Extraction |
 | [Chou Denki Card Battle: Youfu Makai](Chou-Denki-Card-Battle-Youfu-Makai#graphics-and-text) | KAPPA GAMES 超伝奇カードバトル「妖符魔界」菊地秀行 | Extraction |
+| [Clock Tower for WonderSwan](Clock-Tower-for-WonderSwan#graphics-and-text) | クロックタワー for ワンダースワン | Extraction |
 | [Crazy Climber](Crazy-Climber#graphics-and-text) | クレイジークライマー | Extraction |
 | [D's Garage 21 Koubo Game: Tane o Maku Tori](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori#graphics-and-text) | D's Garage21 公募ゲーム たねをまく鳥 | Extraction |
+| [Dark Eyes: Battle Gate](Dark-Eyes-Battle-Gate#graphics-and-text) | ダークアイズ 〜バトルゲート〜 | Extraction |
 | [Densha de Go!](Densha-de-Go#graphics-and-text) | 電車でGO! | Extraction |
 | [Densha de Go! 2](Densha-de-Go-2#graphics-and-text) | 電車でGO!2 | Extraction |
 | [Dicing Knight.](Dicing-Knight#graphics-and-text) | Dicing Knight. | Extraction |
@@ -45,6 +49,7 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Digital Partner](Digital-Partner#graphics-and-text) | デジタルパートナー | Extraction |
 | [Dokodemo Hamster](Dokodemo-Hamster#graphics-and-text) | どこでもハムスター | Extraction |
 | [Dokodemo Hamster 3](Dokodemo-Hamster-3#graphics-and-text) | どこでもハムスター3 | Extraction |
+| [Dragon Ball](Dragon-Ball#graphics-and-text) | ドラゴンボール | Extraction |
 | [Engacho! for WonderSwan](Engacho-for-WonderSwan#graphics-and-text) | Engacho! for ワンダースワン | Extraction |
 | [Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan](Fever-Sankyo-Koushiki-Pachinko-Simulation-for-WonderSwan#graphics-and-text) | FEVER SANKYO公式パチンコシミュレーション for ワンダースワン | Extraction |
 | [Final Fantasy](Final-Fantasy#graphics-and-text) | ファイナルファンタジー | Extraction |
@@ -56,11 +61,13 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Fishing Freaks: Bass Rise for WonderSwan](Fishing-Freaks-Bass-Rise-for-WonderSwan#graphics-and-text) | FISHING FREAKS Bass Rise for WonderSwan | Extraction |
 | [Flash Koibito-kun](Flash-Koibito-kun#graphics-and-text) | FLASH 恋人クン | Extraction |
 | [Front Mission](Front-Mission#graphics-and-text) | FRONT MISSION | Extraction |
+| [Ganso Jajamaru-kun](Ganso-Jajamaru-kun#graphics-and-text) | 元祖じゃじゃ丸くん | Extraction |
 | [Gekitou! Crush Gear Turbo: Gear Champion League](Gekitou-Crush-Gear-Turbo-Gear-Champion-League#graphics-and-text) | 激闘!クラッシュギアTURBO ギアチャンピオンリーグ | Extraction |
 | [Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de](Gensoumaden-Saiyuki-Retribution-Hi-no-Ataru-Basho-de#graphics-and-text) | 幻想魔伝最遊記 Retribution 〜陽のあたる場所で〜 | Extraction |
 | [Glocal Hexcite](Glocal-Hexcite#graphics-and-text) | グローカルヘキサイト | Extraction |
 | [Golden Axe](Golden-Axe#graphics-and-text) | ゴールデンアックス | Extraction |
 | [Gomoku Narabe & Reversi Touryuumon](Gomoku-Narabe-and-Reversi-Touryuumon#graphics-and-text) | 五目並べ&リバーシ 登龍門 | Extraction |
+| [Gorakuou Tango!](Gorakuou-Tango#graphics-and-text) | 語楽王 TANGO! | Extraction |
 | [Gransta Chronicle](Gransta-Chronicle#graphics-and-text) | グランスタ クロニクル | Extraction |
 | [Guilty Gear Petit](Guilty-Gear-Petit#graphics-and-text) | GUILTY GEAR PETIT | Extraction |
 | [Guilty Gear Petit 2](Guilty-Gear-Petit-2#graphics-and-text) | GUILTY GEAR PETIT2 | Extraction |
@@ -80,11 +87,13 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Judgement Silversword: Rebirth Edition](Judgement-Silversword-Rebirth-Edition#graphics-and-text) | JUDGEMENT SILVERSWORD -Rebirth Edition- | Extraction |
 | [Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen](Kakutou-Ryouri-Densetsu-Bistro-Recipe-Wonder-Battle-Hen#graphics-and-text) | 格闘料理伝説ビストロレシピ 〜ワンダーバトル編〜 | Extraction |
 | [Kaze no Klonoa: Moonlight Museum](Kaze-no-Klonoa-Moonlight-Museum#graphics-and-text) | 風のクロノア ムーンライトミュージアム | Extraction |
+| [Keiba Yosou Shien Soft: Yosou Shinkaron](Keiba-Yosou-Shien-Soft-Yosou-Shinkaron#graphics-and-text) | 競馬予想支援ソフト 予想進化論 | Extraction |
 | [Kidou Senshi Gundam SEED](Kidou-Senshi-Gundam-SEED#graphics-and-text) | 機動戦士ガンダムSEED | Extraction |
 | [Kidou Senshi Gundam Vol. 1: Side 7](Kidou-Senshi-Gundam-Vol-1-Side-7#graphics-and-text) | 機動戦士ガンダムVol.1 SIDE7 | Extraction |
 | [Kidou Senshi Gundam Vol. 2: Jaburo](Kidou-Senshi-Gundam-Vol-2-Jaburo#graphics-and-text) | 機動戦士ガンダムVol.2 JABURO | Extraction |
 | [Kidou Senshi Gundam Vol. 3: A Baoa Qu](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu#graphics-and-text) | 機動戦士ガンダムVol.3 A BAOA QU | Extraction and editing examples (image swap) |
 | [Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha](Kidou-Senshi-Gundam-Giren-no-Yabou-Tokubetsu-Hen-Aoki-Hoshi-no-Hasha#graphics-and-text) | 機動戦士ガンダム ギレンの野望 特別編 蒼き星の覇者 | Extraction |
+| [Kinnikuman Nisei: Choujin Seisenshi](Kinnikuman-Nisei-Choujin-Seisenshi#graphics-and-text) | キン肉マンII世 超人聖戦史 | Extraction |
 | [Kinnikuman Nisei: Dream Tag Match](Kinnikuman-Nisei-Dream-Tag-Match#graphics-and-text) | キン肉マンII世 ドリームタッグマッチ | Extraction |
 | [Kiss yori...: Seaside Serenade](Kiss-yori-Seaside-Serenade#graphics-and-text) | KISSより… 〜Seaside Serenade〜 | Extraction |
 | [Kosodate Quiz: Dokodemo My Angel](Kosodate-Quiz-Dokodemo-My-Angel#graphics-and-text) | 子育てクイズ どこでもマイエンジェル | Extraction |
@@ -105,6 +114,9 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Meitantei Conan: Nishi no Meitantei Saidai no Kiki!?](Meitantei-Conan-Nishi-no-Meitantei-Saidai-no-Kiki#graphics-and-text) | 名探偵コナン 西の名探偵 最大の危機!? | Extraction |
 | [Meitantei Conan: Yuugure no Oujo](Meitantei-Conan-Yuugure-no-Oujo#graphics-and-text) | 名探偵コナン 夕暮れの皇女 | Extraction |
 | [Memories Off Festa](Memories-Off-Festa#graphics-and-text) | Memories Off Festa | Extraction |
+| [Metakomi Therapy: Nee Kiite!](Metakomi-Therapy-Nee-Kiite#graphics-and-text) | メタコミセラピー ねぇ聞いて! | Extraction |
+| [Mikeneko Holmes: Ghost Panic](Mikeneko-Holmes-Ghost-Panic#graphics-and-text) | 三毛猫ホームズ ゴーストパニック | Extraction |
+| [Mingle Magnet](Mingle-Magnet#graphics-and-text) | ミングルマグネット | Extraction |
 | [Mobile Suit Gundam MSVS](Mobile-Suit-Gundam-MSVS#graphics-and-text) | Mobile Suit GUNDAM MSVS | Extraction |
 | [Mobile WonderGate](Mobile-WonderGate#graphics-and-text) | モバイルワンダーゲート | Extraction |
 | [Moero!! Pro Yakyuu Rookies](Moero-Pro-Yakyuu-Rookies#graphics-and-text) | 燃えろ!!プロ野球 ルーキーズ | Extraction |
@@ -137,8 +149,10 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Robot Works](Robot-Works#graphics-and-text) | ロボットワークス | Extraction |
 | [Rockman & Forte: Mirai kara no Chousensha](Rockman-and-Forte-Mirai-kara-no-Chousensha#graphics-and-text) | ロックマン&フォルテ 未来からの挑戦者 | Extraction |
 | [Rockman EXE N1 Battle](Rockman-EXE-N1-Battle#graphics-and-text) | ロックマンエグゼ N1バトル | Extraction |
+| [Rockman EXE WS](Rockman-EXE-WS#graphics-and-text) | ロックマンエグゼ WS | Extraction |
 | [Romancing SaGa](Romancing-SaGa#graphics-and-text) | ロマンシング サ・ガ | Extraction and editing examples (image swap) |
 | [Run=Dim: Return to Earth](Run-Dim-Return-to-Earth#graphics-and-text) | RUN＝DIM －Return of Earth－ | Extraction |
+| [Saint Seiya: Ougon Densetsu Hen Perfect Edition](Saint-Seiya-Ougon-Densetsu-Hen-Perfect-Edition#graphics-and-text) | 聖闘士星矢 黄金伝説編 Perfect Edition | Extraction |
 | [Sangokushi for WonderSwan](Sangokushi-for-WonderSwan#graphics-and-text) | 三國志 for ワンダースワン | Extraction |
 | [Sangokushi II for WonderSwan](Sangokushi-II-for-WonderSwan#graphics-and-text) | 三國志II for ワンダースワン | Extraction |
 | [SD Gundam Eiyuuden: Kishi Densetsu](SD-Gundam-Eiyuuden-Kishi-Densetsu#graphics-and-text) | SDガンダム英雄伝 騎士伝説 | Extraction |
@@ -150,15 +164,19 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [SD Gundam: Emotional Jam](SD-Gundam-Emotional-Jam#graphics-and-text) | SDガンダム エモーショナルジャム | Extraction |
 | [SD Gundam: Operation U.C.](SD-Gundam-Operation-U-C#graphics-and-text) | SDガンダム オペレーションU.C. | Extraction |
 | [Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-Ni-TV-Animation-Senkaiden-Houshin-Engi-Yori#graphics-and-text) | 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜 | Extraction |
+| [Senkaiden: TV Animation Senkaiden Houshin Engi Yori](Senkaiden-TV-Animation-Senkaiden-Houshin-Engi-Yori#graphics-and-text) | 仙界伝 〜TVアニメーション仙界伝封神演義より〜 | Extraction |
 | [Sennou Millennium](Sennou-Millennium#graphics-and-text) | 線脳 MILLENNIUM | Extraction |
 | [Shaman King: Asu e no Ishi](Shaman-King-Asu-e-no-Ishi#graphics-and-text) | シャーマンキング 未来への意志 | Extraction |
 | [Shanghai Pocket](Shanghai-Pocket#graphics-and-text) | 上海Pocket | Extraction |
+| [Shin Nihon Pro Wrestling: Toukon Retsuden](Shin-Nihon-Pro-Wrestling-Toukon-Retsuden#graphics-and-text) | 新日本プロレスリング闘魂烈伝 | Extraction |
 | [Shougi Touryuumon](Shougi-Touryuumon#graphics-and-text) | 将棋登龍門 | Extraction |
 | [Side Pocket for WonderSwan](Side-Pocket-for-WonderSwan#graphics-and-text) | サイドポケット for ワンダースワン | Extraction |
+| [Slither Link](Slither-Link#graphics-and-text) | スリザーリンク | Extraction |
 | [Soccer Yarou!: Challenge the World](Soccer-Yarou-Challenge-the-World#graphics-and-text) | サッカーやろう! 〜Challenge The World〜 | Extraction |
 | [Sorobang](Sorobang#graphics-and-text) | そろばんぐ | Extraction |
 | [Sotsugyou for WonderSwan](Sotsugyou-for-WonderSwan#graphics-and-text) | 卒業 〜Graduation〜 for ワンダースワン | Extraction |
 | [Space Invaders](Space-Invaders#graphics-and-text) | スペースインベーダー | Extraction |
+| [Star Hearts: Hoshi to Daichi no Shisha](Star-Hearts-Hoshi-to-Daichi-no-Shisha#graphics-and-text) | スターハーツ 〜星と大地の使者〜 | Extraction |
 | [Super Robot Taisen Compact](Super-Robot-Taisen-Compact#graphics-and-text) | スーパーロボット大戦COMPACT | Extraction |
 | [Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen](Super-Robot-Taisen-Compact-2-Dai-1-bu-Chijou-Gekidou-Hen#graphics-and-text) | スーパーロボット大戦COMPACT2 第1部:地上激動編 | Extraction |
 | [Super Robot Taisen Compact 2 Dai-2-bu: Uchuu Gekishin Hen](Super-Robot-Taisen-Compact-2-Dai-2-bu-Uchuu-Gekishin-Hen#graphics-and-text) | スーパーロボット大戦COMPACT2 第2部:宇宙激震編 | Extraction |
@@ -169,6 +187,7 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Tanjou Debut for WonderSwan](Tanjou-Debut-for-WonderSwan#graphics-and-text) | 誕生 〜Debut〜 for ワンダースワン | Extraction |
 | [Tare Panda no Gunpey](Tare-Panda-no-Gunpey#graphics-and-text) | たれぱんだのぐんぺい | Extraction |
 | [Tekken Card Challenge](Tekken-Card-Challenge#graphics-and-text) | 鉄拳 カードチャレンジ | Extraction |
+| [Tenori-on](Tenori-on#graphics-and-text) | TENORI-ON | Extraction |
 | [Terrors](Terrors#graphics-and-text) | TERRORS | Extraction |
 | [Terrors 2](Terrors-2#graphics-and-text) | TERRORS2 | Extraction |
 | [Tetris](Tetris#graphics-and-text) | テトリス | Extraction |
@@ -189,6 +208,7 @@ For recognition clues and confirmation methods, see [Common data formats](Common
 | [Wild Card](Wild-Card#graphics-and-text) | ワイルドカード | Extraction |
 | [With You: Mitsumete Itai](With-You-Mitsumete-Itai#graphics-and-text) | With You 〜みつめていたい〜 | Extraction |
 | [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord#graphics-and-text) | ウィザードリィ シナリオ1 狂王の試練場 | Extraction |
+| [Wonder Classic](Wonder-Classic#graphics-and-text) | ナムコワンダークラシック | Extraction |
 | [Wonder Stadium](Wonder-Stadium#graphics-and-text) | ワンダースタジアム | Extraction |
 | [Wonder Stadium '99](Wonder-Stadium-99#graphics-and-text) | ワンダースタジアム'99 | Extraction |
 | [WonderSwan Handy Sonar](WonderSwan-Handy-Sonar#graphics-and-text) | ワンダースワンハンディーソナー | Extraction |

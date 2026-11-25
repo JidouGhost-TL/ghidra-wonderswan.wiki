@@ -6,9 +6,9 @@
 
 **Ganso Jajamaru-kun** (Japanese: 元祖じゃじゃ丸くん) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was probably developed by TOSE and published by Jaleco. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `cbf6455e89b20a000b6121e5c485be1a20d1f726`).
 
-**What's documented here:** how to open Hidden stage select with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Hidden stage select with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -37,6 +37,28 @@ STAGE (01-25) / PLAYER (lives 01-99) select.
 **What you should see:** STAGE (01-25) / PLAYER (lives 01-99) select.
 
 **How to leave:** not recorded; switching the console off always works.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 8,176 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 8,176 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 831 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ganso-jajamaru-kun/asset-map.json), for the retail ROM with CRC32 `a193458c`, SHA-256 `f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

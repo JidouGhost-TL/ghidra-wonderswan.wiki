@@ -6,17 +6,37 @@
 
 **Mingle Magnet** (Japanese: ミングルマグネット) is a WonderSwan game. **Release:** Japan: 2 November 1999. It was probably developed by HAL Corporation and published by HAL. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, English and Japanese text, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `c7230ef709f6ceaef9a220541c8cdc05c0cd549f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/mingle-magnet/title-menus/f000182.png"><img src="images/mingle-magnet/title-menus/f000182.png" width="144" alt="Mingle Magnet screenshot"></a> <a href="images/mingle-magnet/title-menus/f000364.png"><img src="images/mingle-magnet/title-menus/f000364.png" width="144" alt="Mingle Magnet screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 6 pictures: [screenshot gallery](Mingle-Magnet-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 8,160 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 8,160 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 831 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mingle-magnet/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9baac7bb`, SHA-256 `7d25e0fd3060b9597abd9d91f3c88dcca17b6ad229448387c09935b6879747cd`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

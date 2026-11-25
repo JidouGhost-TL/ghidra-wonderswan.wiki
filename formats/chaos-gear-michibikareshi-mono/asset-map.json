@@ -1,0 +1,211 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "1fc364a1e7616805ad87131553b4636f759905cdb44e2cc71d9971f3c9f6a4b1",
+    "size": 2097152
+  },
+  "palettes": {
+    "preview": {
+      "colors": [
+        "#000000",
+        "#111111",
+        "#222222",
+        "#333333",
+        "#444444",
+        "#555555",
+        "#666666",
+        "#777777",
+        "#888888",
+        "#999999",
+        "#aaaaaa",
+        "#bbbbbb",
+        "#cccccc",
+        "#dddddd",
+        "#eeeeee",
+        "#ffffff"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "tiles.167d1",
+      "kind": "tiles",
+      "offset": "0x167d1",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.1684d",
+      "kind": "tiles",
+      "offset": "0x1684d",
+      "length": 128,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.168e4",
+      "kind": "tiles",
+      "offset": "0x168e4",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.16924",
+      "kind": "tiles",
+      "offset": "0x16924",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.1699f",
+      "kind": "tiles",
+      "offset": "0x1699f",
+      "length": 128,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.16c84",
+      "kind": "tiles",
+      "offset": "0x16c84",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.16e64",
+      "kind": "tiles",
+      "offset": "0x16e64",
+      "length": 128,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.16eee",
+      "kind": "tiles",
+      "offset": "0x16eee",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.17192",
+      "kind": "tiles",
+      "offset": "0x17192",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.17245",
+      "kind": "tiles",
+      "offset": "0x17245",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.172ee",
+      "kind": "tiles",
+      "offset": "0x172ee",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.1731e",
+      "kind": "tiles",
+      "offset": "0x1731e",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    }
+  ]
+}

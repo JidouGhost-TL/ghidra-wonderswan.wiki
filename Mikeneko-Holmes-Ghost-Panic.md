@@ -6,9 +6,9 @@
 
 **Mikeneko Holmes: Ghost Panic** (Japanese: 三毛猫ホームズ ゴーストパニック) is a WonderSwan Color game. **Release:** Japan: 26 April 2001. It was probably developed by Koto Laboratory and published by Kobunsha. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2358701531e8a38419859cd70bf2fbbd967b6745`).
 
-**What's documented here:** how to open Developer debug menu with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -53,6 +53,28 @@ A hidden menu headed "DEBUG_MODE" with four rows: JUMP (start the game at a chos
 <tr><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/sound-edit.png"><img src="images/mikeneko-holmes-ghost-panic/debug/sound-edit.png" width="224" alt="SOUND: the sound number S011 selected."></a><br><sub>SOUND: the sound number S011 selected.</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png"><img src="images/mikeneko-holmes-ghost-panic/title-menus/f000148.png" width="224" alt="EXIT: the normal start-up follows (the publisher logo)."></a><br><sub>EXIT: the normal start-up follows (the publisher logo).</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-002-01.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-002-01.png" width="224" alt="JUMP set to area SA, scene 002, variant 01."></a><br><sub>JUMP set to area SA, scene 002, variant 01.</sub></td></tr>
 <tr><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-landed.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-sa-landed.png" width="224" alt="A on SA 002 01: the game jumps to a story scene of area SA."></a><br><sub>A on SA 002 01: the game jumps to a story scene of area SA.</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-e-landed.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-e-landed.png" width="224" alt="JUMP E 002 01 lands in a story scene of area E."></a><br><sub>JUMP E 002 01 lands in a story scene of area E.</sub></td><td valign="top"><a href="images/mikeneko-holmes-ghost-panic/debug/mk-jump-invalid.png"><img src="images/mikeneko-holmes-ghost-panic/debug/mk-jump-invalid.png" width="224" alt="K 003 01 does not exist in area K: A does nothing and the menu stays."></a><br><sub>K 003 01 does not exist in area K: A does nothing and the menu stays.</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (5 palettes), stored uncompressed, spanning 256 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 5 |
+
+Together the entries span 256 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,169 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mikeneko-holmes-ghost-panic/asset-map.json), for the retail ROM with CRC32 `d75effc2`, SHA-256 `fb327232a84be62b0181a51568d18d252752645525f945e857501b7cb6a7c249`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

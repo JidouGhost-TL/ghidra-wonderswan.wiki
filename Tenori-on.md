@@ -6,9 +6,9 @@
 
 **Tenori-on** (Japanese: TENORI-ON) is a WonderSwan game. **Release:** Japan: release date unknown. It was developed by Toshio Iwai. A limited exhibition release by Toshio Iwai, made with WonderWitch. It is listed as homebrew rather than as a licensed retail game; its exact release date and publisher are not established. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, English text ([retail ROM](Glossary#retail-rom) SHA-1 `c0104db6e176cfa64a95e4c9bc9382beae4d70d1`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -54,6 +54,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** None. The save file has no checksum, magic, or version field: the writer (8000:4697) stores the grid and octave bytes as-is, and both the boot loader (8000:4139) and LOAD (8000:4820) copy them blindly without checking anything, so a corrupt byte would simply load as whatever value it holds.
 
 **What the save holds:** 17 fields are mapped, including pattern file, note grid, octave, program memory, dir name, dir info, dir length, -.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (7 tile sets), stored uncompressed, spanning 7,872 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 7 |
+
+Together the entries span 7,872 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 2,521 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tenori-on/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `6fe79bb1`, SHA-256 `8d11c841805a241a14af9c5d135840eb3e8106a32a7ee134e986b65af2cd8cc5`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

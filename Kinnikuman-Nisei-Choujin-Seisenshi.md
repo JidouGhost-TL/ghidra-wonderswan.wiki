@@ -6,9 +6,9 @@
 
 **Kinnikuman Nisei: Choujin Seisenshi** (Japanese: キン肉マンII世 超人聖戦史) is a WonderSwan Color game. **Release:** Japan: 30 January 2003. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `efcf8f92357ffc6f6ec0e4aa960cd97a5070836e`).
 
-**What's documented here:** how to open Developer debug mode select, Sound test (NIKU NIKU SOUND DEBUG MODE), Story scene jump (SCENARIO DEBUG) with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug mode select, Sound test (NIKU NIKU SOUND DEBUG MODE), Story scene jump (SCENARIO DEBUG) with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -99,6 +99,29 @@ A developer screen titled == SCENARIO DEBUG == that runs any story scene by its 
 <tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-debug-logic-no.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-debug-logic-no.png" width="224" alt="SCENARIO DEBUG: LOGIC NO. picks a story scene; A runs it."></a><br><sub>SCENARIO DEBUG: LOGIC NO. picks a story scene; A runs it.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-50-launched-kin2.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-50-launched-kin2.png" width="224" alt="LOGIC NO. 50: the story scene at the Hercules Factory plays."></a><br><sub>LOGIC NO. 50: the story scene at the Hercules Factory plays.</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-52-launched.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/scenario-52-launched.png" width="224" alt="LOGIC NO. 52: the story scene at Mihari Park plays."></a><br><sub>LOGIC NO. 52: the story scene at Mihari Park plays.</sub></td></tr>
 <tr><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51.png" width="224" alt="SCENARIO DEBUG with LOGIC NO. raised from 50 to 51 by X2"></a><br><sub>SCENARIO DEBUG with LOGIC NO. raised from 50 to 51 by X2</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-run.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-run.png" width="224" alt="A runs story scene 51: the ヘラクレス・ファクトリー location card"></a><br><sub>A runs story scene 51: the ヘラクレス・ファクトリー location card</sub></td><td valign="top"><a href="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-talk.png"><img src="images/kinnikuman-nisei-choujin-seisenshi/debug/kin-logic-51-talk.png" width="224" alt="Scene 51 continues into its dialogue (ファクトリー卒業 おめでとう!)"></a><br><sub>Scene 51 continues into its dialogue (ファクトリー卒業 おめでとう!)</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (3 tile sets and 4 palettes), stored uncompressed, spanning 1,184 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Palettes | 4 |
+
+Together the entries span 1,184 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,190 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-choujin-seisenshi/asset-map.json), for the retail ROM with CRC32 `6142fd9d`, SHA-256 `00d67e247b416ae31fc6b414da4069b9393a57dab1fc769c59a28494e6050958`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

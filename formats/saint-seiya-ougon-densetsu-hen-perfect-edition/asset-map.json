@@ -1,0 +1,111 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "1987d416e789ca50eb758b081d9c05f8cd45ee938278b19be7630ab0003e26db",
+    "size": 2097152
+  },
+  "palettes": {
+    "preview": {
+      "colors": [
+        "#007700",
+        "#334444",
+        "#445555",
+        "#666666",
+        "#333322",
+        "#555544",
+        "#555544",
+        "#444433",
+        "#666655",
+        "#777766",
+        "#bbbbbb",
+        "#888877",
+        "#999988",
+        "#aaaaaa",
+        "#cccccc",
+        "#66ccee"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "tiles.1315a7",
+      "kind": "tiles",
+      "offset": "0x1315a7",
+      "length": 192,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "packed",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.131727",
+      "kind": "tiles",
+      "offset": "0x131727",
+      "length": 96,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "packed",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "palette.139ea4",
+      "kind": "palette",
+      "offset": "0x139ea4",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    },
+    {
+      "id": "palette.163073",
+      "kind": "palette",
+      "offset": "0x163073",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    },
+    {
+      "id": "palette.1630b3",
+      "kind": "palette",
+      "offset": "0x1630b3",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    },
+    {
+      "id": "palette.182f98",
+      "kind": "palette",
+      "offset": "0x182f98",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    },
+    {
+      "id": "palette.186747",
+      "kind": "palette",
+      "offset": "0x186747",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    }
+  ]
+}

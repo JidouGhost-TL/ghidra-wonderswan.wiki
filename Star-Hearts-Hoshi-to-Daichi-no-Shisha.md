@@ -6,9 +6,9 @@
 
 **Star Hearts: Hoshi to Daichi no Shisha** (Japanese: スターハーツ 〜星と大地の使者〜) is a WonderSwan Color game. **Release:** Japan: 27 September 2001. It was probably developed and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2b2c2a0566646156bcdde2a00b728c5b8218aa23`).
 
-**What's documented here:** 1 password with its effects; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** 1 password with its effects; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -50,6 +50,29 @@ Status labels are explained on the [Passwords](Passwords) page.
 | # | Type this | What it does | Status | Picture |
 |---|---|---|---|---|
 | 1 | `Vジャンプ` | High starting stats: life and magic 140 and every parameter 7, according to an outside list. In our test the game started with life 140/140 (80/80 with an ordinary name); magic and parameters were not checked. | Tested: typed in Mesen 2 and accepted | <a href="images/star-hearts-hoshi-to-daichi-no-shisha/passwords/sh-pw-1-hud.png"><img src="images/star-hearts-hoshi-to-daichi-no-shisha/passwords/sh-pw-1-hud.png" width="224" alt="result"></a> |
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (1 tile set and 5 palettes), stored uncompressed, spanning 288 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Palettes | 5 |
+
+Together the entries span 288 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,825 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/star-hearts-hoshi-to-daichi-no-shisha/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `138d1018`, SHA-256 `64179c9924ec1280861ebd83b99aaeb0770701051e590613430ae9a6dbe31255`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

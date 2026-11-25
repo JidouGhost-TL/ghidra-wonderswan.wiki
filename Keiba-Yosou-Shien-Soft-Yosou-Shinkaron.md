@@ -6,9 +6,9 @@
 
 **Keiba Yosou Shien Soft: Yosou Shinkaron** (Japanese: 競馬予想支援ソフト 予想進化論) is a WonderSwan game. **Release:** Japan: 14 September 1999. It was probably developed by Bec and published by Media Entertainment. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `12d26522665cb8ecb3178bc242d984deae438e5c`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -51,6 +51,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `8000:02b3`, `8000:853c`, `8000:6f79`, `8000:ae05`, `8000:8c41`, `8000:8c74`; reads `8000:0231`, `8000:0184`, `8000:850b`, `8000:6f99`, `8000:87c1`.
 
 **What the save holds:** 36 fields are mapped, including magic, active logic slot, logic name[s], logic used[s], logic rules[s], race number, race day, race month, race distance, race venue, race runners, race first, race second, horse name and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 7,648 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 7,648 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,117 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/keiba-yosou-shien-soft-yosou-shinkaron/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `517f962e`, SHA-256 `329eb03ff333810dbd0a6137af32ac7f8ff3b371139d423b4c2930d78d786f1d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

@@ -1,0 +1,116 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "00d67e247b416ae31fc6b414da4069b9393a57dab1fc769c59a28494e6050958",
+    "size": 4194304
+  },
+  "palettes": {
+    "preview": {
+      "colors": [
+        "#990088",
+        "#110000",
+        "#110000",
+        "#220011",
+        "#110033",
+        "#990088",
+        "#110055",
+        "#0077bb",
+        "#0099cc",
+        "#0099ff",
+        "#11bbee",
+        "#55ddff",
+        "#77ddff",
+        "#77ccdd",
+        "#77ddee",
+        "#bbffff"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "palette.81951",
+      "kind": "palette",
+      "offset": "0x81951",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    },
+    {
+      "id": "palette.b7bee",
+      "kind": "palette",
+      "offset": "0xb7bee",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    },
+    {
+      "id": "palette.b7c2e",
+      "kind": "palette",
+      "offset": "0xb7c2e",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    },
+    {
+      "id": "tiles.f78f7",
+      "kind": "tiles",
+      "offset": "0xf78f7",
+      "length": 128,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "packed",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.f9b64",
+      "kind": "tiles",
+      "offset": "0xf9b64",
+      "length": 96,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "packed",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.38b36b",
+      "kind": "tiles",
+      "offset": "0x38b36b",
+      "length": 800,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "packed",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "palette.38bac3",
+      "kind": "palette",
+      "offset": "0x38bac3",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444"
+      }
+    }
+  ]
+}

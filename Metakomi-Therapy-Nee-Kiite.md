@@ -6,9 +6,9 @@
 
 **Metakomi Therapy: Nee Kiite!** (Japanese: メタコミセラピー ねぇ聞いて!) is a WonderSwan game. **Release:** Japan: 23 March 2000. It was developed by Yoshidayama Workshop and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dc94e17a942acfdc1eb0c38d91bf72460a4bb8f9`).
 
-**What's documented here:** how to open Animation test, Secret information viewer with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Animation test, Secret information viewer with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -106,6 +106,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save has no checksum or hash: the only boot validation is the 8-byte signature "YOUYOU00" at SRAM 0000 (checked by e000:3b14; mismatch wipes and rebuilds the whole cartridge via e000:3b77).
 
 **What the save holds:** 23 fields are mapped, including signature, person count, story flags, flag 3: introduction finished, people list (names as shown), person records, record: family name, record: given name, record: called name, record: sex and blood type, record: birthday, record: relationships, record: profile answers, record: trailer and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 52 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+
+Together the entries span 52 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 597 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/asset-map.json), for the retail ROM with CRC32 `a3ead689`, SHA-256 `8ca9b4aad6ebfa247c134157f1f2b21fb0c43c7a517101c5d31b434671fe3d57`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

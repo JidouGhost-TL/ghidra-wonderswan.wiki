@@ -6,9 +6,9 @@
 
 **Gorakuou Tango!** (Japanese: 語楽王 TANGO!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was probably developed and published by Mebius. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (1 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `af3fe9da3f5ee0f5a7b06b0440223db88fcb3bf2`).
 
-**What's documented here:** how to reach Staff roll at power-on (Y1+X1+A+B) in the unmodified game; partial notes on its save data; screenshots and technical notes.
+**What's documented here:** how to reach Staff roll at power-on (Y1+X1+A+B) in the unmodified game; partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -67,6 +67,29 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): reads
 
 **Cartridge EEPROM records:** The 1,024-byte cartridge EEPROM holds three complete 272-byte records at byte offsets `0x000`, `0x140`, and `0x280`. Each starts with the little-endian marker `0x4454`. The original game wrote each record through its file erase menu and accepted the record written from blank EEPROM on a cold restart.
 Separate tests with prepared records exercised the valid, bad-marker and bad-checksum paths. The meanings of the gameplay fields remain open.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (4 tile sets and 1 palette), stored uncompressed, spanning 848 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Palettes | 1 |
+
+Together the entries span 848 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 2,018 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gorakuou-tango/asset-map.json), for the retail ROM with CRC32 `00137e86`, SHA-256 `4dfade25e3b91f66e02bad479ef3b1c2a2d3e722d4427d521ce374e6d0ce8a63`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

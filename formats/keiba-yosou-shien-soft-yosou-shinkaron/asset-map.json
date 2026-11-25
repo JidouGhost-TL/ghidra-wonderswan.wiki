@@ -1,0 +1,61 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "329eb03ff333810dbd0a6137af32ac7f8ff3b371139d423b4c2930d78d786f1d",
+    "size": 1048576
+  },
+  "palettes": {
+    "preview": {
+      "colors": [
+        "#000000",
+        "#111111",
+        "#222222",
+        "#333333",
+        "#444444",
+        "#555555",
+        "#666666",
+        "#777777",
+        "#888888",
+        "#999999",
+        "#aaaaaa",
+        "#bbbbbb",
+        "#cccccc",
+        "#dddddd",
+        "#eeeeee",
+        "#ffffff"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "tiles.90040",
+      "kind": "tiles",
+      "offset": "0x90040",
+      "length": 3568,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    },
+    {
+      "id": "tiles.910a0",
+      "kind": "tiles",
+      "offset": "0x910a0",
+      "length": 4080,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      },
+      "relations": {
+        "palette": "preview"
+      }
+    }
+  ]
+}

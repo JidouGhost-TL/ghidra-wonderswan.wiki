@@ -6,9 +6,9 @@
 
 **Shin Nihon Pro Wrestling: Toukon Retsuden** (Japanese: 新日本プロレスリング闘魂烈伝) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was probably developed by TOSE and published by Tomy. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `7324c5939b8b64858c96bd9726f5b5c483a11e22`).
 
-**What's documented here:** how to open Developer debug menu with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -51,6 +51,29 @@ A "DEBUG MODE" screen left in the game. GOTO PROGRAM jumps to a part of the game
 <tr><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sprite-test.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sprite-test.png" width="224" alt="The sprite test: wrestler animations chosen by number."></a><br><sub>The sprite test: wrestler animations chosen by number.</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sound-test.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/sound-test.png" width="224" alt="SOUND TEST: BGM and SE numbers."></a><br><sub>SOUND TEST: BGM and SE numbers.</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return.png" width="224" alt="The DEBUG MODE item - RETURN - (X4 from GOTO PROGRAM)"></a><br><sub>The DEBUG MODE item - RETURN - (X4 from GOTO PROGRAM)</sub></td></tr>
 <tr><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return-exit.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-return-exit.png" width="224" alt="A on - RETURN - restarts the normal start-up (TOMY logo, then the story intro)"></a><br><sub>A on - RETURN - restarts the normal start-up (TOMY logo, then the story intro)</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-staff.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-staff.png" width="224" alt="GOTO PROGRAM with PRGNO 2 and START plays the staff roll (-STAFF-)"></a><br><sub>GOTO PROGRAM with PRGNO 2 and START plays the staff roll (-STAFF-)</sub></td><td valign="top"><a href="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-credits.png"><img src="images/shin-nihon-pro-wrestling-toukon-retsuden/debug/snpw-prgno2-credits.png" width="224" alt="The staff roll goes on with the producer credits"></a><br><sub>The staff roll goes on with the producer credits</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (4 tile sets and 3 palettes), stored uncompressed, spanning 976 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Palettes | 3 |
+
+Together the entries span 976 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 2,691 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shin-nihon-pro-wrestling-toukon-retsuden/asset-map.json), for the retail ROM with CRC32 `5b76f901`, SHA-256 `92029287ce3ea9341f27af72c95d4c0519c8b52ee91ec1686fd425b70ee79f11`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
