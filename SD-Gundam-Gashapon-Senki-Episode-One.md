@@ -6,9 +6,9 @@
 
 **SD Gundam Gashapon Senki: Episode One** (Japanese: SDガンダム ガシャポン戦記 Episode One) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e6899de5b53f73c8978e3330dca0f2daaf95f140`).
 
-**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -23,6 +23,29 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Developer leftover** (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (2 tile sets and 2 tilemaps), stored uncompressed, spanning 4,256 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Tilemaps (screen layouts) | 2 |
+
+Together the entries span 4,256 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,116 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-gashapon-senki-episode-one/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `21eb4c59`, SHA-256 `09720d723078b2b7b5c199fcba90bf160b692900778361bf325c48336e891997`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

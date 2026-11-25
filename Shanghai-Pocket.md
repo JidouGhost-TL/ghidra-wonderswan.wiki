@@ -6,9 +6,9 @@
 
 **Shanghai Pocket** (Japanese: 上海Pocket) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Sunsoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d64b9b2d567d1cea5960f64e5bdf83d4514446da`).
 
-**What's documented here:** how to open System check screen, Scene select menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open System check screen, Scene select menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -108,6 +108,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **What the save holds:** 22 fields are mapped, including work memory, signature, Shanghai: BGM, Shanghai: TIME, Shanghai: LEVEL, Shanghai: ROW1 tile design, Shanghai: ROW2 tile design, console owner data.
 
 **Editing Shanghai difficulty:** Changing the cartridge save from Hard to Easy made the Shanghai CONFIG screen show Easy on a fresh start. Selecting LEVEL and pressing Right changed it to Normal. A fresh start from the game’s updated save still showed Normal. With the Right press omitted, LEVEL stayed at Easy. Restoring the original save brought back Hard.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 137 non-overlapping entries (133 tile sets, 3 tilemaps and 1 palette), stored uncompressed, spanning 8,136 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 133 |
+| Tilemaps (screen layouts) | 3 |
+| Palettes | 1 |
+
+Together the entries span 8,136 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 42,758 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shanghai-pocket/asset-map.json), for the retail ROM with CRC32 `1c489351`, SHA-256 `1472cbd6d8084d45b18aa4600cf4cbfe73f131a07c17e49e86eb4213fba16fda`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

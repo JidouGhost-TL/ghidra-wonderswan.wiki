@@ -1,0 +1,339 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "5dfa12a16a8acf6b5d112bcecbc73d57601403699ad6bf73d045cb3c0f7ebb32",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "font.reader.17a1b0.10",
+      "kind": "font",
+      "offset": "0x17a1b0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17adc0.10",
+      "kind": "font",
+      "offset": "0x17adc0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "fpw-glyph224",
+      "kind": "font",
+      "offset": "0x17ae00",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17ae40.10",
+      "kind": "font",
+      "offset": "0x17ae40",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17ae50.10",
+      "kind": "font",
+      "offset": "0x17ae50",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17ae90.10",
+      "kind": "font",
+      "offset": "0x17ae90",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17aeb0.10",
+      "kind": "font",
+      "offset": "0x17aeb0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17af10.10",
+      "kind": "font",
+      "offset": "0x17af10",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17af20.10",
+      "kind": "font",
+      "offset": "0x17af20",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b1b0.10",
+      "kind": "font",
+      "offset": "0x17b1b0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b200.10",
+      "kind": "font",
+      "offset": "0x17b200",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b210.10",
+      "kind": "font",
+      "offset": "0x17b210",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b220.10",
+      "kind": "font",
+      "offset": "0x17b220",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b230.10",
+      "kind": "font",
+      "offset": "0x17b230",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b7b0.10",
+      "kind": "font",
+      "offset": "0x17b7b0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b820.10",
+      "kind": "font",
+      "offset": "0x17b820",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b8c0.10",
+      "kind": "font",
+      "offset": "0x17b8c0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b8d0.10",
+      "kind": "font",
+      "offset": "0x17b8d0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17b8f0.10",
+      "kind": "font",
+      "offset": "0x17b8f0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17bb60.10",
+      "kind": "font",
+      "offset": "0x17bb60",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17bb70.10",
+      "kind": "font",
+      "offset": "0x17bb70",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "font.reader.17bc00.10",
+      "kind": "font",
+      "offset": "0x17bc00",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "tiles_wide": 1,
+        "tiles_high": 2,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    }
+  ]
+}

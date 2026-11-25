@@ -6,9 +6,9 @@
 
 **Judgement Silversword: Rebirth Edition** (Japanese: JUDGEMENT SILVERSWORD -Rebirth Edition-) is a WonderSwan Color game. **Release:** Japan: 2 February 2004. It was developed by M-KAI and published by Qute. A WonderWitch homebrew project later published as a retail cartridge by Qute; it is listed here as a WonderWitch retail release. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan, revision 4321 ([retail ROM](Glossary#retail-rom) SHA-1 `1dc66ac8ac21eb651723428657c9b18cb80d9ee0`).
 
-**What's documented here:** reviewed notes on its data readers and layouts; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** reviewed notes on its data readers and layouts; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Data readers and layouts](#data-readers-and-layouts) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Data readers and layouts](#data-readers-and-layouts) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -40,6 +40,29 @@ swankit save decode "Judgement_Silversword_-_Rebirth_Edition_Japan_Rev_4321" "<s
 ```
 
 The cartridge header declares battery-backed SRAM on the cartridge (256 KB).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (1 palette and 4 raw data ranges), stored uncompressed, spanning 768 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 1 |
+| Other | 4 |
+
+Together the entries span 768 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 983 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/judgement-silversword-rebirth-edition/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `aa13e9de`, SHA-256 `af3cb1773bacabec457769fae5bffaabc265329c1e817716d80328ae226bc537`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 

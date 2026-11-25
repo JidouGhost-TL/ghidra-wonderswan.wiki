@@ -6,9 +6,9 @@
 
 **Time Bokan Series: Bokan Densetsu: Buta mo Odaterya Doronboo** (Japanese: ボカン伝説 ブタもおだてりゃドロンボー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by Alpha Unit and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ad77d2e8429d5ed926d514d926050086f4edbeee`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected sound samples are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Sampled sound](#sampled-sound) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -48,6 +48,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the two save copies (0x7400 player, 0x7a00 start point) holds three sections, and each section ends with the 8-byte text 99/12/21 (from ROM 2000:de28) plus a little-endian 16-bit sum of all data bytes including that text (header 0x4b bytes at 0x4b, section 2 0x36 bytes at 0x83, section 3 0x527 bytes at 0x5ac), written by 2000:de30/df19/df4e and verified by 2000:e0de; on mismatch the loaders (2000:dfac/dfed/e02e) skip the copy and run the inline fail branch instead of jumping, and the title (2000:dee3) greys out Continue.
 
 **What the save holds:** 51 fields are mapped, including work memory, current episode, map number, player X, player Y, leader facing, party facing, party positions, episodes cleared, section signature, header checksum, mecha tune levels, money, item count and more.
+
+## Sampled sound
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extracting the listed samples.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 sampled sound), stored uncompressed, spanning 12,112 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Sampled sounds | 1 |
+
+Together the entries span 12,112 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 372 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `7da6acb9`, SHA-256 `5f2d151df6e30d16aed142913c1b031a0ea93060d6c25e565dcda372b54c3dc3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers stored PCM sample ranges only. Exact playback cues, driver rates and mixed game audio are outside this extraction scope.
 
 ## Link play
 

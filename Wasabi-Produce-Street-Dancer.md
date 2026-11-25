@@ -6,9 +6,9 @@
 
 **Wasabi Produce: Street Dancer** (Japanese: wuz↑b?（ワサビ）プロデュース ストリートダンサー) is a WonderSwan game. **Release:** Japan: 27 April 2000. It was probably developed by FortyFive and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `672cfc0e4547b2721d11b67476391b6e6cca81ae`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -51,6 +51,30 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** None. The save has no checksum or CRC: power-on validation is only the 5-byte signature "UCHI!" at SRAM 0x958 (checked by 4000:b730, called from boot code 4000:00dd); any mismatch wipes the whole save area to defaults via 4000:b764, which writes the signature last.
 
 **What the save holds:** 48 fields are mapped, including work memory, frame counter, signature, learned moves, level, score table, score, score dancer, score name, step data slots, slot used, slot rating, slot name, slot routine and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (4 tile sets, 1 tilemap and 1 data table), stored uncompressed, spanning 5,664 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Tilemaps (screen layouts) | 1 |
+| Data tables | 1 |
+
+Together the entries span 5,664 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,503 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wasabi-produce-street-dancer/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `1860b655`, SHA-256 `479013cfc1a6fb31f693a772edbf8b24cddd8442f6cef0225caab34f110127f7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

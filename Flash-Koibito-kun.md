@@ -6,9 +6,9 @@
 
 **Flash Koibito-kun** (Japanese: FLASH 恋人クン) is a WonderSwan Color game. **Release:** Japan: 28 December 2000. It was developed by Koto Laboratory and published by Kobunsha. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a3d6717efdb8f243fe86b4c3d869a9734a2e02d3`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -49,6 +49,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The bytes at 0x0200 hold a 16-bit checksum: the sum (mod 0x10000) of the 256 little-endian words at 0x0000-0x01FF, kept correct after every write (delta-adjusted at 4000:cc65, or fully recomputed at 4000:ccbf). At power-on the game recomputes it (4000:cceb) and silently erases the whole game area (4000:ca1e) if it does not match.
 
 **What the save holds:** 17 fields are mapped, including stages reached (boy), stages reached (girl), last chosen hero, demo number, (inside boy stage-6 record) also RNG seed, checksum, console memory, not this game's save.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 22 non-overlapping entries (13 tile sets, 4 tilemaps and 5 palettes), stored uncompressed, spanning 25,448 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 13 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 5 |
+
+Together the entries span 25,448 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 6,873 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/flash-koibito-kun/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `69d8d433`, SHA-256 `fdc320421cc6c597c78d45e5f273c939495fa305902cc37e15462c8e181f6318`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

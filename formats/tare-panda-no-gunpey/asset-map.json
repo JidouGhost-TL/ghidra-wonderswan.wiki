@@ -1,0 +1,493 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "3803794554c0b53357b6a14a05e46c4afb85d21fa4fa37d37cbef0871d3f19d3",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "tiles.247cb",
+      "kind": "tiles",
+      "offset": "0x247cb",
+      "length": 3723,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2000",
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "tare.resolver40.44.raw",
+      "kind": "other",
+      "offset": "0x3e395",
+      "length": 112,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.45.raw",
+      "kind": "other",
+      "offset": "0x3e55d",
+      "length": 20,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.46.raw",
+      "kind": "other",
+      "offset": "0x3e573",
+      "length": 20,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.47.raw",
+      "kind": "other",
+      "offset": "0x3e5b5",
+      "length": 128,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.48.raw",
+      "kind": "other",
+      "offset": "0x3e6b9",
+      "length": 12,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.49.raw",
+      "kind": "other",
+      "offset": "0x3e6c7",
+      "length": 112,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.50.raw",
+      "kind": "other",
+      "offset": "0x3e739",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.51.raw",
+      "kind": "other",
+      "offset": "0x3e74b",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.52.raw",
+      "kind": "other",
+      "offset": "0x3e75d",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-ctx1-raw",
+      "kind": "other",
+      "offset": "0x3e76f",
+      "length": 72,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-ctx2-raw",
+      "kind": "other",
+      "offset": "0x3e801",
+      "length": 192,
+      "codec": "raw"
+    },
+    {
+      "id": "title.tiles.040002",
+      "kind": "tiles",
+      "offset": "0x40002",
+      "length": 384,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.040184",
+      "kind": "tiles",
+      "offset": "0x40184",
+      "length": 384,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.palette.04381c",
+      "kind": "palette",
+      "offset": "0x4381c",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "title.tiles.070112",
+      "kind": "tiles",
+      "offset": "0x70112",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.070499",
+      "kind": "tiles",
+      "offset": "0x70499",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.07125a",
+      "kind": "tiles",
+      "offset": "0x7125a",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.073285",
+      "kind": "tiles",
+      "offset": "0x73285",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.076988",
+      "kind": "tiles",
+      "offset": "0x76988",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.076d92",
+      "kind": "tiles",
+      "offset": "0x76d92",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "tare-wave3-ctx05-raw",
+      "kind": "other",
+      "offset": "0x90002",
+      "length": 384,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.59.raw",
+      "kind": "other",
+      "offset": "0x91924",
+      "length": 336,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.61.raw",
+      "kind": "other",
+      "offset": "0x91be8",
+      "length": 336,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.67.raw",
+      "kind": "other",
+      "offset": "0x91e9c",
+      "length": 416,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx06-raw",
+      "kind": "other",
+      "offset": "0xb05dc",
+      "length": 384,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.62.raw",
+      "kind": "other",
+      "offset": "0xb08f0",
+      "length": 576,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.63.raw",
+      "kind": "other",
+      "offset": "0xb0b32",
+      "length": 448,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.65.raw",
+      "kind": "other",
+      "offset": "0xb0cf4",
+      "length": 544,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.66.raw",
+      "kind": "other",
+      "offset": "0xb0f16",
+      "length": 464,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.60.raw",
+      "kind": "other",
+      "offset": "0xb12da",
+      "length": 352,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.68.raw",
+      "kind": "other",
+      "offset": "0xb25dc",
+      "length": 480,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.70.raw",
+      "kind": "other",
+      "offset": "0xb3f14",
+      "length": 560,
+      "codec": "raw"
+    },
+    {
+      "id": "tiles.c0000",
+      "kind": "tiles",
+      "offset": "0xc0000",
+      "length": 4282,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2000",
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "tare.resolver40.72.raw",
+      "kind": "other",
+      "offset": "0xc67d7",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx02-raw",
+      "kind": "other",
+      "offset": "0xc7f85",
+      "length": 576,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx03-raw",
+      "kind": "other",
+      "offset": "0xc81c7",
+      "length": 30,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx01-raw",
+      "kind": "other",
+      "offset": "0xc81e7",
+      "length": 88,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx04-raw",
+      "kind": "other",
+      "offset": "0xcb49d",
+      "length": 432,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-ctx3-raw",
+      "kind": "other",
+      "offset": "0xcb64f",
+      "length": 640,
+      "codec": "raw"
+    },
+    {
+      "id": "other.d09dc",
+      "kind": "other",
+      "offset": "0xd09dc",
+      "length": 634,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x1000",
+        "prehistory": "low5-prefix"
+      }
+    },
+    {
+      "id": "title.scr1.0d0e68",
+      "kind": "tilemap",
+      "offset": "0xd0e68",
+      "length": 2048,
+      "codec": "raw",
+      "format": {
+        "width": "0x20",
+        "height": "0x20",
+        "entry": "ws-word",
+        "color": true
+      }
+    },
+    {
+      "id": "tare-wave3-ctx07-raw",
+      "kind": "other",
+      "offset": "0xd1f00",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.39.raw",
+      "kind": "other",
+      "offset": "0xd2702",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx08-raw",
+      "kind": "other",
+      "offset": "0xd2f04",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.38.raw",
+      "kind": "other",
+      "offset": "0xd470a",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx09-raw",
+      "kind": "other",
+      "offset": "0xd4f0c",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.41.raw",
+      "kind": "other",
+      "offset": "0xd570e",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.40.raw",
+      "kind": "other",
+      "offset": "0xd5f10",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.64.raw",
+      "kind": "other",
+      "offset": "0xd6712",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.69.raw",
+      "kind": "other",
+      "offset": "0xd6f14",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare-wave3-ctx10-raw",
+      "kind": "other",
+      "offset": "0xd7716",
+      "length": 2048,
+      "codec": "raw"
+    },
+    {
+      "id": "tare.resolver40.42.raw",
+      "kind": "other",
+      "offset": "0xd83cd",
+      "length": 48,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1377",
+      "kind": "data-table",
+      "offset": "0xf1377",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1387",
+      "kind": "data-table",
+      "offset": "0xf1387",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f13a7",
+      "kind": "data-table",
+      "offset": "0xf13a7",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f13c7",
+      "kind": "data-table",
+      "offset": "0xf13c7",
+      "length": 16,
+      "codec": "raw"
+    }
+  ],
+  "screens": [
+    {
+      "id": "screen.title",
+      "layers": [
+        {
+          "tilemap": "title.scr1.0d0e68",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "back_color": "#000000"
+    }
+  ]
+}

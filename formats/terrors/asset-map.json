@@ -1,0 +1,211 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "d195010db4352030e7eaa3d184b4159a8730bbacc493d4073705393a73d33e4f",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "title.palette.010002",
+      "kind": "palette",
+      "offset": "0x10002",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "title.tiles.0bff89",
+      "kind": "tiles",
+      "offset": "0xbff89",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.scr1.1b77ac",
+      "kind": "tilemap",
+      "offset": "0x1b77ac",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "width": "0x20",
+        "height": "0x1",
+        "entry": "ws-word",
+        "color": true
+      },
+      "relations": {
+        "tiles": [
+          {
+            "id": "title.tiles.2b2b06",
+            "at": "0x0",
+            "skip": "0x0"
+          },
+          {
+            "id": "title.tiles.3f01ba",
+            "at": "0x100",
+            "skip": "0x0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title.tiles.1ba39d",
+      "kind": "tiles",
+      "offset": "0x1ba39d",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.1dd4c2",
+      "kind": "tiles",
+      "offset": "0x1dd4c2",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.1f7824",
+      "kind": "tiles",
+      "offset": "0x1f7824",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.2b2b06",
+      "kind": "tiles",
+      "offset": "0x2b2b06",
+      "length": 4096,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.2efc1e",
+      "kind": "tiles",
+      "offset": "0x2efc1e",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.32e61e",
+      "kind": "tiles",
+      "offset": "0x32e61e",
+      "length": 1536,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.3f01ba",
+      "kind": "tiles",
+      "offset": "0x3f01ba",
+      "length": 2240,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3f0d00.3a5e.51",
+      "kind": "other",
+      "offset": "0x3f0d00",
+      "length": 81,
+      "codec": "raw"
+    },
+    {
+      "id": "trace.raw.3f4e04.e00.f9",
+      "kind": "other",
+      "offset": "0x3f4e04",
+      "length": 249,
+      "codec": "raw"
+    },
+    {
+      "id": "trace.raw.3f4f00.efc.3d",
+      "kind": "other",
+      "offset": "0x3f4f00",
+      "length": 61,
+      "codec": "raw"
+    },
+    {
+      "id": "title.scr1.3f4f40",
+      "kind": "tilemap",
+      "offset": "0x3f4f40",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": "0x1c",
+        "height": "0x12",
+        "entry": "ws-word",
+        "color": true
+      },
+      "relations": {
+        "tiles": [
+          {
+            "id": "title.tiles.3f5332",
+            "at": "0x0",
+            "skip": "0x0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title.tiles.3f5332",
+      "kind": "tiles",
+      "offset": "0x3f5332",
+      "length": 6528,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "screen.title",
+      "layers": [
+        {
+          "tilemap": "title.scr1.3f4f40",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "back_color": "#000000"
+    }
+  ]
+}

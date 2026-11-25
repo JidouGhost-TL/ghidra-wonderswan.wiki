@@ -6,9 +6,9 @@
 
 **Gransta Chronicle** (Japanese: グランスタ クロニクル) is a WonderSwan Color game. **Release:** Japan: 13 June 2002. It was developed and published by Megatron. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3a4c5d1c08b74cf05b4cb64cbfd7c3dd8b1c3789`).
 
-**What's documented here:** how to reach Save-reset prompt at power-on in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Save-reset prompt at power-on in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -85,6 +85,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the three save blocks ends with a 16-bit checksum stored little-endian right after the block: the sum of all block bytes plus 0xFF, masked to 16 bits (field block 4E22-6C35 summed at 6C36, event block 6C38-70E7 at 70E8, party block 70EA-7EF9 at 7EFA). On mismatch the title screen treats the save as absent (CONTINUE stays unavailable). Writers e000:10F8/2AB8/F980, checkers e000:1121/2AE1/F9A9 via e000:0FE2.
 
 **What the save holds:** 63 fields are mapped, including live game memory (not save data), save marker, field snapshot: overlap with event block, field snapshot checksum, event: script data segment, event block checksum, party size, party member 1: character number, party member 1: name, party member 1: level, party member 1: experience, party member 1: experience for next level, party member 1: base battle stats, party member 1: HP and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 236 non-overlapping entries (226 tile sets, 3 tilemaps, 5 palettes and 2 data tables), stored uncompressed, spanning 74,592 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 226 |
+| Tilemaps (screen layouts) | 3 |
+| Palettes | 5 |
+| Data tables | 2 |
+
+Together the entries span 74,592 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 66,223 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gransta-chronicle/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `af24f95c`, SHA-256 `add2e76c3beb2c1a4ab5d3fb73e4a4f0350584a6c4c6f4596891ff3582b53ca4`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

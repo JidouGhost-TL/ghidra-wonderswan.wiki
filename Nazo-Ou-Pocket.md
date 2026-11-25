@@ -6,9 +6,9 @@
 
 **Nazo-Ou Pocket** (Japanese: 謎王pocket) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was probably developed by Avit and published by Bandai Visual. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b358c65bae818c4b3de6bf668d16c311534036c2`).
 
-**What's documented here:** how to reach Save deletion prompt in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Save deletion prompt in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -74,6 +74,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save has no checksum: the only protection is the marker word 0x0710 at byte 0x54 (word 0x2A), written by 4000:bf4b and checked by 4000:bff8 (up to 3 reads, carry = present), called from new-game setup (4000:6598) and continue (4000:65c2); on mismatch, continue takes the no-save path (RAM 0x702 = 4) and a new game starts with a blank question history.
 
 **What the save holds:** 48 fields are mapped, including hp, hp max, player x, player y, play time, quiz sports, quiz arts, quiz science, quiz society, quiz literature history, magic.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 raw data ranges), stored uncompressed, spanning 5,248 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 2 |
+
+Together the entries span 5,248 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 449 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nazo-ou-pocket/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `4ed8820c`, SHA-256 `8fbfcd97e294131a8e3f56599072dd101e35fd4c708dfb13327dfd0a0dfd4556`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Controls
 

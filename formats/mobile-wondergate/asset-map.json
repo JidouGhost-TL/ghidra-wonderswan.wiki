@@ -1,0 +1,899 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "a0807d178135006af693bec93a9ef76ddab4a4c4130e88bb73f9cc872bf8c1de",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "trace.raw.330.e00.e0",
+      "kind": "other",
+      "offset": "0x330",
+      "length": 224,
+      "codec": "raw"
+    },
+    {
+      "id": "trace.raw.730.3cf0.100",
+      "kind": "tiles",
+      "offset": "0x730",
+      "length": 256,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.a30.3cf0.300",
+      "kind": "tiles",
+      "offset": "0xa30",
+      "length": 768,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.f70.3a40.190",
+      "kind": "tiles",
+      "offset": "0xf70",
+      "length": 400,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.001100",
+      "kind": "tiles",
+      "offset": "0x1100",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.1170.3bd0.60",
+      "kind": "tiles",
+      "offset": "0x1170",
+      "length": 96,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.001290",
+      "kind": "tiles",
+      "offset": "0x1290",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.12d0.3880.80",
+      "kind": "tiles",
+      "offset": "0x12d0",
+      "length": 128,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.1350.3900.100",
+      "kind": "tiles",
+      "offset": "0x1350",
+      "length": 256,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.1450.3cb0.50",
+      "kind": "tiles",
+      "offset": "0x1450",
+      "length": 80,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.14a0.3da0.20",
+      "kind": "tiles",
+      "offset": "0x14a0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.001f60",
+      "kind": "tiles",
+      "offset": "0x1f60",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.002d60",
+      "kind": "tiles",
+      "offset": "0x2d60",
+      "length": 112,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.002de0",
+      "kind": "tiles",
+      "offset": "0x2de0",
+      "length": 320,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0030f0",
+      "kind": "tiles",
+      "offset": "0x30f0",
+      "length": 432,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0039a0",
+      "kind": "tiles",
+      "offset": "0x39a0",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.003aa0",
+      "kind": "tiles",
+      "offset": "0x3aa0",
+      "length": 224,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.4460.2c40.380",
+      "kind": "tiles",
+      "offset": "0x4460",
+      "length": 896,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.47e4.e00.e0",
+      "kind": "other",
+      "offset": "0x47e4",
+      "length": 224,
+      "codec": "raw"
+    },
+    {
+      "id": "trace.raw.4b60.3bd0.60",
+      "kind": "tiles",
+      "offset": "0x4b60",
+      "length": 96,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.4bc0.3c70.40",
+      "kind": "tiles",
+      "offset": "0x4bc0",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.004c00",
+      "kind": "tiles",
+      "offset": "0x4c00",
+      "length": 1344,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.01e530",
+      "kind": "tiles",
+      "offset": "0x1e530",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.01f360",
+      "kind": "tiles",
+      "offset": "0x1f360",
+      "length": 464,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.01f540",
+      "kind": "tiles",
+      "offset": "0x1f540",
+      "length": 880,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.206a0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x206a0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.21750.2000.b30",
+      "kind": "tiles",
+      "offset": "0x21750",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.22800.2000.b30",
+      "kind": "tiles",
+      "offset": "0x22800",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.238b0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x238b0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.24960.2000.b30",
+      "kind": "tiles",
+      "offset": "0x24960",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.30860.2000.b30",
+      "kind": "tiles",
+      "offset": "0x30860",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.31910.2000.b30",
+      "kind": "tiles",
+      "offset": "0x31910",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.329c0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x329c0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.33a70.2000.b30",
+      "kind": "tiles",
+      "offset": "0x33a70",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.34b20.2000.b30",
+      "kind": "tiles",
+      "offset": "0x34b20",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.35bd0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x35bd0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.36c80.2000.b30",
+      "kind": "tiles",
+      "offset": "0x36c80",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.37d30.2000.b30",
+      "kind": "tiles",
+      "offset": "0x37d30",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.38de0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x38de0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.39e90.2000.b30",
+      "kind": "tiles",
+      "offset": "0x39e90",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3af40.2000.b30",
+      "kind": "tiles",
+      "offset": "0x3af40",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3bff0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x3bff0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3d0a0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x3d0a0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3e150.2000.b30",
+      "kind": "tiles",
+      "offset": "0x3e150",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3f200.2000.b30",
+      "kind": "tiles",
+      "offset": "0x3f200",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.40840.2000.b30",
+      "kind": "tiles",
+      "offset": "0x40840",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.418f0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x418f0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.429a0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x429a0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.43a50.2000.b30",
+      "kind": "tiles",
+      "offset": "0x43a50",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.44b00.2000.b30",
+      "kind": "tiles",
+      "offset": "0x44b00",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.45bb0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x45bb0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.46c60.2000.b30",
+      "kind": "tiles",
+      "offset": "0x46c60",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.47d10.2000.b30",
+      "kind": "tiles",
+      "offset": "0x47d10",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.48dc0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x48dc0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.49e70.2000.b30",
+      "kind": "tiles",
+      "offset": "0x49e70",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.4af20.2000.b30",
+      "kind": "tiles",
+      "offset": "0x4af20",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.4bfd0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x4bfd0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.4d080.2000.b30",
+      "kind": "tiles",
+      "offset": "0x4d080",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.4e130.2000.b30",
+      "kind": "tiles",
+      "offset": "0x4e130",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.4f1e0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x4f1e0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.50840.2000.b30",
+      "kind": "tiles",
+      "offset": "0x50840",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.518f0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x518f0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.529a0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x529a0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.53a50.2000.b30",
+      "kind": "tiles",
+      "offset": "0x53a50",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.54b00.2000.b30",
+      "kind": "tiles",
+      "offset": "0x54b00",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.55bb0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x55bb0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.56c60.2000.b30",
+      "kind": "tiles",
+      "offset": "0x56c60",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.57d10.2000.b30",
+      "kind": "tiles",
+      "offset": "0x57d10",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.58dc0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x58dc0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.59e70.2000.b30",
+      "kind": "tiles",
+      "offset": "0x59e70",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.5af20.2000.b30",
+      "kind": "tiles",
+      "offset": "0x5af20",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.5bfd0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x5bfd0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.5d080.2000.b30",
+      "kind": "tiles",
+      "offset": "0x5d080",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.5e130.2000.b30",
+      "kind": "tiles",
+      "offset": "0x5e130",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.5f1e0.2000.b30",
+      "kind": "tiles",
+      "offset": "0x5f1e0",
+      "length": 2864,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    }
+  ]
+}

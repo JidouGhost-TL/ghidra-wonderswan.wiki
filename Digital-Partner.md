@@ -6,9 +6,9 @@
 
 **Digital Partner** (Japanese: デジタルパートナー) is a WonderSwan game. **Release:** Japan: 25 May 2000. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c622f6742ca3f0129fc12dce0a1c17d292388ffb`).
 
-**What's documented here:** how to open Developer debug menu, Battle test, Sound test, Ending launcher and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Battle test, Sound test, Ending launcher and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -261,6 +261,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The save block is protected by a 16-bit byte-sum: the writer (4000:0348-035F) sums SRAM bytes 0x6000-0x6155 (344 bytes, magic included) and stores the total little-endian at 0x6156; the loader (4000:0308-0315) recomputes it after checking the "-DIGITALPARTNER-" magic. On a magic or checksum mismatch the continue option starts a new game instead (4000:185E sets mode 8). The character queues (0x0010) and album flags (0x7800) are not checksummed.
 
 **What the save holds:** 58 fields are mapped, including magic, char[0] wait seconds, clock flags, clock frames, clock seconds, clock minutes left, clock minutes played, checksum, work random.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (1 tile set, 2 tilemaps and 4 data tables), stored uncompressed, spanning 4,134 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Tilemaps (screen layouts) | 2 |
+| Data tables | 4 |
+
+Together the entries span 4,134 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,550 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-partner/asset-map.json), for the retail ROM with CRC32 `b5e675ae`, SHA-256 `c98c05e7ed2005b162051a242ed91b68a47b576a44da329492718e168a18ee58`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

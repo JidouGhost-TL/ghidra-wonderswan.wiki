@@ -1,0 +1,198 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "98d4c8b823c797117f8132eef713ad1d249aba0394f899e7664c5b0d076227a7",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "tiles.26912",
+      "kind": "tiles",
+      "offset": "0x26912",
+      "length": 6766,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2000",
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "proof",
+      "kind": "tiles",
+      "offset": "0x2d0eb",
+      "length": 921,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": 4096,
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "tiles.2d484",
+      "kind": "tiles",
+      "offset": "0x2d484",
+      "length": 548,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": 6144,
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "tiles.30000",
+      "kind": "tiles",
+      "offset": "0x30000",
+      "length": 5560,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2000",
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "gunpey.resolver40.25.raw",
+      "kind": "other",
+      "offset": "0x3ea97",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "gunpey.0401.raw",
+      "kind": "other",
+      "offset": "0x3ef19",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "gunpey.resolver40.26.raw",
+      "kind": "other",
+      "offset": "0x3f39b",
+      "length": 1280,
+      "codec": "raw"
+    },
+    {
+      "id": "gunpey.0403.raw",
+      "kind": "other",
+      "offset": "0x3f89d",
+      "length": 320,
+      "codec": "raw"
+    },
+    {
+      "id": "title.palette.05bd50",
+      "kind": "palette",
+      "offset": "0x5bd50",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "title.tiles.070002",
+      "kind": "tiles",
+      "offset": "0x70002",
+      "length": 384,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "tiles.e0a08",
+      "kind": "tiles",
+      "offset": "0xe0a08",
+      "length": 796,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": 4096,
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "tiles.e0d24",
+      "kind": "tiles",
+      "offset": "0xe0d24",
+      "length": 340,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": 6144,
+        "prehistory": "low5-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "gunpey.resolver40.27.raw",
+      "kind": "other",
+      "offset": "0xe5895",
+      "length": 48,
+      "codec": "raw"
+    },
+    {
+      "id": "gunpey.f00.raw",
+      "kind": "other",
+      "offset": "0xe5aa7",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "gunpey.f01.raw",
+      "kind": "other",
+      "offset": "0xe5f29",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1294",
+      "kind": "data-table",
+      "offset": "0xf1294",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f12c4",
+      "kind": "data-table",
+      "offset": "0xf12c4",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f12e4",
+      "kind": "data-table",
+      "offset": "0xf12e4",
+      "length": 16,
+      "codec": "raw"
+    }
+  ]
+}

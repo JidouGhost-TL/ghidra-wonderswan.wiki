@@ -6,17 +6,37 @@
 
 **Rhyme Rider Kerorican** (Japanese: ライムライダー・ケロリカン) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by NanaOn-Sha and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5973306a864c3804ee10b209e45067807d39a4de`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/rhyme-rider-kerorican/opening/f001060.png"><img src="images/rhyme-rider-kerorican/opening/f001060.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f001590.png"><img src="images/rhyme-rider-kerorican/opening/f001590.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f002670.png"><img src="images/rhyme-rider-kerorican/opening/f002670.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f003030.png"><img src="images/rhyme-rider-kerorican/opening/f003030.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f003750.png"><img src="images/rhyme-rider-kerorican/opening/f003750.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a> <a href="images/rhyme-rider-kerorican/opening/f004290.png"><img src="images/rhyme-rider-kerorican/opening/f004290.png" width="224" alt="Rhyme Rider Kerorican screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 67 pictures: [screenshot gallery](Rhyme-Rider-Kerorican-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,216 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 1,216 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 305 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rhyme-rider-kerorican/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `60706555`, SHA-256 `dbf9742996bdb9c2811d66f1689c9ccb8df62d3a54223604ab42083c9630e631`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Controls
 

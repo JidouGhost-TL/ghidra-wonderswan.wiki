@@ -6,9 +6,9 @@
 
 **Digimon Adventure 02: Tag Tamers** (Japanese: デジモンアドベンチャー02 タッグテイマーズ) is a WonderSwan game. **Release:** Japan: 3 August 2000. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `44a5502b70ea75926b87377e3f634c8093bc574a`).
 
-**What's documented here:** how to reach Opening story skip in the unmodified game; 4 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Opening story skip in the unmodified game; 4 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -88,6 +88,31 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each copy ends with a CRC-16/KERMIT (init 0, reflected poly 0x8408) computed over the length bytes, the data and the 03 end marker, stored high result byte first (code d000:04D8/0504, tables d000:0518/0618). On mismatch the checker d000:7EC6 reports code 3 and the loader d000:80B2 repairs the bad copy from the good one; if both copies are bad the save is rejected.
 
 **What the save holds:** 86 fields are mapped, including game work memory, copy start marker, copy length, game tag, active tamer, Ryo Digimon party, record: in use, record: species, record: name, record: byte 1D, record: flags, record: step counter, Ken Digimon party, Ryo party count and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 38 non-overlapping entries (24 tile sets, 7 tilemaps, 1 palette and 6 raw data ranges), stored uncompressed, spanning 12,412 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 24 |
+| Tilemaps (screen layouts) | 7 |
+| Palettes | 1 |
+| Other | 6 |
+
+Together the entries span 12,412 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 11,682 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-tag-tamers/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `6ededaf8`, SHA-256 `81c0adf1390c8e9f72d42de898392180c6445c594eb31fb66da62a8adc08072c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 

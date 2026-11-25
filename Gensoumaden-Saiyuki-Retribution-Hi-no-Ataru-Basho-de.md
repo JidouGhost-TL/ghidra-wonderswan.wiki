@@ -6,17 +6,41 @@
 
 **Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de** (Japanese: 幻想魔伝最遊記 Retribution 〜陽のあたる場所で〜) is a WonderSwan Color game. **Release:** Japan: 7 June 2001. It was probably developed by PicPac-Airreal and published by Soeishinsha. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `adbe6e38a0bc6a2d19da64a444071977b771f14f`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f000034.png"><img src="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f000034.png" width="224" alt="Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de screenshot"></a> <a href="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/title-menus/f000312.png"><img src="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/title-menus/f000312.png" width="224" alt="Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de screenshot"></a> <a href="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f000922.png"><img src="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f000922.png" width="224" alt="Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de screenshot"></a> <a href="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f001300.png"><img src="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f001300.png" width="224" alt="Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de screenshot"></a> <a href="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f001602.png"><img src="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f001602.png" width="224" alt="Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de screenshot"></a> <a href="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f001814.png"><img src="images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/opening/f001814.png" width="224" alt="Gensoumaden Saiyuki Retribution: Hi no Ataru Basho de screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Gensoumaden-Saiyuki-Retribution-Hi-no-Ataru-Basho-de-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 31 non-overlapping entries (7 tile sets, 1 tilemap, 4 palettes, 4 data tables and 15 raw data ranges), stored uncompressed, spanning 91,794 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 7 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 4 |
+| Data tables | 4 |
+| Other | 15 |
+
+Together the entries span 91,794 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 11,626 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `446e2581`, SHA-256 `1fc68fb1478b9e552fd01ce9a38499afa05751998186bc7b6a7d5cce915c03a3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

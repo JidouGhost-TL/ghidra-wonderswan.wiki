@@ -6,9 +6,9 @@
 
 **SD Gundam G Generation: Gather Beat** (Japanese: SDガンダム Gジェネレーション ギャザービート) is a WonderSwan game. **Release:** Japan: 13 July 2000. It was developed by Vanguard Works. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5e5db8b066e1b41c5c12a2d4ffa97b73ed6c3f03`).
 
-**What's documented here:** how to open Map select with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Map select with a patch from this page; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -72,6 +72,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save file carries a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) over bytes +0x002 to +0xFFD, stored little-endian at +0xFFE; the "GV" marker is excluded. Between-stages files use the same algorithm over +0x002 to +0x7FD, stored at +0x7FE, and a file whose value mismatches is treated as empty (NO DATA). Writer 8000:bd26/8000:c00c, checker 8000:c471/8000:c4af via 8000:c41c, CRC routine 7000:1b52 (table at ROM 0x371B98).
 
 **What the save holds:** 73 fields are mapped, including work area, magic, stage, turn / file kind, owned unit count, supply points, map unit: id, map unit: x, map unit: y, map unit: ammo, map unit: HP, map unit: link index, map unit: link kind, owned unit: kind and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (3 data tables and 1 raw data range), stored uncompressed, spanning 757 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+| Other | 1 |
+
+Together the entries span 757 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 785 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat/asset-map.json), for the retail ROM with CRC32 `e4eb3ab1`, SHA-256 `8228cf09d5ee43e6f94f38dd2d33d185707bd49e1ef265191fdb2c6cbfe7366f`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 

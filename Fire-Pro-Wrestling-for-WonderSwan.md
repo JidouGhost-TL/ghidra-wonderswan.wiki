@@ -6,9 +6,9 @@
 
 **Fire Pro Wrestling for WonderSwan** (Japanese: ファイヤープロレスリング for ワンダースワン) is a WonderSwan game. **Release:** Japan: 31 August 2000. It was developed by Human Entertainment and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 5 ([retail ROM](Glossary#retail-rom) SHA-1 `fbb745b016cc710ff6f82ec3091a181415d8de61`).
 
-**What's documented here:** how to reach Debug name codes (デバッグ１/２/３), Music test in the unmodified game; partial notes on its save data; screenshots and technical notes.
+**What's documented here:** how to reach Debug name codes (デバッグ１/２/３), Music test in the unmodified game; partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -82,6 +82,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 No checksum over the save blocks was found.
 
 **What the save holds:** 34 fields are mapped, including dyn_, dyn_1019e, dyn_101b, dyn_1062c, dyn_106b, dyn_106dc, dyn_131aa, dyn_131cc, dyn_131ee, dyn_132ba, dyn_132dc, dyn_132fe, dyn_1342b, dyn_1363b and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 22 non-overlapping entries (22 fonts), stored uncompressed, spanning 352 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Fonts | 22 |
+
+Together the entries span 352 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 6,699 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fire-pro-wrestling-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `f246a68e`, SHA-256 `5dfa12a16a8acf6b5d112bcecbc73d57601403699ad6bf73d045cb3c0f7ebb32`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

@@ -6,9 +6,9 @@
 
 **Terrors** (Japanese: TERRORS) is a WonderSwan game. **Release:** Japan: 5 August 1999. It was probably developed by Megas and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `7148d750f12b5da9a0efd99f5a5a7ccadecbdf60`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -50,6 +50,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Every block is protected by a plain 16-bit sum of its little-endian words (computed at 4000:7795): the 8-byte file header sums 3 words (stored at +6), each 14-byte book header sums 6 words (stored at +0xc), and each 0x126-byte chapter page has 7 blocks (6, 14, 8, 16, 16, 16 and 64 words) each followed by its own sum word. When loading, the game uses the first of the six copies whose sums are right (4000:79b8 for headers, 4000:7926 for book headers, 4000:786a for pages); if no copy is good it zeroes the header/book data or re-creates the book (4000:72e8), and at power-on any copy without magic 0x0114 is wiped (4000:7828).
 
 **What the save holds:** 34 fields are mapped, including copy, magic, last chapter, header sum, book, book header sum, chapter page, times started, in progress, block1 sum, story position, block2 sum, block3 sum, story flags and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 15 non-overlapping entries (9 tile sets, 2 tilemaps, 1 palette and 3 raw data ranges), stored uncompressed, spanning 16,071 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 9 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 1 |
+| Other | 3 |
+
+Together the entries span 16,071 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 4,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `ef5b6b82`, SHA-256 `d195010db4352030e7eaa3d184b4159a8730bbacc493d4073705393a73d33e4f`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

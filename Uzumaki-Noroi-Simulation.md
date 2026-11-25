@@ -6,9 +6,9 @@
 
 **Uzumaki: Noroi Simulation** (Japanese: うずまき 〜呪いシミュレーション〜) is a WonderSwan game. **Release:** Japan: 4 March 2000. It was developed and published by Omega Micott. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `38f708a4c0c4fcec0cf4d6ce051d1ff76466d617`).
 
-**What's documented here:** how to open Save memory error screen, EEPROM read-error screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Save memory error screen, EEPROM read-error screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -105,6 +105,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each story slot stores a 16-bit sum (mod 0x10000) of all 109 little-endian words of the slot with the checksum word itself treated as zero; the sum lives at slot offset +02 and a slot whose sum mismatches is treated as empty. The saver (4000:bc5b) stamps "UZ" at RAM 04e1, zeroes 04e3, sums words 04e1-05ba and stores the result at 04e3 before writing words to EEPROM word address (slot+1)*0x100, corresponding to byte offset (slot+1)*0x200; the checker (4000:bce3) requires the "UZ" mark and equality of mark + words 2..108 against word 1, returning the scenario byte or 0xFFFF. The snail record uses the same sum over 23 words at 0004-0031, stored at +02 (saver 4000:bd3f, checker 4000:bdbd returning 1/0).
 
 **What the save holds:** 37 fields are mapped, including format mark, snail-raising record: mark, save slot n (n=1  3), slot mark, slot checksum, scenario, current location, lives, item table at scenario start, script base, not used.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (3 tilemaps and 2 data tables), stored uncompressed, spanning 3,056 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 3 |
+| Data tables | 2 |
+
+Together the entries span 3,056 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-noroi-simulation/asset-map.json), for the retail ROM with CRC32 `ca3f0b00`, SHA-256 `cb726ea64e6d189835af81aab5339a8713cf749adc4cee119d6680975de5c316`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

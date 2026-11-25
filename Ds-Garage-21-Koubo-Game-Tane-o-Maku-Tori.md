@@ -6,9 +6,9 @@
 
 **D's Garage 21 Koubo Game: Tane o Maku Tori** (Japanese: D's Garage21 公募ゲーム たねをまく鳥) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed by Avit and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `83e190af2e25fbb3e93b1d5835c52fe6f1d279ce`).
 
-**What's documented here:** partial notes on its save data; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -35,6 +35,28 @@ No checksum over the save blocks was found.
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8fda`.
 
 **What the save holds:** 11 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (4 data tables), stored uncompressed, spanning 64 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 4 |
+
+Together the entries span 64 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 758 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ds-garage-21-koubo-game-tane-o-maku-tori/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `b1caec06`, SHA-256 `3d791b4e9b05eb600ba89be687bc49dee171af645c3a046b5f8f695198005daf`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

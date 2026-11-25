@@ -6,9 +6,9 @@
 
 **Final Fantasy IV** (Japanese: ファイナルファンタジーIV) is a WonderSwan Color game. **Release:** Japan: 29 March 2002. It was developed by Sting and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6d707e88c85d1b5ef708631e709668006a9ee244`).
 
-**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -98,6 +98,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save is protected by a plain 32-bit sum of every byte in its area, stored low word first right after the data: each 2055-byte file at 2250+n*0x807 is summed into 797c+4n (2000:3407), and the whole suspend area 426c-797b is summed into 798c (2000:346e). At power-on the game recomputes both and writes ffffffff over any stored sum that does not match (2000:3540); a zero sum means the slot is empty and is skipped. Resuming a suspended game zeroes its checksum (4000:49a2), so a suspend works exactly once; loading a file zeroes it too (4000:440c).
 
 **What the save holds:** 61 fields are mapped, including signature, palette backup, suspend record (whole), play time minutes, play time hours, party formation, character records, character current HP, character max HP, character MP, character number, character level, character names, gil and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 27 non-overlapping entries (23 tile sets, 2 palettes and 2 raw data ranges), mixing uncompressed ranges with ws-lz-u8-zero compressed entries, spanning 11,817 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 23 |
+| Palettes | 2 |
+| Other | 2 |
+
+Together the entries span 11,817 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 12,477 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/asset-map.json), for the retail ROM with CRC32 `f699d6d1`, SHA-256 `ec2204974b46729b18ba9d9831029b42b48eaaca5e484e2dcb5507121a1de28f`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **SD Gundam G Generation: Mono-Eye Gundams** (Japanese: SDガンダム Gジェネレーション モノアイガンダムズ) is a WonderSwan Color game. **Release:** Japan: 26 September 2002. It was developed by Vanguard Works and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `1f7c28d9d575b260d973f8526ecadda834032149`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -45,6 +45,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each save file ends with a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) computed over the 0x1AA2 bytes before it and stored little-endian at file offset 0x1AA2; the writer is 4c6c:18d6 (algorithm 8000:79b4, table 8000:79fa) and the check is 4c6c:1813/1826. A file is accepted only when its "WV" magic, zero flag byte and CRC all pass (c000:00f6); otherwise it is treated as empty and never loaded.
 
 **What the save holds:** 63 fields are mapped, including working area, slots, magic, valid flag, turn, area, play time, supply points, units, table, checksum.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 48 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+
+Together the entries span 48 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 630 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-mono-eye-gundams/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a3ecc9ac`, SHA-256 `e0ec49d6586787bf11c985787a921b69956770657e71461ffab00f217642dd98`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Technical notes
 

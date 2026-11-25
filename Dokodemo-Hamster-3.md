@@ -4,11 +4,32 @@
 
 **Dokodemo Hamster 3** (Japanese: どこでもハムスター3) is a WonderSwan Color game. **Release:** Japan: 14 December 2000. It was probably developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `66b4bd15ef67dc324736a1cc78d6aca335f03389`).
 
-**What's documented here:** technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; technical notes.
 
-No hidden features, passwords or save format are documented for this game yet, and we have no screenshots of it yet.
+Contents: [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
-Contents: [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (1 font and 2 raw data ranges), stored uncompressed, spanning 26,782 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Fonts | 1 |
+| Other | 2 |
+
+Together the entries span 26,782 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 757 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster-3/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `93e19f13`, SHA-256 `046c8a44de6426bea96e66b137a2152bea2c49c4704b06a88676c12e1f942deb`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

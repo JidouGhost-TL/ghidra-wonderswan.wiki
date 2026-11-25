@@ -6,9 +6,9 @@
 
 **Digital Monster: D-Project** (Japanese: デジタルモンスター ディープロジェクト) is a WonderSwan Color game. **Release:** Japan: 3 August 2002. It was developed by Sting and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `016de32719e920fd9996c52d7eb81f2a60a24d7a`).
 
-**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -81,6 +81,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 1116-byte record is protected by a 32-bit sum of its bytes, stored little-endian right after the record (main sum at 0x3f7c, backup sum at 0x745c), where a stored sum of 0 means "no save". At power-on the game checks the two signatures, then the main sum (2000:09d2); if the main copy fails it checks the backup and copies it over the main copy before loading, and any failure wipes the whole chip and starts the opening story. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 48 fields are mapped, including console settings, work memory, signature, clock hour, clock minute, clock ticks, time of day, clock speed, current area, player x, player y, player facing, partner, Digimon slot 1: kind and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,792 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 1,792 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 305 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-d-project/asset-map.json), for the retail ROM with CRC32 `0e40829c`, SHA-256 `b8a4a641a896e205467b6c209aa5af604472e1779d1aed9888e3ecad84dbce33`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Graphics format findings
 

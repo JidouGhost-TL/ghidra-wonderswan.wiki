@@ -1,0 +1,63 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "a547e38c34c31c4a9380e6f8fed1246f7889c0257c2e024fc2a2df0db9871be7",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "tiles.planar.22972",
+      "kind": "tiles",
+      "offset": "0x22972",
+      "length": 2112,
+      "codec": "raw",
+      "format": {
+        "width": 16,
+        "bpp": 2,
+        "layout": "planar"
+      }
+    },
+    {
+      "id": "retained-slot-bytes.66088",
+      "kind": "data-table",
+      "offset": "0x66088",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.660b8",
+      "kind": "data-table",
+      "offset": "0x660b8",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.660d8",
+      "kind": "data-table",
+      "offset": "0x660d8",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.660e8",
+      "kind": "data-table",
+      "offset": "0x660e8",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.660f8",
+      "kind": "data-table",
+      "offset": "0x660f8",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.66158",
+      "kind": "data-table",
+      "offset": "0x66158",
+      "length": 16,
+      "codec": "raw"
+    }
+  ]
+}

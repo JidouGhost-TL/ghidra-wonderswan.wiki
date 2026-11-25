@@ -6,9 +6,9 @@
 
 **Ring Infinity** (Japanese: リング∞) is a WonderSwan game. **Release:** Japan: 10 August 2000. It was developed and published by Kadokawa Shoten. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9896d93c97381dc06b6f044de6c9bd112ca0c94b`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -51,6 +51,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 416-byte copy is 26 groups of 8 words and the 8th word of every group is the 16-bit sum of the 7 words before it; the loader (4000:801E, check at 4000:8052, writer 4000:7F4A) verifies every group, falls back to the backup copy when a bad group in the first copy lies before byte 0x150, and otherwise resets the save to defaults when any group or the F3 A1 1F 5F signature (checked at 4000:80D0) is wrong.
 
 **What the save holds:** 53 fields are mapped, including magic, bookmark flag, text speed, one-hand mode, checksum, save present flag, section history, section history length, checksum (all groups), backup copy, console owner data.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 3,760 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 3,760 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 409 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 

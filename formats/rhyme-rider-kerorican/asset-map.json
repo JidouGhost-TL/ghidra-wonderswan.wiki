@@ -1,0 +1,16 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "dbf9742996bdb9c2811d66f1689c9ccb8df62d3a54223604ab42083c9630e631",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "raw-copy",
+      "kind": "other",
+      "offset": "0x350f72",
+      "length": 1216,
+      "codec": "raw"
+    }
+  ]
+}

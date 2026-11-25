@@ -6,9 +6,9 @@
 
 **Digital Monster Card Game Ver. WonderSwan Color** (Japanese: デジタルモンスター カードゲーム Ver. WonderSwanColor) is a WonderSwan Color game. **Release:** Japan: 16 March 2002. It was probably developed by Tom Create and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e31bfa54cbf539a9d28090b372d8e669a93c3e28`).
 
-**What's documented here:** how to open Developer debug menu (DEJIMON DEBUG MENU), Memory dump screen (DUMP TEST) with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu (DEJIMON DEBUG MENU), Memory dump screen (DUMP TEST) with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -102,6 +102,29 @@ The game's save code uses an EEPROM on the cartridge.
 **Checksum:** None. Integrity rests on two marker words: 0x1452 at word 0 and 0x0710 at word 0x1a0 (byte 0x340); a wrong magic word triggers the new-cartridge screen plus a full rebuild (c000:1d7b -> 8000:edff), while a right magic with a wrong end marker shows the corrupt-data screen and also rebuilds (c000:1d4c).
 
 **What the save holds:** 37 fields are mapped, including magic, card found flags, card counts, deck1 cards, story started, story position, story mode step, end marker, not used.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (3 data tables and 1 raw data range), stored uncompressed, spanning 1,264 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+| Other | 1 |
+
+Together the entries span 1,264 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 757 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/asset-map.json), for the retail ROM with CRC32 `1e760c41`, SHA-256 `ce26d60a3fd3b7737c75e4f538543df2150de0336b81441f9f8855cdc8a284d6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

@@ -6,9 +6,9 @@
 
 **Alchemist Marie & Elie: Futari no Atelier** (Japanese: マリー&エリー 〜ふたりのアトリエ〜) is a WonderSwan Color game. **Release:** Japan: 25 October 2001. It was developed by Gust and published by Hearty Robin. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99d9d7f951ae589059f34e76aea7489ae4cd79f1`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -64,6 +64,32 @@ This instruction-specific interpretation is not a general program-counter adjust
 
 **Staging the valid copy before the repair:** On the prepared invalid-A preview, the game first copied the full record of copy B (0x9A8 bytes) from cartridge SRAM into working RAM at `0xC000`, then wrote that staged record back over all three saved copies: the repair is a full-record copy through working memory, not a patch of the six changed bytes. The checksum arrived with the copied valid record; it was not recomputed on this preview path. This is why a damaged first copy can still list correct values: the preview shows the staged good copy and repairs the rest from it.
 This staging was seen on the prepared first-slot preview with the first copy damaged; other slots, natural play, a normal in-game save, daily progression and a later reload were not tested. The save-time gathering and checksum routine is known only from reading the game's code. All copies damaged remains untested.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 117 non-overlapping entries (82 tile sets, 4 tilemaps, 9 palettes, 4 data tables and 18 raw data ranges), stored uncompressed, spanning 81,274 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 82 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 9 |
+| Data tables | 4 |
+| Other | 18 |
+
+Together the entries span 81,274 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 36,684 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `b18cdc0d`, SHA-256 `370c27863b7582b9e0c6bdb800a656e4950579282066eecbed6e7130b92aafa2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

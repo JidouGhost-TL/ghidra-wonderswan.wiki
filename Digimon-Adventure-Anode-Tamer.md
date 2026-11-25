@@ -6,9 +6,9 @@
 
 **Digimon Adventure: Anode Tamer** (Japanese: デジモンアドベンチャー アノードテイマー) is a WonderSwan game. **Release:** Japan: 16 December 1999 (date not certain). It was developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9db54826c2887dea07aac774bd15e092596e37af`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -46,6 +46,32 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each save copy is protected by a CRC-16/KERMIT (reflected poly 0x8408, start 0), computed by d000:0580/05ac with tables at d000:05c0/06c0 over the length field, the 2847 data bytes and the end marker (slot bytes 1..0xB22); the byte-swapped residue is stored high byte first right after the end marker. On load, d000:5538 rejects a copy whose start marker, end marker or CRC is wrong (codes 1/2/3), and d000:5805 falls back to the backup copy, then also requires the 16-byte ROM tag to match; with no good copy the title screen offers no Continue. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 63 fields are mapped, including game work memory, slot0 start marker, slot0 length, game tag, resume mode, Digimon list, record: in use, record: species, record: DP, record: AP, record: VP, Digimon count, event triggers, Digimon capacity and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 27 non-overlapping entries (19 tile sets, 5 tilemaps, 1 palette, 1 font and 1 raw data range), stored uncompressed, spanning 42,545 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 19 |
+| Tilemaps (screen layouts) | 5 |
+| Palettes | 1 |
+| Fonts | 1 |
+| Other | 1 |
+
+Together the entries span 42,545 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 8,055 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-anode-tamer/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `6e9dd148`, SHA-256 `482045a9be49a86d29a9706946341662adb4d2aa8c389d7c74f93dace861ceb3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

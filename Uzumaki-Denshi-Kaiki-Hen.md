@@ -6,9 +6,9 @@
 
 **Uzumaki: Denshi Kaiki Hen** (Japanese: うずまき 〜電視怪奇篇〜) is a WonderSwan game. **Release:** Japan: 3 February 2000. It was probably developed and published by Omega Micott. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `4c8166e0632bdb8c098d586a7b1522ed7b63b5f7`).
 
-**What's documented here:** how to open Save memory error screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Save memory error screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -90,6 +90,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Editing background brightness:** Changing the cartridge save from Light to Dark, with its checksum updated, made the game display the darker background. After advancing the story, confirming Save and Quit saved the new position and kept Dark on the next start. Skipping the final confirmation left the save unchanged. Restoring the original cartridge save brought back Light.
 Checked on the Japanese revision 4.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (2 tile sets, 4 tilemaps and 1 data table), stored uncompressed, spanning 10,880 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Tilemaps (screen layouts) | 4 |
+| Data tables | 1 |
+
+Together the entries span 10,880 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,752 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uzumaki-denshi-kaiki-hen/asset-map.json), for the retail ROM with CRC32 `812020ef`, SHA-256 `b8beeedcf0e92a07e9f1e266627ebfec5d59774c45873a7d8a74a5e4bc110a34`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

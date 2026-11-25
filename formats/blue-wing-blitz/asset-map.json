@@ -1,0 +1,240 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "45336bcd3300fbf66af5293a8840e4d42d59c3e2eee6e5d809b2b673fff9c0d1",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "palette.reader.180060.20",
+      "kind": "palette",
+      "offset": "0x180060",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.180140.20",
+      "kind": "palette",
+      "offset": "0x180140",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.180160.20",
+      "kind": "palette",
+      "offset": "0x180160",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.182000.20",
+      "kind": "palette",
+      "offset": "0x182000",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.182020.20",
+      "kind": "palette",
+      "offset": "0x182020",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.182040.20",
+      "kind": "palette",
+      "offset": "0x182040",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.182060.20",
+      "kind": "palette",
+      "offset": "0x182060",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.182100.20",
+      "kind": "palette",
+      "offset": "0x182100",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.1830e0.20",
+      "kind": "palette",
+      "offset": "0x1830e0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.183c00.20",
+      "kind": "palette",
+      "offset": "0x183c00",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.183c80.20",
+      "kind": "palette",
+      "offset": "0x183c80",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.183ca0.20",
+      "kind": "palette",
+      "offset": "0x183ca0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.185b40.20",
+      "kind": "palette",
+      "offset": "0x185b40",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.187b40.20",
+      "kind": "palette",
+      "offset": "0x187b40",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.187cc0.20",
+      "kind": "palette",
+      "offset": "0x187cc0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.187ce0.20",
+      "kind": "palette",
+      "offset": "0x187ce0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.187d00.20",
+      "kind": "palette",
+      "offset": "0x187d00",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.187d20.20",
+      "kind": "palette",
+      "offset": "0x187d20",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.187f20.20",
+      "kind": "palette",
+      "offset": "0x187f20",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.reader.187fa0.20",
+      "kind": "palette",
+      "offset": "0x187fa0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "palette.stored.bounded",
+      "kind": "palette",
+      "offset": "0x187fc0",
+      "length": 64,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    }
+  ]
+}

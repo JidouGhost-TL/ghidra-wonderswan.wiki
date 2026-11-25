@@ -6,9 +6,9 @@
 
 **Engacho! for WonderSwan** (Japanese: Engacho! for ワンダースワン) is a WonderSwan game. **Release:** Japan: 28 October 1999. It was developed and published by Nihon Application. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f79451034b6d844f0e10c825306bbc26f26a5466`).
 
-**What's documented here:** how to reach Sound test (Game Option) in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Sound test (Game Option) in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -81,6 +81,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The 128-byte save ends with a 16-bit checksum at 0x7E (little-endian): the low byte is the sum (mod 256) of the low bytes of the 60 payload words (bytes 0x06-0x7D), and the high byte is the XOR of their high bytes; the writer is f000:0a68 (accumulate at 0aa1-0aa3) and the boot loader f000:0ac8 recomputes it (0af7-0af9) and compares it against stored word 63. On a mismatch, or if the NAC0YK magic at 0x00 is wrong, the loader returns failure and the game silently keeps the default settings and zero progress. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 14 fields are mapped, including magic, control style, match length, com level, sound test, checksum.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (1 sampled sound and 2 data tables), stored uncompressed, spanning 5,727 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Sampled sounds | 1 |
+| Data tables | 2 |
+
+Together the entries span 5,727 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 669 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/engacho-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `4e467626`, SHA-256 `606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

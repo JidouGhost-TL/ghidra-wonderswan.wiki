@@ -1,0 +1,19 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "5f2d151df6e30d16aed142913c1b031a0ea93060d6c25e565dcda372b54c3dc3",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "bgm02-byte-tick-source",
+      "kind": "pcm",
+      "offset": "0xf5b64",
+      "length": 12112,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 6000
+      }
+    }
+  ]
+}

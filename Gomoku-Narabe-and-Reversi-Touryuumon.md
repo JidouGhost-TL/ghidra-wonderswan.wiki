@@ -6,9 +6,9 @@
 
 **Gomoku Narabe & Reversi Touryuumon** (Japanese: 五目並べ&リバーシ 登龍門) is a WonderSwan game. **Release:** Japan: 13 January 2000. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `0931ddec058eefb32a68a1752716ed2ba68b78bf`).
 
-**What's documented here:** how to open Message system test, System check screen, Developer console list with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Message system test, System check screen, Developer console list with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -139,6 +139,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** None. The only protection is the 4-byte signature "MS" 01 03 at SRAM 0x7D00, compared against ROM a29b:000E by 8000:0802 at boot; on mismatch 8000:07E3 rewrites the signature and clears the option-valid flag, all four slot flags and both win counters, and the game shows a "save data initialised" message. The loaders (8000:60FB/7AB8) validate only the flag byte and the board[0]==3 marker.
 
 **What the save holds:** 30 fields are mapped, including working memory, signature, background music, sound effects, cursor style, options saved, gomoku free match: game saved, gomoku free match: level, gomoku free match: side to move, gomoku free match: player colour, gomoku free match: rule set, gomoku free match: board, reversi free match: game saved, reversi free match: level and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 tile set and 1 tilemap), stored uncompressed, spanning 10,592 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Tilemaps (screen layouts) | 1 |
+
+Together the entries span 10,592 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 640 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/asset-map.json), for the retail ROM with CRC32 `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

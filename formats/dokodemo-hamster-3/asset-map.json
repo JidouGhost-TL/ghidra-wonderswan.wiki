@@ -1,0 +1,39 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "046c8a44de6426bea96e66b137a2152bea2c49c4704b06a88676c12e1f942deb",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "ham3-string2",
+      "kind": "other",
+      "offset": "0x1417cb",
+      "length": 40,
+      "codec": "raw"
+    },
+    {
+      "id": "ham3-intro",
+      "kind": "other",
+      "offset": "0x1a9754",
+      "length": 118,
+      "codec": "raw"
+    },
+    {
+      "id": "ham3-font",
+      "kind": "font",
+      "offset": "0x1f0000",
+      "length": 26624,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 2,
+        "tiles_high": 2,
+        "order": "column",
+        "count": 416,
+        "stride": 64,
+        "width": 16
+      }
+    }
+  ]
+}

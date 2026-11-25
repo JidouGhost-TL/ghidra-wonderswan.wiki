@@ -1,0 +1,104 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "9c76bddfc31eb9e82a2ffb0dea6f026ebf560defea105714c1df933588258d25",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "title.palette.0c023f",
+      "kind": "palette",
+      "offset": "0xc023f",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "title.tiles.0c04e0",
+      "kind": "tiles",
+      "offset": "0xc04e0",
+      "length": 80,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c0540",
+      "kind": "tiles",
+      "offset": "0xc0540",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c0580",
+      "kind": "tiles",
+      "offset": "0xc0580",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c05b0",
+      "kind": "tiles",
+      "offset": "0xc05b0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c05f0",
+      "kind": "tiles",
+      "offset": "0xc05f0",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c3570",
+      "kind": "tiles",
+      "offset": "0xc3570",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c9500",
+      "kind": "tiles",
+      "offset": "0xc9500",
+      "length": 1024,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    }
+  ]
+}

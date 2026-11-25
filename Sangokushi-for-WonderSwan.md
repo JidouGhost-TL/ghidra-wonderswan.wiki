@@ -6,9 +6,9 @@
 
 **Sangokushi for WonderSwan** (Japanese: 三國志 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Koei. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d064b94f31b15564c9a3dbd3a68690244ea043ac`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -48,6 +48,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. A slot is valid when its first 8 bytes match exactly (text "KOEI", publisher 4, game 2, format 0x10); the 3354 body bytes are never verified, so any body corruption still loads. The checker is at 9545:000e, the loader (check, then unconditional copy back) at 9545:016b, and a boot trace confirms only header and summary bytes are ever read before the file-select screen.
 
 **What the save holds:** 67 fields are mapped, including work area, slot, magic, maker code, game code, format code, provinces, gold, food, soldiers, land, flood control, people loyalty, population and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 33 non-overlapping entries (3 tile sets and 30 fonts), stored uncompressed, spanning 3,024 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Fonts | 30 |
+
+Together the entries span 3,024 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 9,619 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `e385ee88`, SHA-256 `b291bc44f9bfc787c03b43cd72d07534816052f0d83a1e8c8ed5feb71dd8835c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

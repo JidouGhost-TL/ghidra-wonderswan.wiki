@@ -6,9 +6,9 @@
 
 **Nihon Pro Mahjong Renmei Kounin: Tetsuman** (Japanese: 日本プロ麻雀連盟公認 徹萬) is a WonderSwan game. **Release:** Japan: 15 July 1999. It was developed by Chat Noir and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `4eefc5a51008c2ab33e8d04064ec9bdcbc03d036`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -53,6 +53,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each 0x1D4-byte record ends with marker 0x5200 plus a checksum word equal to minus the 16-bit sum of all other words, so the whole record adds to 0 mod 0x10000 (writer 4800:1d51, checker 4800:1cbb). At power-on the live copy must also sum to zero and the newest index (1 or 2) must point at a copy carrying the marker, or the game starts a new player instead of loading. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 69 fields are mapped, including record copy A, record copy B, newest copy index, working record, player name, player gender, opt bgm, opt alarm, opt tsumo, opt after riichi, opt warning, rule open tanyao, rule noten penalty, tickets and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (5 tile sets and 2 data tables), stored uncompressed, spanning 240 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 5 |
+| Data tables | 2 |
+
+Together the entries span 240 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,647 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `44b3e67c`, SHA-256 `ef1261b6ccb253f7e2929a62e64da4c37bc0c0096a8d5d787c715be928744d4d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

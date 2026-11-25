@@ -6,9 +6,9 @@
 
 **Puzzle Bobble** (Japanese: パズルボブル) is a WonderSwan game. **Release:** Japan: 1 July 1999. It was probably developed by Yoshidayama Workshop and published by Sunsoft. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `fdb8e9f37a4b097350b7c5b1b8ee381ca51dc0b6`).
 
-**What's documented here:** how to open Developer test menu, Key check, Sprite check with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Developer test menu, Key check, Sprite check with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -97,6 +97,31 @@ The SPRITE CHECK screen of the test menu shows the game's sprite pictures one at
 <tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-4.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-4.png" width="224" alt="SPRITE CHECK: a sprite chosen by number (SPR_NUM)."></a><br><sub>SPRITE CHECK: a sprite chosen by number (SPR_NUM).</sub></td><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-0.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-0.png" width="224" alt="SPRITE CHECK (Y4 twice, X4): SPR_NUM 0000, a lightning sprite"></a><br><sub>SPRITE CHECK (Y4 twice, X4): SPR_NUM 0000, a lightning sprite</sub></td><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-3.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-3.png" width="224" alt="Y2 steps SPR_NUM to 0003: the CONTINUE? picture"></a><br><sub>Y2 steps SPR_NUM to 0003: the CONTINUE? picture</sub></td></tr>
 <tr><td valign="top"><a href="images/puzzle-bobble/debug/pb-sprite-check-5.png"><img src="images/puzzle-bobble/debug/pb-sprite-check-5.png" width="224" alt="SPR_NUM 0005: a small character sprite"></a><br><sub>SPR_NUM 0005: a small character sprite</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 34 non-overlapping entries (29 tile sets, 2 tilemaps, 1 palette and 2 raw data ranges), stored uncompressed, spanning 9,246 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 29 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 1 |
+| Other | 2 |
+
+Together the entries span 9,246 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 14,136 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/puzzle-bobble/asset-map.json), for the retail ROM with CRC32 `f504cd84`, SHA-256 `5d5e3f4f2eb02d184202b27de7b7d057cbb66fc9a0984f0bbcaaf6ad66aae6bc`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

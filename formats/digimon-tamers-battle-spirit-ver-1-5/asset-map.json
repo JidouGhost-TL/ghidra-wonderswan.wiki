@@ -1,0 +1,66 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "c415f227ed9a277f6553b4ec03ca16ce4d0058d1c1104889d90bd88071d76fd7",
+    "size": 8388608
+  },
+  "assets": [
+    {
+      "id": "font.mono-warning-font.75022c",
+      "kind": "font",
+      "offset": "0x75022c",
+      "length": 1216,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "count": 76,
+        "stride": 16,
+        "tiles_high": 1,
+        "tiles_wide": 1,
+        "width": 16
+      }
+    },
+    {
+      "id": "retained-slot-bytes.754cc0",
+      "kind": "data-table",
+      "offset": "0x754cc0",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.754cd0",
+      "kind": "data-table",
+      "offset": "0x754cd0",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.754d50",
+      "kind": "data-table",
+      "offset": "0x754d50",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.754d60",
+      "kind": "data-table",
+      "offset": "0x754d60",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.754d70",
+      "kind": "data-table",
+      "offset": "0x754d70",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.754d90",
+      "kind": "data-table",
+      "offset": "0x754d90",
+      "length": 16,
+      "codec": "raw"
+    }
+  ]
+}

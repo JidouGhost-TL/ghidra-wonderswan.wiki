@@ -1,0 +1,495 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "b291bc44f9bfc787c03b43cd72d07534816052f0d83a1e8c8ed5feb71dd8835c",
+    "size": 524288
+  },
+  "assets": [
+    {
+      "id": "koei-glyph.041f54",
+      "kind": "font",
+      "offset": "0x41f54",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041f64",
+      "kind": "font",
+      "offset": "0x41f64",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041f74",
+      "kind": "font",
+      "offset": "0x41f74",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041f84",
+      "kind": "font",
+      "offset": "0x41f84",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041f94",
+      "kind": "font",
+      "offset": "0x41f94",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041fa4",
+      "kind": "font",
+      "offset": "0x41fa4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041fb4",
+      "kind": "font",
+      "offset": "0x41fb4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041fc4",
+      "kind": "font",
+      "offset": "0x41fc4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041fd4",
+      "kind": "font",
+      "offset": "0x41fd4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.041fe4",
+      "kind": "font",
+      "offset": "0x41fe4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042004",
+      "kind": "font",
+      "offset": "0x42004",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042044",
+      "kind": "font",
+      "offset": "0x42044",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.0420f4",
+      "kind": "font",
+      "offset": "0x420f4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042114",
+      "kind": "font",
+      "offset": "0x42114",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042124",
+      "kind": "font",
+      "offset": "0x42124",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042134",
+      "kind": "font",
+      "offset": "0x42134",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.0428f4",
+      "kind": "font",
+      "offset": "0x428f4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042904",
+      "kind": "font",
+      "offset": "0x42904",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042c34",
+      "kind": "font",
+      "offset": "0x42c34",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042c44",
+      "kind": "font",
+      "offset": "0x42c44",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042c54",
+      "kind": "font",
+      "offset": "0x42c54",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042c64",
+      "kind": "font",
+      "offset": "0x42c64",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042c74",
+      "kind": "font",
+      "offset": "0x42c74",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042c84",
+      "kind": "font",
+      "offset": "0x42c84",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042c94",
+      "kind": "font",
+      "offset": "0x42c94",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042ca4",
+      "kind": "font",
+      "offset": "0x42ca4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042cb4",
+      "kind": "font",
+      "offset": "0x42cb4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042cc4",
+      "kind": "font",
+      "offset": "0x42cc4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042cd4",
+      "kind": "font",
+      "offset": "0x42cd4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "koei-glyph.042ce4",
+      "kind": "font",
+      "offset": "0x42ce4",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "tiles_wide": 1,
+        "tiles_high": 1,
+        "count": 1,
+        "stride": 16,
+        "width": 1
+      }
+    },
+    {
+      "id": "scene-tiles-12",
+      "kind": "tiles",
+      "offset": "0x53758",
+      "length": 192,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "scene-tiles-127",
+      "kind": "tiles",
+      "offset": "0x53e58",
+      "length": 2032,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "scene-tiles-20",
+      "kind": "tiles",
+      "offset": "0x547c2",
+      "length": 320,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    }
+  ]
+}

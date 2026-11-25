@@ -6,9 +6,9 @@
 
 **Kosodate Quiz: Dokodemo My Angel** (Japanese: 子育てクイズ どこでもマイエンジェル) is a WonderSwan game. **Release:** Japan: 15 April 1999. It was developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `52b154a3e36d01357649a9f7f614139ce6cc46b8`).
 
-**What's documented here:** how to open Developer event menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer event menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -72,6 +72,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each slot is protected by a 16-bit sum (plain wraparound addition) of the 142 little-endian words of the slot body, stored at slot offset 0x0E (link-play slots also add their 26-word extra block). The sum is computed at save time (code f000:c704) and recomputed and compared at load (f000:c812); on mismatch the game shows an error message (screen 0x12) and returns to the slot list instead of loading.
 
 **What the save holds:** 44 fields are mapped, including slots home, magic, checksum, file id, age, family name, daughter name, birth day, birth month blood, hearts, hearts max, personality type, money, missed count and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (1 tilemap and 4 data tables), stored uncompressed, spanning 2,112 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+| Data tables | 4 |
+
+Together the entries span 2,112 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,018 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/asset-map.json), for the retail ROM with CRC32 `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

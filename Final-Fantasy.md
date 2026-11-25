@@ -6,9 +6,9 @@
 
 **Final Fantasy** (Japanese: ファイナルファンタジー) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed and published by Square. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `26628eb76c16880b6faf2e706778d91a60144078`).
 
-**What's documented here:** how to open Hidden 15-puzzle with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Hidden 15-puzzle with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -83,6 +83,32 @@ These values were prepared in working memory, not reached by movement. The cause
 
 **Prepared step-count boundary save and reload:** In prepared tests, 655,359,999 steps were saved with a valid checksum and restored to working memory after a fresh power-on. Prepared counts of 655,360,000 and 655,360,001 were also saved with valid checksums, but the tested load sequence did not restore those values to working memory; the captured screens were black.
 These results cover the tested prepared values and load route. They do not establish an intended maximum, normal gameplay reachability, or the cause of the unsuccessful restores.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 74 non-overlapping entries (64 tile sets, 1 tilemap, 3 palettes and 6 raw data ranges), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 23,205 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 64 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 3 |
+| Other | 6 |
+| Known pointers to them | 1 |
+
+Together the entries span 23,205 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 25,759 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/asset-map.json), for the retail ROM with CRC32 `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

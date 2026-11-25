@@ -6,9 +6,9 @@
 
 **Ultraman: Hikari no Kuni no Shisha** (Japanese: ウルトラマン 光の国の使者) is a WonderSwan Color game. **Release:** Japan: 21 June 2001. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bd107befe5ce6c5508d2da8be351b9984166ae1d`).
 
-**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -87,6 +87,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save block keeps a 2-byte check (low byte = 8-bit sum, high byte = 8-bit XOR) computed over the data bytes after the 4-byte header, stored u16le at the block start next to the 'UM' marker (checksum routine e000:0f00, stamped by the writer e000:0fa9, verified per copy by e000:0f6d). On mismatch the game repairs the bad copy from the good one (e000:0f1b) and, at boot, rewrites defaults when both copies fail (e000:0x1220). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 29 fields are mapped, including settings block checksum, settings block marker, right button upper action, right button lower action, upper-left button group, lower-left button group, settings block copy, story block checksum, story block marker, play level setting, saved story play level, story continue stage, stages reached, per-stage event flags and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (4 data tables and 1 raw data range), stored uncompressed, spanning 1,280 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 4 |
+| Other | 1 |
+
+Together the entries span 1,280 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 909 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/asset-map.json), for the retail ROM with CRC32 `de2208ab`, SHA-256 `c305a8fe3a06085551fb0db14f531c53f59df16ca6a5ea5ae72ad438f20c9ce6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 

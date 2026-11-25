@@ -6,9 +6,9 @@
 
 **Kakutou Ryouri Densetsu Bistro Recipe: Wonder Battle Hen** (Japanese: 格闘料理伝説ビストロレシピ 〜ワンダーバトル編〜) is a WonderSwan game. **Release:** Japan: 30 September 1999. It was probably developed by Red Entertainment and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `b40fbc7b72921c9ac31330831c0f77e4133ec7d6`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -56,6 +56,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The 2 KB slot is protected by a 16-bit sum of its 1023 little-endian words (offsets 0x000-0x7FD), stored at 0x7FE, plus a format mark: 137 words counting 0..0x88 at 0x6EC. Both are written by the save routine (4000:07C6) and both must match for the loader (4000:076F) to accept the save; blank memory passes the sum but fails the mark, so a fresh cartridge offers no Continue option.
 
 **What the save holds:** 42 fields are mapped, including save slot, playtime ticks, playtime seconds, playtime minutes, playtime hours, map, player x, player y, player name, items, blank cards, foodon count, money, foodon party and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (7 tile sets), stored uncompressed, spanning 4,416 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 7 |
+
+Together the entries span 4,416 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,819 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `4d103236`, SHA-256 `d19bd67f6ea253f39921b190ab505790bbbfce9519c67e7850b4834c53ae3ae7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Technical notes
 

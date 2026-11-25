@@ -6,9 +6,9 @@
 
 **Kidou Senshi Gundam: Giren no Yabou Tokubetsu Hen: Aoki Hoshi no Hasha** (Japanese: 機動戦士ガンダム ギレンの野望 特別編 蒼き星の覇者) is a WonderSwan Color game. **Release:** Japan: 2 May 2003. It was developed by Vanguard Works and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `20b671bc14a8ab6373deecc641479d09658ac21f`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -49,6 +49,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save slot is protected by a CRC-16/X-25 (reflected polynomial 0x8408, start 0xFFFF, result inverted) computed over slot bytes 0 to 0x1BF1 and stored little-endian at slot offset 0x1BF2; the routine is at 9000:11d4 with its table at 9000:02ca. A slot counts as valid only when its signature is "WV" (9000:8312), its version word is 0 (9000:8344) and the CRC matches (9000:8376); anything else shows as NO DATA and cannot be loaded. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 52 fields are mapped, including live game tables (not the save itself), settings signature, slot signature, slot version, play time, AP, turn, commander, copy of live game tables, checksum, file.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 13 non-overlapping entries (13 tile sets), stored uncompressed, spanning 416 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 13 |
+
+Together the entries span 416 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 3,281 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d4061551`, SHA-256 `77ba242746ea89b367f9c6cbdf376378af807410955c92f8852b49356405d9e1`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Technical notes
 

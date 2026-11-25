@@ -6,9 +6,9 @@
 
 **Namco Super Wars** (Japanese: ナムコスーパーウォーズ) is a WonderSwan Color game. **Release:** Japan: 31 October 2002. It was probably developed by Gantan and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c48569fd0a46ab7b7ceafeb5698be90420cd4fbe`).
 
-**What's documented here:** partial notes on its save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -25,6 +25,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 No checksum over the save blocks was found.
 
 **What the save holds:** 71 fields are mapped, including save_gap0f, save_gap0fb, save_gap0ff, save_gap106a, save_gap10a, save_gap12c, save_gap131b, save_gap13a, save_gap13b, save_gap13bb, save_gap13ed, save_gap, save_gap144d, save_gap17d and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 8 non-overlapping entries (7 sampled sounds and 1 raw data range), stored uncompressed, spanning 45,376 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Sampled sounds | 7 |
+| Other | 1 |
+
+Together the entries span 45,376 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,679 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/namco-super-wars/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8ce4652f`, SHA-256 `20462e3ad8728b4a12b83bcfc22777c7dc0de1f585e11a9c7cbec04170635e49`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

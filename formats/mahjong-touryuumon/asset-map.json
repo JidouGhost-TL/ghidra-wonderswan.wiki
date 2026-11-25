@@ -1,0 +1,33 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "ecd13e1f7f5ced7bf549967a3d6d392f3603a92a3d6e6a2585c52da72aea4b13",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "descriptor-tiles",
+      "kind": "tiles",
+      "offset": "0x9d050",
+      "length": 2912,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "descriptor-map",
+      "kind": "tilemap",
+      "offset": "0x9dbb0",
+      "length": 4032,
+      "codec": "raw",
+      "format": {
+        "width": 56,
+        "height": 36,
+        "entry": "ws-word"
+      }
+    }
+  ]
+}

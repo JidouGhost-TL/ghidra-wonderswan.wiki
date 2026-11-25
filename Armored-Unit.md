@@ -6,9 +6,9 @@
 
 **Armored Unit** (Japanese: Armored Unit) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1578669c1fcf59ab5f5e603c6a65121d7ae209b1`).
 
-**What's documented here:** how to open Developer menu tree (SampleMasterMode), Message test (IP_MES test program), Memory test program, Hardware check screen (Swan OS system check) with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer menu tree (SampleMasterMode), Message test (IP_MES test program), Memory test program, Hardware check screen (Swan OS system check) with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -155,6 +155,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The only check is a 4-byte signature, "MS" 01 03, at save offset 1e00; code at 9000:17b6 compares it against the ROM template at e42f:0000, and if it does not match, 9000:1783 rebuilds the 0x15e-byte block from that template and shows a "save data initialized" message.
 
 **What the save holds:** 72 fields are mapped, including work memory, signature, signature version, BGM on, sound effects on, game mode, last battle won, current stage / result, active file, unit unlock flags, opponent record, file type, file second round, file HP and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 92 non-overlapping entries (87 tile sets, 4 tilemaps and 1 palette), stored uncompressed, spanning 14,800 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 87 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 1 |
+
+Together the entries span 14,800 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 24,878 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/armored-unit/asset-map.json), for the retail ROM with CRC32 `04366d92`, SHA-256 `1f0c1b3785423297885dd3909232a49ac64784773ae09b9d91a56bf242bef86f`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

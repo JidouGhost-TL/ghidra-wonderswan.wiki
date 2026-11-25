@@ -6,9 +6,9 @@
 
 **One Piece: Niji no Shima Densetsu** (Japanese: From TV animation ONE PIECE 〜虹の島伝説〜) is a WonderSwan Color game. **Release:** Japan: 13 September 2001. It was developed by Tomcat System and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2410690ad46667c52b63402df9e95fc8a75cee62`).
 
-**What's documented here:** how to open All-flags button code, Background viewer, Character picture viewer with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open All-flags button code, Background viewer, Character picture viewer with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -132,6 +132,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 
 **Editing the first voyage log’s name:** Keep an untouched backup of the cartridge SRAM before editing. Changing the first voyage log’s name from アアアイ to イアアイ and updating its checksum changed copy A. The game showed the new name in the logbook. Load that log, open 航海日誌 from the field, choose the first log and confirm the overwrite with はい. The game writes the new name to all three copies. A fresh start kept the edited name. Restoring the original cartridge backup brought back the old name. When copy A still had its old checksum, the game recovered the old name from copy B.
 Checked with the first voyage log and this name change on the Japanese release.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (6 raw data ranges), using ws-lzs2 compression, spanning 49,747 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 6 |
+
+Together the entries span 49,747 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,004 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/asset-map.json), for the retail ROM with CRC32 `427056c4`, SHA-256 `8bb774a83a26af2b73c19e65f93776e5d77040f89956cf40fd0f04566ad965c3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Sound
 

@@ -6,17 +6,38 @@
 
 **Tanjou Debut for WonderSwan** (Japanese: 誕生 〜Debut〜 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 24 February 2000. It was probably developed and published by Bandai Visual. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `2f35d250b8ddeb98ca3a2704a4ad85713f4c71b0`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/tanjou-debut-for-wonderswan/opening/f000054.png"><img src="images/tanjou-debut-for-wonderswan/opening/f000054.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/opening/f000230.png"><img src="images/tanjou-debut-for-wonderswan/opening/f000230.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/opening/f000406.png"><img src="images/tanjou-debut-for-wonderswan/opening/f000406.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/title-menus/f000172.png"><img src="images/tanjou-debut-for-wonderswan/title-menus/f000172.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/title-menus/f000652.png"><img src="images/tanjou-debut-for-wonderswan/title-menus/f000652.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a> <a href="images/tanjou-debut-for-wonderswan/title-menus/f000772.png"><img src="images/tanjou-debut-for-wonderswan/title-menus/f000772.png" width="224" alt="Tanjou Debut for WonderSwan screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 39 pictures: [screenshot gallery](Tanjou-Debut-for-WonderSwan-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (2 tile sets and 3 data tables), stored uncompressed, spanning 16,176 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Data tables | 3 |
+
+Together the entries span 16,176 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,101 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tanjou-debut-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8b74f59a`, SHA-256 `47be2e0e51a960c1ade1bef4d990e084209d381c83dd2f612a4abe9af3bdf77e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

@@ -1,0 +1,106 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "4f68c09f93cce8ef4aa600394f22f8a14825e0fdbad4f4a13d799fdd08a6067b",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "tiles.3d00f0",
+      "kind": "tiles",
+      "offset": "0x3d00f0",
+      "length": 1180,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2000",
+        "prehistory": "low8-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "tiles.3d0a88",
+      "kind": "tiles",
+      "offset": "0x3d0a88",
+      "length": 2350,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2cc0",
+        "prehistory": "low8-prefix"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.3d8c06",
+      "kind": "tiles",
+      "offset": "0x3d8c06",
+      "length": 992,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3f014e.80.20",
+      "kind": "other",
+      "offset": "0x3f014e",
+      "length": 32,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f15e3",
+      "kind": "data-table",
+      "offset": "0x3f15e3",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f1623",
+      "kind": "data-table",
+      "offset": "0x3f1623",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f1643",
+      "kind": "data-table",
+      "offset": "0x3f1643",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f1673",
+      "kind": "data-table",
+      "offset": "0x3f1673",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f1683",
+      "kind": "data-table",
+      "offset": "0x3f1683",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "title.palette.3f44f1",
+      "kind": "palette",
+      "offset": "0x3f44f1",
+      "length": 160,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    }
+  ]
+}

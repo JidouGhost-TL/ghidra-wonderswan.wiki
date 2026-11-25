@@ -6,9 +6,9 @@
 
 **Hanjuku Hero: Aa, Sekai yo Hanjuku Nare...!!** (Japanese: 半熟英雄 ああ、世界よ半熟なれ…!!) is a WonderSwan Color game. **Release:** Japan: 14 February 2002. It was developed by Sting and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `2e3f221d6965f53b29586d2019ee81dec6d1ac30`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -54,6 +54,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `4000:c13a`.
 
 **What the save holds:** 69 fields are mapped, including signature, last slot, slot checksums, slot status, scenario, year, month, ckpt year month, player name, gold, cc9e castle income, cca0 unit cost, cca2 castles, cca3 units and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,216 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 1,216 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 305 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Controls
 

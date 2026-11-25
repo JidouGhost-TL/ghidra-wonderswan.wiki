@@ -6,9 +6,9 @@
 
 **Mobile WonderGate** (Japanese: モバイルワンダーゲート) is a WonderSwan game. **Release:** Japan: 14 July 2000. It was published by SCC?. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (512 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `92d4a6ff6f2b1152d8935025f38f910155e5d709`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -52,6 +52,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** It is a weighted 16-bit sum (word value times offset, over the words at 0x10-0xffee) of backup bank 6, stored at 0x6fff0; the normal refresh routine at fe01:1c40 then overwrites that stored word with 0, so the power-on check always fails, and the game keeps bank 0 and refreshes the backup. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 42 fields are mapped, including live data bank, version stamp, image display, image display hi, text encoding, landscape screen size, image size, home page, dial number, server name, settings undo copy, boot vars, boot cleared, live checksum and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 75 non-overlapping entries (73 tile sets and 2 raw data ranges), stored uncompressed, spanning 150,720 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 73 |
+| Other | 2 |
+
+Together the entries span 150,720 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 18,046 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-wondergate/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `80de367d`, SHA-256 `a0807d178135006af693bec93a9ef76ddab4a4c4130e88bb73f9cc872bf8c1de`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 

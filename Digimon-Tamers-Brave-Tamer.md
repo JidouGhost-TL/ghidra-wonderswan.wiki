@@ -6,9 +6,9 @@
 
 **Digimon Tamers: Brave Tamer** (Japanese: デジモンテイマーズ ブレイブテイマー) is a WonderSwan Color game. **Release:** Japan: 29 December 2001. It was developed by SIMS and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `31a718cfbcff2dab56ab9606a0b5b2dfccecbbcb`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -58,6 +58,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** CRC-16/KERMIT (reflected poly 0x1021, init 0, no final XOR) over bytes 0x001-0x6AF (body length + body + end marker), stored low byte first at 0x6B0. The code (b000:1f28 + step b000:1f54, tables at b000:1F68/2068) computes the byte-swapped value and stores it high byte first, which lands the standard KERMIT value little-endian; the loader (b000:dead) rejects the save (no Continue on the title screen) when the start marker is not 2, the end marker is not 3, or the checksum mismatches.
 
 **What the save holds:** 45 fields are mapped, including start marker, body length, magic, id list count, player name, story progress, party x, party y, event flag word, timer seconds, timer minutes, end marker, checksum, cleared area and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 1,186 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 1,186 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 442 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `f1f4d41f`, SHA-256 `abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 

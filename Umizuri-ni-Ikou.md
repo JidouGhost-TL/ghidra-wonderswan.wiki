@@ -6,9 +6,9 @@
 
 **Umizuri ni Ikou!** (Japanese: 海釣りに行こう!) is a WonderSwan game. **Release:** Japan: 1 April 1999. It was developed and published by Coconuts Japan. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4f739292d11a45490851eaf40c0a7081824ad75a`).
 
-**What's documented here:** how to open Developer scene select, Scene cycle button code with a patch from this page; 7 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer scene select, Scene cycle button code with a patch from this page; 7 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -130,6 +130,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. No checksum is stored in save memory: an entry counts as a valid save when the game finds its key (0x000A) in the shared table and the entry's last byte is the 0xAA marker (loader f000:9f4d, marker test f000:9f58; anything else boots as if no save exists and the password screen opens empty). The shown 10-character password carries its own check digit instead (10th character = sum of the first 9 digits mod 64, verified by f000:a80e along with a longest-run-of-4 and key>=8 test), but that digit is recomputed for display, never stored.
 
 **What the save holds:** 16 fields are mapped, including shared-table ages, table header spare byte, game key, progress record, password key, stage, catch record, current stage, items, valid marker, other shared-table entries.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 39 non-overlapping entries (33 tile sets, 4 tilemaps, 1 palette and 1 raw data range), stored uncompressed, spanning 4,517 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 33 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 1 |
+| Other | 1 |
+
+Together the entries span 4,517 of the ROM's 524,288 bytes.
+
+**Download the map:** [asset map (JSON, 13,625 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/umizuri-ni-ikou/asset-map.json), for the retail ROM with CRC32 `86b56511`, SHA-256 `3a81bda4cfc629f4f1336bafb637be3459643cce3a2f6c00215dab00f07fc577`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

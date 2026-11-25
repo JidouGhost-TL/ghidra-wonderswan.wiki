@@ -6,9 +6,9 @@
 
 **Another Heaven: Memory of Those Days** (Japanese: アナザヘヴン〜memory of those days〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed and published by Omega Micott. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `caf4a8de853ded732b2a72619acf2784eeceafc7`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -59,6 +59,32 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 32-byte record (the shared "SY" settings at 0x004 and each "AH" slot at 0x200/0x400/0x600) stores a 16-bit sum of its 16 words with the check word itself (+2) counted as 0, written by 4200:800d/4200:7e77 and verified by 4200:8093/4200:7f0f; a slot with a bad marker or sum is listed as empty (0xffff), and bad settings at boot are replaced with defaults and re-saved. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 35 fields are mapped, including init mark, sys magic, sys check, play minutes, play frames, seen chapters, seen scenes, slot1 magic, slot check, slot minutes, story file, scene, text speed.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 26 non-overlapping entries (4 tile sets, 2 tilemaps, 5 palettes, 4 data tables and 11 raw data ranges), stored uncompressed, spanning 38,999 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 5 |
+| Data tables | 4 |
+| Other | 11 |
+
+Together the entries span 38,999 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 10,014 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

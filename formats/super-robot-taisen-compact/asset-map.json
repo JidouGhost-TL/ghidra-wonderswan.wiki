@@ -1,0 +1,21 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "e060ed3db1f14f98c829c938485aee6a79999b1e948a2b4b719f6565099eb2f6",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "grid-body.fc6f0",
+      "kind": "tilemap",
+      "offset": "0xfc6f0",
+      "length": 2048,
+      "codec": "raw",
+      "format": {
+        "width": 32,
+        "height": 32,
+        "entry": "ws-word"
+      }
+    }
+  ]
+}

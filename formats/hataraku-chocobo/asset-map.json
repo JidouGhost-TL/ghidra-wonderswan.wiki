@@ -1,0 +1,33 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "2877bf3c37669cb486c1790b51bd2bca4d05cae4a7d0cddb64b5cc15db154856",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "tiles.reader.044702.4000",
+      "kind": "tiles",
+      "offset": "0x44702",
+      "length": 16384,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "tiles.planar.7c382",
+      "kind": "tiles",
+      "offset": "0x7c382",
+      "length": 6656,
+      "codec": "raw",
+      "format": {
+        "width": 16,
+        "bpp": 2,
+        "layout": "planar"
+      }
+    }
+  ]
+}

@@ -6,9 +6,9 @@
 
 **Kidou Senshi Gundam Vol. 1: Side 7** (Japanese: 機動戦士ガンダムVol.1 SIDE7) is a WonderSwan Color game. **Release:** Japan: 1 February 2001. It was developed by Digitalware and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `29e72e7f96f145a0ff56e447f577310df2ec463b`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -55,6 +55,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Prepared WONDERGATE menu route:** In a prepared-save test, the game-clear flag was set while current and furthest episode stayed at 2. WONDERGATE appeared as the third title-menu option. From CONTINUE, pressing Down and then A opened a device panel followed by dialogue.
 Normal progression and service connectivity were not tested.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 81 non-overlapping entries (49 tile sets, 6 tilemaps, 10 palettes and 16 raw data ranges), stored uncompressed, spanning 96,589 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 49 |
+| Tilemaps (screen layouts) | 6 |
+| Palettes | 10 |
+| Other | 16 |
+
+Together the entries span 96,589 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 23,717 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-1-side-7/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `08c0247b`, SHA-256 `327eedc63abd6cb55c60adcfea33344bdea576567d28914929751b46dbdafe83`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Graphics format findings
 

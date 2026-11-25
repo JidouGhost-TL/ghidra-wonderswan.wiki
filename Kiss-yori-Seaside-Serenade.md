@@ -6,9 +6,9 @@
 
 **Kiss yori...: Seaside Serenade** (Japanese: KISSより… 〜Seaside Serenade〜) is a WonderSwan game. **Release:** Japan: 2 December 1999. It was probably developed and published by KID. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `9ef89b6fe68c5a06d34344e8c783ec24114ad959`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -45,6 +45,30 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each 768-byte file is protected by a 16-bit sum of its 384 little-endian words stored in the header (files 1-4 at 0x1012/14/16/18, AUTO at 0x101A); the 32-byte profile and 36-byte shared block are each protected by an 8-bit byte sum (at 0x101C/0x101D). A file whose sum mismatches reports status 2 (bad sum) and is not offered for loading; a bad profile/shared sum reports status 4, a missing signature reformats the whole area (f000:0466 check, f000:0571/0685 writers, f000:030B formatter). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 47 fields are mapped, including signature, slot-used bits, file checksum, AUTO file checksum, profile checksum, shared settings checksum, last file saved, file, AUTO file, file: copy of player profile, file: day number, file: place, file: player name, profile: player name.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 48 non-overlapping entries (43 tile sets, 1 palette and 4 data tables), stored uncompressed, spanning 1,504 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 43 |
+| Palettes | 1 |
+| Data tables | 4 |
+
+Together the entries span 1,504 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 11,140 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kiss-yori-seaside-serenade/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `3b4c60c6`, SHA-256 `0a06586c5f7ffeb213f38b92d78b717cca3f12255eba763dfd9ca25489b834ec`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

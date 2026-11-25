@@ -6,9 +6,9 @@
 
 **Kurupara** (Japanese: くるパラ) is a WonderSwan Color game. **Release:** Japan: 14 June 2001. It was developed and published by Tom Create. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9942d1b7d1c00126b9891e560e6a3e264f8fdc2e`).
 
-**What's documented here:** how to reach Hidden save reset in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to reach Hidden save reset in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -73,6 +73,31 @@ The cartridge header declares EEPROM on the cartridge (2 KB).
 
 **Editing and resuming the problem collection:** An edited cartridge save opened Problem 1. Solving it advanced the game to Problem 2, which appeared again after a fresh start. Leaving out the final move kept the save at Problem 1. Restoring the original cartridge save also brought back Problem 2.
 Checked on the Japanese revision 1 through Problem 2.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 116 non-overlapping entries (101 tile sets, 1 tilemap, 9 palettes and 5 data tables), stored uncompressed, spanning 9,064 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 101 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 9 |
+| Data tables | 5 |
+
+Together the entries span 9,064 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 32,976 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kurupara/asset-map.json), for the retail ROM with CRC32 `274719f5`, SHA-256 `0dc591fb4cf6a499dbbdf9c4cbeae38f526132839c9f0e390564310309759d8b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

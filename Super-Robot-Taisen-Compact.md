@@ -6,9 +6,9 @@
 
 **Super Robot Taisen Compact** (Japanese: スーパーロボット大戦COMPACT) is a WonderSwan game. **Release:** Japan: 28 April 1999. It was developed by TOSE and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `e93d58ab5819992e54223f5d1c4d5aeb6983d6a3`).
 
-**What's documented here:** how to open Flag editor with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Flag editor with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -72,6 +72,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 Save code (segment:offset): writes `d000:9658`, `d000:98a8`; reads `d000:9b0c`, `d000:9d6c`.
 
 **What the save holds:** 75 fields are mapped, including live work area, format mark, global checksum, cursor y, cursor x, owner birth year, owner birth month, owner birth day, owner sex, owner blood type, map units, map units[] side acted, map units[] robot index, map units[] nosave and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tilemap), stored uncompressed, spanning 2,048 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+
+Together the entries span 2,048 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 410 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact/asset-map.json), for the retail ROM with CRC32 `7021d54f`, SHA-256 `e060ed3db1f14f98c829c938485aee6a79999b1e948a2b4b719f6565099eb2f6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **Gunpey EX** (Japanese: GUNPEY EX) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1eb729aa9ab0a7df6f8a3470a6fede59d7622d4a`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -59,6 +59,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. No checksum or hash protects this save: every stored word is a verbatim copy of a RAM variable or a constant, and all writer routines (e000:464e, e000:458a, e000:4226, e000:4192, f000:c7ea) contain no accumulator; integrity rests only on two text markers: "HENO_EX_VER_00.3" at 0x000 (on mismatch at boot, e000:40c0 wipes and re-creates all save data) and "EXIST_CONTINUE_D" at 0x260 (gates the title CONTINUE option, checked by e000:4536, erased after a resume by e000:420a).
 
 **What the save holds:** 97 fields are mapped, including magic, endless best score, endless best panels, history index, scene unlocked, mode scene, continue marker, rng a, rng b, mode, scene, score, play counter copy, panel count and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 17 non-overlapping entries (7 tile sets, 4 tilemaps, 4 palettes and 2 data tables), stored uncompressed, spanning 104,640 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 7 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 4 |
+| Data tables | 2 |
+
+Together the entries span 104,640 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 5,660 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0c9cb12c`, SHA-256 `43b376896da49f3aa1230ac37794e6f5379e809672cfa9720a03c3382701e69c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

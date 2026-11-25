@@ -6,9 +6,9 @@
 
 **Moero!! Pro Yakyuu Rookies** (Japanese: 燃えろ!!プロ野球 ルーキーズ) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was probably developed by TOSE and published by Jaleco. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e88e659cc04fc08a04b8c881f62fe086c5cdab06`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -53,6 +53,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each of the 3 season slots starts with a 16-bit checksum word equal to the plain byte sum (mod 0x10000) of the 0x281 body bytes that follow it. A slot counts as used only if the recomputed sum matches the stored word and is nonzero; otherwise the slot shows NO DATA and cannot be loaded. Checksum code b000:e1fa (sum), title check c000:7c40, save-screen init 4000:266e, load-screen init 4000:28e6; the loader itself (b000:de6f) does not re-verify.
 
 **What the save holds:** 33 fields are mapped, including live stats, your team, live stats, opponent, slot checksum, games played, wins, season day, same-opponent flag, fielding positions, saved stats, your team, batter: batting average, batter: at-bats, batter: hits, batter: home runs, pitcher: earned run average and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (6 raw data ranges), stored uncompressed, spanning 14,640 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 6 |
+
+Together the entries span 14,640 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,039 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `eb995e86`, SHA-256 `bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Sound
 

@@ -6,9 +6,9 @@
 
 **Riviera: The Promised Land** (Japanese: Riviera 〜約束の地リヴィエラ〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Sting and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `862e59fc9322b1177cfff86d405f288fa904788c`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -43,6 +43,31 @@ swankit save decode "Riviera_-_Yakusoku_no_Chi_Riviera_Japan_Rev_1" "<save-file>
 The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 **What the save holds:** 40 fields are mapped, including magic, flags valid, flags last, slot0 data, slot0 checksum, slot1 data, slot1 checksum, slot2 data, slot2 checksum, play time, region3 data, region3 checksum, work mirror, work3 mirror and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 36 non-overlapping entries (28 tile sets, 1 tilemap, 4 palettes and 3 raw data ranges), mixing uncompressed ranges with ws-lz-u8-zero, ws-lz-word-counted compressed entries, spanning 50,845 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 28 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 4 |
+| Other | 3 |
+
+Together the entries span 50,845 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 9,088 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62cb398b`, SHA-256 `8a4d77db8b8bd0a104b379e45b8e71b0b61d090e40776df165262cc520de8126`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

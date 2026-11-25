@@ -1,0 +1,30 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "fb470786dba0e23b491c117b73409fb88677f951f307ba30bd3ccfce6298afbc",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "retained-slot-bytes.4b9a0",
+      "kind": "data-table",
+      "offset": "0x4b9a0",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.4b9b0",
+      "kind": "data-table",
+      "offset": "0x4b9b0",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.4b9d0",
+      "kind": "data-table",
+      "offset": "0x4b9d0",
+      "length": 16,
+      "codec": "raw"
+    }
+  ]
+}

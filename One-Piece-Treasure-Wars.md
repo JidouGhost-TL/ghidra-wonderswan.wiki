@@ -6,9 +6,9 @@
 
 **One Piece: Treasure Wars** (Japanese: From TV animation ONE PIECE トレジャーウォーズ) is a WonderSwan Color game. **Release:** Japan: 3 January 2002. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `55088795164170c24b243a1b572506f123064c0f`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -49,6 +49,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each protected block starts with a check word holding the bitwise NOT of the 16-bit sum of every byte after it: the header word at 0x20 covers 0x22-0x95, and each slot word (0x96, 0x5A4, 0xAB2) covers the 0x50C bytes after it (writers 4000:030c/033a, verifiers 4000:02a4/02ce). An empty slot stores the correct value plus one (0x0000 for a zeroed body), so it always fails verification; a bad magic wipes and reformats the whole save at boot, a bad header check reformats too, and a bad slot check sends the continue menu back instead of loading.
 
 **What the save holds:** 125 fields are mapped, including magic, header check, header flags, header unlocks, slot0 check, slot0 game mode, slot0 sub state, slot0 script answer, slot0 turn count, slot0 acting rec, slot0 setting copy, slot0 char, slot0 charR turn order, slot0 charR pos x and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 32 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 32 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 307 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `3df3e34c`, SHA-256 `49681793591c236b0efc90a27f0d1caab27753404959d50b6b4af3ef79b39861`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Link play
 

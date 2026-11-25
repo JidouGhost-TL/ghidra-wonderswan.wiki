@@ -6,9 +6,9 @@
 
 **Rockman EXE N1 Battle** (Japanese: ロックマンエグゼ N1バトル) is a WonderSwan Color game. **Release:** Japan: 8 August 2003. It was developed by Inti Creates and published by Capcom. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9b4786adca7b83fe66a9d4b9fd4ffaf32abe7656`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -55,6 +55,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Prepared money load results:** In prepared save copies with a valid primary checksum, stored money values 0x7FFF and 0x8000 reached the game's live money field during loading. The corresponding later screen captures displayed “276700Z” and “0Z”.
 These tests covered loading and display only. They did not exercise a normal money-changing or saving action, or establish how the display formats these values.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 39 non-overlapping entries (11 tile sets, 6 tilemaps, 7 palettes and 15 raw data ranges), stored uncompressed, spanning 46,738 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 11 |
+| Tilemaps (screen layouts) | 6 |
+| Palettes | 7 |
+| Other | 15 |
+
+Together the entries span 46,738 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 10,321 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-n1-battle/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `1f10ca75`, SHA-256 `4aeaf266e8705772c832652d374e6147c544e37b45f6fd5b1ad9e0aa0d2fd6ed`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Technical notes
 

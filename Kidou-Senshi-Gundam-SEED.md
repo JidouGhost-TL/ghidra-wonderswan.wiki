@@ -6,9 +6,9 @@
 
 **Kidou Senshi Gundam SEED** (Japanese: 機動戦士ガンダムSEED) is a WonderSwan Color game. **Release:** Japan: 15 March 2003. It was developed by Arowana and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e933ff8eace56a462019ae4654b0bab1b21b1d6c`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -67,6 +67,31 @@ This test does not establish the field's meaning or the source of the written va
 
 **Following one loaded byte:** In a prepared-save emulator test, value 0x02 at save-file offset 0x33 loaded into RAM 0xc5eb. Code at 4000:aaa0 read that RAM byte, then directly called the routine at 4000:0562 with 0x02 in register AL. A later observed store wrote 0x02 to RAM 0xc5eb.
 This follows the observed value 0x02 only; it does not establish a rule for other values, the field's meaning or writing byte 0x33 back to the save. The file offset assumes the declared 32 KiB save-memory mapping. The prepared save's earlier origin is unknown.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 100 non-overlapping entries (4 tile sets, 4 tilemaps, 6 palettes and 86 raw data ranges), stored uncompressed, spanning 49,322 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 6 |
+| Other | 86 |
+
+Together the entries span 49,322 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 16,539 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-seed/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `bce15137`, SHA-256 `105b67f5d61510c2ae8691aa22d4dcc5a4d6a982b75def15c4d7e95e0d033500`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

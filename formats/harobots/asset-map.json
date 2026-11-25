@@ -1,0 +1,55 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "e6d10623aae6746e78b8edd4b284496950dadc04372f8118800eff672dd55f20",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "lz-stream-f6a95",
+      "kind": "other",
+      "offset": "0xf6a97",
+      "length": 2247,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": 12624,
+        "prehistory": "low8-prefix"
+      }
+    },
+    {
+      "id": "lz-stream-111788",
+      "kind": "other",
+      "offset": "0x11178a",
+      "length": 583,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": 10320,
+        "prehistory": "low8-prefix"
+      }
+    },
+    {
+      "id": "grid-body.1d6bb6",
+      "kind": "tilemap",
+      "offset": "0x1d6bb6",
+      "length": 2048,
+      "codec": "raw",
+      "format": {
+        "width": 32,
+        "height": 32,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "grid-body.1d7951",
+      "kind": "tilemap",
+      "offset": "0x1d7951",
+      "length": 2048,
+      "codec": "raw",
+      "format": {
+        "width": 32,
+        "height": 32,
+        "entry": "ws-word"
+      }
+    }
+  ]
+}

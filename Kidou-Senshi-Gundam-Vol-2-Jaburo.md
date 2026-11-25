@@ -6,9 +6,9 @@
 
 **Kidou Senshi Gundam Vol. 2: Jaburo** (Japanese: 機動戦士ガンダムVol.2 JABURO) is a WonderSwan Color game. **Release:** Japan: 16 August 2001. It was developed by Digitalware and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df1a794f7e3992b1e1e9de14141b607746202202`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -54,6 +54,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. There is no checksum: the 15-byte signature at SRAM 0x20 is compared with a ROM template at boot (b63c:01ca, mismatch wipes all of SRAM), and each 207-byte record is validated by six range checks in faad:021c (episode 13-30; furthest 12 or 16-31; three score totals at most 9999; the trust comparison always passes); a main record that fails is restored from the backup at 0xFF and rechecked, else only the main record is cleared (faad:030e).
 
 **What the save holds:** 23 fields are mapped, including signature, record in use, current episode, furthest episode, last mission result, previous-volume bonus, game cleared, clear data exported, score A, this episode, score A, total, score B, this episode, score B, total, score C, this episode, score C, total and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 82 non-overlapping entries (34 tile sets, 7 tilemaps, 9 palettes and 32 raw data ranges), stored uncompressed, spanning 71,373 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 34 |
+| Tilemaps (screen layouts) | 7 |
+| Palettes | 9 |
+| Other | 32 |
+
+Together the entries span 71,373 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 20,918 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `39a1391a`, SHA-256 `dd9b62efd251053b24ecc33cf2ca7f19feeb2d51dff0dc23d5d838602f118607`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Graphics format findings
 

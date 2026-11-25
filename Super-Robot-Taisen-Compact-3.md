@@ -6,9 +6,9 @@
 
 **Super Robot Taisen Compact 3** (Japanese: スーパーロボット大戦COMPACT3) is a WonderSwan Color game. **Release:** Japan: 17 July 2003. It was probably developed and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 6 ([retail ROM](Glossary#retail-rom) SHA-1 `dd6fe0f278cdec2670d3be8552dbb0cf6a3a2841`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -73,6 +73,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save file carries a 16-bit sum of its 16-bit words (routine d000:d10a adds 8 words per pass over 16-byte blocks, length rounded up to a multiple of 16, minimum 16): the battle save sums 0x0004-0x2643 (stored at 0x2651), each between-maps save sums its first 0xFA0 bytes, and a global sum covers 0x0004-0x5533 (stored twice, at 0x0002 and 0x5544). A file counts as present when its marker word equals the global marker 0x007B (0xFFFF means empty) and its stored sum matches the recomputation (d000:d0aa); at boot the game requires both global markers to be 0x007B and both global sums to match, otherwise it wipes and re-formats the whole memory (d000:cfd2). The in-battle extras at 0x5546-0x5560, the file-0 tail bytes 0x2644-0x264E (inside the global sum only), and everything from 0x5561 up (except the live names at 0x5C2A) are outside the per-file checksums.
 
 **What the save holds:** 113 fields are mapped, including global magic, global checksum, b cursor y, b cursor x, b packed 29d, b packed 396b, unit position, b mech name, b hero name, b hero nickname, b magic, b checksum, global magic copy, global checksum copy and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 tilemap and 1 raw data range), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 2,722 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+| Other | 1 |
+
+Together the entries span 2,722 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 665 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-3/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `188ca644`, SHA-256 `f1f2c5dd889f8c0a566fc9bdfe184cbfcf4d7c47f0ab20edd0d413b1d77acbef`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

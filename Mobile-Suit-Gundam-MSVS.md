@@ -6,9 +6,9 @@
 
 **Mobile Suit Gundam MSVS** (Japanese: Mobile Suit GUNDAM MSVS) is a WonderSwan game. **Release:** Japan: 26 August 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `2688ca67ac31ce3d5c3523b0e11cad55e70fa257`).
 
-**What's documented here:** how to open Full option menu with developer rows, Ending test, Graphics test with a patch from this page; how to reach Sound test in the unmodified game; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Full option menu with developer rows, Ending test, Graphics test with a patch from this page; how to reach Sound test in the unmodified game; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -160,6 +160,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the two save copies (at 0x7000 and 0x7800) ends with a CRC-16/KERMIT checksum (reflected polynomial 0x8408, start value 0) computed over the length, image and end marker (0x2F7 bytes) and stored low byte first. If a copy's start marker, end marker or checksum is wrong the game tries the other copy, and if both fail it starts fresh (code: writer f000:d20d, checker f000:d3bf, CRC d000:0543, boot d000:d3b7).
 
 **What the save holds:** 68 fields are mapped, including work memory, slotA start mark, slotA length, save image, ms deck1 type, ms deck1 specs a, ms deck1 specs b, ms deck1 part count, ms deck1 parts, ms deck2 type, ms deck2 specs a, ms deck2 specs b, ms deck2 part count, ms deck2 parts and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (1 tile set and 2 tilemaps), stored uncompressed, spanning 4,012 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Tilemaps (screen layouts) | 2 |
+
+Together the entries span 4,012 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 920 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/asset-map.json), for the retail ROM with CRC32 `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

@@ -6,17 +6,40 @@
 
 **Tetsujin 28-gou** (Japanese: 鉄人28号) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was developed by Hikari-Pro and published by Megahouse. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `65c4c6aaa36328bba5d56419af59af5d3420ed78`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/tetsujin-28-gou/title-menus/f000182.png"><img src="images/tetsujin-28-gou/title-menus/f000182.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f000660.png"><img src="images/tetsujin-28-gou/opening/f000660.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f000840.png"><img src="images/tetsujin-28-gou/opening/f000840.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f001044.png"><img src="images/tetsujin-28-gou/opening/f001044.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f001124.png"><img src="images/tetsujin-28-gou/opening/f001124.png" width="224" alt="Tetsujin 28-gou screenshot"></a> <a href="images/tetsujin-28-gou/opening/f001164.png"><img src="images/tetsujin-28-gou/opening/f001164.png" width="224" alt="Tetsujin 28-gou screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 50 pictures: [screenshot gallery](Tetsujin-28-gou-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 28 non-overlapping entries (11 tile sets, 8 tilemaps, 3 data tables and 6 raw data ranges), stored uncompressed, spanning 37,619 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 11 |
+| Tilemaps (screen layouts) | 8 |
+| Data tables | 3 |
+| Other | 6 |
+
+Together the entries span 37,619 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 9,086 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tetsujin-28-gou/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `6f304dca`, SHA-256 `ebc2dc94b9fb27a7286f0e596c3b2b0a3df41e1c69ff9a228b256e2533a307ee`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

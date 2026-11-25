@@ -6,9 +6,9 @@
 
 **Golden Axe** (Japanese: ゴールデンアックス) is a WonderSwan Color game. **Release:** Japan: 28 February 2002. It was probably developed and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `87661841ca63e99b04c0f6dc4ba3454c897e0c6d`).
 
-**What's documented here:** how to open Hidden stage select with a patch from this page; how to reach Sound test (Option menu) in the unmodified game; screenshots and technical notes.
+**What's documented here:** how to open Hidden stage select with a patch from this page; how to reach Sound test (Option menu) in the unmodified game; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -73,6 +73,30 @@ An ordinary SOUND TEST row on the game's own OPTION screen that plays any sound 
 <tr><td valign="top"><a href="images/golden-axe/debug/ga-combined-boot-sound.png"><img src="images/golden-axe/debug/ga-combined-boot-sound.png" width="224" alt="The Option menu on the unmodified game with SOUND TEST."></a><br><sub>The Option menu on the unmodified game with SOUND TEST.</sub></td><td valign="top"><a href="images/golden-axe/debug/ga-option-menu.png"><img src="images/golden-axe/debug/ga-option-menu.png" width="224" alt="The OPTION screen from the normal title menu (LIFE METER / SOUND TEST)"></a><br><sub>The OPTION screen from the normal title menu (LIFE METER / SOUND TEST)</sub></td><td valign="top"><a href="images/golden-axe/debug/ga-sound-test-coin.png"><img src="images/golden-axe/debug/ga-sound-test-coin.png" width="224" alt="X3 moves to SOUND TEST; the first sound is COIN"></a><br><sub>X3 moves to SOUND TEST; the first sound is COIN</sub></td></tr>
 <tr><td valign="top"><a href="images/golden-axe/debug/ga-sound-test-select.png"><img src="images/golden-axe/debug/ga-sound-test-select.png" width="224" alt="X2 steps to the next sound, SELECT; A plays it"></a><br><sub>X2 steps to the next sound, SELECT; A plays it</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 26 non-overlapping entries (3 tile sets, 8 palettes and 15 raw data ranges), stored uncompressed, spanning 4,771 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Palettes | 8 |
+| Other | 15 |
+
+Together the entries span 4,771 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 4,973 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/golden-axe/asset-map.json), for the retail ROM with CRC32 `bc944a98`, SHA-256 `589f11329d3a77a0a36d889ffa504c03acf822340f946cfffb284fc50cffdef1`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 

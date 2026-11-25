@@ -6,17 +6,40 @@
 
 **Naruto: Konoha Ninpouchou** (Japanese: NARUTO -ナルト- 木ノ葉忍法帖) is a WonderSwan Color game. **Release:** Japan: 27 March 2003. It was developed by Bec and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dbaa50fd56e69e72fdfe49362ef5fe4437d66667`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/naruto-konoha-ninpouchou/opening/f000732.png"><img src="images/naruto-konoha-ninpouchou/opening/f000732.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f001452.png"><img src="images/naruto-konoha-ninpouchou/opening/f001452.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002172.png"><img src="images/naruto-konoha-ninpouchou/opening/f002172.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002326.png"><img src="images/naruto-konoha-ninpouchou/opening/f002326.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002498.png"><img src="images/naruto-konoha-ninpouchou/opening/f002498.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a> <a href="images/naruto-konoha-ninpouchou/opening/f002572.png"><img src="images/naruto-konoha-ninpouchou/opening/f002572.png" width="224" alt="Naruto: Konoha Ninpouchou screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 49 pictures: [screenshot gallery](Naruto-Konoha-Ninpouchou-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 37 non-overlapping entries (17 tile sets, 3 tilemaps, 7 palettes and 10 raw data ranges), stored uncompressed, spanning 53,479 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 17 |
+| Tilemaps (screen layouts) | 3 |
+| Palettes | 7 |
+| Other | 10 |
+
+Together the entries span 53,479 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 8,567 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/naruto-konoha-ninpouchou/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `71556e6a`, SHA-256 `ef0c39149633c00778f0cb8e8dcb767283202c74b8770e3fe4931d4ece313f6b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

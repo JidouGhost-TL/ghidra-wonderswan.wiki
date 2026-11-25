@@ -6,9 +6,9 @@
 
 **Digimon Tamers: Battle Spirit** (Japanese: デジモンテイマーズ バトルスピリット) is a WonderSwan Color game. **Release:** Japan: 6 October 2001; Korea: release date unknown. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan and Korea, English and Japanese text ([retail ROM](Glossary#retail-rom) SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -23,6 +23,29 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Developer scene jumper and link sync test**: Leftover developer screens with labels such as TEST MESSAGE, DEBUG FONT, COMPANY LOGO, PUSH A, TITLE DEMO, NAME ENTRY, ENDHING, PUSH B, SYNC WAIT, SYNC OK, SYNC FALSE and CANCEL: apparently a jumper to parts of the game, a link-cable sync tester and a font test. The code is still in the game but nothing calls it. (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (3 data tables and 1 raw data range), stored uncompressed, spanning 1,264 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+| Other | 1 |
+
+Together the entries span 1,264 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 761 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-battle-spirit/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c927bfcb`, SHA-256 `58220b9c050c3bf29b4953885c9576be103ea8e00a7bcb96cca18607e19e9735`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

@@ -6,9 +6,9 @@
 
 **Lode Runner for WonderSwan** (Japanese: ロードランナー for ワンダースワン) is a WonderSwan game. **Release:** Japan: 20 April 2000. It was probably developed by Aisystem Tokyo and published by Banpresto. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `847f51592f181aa68061900700149b86cdba651b`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -65,6 +65,28 @@ Only values 0 and 1 were tested in this experiment. This proves persistence for 
 
 **Bad-checksum fallback and subsequent repair:** A second prepared input changed only the music byte at `0x05F8` to 1 while keeping the old checksum. The checked load took the checksum-mismatch branch and the editor received a fallback map with music value 0; loading alone left the incoming save memory unchanged. Saving that fallback through the editor changed nine EEPROM bytes: four map bytes, the music byte and four checksum bytes. A fresh process then restored the newly valid fallback save and value 0.
 The final reload tested the repaired valid save, not the original damaged input again. One damaged record was tested; this does not prove universal rejection of corrupt saves. The fallback helper’s complete execution was not recorded.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tilemaps), stored uncompressed, spanning 2,016 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 2 |
+
+Together the entries span 2,016 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 646 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `21279e82`, SHA-256 `79c91774cb8038dd16269957cb4e2c7401b38033bb16e4949b1a4bc0bb5776ea`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 

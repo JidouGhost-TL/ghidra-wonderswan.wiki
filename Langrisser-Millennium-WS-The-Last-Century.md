@@ -6,9 +6,9 @@
 
 **Langrisser Millennium WS: The Last Century** (Japanese: ラングリッサーミレニアム WS 〜The Last Century〜) is a WonderSwan game. **Release:** Japan: 9 March 2000. It was developed by C.P. Brain and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9fdf3f5821f2a4488139525fe49e87b23de4571f`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -48,6 +48,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save file starts with the text LANG followed by its data and a 16-bit sum of all data bytes (signature not included), stored little-endian right after the data; slot 1 sums 3314 bytes, slots 2/3 sum 1773 bytes each. The whole save area is stored twice, and when the file list is opened a file whose sum fails is repaired from the other copy; if both copies fail the file is shown as empty (save 4000:006f/0095, check 4000:00b4/0100, list scan 4000:025b).
 
 **What the save holds:** 33 fields are mapped, including live game state, work memory, slot signature, scenario number, turn counter, money, item count, event flags, battle tally list, battle tally count, sortie record: mercenary type, sortie record: mercenary count, character record: level, slot checksum and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (1 tilemap, 3 data tables and 1 raw data range), stored uncompressed, spanning 6,880 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+| Data tables | 3 |
+| Other | 1 |
+
+Together the entries span 6,880 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,009 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9e0854e2`, SHA-256 `f86de74f4bc437220f449f90a933ff4d72334539c872a5687769ce7a4bf14f5c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Graphics format findings
 

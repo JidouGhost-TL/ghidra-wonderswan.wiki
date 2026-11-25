@@ -6,9 +6,9 @@
 
 **Last Stand** (Japanese: LAST STAND ラストスタンド) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Soft Machine and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d524da01f2bfad92c2fa080950229955a3030ef2`).
 
-**What's documented here:** how to open Developer settings menu (デバッグ設定), Sound test (サウンドテスト) with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer settings menu (デバッグ設定), Sound test (サウンドテスト) with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -112,6 +112,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the four 4 KiB save files ends with a random salt word and a checksum word: the checksum is the 16-bit sum of the 2047 little-endian words before it (salt included) plus 0x579d, written by the save code at 2000:fe3f and rechecked for all four files at power-on (2000:fe77); a file that fails is wiped to zero, given a fresh salt and checksum, and then shows as Empty.
 
 **What the save holds:** 85 fields are mapped, including work area, slot n, year, month, player name, home kingdom, victories, story step, event id, story flags, evflags c, ally table, class id, rec name and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 3,296 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 3,296 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 647 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-stand/asset-map.json), for the retail ROM with CRC32 `cccaf8a1`, SHA-256 `f351e3b8dcf8d7f22484c205f076628d89fce16dca5162e0f84d728e821a02c1`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 

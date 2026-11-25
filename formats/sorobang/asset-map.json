@@ -1,0 +1,125 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "conditional.op02.rectangle.words.raw",
+      "kind": "other",
+      "offset": "0x50418",
+      "length": 1008,
+      "codec": "raw"
+    },
+    {
+      "id": "grid-body.5202e",
+      "kind": "tilemap",
+      "offset": "0x5202e",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "grid-body.53036",
+      "kind": "tilemap",
+      "offset": "0x53036",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "retained-slot-bytes.60000",
+      "kind": "data-table",
+      "offset": "0x60000",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.60010",
+      "kind": "data-table",
+      "offset": "0x60010",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.60020",
+      "kind": "data-table",
+      "offset": "0x60020",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.60030",
+      "kind": "data-table",
+      "offset": "0x60030",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.60050",
+      "kind": "data-table",
+      "offset": "0x60050",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.60080",
+      "kind": "data-table",
+      "offset": "0x60080",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.600a0",
+      "kind": "data-table",
+      "offset": "0x600a0",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "grid-body.b0e4a",
+      "kind": "tilemap",
+      "offset": "0xb0e4a",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "grid-body.c5472",
+      "kind": "tilemap",
+      "offset": "0xc5472",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "grid-body.c9d48",
+      "kind": "tilemap",
+      "offset": "0xc9d48",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    }
+  ]
+}

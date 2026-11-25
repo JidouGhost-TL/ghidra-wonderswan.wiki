@@ -6,9 +6,9 @@
 
 **Digital Monster Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 March 1999. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecea24db6e65254ab4d6e312de0eb951c7df716f`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -52,6 +52,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The save is one block at SRAM 7000-735F: byte 02, length 0x035A, 858 data bytes, byte 03, then a 2-byte CRC. The CRC is CRC-16/KERMIT (reflected polynomial 0x1021, start value 0) computed over the length, data and end marker (7001-735D) and stored low byte first at 735E; the game computes it with a 256-entry table routine (d000:051E, step d000:054A, tables at d000:055E and d000:065E), whose internal value is the byte-swapped standard value, written high byte first, which is the same two bytes on disk. The loader (d000:6854) rejects the save with error 1 (bad 02), 2 (bad 03) or 3 (bad CRC); on any error the game starts over as a new game with the opening (d000:26A8), leaving work flag 0EAE at 0.
 
 **What the save holds:** 52 fields are mapped, including work memory, start marker, data length, clock ticks, clock seconds, clock minutes, clock hours, hours played, flags 80-81 plus constant, record +1C birth hour, record +1D birth minute, end marker, checksum, hourly backup copy.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (1 tile set and 2 tilemaps), stored uncompressed, spanning 7,254 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Tilemaps (screen layouts) | 2 |
+
+Together the entries span 7,254 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 942 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-ver-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `ab59de2e`, SHA-256 `381fe81bfd607408e313ce9726b088568343fc7c867c8273e636f1200a19b2a2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

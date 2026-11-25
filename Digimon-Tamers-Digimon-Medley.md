@@ -6,9 +6,9 @@
 
 **Digimon Tamers: Digimon Medley** (Japanese: デジモンテイマーズ デジモンメドレー) is a WonderSwan Color game. **Release:** Japan: 12 July 2001. It was developed by Shade and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `6c5a2dc7e231ebd278fe22bb7f01b1a7cc3785d6`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -24,6 +24,28 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 - **Cheat code** (not reachable yet; lead only)
 - **Debug menu** (2 leads) (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 17,856 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 17,856 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 648 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-digimon-medley/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `84a46949`, SHA-256 `6f5cd970e3e9a77eec89ce5e4434e0f801011240ccdf21340cd7185d815a0be6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

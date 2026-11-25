@@ -6,9 +6,9 @@
 
 **Kyousouba Ikusei Simulation: Keiba** (Japanese: 競走馬育成シミュレーション KEIBA) is a WonderSwan game. **Release:** Japan: 18 November 1999. It was developed by Bec and published by Interbec. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `a309a430fbbed6c42f41d8ccaf4aba82e96d6a7b`).
 
-**What's documented here:** 1 password with its effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** 1 password with its effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -70,6 +70,29 @@ swankit save decode "Kyousouba_Ikusei_Simulation_-_Keiba_Japan_Rev_1" "<save-fil
 The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 **What the save holds:** 72 fields are mapped, including header magic, checksum, save magic, funds high, funds, total prize, week counter, race class, horse name, horse age, weight raw, career weeks, fill 06BE, backup block and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (3 tile sets and 2 data tables), stored uncompressed, spanning 6,704 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Data tables | 2 |
+
+Together the entries span 6,704 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,183 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

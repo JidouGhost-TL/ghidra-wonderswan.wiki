@@ -6,9 +6,9 @@
 
 **Magical Drop for WonderSwan** (Japanese: マジカルドロップ for ワンダースワン) is a WonderSwan game. **Release:** Japan: 14 October 1999. It was developed by Gai Brain and published by Data East. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `a25944969068ee495254f94c2c48dfffcb66ce8d`).
 
-**What's documented here:** how to open Font test screen (LOGO TEST), Screen line counter test with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Font test screen (LOGO TEST), Screen line counter test with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -68,6 +68,28 @@ A small leftover test routine that reads the console's current screen drawing li
 <table>
 <tr><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png"><img src="images/magical-drop-for-wonderswan/debug/md-scanline-sampler.png" width="144" alt="The screen line counter test: a row of changing numbers."></a><br><sub>The screen line counter test: a row of changing numbers.</sub></td><td valign="top"><a href="images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png"><img src="images/magical-drop-for-wonderswan/debug/screen-d07bc764a2.png" width="144" alt="Leaving the test returns to the title screen."></a><br><sub>Leaving the test returns to the title screen.</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 352 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+
+Together the entries span 352 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 406 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/magical-drop-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

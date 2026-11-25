@@ -6,9 +6,9 @@
 
 **Makaimura for WonderSwan** (Japanese: 魔界村 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 July 1999. It was developed by Team OX and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `5eaeab859e5f647fac354dad285a311387ea126b`).
 
-**What's documented here:** how to open Stage select with a patch from this page; 49 passwords with their effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Stage select with a patch from this page; 49 passwords with their effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -127,6 +127,31 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** None. The save has no checksum: the only boot-time integrity check is the 9-byte "MAKAIMURA" signature at SRAM 0x0000 (compared with ROM 4000:c970 by 4000:093b), plus range checks on area (0..17), weapon (0..7) and lives (0..8) in 4000:053f/4000:0653/d000:11ba; on a signature mismatch the game rewrites the signature and wipes all progress and records (4000:053f -> 4000:075f/078a/07ab), and out-of-range area/weapon/lives are silently reset to defaults.
 
 **What the save holds:** 78 fields are mapped, including signature, practice active, practice backup area, practice backup map, practice backup section, option level, option players, option buttons, checkpoint area, score resume flag, checkpoint score, checkpoint lives, demon book seen, item book seen and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (3 tile sets, 2 tilemaps, 1 data table and 1 raw data range), stored uncompressed, spanning 10,872 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Tilemaps (screen layouts) | 2 |
+| Data tables | 1 |
+| Other | 1 |
+
+Together the entries span 10,872 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,644 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makaimura-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `00b31fbb`, SHA-256 `ac0c793b30d2de19ff6504d5a205e33f42aeeac724e7c284b48f48fbfbe53ed8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

@@ -1,0 +1,102 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "93fbc61d92336a6f276c918815b095696d4d16f18f92bc77483ec58eac54587e",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "grid-body.116220",
+      "kind": "tilemap",
+      "offset": "0x116220",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "planar.tiles.12368c",
+      "kind": "tiles",
+      "offset": "0x12368c",
+      "length": 5760,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "map.words.124d0c",
+      "kind": "tilemap",
+      "offset": "0x124d0c",
+      "length": 1012,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word",
+        "header": "u16-width-height"
+      }
+    },
+    {
+      "id": "copy.operand.r00.a",
+      "kind": "other",
+      "offset": "0x1d17e9",
+      "length": 36,
+      "codec": "raw"
+    },
+    {
+      "id": "copy.operand.r01.a",
+      "kind": "other",
+      "offset": "0x1d180d",
+      "length": 36,
+      "codec": "raw"
+    },
+    {
+      "id": "copy.operand.r02.a",
+      "kind": "other",
+      "offset": "0x1d1831",
+      "length": 36,
+      "codec": "raw"
+    },
+    {
+      "id": "copy.operand.r03.a",
+      "kind": "other",
+      "offset": "0x1d1855",
+      "length": 36,
+      "codec": "raw"
+    },
+    {
+      "id": "copy.operand.r00.b",
+      "kind": "other",
+      "offset": "0x1d1879",
+      "length": 24,
+      "codec": "raw"
+    },
+    {
+      "id": "copy.operand.r01.b",
+      "kind": "other",
+      "offset": "0x1d1891",
+      "length": 24,
+      "codec": "raw"
+    },
+    {
+      "id": "copy.operand.r02.b",
+      "kind": "other",
+      "offset": "0x1d18a9",
+      "length": 24,
+      "codec": "raw"
+    },
+    {
+      "id": "copy.operand.r03.b",
+      "kind": "other",
+      "offset": "0x1d18c1",
+      "length": 24,
+      "codec": "raw"
+    }
+  ]
+}

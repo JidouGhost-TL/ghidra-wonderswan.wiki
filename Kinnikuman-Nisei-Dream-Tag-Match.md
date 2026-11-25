@@ -6,9 +6,9 @@
 
 **Kinnikuman Nisei: Dream Tag Match** (Japanese: キン肉マンII世 ドリームタッグマッチ) is a WonderSwan Color game. **Release:** Japan: 2 March 2002. It was developed by TOSE and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `81dd3124cce8a1aafd423bfe0814187fb7c646cb`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -58,6 +58,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Checksum is a 16-bit wrapping sum (sum16) of the 19 little-endian words at EEPROM 0024-0049, stored at EEPROM 004a. Computed by F000:1d10, written by the save writer F000:1ed8, and checked at boot by the loader F000:1def together with the 32-byte text signature at 0004; if either check fails, RAM defaults are used (auto-save ON, everything else 0) and nothing is written back until the next save. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 24 fields are mapped, including signature, unlock flags, auto save (bit 1), story continue stage, tag match number, tag match course length, story continue flag (bit 0), tag continue flag (bit 1), checksum, not used.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,216 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 1,216 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 301 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `462f9275`, SHA-256 `83c5f23f014d7b94f23169940c589b5a9749f4a4d3168114e615522c4446721e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Data readers and layouts
 

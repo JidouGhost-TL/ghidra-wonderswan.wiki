@@ -6,17 +6,37 @@
 
 **Nice On** (Japanese: ナイスオン) is a WonderSwan game. **Release:** Japan: 8 April 1999. It was developed by Aisystem Tokyo and published by Sammy. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `6a479ee45e69cd3d6cc6cdda5a60eff3077953b0`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/nice-on/opening/f000124.png"><img src="images/nice-on/opening/f000124.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/opening/f000478.png"><img src="images/nice-on/opening/f000478.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000304.png"><img src="images/nice-on/title-menus/f000304.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000916.png"><img src="images/nice-on/title-menus/f000916.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f000942.png"><img src="images/nice-on/title-menus/f000942.png" width="224" alt="Nice On screenshot"></a> <a href="images/nice-on/title-menus/f001036.png"><img src="images/nice-on/title-menus/f001036.png" width="224" alt="Nice On screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 23 pictures: [screenshot gallery](Nice-On-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 tile sets), stored uncompressed, spanning 6,224 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+
+Together the entries span 6,224 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 645 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nice-on/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `b5dbcf12`, SHA-256 `91f6c933d06c623de97294f1f644b08af00a67a871f7a67034a8c40e99ecccc9`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

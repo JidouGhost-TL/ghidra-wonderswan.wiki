@@ -1,0 +1,125 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "5c4edfd5768e0d3a4555a5e72af80883487764e0a66a7bb8674b5d1c1018479d",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "planar.tiles.09012e",
+      "kind": "tiles",
+      "offset": "0x9012e",
+      "length": 3552,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "map.words.090f0e",
+      "kind": "tilemap",
+      "offset": "0x90f0e",
+      "length": 1012,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word",
+        "header": "u16-width-height"
+      }
+    },
+    {
+      "id": "entry-tiles",
+      "kind": "tiles",
+      "offset": "0x1179ba",
+      "length": 1154,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16,
+        "header": "u16-count"
+      }
+    },
+    {
+      "id": "entry-map",
+      "kind": "tilemap",
+      "offset": "0x118230",
+      "length": 1012,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word",
+        "header": "u16-width-height"
+      }
+    },
+    {
+      "id": "planar.tiles.124594",
+      "kind": "tiles",
+      "offset": "0x124594",
+      "length": 6256,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "map.words.125e04",
+      "kind": "tilemap",
+      "offset": "0x125e04",
+      "length": 1012,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word",
+        "header": "u16-width-height"
+      }
+    },
+    {
+      "id": "planar.tiles.1300aa",
+      "kind": "tiles",
+      "offset": "0x1300aa",
+      "length": 2816,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": 16
+      }
+    },
+    {
+      "id": "map.words.130baa",
+      "kind": "tilemap",
+      "offset": "0x130baa",
+      "length": 1012,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word",
+        "header": "u16-width-height"
+      }
+    },
+    {
+      "id": "font.shared-glyph-bank.1c6894",
+      "kind": "font",
+      "offset": "0x1c6894",
+      "length": 8192,
+      "codec": "raw",
+      "format": {
+        "bpp": 1,
+        "count": "0x100",
+        "stride": "0x20",
+        "tiles_high": 2,
+        "tiles_wide": 2,
+        "width": "0x10"
+      }
+    }
+  ]
+}

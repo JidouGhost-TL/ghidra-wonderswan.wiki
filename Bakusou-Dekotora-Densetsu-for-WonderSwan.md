@@ -6,9 +6,9 @@
 
 **Bakusou Dekotora Densetsu for WonderSwan** (Japanese: 爆走デコトラ伝説 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 29 December 1999. It was developed by KID and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `821bb81917445b63ac663c706ab4ce27de28543f`).
 
-**What's documented here:** how to open Sound check script with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Sound check script with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -74,6 +74,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Race cargo parameter:** The race setup code takes the high byte of the selected cargo table word and stages it at RAM address 0x03E0. The save writer copies that byte to cartridge SRAM offset 0x0008. Two checksum-valid saves hold value 5 there.
 One save records cargo kind 14 even though table row 14 supplies 10. A save can therefore show a cargo kind and a parameter that differ from that row. The selection at race setup remains unverified for that save.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (2 tile sets and 4 data tables), stored uncompressed, spanning 1,664 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 2 |
+| Data tables | 4 |
+
+Together the entries span 1,664 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,251 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/bakusou-dekotora-densetsu-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `392dd813`, SHA-256 `b1c40acd05de3669ce837f03f6700c117146ec2095f8e60062c9faced2a73b9b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

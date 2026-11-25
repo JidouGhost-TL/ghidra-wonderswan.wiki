@@ -6,17 +6,37 @@
 
 **WonderSwan Handy Sonar** (Japanese: ワンダースワンハンディーソナー) is a WonderSwan game. **Release:** Japan: 13 May 1999. It was probably developed and published by Bandai. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `a1691ef96097c409b56c77f1d4c731fbfb3f386b`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/wonderswan-handy-sonar/opening/f000542.png"><img src="images/wonderswan-handy-sonar/opening/f000542.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f001262.png"><img src="images/wonderswan-handy-sonar/opening/f001262.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f004430.png"><img src="images/wonderswan-handy-sonar/opening/f004430.png" width="144" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f005078.png"><img src="images/wonderswan-handy-sonar/opening/f005078.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f006698.png"><img src="images/wonderswan-handy-sonar/opening/f006698.png" width="224" alt="WonderSwan Handy Sonar screenshot"></a> <a href="images/wonderswan-handy-sonar/opening/f022554.png"><img src="images/wonderswan-handy-sonar/opening/f022554.png" width="144" alt="WonderSwan Handy Sonar screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 27 pictures: [screenshot gallery](WonderSwan-Handy-Sonar-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 48 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+
+Together the entries span 48 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 624 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonderswan-handy-sonar/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d4188811`, SHA-256 `9b35301b9ba78820899f2a24ddcf01c8864ef8dc5bc8687072de2450bcf53407`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

@@ -6,9 +6,9 @@
 
 **Super Robot Taisen Compact 2 Dai-3-bu: Ginga Kessen Hen** (Japanese: スーパーロボット大戦COMPACT2 第3部:銀河決戦編) is a WonderSwan game. **Release:** Japan: 18 January 2001. It was developed by TOSE and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 2 ([retail ROM](Glossary#retail-rom) SHA-1 `d24d8cea57c5c487e877eaa523eefb0dd184556d`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -47,6 +47,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:a608`; reads `d000:ab76`.
 
 **What the save holds:** 127 fields are mapped, including work memory, signature, area checksum, suspend: owner name, suspend: birth year, suspend: birth month, suspend: birth day, suspend: sex, suspend: blood type, suspend: marker, Data 1: money, Data 1: total turns, Data 1: owner name, Data 1: birth year and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 tilemap and 1 raw data range), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 8,148 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+| Other | 1 |
+
+Together the entries span 8,148 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 661 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0b0f8981`, SHA-256 `aba392f0c89ced399fbc3fa2bda2816cf14465761c3dc67fda7451504656b803`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

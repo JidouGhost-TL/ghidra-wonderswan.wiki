@@ -6,9 +6,9 @@
 
 **Sennou Millennium** (Japanese: 線脳 MILLENNIUM) is a WonderSwan game. **Release:** Japan: 16 March 2000. It was probably developed by Kouyousha and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `708288e70b3186f6c0ef07acaef1b50fe6b7ab22`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -54,6 +54,28 @@ The game's save code uses an EEPROM on the cartridge.
 
 **Saved keypad entry:** In a prepared game state, entering 1 and entering 12 changed raw cartridge EEPROM offsets 0x0c and 0x0d, along with the checksum bytes at 0x7e and 0x7f. The game emitted the changed save memory, and a fresh start restored the selected entry.
 The starting state was prepared, rather than reached by playing from the beginning. Only these two entries were checked; this does not establish all accepted characters, maximum length, successful transmission or a ranking-service response.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (4 data tables), stored uncompressed, spanning 64 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 4 |
+
+Together the entries span 64 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 742 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `301436ac`, SHA-256 `6871ec2d91fe3011ef133d1629442d1485b6af8470ee0e71caa160f771cf3210`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Data readers and layouts
 

@@ -6,9 +6,9 @@
 
 **Senkaiden Ni: TV Animation Senkaiden Houshin Engi Yori** (Japanese: 仙界伝 弐 〜TVアニメーション仙界伝封神演義より〜) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Graphic Research and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `df9e831842072d9af613effbee7162229849de58`).
 
-**What's documented here:** 1 password with its effects; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** 1 password with its effects; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -77,6 +77,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** The save is protected by a 15-byte magic marker ("000925190422" + 00 FF 00) at 0x5900 plus a 2-byte rolling checksum at 0x7FFE over bytes 0x5900-0x7FFD: start A=B=0, and for each byte do B=2*B, A+=byte, B+=A (all 8-bit math), storing A then B. Writer 6000:417f-4189, checker 6000:41f5-41ff (subtracts the stored word, valid when zero). If either check fails at boot (6000:0ef0) or on the title screen (5000:0758), the whole 32 KB is cleared and the game starts the opening story with no Continue option; the internal-EEPROM link record has its own 1-byte XOR check.
 
 **What the save holds:** 63 fields are mapped, including live magic, live game area (not the save itself), work memory (not saved), save magic, story flags, inventory item ids, inventory counts, key item ids, key item counts, character records, record: id, record: current HP, record: current EP, record: max HP and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 tilemap), stored uncompressed, spanning 1,008 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+
+Together the entries span 1,008 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 412 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9f35d00f`, SHA-256 `c420f7152a080c88bc7b749868dcb781c14fc333a1e93d934de8bde0afa5d2db`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

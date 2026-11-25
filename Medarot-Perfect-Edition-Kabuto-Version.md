@@ -6,9 +6,9 @@
 
 **Medarot Perfect Edition: Kabuto Version** (Japanese: メダロット・パーフェクトエディション カブトバージョン) is a WonderSwan game. **Release:** Japan: 4 May 1999. It was developed by Natsume and published by Imagineer. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `509e5748e5efdfb56093c78ae886153dd1838215`).
 
-**What's documented here:** how to open Battle setup menu with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Battle setup menu with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -44,6 +44,29 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 - **Test mode** (not reachable yet; lead only)
 - **Sound test** (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 27 non-overlapping entries (9 data tables and 18 raw data ranges), stored uncompressed, spanning 10,466 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 9 |
+| Other | 18 |
+
+Together the entries span 10,466 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 4,025 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/medarot-perfect-edition-kabuto-version/asset-map.json), for the retail ROM with CRC32 `12fb8b28`, SHA-256 `74a5c1880ab91e3044f5407a2ef2b8de6e35aa45d985787c3a150e82274746e3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

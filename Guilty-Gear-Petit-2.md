@@ -6,9 +6,9 @@
 
 **Guilty Gear Petit 2** (Japanese: GUILTY GEAR PETIT2) is a WonderSwan Color game. **Release:** Japan: 27 September 2001. It was probably developed by Arc System Works and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f7aeab6724154f7ef6a389f9f18b7100045e1064`).
 
-**What's documented here:** partial notes on its save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -25,6 +25,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 No checksum over the save blocks was found.
 
 **What the save holds:** 2 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (1 tile set and 2 raw data ranges), stored uncompressed, spanning 14,144 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Other | 2 |
+
+Together the entries span 14,144 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 687 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/guilty-gear-petit-2/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d7a12bd5`, SHA-256 `40f9bb46f566c6b628d31714576ea01b9ff623b46e48312ea700bb5cfc0b8bbe`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

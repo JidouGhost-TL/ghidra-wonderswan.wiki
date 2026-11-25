@@ -6,9 +6,9 @@
 
 **Dicing Knight.** (Japanese: Dicing Knight.) is a WonderSwan Color game. **Release:** Japan: 31 May 2004. It was developed by Platine Dispositif and published by Qute. A WonderWitch homebrew project later published as a retail cartridge by Qute; it is listed here as a WonderWitch retail release. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (256 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1e4d8e8b3d16083968055cc76b604da91fa0a132`).
 
-**What's documented here:** partial notes on its save data; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -48,6 +48,29 @@ The 112-byte `dicedata.dat` file was all zero in all four checked original-game 
 
 **Startup writes:** Earlier startup captures recorded working RAM at `0x2182`–`0x2310` and writes to cartridge SRAM at `0xE082` and `0xE083`.
 These are initialization observations. They do not identify a gameplay field in the named file.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (1 palette and 3 raw data ranges), stored uncompressed, spanning 704 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 1 |
+| Other | 3 |
+
+Together the entries span 704 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 839 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dicing-knight/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `1887389c`, SHA-256 `7310b48132f3d1eb0eec9dd186fb7d2a8151a1f792389abcae55bce93bf0380c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

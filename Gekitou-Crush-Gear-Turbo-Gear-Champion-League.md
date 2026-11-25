@@ -6,9 +6,9 @@
 
 **Gekitou! Crush Gear Turbo: Gear Champion League** (Japanese: 激闘!クラッシュギアTURBO ギアチャンピオンリーグ) is a WonderSwan Color game. **Release:** Japan: 10 August 2002. It was developed by Bandai and published by Wiz. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `1bc1e831b9e2aefc59f2cac5f19f7d22be574fc1`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -52,6 +52,30 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 **Editing club money and saving it:** Keep an untouched cartridge save backup. In Swankit v0.1.1, replace `"DEFINITION"` with this game’s bundled save-definition ID as described in the [Swankit save guide](Swankit-Saves). On a copy named `original.sram`, run `swankit save set "DEFINITION" original.sram --field 16 --value 3500 --output edited.sram`. This updates active club money and its checksum in a separate file. The club schedule changed from ¥3,400 to ¥3,500 in the tested save. From the club menu, choose Save (6th item) and confirm with Yes (はい). The game also made the edited record the previous save. A fresh load kept ¥3,500. Restoring the untouched backup brought back the original save bytes and ¥3,400. In the stale-checksum test, the game restored the older record during startup and showed a warning. After dismissing the warning and choosing Load, the schedule showed ¥5,000.
 Checked with this club-money edit and a save that contained a distinct previous record on the Japanese release.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 19 non-overlapping entries (7 tile sets, 1 tilemap and 11 palettes), stored uncompressed, spanning 2,496 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 7 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 11 |
+
+Together the entries span 2,496 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 4,912 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8a8b827c`, SHA-256 `1bb8766f13874218d0ebda2a73b369fc20601e14d6d9d7a70c69c84b03a3cf66`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

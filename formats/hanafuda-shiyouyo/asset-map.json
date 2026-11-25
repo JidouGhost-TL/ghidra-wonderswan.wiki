@@ -1,0 +1,105 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "4b36f4bfaf14a5bcc9d209acfdd3a2c7d526e9244a1af285538db2b2da4f1e1a",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "title.palette.0c0044",
+      "kind": "palette",
+      "offset": "0xc0044",
+      "length": 224,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "sibling-c2bbe",
+      "kind": "other",
+      "offset": "0xc2bc0",
+      "length": 128,
+      "codec": "ws-lz-word16-msb"
+    },
+    {
+      "id": "stream",
+      "kind": "other",
+      "offset": "0xd00c2",
+      "length": 4048,
+      "codec": "ws-lz-word16-msb"
+    },
+    {
+      "id": "sibling-d1092",
+      "kind": "other",
+      "offset": "0xd1094",
+      "length": 625,
+      "codec": "ws-lz-word16-msb"
+    },
+    {
+      "id": "sibling-d1305",
+      "kind": "other",
+      "offset": "0xd1307",
+      "length": 219,
+      "codec": "ws-lz-word16-msb"
+    },
+    {
+      "id": "load2435.entry2",
+      "kind": "other",
+      "offset": "0xd13e4",
+      "length": 69,
+      "codec": "ws-lz-word16-msb"
+    },
+    {
+      "id": "load2435.entry1",
+      "kind": "other",
+      "offset": "0xd142b",
+      "length": 361,
+      "codec": "ws-lz-word16-msb"
+    },
+    {
+      "id": "load2435.entry3",
+      "kind": "other",
+      "offset": "0xd1596",
+      "length": 812,
+      "codec": "ws-lz-word16-msb"
+    },
+    {
+      "id": "title.tiles.0d19ff",
+      "kind": "tiles",
+      "offset": "0xd19ff",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0d1f56",
+      "kind": "tiles",
+      "offset": "0xd1f56",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0d1fa5",
+      "kind": "tiles",
+      "offset": "0xd1fa5",
+      "length": 16,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    }
+  ]
+}

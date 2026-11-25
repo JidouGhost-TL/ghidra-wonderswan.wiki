@@ -1,0 +1,277 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "43b376896da49f3aa1230ac37794e6f5379e809672cfa9720a03c3382701e69c",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "title.tiles.030000",
+      "kind": "tiles",
+      "offset": "0x30000",
+      "length": 16384,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.043f80",
+      "kind": "tiles",
+      "offset": "0x43f80",
+      "length": 16512,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.06bf80",
+      "kind": "tiles",
+      "offset": "0x6bf80",
+      "length": 16512,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.palette.0a0000",
+      "kind": "palette",
+      "offset": "0xa0000",
+      "length": 512,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "title.palette.0a0a00",
+      "kind": "palette",
+      "offset": "0xa0a00",
+      "length": 512,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "title.palette.0a1fe0",
+      "kind": "palette",
+      "offset": "0xa1fe0",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0xf"
+      }
+    },
+    {
+      "id": "title.scr1.0adc00",
+      "kind": "tilemap",
+      "offset": "0xadc00",
+      "length": 1024,
+      "codec": "raw",
+      "format": {
+        "width": "0x20",
+        "height": "0x10",
+        "entry": "ws-word",
+        "color": true
+      },
+      "relations": {
+        "tiles": [
+          {
+            "id": "title.tiles.0c8000",
+            "at": "0x0",
+            "skip": "0x0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title.scr1.0b0180",
+      "kind": "tilemap",
+      "offset": "0xb0180",
+      "length": 768,
+      "codec": "raw",
+      "format": {
+        "width": "0x20",
+        "height": "0xc",
+        "entry": "ws-word",
+        "color": true
+      },
+      "relations": {
+        "tiles": [
+          {
+            "id": "title.tiles.0c4000",
+            "at": "0x0",
+            "skip": "0x0"
+          },
+          {
+            "id": "title.tiles.0c7340",
+            "at": "0x19a",
+            "skip": "0x0"
+          },
+          {
+            "id": "title.tiles.030000",
+            "at": "0x200",
+            "skip": "0x0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title.scr1.0b2980",
+      "kind": "tilemap",
+      "offset": "0xb2980",
+      "length": 768,
+      "codec": "raw",
+      "format": {
+        "width": "0x20",
+        "height": "0xc",
+        "entry": "ws-word",
+        "color": true
+      },
+      "relations": {
+        "tiles": [
+          {
+            "id": "title.tiles.0c4000",
+            "at": "0x0",
+            "skip": "0x0"
+          },
+          {
+            "id": "title.tiles.0c7340",
+            "at": "0x19a",
+            "skip": "0x0"
+          },
+          {
+            "id": "title.tiles.043f80",
+            "at": "0x1fc",
+            "skip": "0x0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title.scr1.0b7980",
+      "kind": "tilemap",
+      "offset": "0xb7980",
+      "length": 768,
+      "codec": "raw",
+      "format": {
+        "width": "0x20",
+        "height": "0xc",
+        "entry": "ws-word",
+        "color": true
+      },
+      "relations": {
+        "tiles": [
+          {
+            "id": "title.tiles.0c4000",
+            "at": "0x0",
+            "skip": "0x0"
+          },
+          {
+            "id": "title.tiles.06bf80",
+            "at": "0x1fc",
+            "skip": "0x0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title.palette.0bec00",
+      "kind": "palette",
+      "offset": "0xbec00",
+      "length": 512,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "title.tiles.0c4000",
+      "kind": "tiles",
+      "offset": "0xc4000",
+      "length": 13056,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c7340",
+      "kind": "tiles",
+      "offset": "0xc7340",
+      "length": 3264,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0c8000",
+      "kind": "tiles",
+      "offset": "0xc8000",
+      "length": 32768,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "retained-slot-bytes.d5e37",
+      "kind": "data-table",
+      "offset": "0xd5e37",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.d5e47",
+      "kind": "data-table",
+      "offset": "0xd5e47",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "bitmap.signature.F002",
+      "kind": "tiles",
+      "offset": "0xe3bf6",
+      "length": 1216,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "screen.title",
+      "layers": [
+        {
+          "tilemap": "title.scr1.0adc00",
+          "x": 0,
+          "y": 128
+        }
+      ],
+      "back_color": "#000000"
+    }
+  ]
+}

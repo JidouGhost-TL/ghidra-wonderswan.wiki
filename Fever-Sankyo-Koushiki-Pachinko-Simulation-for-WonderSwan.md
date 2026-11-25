@@ -6,9 +6,9 @@
 
 **Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan** (Japanese: FEVER SANKYO公式パチンコシミュレーション for ワンダースワン) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was developed by Bec and published by Interbec. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (128 bytes). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f26b0215c49e04cb8ef6f031b627dff6a49d2015`).
 
-**What's documented here:** partial notes on its save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -34,6 +34,28 @@ No checksum over the save blocks was found.
 Save code (segment:offset): writes `f000:0454`; reads `f000:03ae`.
 
 **What the save holds:** 19 fields are mapped, including r57a_gap057a, r58e_, ra7c_0a7c, ra7c_0a7e, ra7c_0a, ra7c_gap0a.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 48 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+
+Together the entries span 48 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 630 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8922dd0b`, SHA-256 `1c063e2168a1a3bc32e47419722f2604d23fbb8aac72c58516714642a4a6f312`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

@@ -6,9 +6,9 @@
 
 **Chou Aniki: Otoko no Tamafuda** (Japanese: 超兄貴 男の魂札) is a WonderSwan game. **Release:** Japan: 10 February 2000. It was developed by C.P. Brain and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 4 ([retail ROM](Glossary#retail-rom) SHA-1 `eb538b82c5516fae8ce38778e41fb118aa5c830f`).
 
-**What's documented here:** how to open Fight test (闘う！テスト), Sound test (サウンドテスト) with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Fight test (闘う！テスト), Sound test (サウンドテスト) with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -80,6 +80,28 @@ A hidden entry "サウンドテスト" on the GAME MODE SELECT screen. It opens 
 ### Ruled-out leads
 
 - **Link error message 通信エラー (not a debug feature):** Not a debug feature: the normal "通信エラー" message the game shows when a link-cable connection fails.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 48 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 3 |
+
+Together the entries span 48 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 616 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/chou-aniki-otoko-no-tamafuda/asset-map.json), for the retail ROM with CRC32 `7fff2520`, SHA-256 `137ab3729e16935f7190f99d74ec5cb46f864410aa78fbbf35d65248459d82c6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

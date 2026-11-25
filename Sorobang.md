@@ -6,9 +6,9 @@
 
 **Sorobang** (Japanese: そろばんぐ) is a WonderSwan Color game. **Release:** Japan: 9 December 2000. It was probably developed by Mechanic Arms and published by Kaga Tech. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `983582fe8d18839df30b6d29fb75780a9e32f4ec`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -51,6 +51,30 @@ swankit save decode "Sorobang_Japan_Rev_1" "<save-file>" --json
 The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 
 **What the save holds:** 15 fields are mapped, including magic, rank tables, controls, block type, difficulty, sound select, sound test, bgm off, bgm seg, checksum, last mode, n/a.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 13 non-overlapping entries (5 tilemaps, 7 data tables and 1 raw data range), stored uncompressed, spanning 6,160 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 5 |
+| Data tables | 7 |
+| Other | 1 |
+
+Together the entries span 6,160 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 2,562 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sorobang/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

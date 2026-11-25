@@ -6,9 +6,9 @@
 
 **Uchuu Senkan Yamato** (Japanese: 宇宙戦艦ヤマト) is a WonderSwan Color game. **Release:** Japan: 8 February 2001. It was published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `dd1878279a6667fb66dd1ac44a2cdb9a5acbe415`).
 
-**What's documented here:** how to open Developer debug menu, Combat setup editor and combat demo, Event debug mode, Bonus sound and demo test and more with a patch from this page; how its code entry works; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Combat setup editor and combat demo, Event debug mode, Bonus sound and demo test and more with a patch from this page; how its code entry works; a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -218,6 +218,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each file record starts with a 16-bit check word: the low byte is the XOR of the 0x1A3 bytes after it and the high byte is their 8-bit sum (computed by c000:CA85); the suspend record uses the same scheme over 0xCEE bytes (c000:CE42). A record counts as valid only when the check word matches and the next 6 bytes read "YAMATO" (c000:CAC6/c000:CE5A). At power-on (c000:CD4F, called from reset 4000:4222) a file that fails is restored from its backup copy, a good file refreshes its backup, and a file whose backup fails too is erased.
 
 **What the save holds:** 51 fields are mapped, including file1 check, file1 magic, f1 stage, f1 turn, f1 units pct, f1 days left, f1 year, f1 month, f1 day, f1 materials, f1 crew, f1 lost, file, file1 backup and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (5 data tables), stored uncompressed, spanning 80 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 5 |
+
+Together the entries span 80 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 934 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/asset-map.json), for the retail ROM with CRC32 `5793bdda`, SHA-256 `68cda4b6bcfd9abdea53c4313d1b84ef7c41986f9909d55dc315f7a41a44ecb8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

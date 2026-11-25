@@ -1,0 +1,21 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "d155676d0c1a6f8615e89d5319aed2fc6aae774d5d96618b24f67af2aadacd58",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "bounded-packed4-216d3e",
+      "kind": "tiles",
+      "offset": "0x216d3e",
+      "length": 384,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "packed",
+        "width": 4
+      }
+    }
+  ]
+}

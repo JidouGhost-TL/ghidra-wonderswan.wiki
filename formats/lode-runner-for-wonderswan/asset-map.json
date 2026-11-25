@@ -1,0 +1,33 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "79c91774cb8038dd16269957cb4e2c7401b38033bb16e4949b1a4bc0bb5776ea",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "grid-body.992e9",
+      "kind": "tilemap",
+      "offset": "0x992e9",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "grid-body.9a553",
+      "kind": "tilemap",
+      "offset": "0x9a553",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    }
+  ]
+}

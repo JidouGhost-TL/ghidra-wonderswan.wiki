@@ -6,9 +6,9 @@
 
 **Terrors 2** (Japanese: TERRORS2) is a WonderSwan Color game. **Release:** Japan: 21 December 2000. It was developed by Megas and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9532113e14b03c95f034c015168e21273d42eff1`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -46,6 +46,30 @@ The game's save code uses an EEPROM on the cartridge.
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:8f18`; reads `4000:8fec`.
 
 **What the save holds:** 38 fields are mapped, including magic, bookmark present, chapter, scene, text speed, one hand mode, check group, background picture, story vars 0, story vars 7, text delay base, scene history, history tail, history length and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 8 non-overlapping entries (5 tile sets, 1 tilemap and 2 palettes), stored uncompressed, spanning 20,880 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 5 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 2 |
+
+Together the entries span 20,880 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 7,699 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/terrors-2/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9bd8f08c`, SHA-256 `ebd9b2d7d60ffa16674598703471a404ca9020d4efe8ceaae287804854c92b31`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 

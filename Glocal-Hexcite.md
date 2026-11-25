@@ -6,9 +6,9 @@
 
 **Glocal Hexcite** (Japanese: グローカルヘキサイト) is a WonderSwan game. **Release:** Japan: 29 June 2000. It was developed by Gu Inc and published by Kaga Tech. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `837528b9d95e309f7b1e8c4ffd46ca3e2b68a5a3`).
 
-**What's documented here:** how to open Sound test with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Sound test with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -37,6 +37,31 @@ SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
 **What you should see:** SOUND TEST screen (SOUND1-4 rows: BGM and SE numbers).
 
 **How to leave:** not recorded; switching the console off always works.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 60 non-overlapping entries (53 tile sets, 2 tilemaps, 1 palette and 4 data tables), stored uncompressed, spanning 9,056 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 53 |
+| Tilemaps (screen layouts) | 2 |
+| Palettes | 1 |
+| Data tables | 4 |
+
+Together the entries span 9,056 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 17,480 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/glocal-hexcite/asset-map.json), for the retail ROM with CRC32 `4aed3911`, SHA-256 `fd1cb0ae7ebc0a76c221ad9ab692a39fd48c47175097d9a1bbe87a7976d5b4ea`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

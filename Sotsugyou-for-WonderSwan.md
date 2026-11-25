@@ -6,9 +6,9 @@
 
 **Sotsugyou for WonderSwan** (Japanese: 卒業 〜Graduation〜 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 16 December 1999. It was probably developed by Imageworks and published by Bandai Visual. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `e461762566d529d1b103f119da50353902d180d7`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -50,6 +50,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each slot starts with a 16-bit check word equal to 1 plus the byte sum of the 0x56D bytes from slot+0x002 to slot+0x56E (computed by f000:188b, stored by the save writer f000:1832). A slot whose stored word differs from the recomputed sum is treated as empty and shown as unused on the slot list (f000:4ae7); the loader itself (f000:185e) does no checking. The gallery flags and new-game counter outside the slots are unprotected, and power-on only checks the "Graduation" signature, wiping all SRAM if it is missing (f000:1a56).
 
 **What the save holds:** 76 fields are mapped, including live checksum, signature, live state, slot, slot checksum, slot signature, slot people, person basic, person applied, person memory, person languages, person popularity, person refinement, person stamina and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 6 non-overlapping entries (3 tile sets and 3 data tables), stored uncompressed, spanning 8,176 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Data tables | 3 |
+
+Together the entries span 8,176 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,343 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sotsugyou-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `f016dfe1`, SHA-256 `e961e568ccd453a4412362598c251aa6592d63d5995f75275f438886963b1141`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

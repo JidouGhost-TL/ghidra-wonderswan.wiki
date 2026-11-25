@@ -6,17 +6,41 @@
 
 **Rockman & Forte: Mirai kara no Chousensha** (Japanese: ロックマン&フォルテ 未来からの挑戦者) is a WonderSwan game. **Release:** Japan: 28 October 1999 (date not certain). It was probably developed by Lay-Up and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `9f8829aa8ea523e8370cbb2acd2acce056bb7958`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f000212.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f000212.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f001932.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f001932.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f002832.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f002832.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f003012.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f003012.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006242.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006242.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a> <a href="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006422.png"><img src="images/rockman-and-forte-mirai-kara-no-chousensha/opening/f006422.png" width="224" alt="Rockman & Forte: Mirai kara no Chousensha screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 22 pictures: [screenshot gallery](Rockman-and-Forte-Mirai-kara-no-Chousensha-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 37 non-overlapping entries (26 tile sets, 3 tilemaps, 1 palette, 3 data tables and 4 raw data ranges), stored uncompressed, spanning 17,309 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 26 |
+| Tilemaps (screen layouts) | 3 |
+| Palettes | 1 |
+| Data tables | 3 |
+| Other | 4 |
+
+Together the entries span 17,309 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 10,240 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-and-forte-mirai-kara-no-chousensha/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `cd206a9e`, SHA-256 `41eb61e88ce4d4dd9f5e1ad02b18c7b9f4c856ea9ee4cac0bb0e58ea4bd14604`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

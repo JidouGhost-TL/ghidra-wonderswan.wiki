@@ -6,9 +6,9 @@
 
 **Inuyasha: Fuuun Emaki** (Japanese: 犬夜叉 〜風雲絵巻〜) is a WonderSwan Color game. **Release:** Japan: 27 July 2002. It was developed and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `99d5bdde193685a1d09ea73bb79a54b4da82625d`).
 
-**What's documented here:** how to open Developer test program with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer test program with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -82,6 +82,30 @@ The game's save code uses battery-backed SRAM on the cartridge.
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `4000:834d`; reads `4000:84f8`.
 
 **What the save holds:** 30 fields are mapped, including working memory (low), map location, check value, char record +00 (x5), char level (x5), char record +06  +0D (x5), char XP to next level (x5), map point +08 (x40), working memory (mid), working memory (high, includes live copies).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (1 tilemap, 1 palette and 5 data tables), stored uncompressed, spanning 1,184 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 1 |
+| Data tables | 5 |
+
+Together the entries span 1,184 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 1,407 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-fuuun-emaki/asset-map.json), for the retail ROM with CRC32 `3ff5791f`, SHA-256 `e4237ca54a45664e1915c5b353613d2f972610074b6a7078d434f8820c37a74b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

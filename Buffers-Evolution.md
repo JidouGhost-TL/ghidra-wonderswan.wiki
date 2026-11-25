@@ -6,9 +6,9 @@
 
 **Buffers Evolution** (Japanese: BUFFERS EVOLUTION) is a WonderSwan game. **Release:** Japan: 9 December 1999. It was developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `35eea568f756bacf533bb9aaad7e3239ba00e411`).
 
-**What's documented here:** its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -23,6 +23,30 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Unused second-player START flag**: A leftover second input-reading routine, probably from a two-player or link mode. If it were active and START were held, it would set an internal flag, but nothing in the game reads that flag, so no visible effect is known. (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 10 non-overlapping entries (4 tile sets, 5 data tables and 1 raw data range), stored uncompressed, spanning 9,360 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Data tables | 5 |
+| Other | 1 |
+
+Together the entries span 9,360 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,018 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/buffers-evolution/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `b25a0635`, SHA-256 `3e8f7111578e0734cf94e963a54e03398fc45a41ffef037ac3062438fe54218a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 

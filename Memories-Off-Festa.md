@@ -6,9 +6,9 @@
 
 **Memories Off Festa** (Japanese: Memories Off Festa) is a WonderSwan Color game. **Release:** Japan: 8 March 2001. It was probably developed and published by KID. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `f47b4ab9197999bbec351750601baa20fbbd7177`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -52,6 +52,32 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each of the two save blocks (5-byte story, 68-byte collection) plus its backup carries a 2-byte header: 8-bit sum then 8-bit XOR of the payload, written by the save routine (f000:2855) and rechecked on load (f000:2874); on mismatch the game falls back to the backup copy, and if both fail it treats the block as empty (range-checking code at ROM 0x1c81c8/0x1c821f also validates collection values). Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 25 fields are mapped, including progress sum, progress xor, story chapter, heroine, last match result, progress backup check, progress backup, collection sum, collection xor, last heroine, collection backup check, collection backup, scratch hand check, not used.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 84 non-overlapping entries (6 tile sets, 1 tilemap, 6 palettes, 3 data tables and 68 raw data ranges), stored uncompressed, spanning 57,300 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 6 |
+| Tilemaps (screen layouts) | 1 |
+| Palettes | 6 |
+| Data tables | 3 |
+| Other | 68 |
+
+Together the entries span 57,300 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 13,920 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/memories-off-festa/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8e123373`, SHA-256 `fb92b456af9a1c81a117c090e22cb6603860c8ea42193c53acc2619f39a64a12`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

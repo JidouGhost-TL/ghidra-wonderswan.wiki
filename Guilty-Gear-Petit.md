@@ -6,17 +6,41 @@
 
 **Guilty Gear Petit** (Japanese: GUILTY GEAR PETIT) is a WonderSwan Color game. **Release:** Japan: 25 January 2001. It was developed by Arc System Works and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6d8f8fd330f32374b55cf6b998196a7db2131073`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/guilty-gear-petit/opening/f000052.png"><img src="images/guilty-gear-petit/opening/f000052.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f000520.png"><img src="images/guilty-gear-petit/opening/f000520.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/title-menus/f000202.png"><img src="images/guilty-gear-petit/title-menus/f000202.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f001756.png"><img src="images/guilty-gear-petit/opening/f001756.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f002476.png"><img src="images/guilty-gear-petit/opening/f002476.png" width="224" alt="Guilty Gear Petit screenshot"></a> <a href="images/guilty-gear-petit/opening/f003078.png"><img src="images/guilty-gear-petit/opening/f003078.png" width="224" alt="Guilty Gear Petit screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 57 pictures: [screenshot gallery](Guilty-Gear-Petit-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 47 non-overlapping entries (17 tile sets, 3 tilemaps, 2 palettes and 25 raw data ranges), stored uncompressed, spanning 18,903 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 17 |
+| Tilemaps (screen layouts) | 3 |
+| Palettes | 2 |
+| Other | 25 |
+| Known pointers to them | 1 |
+
+Together the entries span 18,903 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 11,462 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/guilty-gear-petit/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9750bc2a`, SHA-256 `852173c1b40914c7df7b0f52e8fff3e5673002933415cdf025258155fbb7ad50`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

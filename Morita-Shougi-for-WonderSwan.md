@@ -6,9 +6,9 @@
 
 **Morita Shougi for WonderSwan** (Japanese: 森田将棋 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 22 December 1999. It was probably developed and published by Yuki Enterprise. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3ce41c90cfc1d53a89ade2c88e0b16cdc92c0268`).
 
-**What's documented here:** partial notes on its save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -25,6 +25,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 No checksum over the save blocks was found.
 
 **What the save holds:** 13 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 raw data ranges), stored uncompressed, spanning 8,224 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 2 |
+
+Together the entries span 8,224 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 478 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/morita-shougi-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d675c265`, SHA-256 `3bfeaff71feac8f1f5357bced007d71ae23333b968b85151584d0ebf5681a8b7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Controls
 

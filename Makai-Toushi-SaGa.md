@@ -6,9 +6,9 @@
 
 **Makai Toushi SaGa** (Japanese: 魔界塔士Sa・Ga) is a WonderSwan Color game. **Release:** Japan: 20 March 2002. It was probably developed by Aspect and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `6b7a9b810c932974cbda4de7178cf0ea5a90e628`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -51,6 +51,31 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save file is protected by a 16-bit byte-sum checksum (sum of its 0x439 body bytes mod 0x10000, stored little-endian right after the body) plus a 2-byte marker 1B E4 at body offset 0x435, written by 4000:6A0C via 4000:6A48 and checked by 4000:69E1 called from the loader 4000:69A4. On mismatch or a bad marker the loader retries the backup copy 0xCB1 bytes later and reports the file empty (EMPTY) when both fail; erasing writes zeros with sum+1 so the check fails (4000:6A62/6A96). The single byte at 0x3300 (last file) has no checksum; values above 2 are treated as 0 (4000:6B04).
 
 **What the save holds:** 46 fields are mapped, including work area, last file, files, m1 name, m1 hp, m1 max hp, m1 hearts, m1 items, m, money, event bits ae, max floor, current floor, play time and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 28 non-overlapping entries (13 tile sets, 5 tilemaps, 8 palettes and 2 raw data ranges), stored uncompressed, spanning 81,800 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 13 |
+| Tilemaps (screen layouts) | 5 |
+| Palettes | 8 |
+| Other | 2 |
+
+Together the entries span 81,800 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 8,060 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/makai-toushi-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `1b6f5f30`, SHA-256 `73af12f588d1653519d4a76aee1a125a5571c6a57fc052f12ee7a07a84c8d65d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

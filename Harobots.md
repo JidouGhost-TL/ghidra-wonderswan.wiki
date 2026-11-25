@@ -6,9 +6,9 @@
 
 **Harobots** (Japanese: Harobots 〜ハロボッツ〜) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Sunrise. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `ecbaf210f92c75a55df9dff4777ea364596ae0c9`).
 
-**What's documented here:** partial notes on its save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -25,6 +25,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 No checksum over the save blocks was found.
 
 **What the save holds:** 2 fields are mapped; their meanings are not named yet.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (2 tilemaps and 2 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 6,926 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 2 |
+| Other | 2 |
+
+Together the entries span 6,926 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 1,149 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/harobots/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `f75ce82c`, SHA-256 `e6d10623aae6746e78b8edd4b284496950dadc04372f8118800eff672dd55f20`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

@@ -1,0 +1,123 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "3ec68e02fa964383d6a0792aca7e53ab005e17a768a8546eb6dc5ed482db7c29",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "title.palette.000f34",
+      "kind": "palette",
+      "offset": "0xf34",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "tiles.24339",
+      "kind": "tiles",
+      "offset": "0x24339",
+      "length": 166,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2b00",
+        "prehistory": "zero-until-start"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.0297f3",
+      "kind": "tiles",
+      "offset": "0x297f3",
+      "length": 48,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "tiles.3d4627",
+      "kind": "tiles",
+      "offset": "0x3d4627",
+      "length": 2724,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2cc0",
+        "prehistory": "zero-until-start"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "tiles.3d5d07",
+      "kind": "tiles",
+      "offset": "0x3d5d07",
+      "length": 1207,
+      "codec": "ws-lzss-u16-zero",
+      "codec_params": {
+        "destination": "0x2010",
+        "prehistory": "zero-until-start"
+      },
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.3d69d0",
+      "kind": "tiles",
+      "offset": "0x3d69d0",
+      "length": 784,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.3d6ff4",
+      "kind": "tiles",
+      "offset": "0x3d6ff4",
+      "length": 784,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "title.tiles.3dbebd",
+      "kind": "tiles",
+      "offset": "0x3dbebd",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 2,
+        "layout": "planar",
+        "width": "0x10"
+      }
+    },
+    {
+      "id": "trace.raw.3f0140.80.20",
+      "kind": "other",
+      "offset": "0x3f0140",
+      "length": 32,
+      "codec": "raw"
+    }
+  ]
+}

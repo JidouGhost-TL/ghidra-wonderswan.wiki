@@ -6,17 +6,39 @@
 
 **Run=Dim: Return to Earth** (Japanese: RUN＝DIM －Return of Earth－) is a WonderSwan Color game. **Release:** Japan: 7 February 2002. It was developed by Digital Dream. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3a41a3b8fc126da07e2a82c21056a45c15efbc98`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/run-dim-return-to-earth/opening/f000112.png"><img src="images/run-dim-return-to-earth/opening/f000112.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f000292.png"><img src="images/run-dim-return-to-earth/opening/f000292.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/title-menus/f000640.png"><img src="images/run-dim-return-to-earth/title-menus/f000640.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f000800.png"><img src="images/run-dim-return-to-earth/opening/f000800.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f001076.png"><img src="images/run-dim-return-to-earth/opening/f001076.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a> <a href="images/run-dim-return-to-earth/opening/f001256.png"><img src="images/run-dim-return-to-earth/opening/f001256.png" width="224" alt="Run=Dim: Return to Earth screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 55 pictures: [screenshot gallery](Run-Dim-Return-to-Earth-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 26 non-overlapping entries (11 tile sets, 6 palettes and 9 raw data ranges), stored uncompressed, spanning 73,479 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 11 |
+| Palettes | 6 |
+| Other | 9 |
+
+Together the entries span 73,479 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 10,621 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/run-dim-return-to-earth/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `15c4552e`, SHA-256 `7bbc2da2d01eb1db63fcd0f88ac4b5a199946230ffeef1c853f4fbcf37ad7e69`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Technical notes
 

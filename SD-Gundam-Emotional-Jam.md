@@ -6,9 +6,9 @@
 
 **SD Gundam: Emotional Jam** (Japanese: SDガンダム エモーショナルジャム) is a WonderSwan game. **Release:** Japan: 27 May 1999. It was developed by Tom Create and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `ae54a1f8916a2d37a1e0c82c5a9b5d8fe0eeae51`).
 
-**What's documented here:** how to open Developer debug menu, Battle setup, Map viewers, Sound test and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu, Battle setup, Map viewers, Sound test and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -191,6 +191,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. Validity is a 10-byte magic 'ｺﾝﾃｨﾆｭｰ･OK' at SRAM 0x5E60, written last by the save routine (e000:cb17) and compared against ROM e000:cba1 by the checker (e000:caed), with a mismatch or blank memory making the title Continue option do nothing; a separate 20-byte format signature at 0x7FEC is checked at reset (e000:c920), and on mismatch the whole 32 KB is wiped and reformatted (e000:c960).
 
 **What the save holds:** 51 fields are mapped, including live battle state, resume magic, resume screen, scenario number, funds side, income structures, income record7 trunc, turns left, battle state, unlock flags, format signature, not used.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 5 non-overlapping entries (5 data tables), stored uncompressed, spanning 80 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 5 |
+
+Together the entries span 80 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 934 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-emotional-jam/asset-map.json), for the retail ROM with CRC32 `ae83f873`, SHA-256 `abf1d29c1e1ea37e21757911e4c062c206b4c609368b323bc0ee51e005f3b432`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

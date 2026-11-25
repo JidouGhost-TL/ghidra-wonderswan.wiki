@@ -1,0 +1,51 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "moero.resolver40.19.raw",
+      "kind": "other",
+      "offset": "0xd000e",
+      "length": 8192,
+      "codec": "raw"
+    },
+    {
+      "id": "moero.resolver40.20.raw",
+      "kind": "other",
+      "offset": "0xd2010",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "moero.w3d.ctx1.raw",
+      "kind": "other",
+      "offset": "0xd2492",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "moero.resolver40.24.raw",
+      "kind": "other",
+      "offset": "0xd2914",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "moero.resolver40.23.raw",
+      "kind": "other",
+      "offset": "0xd2d96",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "moero.resolver40.22.raw",
+      "kind": "other",
+      "offset": "0xd3218",
+      "length": 1840,
+      "codec": "raw"
+    }
+  ]
+}

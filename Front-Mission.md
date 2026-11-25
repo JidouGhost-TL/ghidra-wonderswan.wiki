@@ -6,9 +6,9 @@
 
 **Front Mission** (Japanese: FRONT MISSION) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Tom Create and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `3c752694ab651f9a00ccd39c334a2e3ff78f5cb2`).
 
-**What's documented here:** how to open Developer debug menu (scene select) with a patch from this page; how to reach Debug quick-start code (Y4+X1+A) in the unmodified game; how its code entry works; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu (scene select) with a patch from this page; how to reach Debug quick-start code (Y4+X1+A) in the unmodified game; how its code entry works; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Passwords and codes](#passwords-and-codes) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -127,6 +127,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each 0x740-byte record starts with a 16-bit checksum - the sum of the 0x39f little-endian words covering record bytes +2..+0x73f, modulo 0x10000, stored at record+0 - written by the save routine (f000:acfe inline loop at ad61), checked for every used slot at power-on (f000:ab30 via f000:acc9) and again before loading (f000:b03d), with a mismatch marking the slot empty. The suspend battle block 0x4cea-0x58f1 and the header 0x7d32-0x7e8d are not checksummed. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 40 fields are mapped, including work memory, occupancy scratch, suspend: battle units, suspend: unit present, suspend: unit map column/row, suspend: unit link byte, suspend: turn number, suspend: map dimensions, suspend: extra table copy, record checksum, money, hero name, mission number, mech records and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 palette and 1 font), stored uncompressed, spanning 2,176 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Palettes | 1 |
+| Fonts | 1 |
+
+Together the entries span 2,176 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 687 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/asset-map.json), for the retail ROM with CRC32 `2f9e2560`, SHA-256 `d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

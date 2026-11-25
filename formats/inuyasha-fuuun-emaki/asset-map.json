@@ -1,0 +1,67 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "e4237ca54a45664e1915c5b353613d2f972610074b6a7078d434f8820c37a74b",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "grid-body.111d98",
+      "kind": "tilemap",
+      "offset": "0x111d98",
+      "length": 1008,
+      "codec": "raw",
+      "format": {
+        "width": 28,
+        "height": 18,
+        "entry": "ws-word"
+      }
+    },
+    {
+      "id": "palette.stored.bounded",
+      "kind": "palette",
+      "offset": "0x112188",
+      "length": 96,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": 0
+      }
+    },
+    {
+      "id": "retained-slot-bytes.3f0c58",
+      "kind": "data-table",
+      "offset": "0x3f0c58",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f0ca8",
+      "kind": "data-table",
+      "offset": "0x3f0ca8",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f0cb8",
+      "kind": "data-table",
+      "offset": "0x3f0cb8",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f0cd8",
+      "kind": "data-table",
+      "offset": "0x3f0cd8",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.3f0cf8",
+      "kind": "data-table",
+      "offset": "0x3f0cf8",
+      "length": 16,
+      "codec": "raw"
+    }
+  ]
+}

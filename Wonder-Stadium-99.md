@@ -6,17 +6,41 @@
 
 **Wonder Stadium '99** (Japanese: ワンダースタジアム'99) is a WonderSwan game. **Release:** Japan: 30 September 1999. It was probably developed by Namco and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `bb138765346d9f4d77615444d090b1328a59818a`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/wonder-stadium-99/opening/f000172.png"><img src="images/wonder-stadium-99/opening/f000172.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/opening/f000352.png"><img src="images/wonder-stadium-99/opening/f000352.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/opening/f000390.png"><img src="images/wonder-stadium-99/opening/f000390.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/title-menus/f000914.png"><img src="images/wonder-stadium-99/title-menus/f000914.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/title-menus/f001094.png"><img src="images/wonder-stadium-99/title-menus/f001094.png" width="224" alt="Wonder Stadium '99 screenshot"></a> <a href="images/wonder-stadium-99/title-menus/f001810.png"><img src="images/wonder-stadium-99/title-menus/f001810.png" width="224" alt="Wonder Stadium '99 screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 41 pictures: [screenshot gallery](Wonder-Stadium-99-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 24 non-overlapping entries (4 tile sets, 12 tilemaps, 1 palette, 4 data tables and 3 raw data ranges), stored uncompressed, spanning 40,675 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 4 |
+| Tilemaps (screen layouts) | 12 |
+| Palettes | 1 |
+| Data tables | 4 |
+| Other | 3 |
+
+Together the entries span 40,675 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 6,469 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonder-stadium-99/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `e252919d`, SHA-256 `cecd8be24f3c9c3665bc4752bae0726aa002d360384dc619a147b3038c62f5c2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

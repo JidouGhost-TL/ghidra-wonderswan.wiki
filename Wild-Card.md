@@ -6,9 +6,9 @@
 
 **Wild Card** (Japanese: ワイルドカード) is a WonderSwan Color game. **Release:** Japan: 29 March 2001. It was probably developed by Square and published by Squaresoft. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ea878a485a20abd5251065fd66e82d9d8b8a669d`).
 
-**What's documented here:** how to open Developer select menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer select menu with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -95,6 +95,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each game file and the suspend snapshot end with the text CS and a 48-bit checksum - the sum of every 16-bit little-endian word in the block (tag included), stored as three words (low, carry, carry-of-carry) - covering file offsets 0x000-0xDEF and stored at file offset 0xDF8 for files (code f000:0911 writes it, f000:095a checks it), or covering 0x2A50-0x7F3F and stored at 0x7F48 for the suspend snapshot (f000:0a37 / f000:0af5). A slot loads only if its tag reads THISAREAISUSED!! and the checksum matches (tag compare f000:0e58); otherwise the title offers no Load/Continue for it, and the header and shared album have no checksum. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 52 fields are mapped, including signature, last file, build date, file1 tag, file1 album flags, file1 play time, file1 check magic, file1 checksum, file, suspend tag, suspend play time, suspend check magic, suspend checksum, album tag and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,216 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 1,216 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 305 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wild-card/asset-map.json), for the retail ROM with CRC32 `d9401f0a`, SHA-256 `a1e11189ae0c15494379ae1611b285997d302a451f3233270c4ce9d8ad126c11`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Controls
 

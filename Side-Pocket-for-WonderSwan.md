@@ -6,9 +6,9 @@
 
 **Side Pocket for WonderSwan** (Japanese: サイドポケット for ワンダースワン) is a WonderSwan game. **Release:** Japan: 25 November 1999. It was probably developed and published by Data East. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `4a756dab81e0101475dc2e5494270f3df7dac1e6`).
 
-**What's documented here:** how to open Sound test with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Sound test with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -47,6 +47,29 @@ A plain "SOUND NO." screen left in the game that plays its music and sound numbe
 <table>
 <tr><td valign="top"><a href="images/side-pocket-for-wonderswan/debug/sp-sound-test.png"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test.png" width="224" alt="SOUND NO. 0000 at power-on"></a><br><sub>SOUND NO. 0000 at power-on</sub></td><td valign="top"><a href="images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png"><img src="images/side-pocket-for-wonderswan/debug/sp-sound-test-0002.png" width="224" alt="X1 twice: SOUND NO. 0002 (A plays it)"></a><br><sub>X1 twice: SOUND NO. 0002 (A plays it)</sub></td></tr>
 </table>
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 data table and 1 raw data range), stored uncompressed, spanning 1,040 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 1 |
+| Other | 1 |
+
+Together the entries span 1,040 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 466 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/side-pocket-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `8655269e`, SHA-256 `91ec6ae70d59e6f7c9de1018ed44ec3f06e3d8a9bf15c6b0b6b07c5088d2d072`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

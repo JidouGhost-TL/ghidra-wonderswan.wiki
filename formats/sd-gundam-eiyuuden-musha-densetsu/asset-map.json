@@ -1,0 +1,2121 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7",
+    "size": 4194304
+  },
+  "assets": [
+    {
+      "id": "eiyuu-reader.01af23",
+      "kind": "tiles",
+      "offset": "0x1af23",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.01af43",
+      "kind": "tiles",
+      "offset": "0x1af43",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.01b123",
+      "kind": "tiles",
+      "offset": "0x1b123",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.01b143",
+      "kind": "tiles",
+      "offset": "0x1b143",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d365",
+      "kind": "tiles",
+      "offset": "0x25d365",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d385",
+      "kind": "tiles",
+      "offset": "0x25d385",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d3a5",
+      "kind": "tiles",
+      "offset": "0x25d3a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d3c5",
+      "kind": "tiles",
+      "offset": "0x25d3c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d3e5",
+      "kind": "tiles",
+      "offset": "0x25d3e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d405",
+      "kind": "tiles",
+      "offset": "0x25d405",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d425",
+      "kind": "tiles",
+      "offset": "0x25d425",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d445",
+      "kind": "tiles",
+      "offset": "0x25d445",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d465",
+      "kind": "tiles",
+      "offset": "0x25d465",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d485",
+      "kind": "tiles",
+      "offset": "0x25d485",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d4a5",
+      "kind": "tiles",
+      "offset": "0x25d4a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d4c5",
+      "kind": "tiles",
+      "offset": "0x25d4c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d4e5",
+      "kind": "tiles",
+      "offset": "0x25d4e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d505",
+      "kind": "tiles",
+      "offset": "0x25d505",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d525",
+      "kind": "tiles",
+      "offset": "0x25d525",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d5a5",
+      "kind": "tiles",
+      "offset": "0x25d5a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d5c5",
+      "kind": "tiles",
+      "offset": "0x25d5c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d5e5",
+      "kind": "tiles",
+      "offset": "0x25d5e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d605",
+      "kind": "tiles",
+      "offset": "0x25d605",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d625",
+      "kind": "tiles",
+      "offset": "0x25d625",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d645",
+      "kind": "tiles",
+      "offset": "0x25d645",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d665",
+      "kind": "tiles",
+      "offset": "0x25d665",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d685",
+      "kind": "tiles",
+      "offset": "0x25d685",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d6a5",
+      "kind": "tiles",
+      "offset": "0x25d6a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d6c5",
+      "kind": "tiles",
+      "offset": "0x25d6c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d6e5",
+      "kind": "tiles",
+      "offset": "0x25d6e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d705",
+      "kind": "tiles",
+      "offset": "0x25d705",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d725",
+      "kind": "tiles",
+      "offset": "0x25d725",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d745",
+      "kind": "tiles",
+      "offset": "0x25d745",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d765",
+      "kind": "tiles",
+      "offset": "0x25d765",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d7e5",
+      "kind": "tiles",
+      "offset": "0x25d7e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d805",
+      "kind": "tiles",
+      "offset": "0x25d805",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d825",
+      "kind": "tiles",
+      "offset": "0x25d825",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d845",
+      "kind": "tiles",
+      "offset": "0x25d845",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d865",
+      "kind": "tiles",
+      "offset": "0x25d865",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d885",
+      "kind": "tiles",
+      "offset": "0x25d885",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d8a5",
+      "kind": "tiles",
+      "offset": "0x25d8a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d8c5",
+      "kind": "tiles",
+      "offset": "0x25d8c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d8e5",
+      "kind": "tiles",
+      "offset": "0x25d8e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d905",
+      "kind": "tiles",
+      "offset": "0x25d905",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d925",
+      "kind": "tiles",
+      "offset": "0x25d925",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d945",
+      "kind": "tiles",
+      "offset": "0x25d945",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d965",
+      "kind": "tiles",
+      "offset": "0x25d965",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d985",
+      "kind": "tiles",
+      "offset": "0x25d985",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d9a5",
+      "kind": "tiles",
+      "offset": "0x25d9a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d9c5",
+      "kind": "tiles",
+      "offset": "0x25d9c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25d9e5",
+      "kind": "tiles",
+      "offset": "0x25d9e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25da05",
+      "kind": "tiles",
+      "offset": "0x25da05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25da25",
+      "kind": "tiles",
+      "offset": "0x25da25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25da45",
+      "kind": "tiles",
+      "offset": "0x25da45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25da65",
+      "kind": "tiles",
+      "offset": "0x25da65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25da85",
+      "kind": "tiles",
+      "offset": "0x25da85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25daa5",
+      "kind": "tiles",
+      "offset": "0x25daa5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dac5",
+      "kind": "tiles",
+      "offset": "0x25dac5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dae5",
+      "kind": "tiles",
+      "offset": "0x25dae5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25db05",
+      "kind": "tiles",
+      "offset": "0x25db05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25db25",
+      "kind": "tiles",
+      "offset": "0x25db25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25db45",
+      "kind": "tiles",
+      "offset": "0x25db45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25db65",
+      "kind": "tiles",
+      "offset": "0x25db65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25db85",
+      "kind": "tiles",
+      "offset": "0x25db85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dba5",
+      "kind": "tiles",
+      "offset": "0x25dba5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dbc5",
+      "kind": "tiles",
+      "offset": "0x25dbc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dbe5",
+      "kind": "tiles",
+      "offset": "0x25dbe5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dc05",
+      "kind": "tiles",
+      "offset": "0x25dc05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dc25",
+      "kind": "tiles",
+      "offset": "0x25dc25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dc45",
+      "kind": "tiles",
+      "offset": "0x25dc45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dc65",
+      "kind": "tiles",
+      "offset": "0x25dc65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dca5",
+      "kind": "tiles",
+      "offset": "0x25dca5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dcc5",
+      "kind": "tiles",
+      "offset": "0x25dcc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dce5",
+      "kind": "tiles",
+      "offset": "0x25dce5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dd05",
+      "kind": "tiles",
+      "offset": "0x25dd05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dd25",
+      "kind": "tiles",
+      "offset": "0x25dd25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dd45",
+      "kind": "tiles",
+      "offset": "0x25dd45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dd65",
+      "kind": "tiles",
+      "offset": "0x25dd65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dd85",
+      "kind": "tiles",
+      "offset": "0x25dd85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dda5",
+      "kind": "tiles",
+      "offset": "0x25dda5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ddc5",
+      "kind": "tiles",
+      "offset": "0x25ddc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dde5",
+      "kind": "tiles",
+      "offset": "0x25dde5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25de05",
+      "kind": "tiles",
+      "offset": "0x25de05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25de25",
+      "kind": "tiles",
+      "offset": "0x25de25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25de45",
+      "kind": "tiles",
+      "offset": "0x25de45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25de65",
+      "kind": "tiles",
+      "offset": "0x25de65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25de85",
+      "kind": "tiles",
+      "offset": "0x25de85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dea5",
+      "kind": "tiles",
+      "offset": "0x25dea5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dec5",
+      "kind": "tiles",
+      "offset": "0x25dec5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dee5",
+      "kind": "tiles",
+      "offset": "0x25dee5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25df05",
+      "kind": "tiles",
+      "offset": "0x25df05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25df25",
+      "kind": "tiles",
+      "offset": "0x25df25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25df45",
+      "kind": "tiles",
+      "offset": "0x25df45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25df65",
+      "kind": "tiles",
+      "offset": "0x25df65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25df85",
+      "kind": "tiles",
+      "offset": "0x25df85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dfa5",
+      "kind": "tiles",
+      "offset": "0x25dfa5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dfc5",
+      "kind": "tiles",
+      "offset": "0x25dfc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25dfe5",
+      "kind": "tiles",
+      "offset": "0x25dfe5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e005",
+      "kind": "tiles",
+      "offset": "0x25e005",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e025",
+      "kind": "tiles",
+      "offset": "0x25e025",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e045",
+      "kind": "tiles",
+      "offset": "0x25e045",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e065",
+      "kind": "tiles",
+      "offset": "0x25e065",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e085",
+      "kind": "tiles",
+      "offset": "0x25e085",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e0a5",
+      "kind": "tiles",
+      "offset": "0x25e0a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e0c5",
+      "kind": "tiles",
+      "offset": "0x25e0c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e0e5",
+      "kind": "tiles",
+      "offset": "0x25e0e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e105",
+      "kind": "tiles",
+      "offset": "0x25e105",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e125",
+      "kind": "tiles",
+      "offset": "0x25e125",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e145",
+      "kind": "tiles",
+      "offset": "0x25e145",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e165",
+      "kind": "tiles",
+      "offset": "0x25e165",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e185",
+      "kind": "tiles",
+      "offset": "0x25e185",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e1a5",
+      "kind": "tiles",
+      "offset": "0x25e1a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e1c5",
+      "kind": "tiles",
+      "offset": "0x25e1c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e9c5",
+      "kind": "tiles",
+      "offset": "0x25e9c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25e9e5",
+      "kind": "tiles",
+      "offset": "0x25e9e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ea05",
+      "kind": "tiles",
+      "offset": "0x25ea05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ea25",
+      "kind": "tiles",
+      "offset": "0x25ea25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ea45",
+      "kind": "tiles",
+      "offset": "0x25ea45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ea65",
+      "kind": "tiles",
+      "offset": "0x25ea65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ea85",
+      "kind": "tiles",
+      "offset": "0x25ea85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eaa5",
+      "kind": "tiles",
+      "offset": "0x25eaa5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eac5",
+      "kind": "tiles",
+      "offset": "0x25eac5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eae5",
+      "kind": "tiles",
+      "offset": "0x25eae5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eb05",
+      "kind": "tiles",
+      "offset": "0x25eb05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eb25",
+      "kind": "tiles",
+      "offset": "0x25eb25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eb45",
+      "kind": "tiles",
+      "offset": "0x25eb45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eb65",
+      "kind": "tiles",
+      "offset": "0x25eb65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eb85",
+      "kind": "tiles",
+      "offset": "0x25eb85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eba5",
+      "kind": "tiles",
+      "offset": "0x25eba5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ebc5",
+      "kind": "tiles",
+      "offset": "0x25ebc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ebe5",
+      "kind": "tiles",
+      "offset": "0x25ebe5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ec05",
+      "kind": "tiles",
+      "offset": "0x25ec05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ec25",
+      "kind": "tiles",
+      "offset": "0x25ec25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ec45",
+      "kind": "tiles",
+      "offset": "0x25ec45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ec65",
+      "kind": "tiles",
+      "offset": "0x25ec65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ec85",
+      "kind": "tiles",
+      "offset": "0x25ec85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eca5",
+      "kind": "tiles",
+      "offset": "0x25eca5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ecc5",
+      "kind": "tiles",
+      "offset": "0x25ecc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ece5",
+      "kind": "tiles",
+      "offset": "0x25ece5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ed05",
+      "kind": "tiles",
+      "offset": "0x25ed05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ed25",
+      "kind": "tiles",
+      "offset": "0x25ed25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ed45",
+      "kind": "tiles",
+      "offset": "0x25ed45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ed65",
+      "kind": "tiles",
+      "offset": "0x25ed65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ed85",
+      "kind": "tiles",
+      "offset": "0x25ed85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eda5",
+      "kind": "tiles",
+      "offset": "0x25eda5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25edc5",
+      "kind": "tiles",
+      "offset": "0x25edc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ede5",
+      "kind": "tiles",
+      "offset": "0x25ede5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ee05",
+      "kind": "tiles",
+      "offset": "0x25ee05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ee25",
+      "kind": "tiles",
+      "offset": "0x25ee25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ee45",
+      "kind": "tiles",
+      "offset": "0x25ee45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ee65",
+      "kind": "tiles",
+      "offset": "0x25ee65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ee85",
+      "kind": "tiles",
+      "offset": "0x25ee85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eea5",
+      "kind": "tiles",
+      "offset": "0x25eea5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eec5",
+      "kind": "tiles",
+      "offset": "0x25eec5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25eee5",
+      "kind": "tiles",
+      "offset": "0x25eee5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ef05",
+      "kind": "tiles",
+      "offset": "0x25ef05",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ef25",
+      "kind": "tiles",
+      "offset": "0x25ef25",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ef45",
+      "kind": "tiles",
+      "offset": "0x25ef45",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ef65",
+      "kind": "tiles",
+      "offset": "0x25ef65",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25ef85",
+      "kind": "tiles",
+      "offset": "0x25ef85",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25efa5",
+      "kind": "tiles",
+      "offset": "0x25efa5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25efc5",
+      "kind": "tiles",
+      "offset": "0x25efc5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25efe5",
+      "kind": "tiles",
+      "offset": "0x25efe5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f005",
+      "kind": "tiles",
+      "offset": "0x25f005",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f025",
+      "kind": "tiles",
+      "offset": "0x25f025",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f045",
+      "kind": "tiles",
+      "offset": "0x25f045",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f065",
+      "kind": "tiles",
+      "offset": "0x25f065",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f085",
+      "kind": "tiles",
+      "offset": "0x25f085",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f0a5",
+      "kind": "tiles",
+      "offset": "0x25f0a5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f0c5",
+      "kind": "tiles",
+      "offset": "0x25f0c5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f0e5",
+      "kind": "tiles",
+      "offset": "0x25f0e5",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f105",
+      "kind": "tiles",
+      "offset": "0x25f105",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f125",
+      "kind": "tiles",
+      "offset": "0x25f125",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f145",
+      "kind": "tiles",
+      "offset": "0x25f145",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f165",
+      "kind": "tiles",
+      "offset": "0x25f165",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    },
+    {
+      "id": "eiyuu-reader.25f185",
+      "kind": "tiles",
+      "offset": "0x25f185",
+      "length": 32,
+      "codec": "raw",
+      "format": {
+        "bpp": 4,
+        "layout": "planar",
+        "width": 1
+      }
+    }
+  ]
+}

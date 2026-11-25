@@ -6,9 +6,9 @@
 
 **Gunpey** (Japanese: GUNPEY) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was developed by Koto Laboratory and published by Bandai. The cartridge header declares [EEPROM](Glossary#eeprom) on the cartridge (2 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `ee4b777f029bac9561e60c19407d08360e733822`).
 
-**What's documented here:** how to open 8 × 16 graphic viewer, 8 × 32 graphic viewer, Sound test, Test selector with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open 8 × 16 graphic viewer, 8 × 32 graphic viewer, Sound test, Test selector with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -97,6 +97,31 @@ Hex test selector 0-F (0-D test runner, E sound test, F 8x32 viewer).
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Test mode** (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 18 non-overlapping entries (7 tile sets, 1 palette, 3 data tables and 7 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 21,651 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 7 |
+| Palettes | 1 |
+| Data tables | 3 |
+| Other | 7 |
+
+Together the entries span 21,651 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 4,105 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey/asset-map.json), for the retail ROM with CRC32 `a1656bbb`, SHA-256 `98d4c8b823c797117f8132eef713ad1d249aba0394f899e7664c5b0d076227a7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 

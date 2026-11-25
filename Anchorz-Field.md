@@ -6,17 +6,38 @@
 
 **Anchorz Field** (Japanese: アンカーズ・フィールド) is a WonderSwan game. **Release:** Japan: 24 June 1999. It was developed and published by Sammy. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `06447c248afce04c4f4a1c3b5f7a4ab6f383c94b`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/anchorz-field/opening/f000072.png"><img src="images/anchorz-field/opening/f000072.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000252.png"><img src="images/anchorz-field/title-menus/f000252.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000392.png"><img src="images/anchorz-field/title-menus/f000392.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000524.png"><img src="images/anchorz-field/title-menus/f000524.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000654.png"><img src="images/anchorz-field/title-menus/f000654.png" width="224" alt="Anchorz Field screenshot"></a> <a href="images/anchorz-field/title-menus/f000784.png"><img src="images/anchorz-field/title-menus/f000784.png" width="224" alt="Anchorz Field screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 21 pictures: [screenshot gallery](Anchorz-Field-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1,033 non-overlapping entries (1,032 tile sets and 1 palette), stored uncompressed, spanning 17,648 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1,032 |
+| Palettes | 1 |
+
+Together the entries span 17,648 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 242,930 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/anchorz-field/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `425eb893`, SHA-256 `be4c0b4e565a27e678637bb0cb739a958d02cb5f375d61ee02294d4425b42852`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

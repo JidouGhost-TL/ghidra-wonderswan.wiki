@@ -1,0 +1,41 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "7310b48132f3d1eb0eec9dd186fb7d2a8151a1f792389abcae55bce93bf0380c",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "title.palette.000000",
+      "kind": "palette",
+      "offset": "0x0",
+      "length": 512,
+      "codec": "raw",
+      "format": {
+        "palette_format": "rgb444",
+        "palette_index": "0x0"
+      }
+    },
+    {
+      "id": "trace.raw.183b20.d1a.40",
+      "kind": "other",
+      "offset": "0x183b20",
+      "length": 64,
+      "codec": "raw"
+    },
+    {
+      "id": "trace.raw.183b60.d1a.40",
+      "kind": "other",
+      "offset": "0x183b60",
+      "length": 64,
+      "codec": "raw"
+    },
+    {
+      "id": "trace.raw.1e4260.c76.40",
+      "kind": "other",
+      "offset": "0x1e4260",
+      "length": 64,
+      "codec": "raw"
+    }
+  ]
+}

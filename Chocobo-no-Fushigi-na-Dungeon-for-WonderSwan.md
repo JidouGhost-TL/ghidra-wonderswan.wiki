@@ -6,17 +6,37 @@
 
 **Chocobo no Fushigi na Dungeon for WonderSwan** (Japanese: チョコボの不思議なダンジョン for ワンダースワン) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `f7a65e95a8e97f35ec2419897ad96af1e1d49676`).
 
-**What's documented here:** screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-No hidden features, passwords or save format are documented for this game yet.
-
-Contents: [Screenshots](#screenshots) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Graphics and text](#graphics-and-text) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
 <a href="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/opening/f022572.png"><img src="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/opening/f022572.png" width="224" alt="Chocobo no Fushigi na Dungeon for WonderSwan screenshot"></a> <a href="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000092.png"><img src="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000092.png" width="224" alt="Chocobo no Fushigi na Dungeon for WonderSwan screenshot"></a> <a href="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000326.png"><img src="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000326.png" width="224" alt="Chocobo no Fushigi na Dungeon for WonderSwan screenshot"></a> <a href="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000578.png"><img src="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000578.png" width="224" alt="Chocobo no Fushigi na Dungeon for WonderSwan screenshot"></a> <a href="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000906.png"><img src="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f000906.png" width="224" alt="Chocobo no Fushigi na Dungeon for WonderSwan screenshot"></a> <a href="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f004328.png"><img src="images/chocobo-no-fushigi-na-dungeon-for-wonderswan/title-menus/f004328.png" width="224" alt="Chocobo no Fushigi na Dungeon for WonderSwan screenshot"></a>
 
 Emulator screenshots of the unmodified game, from power-on and the first menus. All 37 pictures: [screenshot gallery](Chocobo-no-Fushigi-na-Dungeon-for-WonderSwan-Screenshots).
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 4 non-overlapping entries (4 data tables), stored uncompressed, spanning 64 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 4 |
+
+Together the entries span 64 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 782 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/chocobo-no-fushigi-na-dungeon-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `aa53971d`, SHA-256 `41145e71bd30ffc0b4e74b7b443c226546e28aba3c6ae1f4a262df0eb60e481c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Technical notes
 

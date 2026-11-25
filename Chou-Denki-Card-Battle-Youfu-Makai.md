@@ -6,9 +6,9 @@
 
 **Chou Denki Card Battle: Youfu Makai** (Japanese: KAPPA GAMES 超伝奇カードバトル「妖符魔界」菊地秀行) is a WonderSwan game. **Release:** Japan: 16 December 1999. It was probably developed and published by Kobunsha. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 3 ([retail ROM](Glossary#retail-rom) SHA-1 `c4436a59fd830ba6af2d63462f71e1ab1cfa3212`).
 
-**What's documented here:** partial notes on its save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -25,6 +25,29 @@ The game's save code uses battery-backed SRAM on the cartridge.
 No checksum over the save blocks was found.
 
 **What the save holds:** 16 fields are mapped, including st0100_, st0100_gap, st0100_011d, st0100_011f, st1000_gap, st1006_gap, st100c_gap100c.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (1 tilemap and 1 raw data range), stored uncompressed, spanning 2,016 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tilemaps (screen layouts) | 1 |
+| Other | 1 |
+
+Together the entries span 2,016 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 570 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/chou-denki-card-battle-youfu-makai/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `56e2c069`, SHA-256 `7180a30de6aa08ff7af4286fa97ce558112e6387a8317c0691b20bb2ea65ed0a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 

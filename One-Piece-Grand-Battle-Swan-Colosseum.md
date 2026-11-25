@@ -6,9 +6,9 @@
 
 **One Piece: Grand Battle Swan Colosseum** (Japanese: From TV animation ONE PIECE グランドバトル 〜スワンコロシアム〜) is a WonderSwan Color game. **Release:** Japan: 12 July 2002. It was developed by Dimps and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `01e765bf356cdcb413bfd27c6321f7449465766a`).
 
-**What's documented here:** how to open Link cable test, Build version screen, Stage select (battle test) with a patch from this page; screenshots and technical notes.
+**What's documented here:** how to open Link cable test, Build version screen, Stage select (battle test) with a patch from this page; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -104,6 +104,32 @@ A developer screen that lists 12 stages, each started by its own button: STAGE01
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Developer switch names (no way in)**: The game still holds the names of 12 developer switches, such as skipping scenes, showing everything, playing every sound, a fixed random seed, a maximum gauge setting and a link-play counter. The code that reads these switches has not been found, so they cannot be turned on yet. (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 17 non-overlapping entries (5 tile sets, 4 tilemaps, 1 palette, 6 data tables and 1 raw data range), stored uncompressed, spanning 31,152 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 5 |
+| Tilemaps (screen layouts) | 4 |
+| Palettes | 1 |
+| Data tables | 6 |
+| Other | 1 |
+
+Together the entries span 31,152 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 9,404 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-grand-battle-swan-colosseum/asset-map.json), for the retail ROM with CRC32 `f8a1dd2b`, SHA-256 `f6d9727a3183bd8b9a9a4765f8437c07c232935219cf4907b993d4b23b4cffb7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

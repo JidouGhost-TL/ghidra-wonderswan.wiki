@@ -6,9 +6,9 @@
 
 **Pro Mahjong Kiwame for WonderSwan** (Japanese: プロ麻雀 極 for ワンダースワン) is a WonderSwan game. **Release:** Japan: 7 October 1999. It was developed and published by Athena. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (8 KB). This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `32013a7a745a3aa2fd63cc9427c5e1f2635655ed`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -56,6 +56,29 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** None. The save is protected only by the two magic bytes "KW" at SRAM 0000: at power-on 4000:0102-0104 compares SRAM word 0 with 0x574B and, on mismatch, 4000:010c wipes SRAM 0000-1FFF and boots as a new player (no checksum, sum or CRC exists anywhere: the boot reads only the magic, then loads individual fields on demand).
 
 **What the save holds:** 76 fields are mapped, including magic, player name, player level, tip pages seen, turn counter, type A, match scores, type A, work memory (task slots), work memory (screen backup), work memory (sprite backup), suspend valid, type A, game step at suspend, opponents, seat order, match type and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 7 non-overlapping entries (1 tile set and 6 data tables), stored uncompressed, spanning 2,208 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Data tables | 6 |
+
+Together the entries span 2,208 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 1,307 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pro-mahjong-kiwame-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `90f7e6d6`, SHA-256 `a547e38c34c31c4a9380e6f8fed1246f7889c0257c2e024fc2a2df0db9871be7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

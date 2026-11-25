@@ -1,0 +1,86 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "20462e3ad8728b4a12b83bcfc22777c7dc0de1f585e11a9c7cbec04170635e49",
+    "size": 2097152
+  },
+  "assets": [
+    {
+      "id": "namco-byte-c-153fda",
+      "kind": "pcm",
+      "offset": "0x153fe3",
+      "length": 16779,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 12000
+      }
+    },
+    {
+      "id": "namco-byte-c-159f73",
+      "kind": "pcm",
+      "offset": "0x159f7c",
+      "length": 2211,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 12000
+      }
+    },
+    {
+      "id": "namco-byte-c-169f8c",
+      "kind": "pcm",
+      "offset": "0x169f95",
+      "length": 3208,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 12000
+      }
+    },
+    {
+      "id": "namco-byte-c-16e3c9",
+      "kind": "pcm",
+      "offset": "0x16e3d2",
+      "length": 4320,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 12000
+      }
+    },
+    {
+      "id": "namco-byte-c-170000",
+      "kind": "pcm",
+      "offset": "0x170009",
+      "length": 3806,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 12000
+      }
+    },
+    {
+      "id": "namco-byte-c-1758b6",
+      "kind": "pcm",
+      "offset": "0x1758bf",
+      "length": 12080,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 12000
+      }
+    },
+    {
+      "id": "namco-byte-c-18802b",
+      "kind": "pcm",
+      "offset": "0x188034",
+      "length": 1756,
+      "codec": "raw",
+      "format": {
+        "sample_rate": 12000
+      }
+    },
+    {
+      "id": "raw-copy",
+      "kind": "other",
+      "offset": "0x1f037c",
+      "length": 1216,
+      "codec": "raw"
+    }
+  ]
+}

@@ -6,9 +6,9 @@
 
 **Super Robot Taisen Compact 2 Dai-1-bu: Chijou Gekidou Hen** (Japanese: スーパーロボット大戦COMPACT2 第1部:地上激動編) is a WonderSwan game. **Release:** Japan: 30 March 2000. It was developed by TOSE and published by Banpresto. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `e6911e5bb0a742ba299e05b20ee81f2faa4854a5`).
 
-**What's documented here:** how to open Battle setup screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Battle setup screen with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -66,6 +66,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** Each slot is protected by a 16-bit sum of little-endian words (carry dropped): the battle save covers 404E-5F1D with the sum stored at 5F22, and each Data slot covers its first 0ED0h bytes. The whole save area 404E-7D7D is additionally covered by an area checksum stored twice (404C and 7D86), computed by d000:AF68 (slots/area) and c000:27A2 (records/area). A slot counts as used only when its marker equals the 007Bh signature (5F20/6E02/7CE4, checked by d000:AF08) and its checksum matches; at power-on d000:ADFE requires both signatures (404A/7D84) and both area sums to match, otherwise it rewrites every slot to empty (markers FFFF) and recomputes the area sums.
 
 **What the save holds:** 69 fields are mapped, including work memory, signature, area checksum, battle save: money, battle save: cursor row, battle save: cursor column, battle save: total turns, battle save: owner name, battle save: owner birth year, battle save: owner birth month, battle save: owner birth day, battle save: owner sex, battle save: owner blood type, battle save: marker and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 raw data ranges), stored uncompressed, spanning 4,096 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 2 |
+
+Together the entries span 4,096 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 470 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/asset-map.json), for the retail ROM with CRC32 `782877bc`, SHA-256 `fec0f1c16c2892d41c00655e498b1373b21eca0c1bd2ee33c37ae42e2a8e5588`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Controls
 

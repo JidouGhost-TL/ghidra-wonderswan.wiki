@@ -6,9 +6,9 @@
 
 **Wizardry Scenario 1: Proving Grounds of the Mad Overlord** (Japanese: ウィザードリィ シナリオ1 狂王の試練場) is a WonderSwan Color game. **Release:** Japan: 1 March 2001. It was developed by Sting and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `c1ad383d337dba8a63295cfb8c7ca8470c893c67`).
 
-**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** a sample save file and the full save format, with C structs and a parser; its online (WonderGate) features; where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Online features](#online-features) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -53,6 +53,28 @@ The game's save code uses battery-backed SRAM on the cartridge.
 **Checksum:** The save is protected by a 32-bit plain sum: the unsigned sum of all 0x1190 bytes from 0x2FC2 to 0x4151 is stored little-endian at 0x4152 (computed in BX:AX by 2000:4D18, stored by 2000:4D3F after every roster or setting change; the backup copy carries its own sum at 0x54B2). At power-on 2000:4A60 checks two signatures (WANDER SWAN WIZ1 at 0x2FB2, 2000BANDAI/STING at 0x7FF0) plus this sum: if all pass, play continues; if the signatures pass but the sum fails, the backup is verified and copied back (2000:4D80); if a signature is bad, the whole 32 KiB is wiped and a fresh roster is generated.
 
 **What the save holds:** 53 fields are mapped, including work area low, signature, roster, rec name, rec level, rec hp, rec hp max, rec ac base, rec ac mods, rec ac, rec stats, rec alignment, rec age, rec race and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 2 non-overlapping entries (2 data tables), stored uncompressed, spanning 32 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Data tables | 2 |
+
+Together the entries span 32 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 478 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `15e55706`, SHA-256 `db323701819927473e4f8d3c732fa2b843ba6b8b260bfe454d92d82f7d537ff5`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Graphics format findings
 

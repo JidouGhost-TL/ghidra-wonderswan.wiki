@@ -6,9 +6,9 @@
 
 **SD Gundam Eiyuuden: Musha Densetsu** (Japanese: SDガンダム英雄伝 武者伝説) is a WonderSwan Color game. **Release:** Japan: 15 March 2001. It was developed by Bec and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `d8097e25431f0ad5183b2479ee0837599677a300`).
 
-**What's documented here:** how to open Fixed test battle with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Fixed test battle with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -73,6 +73,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save copy is protected by a 16-bit byte sum (sum of all 0x424 + 0x658 = 2666 data bytes, markers excluded, mod 0x10000) stored little-endian right after the 'C' marker (slot 0 at 0x1777, slot 1 at 0x21F8), plus three marker bytes 'B'/'E'/'C' framing the two blocks. On mismatch (or a bad marker) the verify handler (d000:9136, event command 0x2C) jumps execution to its fail address instead of continuing, so the continue option cannot load that copy.
 
 **What the save holds:** 58 fields are mapped, including work memory low, live party block, slot0 marker B, slot0 world block, obj x, obj tile x, obj facing, slot0 marker E, slot0 party block, party members, unit records, unit hp, unit hp max, unit en and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 176 non-overlapping entries (176 tile sets), stored uncompressed, spanning 5,632 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 176 |
+
+Together the entries span 5,632 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 41,002 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/asset-map.json), for the retail ROM with CRC32 `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

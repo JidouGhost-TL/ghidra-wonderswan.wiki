@@ -6,9 +6,9 @@
 
 **Arc the Lad: Kishin Fukkatsu** (Japanese: アークザラッド 機神復活) is a WonderSwan Color game. **Release:** Japan: 4 July 2002. It was probably developed by TOSE and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Japan ([retail ROM](Glossary#retail-rom) SHA-1 `68981c05d8118d4189100eed462ee6639328dc59`).
 
-**What's documented here:** how to open Developer debug menu (DEBUG MODE SELECT), Battle setup (BATTLE DEBUG MODE), Effect viewer (EFFECT DEBUG MODE), Map and character warp (MAP & CHARA DEBUG MODE) and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Developer debug menu (DEBUG MODE SELECT), Battle setup (BATTLE DEBUG MODE), Effect viewer (EFFECT DEBUG MODE), Map and character warp (MAP & CHARA DEBUG MODE) and more with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -214,6 +214,28 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 **Checksum:** Each save file and the suspend slot end with a plain 16-bit sum of all their bytes from the slot start (including the 8-byte marker) through the last data byte, stored little-endian in the 2 bytes right after the data (file 1: sum of 0020-0595 stored at 0596). It is computed at f000:32fa, written at f000:3255 and checked at f000:31f9; a file whose marker or sum mismatches is treated as empty. Verified by recomputing it over real saves made by playing.
 
 **What the save holds:** 66 fields are mapped, including signature, file marker, location, window colour, party, item counts, money high, money low, play time: hours, play time: minutes, play time: seconds, play time: 1/76 s, party tile X, party tile Y and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,216 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Other | 1 |
+
+Together the entries span 1,216 of the ROM's 8,388,608 bytes.
+
+**Download the map:** [asset map (JSON, 305 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/arc-the-lad-kishin-fukkatsu/asset-map.json), for the retail ROM with CRC32 `e2317345`, SHA-256 `72cb46a4e8212405cf290ac6843a93b81acea70d380439b60f5223a02004c837`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
 
 ## Controls
 

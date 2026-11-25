@@ -1,0 +1,198 @@
+{
+  "schema": "swankit-asset-map/1",
+  "rom": {
+    "sha256": "74a5c1880ab91e3044f5407a2ef2b8de6e35aa45d985787c3a150e82274746e3",
+    "size": 1048576
+  },
+  "assets": [
+    {
+      "id": "kabuto.ctx1.raw",
+      "kind": "other",
+      "offset": "0x71ac",
+      "length": 2208,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.resolver40.15.raw",
+      "kind": "other",
+      "offset": "0xe65d6",
+      "length": 336,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.resolver40.16.raw",
+      "kind": "other",
+      "offset": "0xe6729",
+      "length": 616,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.resolver40.17.raw",
+      "kind": "other",
+      "offset": "0xe6bff",
+      "length": 812,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a09.raw",
+      "kind": "other",
+      "offset": "0xe80bd",
+      "length": 288,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a08.raw",
+      "kind": "other",
+      "offset": "0xe81e0",
+      "length": 348,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a01.raw",
+      "kind": "other",
+      "offset": "0xe97a7",
+      "length": 504,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a02.raw",
+      "kind": "other",
+      "offset": "0xe99a2",
+      "length": 504,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.ctx2.raw",
+      "kind": "other",
+      "offset": "0xeb9ad",
+      "length": 96,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.ctx3.raw",
+      "kind": "other",
+      "offset": "0xeba10",
+      "length": 96,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.resolver40.13.raw",
+      "kind": "other",
+      "offset": "0xecef5",
+      "length": 1008,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.resolver40.14.raw",
+      "kind": "other",
+      "offset": "0xed2e8",
+      "length": 1008,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a10.raw",
+      "kind": "other",
+      "offset": "0xed6db",
+      "length": 98,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a03.raw",
+      "kind": "other",
+      "offset": "0xed740",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a04.raw",
+      "kind": "other",
+      "offset": "0xedbc3",
+      "length": 1152,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a05.raw",
+      "kind": "other",
+      "offset": "0xee046",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a06.raw",
+      "kind": "other",
+      "offset": "0xee058",
+      "length": 32,
+      "codec": "raw"
+    },
+    {
+      "id": "kabuto.w3a07.raw",
+      "kind": "other",
+      "offset": "0xee07a",
+      "length": 48,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1b49",
+      "kind": "data-table",
+      "offset": "0xf1b49",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1b69",
+      "kind": "data-table",
+      "offset": "0xf1b69",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1b79",
+      "kind": "data-table",
+      "offset": "0xf1b79",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1b89",
+      "kind": "data-table",
+      "offset": "0xf1b89",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1b99",
+      "kind": "data-table",
+      "offset": "0xf1b99",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1ba9",
+      "kind": "data-table",
+      "offset": "0xf1ba9",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1be9",
+      "kind": "data-table",
+      "offset": "0xf1be9",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1bf9",
+      "kind": "data-table",
+      "offset": "0xf1bf9",
+      "length": 16,
+      "codec": "raw"
+    },
+    {
+      "id": "retained-slot-bytes.f1c09",
+      "kind": "data-table",
+      "offset": "0xf1c09",
+      "length": 16,
+      "codec": "raw"
+    }
+  ]
+}

@@ -6,9 +6,9 @@
 
 **Digimon Ver. WonderSwan** (Japanese: デジタルモンスター Ver. ワンダースワン) is a WonderSwan game. **Release:** Hong Kong: release date unknown. It was probably developed by SIMS and published by Bandai. The cartridge header declares battery-backed [SRAM](Glossary#sram) on the cartridge (32 KB). This page documents one cartridge version. **Version:** Hong Kong, English text ([retail ROM](Glossary#retail-rom) SHA-1 `5cc59ec1687fe83ec5fb048d3dfc37849747df34`).
 
-**What's documented here:** how to open Creature parameter editor with a patch from this page; a sample save file and the full save format, with C structs and a parser; screenshots and technical notes.
+**What's documented here:** how to open Creature parameter editor with a patch from this page; a sample save file and the full save format, with C structs and a parser; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -69,6 +69,30 @@ The game's save code uses battery-backed SRAM on the cartridge.
 Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): writes `d000:6b61`; reads `d000:6c45`.
 
 **What the save holds:** 69 fields are mapped, including work area (not save data), copy A: start mark, copy A: data length, copy A: game data, copy A: end mark, copy A: check value, copy B: start mark, copy B: data length, copy B: game data, copy B: end mark, copy B: check value, clock: sub-second, clock: seconds, clock: minutes and more.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 11 non-overlapping entries (1 tile set, 2 tilemaps and 8 raw data ranges), stored uncompressed, spanning 8,020 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 1 |
+| Tilemaps (screen layouts) | 2 |
+| Other | 8 |
+
+Together the entries span 8,020 of the ROM's 2,097,152 bytes.
+
+**Download the map:** [asset map (JSON, 2,035 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/asset-map.json), for the retail ROM with CRC32 `94ea6ffc`, SHA-256 `93fbc61d92336a6f276c918815b095696d4d16f18f92bc77483ec58eac54587e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 

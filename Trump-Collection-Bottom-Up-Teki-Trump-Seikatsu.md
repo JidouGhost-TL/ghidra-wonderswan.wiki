@@ -6,9 +6,9 @@
 
 **Trump Collection: Bottom-Up Teki Trump Seikatsu** (Japanese: トランプコレクション ボトムアップ的トランプ生活) is a WonderSwan game. **Release:** Japan: 1 July 1999. It was probably developed and published by Bottom Up. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `9313e6d7090e91cca0304dc450b2f2f87329ae7a`).
 
-**What's documented here:** partial notes on its save data; screenshots and technical notes.
+**What's documented here:** partial notes on its save data; where selected resources are stored, with a map for extracting them; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Save data](#save-data) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -32,6 +32,32 @@ No checksum over the save blocks was found.
 Save code (segment:offset): writes `8000:5c8f`; reads `8000:59c7`, `8000:5a0a`, `8000:5c62`.
 
 **What the save holds:** 8 fields are mapped, including owner_gap008b(contains var_0098,var_0099,var_009a), ieep_00c, ieep_gap00ca.
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 22 non-overlapping entries (8 tile sets, 6 tilemaps, 1 palette and 7 raw data ranges), stored uncompressed, spanning 25,193 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 8 |
+| Tilemaps (screen layouts) | 6 |
+| Palettes | 1 |
+| Other | 7 |
+| Known pointers to them | 38 |
+
+Together the entries span 25,193 of the ROM's 1,048,576 bytes.
+
+**Download the map:** [asset map (JSON, 14,545 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-bottom-up-teki-trump-seikatsu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c283ec5f`, SHA-256 `b5ef4cd44f5201f64e7f83a16f159638b209c31322ea28e5b810c085a13fc65d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 

@@ -6,9 +6,9 @@
 
 **Densha de Go!** (Japanese: 電車でGO!) is a WonderSwan game. **Release:** Japan: 4 March 1999. It was developed and published by Taito. The cartridge header declares no save memory. This page documents one cartridge version. **Version:** Japan, revision 1 ([retail ROM](Glossary#retail-rom) SHA-1 `d3da0ae529c6f78162682141154a95879f288ca7`).
 
-**What's documented here:** developer leftovers found in the code; screenshots and technical notes.
+**What's documented here:** where selected resources are stored, with a map for extracting them; developer leftovers found in the code; screenshots and technical notes.
 
-Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
+Contents: [Screenshots](#screenshots) · [Hidden features and debug menus](#hidden-features-and-debug-menus) · [Graphics and text](#graphics-and-text) · [Controls](#controls) · [Technical notes](#technical-notes) · back to [all games](Home)
 
 ## Screenshots
 
@@ -23,6 +23,31 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 Lead only, not a usable feature. A working route has not been documented; these entries do not count toward feature totals or labels.
 
 - **Cheat code** (2 leads) (not reachable yet; lead only)
+
+## Graphics and text
+
+This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
+This download has been checked for extraction. Screen composition and editing are separate workflows.
+
+**What the map covers:** Verified map with 10 non-overlapping entries (3 tile sets, 1 palette, 5 data tables and 1 raw data range), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 4,794 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+
+| What | Entries |
+|---|---|
+| Tile sets | 3 |
+| Palettes | 1 |
+| Data tables | 5 |
+| Other | 1 |
+
+Together the entries span 4,794 of the ROM's 4,194,304 bytes.
+
+**Download the map:** [asset map (JSON, 2,246 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/densha-de-go/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `b62e5dd0`, SHA-256 `4f68c09f93cce8ef4aa600394f22f8a14825e0fdbad4f4a13d799fdd08a6067b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+```sh
+swankit assets verify "<rom>" "asset-map.json" --json
+swankit assets extract "<rom>" "asset-map.json" "out-dir"
+```
+
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
