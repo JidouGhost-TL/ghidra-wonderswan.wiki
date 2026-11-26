@@ -38,3 +38,7 @@
 - [Scripts](Scripts)
 - [FAQ and troubleshooting](FAQ)
 - [Contributing](Contributing)
+
+**Community**
+
+- [Discord](https://discord.gg/VswKtaKyhv)

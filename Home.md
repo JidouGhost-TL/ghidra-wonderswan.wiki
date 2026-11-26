@@ -19,3 +19,7 @@ The [Ghidra extension](Extension-Home) loads WonderSwan cartridges and provides 
 Research covers 204 cartridge versions. The wiki documents password entry for 18 versions and has save notes or a format for 141. Browse the [English game index](Games) or the [Japanese game index](Japanese-Index).
 
 [About this wiki](About) explains the evidence behind the pages. The [Glossary](Glossary) defines technical terms.
+
+## Community & Support
+
+Come discuss the wonders of WonderSwan RE, modding, etc... also the best way to report issues or bugs, or ask for help on your own project: [Join our Discord](https://discord.gg/VswKtaKyhv) (`https://discord.gg/VswKtaKyhv`).
