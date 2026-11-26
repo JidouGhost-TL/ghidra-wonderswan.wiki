@@ -24,12 +24,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/alchemist-marie-and-elie-futari-no-atelier/alchemist-marie-and-elie-futari-no-atelier.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+**Editing status:** Tested edit: slot.money (field 14), 5000 to 5100, only with a later build (not released yet). Give it as `--value` `5100`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Alchemist_Marie_Elie_-_Futari_no_Atelier_Japan" "<save-file>" --json
+swankit save set "Alchemist_Marie_Elie_-_Futari_no_Atelier_Japan" "<save-file>" --field 14 --value 5100 --output "<edited-save>"   # Swankit v0.1.2+ / source build
 ```
 
 **How to save and load:**

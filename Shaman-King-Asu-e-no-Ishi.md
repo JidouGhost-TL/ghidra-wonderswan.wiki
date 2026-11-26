@@ -46,12 +46,13 @@ Unfinished scene 11: placeholder choices and an UNDER CONSTRUCTION script.
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/shaman-king-asu-e-no-ishi/shaman-king-asu-e-no-ishi.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+**Editing status:** Tested edit: carryover_flag (field 7), 0 to 65535, only with a later build (not released yet). Give it as `--value` `65535`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Shaman_King_-_Asu_e_no_Ishi_Japan_Rev_1" "<save-file>" --json
+swankit save set "Shaman_King_-_Asu_e_no_Ishi_Japan_Rev_1" "<save-file>" --field 7 --value 65535 --output "<edited-save>"   # Swankit v0.1.2+ / source build
 ```
 
 **How to save and load:**

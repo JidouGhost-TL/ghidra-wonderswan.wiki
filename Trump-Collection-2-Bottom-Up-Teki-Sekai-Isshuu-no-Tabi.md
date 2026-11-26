@@ -24,12 +24,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [console's built-in EEPROM (128 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi.ieep). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+**Editing status:** Tested edit: country (field 6), 0 to 1, only with a later build (not released yet). Give it as `--value` `1`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Trump_Collection_2_-_Bottom-Up_Teki_Sekaiisshuu_no_Tabi_Japan_Rev_1" "<save-file>" --json
+swankit save set "Trump_Collection_2_-_Bottom-Up_Teki_Sekaiisshuu_no_Tabi_Japan_Rev_1" "<save-file>" --field 6 --value 1 --output "<edited-save>"   # Swankit v0.1.2+ / source build
 ```
 
 **How to save and load:**

@@ -33,12 +33,13 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Sample save file:** [cartridge EEPROM (2,048 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/digimon-tamers-brave-tamer/digimon-tamers-brave-tamer.eeprom). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+**Editing status:** Tested edit: map_id (field 21), 0 to 5, only with a later build (not released yet). Give it as `--value` `5`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Digimon_Tamers_-_Brave_Tamer_Japan_Rev_1" "<save-file>" --json
+swankit save set "Digimon_Tamers_-_Brave_Tamer_Japan_Rev_1" "<save-file>" --field 21 --value 5 --output "<edited-save>"   # Swankit v0.1.2+ / source build
 ```
 
 **How to save and load:**

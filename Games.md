@@ -311,7 +311,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Japanese title | System | Released | What's here |
 |---|---|---|---|---|
-| [Wasabi Produce: Street Dancer](Wasabi-Produce-Street-Dancer) | wuz↑b?（ワサビ）プロデュース ストリートダンサー | mono | 2000 | **Save file + format** · **Asset map** |
+| [Wasabi Produce: Street Dancer](Wasabi-Produce-Street-Dancer) | wuz↑b?（ワサビ）プロデュース ストリートダンサー | mono | 2000 | **Debug menus ×1** · **Save file + format** · **Asset map** |
 | [Wild Card](Wild-Card) | ワイルドカード | Color | 2001 | **Debug menus ×1** · **Save file + format** · **Asset map** |
 | [With You: Mitsumete Itai](With-You-Mitsumete-Itai) | With You 〜みつめていたい〜 | Color | 2001 | **Save file + format** · **Asset map** |
 | [Wizardry Scenario 1: Proving Grounds of the Mad Overlord](Wizardry-Scenario-1-Proving-Grounds-of-the-Mad-Overlord) | ウィザードリィ シナリオ1 狂王の試練場 | Color | 2001 | **Save file + format** · **Online (WonderGate)** · **Asset map** · **Link play (copy)** |

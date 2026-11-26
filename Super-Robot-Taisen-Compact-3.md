@@ -24,12 +24,13 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Sample save file:** [cartridge SRAM (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/saves/super-robot-taisen-compact-3/super-robot-taisen-compact-3.sram). A real save, made by playing the game the normal way and checked by switching the game off and on. Load it as the game's save memory in your emulator or flash cart; it is a raw copy, the same size as the chip.
 
-**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+**Editing status:** Tested edit: b_cursor_y (field 9), 20 to 21, only with a later build (not released yet). Give it as `--value` `21`. Verified via 3-way cold boot (visual screen diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
 
 **Swankit CLI**:
 
 ```sh
 swankit save decode "Super_Robot_Taisen_Compact_3_Japan_Rev_6" "<save-file>" --json
+swankit save set "Super_Robot_Taisen_Compact_3_Japan_Rev_6" "<save-file>" --field 9 --value 21 --output "<edited-save>"   # Swankit v0.1.2+ / source build
 ```
 
 **How to save and load:**
@@ -79,16 +80,17 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (1 tilemap and 1 raw data range), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 2,722 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 29 non-overlapping entries (1 tilemap, 27 sampled sounds at 24,000 Hz SDMA and 1 raw data range), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 494,720 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tilemaps (screen layouts) | 1 |
+| Sampled sounds | 27 |
 | Other | 1 |
 
-Together the entries span 2,722 of the ROM's 8,388,608 bytes.
+Together the entries span 494,720 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 1,398 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-3/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `188ca644`, SHA-256 `f1f2c5dd889f8c0a566fc9bdfe184cbfcf4d7c47f0ab20edd0d413b1d77acbef`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 26,960 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-3/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `188ca644`, SHA-256 `f1f2c5dd889f8c0a566fc9bdfe184cbfcf4d7c47f0ab20edd0d413b1d77acbef`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

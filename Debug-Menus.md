@@ -6,7 +6,7 @@ Many WonderSwan games still contain the tools their developers used while making
 
 **Test labels:** *Tested in Mesen 2* = we followed the steps in Mesen 2 and saw the screens shown; *Partly tested* = some of the menu was checked; *Patch not tested yet* = the patch is made from the game code but has not been run; *From the game code only* = known from reading the code, not seen running; *Found in the code; we could not trigger it in the emulator* = the code and the way in are known, but our emulator test did not show it.
 
-## Games with documented hidden features (87)
+## Games with documented hidden features (88)
 
 One row per cartridge version with a documented route or a patch with a route, as counted on Home. Test status does not imply hardware testing.
 
@@ -97,6 +97,7 @@ One row per cartridge version with a documented route or a patch with a route, a
 | <a href="images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png"><img src="images/uzumaki-denshi-kaiki-hen/debug/debug-eeprom-init-error-f100.png" width="144" alt="Uzumaki: Denshi Kaiki Hen debug screen"></a> | [Uzumaki: Denshi Kaiki Hen](Uzumaki-Denshi-Kaiki-Hen#hidden-features-and-debug-menus)<br>うずまき 〜電視怪奇篇〜 | [Save memory error screen](Uzumaki-Denshi-Kaiki-Hen#save-memory-error-screen) (patch) | yes |
 | <a href="images/uzumaki-noroi-simulation/debug/eeprom-init-error-f100.png"><img src="images/uzumaki-noroi-simulation/debug/eeprom-init-error-f100.png" width="224" alt="Uzumaki: Noroi Simulation debug screen"></a> | [Uzumaki: Noroi Simulation](Uzumaki-Noroi-Simulation#hidden-features-and-debug-menus)<br>うずまき 〜呪いシミュレーション〜 | [Save memory error screen](Uzumaki-Noroi-Simulation#save-memory-error-screen) (patch); [EEPROM read-error screen](Uzumaki-Noroi-Simulation#eeprom-read-error-screen) (patch) | yes |
 | <a href="images/vaitz-blade/debug/scene-select-map-select.png"><img src="images/vaitz-blade/debug/scene-select-map-select.png" width="224" alt="Vaitz Blade debug screen"></a> | [Vaitz Blade](Vaitz-Blade#hidden-features-and-debug-menus)<br>ヴァイツブレイド | [Developer scene select](Vaitz-Blade#developer-scene-select) (patch) | yes |
+| <a href="images/wasabi-produce-street-dancer/debug/screen-8dace8c9ac.png"><img src="images/wasabi-produce-street-dancer/debug/screen-8dace8c9ac.png" width="224" alt="Wasabi Produce: Street Dancer debug screen"></a> | [Wasabi Produce: Street Dancer](Wasabi-Produce-Street-Dancer#hidden-features-and-debug-menus)<br>wuz↑b?（ワサビ）プロデュース ストリートダンサー | [Developer debug menu](Wasabi-Produce-Street-Dancer#developer-debug-menu) (patch) | yes |
 |  | [Wild Card](Wild-Card#hidden-features-and-debug-menus)<br>ワイルドカード | [Developer select menu](Wild-Card#developer-select-menu) (patch) | yes |
 | <a href="images/wonder-classic/debug/wc-debug-menu.png"><img src="images/wonder-classic/debug/wc-debug-menu.png" width="144" alt="Wonder Classic debug screen"></a> | [Wonder Classic](Wonder-Classic#hidden-features-and-debug-menus)<br>ナムコワンダークラシック | [Developer debug menu](Wonder-Classic#developer-debug-menu) (patch); [Debug game settings](Wonder-Classic#debug-game-settings) (patch); [Colour / black-and-white switch](Wonder-Classic#colour--black-and-white-switch) (patch); [Save data reset](Wonder-Classic#save-data-reset) (patch) | yes |
 

@@ -11,6 +11,654 @@
   },
   "entries": [
     {
+      "id": "pcm.sdma.080000",
+      "offset": 524288,
+      "size": 9026,
+      "sha256": "fa97d3692ca6b3915d04628352270dda852b062f149d08f09e628380d6d21f53",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.35522,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B7E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #10 (0x0a) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b7e: ws_addr=0x00880000 -> file 0x080000, table_len=0x2399=9113, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x082342..0x08239a) stripped cleanly to 9026 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.090000",
+      "offset": 589824,
+      "size": 34315,
+      "sha256": "283736b887458204435f3e866a95fa95be2e78eeb1a4ef013b8931b180af2809",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.849545,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BE6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #23 (0x17) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2be6: ws_addr=0x00890000 -> file 0x090000, table_len=0x8662=34402, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x09860b..0x098663) stripped cleanly to 34315 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.098663",
+      "offset": 624227,
+      "size": 25715,
+      "sha256": "25f0ac461dce00ebd238ec31b5eb560ed43c18d997a03aba1e529da7e93b1221",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.041149,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BF6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #25 (0x19) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bf6: ws_addr=0x00898663 -> file 0x098663, table_len=0x64ca=25802, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x09ead6..0x09eb2e) stripped cleanly to 25715 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0ae346",
+      "offset": 713542,
+      "size": 4094,
+      "sha256": "da64b875d55e24c1893b9d863c91dc7b78fd7ad6d743ef9c1891c3cc30fedc4d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.702776,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C3E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #34 (0x22) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c3e: ws_addr=0x008ae346 -> file 0x0ae346, table_len=0x1055=4181, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0af344..0x0af39c) stripped cleanly to 4094 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0b0000",
+      "offset": 720896,
+      "size": 17712,
+      "sha256": "8372d67adbeaae1a63207cf53ad61a0bf2fed8076d2416df94af29173e201742",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.046655,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B36"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #1 (0x01) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b36: ws_addr=0x008b0000 -> file 0x0b0000, table_len=0x4587=17799, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0b4530..0x0b4588) stripped cleanly to 17712 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0b4588",
+      "offset": 738696,
+      "size": 40606,
+      "sha256": "7d6cec4c1f7d459f20d11839da5e3493a932ccbe78779db8c9cd6f58f2785f03",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.029819,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C26"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #31 (0x1f) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c26: ws_addr=0x008b4588 -> file 0x0b4588, table_len=0x9ef5=40693, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0be426..0x0be47e) stripped cleanly to 40606 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0c7a1a",
+      "offset": 817690,
+      "size": 26072,
+      "sha256": "29fa4c173cb96fa6bdfcd3db95171893fd29a62321862b5d1c674aed436847db",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.395341,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C46"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #35 (0x23) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c46: ws_addr=0x008c7a1a -> file 0x0c7a1a, table_len=0x662f=26159, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0cdff2..0x0ce04a) stripped cleanly to 26072 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0d0000",
+      "offset": 851968,
+      "size": 26318,
+      "sha256": "f63e0d64a0b6c18d179e069f673914ef370d3626fe99c67dc7e68c59a0f33584",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.843492,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C5E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #38 (0x26) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c5e: ws_addr=0x008d0000 -> file 0x0d0000, table_len=0x6725=26405, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0d66ce..0x0d6726) stripped cleanly to 26318 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0d6726",
+      "offset": 878374,
+      "size": 30300,
+      "sha256": "c66c34431a75305fe08ed8503ef78084a04468aec3bb70496a390b2f6ce4aa18",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.635151,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C86"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #43 (0x2b) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c86: ws_addr=0x008d6726 -> file 0x0d6726, table_len=0x76b3=30387, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0ddd82..0x0dddda) stripped cleanly to 30300 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0e0000",
+      "offset": 917504,
+      "size": 17350,
+      "sha256": "47437e9f6ecfe75c04983ed9e968bf66be3f46d0ae0ed1bbc4d5465043e61a54",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.697482,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B3E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #2 (0x02) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b3e: ws_addr=0x008e0000 -> file 0x0e0000, table_len=0x441d=17437, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0e43c6..0x0e441e) stripped cleanly to 17350 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0f0000",
+      "offset": 983040,
+      "size": 16024,
+      "sha256": "ce3421b3f8d1a827ca44ff3f5ad95a4e56632568ab4b40557de17c9853a2c14e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.996808,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B4E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #4 (0x04) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b4e: ws_addr=0x008f0000 -> file 0x0f0000, table_len=0x3eef=16111, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0f3e98..0x0f3ef0) stripped cleanly to 16024 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0f8044",
+      "offset": 1015876,
+      "size": 17468,
+      "sha256": "196f01a7a8859d3cb8ea05806a6d617956eefbcdaddf465ce44feec546fc60a0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.122253,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B5E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #6 (0x06) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b5e: ws_addr=0x008f8044 -> file 0x0f8044, table_len=0x4493=17555, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0fc480..0x0fc4d8) stripped cleanly to 17468 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0fc4d8",
+      "offset": 1033432,
+      "size": 9078,
+      "sha256": "351b1b575e6ab85858de4c28b363b4d1dbdd3702407188205cb88ae1291aa474",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.483591,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BC6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #19 (0x13) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bc6: ws_addr=0x008fc4d8 -> file 0x0fc4d8, table_len=0x23cd=9165, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0fe84e..0x0fe8a6) stripped cleanly to 9078 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.104352",
+      "offset": 1065810,
+      "size": 17816,
+      "sha256": "15d824f0ef609c989002a13b5642516920303fbc387a23e861dd0bdae9f95793",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.339143,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B6E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #8 (0x08) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b6e: ws_addr=0x00904352 -> file 0x104352, table_len=0x45ef=17903, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x1088ea..0x108942) stripped cleanly to 17816 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.10cefa",
+      "offset": 1101562,
+      "size": 12406,
+      "sha256": "bf4698506e511bb49e9ed43cad2117faf18bc2883e45024567e5bf770fb179a8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.483014,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BEE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #24 (0x18) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bee: ws_addr=0x0090cefa -> file 0x10cefa, table_len=0x30cd=12493, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x10ff70..0x10ffc8) stripped cleanly to 12406 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.115dae",
+      "offset": 1138094,
+      "size": 17006,
+      "sha256": "4ed6b411956c6c4aba976be6c7d44cce862c0aef0b46f8aa0bba28d0603f6e91",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.548714,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B8E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #12 (0x0c) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b8e: ws_addr=0x00915dae -> file 0x115dae, table_len=0x42c5=17093, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x11a01c..0x11a074) stripped cleanly to 17006 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.11a074",
+      "offset": 1155188,
+      "size": 17300,
+      "sha256": "cb52bdc50cdd39b60651bd7f18f0a2c6742cb786e829ca0703db1d533ee6ffe3",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.82307,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B96"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #13 (0x0d) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b96: ws_addr=0x0091a074 -> file 0x11a074, table_len=0x43eb=17387, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x11e408..0x11e460) stripped cleanly to 17300 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.120000",
+      "offset": 1179648,
+      "size": 18508,
+      "sha256": "0548b795a55956c5dad729193dcb778340817db4252a9ba5f0f9afbfc6e1a0a1",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.71884,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B9E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #14 (0x0e) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b9e: ws_addr=0x00920000 -> file 0x120000, table_len=0x48a3=18595, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x12484c..0x1248a4) stripped cleanly to 18508 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.12d71a",
+      "offset": 1234714,
+      "size": 9934,
+      "sha256": "4174a62e9233696b7e67a3a999d25863e11531bdc67dc6ce6d26fbe5dafa4a7e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.901805,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C06"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #27 (0x1b) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c06: ws_addr=0x0092d71a -> file 0x12d71a, table_len=0x2725=10021, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x12fde8..0x12fe40) stripped cleanly to 9934 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.1343c6",
+      "offset": 1262534,
+      "size": 17474,
+      "sha256": "76e8b1aaf9b55a6da2bb39052894e31f709fc8dc5243c0593173bf365cdeca66",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.410707,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BBE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #18 (0x12) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bbe: ws_addr=0x009343c6 -> file 0x1343c6, table_len=0x4499=17561, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x138808..0x138860) stripped cleanly to 17474 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.138860",
+      "offset": 1280096,
+      "size": 19392,
+      "sha256": "42cf566511912a3ef85346e152871ffbfcf450064348a9d3108c67f67d9e0afc",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.203633,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BCE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #20 (0x14) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bce: ws_addr=0x00938860 -> file 0x138860, table_len=0x4c17=19479, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x13d420..0x13d478) stripped cleanly to 19392 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.13d478",
+      "offset": 1299576,
+      "size": 9361,
+      "sha256": "e1002ccbb0dab5bc3152352eac05317ed93244a7d7171dcd15e9c19a9dab130a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.021194,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C16"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #29 (0x1d) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c16: ws_addr=0x0093d478 -> file 0x13d478, table_len=0x24e8=9448, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x13f909..0x13f961) stripped cleanly to 9361 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.140000",
+      "offset": 1310720,
+      "size": 14211,
+      "sha256": "5ec304a1e5add14299117a880fa2d595c2d803a584079c6c00d03cb342bdafc5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.183804,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BFE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #26 (0x1a) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bfe: ws_addr=0x00940000 -> file 0x140000, table_len=0x37da=14298, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x143783..0x1437db) stripped cleanly to 14211 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.1437db",
+      "offset": 1325019,
+      "size": 20489,
+      "sha256": "6b610fe3a5659da7ee4cda6b27aab5175ebfecf1e0437f7262839d2f30ed9283",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.54906,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C0E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #28 (0x1c) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c0e: ws_addr=0x009437db -> file 0x1437db, table_len=0x5060=20576, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x1487e4..0x14883c) stripped cleanly to 20489 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.150000",
+      "offset": 1376256,
+      "size": 11868,
+      "sha256": "dc895880693c338e1f9321a3018157aeca724864bfe23252bf9a178c62196932",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 3.639735,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C6E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #40 (0x28) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c6e: ws_addr=0x00950000 -> file 0x150000, table_len=0x2eb3=11955, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x152e5c..0x152eb4) stripped cleanly to 11868 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.156aa0",
+      "offset": 1403552,
+      "size": 11061,
+      "sha256": "c8c97d3dc634e0559f9dbd232226f611c33bdd7291c3706ae7d6837dcca8c09b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.775586,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C7E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #42 (0x2a) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c7e: ws_addr=0x00956aa0 -> file 0x156aa0, table_len=0x2b8c=11148, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x1595d5..0x15962d) stripped cleanly to 11061 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.15962d",
+      "offset": 1414701,
+      "size": 21094,
+      "sha256": "446dcd24b3bcc69f0463f8d47e32282710966db41d9975a893c561e2345aa8c9",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.125918,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C8E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #44 (0x2c) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c8e: ws_addr=0x0095962d -> file 0x15962d, table_len=0x52bd=21181, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x15e893..0x15e8eb) stripped cleanly to 21094 PCM bytes."
+      },
+      "verified": true
+    },
+    {
       "id": "c3-c000-0001-framed",
       "offset": 5310898,
       "size": 674,

@@ -11,6 +11,31 @@
   },
   "entries": [
     {
+      "id": "pcm.voice.0a8d5c",
+      "offset": 691548,
+      "size": 3200,
+      "sha256": "05f7272a6fe24157a6e303a9afe22a009b9ff43fd37cba4be1e710b941ed380f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.518496,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFDC",
+        "9000:D3B2"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Ch2 Voice PCM #26 (0x1a) from table @ 0x19df0c entry 0x19dfdc (file 0x0a8d5c, len 0x0cd2). Sequence 0x19d3b2 calls 9000:3953 with HBlank 0xA4=1 (12000 Hz); 82-byte trailing LIST/INFO stripped to 3200 B."
+      },
+      "verified": true
+    },
+    {
       "id": "retained-slot-bytes.193a17",
       "offset": 1653271,
       "size": 16,
