@@ -1,21 +1,64 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "d155676d0c1a6f8615e89d5319aed2fc6aae774d5d96618b24f67af2aadacd58",
-    "size": 4194304
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "d155676d0c1a6f8615e89d5319aed2fc6aae774d5d96618b24f67af2aadacd58"
+    },
+    "total_bytes": 4194304
   },
-  "assets": [
+  "entries": [
     {
       "id": "bounded-packed4-216d3e",
-      "kind": "tiles",
-      "offset": "0x216d3e",
-      "length": 384,
-      "codec": "raw",
-      "format": {
-        "bpp": 4,
-        "layout": "packed",
-        "width": 4
-      }
+      "offset": 2190654,
+      "size": 384,
+      "sha256": "8786c8353e2bb889903dabe5acb4358655f669e50d43287235b384da218119b5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.282005,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x4"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.2455e0",
+      "offset": 2381280,
+      "size": 640,
+      "sha256": "0e3eb8f12ac941aae298a229dcb5cd0f386e4af5f5a1a74f95e810ded9cb149a",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.132769,
+      "code_refs": [
+        "c000:0898"
+      ],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "loader": "c000:0898",
+            "notes": "Verified ROM graphics asset located from emulator loader trace."
+          },
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "loader=c000:0898; Verified ROM graphics asset located from emulator loader trace."
+      },
+      "verified": true
     }
   ]
 }

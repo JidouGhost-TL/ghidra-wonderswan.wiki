@@ -1,30 +1,59 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "9b35301b9ba78820899f2a24ddcf01c8864ef8dc5bc8687072de2450bcf53407",
-    "size": 1048576
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "9b35301b9ba78820899f2a24ddcf01c8864ef8dc5bc8687072de2450bcf53407"
+    },
+    "total_bytes": 1048576
   },
-  "assets": [
+  "entries": [
     {
       "id": "retained-slot-bytes.f1fb1",
-      "kind": "data-table",
-      "offset": "0xf1fb1",
-      "length": 16,
-      "codec": "raw"
+      "offset": 991153,
+      "size": 16,
+      "sha256": "eb3e61e9b36abbee0482d84b2ee15004ce73712b5bcfc140b15d92baf9b2d753",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.405639,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1fe1",
-      "kind": "data-table",
-      "offset": "0xf1fe1",
-      "length": 16,
-      "codec": "raw"
+      "offset": 991201,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f2011",
-      "kind": "data-table",
-      "offset": "0xf2011",
-      "length": 16,
-      "codec": "raw"
+      "offset": 991249,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     }
   ]
 }

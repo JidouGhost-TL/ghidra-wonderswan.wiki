@@ -76,11 +76,13 @@ Together the entries span 31,496 of the ROM's 4,194,304 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
 
-**Download the map:** [asset map (JSON, 2,649 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 6,236 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
 ```
 

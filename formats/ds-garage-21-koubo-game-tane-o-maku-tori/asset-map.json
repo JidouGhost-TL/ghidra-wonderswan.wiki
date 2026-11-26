@@ -1,37 +1,74 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "3d791b4e9b05eb600ba89be687bc49dee171af645c3a046b5f8f695198005daf",
-    "size": 1048576
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "3d791b4e9b05eb600ba89be687bc49dee171af645c3a046b5f8f695198005daf"
+    },
+    "total_bytes": 1048576
   },
-  "assets": [
+  "entries": [
     {
       "id": "waveform-record-f0af8",
-      "kind": "data-table",
-      "offset": "0xf0af8",
-      "length": 16,
-      "codec": "raw"
+      "offset": 985848,
+      "size": 16,
+      "sha256": "d0737abfd3abdacfeb15d559e28c2f0b3662a7aa03ac5b7a58afc422110db75a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.811278,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "waveform-record-f0b28",
-      "kind": "data-table",
-      "offset": "0xf0b28",
-      "length": 16,
-      "codec": "raw"
+      "offset": 985896,
+      "size": 16,
+      "sha256": "8cb6811bb470acd03b8033a6fbdcbfc75ed229f01b7d13c2692b9e951a00086b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "waveform-record-f0b38",
-      "kind": "data-table",
-      "offset": "0xf0b38",
-      "length": 16,
-      "codec": "raw"
+      "offset": 985912,
+      "size": 16,
+      "sha256": "6b2c844aa79ea364229588a3d9b5c98f5413d709b15c4babc5bc0c5c37e7c48f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "waveform-record-f0b48",
-      "kind": "data-table",
-      "offset": "0xf0b48",
-      "length": 16,
-      "codec": "raw"
+      "offset": 985928,
+      "size": 16,
+      "sha256": "2a54972dcbe1733e5d413ddf04cf1882f87026b364e63bc02eb9538ad895baa2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     }
   ]
 }

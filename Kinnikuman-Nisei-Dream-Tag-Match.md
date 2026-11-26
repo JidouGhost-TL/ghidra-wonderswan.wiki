@@ -72,11 +72,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 1,216 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 301 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `462f9275`, SHA-256 `83c5f23f014d7b94f23169940c589b5a9749f4a4d3168114e615522c4446721e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 678 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kinnikuman-nisei-dream-tag-match/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `462f9275`, SHA-256 `83c5f23f014d7b94f23169940c589b5a9749f4a4d3168114e615522c4446721e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.

@@ -73,19 +73,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** 143 uncompressed 8×8 tiles in four-bit planar order from the Japanese cartridge. Each tile occupies 32 bytes, for 4,576 cartridge bytes in all. The game was observed copying these exact source bytes into video memory. The map lists one exact source offset and length per tile. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one 8×8 PNG per tile and an index with the source offsets.
+**What the map covers:** 143 uncompressed 8×8 tiles in four-bit planar order from the Japanese cartridge. Each tile occupies 32 bytes, for 4,576 cartridge bytes in all. The game was observed copying these exact source bytes into video memory. The map lists one exact source offset and length per tile. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one 8×8 PNG per tile and an index with the source offsets. The current map revision includes 147 verified entries in total (143 tile sets and 4 palettes), spanning 4,704 ROM bytes.
 
 | What | Entries |
 |---|---|
 | Tile sets | 143 |
+| Palettes | 4 |
 
-Together the entries span 4,576 of the ROM's 4,194,304 bytes.
+Together the entries span 4,704 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 38,020 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c60e5162`, SHA-256 `9cebbb4e8baf720b817e5863193dcc087dce66bdac87490bb24ea0f79024961e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 78,992 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-kishi-densetsu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c60e5162`, SHA-256 `9cebbb4e8baf720b817e5863193dcc087dce66bdac87490bb24ea0f79024961e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, the on-screen placement of these tiles, full scene assembly and editing remain unverified.

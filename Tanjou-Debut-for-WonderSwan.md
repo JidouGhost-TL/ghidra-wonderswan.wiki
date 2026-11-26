@@ -30,11 +30,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 16,176 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,101 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tanjou-debut-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8b74f59a`, SHA-256 `47be2e0e51a960c1ade1bef4d990e084209d381c83dd2f612a4abe9af3bdf77e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,594 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tanjou-debut-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8b74f59a`, SHA-256 `47be2e0e51a960c1ade1bef4d990e084209d381c83dd2f612a4abe9af3bdf77e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.

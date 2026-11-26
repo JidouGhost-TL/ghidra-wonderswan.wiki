@@ -219,33 +219,33 @@ Maps grow as more of each game is understood. Some maps cover a large part of a 
 
 ## Is the map for my copy?
 
-A map belongs to exactly one ROM. Its `rom` entry gives the ROM's SHA-256 and size; the game page gives the CRC32 too. Check your file against them first (see [How to apply a patch](How-to-apply-a-patch)). Another revision or a modified file has its data in other places, and the map will not fit it.
+A map belongs to exactly one ROM. Its `media.fingerprint.rom_sha256` and `media.total_bytes` (in `formatkit.asset-map.v1`) or `rom.sha256` and `rom.size` (in `swankit-asset-map/1`) identify the exact ROM; the game page gives the CRC32 too. Check your file against them first (see [How to apply a patch](How-to-apply-a-patch)). Another revision or a modified file has its data in other places, and the map will not fit it.
 
 ## What is in the file
 
-Numbers are written as hexadecimal strings such as `"0x1f04e0"`; offsets count bytes from the start of the ROM file ([Glossary](Glossary#addresses-c0002837-0x0500-0x32078a)).
+All 204 published maps use the universal **`formatkit.asset-map.v1`** schema (verified with `swankit map verify`, extracted with `swankit assets export`, and edited with `swankit assets replace` in Swankit v0.1.2+ / source build; Swankit also remains backward-compatible with legacy `swankit-asset-map/1` maps).
+
+In `formatkit.asset-map.v1`, offsets and sizes are integer byte counts from the start of the ROM file ([Glossary](Glossary#addresses-c0002837-0x0500-0x32078a)), each entry carries its own `sha256`, `entropy`, `format_id`, `mapping.kind`, `mapping.inner_format`, optional `mapping.paired_with`, `mapping.relations`, `references`, `reserved_capacity`, and `verified: true`.
 
 | Field | What it holds |
 |---|---|
-| `schema` | The format name and version (version 1). |
-| `rom` | `sha256` and `size` of the one ROM the map describes, and a `label` with the game's name. |
-| `charmaps` | The character codes the game's text uses, by name (how bytes become characters). |
-| `free_space` | Unused areas of the ROM (`offset`, `length`, the `fill` byte found there): the only places an item that grows may be moved to. |
-| `assets` | The items, one per line (below). |
-| `screens` | Whole screens put together from several tilemaps (`layers` at pixel positions over a `back_color`), such as the title screen. |
-| `coverage` | A short note on what the map covers and what it does not. |
+| `schema` | `formatkit.asset-map.v1` (with `schema_version: 1`, `kit: "swankit"`). |
+| `media` | ROM identity: `media.fingerprint.rom_sha256` and `media.total_bytes`. |
+| `entries` | The mapped items, each with ROM offset, byte size, format, references, and verification metadata (below). |
+| `shared` | Map-level shared resources: `charmaps` (character codes for text), `palettes` (inline palettes), and `screens` (composed multi-layer title/scene screens). |
+| `free_space` | Unused areas of the ROM (`offset`, `size`, optional `bank` and `note`): the only places an item that grows may be moved to. |
 
 ### Items
 
-Each item has an `id` (a short name, unique in the map) and a `kind`: `tiles`, `tilemap`, `palette`, `font`, `text`, `pointer-table`, `music`, `sound-effect`, `pcm` (sampled sound), `data-table` or `other`.
+Each item has an `id` (a short name, unique in the map) and a WonderSwan asset kind (`mapping.inner_format` in `formatkit.asset-map.v1`, `kind` in `swankit-asset-map/1`): `tiles`, `tilemap`, `palette`, `font`, `text`, `pointer-table`, `music`, `sound-effect`, `pcm` (sampled sound), `data-table`, `sprite-table` or `other`.
 
 | Field | What it holds |
 |---|---|
-| `offset`, `length` | Where the bytes start in the ROM and how many there are. Text that ends with an end code may leave out the length. |
-| `codec` | How the bytes are packed: `raw` (as they are) or one of the compression schemes some games use (`ws-lz-rle-7f`, `ws-lz-bits-16`, `ws-okumura-lzss`). |
+| `offset`, `size` / `length` | Where the bytes start in the ROM and how many there are. Text that ends with an end code may leave out `length` in `swankit-asset-map/1`. |
+| `format_id`, `codec` | Neutral format identifier (e.g. `ws.tiles.4bpp-packed`, `ws.palette.rgb444`, `ws.codec.lz-rle-7f`) and packing codec: `raw` (uncompressed) or one of the compression schemes used across the published maps (`ws-lz-rle-7f`, `ws-lzss-u16-zero`, `ws-lz-bits-16`, `ws-lzs2`, `ws-lz-word16-msb`, `ws-lzss-12`, `ws-lz-u8-zero`, `ws-lz-word-counted`; `ws-okumura-lzss` is also supported by Swankit). |
 | `address` | Where the CPU sees the item (bank or segment), for reading the game code. |
 | `format` | How to decode the item; depends on the kind (below). |
-| `relations` | Which other items it needs: the tiles and palettes a tilemap is drawn with, the character code and font a text uses. |
+| `paired_with` / `relations` | Which other items it needs: the tiles and palettes a tilemap is drawn with, palette/tile pairings, or the character code and font a text uses. |
 | `references` | Every known place in the ROM that points at the item (below). `references_complete` says the list is complete. |
 | `overlaps` | Other items that share some of the same bytes (for example two strings that end the same way). |
 | `confidence`, `evidence` | `high` when the item was found through the game code that loads it, `medium` when it was found by matching what the emulator showed. |

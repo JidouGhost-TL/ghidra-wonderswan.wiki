@@ -1,51 +1,104 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05",
-    "size": 1048576
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05"
+    },
+    "total_bytes": 1048576
   },
-  "assets": [
+  "entries": [
     {
       "id": "moero.resolver40.19.raw",
-      "kind": "other",
-      "offset": "0xd000e",
-      "length": 8192,
-      "codec": "raw"
+      "offset": 851982,
+      "size": 8192,
+      "sha256": "f34c31523aaa91f916dff7f52bcdf54549f8c19289c59168e99c78440a525cd7",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 4.729674,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "moero.resolver40.20.raw",
-      "kind": "other",
-      "offset": "0xd2010",
-      "length": 1152,
-      "codec": "raw"
+      "offset": 860176,
+      "size": 1152,
+      "sha256": "5b87ce2e0161f3840988a94c62e97d2d223b5c13760529ca8a50b64dccfb4f97",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.599177,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "moero.w3d.ctx1.raw",
-      "kind": "other",
-      "offset": "0xd2492",
-      "length": 1152,
-      "codec": "raw"
+      "offset": 861330,
+      "size": 1152,
+      "sha256": "f34f58ee364891d0ca61e6ba3441a39bf956c6738f70d5628fc698c5ce54da6d",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.071903,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "moero.resolver40.24.raw",
-      "kind": "other",
-      "offset": "0xd2914",
-      "length": 1152,
-      "codec": "raw"
+      "offset": 862484,
+      "size": 1152,
+      "sha256": "5c6f2587aaa34246cac9dec57de9c9c46764aedfecb7b7c598863073c8e1f21f",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 2.777544,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "moero.resolver40.23.raw",
-      "kind": "other",
-      "offset": "0xd2d96",
-      "length": 1152,
-      "codec": "raw"
+      "offset": 863638,
+      "size": 1152,
+      "sha256": "74802fdddbc90e515bb42353e31379b8763c9d220265d0752748a82cde8f3847",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.139743,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "moero.resolver40.22.raw",
-      "kind": "other",
-      "offset": "0xd3218",
-      "length": 1840,
-      "codec": "raw"
+      "offset": 864792,
+      "size": 1840,
+      "sha256": "be7e7824e9a14caf3bae610be6466a9069748a017eee5250ed7ae589ee71e2ee",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 5.280505,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     }
   ]
 }

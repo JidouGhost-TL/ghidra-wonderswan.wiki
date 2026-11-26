@@ -131,20 +131,22 @@ The SRAM_INIT line of the debug menu runs the game's own save-data setup, puttin
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (1 tile set and 1 palette), stored uncompressed, spanning 12,736 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 5 non-overlapping entries (4 tile sets and 1 palette), spanning 28,480 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 4 |
 | Palettes | 1 |
 
-Together the entries span 12,736 of the ROM's 4,194,304 bytes.
+Together the entries span 28,480 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,035 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonder-classic/asset-map.json), for the retail ROM with CRC32 `12f10b27`, SHA-256 `ac3bd2bc8742c074e8cd6a4fac5607bec6d9da7e7dbbe9492035256d1754fc73`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 4,479 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonder-classic/asset-map.json), for the retail ROM with CRC32 `12f10b27`, SHA-256 `ac3bd2bc8742c074e8cd6a4fac5607bec6d9da7e7dbbe9492035256d1754fc73`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.

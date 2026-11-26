@@ -1,16 +1,29 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "458399272e22c7d8d5c588d2e70f0090b50f3475db85a9cdebc17a8e5f7deca3",
-    "size": 524288
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "458399272e22c7d8d5c588d2e70f0090b50f3475db85a9cdebc17a8e5f7deca3"
+    },
+    "total_bytes": 524288
   },
-  "assets": [
+  "entries": [
     {
       "id": "conditional.copy.raw",
-      "kind": "other",
-      "offset": "0x10cfe",
-      "length": 3584,
-      "codec": "raw"
+      "offset": 68862,
+      "size": 3584,
+      "sha256": "e79c9fe84294a59733134a27e1592842ede08071d6bcb6ac4c61de8e0c731a70",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 5.500612,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     }
   ]
 }

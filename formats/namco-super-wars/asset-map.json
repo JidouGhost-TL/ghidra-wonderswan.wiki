@@ -1,86 +1,162 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "20462e3ad8728b4a12b83bcfc22777c7dc0de1f585e11a9c7cbec04170635e49",
-    "size": 2097152
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "20462e3ad8728b4a12b83bcfc22777c7dc0de1f585e11a9c7cbec04170635e49"
+    },
+    "total_bytes": 2097152
   },
-  "assets": [
+  "entries": [
     {
       "id": "namco-byte-c-153fda",
-      "kind": "pcm",
-      "offset": "0x153fe3",
-      "length": 16779,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 12000
-      }
+      "offset": 1392611,
+      "size": 16779,
+      "sha256": "1879c44300321d76d4aeb1721a88a28b6650e1e54386d82adeb9e7d11f4e93d8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.753929,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "namco-byte-c-159f73",
-      "kind": "pcm",
-      "offset": "0x159f7c",
-      "length": 2211,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 12000
-      }
+      "offset": 1417084,
+      "size": 2211,
+      "sha256": "4c4c6313fdb763989d97757252b9c0656be4265269b5b0a0647bb31660f3fbfe",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.474986,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "namco-byte-c-169f8c",
-      "kind": "pcm",
-      "offset": "0x169f95",
-      "length": 3208,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 12000
-      }
+      "offset": 1482645,
+      "size": 3208,
+      "sha256": "ab93e610d0cc678c78bf02894e442a318c13cd54e9b77198579a879a513896a5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.354896,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "namco-byte-c-16e3c9",
-      "kind": "pcm",
-      "offset": "0x16e3d2",
-      "length": 4320,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 12000
-      }
+      "offset": 1500114,
+      "size": 4320,
+      "sha256": "46000d5a33d63fc7497018ec3b8e188c66fd5c18cb7900f332d2654ceb45bf50",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.381324,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "namco-byte-c-170000",
-      "kind": "pcm",
-      "offset": "0x170009",
-      "length": 3806,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 12000
-      }
+      "offset": 1507337,
+      "size": 3806,
+      "sha256": "36f912ca49a185fe55ab2bccb8b15ab8c76c3e96dd8ec838670a2fe4b85f4014",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.143988,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "namco-byte-c-1758b6",
-      "kind": "pcm",
-      "offset": "0x1758bf",
-      "length": 12080,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 12000
-      }
+      "offset": 1530047,
+      "size": 12080,
+      "sha256": "9e746a8fecd9e3072383f0056801da6912d65f1736bc19cd45c940312db57c3c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.974863,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "namco-byte-c-18802b",
-      "kind": "pcm",
-      "offset": "0x188034",
-      "length": 1756,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 12000
-      }
+      "offset": 1605684,
+      "size": 1756,
+      "sha256": "1984264628f14a3bb91e7db659ba542236521df6b699ca159bc500dbf503aad2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.937882,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "raw-copy",
-      "kind": "other",
-      "offset": "0x1f037c",
-      "length": 1216,
-      "codec": "raw"
+      "offset": 2032508,
+      "size": 1216,
+      "sha256": "cdb4d1d99b8c0cbd9b3528862cdbc797474e7df4a9677cce36087d67f221cec9",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.370361,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     }
   ]
 }

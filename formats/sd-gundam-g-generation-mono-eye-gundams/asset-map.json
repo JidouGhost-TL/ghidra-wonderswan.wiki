@@ -1,30 +1,117 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "e0ec49d6586787bf11c985787a921b69956770657e71461ffab00f217642dd98",
-    "size": 8388608
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "e0ec49d6586787bf11c985787a921b69956770657e71461ffab00f217642dd98"
+    },
+    "total_bytes": 8388608
   },
-  "assets": [
+  "entries": [
     {
       "id": "retained-slot-bytes.7f0be4",
-      "kind": "data-table",
-      "offset": "0x7f0be4",
-      "length": 16,
-      "codec": "raw"
+      "offset": 8326116,
+      "size": 16,
+      "sha256": "b47794559216ecb49f06a45eeed92e675bff81f4d364e51010ae4bbcf69a894b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.7f0c14",
-      "kind": "data-table",
-      "offset": "0x7f0c14",
-      "length": 16,
-      "codec": "raw"
+      "offset": 8326164,
+      "size": 16,
+      "sha256": "f874efae3c7f7269a7dc5e3322b66eb308ac77148400499ccedf595ff0f7681d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.530639,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.7f0c44",
-      "kind": "data-table",
-      "offset": "0x7f0c44",
-      "length": 16,
-      "codec": "raw"
+      "offset": 8326212,
+      "size": 16,
+      "sha256": "3ee3f2082a8aabc71bfcc7323ffefe92836831cdb3e9c3f225edcba0bd1bcc5c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.061278,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.5536fc",
+      "offset": 5584636,
+      "size": 1568,
+      "sha256": "8ba413e45960196d74f175ea09de3a91e8d79abc3ba283646082cc1837584abe",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 4.86798,
+      "code_refs": [
+        "8000:7ca4"
+      ],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "loader": "8000:7ca4",
+            "notes": "Verified ROM graphics asset located from emulator loader trace."
+          },
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "loader=8000:7ca4; Verified ROM graphics asset located from emulator loader trace."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.55455c",
+      "offset": 5588316,
+      "size": 3136,
+      "sha256": "af7f57fa6d19ff7de8641840767b791a58ab5db583bee80820ee76d63130934b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.502641,
+      "code_refs": [
+        "8000:7ca4"
+      ],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "loader": "8000:7ca4",
+            "notes": "Verified ROM graphics asset located from emulator loader trace."
+          },
+          "format": {
+            "bpp": 4,
+            "layout": "packed"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "loader=8000:7ca4; Verified ROM graphics asset located from emulator loader trace."
+      },
+      "verified": true
     }
   ]
 }

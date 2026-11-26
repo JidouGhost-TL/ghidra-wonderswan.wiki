@@ -142,11 +142,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 288 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 573 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-ws/asset-map.json), for the retail ROM with CRC32 `658c4b98`, SHA-256 `29850bc0cea6bb64fe683162f821acef116a50f9fb9bb9a7789e1271d6df64de`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,250 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-ws/asset-map.json), for the retail ROM with CRC32 `658c4b98`, SHA-256 `29850bc0cea6bb64fe683162f821acef116a50f9fb9bb9a7789e1271d6df64de`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.

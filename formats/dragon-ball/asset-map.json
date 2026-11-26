@@ -1,69 +1,128 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "eb500b4d8caaa4ae43c15ebef4a62e3655a0cd43f40349341eaf082eb9d28146",
-    "size": 2097152
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "eb500b4d8caaa4ae43c15ebef4a62e3655a0cd43f40349341eaf082eb9d28146"
+    },
+    "total_bytes": 2097152
   },
-  "assets": [
+  "entries": [
     {
       "id": "palette.852f5",
-      "kind": "palette",
-      "offset": "0x852f5",
-      "length": 32,
-      "codec": "raw",
-      "format": {
-        "palette_format": "rgb444"
-      }
+      "offset": 545525,
+      "size": 32,
+      "sha256": "c85e031f750db58aa0f91c175bb82ee4704703fb68eb43d36c4dcc85b211c657",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.3125,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
     },
     {
       "id": "palette.af61b",
-      "kind": "palette",
-      "offset": "0xaf61b",
-      "length": 32,
-      "codec": "raw",
-      "format": {
-        "palette_format": "rgb444"
-      }
+      "offset": 718363,
+      "size": 32,
+      "sha256": "866cc633f287872af3f3f1c008544d37e51a429fb8ed736514557a6d62d395d9",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.049801,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
     },
     {
       "id": "palette.e40b7",
-      "kind": "palette",
-      "offset": "0xe40b7",
-      "length": 96,
-      "codec": "raw",
-      "format": {
-        "palette_format": "rgb444"
-      }
+      "offset": 934071,
+      "size": 96,
+      "sha256": "4b8b0bf73f59b0a77c7a3bb048ea19238c6475562c6bbe3a9f412179c09cb2e0",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.970911,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
     },
     {
       "id": "palette.e4137",
-      "kind": "palette",
-      "offset": "0xe4137",
-      "length": 32,
-      "codec": "raw",
-      "format": {
-        "palette_format": "rgb444"
-      }
+      "offset": 934199,
+      "size": 32,
+      "sha256": "7a4ac45ef2b97c23f33b3c1bce3f5615c0852a192f4299d714917c3087a72f2c",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.72641,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
     },
     {
       "id": "palette.e4297",
-      "kind": "palette",
-      "offset": "0xe4297",
-      "length": 32,
-      "codec": "raw",
-      "format": {
-        "palette_format": "rgb444"
-      }
+      "offset": 934551,
+      "size": 32,
+      "sha256": "ff9ffa6e3f0716c62f90fb51fc8ea76c4e89219a07f51e0cd5ff38084fc1386f",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.66391,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
     },
     {
       "id": "palette.109396",
-      "kind": "palette",
-      "offset": "0x109396",
-      "length": 96,
-      "codec": "raw",
-      "format": {
-        "palette_format": "rgb444"
-      }
+      "offset": 1086358,
+      "size": 96,
+      "sha256": "42d91ac01e26c433d87583e95fa4607b0e02fde1648163c33abc721ecc602987",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 5.321854,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
     }
   ]
 }

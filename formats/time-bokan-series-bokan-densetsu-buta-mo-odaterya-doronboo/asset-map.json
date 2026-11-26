@@ -1,19 +1,33 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "5f2d151df6e30d16aed142913c1b031a0ea93060d6c25e565dcda372b54c3dc3",
-    "size": 1048576
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "5f2d151df6e30d16aed142913c1b031a0ea93060d6c25e565dcda372b54c3dc3"
+    },
+    "total_bytes": 1048576
   },
-  "assets": [
+  "entries": [
     {
       "id": "bgm02-byte-tick-source",
-      "kind": "pcm",
-      "offset": "0xf5b64",
-      "length": 12112,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 6000
-      }
+      "offset": 1006436,
+      "size": 12112,
+      "sha256": "c3049125c5ccb3711ed092cd9d2e0815574561a7ee870370bbe9b386e3704485",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.455625,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     }
   ]
 }

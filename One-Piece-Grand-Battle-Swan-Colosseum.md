@@ -122,11 +122,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 31,152 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 9,404 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-grand-battle-swan-colosseum/asset-map.json), for the retail ROM with CRC32 `f8a1dd2b`, SHA-256 `f6d9727a3183bd8b9a9a4765f8437c07c232935219cf4907b993d4b23b4cffb7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 23,489 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-grand-battle-swan-colosseum/asset-map.json), for the retail ROM with CRC32 `f8a1dd2b`, SHA-256 `f6d9727a3183bd8b9a9a4765f8437c07c232935219cf4907b993d4b23b4cffb7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.

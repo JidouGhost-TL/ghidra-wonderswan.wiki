@@ -1,46 +1,61 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea",
-    "size": 524288
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea"
+    },
+    "total_bytes": 524288
   },
-  "palettes": {
-    "preview": {
-      "colors": [
-        "#000000",
-        "#111111",
-        "#222222",
-        "#333333",
-        "#444444",
-        "#555555",
-        "#666666",
-        "#777777",
-        "#888888",
-        "#999999",
-        "#aaaaaa",
-        "#bbbbbb",
-        "#cccccc",
-        "#dddddd",
-        "#eeeeee",
-        "#ffffff"
-      ]
-    }
-  },
-  "assets": [
+  "entries": [
     {
       "id": "tiles.75a40",
-      "kind": "tiles",
-      "offset": "0x75a40",
-      "length": 8176,
-      "codec": "raw",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
+      "offset": 481856,
+      "size": 8176,
+      "sha256": "f86439443ac00d59390c796cebf904b50a9d3b570f4749d54ad235aaf782876c",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.565413,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#000000",
+                "#111111",
+                "#222222",
+                "#333333",
+                "#444444",
+                "#555555",
+                "#666666",
+                "#777777",
+                "#888888",
+                "#999999",
+                "#aaaaaa",
+                "#bbbbbb",
+                "#cccccc",
+                "#dddddd",
+                "#eeeeee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "paired_with": "preview",
+        "inner_format": "tiles"
       },
-      "relations": {
-        "palette": "preview"
-      }
+      "verified": true
     }
   ]
 }

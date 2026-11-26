@@ -1,51 +1,203 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "28342e990e5d9789205c8ae2ea79e7dbe995d3cdd17076737e7aebcd0bd15834",
-    "size": 4194304
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "28342e990e5d9789205c8ae2ea79e7dbe995d3cdd17076737e7aebcd0bd15834"
+    },
+    "total_bytes": 4194304
   },
-  "assets": [
+  "entries": [
     {
       "id": "tiles.234c30",
-      "kind": "tiles",
-      "offset": "0x234c30",
-      "codec": "raw",
-      "length": 3680
+      "offset": 2313264,
+      "size": 3680,
+      "sha256": "aec788a9a25f519060a038b605fefc4a4b6dc3ecc7fa456b11553e1f52691663",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.212801,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.241bde",
-      "kind": "tiles",
-      "offset": "0x241bde",
-      "codec": "raw",
-      "length": 3008
+      "offset": 2366430,
+      "size": 3008,
+      "sha256": "98cfc52ae098ba8185afd001c1002c1053d220ff872887914fe508661d29b4cb",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.74284,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.24d6ce",
-      "kind": "tiles",
-      "offset": "0x24d6ce",
-      "codec": "raw",
-      "length": 608
+      "offset": 2414286,
+      "size": 608,
+      "sha256": "afc5df684b981c427604749f09a300c8b51045cce6e31bc21dd8a882f19338c6",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.205353,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.2c258c",
-      "kind": "tiles",
-      "offset": "0x2c258c",
-      "codec": "raw",
-      "length": 15744
+      "offset": 2893196,
+      "size": 15744,
+      "sha256": "1c8fc44fa1199c57ad828e0805f561ee9bcc44518d6b8d38207ddbea12a543f5",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.235267,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.2c6930",
-      "kind": "tiles",
-      "offset": "0x2c6930",
-      "codec": "raw",
-      "length": 15456
+      "offset": 2910512,
+      "size": 15456,
+      "sha256": "8aed48d8d64c9d2adc5217d80e1ee468960ea7a838d3a127b3088ebf50257f0d",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.932589,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.2dc880",
-      "kind": "tiles",
-      "offset": "0x2dc880",
-      "codec": "raw",
-      "length": 1344
+      "offset": 3000448,
+      "size": 1344,
+      "sha256": "af58f2be9fbc83869e53f7da2b28d06887c2c09002e699417f4654d6ff681468",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.895607,
+      "mapping": {
+        "kind": "raw-image",
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.2c6910",
+      "offset": 2910480,
+      "size": 32,
+      "sha256": "2a59da4690804858c1efdfaeaef420e15cb0fc796773234bcc886f3391db9233",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.22641,
+      "code_refs": [
+        "5cda:26f4"
+      ],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "loader": "5cda:26f4",
+            "notes": "Verified 16-color RGB444 palette row located from ROM loader trace."
+          },
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "loader=5cda:26f4; Verified 16-color RGB444 palette row located from ROM loader trace."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p0-1.2c63f0",
+      "offset": 2909168,
+      "size": 64,
+      "sha256": "6721e8676e88173f8d61cc7e9935418ae37fccd63f6cf4b6225f6c4dc956d516",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.872829,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "paired_with": "tiles.2c6930",
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p3-6.2c6450",
+      "offset": 2909264,
+      "size": 128,
+      "sha256": "f39c028424ac7c8faa6b983741c1866361bd0e98a976b9c83404a7f6a0d9f46a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.521743,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x3"
+          }
+        },
+        "paired_with": "tiles.2c6930",
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p2-7.2c632c",
+      "offset": 2908972,
+      "size": 192,
+      "sha256": "6e9a0b473f3e403b859349e60a80b2f447efbc56eb6050134c38e558fd7ad87b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.60671,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x2"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
     }
   ]
 }

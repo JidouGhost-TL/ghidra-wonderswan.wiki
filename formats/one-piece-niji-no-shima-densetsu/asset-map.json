@@ -1,51 +1,145 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "8bb774a83a26af2b73c19e65f93776e5d77040f89956cf40fd0f04566ad965c3",
-    "size": 4194304
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "8bb774a83a26af2b73c19e65f93776e5d77040f89956cf40fd0f04566ad965c3"
+    },
+    "total_bytes": 4194304
   },
-  "assets": [
+  "entries": [
     {
       "id": "lzs2.2603f0",
-      "kind": "other",
-      "offset": "0x2603f0",
-      "length": 15226,
-      "codec": "ws-lzs2"
+      "offset": 2491376,
+      "size": 15226,
+      "sha256": "f32ba296cc61ef3672cdc1ce900d488d662d2d289405ae0ee8ea230e83b7fbf0",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.125581,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.29ad2c",
-      "kind": "other",
-      "offset": "0x29ad2c",
-      "length": 3352,
-      "codec": "ws-lzs2"
+      "offset": 2731308,
+      "size": 3352,
+      "sha256": "f80a4bcc3a3257a3922c1fa0e9c8d5bf395b69c2b6d82035768ac587c6f48373",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.086206,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.36812d",
-      "kind": "other",
-      "offset": "0x36812d",
-      "length": 13331,
-      "codec": "ws-lzs2"
+      "offset": 3572013,
+      "size": 13331,
+      "sha256": "fcf539da1f9b89c21873bb3dcfaaf3ffbfaaafa94df523b74bd2e98970434216",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.105466,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.37f4ae",
-      "kind": "other",
-      "offset": "0x37f4ae",
-      "length": 2503,
-      "codec": "ws-lzs2"
+      "offset": 3667118,
+      "size": 2503,
+      "sha256": "20eab0c58f4dee7a76f192aa37b57ff3fa0b09de74080111505e6641984396b5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 6.879126,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.38bb70",
-      "kind": "other",
-      "offset": "0x38bb70",
-      "length": 7550,
-      "codec": "ws-lzs2"
+      "offset": 3718000,
+      "size": 7550,
+      "sha256": "70dee70bd7e3e95ff2ed5bc4fa926adb57a9f4a4efe90eb4bac6933cdd114012",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.225276,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.38dcde",
-      "kind": "other",
-      "offset": "0x38dcde",
-      "length": 7785,
-      "codec": "ws-lzs2"
+      "offset": 3726558,
+      "size": 7785,
+      "sha256": "82d049e7c5e69e6ed43c21eccb26c7ea429752a6c934fa2862b9ae7bf813cce3",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.016888,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "other"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.38b1e0",
+      "offset": 3715552,
+      "size": 928,
+      "sha256": "8750d3a25474197c7ffd5a7a940258971fed0d515fe619cacd4885210966a59f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 2.035358,
+      "code_refs": [
+        "2000:1216"
+      ],
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "loader": "2000:1216",
+            "notes": "Verified ROM graphics asset located from emulator loader trace."
+          },
+          "format": {
+            "bpp": 4,
+            "layout": "planar"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "loader=2000:1216; Verified ROM graphics asset located from emulator loader trace."
+      },
+      "verified": true
     }
   ]
 }

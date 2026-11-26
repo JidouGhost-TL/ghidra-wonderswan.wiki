@@ -1,99 +1,188 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "3e8f7111578e0734cf94e963a54e03398fc45a41ffef037ac3062438fe54218a",
-    "size": 4194304
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "3e8f7111578e0734cf94e963a54e03398fc45a41ffef037ac3062438fe54218a"
+    },
+    "total_bytes": 4194304
   },
-  "assets": [
+  "entries": [
     {
       "id": "retained-slot-bytes.380eac",
-      "kind": "data-table",
-      "offset": "0x380eac",
-      "length": 16,
-      "codec": "raw"
+      "offset": 3673772,
+      "size": 16,
+      "sha256": "79baa54ec289db5077a579b87ec02d63acfdf5b6f22e94d5f8a3055e269cac3d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.875,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.380ecc",
-      "kind": "data-table",
-      "offset": "0x380ecc",
-      "length": 16,
-      "codec": "raw"
+      "offset": 3673804,
+      "size": 16,
+      "sha256": "aec947b19df9ef23749cf01231beaf5c38f6445253a139b1d314ba3f921b7777",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.75,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.380f0c",
-      "kind": "data-table",
-      "offset": "0x380f0c",
-      "length": 16,
-      "codec": "raw"
+      "offset": 3673868,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.380f1c",
-      "kind": "data-table",
-      "offset": "0x380f1c",
-      "length": 16,
-      "codec": "raw"
+      "offset": 3673884,
+      "size": 16,
+      "sha256": "a8faed6abbf35c12a4b26e40f6feb19d736d90045c83b9f9a31f638d323e6811",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.380f4c",
-      "kind": "data-table",
-      "offset": "0x380f4c",
-      "length": 16,
-      "codec": "raw"
+      "offset": 3673932,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "tiles.reader.3d2286.700",
-      "kind": "tiles",
-      "offset": "0x3d2286",
-      "length": 1792,
-      "codec": "raw",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
-      }
+      "offset": 4006534,
+      "size": 1792,
+      "sha256": "52793d0c4ffa17f197deb2040376d11c1b2201b75b9c05953837150c8fb56945",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.75796,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "EC1-title-tiles-base",
-      "kind": "tiles",
-      "offset": "0x3f0077",
-      "length": 3840,
-      "codec": "raw",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
-      }
+      "offset": 4128887,
+      "size": 3840,
+      "sha256": "fe1e8edd98091987ede29fd76d0d5289bc1ae90fd49f74f6ac154c6bbff12ee3",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.87446,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.planar.3f30f5",
-      "kind": "tiles",
-      "offset": "0x3f30f5",
-      "length": 1792,
-      "codec": "raw",
-      "format": {
-        "width": 16,
-        "bpp": 2,
-        "layout": "planar"
-      }
+      "offset": 4141301,
+      "size": 1792,
+      "sha256": "14afa0c30842d113dbda4d9e2845a4f72c163dae68fc62cfd083789de07d127d",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.445168,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "EC2-title-tiles-patch",
-      "kind": "tiles",
-      "offset": "0x3f3f81",
-      "length": 1824,
-      "codec": "raw",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
-      }
+      "offset": 4145025,
+      "size": 1824,
+      "sha256": "a4936fdd67b48011b6d3c26c8cc5075bb60f8fa917daf53e102d57ca46fe8d0c",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.24814,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "EC5-palette-row0",
-      "kind": "other",
-      "offset": "0x3fef50",
-      "length": 32,
-      "codec": "raw"
+      "offset": 4190032,
+      "size": 32,
+      "sha256": "b50bf1191190dd963f49f19d822aa4b54c95c774f46e457a23cd05f2896ef012",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.516127,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     }
   ]
 }

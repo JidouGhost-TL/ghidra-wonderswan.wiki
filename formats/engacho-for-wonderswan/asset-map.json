@@ -1,33 +1,63 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e",
-    "size": 1048576
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "606e887f75bdba243ecb1efedc91108136545940e64cdcc3bfabc8f17fff6c6e"
+    },
+    "total_bytes": 1048576
   },
-  "assets": [
+  "entries": [
     {
       "id": "descriptor-stream-07",
-      "kind": "pcm",
-      "offset": "0x997aa",
-      "length": 5695,
-      "codec": "raw",
-      "format": {
-        "sample_rate": 6000
-      }
+      "offset": 628650,
+      "size": 5695,
+      "sha256": "eb9be10fb05fe1d021aab682bb09d46f98226f79350726dfe033c6cf0e311f8a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.95192,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f6b88",
-      "kind": "data-table",
-      "offset": "0xf6b88",
-      "length": 16,
-      "codec": "raw"
+      "offset": 1010568,
+      "size": 16,
+      "sha256": "787979ee6a78d79a5c6cf1f3ede7cb1d40a6ae9e410062d0b57f848ca083edd6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f6b98",
-      "kind": "data-table",
-      "offset": "0xf6b98",
-      "length": 16,
-      "codec": "raw"
+      "offset": 1010584,
+      "size": 16,
+      "sha256": "e97af7f8fe87318f3a0f7ed727c0307638cc2a01f4cf9a276f9586fc687c509e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.811278,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     }
   ]
 }

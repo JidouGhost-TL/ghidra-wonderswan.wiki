@@ -62,11 +62,13 @@ This download has been checked for extracting the listed samples.
 
 Together the entries span 12,112 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 372 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `7da6acb9`, SHA-256 `5f2d151df6e30d16aed142913c1b031a0ea93060d6c25e565dcda372b54c3dc3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 760 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `7da6acb9`, SHA-256 `5f2d151df6e30d16aed142913c1b031a0ea93060d6c25e565dcda372b54c3dc3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers stored PCM sample ranges only. Exact playback cues, driver rates and mixed game audio are outside this extraction scope.

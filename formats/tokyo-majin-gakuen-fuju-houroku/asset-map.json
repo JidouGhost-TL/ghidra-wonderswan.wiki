@@ -1,61 +1,116 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83",
-    "size": 8388608
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83"
+    },
+    "total_bytes": 8388608
   },
-  "assets": [
+  "entries": [
     {
       "id": "conditional.al00.copy.raw",
-      "kind": "other",
-      "offset": "0x53c07e",
-      "length": 5760,
-      "codec": "raw"
+      "offset": 5488766,
+      "size": 5760,
+      "sha256": "703e8e4232a70550a1ed030265e530225f1de434d685a6d674777678e8162482",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 5.136764,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "grid-body.5b8e2e",
-      "kind": "tilemap",
-      "offset": "0x5b8e2e",
-      "length": 1008,
-      "codec": "raw",
-      "format": {
-        "width": 28,
-        "height": 18,
-        "entry": "ws-word"
-      }
+      "offset": 6000174,
+      "size": 1008,
+      "sha256": "ef11de282222353dc857741be9cb3fc1d9e6fefbbac94a2ccf5f8ed2020e351e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.654482,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "height": "0x12",
+            "width": "0x1c"
+          }
+        },
+        "inner_format": "tilemap"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.744746",
-      "kind": "data-table",
-      "offset": "0x744746",
-      "length": 16,
-      "codec": "raw"
+      "offset": 7620422,
+      "size": 16,
+      "sha256": "a8faed6abbf35c12a4b26e40f6feb19d736d90045c83b9f9a31f638d323e6811",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.744756",
-      "kind": "data-table",
-      "offset": "0x744756",
-      "length": 16,
-      "codec": "raw"
+      "offset": 7620438,
+      "size": 16,
+      "sha256": "dbbcb5b88b410596bd64fad088804ff10b57765eb93b4a2d7fc03b34c39d82e4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.744776",
-      "kind": "data-table",
-      "offset": "0x744776",
-      "length": 16,
-      "codec": "raw"
+      "offset": 7620470,
+      "size": 16,
+      "sha256": "5cd7e4a28068a05334fb063e15cf103834f19dca8acec9f13be77c43a1956ff3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.875,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "grid-body.7f46f6",
-      "kind": "tilemap",
-      "offset": "0x7f46f6",
-      "length": 1008,
-      "codec": "raw",
-      "format": {
-        "width": 28,
-        "height": 18,
-        "entry": "ws-word"
-      }
+      "offset": 8341238,
+      "size": 1008,
+      "sha256": "2fed8523a97c5ed0bcb7e27e584244507631f42013e6e7ca37fab9295da663da",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.951473,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "height": "0x12",
+            "width": "0x1c"
+          }
+        },
+        "inner_format": "tilemap"
+      },
+      "verified": true
     }
   ]
 }

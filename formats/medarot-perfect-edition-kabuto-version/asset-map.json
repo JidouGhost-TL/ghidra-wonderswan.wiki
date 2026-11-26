@@ -1,198 +1,419 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "74a5c1880ab91e3044f5407a2ef2b8de6e35aa45d985787c3a150e82274746e3",
-    "size": 1048576
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "74a5c1880ab91e3044f5407a2ef2b8de6e35aa45d985787c3a150e82274746e3"
+    },
+    "total_bytes": 1048576
   },
-  "assets": [
+  "entries": [
     {
       "id": "kabuto.ctx1.raw",
-      "kind": "other",
-      "offset": "0x71ac",
-      "length": 2208,
-      "codec": "raw"
+      "offset": 29100,
+      "size": 2208,
+      "sha256": "7a48351ab049937efa5f9f37d6af80f902cef68c728c05e261355decbcad09ab",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 5.166626,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.resolver40.15.raw",
-      "kind": "other",
-      "offset": "0xe65d6",
-      "length": 336,
-      "codec": "raw"
+      "offset": 943574,
+      "size": 336,
+      "sha256": "f314dd9ab3e43f5aa96fab0e15cd76bc90f5e7c0bb9fae0a461a186a430306f2",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 2.80066,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.resolver40.16.raw",
-      "kind": "other",
-      "offset": "0xe6729",
-      "length": 616,
-      "codec": "raw"
+      "offset": 943913,
+      "size": 616,
+      "sha256": "3b10c205090091d2b1991626d0a65ef17427d9d903649a483a459ed64eeec338",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.393198,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.resolver40.17.raw",
-      "kind": "other",
-      "offset": "0xe6bff",
-      "length": 812,
-      "codec": "raw"
+      "offset": 945151,
+      "size": 812,
+      "sha256": "73c7b4d84fed13305c58b84638762cfb4a4f68f3b4e9a13790b4a6788803c84f",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.532012,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a09.raw",
-      "kind": "other",
-      "offset": "0xe80bd",
-      "length": 288,
-      "codec": "raw"
+      "offset": 950461,
+      "size": 288,
+      "sha256": "3ab9e2940864c0e3a867418c478eceffa7a7f4c01d224c107b95bf0f4e5e2e4e",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 2.356429,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a08.raw",
-      "kind": "other",
-      "offset": "0xe81e0",
-      "length": 348,
-      "codec": "raw"
+      "offset": 950752,
+      "size": 348,
+      "sha256": "72ff144ebf0700eb8d7ff6b158b3e4fd2f281cd88ecd3133fdcbd982356e20fb",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 2.804057,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a01.raw",
-      "kind": "other",
-      "offset": "0xe97a7",
-      "length": 504,
-      "codec": "raw"
+      "offset": 956327,
+      "size": 504,
+      "sha256": "e3b5de3c16139d08e12b8fde4b1ee06d1f8326dc447164a136bb8e8230c231dd",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 5.021625,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a02.raw",
-      "kind": "other",
-      "offset": "0xe99a2",
-      "length": 504,
-      "codec": "raw"
+      "offset": 956834,
+      "size": 504,
+      "sha256": "a5634cb30499fdc5ed7c2a11fcb9151522eb37fb27e6377acf2becde03ddaeeb",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 4.969944,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.ctx2.raw",
-      "kind": "other",
-      "offset": "0xeb9ad",
-      "length": 96,
-      "codec": "raw"
+      "offset": 965037,
+      "size": 96,
+      "sha256": "f51aeff52c0c3c354a07aafc99df166df4d3d77abd07ea37cdcaa8d95e773637",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.024932,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.ctx3.raw",
-      "kind": "other",
-      "offset": "0xeba10",
-      "length": 96,
-      "codec": "raw"
+      "offset": 965136,
+      "size": 96,
+      "sha256": "114fcac48ea68b11eca0c400cfaee23453277aac6d066d2cfda65885bf3f2bf7",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.521648,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.resolver40.13.raw",
-      "kind": "other",
-      "offset": "0xecef5",
-      "length": 1008,
-      "codec": "raw"
+      "offset": 970485,
+      "size": 1008,
+      "sha256": "707971d50da81e76a7860a48579727122185435c039534fb4a41d71f779b60eb",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 2.951871,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.resolver40.14.raw",
-      "kind": "other",
-      "offset": "0xed2e8",
-      "length": 1008,
-      "codec": "raw"
+      "offset": 971496,
+      "size": 1008,
+      "sha256": "46f19cfe601134bdc410f985f40cc3d88c15407160f22903ac799b9b08f0e786",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 2.610139,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a10.raw",
-      "kind": "other",
-      "offset": "0xed6db",
-      "length": 98,
-      "codec": "raw"
+      "offset": 972507,
+      "size": 98,
+      "sha256": "28e369ba25f70f72d624d53e951351804a46cddc423c4af3e4fdddc0c958dc0c",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 4.094414,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a03.raw",
-      "kind": "other",
-      "offset": "0xed740",
-      "length": 1152,
-      "codec": "raw"
+      "offset": 972608,
+      "size": 1152,
+      "sha256": "d307487d0880310a2e7f4f28da49b3ab6f3f7b719ec66dff264d57b2c3dd0d57",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 4.55303,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a04.raw",
-      "kind": "other",
-      "offset": "0xedbc3",
-      "length": 1152,
-      "codec": "raw"
+      "offset": 973763,
+      "size": 1152,
+      "sha256": "7b089cc0a43831d9aff3ff86df0757800f7212f4893fcd5a826804a4ab9d9c0a",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.529705,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a05.raw",
-      "kind": "other",
-      "offset": "0xee046",
-      "length": 16,
-      "codec": "raw"
+      "offset": 974918,
+      "size": 16,
+      "sha256": "9d7f2908b189474f11e8426c83011c584fef40ef9701ebdd8d82b960bac6af77",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 1.530639,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a06.raw",
-      "kind": "other",
-      "offset": "0xee058",
-      "length": 32,
-      "codec": "raw"
+      "offset": 974936,
+      "size": 32,
+      "sha256": "c958ac69686e7702ace603321677d56504ac93cd11c42fa52ab0ccc229b13c30",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.108459,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "kabuto.w3a07.raw",
-      "kind": "other",
-      "offset": "0xee07a",
-      "length": 48,
-      "codec": "raw"
+      "offset": 974970,
+      "size": 48,
+      "sha256": "89eec7cbcac12a2ef50843536cfa98e70af80532963845ef49c48519b1873c4a",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 3.312907,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1b49",
-      "kind": "data-table",
-      "offset": "0xf1b49",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990025,
+      "size": 16,
+      "sha256": "7a56a60a0af12133e609ed4b3fb7caa0a451b2cd00ade768b08f0abafc775718",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.75,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1b69",
-      "kind": "data-table",
-      "offset": "0xf1b69",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990057,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1b79",
-      "kind": "data-table",
-      "offset": "0xf1b79",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990073,
+      "size": 16,
+      "sha256": "811407f10d6c0f49a056cc8c01a15e42816b9d39df858e9f6c05fc5c9189b136",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1b89",
-      "kind": "data-table",
-      "offset": "0xf1b89",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990089,
+      "size": 16,
+      "sha256": "231f5cecc61699ca90f5e9acdbc4c47552f66daeb7ef55327cb7574cda9f29e5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.811278,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1b99",
-      "kind": "data-table",
-      "offset": "0xf1b99",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990105,
+      "size": 16,
+      "sha256": "c9473276fe8062bdfabc6a610f8bfdfceedddeafb5fbc5ab445281c5586e7969",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.543564,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1ba9",
-      "kind": "data-table",
-      "offset": "0xf1ba9",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990121,
+      "size": 16,
+      "sha256": "c9473276fe8062bdfabc6a610f8bfdfceedddeafb5fbc5ab445281c5586e7969",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 0.543564,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1be9",
-      "kind": "data-table",
-      "offset": "0xf1be9",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990185,
+      "size": 16,
+      "sha256": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1bf9",
-      "kind": "data-table",
-      "offset": "0xf1bf9",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990201,
+      "size": 16,
+      "sha256": "fbfa4c4d616685466166b803ed5a63e2e0605f17161017fafd844a56a93980d9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.f1c09",
-      "kind": "data-table",
-      "offset": "0xf1c09",
-      "length": 16,
-      "codec": "raw"
+      "offset": 990217,
+      "size": 16,
+      "sha256": "6aaa9860a78c0a1c7d73e8afde0dae3ef53ef4846d544e0ec48d4ba96c889044",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.75,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     }
   ]
 }

@@ -1,28 +1,50 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "7180a30de6aa08ff7af4286fa97ce558112e6387a8317c0691b20bb2ea65ed0a",
-    "size": 2097152
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "7180a30de6aa08ff7af4286fa97ce558112e6387a8317c0691b20bb2ea65ed0a"
+    },
+    "total_bytes": 2097152
   },
-  "assets": [
+  "entries": [
     {
       "id": "conditional.recovered.copy.body.raw",
-      "kind": "other",
-      "offset": "0x1dcfa4",
-      "length": 1008,
-      "codec": "raw"
+      "offset": 1953700,
+      "size": 1008,
+      "sha256": "aa634b65be0f34fd716eeb31bd5fb6273caf9e512be5c7ff4c9defed464c9b0f",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 4.07323,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other"
+      },
+      "verified": true
     },
     {
       "id": "grid-body.1df4b8",
-      "kind": "tilemap",
-      "offset": "0x1df4b8",
-      "length": 1008,
-      "codec": "raw",
-      "format": {
-        "width": 28,
-        "height": 18,
-        "entry": "ws-word"
-      }
+      "offset": 1963192,
+      "size": 1008,
+      "sha256": "ddfb30b66672d5c19400f60f10e71fd02d87ae0d9c51d544d216bcf56aa64d59",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.996159,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "height": "0x12",
+            "width": "0x1c"
+          }
+        },
+        "inner_format": "tilemap"
+      },
+      "verified": true
     }
   ]
 }

@@ -52,11 +52,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 1,312 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 1,395 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-battle-spirit-ver-1-5/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `6caad4a2`, SHA-256 `c415f227ed9a277f6553b4ec03ca16ce4d0058d1c1104889d90bd88071d76fd7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,387 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-battle-spirit-ver-1-5/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `6caad4a2`, SHA-256 `c415f227ed9a277f6553b4ec03ca16ce4d0058d1c1104889d90bd88071d76fd7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, readable game text and in-place editing are outside this extraction scope.

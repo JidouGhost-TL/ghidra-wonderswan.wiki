@@ -21,6 +21,18 @@ The Rust library on crates.io has its own version. The published crate is `swank
 
 To use the Python wheel, install the wheel file into your chosen Python environment with `python -m pip install --no-index WHEEL`. Replace `WHEEL` with the downloaded file. Python exposes a selection of the library's operations.
 
+### Building from source (`v0.1.2+ / source build`)
+
+Commands marked **`Swankit v0.1.2+ / source build`** (such as `swankit map verify`, `swankit assets export`, `swankit sound`, and newer save edits) require a build from the [Swankit repository](https://github.com/JidouGhost-TL/swankit) until `v0.1.2` is released. With Rust 1.94.1 or newer installed:
+
+```sh
+git clone https://github.com/JidouGhost-TL/swankit.git
+cd swankit
+cargo build --release -p swankit-cli
+```
+
+The built executable is `target/release/swankit` (or `target\release\swankit.exe` on Windows).
+
 ## Inspect a cartridge
 
 From the same folder, replace `ROM` with your cartridge file's path. Keep the quotes so paths containing spaces work.

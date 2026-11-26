@@ -1,22 +1,36 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237",
-    "size": 4194304
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237"
+    },
+    "total_bytes": 4194304
   },
-  "assets": [
+  "entries": [
     {
       "id": "tiles.counted32.025dca",
-      "kind": "tiles",
-      "offset": "0x25dc8",
-      "length": 1186,
-      "codec": "raw",
-      "format": {
-        "bpp": 4,
-        "header": "u16-count",
-        "layout": "planar",
-        "width": 16
-      }
+      "offset": 155080,
+      "size": 1186,
+      "sha256": "99a59eda9abdfbf0cba26bb7e4c226313617b6da9ab56b479203ef77a6e169b3",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.432056,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "header": "u16-count",
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     }
   ]
 }

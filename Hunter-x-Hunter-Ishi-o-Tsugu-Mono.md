@@ -235,11 +235,13 @@ Together the entries span 207,804 of the ROM's 4,194,304 bytes.
 
 - **Title screen:** A stored 32 × 18 title-screen grid starts at ROM offset 0x197E8. The map includes its 1,152 bytes.
 
-**Download the map:** [asset map (JSON, 43,443 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-ishi-o-tsugu-mono/asset-map.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 116,476 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-ishi-o-tsugu-mono/asset-map.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The download covers the listed graphics. It does not include a readable script, full screen reconstructions or editing examples.

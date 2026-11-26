@@ -1,33 +1,82 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28",
-    "size": 4194304
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28"
+    },
+    "total_bytes": 4194304
   },
-  "assets": [
+  "entries": [
     {
       "id": "tiles.141f98",
-      "kind": "tiles",
-      "offset": "0x141f98",
-      "codec": "ws-lzs2"
+      "offset": 1318808,
+      "size": 2726,
+      "sha256": "08346127d3b78f07a4db46d1d9b589ccf7972b9ea4503ccfe2f2e9c797aaf0f2",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.132193,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.2b6f10",
-      "kind": "tiles",
-      "offset": "0x2b6f10",
-      "codec": "ws-lzs2"
+      "offset": 2846480,
+      "size": 8635,
+      "sha256": "4cccde0185b59ccb20fb8134b1ab92a1cdc6bfc615b4183cca576c5667e93630",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.059186,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.2bb846",
-      "kind": "tiles",
-      "offset": "0x2bb846",
-      "codec": "ws-lzs2"
+      "offset": 2865222,
+      "size": 3594,
+      "sha256": "3c46efea6f343d21744c6a18f1c8d0f35ce54f4e0beeb5b72ac38910a13ced86",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.00637,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "tiles.2fb670",
-      "kind": "tiles",
-      "offset": "0x2fb670",
-      "codec": "ws-lzs2"
+      "offset": 3126896,
+      "size": 978,
+      "sha256": "391da201ba1bc4aa96caf3e8d7984d2af84ae5b825425b830d335fdf2992ad0c",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 4.070091,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     }
   ]
 }

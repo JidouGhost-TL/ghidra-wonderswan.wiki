@@ -1,55 +1,98 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "e6d10623aae6746e78b8edd4b284496950dadc04372f8118800eff672dd55f20",
-    "size": 2097152
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "e6d10623aae6746e78b8edd4b284496950dadc04372f8118800eff672dd55f20"
+    },
+    "total_bytes": 2097152
   },
-  "assets": [
+  "entries": [
     {
       "id": "lz-stream-f6a95",
-      "kind": "other",
-      "offset": "0xf6a97",
-      "length": 2247,
-      "codec": "ws-lzss-u16-zero",
-      "codec_params": {
-        "destination": 12624,
-        "prehistory": "low8-prefix"
-      }
+      "offset": 1010327,
+      "size": 2247,
+      "sha256": "8c0ca24aeb56c265bead8a067ad334db7db8638b3f76d2bfabd8e462fd3f23d3",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.048556,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x3150",
+            "prehistory": "low8-prefix"
+          }
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "lz-stream-111788",
-      "kind": "other",
-      "offset": "0x11178a",
-      "length": 583,
-      "codec": "ws-lzss-u16-zero",
-      "codec_params": {
-        "destination": 10320,
-        "prehistory": "low8-prefix"
-      }
+      "offset": 1120138,
+      "size": 583,
+      "sha256": "58555edb122246c4e304239a876412d05c7c9b64dc32f391ca5c7eb5f47ec2ea",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.912206,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2850",
+            "prehistory": "low8-prefix"
+          }
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "grid-body.1d6bb6",
-      "kind": "tilemap",
-      "offset": "0x1d6bb6",
-      "length": 2048,
-      "codec": "raw",
-      "format": {
-        "width": 32,
-        "height": 32,
-        "entry": "ws-word"
-      }
+      "offset": 1928118,
+      "size": 2048,
+      "sha256": "040d643faa57ffb4422aab7d73d5f7c3f22a90abc93a8d54e468e1688704b599",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.22286,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "height": "0x20",
+            "width": "0x20"
+          }
+        },
+        "inner_format": "tilemap"
+      },
+      "verified": true
     },
     {
       "id": "grid-body.1d7951",
-      "kind": "tilemap",
-      "offset": "0x1d7951",
-      "length": 2048,
-      "codec": "raw",
-      "format": {
-        "width": 32,
-        "height": 32,
-        "entry": "ws-word"
-      }
+      "offset": 1931601,
+      "size": 2048,
+      "sha256": "b6151660b05ae2052d6bb283f9cdaa591a20f8551aca1b4ef023661f3e46af8b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.42088,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "height": "0x20",
+            "width": "0x20"
+          }
+        },
+        "inner_format": "tilemap"
+      },
+      "verified": true
     }
   ]
 }

@@ -59,19 +59,22 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Sixteen stored tilemaps. Eleven store 16-bit cells and five store one byte per cell. The maps cover 4,710 cells across the selected grids.
+**What the map covers:** Sixteen stored tilemaps. Eleven store 16-bit cells and five store one byte per cell. The maps cover 4,710 cells across the selected grids. The current map revision includes 24 verified entries in total (16 tilemaps and 8 palettes), spanning 7,676 ROM bytes.
 
 | What | Entries |
 |---|---|
 | Tilemaps (screen layouts) | 16 |
+| Palettes | 8 |
 
-Together the entries span 7,660 of the ROM's 4,194,304 bytes.
+Together the entries span 7,676 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 3,481 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62d419cd`, SHA-256 `1525b91faedc9e0713c59830114bbecaf84c924b8daccca24b2aba2092448fe8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 18,692 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/macross-true-love-song/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62d419cd`, SHA-256 `1525b91faedc9e0713c59830114bbecaf84c924b8daccca24b2aba2092448fe8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The download supplies the stored grids. Displaying complete scenes requires tile sets, palettes and the base values used when the grids are loaded.

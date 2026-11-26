@@ -1,52 +1,97 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a",
-    "size": 2097152
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a"
+    },
+    "total_bytes": 2097152
   },
-  "assets": [
+  "entries": [
     {
       "id": "lzs2.18665a.tiles",
-      "kind": "tiles",
-      "offset": "0x18665a",
-      "length": 193,
-      "codec": "ws-lzs2",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
-      }
+      "offset": 1599066,
+      "size": 193,
+      "sha256": "fabc3ef4c5fb538ad58281ffa21b94c46bb907669b98c7327f636aae87f7906e",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 5.634591,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2",
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.186efb.tiles",
-      "kind": "tiles",
-      "offset": "0x186efb",
-      "length": 192,
-      "codec": "ws-lzs2",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
-      }
+      "offset": 1601275,
+      "size": 192,
+      "sha256": "67bd63325cd154df521ec74c67737dc3f875ceb6bea6f0b3d1f20b333a0a8fc5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 5.637394,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2",
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.188047",
-      "kind": "other",
-      "offset": "0x188047",
-      "length": 7328,
-      "codec": "ws-lzs2"
+      "offset": 1605703,
+      "size": 7328,
+      "sha256": "f68dacd262f58bf9218b2894d759c0776d99ae3aa1fd889734d14ec890396bb3",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.14046,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2"
+        },
+        "inner_format": "other"
+      },
+      "verified": true
     },
     {
       "id": "lzs2.1c4d97.tiles",
-      "kind": "tiles",
-      "offset": "0x1c4d97",
-      "length": 5718,
-      "codec": "ws-lzs2",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
-      }
+      "offset": 1854871,
+      "size": 5718,
+      "sha256": "030a54ff0913a2c36790f37e8b71e5089d8fa67a5b710e50083076d42a5c59c0",
+      "status": "mapped",
+      "format_id": "ws.codec.lzs2",
+      "entropy": 7.064902,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzs2",
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     }
   ]
 }

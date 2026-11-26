@@ -70,11 +70,13 @@ This download has been checked for extracting the listed samples.
 
 Together the entries span 250,049 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 8,828 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `25e2ba75`, SHA-256 `ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 25,354 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/xi-sai-little/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `25e2ba75`, SHA-256 `ab974be98be53ed811b673d62fa7b69d1d7550037e7abde963b8013e1f106c70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 ## Sound

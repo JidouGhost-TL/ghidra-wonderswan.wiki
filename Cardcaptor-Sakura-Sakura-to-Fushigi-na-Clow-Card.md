@@ -84,7 +84,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
-**What the map covers:** The pictures the game loads from its graphics banks (tile sets, the tilemaps drawn with them and their palettes), every string of the story and menus together with every pointer that leads to it, and the five fonts. Each entry was found through the game code that loads it. Sprite animation frames, event scripts, sound and the program code are not mapped yet.
+**What the map covers:** The pictures the game loads from its graphics banks (tile sets, the tilemaps drawn with them and their palettes), every string of the story and menus together with every pointer that leads to it, and the five fonts. Each entry was found through the game code that loads it. Sprite animation frames, event scripts, sound and the program code are not mapped yet. The current map also includes an additional verified data table and two unsigned 8-bit PCM sample entries.
 
 | What | Entries |
 |---|---|
@@ -93,9 +93,11 @@ This game's [asset map](Asset-maps) gives the locations, sizes and formats of se
 | Palettes | 244 |
 | Fonts | 5 |
 | Text strings | 9,876 |
+| Sampled sounds | 2 |
+| Data tables | 1 |
 | Known pointers to them | 11,192 |
 
-Together the entries span 1,060,420 of the ROM's 2,097,152 bytes.
+Together the entries span 1,103,741 of the ROM's 2,097,152 bytes.
 
 **Where things are** (ROM offsets):
 
@@ -103,11 +105,13 @@ Together the entries span 1,060,420 of the ROM's 2,097,152 bytes.
 - **Font:** Five 1-bit fonts sit together near the end of the ROM: an 8 x 8 set at 0x1F0010 (138 characters), the main 16 x 16 set at 0x1F04E0 (210 characters), a narrow 8 x 16 set at 0x1F1F20 (39 characters) and two more 16 x 16 sets at 0x1F2560 (256) and 0x1F4560 (216).
 - **Text:** The story and menu text fills banks 0x10 to 0x12 (ROM 0x100000-0x12FFFF), with a few hundred more strings in bank 0x1F. Each string is reached through a table of segment:offset pointers; the map lists every one of them. The game uses its own character code: one byte per character, with prefix bytes that switch between two character banks, and the voicing marks of kana stored as separate characters.
 
-**Download the map:** [asset map (JSON, 5,040,024 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 16,889,095 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 swankit assets replace "<rom>" "asset-map.json" --id "<asset-id>" --from "<edited-file>" -o "<new-rom>" --map-out "updated-map.json"
 ```
 

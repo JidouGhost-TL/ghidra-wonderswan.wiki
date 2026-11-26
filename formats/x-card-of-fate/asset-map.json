@@ -1,39 +1,96 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d",
-    "size": 4194304
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d"
+    },
+    "total_bytes": 4194304
   },
-  "assets": [
+  "entries": [
     {
       "id": "pcm.3c985b",
-      "kind": "pcm",
-      "offset": "0x3c985b",
-      "codec": "raw",
-      "length": 4992,
-      "format": {
-        "sample_rate": 6000
-      }
+      "offset": 3971163,
+      "size": 4992,
+      "sha256": "409612a520d4a08eea2282b298803619fe54cb8b25dee1310372d32db5b6a475",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.292681,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "pcm.3e0009",
-      "kind": "pcm",
-      "offset": "0x3e0009",
-      "codec": "raw",
-      "length": 16109,
-      "format": {
-        "sample_rate": 6000
-      }
+      "offset": 4063241,
+      "size": 16109,
+      "sha256": "e9d9084af871065aa1c97cd717e27ee43bb7f112abc186a90eee46ed01c57900",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.065222,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
     },
     {
       "id": "pcm.3e68f6",
-      "kind": "pcm",
-      "offset": "0x3e68f6",
-      "codec": "raw",
-      "length": 10055,
-      "format": {
-        "sample_rate": 6000
-      }
+      "offset": 4090102,
+      "size": 10055,
+      "sha256": "559ce52b295bb08cf1ba657629d432949f560e400839573d3b229b1465b9d0c8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.273801,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p0-15.00f483",
+      "offset": 62595,
+      "size": 512,
+      "sha256": "8dc763c6fe6a939cff624b5109ce78235a57d37d20cb936456fcd03b721e90eb",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 5.461544,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
     }
   ]
 }

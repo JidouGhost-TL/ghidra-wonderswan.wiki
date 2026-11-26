@@ -1,61 +1,108 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "329eb03ff333810dbd0a6137af32ac7f8ff3b371139d423b4c2930d78d786f1d",
-    "size": 1048576
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "329eb03ff333810dbd0a6137af32ac7f8ff3b371139d423b4c2930d78d786f1d"
+    },
+    "total_bytes": 1048576
   },
-  "palettes": {
-    "preview": {
-      "colors": [
-        "#000000",
-        "#111111",
-        "#222222",
-        "#333333",
-        "#444444",
-        "#555555",
-        "#666666",
-        "#777777",
-        "#888888",
-        "#999999",
-        "#aaaaaa",
-        "#bbbbbb",
-        "#cccccc",
-        "#dddddd",
-        "#eeeeee",
-        "#ffffff"
-      ]
-    }
-  },
-  "assets": [
+  "entries": [
     {
       "id": "tiles.90040",
-      "kind": "tiles",
-      "offset": "0x90040",
-      "length": 3568,
-      "codec": "raw",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
+      "offset": 589888,
+      "size": 3568,
+      "sha256": "d31d21ec822e6a25ed60c323d33d5d707f55e90d10bc93b764c9c9774d9034cf",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.577192,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#000000",
+                "#111111",
+                "#222222",
+                "#333333",
+                "#444444",
+                "#555555",
+                "#666666",
+                "#777777",
+                "#888888",
+                "#999999",
+                "#aaaaaa",
+                "#bbbbbb",
+                "#cccccc",
+                "#dddddd",
+                "#eeeeee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "paired_with": "preview",
+        "inner_format": "tiles"
       },
-      "relations": {
-        "palette": "preview"
-      }
+      "verified": true
     },
     {
       "id": "tiles.910a0",
-      "kind": "tiles",
-      "offset": "0x910a0",
-      "length": 4080,
-      "codec": "raw",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16
+      "offset": 594080,
+      "size": 4080,
+      "sha256": "5528f919fba4d0b8492a082bfd2a2e40be810937f34070459b0b82efeb6987f5",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.638963,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#000000",
+                "#111111",
+                "#222222",
+                "#333333",
+                "#444444",
+                "#555555",
+                "#666666",
+                "#777777",
+                "#888888",
+                "#999999",
+                "#aaaaaa",
+                "#bbbbbb",
+                "#cccccc",
+                "#dddddd",
+                "#eeeeee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "paired_with": "preview",
+        "inner_format": "tiles"
       },
-      "relations": {
-        "palette": "preview"
-      }
+      "verified": true
     }
   ]
 }

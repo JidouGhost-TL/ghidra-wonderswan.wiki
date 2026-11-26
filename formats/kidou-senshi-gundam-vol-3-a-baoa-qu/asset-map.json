@@ -1,17 +1,342 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {"sha256": "b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd", "size": "0x800000", "label": "Kidou Senshi Gundam Vol. 3: A Baoa Qu"},
-  "coverage": {"notes": "Title screen only, found automatically from an emulator run: two tile sets, the two background tilemaps and five palettes. Sprites (such as the New Game marker), text and everything outside the title screen are not mapped yet."},
-  "assets": [
-    {"id": "title.tiles.1c6214", "kind": "tiles", "offset": "0x1c6214", "length": "0x3000", "format": {"bpp": 4, "layout": "planar", "width": "0x10"}, "relations": {}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.scr1.1c9254", "kind": "tilemap", "offset": "0x1c9254", "length": "0x3f0", "format": {"width": "0x1c", "height": "0x12", "entry": "ws-word", "color": true}, "relations": {"tiles": [{"id": "title.tiles.1c6214", "at": "0xc0"}, {"id": "title.tiles.70d614", "at": "0x240"}], "palettes": ["title.palette.73da64", "title.palette.00cb94", "title.palette.70f2d4", "title.palette.738bc4", "title.palette.1c9224"]}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.tiles.70d614", "kind": "tiles", "offset": "0x70d614", "length": "0x1600", "format": {"bpp": 4, "layout": "planar", "width": "0x10"}, "relations": {}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.scr2.7388f4", "kind": "tilemap", "offset": "0x7388f4", "length": "0x2a0", "format": {"width": "0x1c", "height": "0xc", "entry": "ws-word", "color": true}, "relations": {"tiles": [{"id": "title.tiles.1c6214", "at": "0xc0"}, {"id": "title.tiles.70d614", "at": "0x240"}], "palettes": ["title.palette.73da64", "title.palette.00cb94", "title.palette.70f2d4", "title.palette.738bc4", "title.palette.1c9224"]}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.palette.73da64", "kind": "palette", "offset": "0x73da64", "length": "0x80", "format": {"palette_format": "rgb444", "palette_index": "0x0"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.palette.00cb94", "kind": "palette", "offset": "0xcb94", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x4"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.palette.70f2d4", "kind": "palette", "offset": "0x70f2d4", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x5"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.palette.738bc4", "kind": "palette", "offset": "0x738bc4", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0x6"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}},
-    {"id": "title.palette.1c9224", "kind": "palette", "offset": "0x1c9224", "length": "0x20", "format": {"palette_format": "rgb444", "palette_index": "0xd"}, "confidence": "medium", "evidence": {"trace": "the same bytes were seen in video memory in an emulator run"}}
-  ],
-  "screens": [{"id": "screen.title", "layers": [{"tilemap": "title.scr1.1c9254", "x": 0, "y": 0}, {"tilemap": "title.scr2.7388f4", "x": 0, "y": 48}], "back_color": "#000000"}]
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd"
+    },
+    "total_bytes": 8388608
+  },
+  "shared": {
+    "screens": [
+      {
+        "id": "screen.title",
+        "layers": [
+          {
+            "tilemap": "title.scr1.1c9254",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "tilemap": "title.scr2.7388f4",
+            "x": 0,
+            "y": 48
+          }
+        ],
+        "back_color": "#000000"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "title.tiles.1c6214",
+      "offset": 1860116,
+      "size": 12288,
+      "sha256": "859959b13326960eaaadfe2a94fc6d73ebdebc3854a0350f6a9285c66f6f4751",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.125489,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.scr1.1c9254",
+      "offset": 1872468,
+      "size": 1008,
+      "sha256": "2c8f142b4aad3dc7e79294f00ca6302707dd3ee87f0ecac1841ddf794e959796",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.208941,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "color": true,
+            "entry": "ws-word",
+            "height": "0x12",
+            "width": "0x1c"
+          },
+          "relations": {
+            "palettes": [
+              "title.palette.73da64",
+              "title.palette.00cb94",
+              "title.palette.70f2d4",
+              "title.palette.738bc4",
+              "title.palette.1c9224"
+            ],
+            "tiles": [
+              {
+                "at": "0xc0",
+                "id": "title.tiles.1c6214",
+                "skip": "0x0"
+              },
+              {
+                "at": "0x240",
+                "id": "title.tiles.70d614",
+                "skip": "0x0"
+              }
+            ]
+          }
+        },
+        "paired_with": [
+          "title.palette.73da64",
+          "title.palette.00cb94",
+          "title.palette.70f2d4",
+          "title.palette.738bc4",
+          "title.palette.1c9224",
+          "title.tiles.1c6214",
+          "title.tiles.70d614"
+        ],
+        "relations": {
+          "palettes": [
+            "title.palette.73da64",
+            "title.palette.00cb94",
+            "title.palette.70f2d4",
+            "title.palette.738bc4",
+            "title.palette.1c9224"
+          ],
+          "tiles": [
+            "title.tiles.1c6214",
+            "title.tiles.70d614"
+          ]
+        },
+        "inner_format": "tilemap",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.tiles.70d614",
+      "offset": 7394836,
+      "size": 5632,
+      "sha256": "df82b78439db3efa5dbf7a46edf91273265ae071ba3df2d5f372b2ba868c45ec",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.678524,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.scr2.7388f4",
+      "offset": 7571700,
+      "size": 672,
+      "sha256": "d16a5577b45e3a9c829b5241b510c46af708db1002c71e1dd20a521063b2bb0a",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.322135,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "color": true,
+            "entry": "ws-word",
+            "height": "0xc",
+            "width": "0x1c"
+          },
+          "relations": {
+            "palettes": [
+              "title.palette.73da64",
+              "title.palette.00cb94",
+              "title.palette.70f2d4",
+              "title.palette.738bc4",
+              "title.palette.1c9224"
+            ],
+            "tiles": [
+              {
+                "at": "0xc0",
+                "id": "title.tiles.1c6214",
+                "skip": "0x0"
+              },
+              {
+                "at": "0x240",
+                "id": "title.tiles.70d614",
+                "skip": "0x0"
+              }
+            ]
+          }
+        },
+        "paired_with": [
+          "title.palette.73da64",
+          "title.palette.00cb94",
+          "title.palette.70f2d4",
+          "title.palette.738bc4",
+          "title.palette.1c9224",
+          "title.tiles.1c6214",
+          "title.tiles.70d614"
+        ],
+        "relations": {
+          "palettes": [
+            "title.palette.73da64",
+            "title.palette.00cb94",
+            "title.palette.70f2d4",
+            "title.palette.738bc4",
+            "title.palette.1c9224"
+          ],
+          "tiles": [
+            "title.tiles.1c6214",
+            "title.tiles.70d614"
+          ]
+        },
+        "inner_format": "tilemap",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.palette.73da64",
+      "offset": 7592548,
+      "size": 128,
+      "sha256": "ee09b2ca5c1d25e15e7deadd2769751012de0042f096eacc885bcc951027dc66",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.04023,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.palette.00cb94",
+      "offset": 52116,
+      "size": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 0.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x4"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.palette.70f2d4",
+      "offset": 7402196,
+      "size": 32,
+      "sha256": "17de31574278ad97ae061e6711ef80ebbddef3a9280dfd1de3b9ee8760c10f33",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.26532,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x5"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.palette.738bc4",
+      "offset": 7572420,
+      "size": 32,
+      "sha256": "e59660dc274b2bd658f705ee10d8e5778157257bdf4e2695ba7f5db16f8efd58",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.168645,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x6"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    },
+    {
+      "id": "title.palette.1c9224",
+      "offset": 1872420,
+      "size": 32,
+      "sha256": "ab0168fa6e42c260571aab5a6d001d8b1f2b16aa11d941806cf20cfa99b79d35",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.53891,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "evidence": {
+            "trace": "the same bytes were seen in video memory in an emulator run"
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0xd"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "trace=the same bytes were seen in video memory in an emulator run"
+      },
+      "verified": true
+    }
+  ]
 }

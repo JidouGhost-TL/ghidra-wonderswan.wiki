@@ -50,19 +50,23 @@ A hidden maintenance screen, カートリッジ初期化 (initialise cartridge),
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** The Japanese cartridge has 2 8×8 tiles in 1 uncompressed four-bit planar range, covering 64 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+**What the map covers:** The Japanese cartridge has 2 8×8 tiles in 1 uncompressed four-bit planar range, covering 64 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. The current map revision includes 11 verified entries in total (6 palettes, 4 tile sets and 1 pointer table), spanning 2,736 ROM bytes.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 4 |
+| Palettes | 6 |
+| Pointer tables | 1 |
 
-Together the entries span 64 of the ROM's 4,194,304 bytes.
+Together the entries span 2,736 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 403 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-kagome-no-yume-nikki/asset-map.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 11,203 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/inuyasha-kagome-no-yume-nikki/asset-map.json), for the retail ROM with CRC32 `44453234`, SHA-256 `ad3f5874c7bba4d83ee4648155e7f07429b7e26e892106661f73096d2afc1d98`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.

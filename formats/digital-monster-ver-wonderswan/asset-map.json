@@ -1,47 +1,79 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "381fe81bfd607408e313ce9726b088568343fc7c867c8273e636f1200a19b2a2",
-    "size": 2097152
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "381fe81bfd607408e313ce9726b088568343fc7c867c8273e636f1200a19b2a2"
+    },
+    "total_bytes": 2097152
   },
-  "assets": [
+  "entries": [
     {
       "id": "grid-body.1162c4",
-      "kind": "tilemap",
-      "offset": "0x1162c4",
-      "length": 1008,
-      "codec": "raw",
-      "format": {
-        "width": 28,
-        "height": 18,
-        "entry": "ws-word"
-      }
+      "offset": 1139396,
+      "size": 1008,
+      "sha256": "045281e7236d765d8c577e7489c5a38a6c903bf4012313c7c49667db28dee518",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.398217,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "height": "0x12",
+            "width": "0x1c"
+          }
+        },
+        "inner_format": "tilemap"
+      },
+      "verified": true
     },
     {
       "id": "counted-tiles",
-      "kind": "tiles",
-      "offset": "0x124e62",
-      "length": 5234,
-      "codec": "raw",
-      "format": {
-        "bpp": 2,
-        "layout": "planar",
-        "width": 16,
-        "header": "u16-count"
-      }
+      "offset": 1199714,
+      "size": 5234,
+      "sha256": "a94bad3ccb1e339fbed1af31cc9f5f79beaea112f28c10a8c3f02297e04a5e8a",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.577657,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "header": "u16-count",
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
     },
     {
       "id": "packed-map",
-      "kind": "tilemap",
-      "offset": "0x1262d4",
-      "length": 1012,
-      "codec": "raw",
-      "format": {
-        "width": 28,
-        "height": 18,
-        "entry": "ws-word",
-        "header": "u16-width-height"
-      }
+      "offset": 1204948,
+      "size": 1012,
+      "sha256": "480c0d8feca8f2c229cc887c0837772e634384a756bbd63e4560d0df8af57009",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.962558,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "header": "u16-width-height",
+            "height": "0x12",
+            "width": "0x1c"
+          }
+        },
+        "inner_format": "tilemap"
+      },
+      "verified": true
     }
   ]
 }

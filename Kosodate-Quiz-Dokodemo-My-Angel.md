@@ -87,11 +87,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 2,112 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,018 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/asset-map.json), for the retail ROM with CRC32 `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,484 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kosodate-quiz-dokodemo-my-angel/asset-map.json), for the retail ROM with CRC32 `4c48624c`, SHA-256 `e40ac0cd45291efa76582a8e13567d45d098bd9fc2c15711c49c203e8cad3f82`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.

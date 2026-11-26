@@ -1,37 +1,74 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "5ac156cde93438ca1274513c602785de50af1544673fcb27e6d81ddb28276f1d",
-    "size": 8388608
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "5ac156cde93438ca1274513c602785de50af1544673fcb27e6d81ddb28276f1d"
+    },
+    "total_bytes": 8388608
   },
-  "assets": [
+  "entries": [
     {
       "id": "retained-slot-bytes.7c0be4",
-      "kind": "data-table",
-      "offset": "0x7c0be4",
-      "length": 16,
-      "codec": "raw"
+      "offset": 8129508,
+      "size": 16,
+      "sha256": "b47794559216ecb49f06a45eeed92e675bff81f4d364e51010ae4bbcf69a894b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.5,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.7c0c14",
-      "kind": "data-table",
-      "offset": "0x7c0c14",
-      "length": 16,
-      "codec": "raw"
+      "offset": 8129556,
+      "size": 16,
+      "sha256": "f874efae3c7f7269a7dc5e3322b66eb308ac77148400499ccedf595ff0f7681d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.530639,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.7c0c34",
-      "kind": "data-table",
-      "offset": "0x7c0c34",
-      "length": 16,
-      "codec": "raw"
+      "offset": 8129588,
+      "size": 16,
+      "sha256": "bf53faec5f84e888c58d5c015e7aa0186ee7888c08cc30a98794311f4b2ccdc8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 1.802421,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     },
     {
       "id": "retained-slot-bytes.7c0c54",
-      "kind": "data-table",
-      "offset": "0x7c0c54",
-      "length": 16,
-      "codec": "raw"
+      "offset": 8129620,
+      "size": 16,
+      "sha256": "0f07dcae4d637f54b0a116a21510fbf4a1e3f227af17d446d24127ec2addc0ca",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 2.780639,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table"
+      },
+      "verified": true
     }
   ]
 }

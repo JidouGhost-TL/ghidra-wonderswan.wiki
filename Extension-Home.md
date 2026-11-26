@@ -12,8 +12,9 @@ included: use cartridge dumps you are entitled to use.
 ## Who it is for
 
 - **ROM hackers studying code** who can use disassembly and the graphics viewer as a starting
-  point. These tools do not locate text or assets automatically; the wiki has no game-specific
-  translation, compression or graphics replacement workflow, and no decompressors ship.
+  point. The Ghidra extension itself focuses on disassembly, decompilation, and emulation rather than
+  automated asset extraction; for published per-game asset locations, decompression, and graphics/text
+  replacement workflows, see [Swankit](Swankit) and the [204 published asset maps](Asset-maps).
 - **Reverse engineers and preservationists** who want readable decompiler output for V30MZ code.
 - **Homebrew developers** who want to inspect their own binaries, or study how the hardware is driven.
 

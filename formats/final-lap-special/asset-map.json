@@ -1,18 +1,544 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {"sha256": "0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554", "size": 4194304, "label": "Final Lap Special"},
-  "assets": [
-    {"id": "visible-bg2-packed-30827a", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 2}, "references_complete": false, "offset": "0x30827a", "length": "0x40"},
-    {"id": "visible-bg2-packed-3082fa", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x3082fa", "length": "0x20"},
-    {"id": "visible-bg2-packed-30837a", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x30837a", "length": "0x20"},
-    {"id": "visible-bg2-packed-3083da", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x3083da", "length": "0x20"},
-    {"id": "visible-bg2-packed-30853a", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x30853a", "length": "0x20"},
-    {"id": "visible-bg2-packed-3085ba", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 4}, "references_complete": false, "offset": "0x3085ba", "length": "0x80"},
-    {"id": "visible-bg2-packed-308c82", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 2}, "references_complete": false, "offset": "0x308c82", "length": "0x40"},
-    {"id": "visible-bg2-packed-308d82", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308d82", "length": "0x20"},
-    {"id": "visible-bg2-packed-308dc2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308dc2", "length": "0x20"},
-    {"id": "visible-bg2-packed-308ea2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308ea2", "length": "0x20"},
-    {"id": "visible-bg2-packed-308ee2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308ee2", "length": "0x20"},
-    {"id": "visible-bg2-packed-308fa2", "kind": "tiles", "codec": "raw", "format": {"bpp": 4, "layout": "packed", "width": 1}, "references_complete": false, "offset": "0x308fa2", "length": "0x20"}
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "0b9f4be7e0221b6896f72a77b365c065ec3e8c559b9cd23b7f0391e68ddf1554"
+    },
+    "total_bytes": 4194304
+  },
+  "entries": [
+    {
+      "id": "visible-bg2-packed-30827a",
+      "offset": 3179130,
+      "size": 64,
+      "sha256": "866fbbf9816c5a0a288133783c118b1ac1b3c9b27ee1ee15bf9c4c889541e06b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.294082,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x2"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-3082fa",
+      "offset": 3179258,
+      "size": 32,
+      "sha256": "18ba1a34bc16ae6963a418abdd8d9995babe3dae71f6d41099edb7b2e14b4d3d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 1.6001,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-30837a",
+      "offset": 3179386,
+      "size": 32,
+      "sha256": "83b2027110f2b9464d296a07559f8cd38bb560f7cac50f64c376dc4fa6d51178",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.39032,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-3083da",
+      "offset": 3179482,
+      "size": 32,
+      "sha256": "0566555747416817d8ed49ded993f6a57f784b63513ddfd9c92a93275f14291e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.733459,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-30853a",
+      "offset": 3179834,
+      "size": 32,
+      "sha256": "08a59bb4a459c0414f77d192fd3c52ef8e6a9d429f1e2f0148fb1bee3e59877e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.174801,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-3085ba",
+      "offset": 3179962,
+      "size": 128,
+      "sha256": "d45dfa37925aa2ec4cceaaa6422518fa3b45d2116fe4e8056ba0b530b5738111",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.657306,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x4"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-308c82",
+      "offset": 3181698,
+      "size": 64,
+      "sha256": "f50264b56eba07b88c8ce00d4acd24e48d040b78d2c37df0a2053f5f6d7ad16b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.264221,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x2"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-308d82",
+      "offset": 3181954,
+      "size": 32,
+      "sha256": "2874eef78c2a7e5547559c040de40b90d2ea03c7a4946f5e9d1ccc41a3693353",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.918645,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-308dc2",
+      "offset": 3182018,
+      "size": 32,
+      "sha256": "224d552401ea119116e416a94c08968216fe2aa083c531915e3e2d8214597b73",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.966917,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-308ea2",
+      "offset": 3182242,
+      "size": 32,
+      "sha256": "c410388fa42e6cbee7322d8ebe7ccf92e33c7cf0678fac7d48dd5cdc01fbef16",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.404417,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-308ee2",
+      "offset": 3182306,
+      "size": 32,
+      "sha256": "2dcbfc3ac36e61b48b71a364f01bd637efbe9bd9782d6404fdfd8fdd1dbd243b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.821711,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "visible-bg2-packed-308fa2",
+      "offset": 3182498,
+      "size": 32,
+      "sha256": "83f27c85b50cbc20a088ea92063e16c41725f6d4cb67c5e5df15b209bad70c6d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 2.578535,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x1"
+          }
+        },
+        "inner_format": "tiles"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p2.306be2",
+      "offset": 3173346,
+      "size": 32,
+      "sha256": "353697a1b2eac9d021a7ec6d8b9d06ac161b340de57ba2473276d0719c1e9a7a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.343139,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x2"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p3.309682",
+      "offset": 3184258,
+      "size": 32,
+      "sha256": "7cdf01efa60287d4d66f14974a6d6f1a68fe23d84826659edb08ceb28bb4bb84",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.301109,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x3"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p0.3252bc",
+      "offset": 3297980,
+      "size": 32,
+      "sha256": "742d262c7d0f255226727c86dabd95373084807531d87796c248b679393ab75a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 0.988064,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p1.3266d8",
+      "offset": 3303128,
+      "size": 32,
+      "sha256": "efec7df731b3600ed8c28d8e959244b0fd57b04e5683b2b3881966b7409f6ea1",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.760391,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x1"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p12.3268d8",
+      "offset": 3303640,
+      "size": 32,
+      "sha256": "e3e5c5ac74000fed8df8ecaa4ce3fad4d89f6043c3cc348ce9d7a8b6967cf42e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.032302,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0xc"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p13.3268f8",
+      "offset": 3303672,
+      "size": 32,
+      "sha256": "1795bac66e189bfb765d185b88bfdfd2305dee476c57846bc61abcd74b1cab79",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.509083,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0xd"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p3.326938",
+      "offset": 3303736,
+      "size": 32,
+      "sha256": "546eb8498448127bb22df8b8935bb2dfcb296d36fddac827d360474929ef968e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.204203,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x3"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p4.328280",
+      "offset": 3310208,
+      "size": 32,
+      "sha256": "d27495dc66ac79bb6dcf2e0b9ad007aae2a01ef8572c538311febef2ae9bfab2",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.617445,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x4"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.p6.332861",
+      "offset": 3352673,
+      "size": 32,
+      "sha256": "9ecb785c3ec516b1be1f947205c2eb272ee99013add41f3b6fc1e56f7638e8cf",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 1.871641,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+          },
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x6"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.full.304902",
+      "offset": 3164418,
+      "size": 8928,
+      "sha256": "843018a8906f0805459a7ea915521601a9cb9ac3783309a8e79c05c1085dcc7e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-packed",
+      "entropy": 3.998436,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "confidence": "high",
+          "evidence": {
+            "notes": "Verified full ROM transfer captured from emulator execution trace."
+          },
+          "format": {
+            "bpp": 4,
+            "layout": "packed",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#00ff00",
+                "#000000",
+                "#000044",
+                "#000033",
+                "#000044",
+                "#0022aa",
+                "#000088",
+                "#000066",
+                "#001199",
+                "#1133bb",
+                "#3355bb",
+                "#1133bb",
+                "#5577cc",
+                "#99aacc",
+                "#cccccc",
+                "#000000"
+              ],
+              "evidence": "Captured CRAM palette at snap130 (g2-finallap-s1-s2)"
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "paired_with": "preview",
+        "inner_format": "tiles",
+        "evidence": "Verified full ROM transfer captured from emulator execution trace."
+      },
+      "verified": true
+    }
   ]
 }

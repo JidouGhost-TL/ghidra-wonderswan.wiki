@@ -1,34 +1,57 @@
 {
-  "schema": "swankit-asset-map/1",
-  "rom": {
-    "sha256": "d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380",
-    "size": 8388608
+  "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "swankit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {
+      "rom_sha256": "d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380"
+    },
+    "total_bytes": 8388608
   },
-  "assets": [
+  "entries": [
     {
       "id": "palette.stored.bounded",
-      "kind": "palette",
-      "offset": "0x556f2d",
-      "length": 448,
-      "codec": "raw",
-      "format": {
-        "palette_format": "rgb444",
-        "palette_index": 0
-      }
+      "offset": 5599021,
+      "size": 448,
+      "sha256": "5d62fee5257d2bd4cbf58a64ebb6d7c8738810e880b8621e958fd29867c028da",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 5.125415,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444",
+            "palette_index": "0x0"
+          }
+        },
+        "inner_format": "palette"
+      },
+      "verified": true
     },
     {
       "id": "fm-system-font-pool",
-      "kind": "font",
-      "offset": "0x5dd936",
-      "length": 1728,
-      "codec": "raw",
-      "format": {
-        "bpp": 4,
-        "layout": "planar",
-        "count": 54,
-        "stride": 32,
-        "width": 16
-      }
+      "offset": 6150454,
+      "size": 1728,
+      "sha256": "84d14f5f46666bfdb498b88c8b9e6b5977dba6a6b0485a39930c1990eb027319",
+      "status": "mapped",
+      "format_id": "ws.font.4bpp",
+      "entropy": 3.224341,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "count": "0x36",
+            "layout": "planar",
+            "stride": "0x20",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "font"
+      },
+      "verified": true
     }
   ]
 }

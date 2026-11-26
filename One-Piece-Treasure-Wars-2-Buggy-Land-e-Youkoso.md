@@ -90,7 +90,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 ### Sampled sound
 
-**What the map covers:** The map lists 119 mono samples stored as unsigned 8-bit PCM at 6 kHz. For 15 earlier entries, emulated runs showed the game reading each entire sample through its sound transfer unit. Fourteen were observed in runs from power-on. Sample `sample-078` was observed in a replay from a prepared save state. The 104 additional entries are stored PCM in RIFF data chunks. Their use by the game has not been established. Swankit 0.1.1 writes a WAV per sound entry from the stored samples. This recipe does not verify rendered or mixed game audio.
+**What the map covers:** The map lists 119 mono samples stored as unsigned 8-bit PCM at 6 kHz. For 15 earlier entries, emulated runs showed the game reading each entire sample through its sound transfer unit. Fourteen were observed in runs from power-on. Sample `sample-078` was observed in a replay from a prepared save state. The 104 additional entries are stored PCM in RIFF data chunks. Their use by the game has not been established. Swankit 0.1.1 writes a WAV per sound entry from the stored samples. This recipe does not verify rendered or mixed game audio. The current map revision includes 130 verified entries in total (119 PCM samples, 7 palettes and 4 tile sets), spanning 586,554 ROM bytes.
 
 ### Graphics tiles
 
@@ -100,16 +100,19 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 2 |
+| Tile sets | 4 |
+| Palettes | 7 |
 | Sampled sounds | 119 |
 
-Together the entries span 568,474 of the ROM's 8,388,608 bytes.
+Together the entries span 586,554 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 19,658 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 63,743 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.

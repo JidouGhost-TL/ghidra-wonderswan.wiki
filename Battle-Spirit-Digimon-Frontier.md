@@ -75,19 +75,22 @@ Checked on the Japanese revision 1.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Six uncompressed tile ranges from the cartridge, covering 39,840 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range.
+**What the map covers:** Six uncompressed tile ranges from the cartridge, covering 39,840 bytes observed being copied into video memory. The map gives the exact cartridge offset and length for each range. The current map revision includes 10 verified entries in total (6 tile sets and 4 palettes), spanning 40,256 ROM bytes.
 
 | What | Entries |
 |---|---|
 | Tile sets | 6 |
+| Palettes | 4 |
 
-Together the entries span 39,840 of the ROM's 4,194,304 bytes.
+Together the entries span 40,256 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 985 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8ba49dab`, SHA-256 `28342e990e5d9789205c8ae2ea79e7dbe995d3cdd17076737e7aebcd0bd15834`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 5,829 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/battle-spirit-digimon-frontier/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8ba49dab`, SHA-256 `28342e990e5d9789205c8ae2ea79e7dbe995d3cdd17076737e7aebcd0bd15834`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+
+Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
 ```sh
-swankit assets verify "<rom>" "asset-map.json" --json
-swankit assets extract "<rom>" "asset-map.json" "out-dir"
+swankit map verify "<rom>" "asset-map.json" --json
+swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
 **Limits:** The map covers raw tile ranges observed during playback. Palettes, screen layouts, sprite assembly and editing are outside this extraction scope.
