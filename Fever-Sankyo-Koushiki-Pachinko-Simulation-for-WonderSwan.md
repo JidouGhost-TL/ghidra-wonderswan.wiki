@@ -20,6 +20,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Fever: Sankyo Koushiki Pachinko Simulation for WonderSwan save map](Fever-Sankyo-Koushiki-Pachinko-Simulation-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
+**Editing status:** Tested edit: load_count (field 2), 8 to 9, only with a later build (not released yet). Give it as `--value` `9`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Fever_-_Sankyo_Koushiki_Pachinko_Simulation_for_WonderSwan_Japan" "<save-file>" --json
+swankit save set "Fever_-_Sankyo_Koushiki_Pachinko_Simulation_for_WonderSwan_Japan" "<save-file>" --field 2 --value 9 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
 The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge and an EEPROM on the cartridge.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):

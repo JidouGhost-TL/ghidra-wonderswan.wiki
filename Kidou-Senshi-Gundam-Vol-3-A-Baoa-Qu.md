@@ -26,6 +26,14 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Kidou Senshi Gundam Vol. 3: A Baoa Qu save map](Kidou-Senshi-Gundam-Vol-3-A-Baoa-Qu-Save-map): every field, where it sits and what it means.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Kidou_Senshi_Gundam_Vol_3_-_A_Baoa_Qu_Japan" "<save-file>" --json
+```
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.
@@ -43,8 +51,9 @@ This game's [asset map](Asset-maps) gives the locations, sizes and formats of se
 | Tile sets | 2 |
 | Tilemaps (screen layouts) | 2 |
 | Palettes | 5 |
+| Fonts | 1 |
 
-Together the entries span 19,856 of the ROM's 8,388,608 bytes.
+Together the entries span 21,072 of the ROM's 8,388,608 bytes.
 
 **Where things are** ([ROM offsets](Glossary#addresses-c0002837-0x0500-0x32078a)):
 
@@ -52,7 +61,7 @@ Together the entries span 19,856 of the ROM's 8,388,608 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet.
 
-**Download the map:** [asset map (JSON, 9,728 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 10,648 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

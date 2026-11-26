@@ -20,6 +20,14 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Guilty Gear Petit 2 save map](Guilty-Gear-Petit-2-Save-map): every field, where it sits and what it means.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Guilty_Gear_Petit_2_Japan" "<save-file>" --json
+```
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.

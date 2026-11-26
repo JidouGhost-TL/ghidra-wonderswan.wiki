@@ -792,6 +792,531 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "koei-glyph.041ff4",
+      "offset": 270324,
+      "size": 16,
+      "sha256": "fe21c140a005fd40bc9c77a1e83db5ed3cc4ad5d221498ba12a2121c008f6899",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.25,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 10 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042014",
+      "offset": 270356,
+      "size": 16,
+      "sha256": "f49321734e4eca3155d81cda6fc4bcb93c7f426bcb25b26e228f249063f177f9",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.70282,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 12 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042024",
+      "offset": 270372,
+      "size": 16,
+      "sha256": "1b3b1649f3e6399650828613daee3a788cc2c7af776755800540eb5e020c926b",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.875,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 13 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042034",
+      "offset": 270388,
+      "size": 16,
+      "sha256": "de93d129e1a4cbceead432080c4f7ef439b1da7fd644ad671e13074e8e805f36",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.649397,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 14 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042054",
+      "offset": 270420,
+      "size": 16,
+      "sha256": "62e750a67982066606ffd3c2668d1b1ffd5ce5a650c4f58df0977e2f170af665",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.774397,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 16 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042064",
+      "offset": 270436,
+      "size": 16,
+      "sha256": "b3292a78848f553bd54edfddcc63da0045884306be1a358cf967f230468e16a9",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.07782,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 17 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042074",
+      "offset": 270452,
+      "size": 16,
+      "sha256": "ca69fb4be27db6f122ae6cbc6ea6193b50da71e6d3c356845f7e4c8701a487fd",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.530639,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 18 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042084",
+      "offset": 270468,
+      "size": 16,
+      "sha256": "bb7420258d9a8b441837ce430e95a53f7c481acad3008d3b812bc52f6b847a36",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.271782,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 19 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042094",
+      "offset": 270484,
+      "size": 16,
+      "sha256": "611b1292e12a99555de73e896d5fcf9272ef9b4468703845f11c0774da85d100",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.875,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 20 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.0420a4",
+      "offset": 270500,
+      "size": 16,
+      "sha256": "19f4465873984a4110955864dcc30d6acf27a108a968465b7227944ae2be6fa2",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.07782,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 21 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.0420b4",
+      "offset": 270516,
+      "size": 16,
+      "sha256": "443f42dae6b3cebfa829ca7bacb7646af49d3c05b2c1b6be3a56586448499e47",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.530639,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 22 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.0420c4",
+      "offset": 270532,
+      "size": 16,
+      "sha256": "f79b28d6a8eaf29803f2007ab6101bdf4e3052c5a1882601c10208c13fb225a6",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.25,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 23 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.0420d4",
+      "offset": 270548,
+      "size": 16,
+      "sha256": "6999d0af158dc0123cfa27a912cf03e803ed8f4a52e8176db9f15796b45f44fa",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.07782,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 24 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.0420e4",
+      "offset": 270564,
+      "size": 16,
+      "sha256": "954cbc030e217bb925571684f79becd54dc51d1c9aa9f85af2e9097148a3d491",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.649397,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 25 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042104",
+      "offset": 270596,
+      "size": 16,
+      "sha256": "341c53aa3df4fcaf56be92fd998f6356510435f69e63b65f00339f75b7938d84",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.20282,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 27 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042144",
+      "offset": 270660,
+      "size": 16,
+      "sha256": "66337adb696a81d58eb34753283eec116c7a4cf82f64c365be0bec4b4f266230",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.530639,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 31 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042154",
+      "offset": 270676,
+      "size": 16,
+      "sha256": "0b527e24b88cd70e4c0c141b3fa6905c1d6ed53c2f2d225645a45300086fa9d0",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.95282,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 32 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042164",
+      "offset": 270692,
+      "size": 16,
+      "sha256": "9a0e22862282bf97b56bfea8dfabadb106be3809be6f5d820ed2428ff92b997e",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.774397,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 33 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042174",
+      "offset": 270708,
+      "size": 16,
+      "sha256": "e3d4d6e0408d2032e2382d830f065cfb693c52f7d92d27e0727b3b194576e392",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.125,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 34 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042184",
+      "offset": 270724,
+      "size": 16,
+      "sha256": "2b3f5b6ca7f9deada13db6a8d21acbfda4cbd47a83389ec1e51253bc6f6c83aa",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 1.905639,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 35 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
+    },
+    {
+      "id": "koei-glyph.042194",
+      "offset": 270740,
+      "size": 16,
+      "sha256": "b275585f7b171ad778300e2a517bc5c588bd8be819226bb4e39476ac8a7e62eb",
+      "status": "mapped",
+      "format_id": "ws.font.2bpp",
+      "entropy": 2.375,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "count": 1,
+            "stride": 16,
+            "tiles_high": 1,
+            "tiles_wide": 1,
+            "width": 1
+          }
+        },
+        "inner_format": "font",
+        "evidence": "Record 36 of 37 in the shared 592-byte KOEI 2bpp planar 8x8 digit/Latin font table (table sha256 7947afba7ae860f9e7f816c02fed087e8972e73df271b5172362f459d61bf929); KOEI glyph writer 0x0485/0x04af in Sangokushi for WonderSwan (completes 37/37 table records alongside 16 existing + 14 out-of-table glyphs)."
+      },
+      "verified": true
     }
   ]
 }

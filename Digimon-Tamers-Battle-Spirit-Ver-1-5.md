@@ -32,6 +32,15 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Detailed save map:** [Digimon Tamers: Battle Spirit Ver. 1.5 save map](Digimon-Tamers-Battle-Spirit-Ver-1-5-Save-map): every field, where it sits and what it means.
 
+**Editing status:** Tested edit: cleared_mask (field 1), 0 to 15, only with a later build (not released yet). Give it as `--value` `15`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Digimon_Tamers_-_Battle_Spirit_Ver_1.5_Japan" "<save-file>" --json
+swankit save set "Digimon_Tamers_-_Battle_Spirit_Ver_1.5_Japan" "<save-file>" --field 1 --value 15 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.

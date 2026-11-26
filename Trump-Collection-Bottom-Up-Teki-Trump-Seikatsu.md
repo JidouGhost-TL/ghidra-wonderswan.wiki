@@ -20,6 +20,15 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 
 **Detailed save map:** [Trump Collection: Bottom-Up Teki Trump Seikatsu save map](Trump-Collection-Bottom-Up-Teki-Trump-Seikatsu-Save-map): every field, where it sits and what it means.
 
+**Editing status:** Tested edit: exp (field 5), 100 to 250, only with a later build (not released yet). Give it as `--value` `250`. Verified via 3-way cold boot (WRAM state diff and byte-exact restore). Other values in this save decode and check, but editing them is untested. See [tested edits](Swankit-Saves#tested-edits) in the save guide.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Trump_Collection_-_Bottom-Up_Teki_Trump_Seikatsu_Japan_Rev_1" "<save-file>" --json
+swankit save set "Trump_Collection_-_Bottom-Up_Teki_Trump_Seikatsu_Japan_Rev_1" "<save-file>" --field 5 --value 250 --output "<edited-save>"   # Swankit v0.1.2+ / source build
+```
+
 The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an [EEPROM](Glossary#eeprom) on the cartridge, the console's built-in EEPROM.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):

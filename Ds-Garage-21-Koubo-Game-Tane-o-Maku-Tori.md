@@ -28,6 +28,14 @@ Lead only, not a usable feature. A working route has not been documented; these 
 
 **Detailed save map:** [D's Garage 21 Koubo Game: Tane o Maku Tori save map](Ds-Garage-21-Koubo-Game-Tane-o-Maku-Tori-Save-map): every field, where it sits and what it means.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "D_s_Garage_21_Koubo_Game_-_Tane_o_Maku_Tori_Japan" "<save-file>" --json
+```
+
 The game's save code uses an EEPROM on the cartridge.
 
 No checksum over the save blocks was found.

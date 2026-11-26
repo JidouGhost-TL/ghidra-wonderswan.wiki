@@ -59,11 +59,11 @@ This download has been checked for extraction. Screen composition and editing ar
 | What | Entries |
 |---|---|
 | Tile sets | 3 |
-| Fonts | 30 |
+| Fonts | 51 |
 
-Together the entries span 3,024 of the ROM's 524,288 bytes.
+Together the entries span 3,360 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 19,814 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `e385ee88`, SHA-256 `b291bc44f9bfc787c03b43cd72d07534816052f0d83a1e8c8ed5feb71dd8835c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 39,045 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `e385ee88`, SHA-256 `b291bc44f9bfc787c03b43cd72d07534816052f0d83a1e8c8ed5feb71dd8835c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

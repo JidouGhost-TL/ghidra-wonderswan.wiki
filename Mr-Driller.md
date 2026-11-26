@@ -38,6 +38,14 @@ A hidden start-up button combination. When it is held, the game skips its usual 
 
 **Detailed save map:** [Mr. Driller save map](Mr-Driller-Save-map): every field, where it sits and what it means.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Mr_Driller_Japan" "<save-file>" --json
+```
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.

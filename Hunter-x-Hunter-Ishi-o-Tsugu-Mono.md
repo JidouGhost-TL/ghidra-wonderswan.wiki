@@ -204,6 +204,14 @@ Status labels are explained on the [Passwords](Passwords) page.
 
 **Detailed save map:** [Hunter × Hunter: Ishi o Tsugu Mono save map](Hunter-x-Hunter-Ishi-o-Tsugu-Mono-Save-map): every field, where it sits and what it means.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Hunter_X_Hunter_-_Ishi_o_Tsugu_Mono_Japan_Rev_2" "<save-file>" --json
+```
+
 The game's save code uses battery-backed [SRAM](Glossary#sram) on the cartridge, an EEPROM on the cartridge, the console's built-in EEPROM.
 
 Save blocks seen being loaded or saved (where they sit in save memory, and the [CPU address](Glossary#addresses-c0002837-0x0500-0x32078a) they are copied to):

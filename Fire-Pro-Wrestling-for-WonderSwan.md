@@ -77,6 +77,14 @@ An ordinary row on the game's Option screen, "ミュージックテスト", for 
 
 **Detailed save map:** [Fire Pro Wrestling for WonderSwan save map](Fire-Pro-Wrestling-for-WonderSwan-Save-map): every field, where it sits and what it means.
 
+**Editing status:** [Swankit](Swankit-Saves) can decode and check this save. Editing it is untested: the game may ignore or reject a changed value, and restoring from a backup has not been checked.
+
+**Swankit CLI** *(Swankit v0.1.2+ / source build)*:
+
+```sh
+swankit save decode "Fire_Pro_Wrestling_for_WonderSwan_Japan_Rev_5" "<save-file>" --json
+```
+
 The game's save code uses battery-backed SRAM on the cartridge.
 
 No checksum over the save blocks was found.

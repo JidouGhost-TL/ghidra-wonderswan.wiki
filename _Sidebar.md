@@ -22,6 +22,9 @@
 - [Real-game examples](Swankit-Examples)
 - [Read and check saves; tested edits](Swankit-Saves)
 - [Work with assets](Swankit-Assets)
+- [How to mod graphics and text](How-to-mod-graphics-and-text)
+- [How to mod saves](How-to-mod-saves)
+- [How to unlock debug menus](How-to-unlock-debug-menus)
 
 **Ghidra extension**
 
