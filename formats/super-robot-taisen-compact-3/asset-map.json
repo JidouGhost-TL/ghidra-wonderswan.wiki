@@ -35,6 +35,78 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.08239a",
+      "offset": 533402,
+      "size": 27699,
+      "sha256": "c566a86efb1c943c5dc89abc2f29d3f8da85724dedfc63dd0c66fd7cde07ac9b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.034838,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BD6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #21 (0x15) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bd6: ws_addr=0x0088239a -> file 0x08239a, table_len=0x6c33=27699, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.088fce",
+      "offset": 561102,
+      "size": 27795,
+      "sha256": "49f996354b34fe3bd937c07a03e42a62c84c4eeda6d4e1412ea4f591813eafaf",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.42329,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BDE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #22 (0x16) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bde: ws_addr=0x00888fce -> file 0x088fce, table_len=0x6c93=27795, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.08fc62",
+      "offset": 588898,
+      "size": 1,
+      "sha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 0.0,
+      "code_refs": [
+        "F000:2882",
+        "F000:2D1E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #62 (0x3e) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2d1e: ws_addr=0x0088fc62 -> file 0x08fc62, table_len=0x0001=1, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 1 (port 0x52=0x82 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.090000",
       "offset": 589824,
       "size": 34315,
@@ -83,6 +155,78 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.09eb2e",
+      "offset": 650030,
+      "size": 4093,
+      "sha256": "6a5293e8fdd1096d672d8ff833934a2e8691affca4bb68a38807765197a124fc",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.654777,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C36"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #33 (0x21) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c36: ws_addr=0x0089eb2e -> file 0x09eb2e, table_len=0x0ffd=4093, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0a0000",
+      "offset": 655360,
+      "size": 17311,
+      "sha256": "86cb1736bd73402e66541dc96708db6efb9a5c8b06fecf111bbadf940a1cc68f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.277252,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B2E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #0 (0x00) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b2e: ws_addr=0x008a0000 -> file 0x0a0000, table_len=0x439f=17311, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0a43a0",
+      "offset": 672672,
+      "size": 40869,
+      "sha256": "a5ac730e7a445c21a67e6951072d1f3ebcc6b25e7ddf80fb5e373c60ba17ea98",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.302096,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C1E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #30 (0x1e) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c1e: ws_addr=0x008a43a0 -> file 0x0a43a0, table_len=0x9fa5=40869, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.0ae346",
       "offset": 713542,
       "size": 4094,
@@ -103,6 +247,30 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit SDMA PCM voice sample #34 (0x22) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c3e: ws_addr=0x008ae346 -> file 0x0ae346, table_len=0x1055=4181, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0af344..0x0af39c) stripped cleanly to 4094 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0af39c",
+      "offset": 717724,
+      "size": 1995,
+      "sha256": "906ff2e251607245f190785ea6b0924b459e7d5ea67c8544176244a55a2f8e77",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.530719,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CA6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #47 (0x2f) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2ca6: ws_addr=0x008af39c -> file 0x0af39c, table_len=0x07cb=1995, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
       },
       "verified": true
     },
@@ -155,6 +323,102 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.0be47e",
+      "offset": 779390,
+      "size": 1733,
+      "sha256": "d53ab53d76532de99d4fc414d32e3d583fca983a867bcaf7694b72be085f36cf",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.603262,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CAE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #48 (0x30) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cae: ws_addr=0x008be47e -> file 0x0be47e, table_len=0x06c5=1733, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0beb44",
+      "offset": 781124,
+      "size": 1899,
+      "sha256": "943c3bbe30c985b85aa23a03eec766e754b499332e78c2cdcb29a3a1db68974a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.598743,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CB6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #49 (0x31) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cb6: ws_addr=0x008beb44 -> file 0x0beb44, table_len=0x076b=1899, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0bf2b0",
+      "offset": 783024,
+      "size": 2045,
+      "sha256": "d18412511d5329ef0895d5ab3b771d9a8453828bb6787d1091c1ef108f386aec",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.606845,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CBE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #50 (0x32) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cbe: ws_addr=0x008bf2b0 -> file 0x0bf2b0, table_len=0x07fd=2045, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0c0000",
+      "offset": 786432,
+      "size": 31257,
+      "sha256": "70bedcbf483f5b6d12582ab50ee5648cbcb30c9e8bc9f19356cb937cabd64376",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.61019,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C2E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #32 (0x20) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c2e: ws_addr=0x008c0000 -> file 0x0c0000, table_len=0x7a19=31257, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.0c7a1a",
       "offset": 817690,
       "size": 26072,
@@ -175,6 +439,54 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit SDMA PCM voice sample #35 (0x23) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c46: ws_addr=0x008c7a1a -> file 0x0c7a1a, table_len=0x662f=26159, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0cdff2..0x0ce04a) stripped cleanly to 26072 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0ce04a",
+      "offset": 843850,
+      "size": 1959,
+      "sha256": "d9571c8076b2d316699f5339fe04b1339aa43fdd719fddee68703629b0321f5a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.579892,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CC6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #51 (0x33) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cc6: ws_addr=0x008ce04a -> file 0x0ce04a, table_len=0x07a7=1959, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0ce7f2",
+      "offset": 845810,
+      "size": 3123,
+      "sha256": "34b294e61f93a2ede9e1970aa484b2e6b1311c987e79a49d85e4825640b73377",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.014535,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CCE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #52 (0x34) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cce: ws_addr=0x008ce7f2 -> file 0x0ce7f2, table_len=0x0c33=3123, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
       },
       "verified": true
     },
@@ -227,6 +539,30 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.0dddda",
+      "offset": 908762,
+      "size": 5197,
+      "sha256": "672170ab3f608c85b6ffcaf885fbccbe9c07fc650bdceee5e70d59ea2b3d9313",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.075415,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CD6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #53 (0x35) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cd6: ws_addr=0x008dddda -> file 0x0dddda, table_len=0x144d=5197, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 1 (port 0x52=0x82 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.0e0000",
       "offset": 917504,
       "size": 17350,
@@ -251,6 +587,54 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.0e441e",
+      "offset": 934942,
+      "size": 17211,
+      "sha256": "45b9e51c9c3e5536939ebe76ed9e3033e30c20230d5f2c388176730f80eccc32",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.116356,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B46"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #3 (0x03) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b46: ws_addr=0x008e441e -> file 0x0e441e, table_len=0x433b=17211, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0e875a",
+      "offset": 952154,
+      "size": 25635,
+      "sha256": "8ff2e259408d5e7209271fa499c5b1e67b8f7f787d2d15a98eb918e1ba90fa66",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.047293,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CFE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #58 (0x3a) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cfe: ws_addr=0x008e875a -> file 0x0e875a, table_len=0x6423=25635, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.0f0000",
       "offset": 983040,
       "size": 16024,
@@ -271,6 +655,30 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit SDMA PCM voice sample #4 (0x04) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b4e: ws_addr=0x008f0000 -> file 0x0f0000, table_len=0x3eef=16111, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x0f3e98..0x0f3ef0) stripped cleanly to 16024 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.0f3ef0",
+      "offset": 999152,
+      "size": 16723,
+      "sha256": "84ba799f2c5dfdb677d6b179dfad3295d3978e6394bf982182db7ac42ca20f02",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.875692,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B56"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #5 (0x05) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b56: ws_addr=0x008f3ef0 -> file 0x0f3ef0, table_len=0x4153=16723, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
       },
       "verified": true
     },
@@ -323,6 +731,30 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.100000",
+      "offset": 1048576,
+      "size": 17233,
+      "sha256": "51ac7ba0e496740dbc36139d2c3a4e78e30f1f4b8bb03570bf05c658834a90b7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.836473,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B66"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #7 (0x07) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b66: ws_addr=0x00900000 -> file 0x100000, table_len=0x4351=17233, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.104352",
       "offset": 1065810,
       "size": 17816,
@@ -347,6 +779,30 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.108942",
+      "offset": 1083714,
+      "size": 17847,
+      "sha256": "feb2fbc067a0b7069ca6a3e49dbba4161566de23f98c68647c3b2ecbdf8e6e79",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.353931,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B76"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #9 (0x09) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b76: ws_addr=0x00908942 -> file 0x108942, table_len=0x45b7=17847, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.10cefa",
       "offset": 1101562,
       "size": 12406,
@@ -367,6 +823,30 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit SDMA PCM voice sample #24 (0x18) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bee: ws_addr=0x0090cefa -> file 0x10cefa, table_len=0x30cd=12493, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x10ff70..0x10ffc8) stripped cleanly to 12406 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.110000",
+      "offset": 1114112,
+      "size": 23981,
+      "sha256": "e54fbbcec0574469502dea3a889e36ad263ec1d6bf543d0366dba9d92e443c12",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.298143,
+      "code_refs": [
+        "F000:2882",
+        "F000:2B86"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #11 (0x0b) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2b86: ws_addr=0x00910000 -> file 0x110000, table_len=0x5dad=23981, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
       },
       "verified": true
     },
@@ -443,6 +923,54 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.1248a4",
+      "offset": 1198244,
+      "size": 18679,
+      "sha256": "2b4cbde988f8626fd97274ecc250f05f2a1dabff79b4a64a100a883d6d381a08",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.672044,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BA6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #15 (0x0f) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2ba6: ws_addr=0x009248a4 -> file 0x1248a4, table_len=0x48f7=18679, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.12919c",
+      "offset": 1216924,
+      "size": 17789,
+      "sha256": "f6562a13e385af3f211c0529fed71f2142650c9ee87691959d71aec6f3837143",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.603414,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BAE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #16 (0x10) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bae: ws_addr=0x0092919c -> file 0x12919c, table_len=0x457d=17789, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.12d71a",
       "offset": 1234714,
       "size": 9934,
@@ -463,6 +991,30 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit SDMA PCM voice sample #27 (0x1b) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c06: ws_addr=0x0092d71a -> file 0x12d71a, table_len=0x2725=10021, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x12fde8..0x12fe40) stripped cleanly to 9934 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.130000",
+      "offset": 1245184,
+      "size": 17349,
+      "sha256": "3dc8e2f611d7353e7e9d5a2c46b159175e7e30a9c5909f2fb9c7b6f569413993",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.622629,
+      "code_refs": [
+        "F000:2882",
+        "F000:2BB6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #17 (0x11) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2bb6: ws_addr=0x00930000 -> file 0x130000, table_len=0x43c5=17349, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
       },
       "verified": true
     },
@@ -587,6 +1139,78 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.14883c",
+      "offset": 1345596,
+      "size": 10301,
+      "sha256": "3ff3307b98af78b02d63370725e583c65f8242f357b4e71ee7a3f1b8defb7f49",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.569634,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C4E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #36 (0x24) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c4e: ws_addr=0x0094883c -> file 0x14883c, table_len=0x283d=10301, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.14b07a",
+      "offset": 1355898,
+      "size": 10299,
+      "sha256": "0af208eb7d6a59a9871ea9af8b7d6e8f9f434af3f705b7839bb1c79863b84d68",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.890414,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C56"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #37 (0x25) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c56: ws_addr=0x0094b07a -> file 0x14b07a, table_len=0x283b=10299, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.14d8b6",
+      "offset": 1366198,
+      "size": 9755,
+      "sha256": "57dd5c3e2c9c21088c305b8535cbb3d08ebcb797b6729d13af661401827b7aa0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.823104,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C66"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #39 (0x27) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c66: ws_addr=0x0094d8b6 -> file 0x14d8b6, table_len=0x261b=9755, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.150000",
       "offset": 1376256,
       "size": 11868,
@@ -607,6 +1231,30 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit SDMA PCM voice sample #40 (0x28) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c6e: ws_addr=0x00950000 -> file 0x150000, table_len=0x2eb3=11955, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x152e5c..0x152eb4) stripped cleanly to 11868 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.152eb4",
+      "offset": 1388212,
+      "size": 15339,
+      "sha256": "001b9f461e7c0c704c2c684ae06a56043b67c93d9f7c8269f8c27bf4de5c6520",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.679207,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C76"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #41 (0x29) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c76: ws_addr=0x00952eb4 -> file 0x152eb4, table_len=0x3beb=15339, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
       },
       "verified": true
     },
@@ -655,6 +1303,222 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit SDMA PCM voice sample #44 (0x2c) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c8e: ws_addr=0x0095962d -> file 0x15962d, table_len=0x52bd=21181, flags=0xffff). Played via F000:2882 with SDMA rate code 3 (port 0x52=0x83 = 24000 Hz) from voice sequence stream. Trailing 88-byte WAV LIST/INFO chunk (0x15e893..0x15e8eb) stripped cleanly to 21094 PCM bytes."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.160000",
+      "offset": 1441792,
+      "size": 18543,
+      "sha256": "34eafb83bb8d66eb276766d7a9f5e2728a46454aed320bd64a2afb8bda47173b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.737052,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C96"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #45 (0x2d) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c96: ws_addr=0x00960000 -> file 0x160000, table_len=0x486f=18543, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.164870",
+      "offset": 1460336,
+      "size": 18535,
+      "sha256": "3488f4a13d8e9b1ec22b00a25913a6e0b3dc10650bb796e9423e10807190af39",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.731533,
+      "code_refs": [
+        "F000:2882",
+        "F000:2C9E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #46 (0x2e) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2c9e: ws_addr=0x00964870 -> file 0x164870, table_len=0x4867=18535, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.1690d8",
+      "offset": 1478872,
+      "size": 10395,
+      "sha256": "4be4616be5370fe7584187a1f683a020d6b064beb71ce64227ab43693b71f106",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.125069,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CDE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #54 (0x36) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cde: ws_addr=0x009690d8 -> file 0x1690d8, table_len=0x289b=10395, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.16b974",
+      "offset": 1489268,
+      "size": 10839,
+      "sha256": "5bb4dab2616e53f3f64b609916bb9c60a9ff1d46c54f7b86dc182c250cbbe84c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.584284,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CE6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #55 (0x37) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2ce6: ws_addr=0x0096b974 -> file 0x16b974, table_len=0x2a57=10839, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.170000",
+      "offset": 1507328,
+      "size": 16787,
+      "sha256": "f501c597b65d827d3579e45dd821c7db2fe282cf0ecb73fd54f5bae04ac29797",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.054768,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CEE"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #56 (0x38) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cee: ws_addr=0x00970000 -> file 0x170000, table_len=0x4193=16787, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.174194",
+      "offset": 1524116,
+      "size": 12832,
+      "sha256": "3b76bf2d894467c18a79c961163075db901621f2ec2c0aa2c1f1ef8740d41d7c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.391396,
+      "code_refs": [
+        "F000:2882",
+        "F000:2CF6"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #57 (0x39) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2cf6: ws_addr=0x00974194 -> file 0x174194, table_len=0x3220=12832, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.1773b5",
+      "offset": 1536949,
+      "size": 22709,
+      "sha256": "f68c6b58c5a0d56ca3c04b2e6ccbd3b88f83211fb938413a2dbd7d12e928d676",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.211123,
+      "code_refs": [
+        "F000:2882",
+        "F000:2D06"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #59 (0x3b) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2d06: ws_addr=0x009773b5 -> file 0x1773b5, table_len=0x58b5=22709, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.180000",
+      "offset": 1572864,
+      "size": 18669,
+      "sha256": "5044fbde64b449a3f78d690edcffa2d92bcbf81dab81b34e05298aa031603641",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.576451,
+      "code_refs": [
+        "F000:2882",
+        "F000:2D0E"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 24000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #60 (0x3c) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2d0e: ws_addr=0x00980000 -> file 0x180000, table_len=0x48ed=18669, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 3 (port 0x52=0x83 = 24000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.1848ee",
+      "offset": 1591534,
+      "size": 13596,
+      "sha256": "8da8ac6a162171708fe91c95d9a470df3c133c6977e00404d11471076fee054f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.599763,
+      "code_refs": [
+        "F000:2882",
+        "F000:2D16"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM voice sample #61 (0x3d) from 63-entry 8-byte descriptor table at 0x7f2b2e (entry @ 0x7f2d16: ws_addr=0x009848ee -> file 0x1848ee, table_len=0x351c=13596, flags=0xffff). Played via Bandai/TOSE WSC SDMA driver F000:2882 with sequence rate code 1 (port 0x52=0x82 = 12000 Hz)."
       },
       "verified": true
     },

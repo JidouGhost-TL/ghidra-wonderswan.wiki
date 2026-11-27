@@ -11,6 +11,126 @@
   },
   "entries": [
     {
+      "id": "pcm.voice.090000",
+      "offset": 589824,
+      "size": 15754,
+      "sha256": "01a4ed76d0aa9f1a181a00b7880a91d6447e0f2b0d378bb49d6e0db289acdce9",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.981752,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF14"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #1 (0x01) from 40-entry table @ 0x19df0c (entry @ 0x19df14: ws_addr=0x00e90000 -> file 0x090000, table_len=0x3d98=15768, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x093d8a by 14 bytes; clamped cleanly to 0x093d8a (15754 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.093d8a",
+      "offset": 605578,
+      "size": 27564,
+      "sha256": "e6240b4ec047b1f4779e0db40c1fa4318c459c5ea384e854a6884cd4b1d8cda8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.725308,
+      "code_refs": [
+        "9000:3953",
+        "9000:E00C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #32 (0x20) from 40-entry table @ 0x19df0c (entry @ 0x19e00c: ws_addr=0x00e93d8a -> file 0x093d8a, table_len=0x6bba=27578, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x09a936 by 14 bytes; clamped cleanly to 0x09a936 (27564 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.09a936",
+      "offset": 633142,
+      "size": 19466,
+      "sha256": "fd3a8e9ccbd3431814cb34f636cb665ba1d99f7bfafeacbd311ca9cffe02c8a3",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.46954,
+      "code_refs": [
+        "9000:3953",
+        "9000:E014"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Channel 2 Voice PCM sample #33 (0x21) from 40-entry 8-byte descriptor table at 0x19df0c (entry @ 0x19e014: ws_addr=0x00e9a936 -> file 0x09a936, table_len=0x4c0a=19466, flags=0xffff). Played via Bandai/TOSE driver 9000:3953 (0x193953) with HBlank timer reload 0xA4=1 (3072000 / 256 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0a0000",
+      "offset": 655360,
+      "size": 20444,
+      "sha256": "a6a1ca142fc60d91dbe79cb732332e505bc327f6c0bf5507b8c4428247cfee3c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.21472,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFCC"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #24 (0x18) from 40-entry table @ 0x19df0c (entry @ 0x19dfcc: ws_addr=0x00ea0000 -> file 0x0a0000, table_len=0x502e=20526, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0a4fdc by 82 bytes; clamped cleanly to 0x0a4fdc (20444 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0a4fdc",
+      "offset": 675804,
+      "size": 15744,
+      "sha256": "2b5e025822db7e59e30f4d30aceb320e9a9c72cffcdff39c8893a96c74f5e9ef",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.579093,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFD4"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #25 (0x19) from 40-entry table @ 0x19df0c (entry @ 0x19dfd4: ws_addr=0x00ea4fdc -> file 0x0a4fdc, table_len=0x3d8e=15758, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0a8d5c by 14 bytes; clamped cleanly to 0x0a8d5c (15744 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.voice.0a8d5c",
       "offset": 691548,
       "size": 3200,
@@ -32,6 +152,822 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit Ch2 Voice PCM #26 (0x1a) from table @ 0x19df0c entry 0x19dfdc (file 0x0a8d5c, len 0x0cd2). Sequence 0x19d3b2 calls 9000:3953 with HBlank 0xA4=1 (12000 Hz); 82-byte trailing LIST/INFO stripped to 3200 B."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0a9a2e",
+      "offset": 694830,
+      "size": 7570,
+      "sha256": "6c340048a44e5ca1d85588b5942345282065184d546325fa7b7a15badf60ff99",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.497056,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFE4"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #27 (0x1b) from 40-entry table @ 0x19df0c (entry @ 0x19dfe4: ws_addr=0x00ea9a2e -> file 0x0a9a2e, table_len=0x1da0=7584, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0ab7c0 by 14 bytes; clamped cleanly to 0x0ab7c0 (7570 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0ab7c0",
+      "offset": 702400,
+      "size": 6302,
+      "sha256": "09ba77657211f621e94ed330828ce41556cba20f131d28bac3c81e4699e33515",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.464245,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFEC"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #28 (0x1c) from 40-entry table @ 0x19df0c (entry @ 0x19dfec: ws_addr=0x00eab7c0 -> file 0x0ab7c0, table_len=0x18f0=6384, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0ad05e by 82 bytes; clamped cleanly to 0x0ad05e (6302 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0ad05e",
+      "offset": 708702,
+      "size": 7910,
+      "sha256": "11150838807e1b850a4969d7a88a35631a804f76035a76b0136f222ab461897c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.400029,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFF4"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #29 (0x1d) from 40-entry table @ 0x19df0c (entry @ 0x19dff4: ws_addr=0x00ead05e -> file 0x0ad05e, table_len=0x1f38=7992, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0aef44 by 82 bytes; clamped cleanly to 0x0aef44 (7910 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0aef44",
+      "offset": 716612,
+      "size": 3826,
+      "sha256": "c476b73e93231ac628b1790642bb2741a2a4908f463066e2c5ed076c58641e6a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.804473,
+      "code_refs": [
+        "9000:3953",
+        "9000:E03C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Channel 2 Voice PCM sample #38 (0x26) from 40-entry 8-byte descriptor table at 0x19df0c (entry @ 0x19e03c: ws_addr=0x00eaef44 -> file 0x0aef44, table_len=0x0ef2=3826, flags=0xffff). Played via Bandai/TOSE driver 9000:3953 (0x193953) with HBlank timer reload 0xA4=1 (3072000 / 256 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0b0000",
+      "offset": 720896,
+      "size": 5760,
+      "sha256": "98af2e1d43b72449f8b81daa5097d15f3dd92c032f432505b8c6ad51b7e4fdee",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.115567,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF9C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #18 (0x12) from 40-entry table @ 0x19df0c (entry @ 0x19df9c: ws_addr=0x00eb0000 -> file 0x0b0000, table_len=0x168e=5774, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0b1680 by 14 bytes; clamped cleanly to 0x0b1680 (5760 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0b1680",
+      "offset": 726656,
+      "size": 1344,
+      "sha256": "5071ebe2de52347fc3db62e36fc6037ac550971ae9fa80cd239d76e322d16791",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.768241,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFA4"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #19 (0x13) from 40-entry table @ 0x19df0c (entry @ 0x19dfa4: ws_addr=0x00eb1680 -> file 0x0b1680, table_len=0x054e=1358, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0b1bc0 by 14 bytes; clamped cleanly to 0x0b1bc0 (1344 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0b1bc0",
+      "offset": 728000,
+      "size": 5644,
+      "sha256": "3edf4d9b9150d2c6f15cada89a58394310d1b3ea3a22f8ede0bbef4ff44735fd",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.750582,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFAC"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #20 (0x14) from 40-entry table @ 0x19df0c (entry @ 0x19dfac: ws_addr=0x00eb1bc0 -> file 0x0b1bc0, table_len=0x161a=5658, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0b31cc by 14 bytes; clamped cleanly to 0x0b31cc (5644 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0b31cc",
+      "offset": 733644,
+      "size": 10934,
+      "sha256": "d2b9c8f4acd9489adccd9f312db91bcdc43b38207a6701144f28d9d630bbcd16",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.787263,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFB4"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #21 (0x15) from 40-entry table @ 0x19df0c (entry @ 0x19dfb4: ws_addr=0x00eb31cc -> file 0x0b31cc, table_len=0x2ac4=10948, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0b5c82 by 14 bytes; clamped cleanly to 0x0b5c82 (10934 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0b5c82",
+      "offset": 744578,
+      "size": 11424,
+      "sha256": "ec6f2bd8c825532df9a5dc4b0e78bae6a71c18ae3eaf4e6c963c1eade5121826",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.50883,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFBC"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #22 (0x16) from 40-entry table @ 0x19df0c (entry @ 0x19dfbc: ws_addr=0x00eb5c82 -> file 0x0b5c82, table_len=0x2cae=11438, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0b8922 by 14 bytes; clamped cleanly to 0x0b8922 (11424 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0b8922",
+      "offset": 756002,
+      "size": 17044,
+      "sha256": "2a8ecb2502b8dfa55a3004c11baadba3fcdf05082efa26cc1b8d605da42be799",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.076027,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFC4"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #23 (0x17) from 40-entry table @ 0x19df0c (entry @ 0x19dfc4: ws_addr=0x00eb8922 -> file 0x0b8922, table_len=0x42a2=17058, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0bcbb6 by 14 bytes; clamped cleanly to 0x0bcbb6 (17044 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0bcbb6",
+      "offset": 773046,
+      "size": 12566,
+      "sha256": "28bb1d63a929ecadd1f3eefed0aed2b9d0c03ebe13340c192c34c8601cbc9140",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.447077,
+      "code_refs": [
+        "9000:3953",
+        "9000:E004"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Channel 2 Voice PCM sample #31 (0x1f) from 40-entry 8-byte descriptor table at 0x19df0c (entry @ 0x19e004: ws_addr=0x00ebcbb6 -> file 0x0bcbb6, table_len=0x3116=12566, flags=0xffff). Played via Bandai/TOSE driver 9000:3953 (0x193953) with HBlank timer reload 0xA4=1 (3072000 / 256 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0c000e",
+      "offset": 786446,
+      "size": 21371,
+      "sha256": "25b9c8b5a06a9536f1a6203ee5aee1923962fc0b792c1ca0acd50c37dcb638a0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.370971,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF74"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #13 (0x0d) from 40-entry table @ 0x19df0c (entry @ 0x19df74: ws_addr=0x00ec0000 -> file 0x0c0000, table_len=0x538a=21386, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Stripped 14-byte leftover WAV fact/data header at 0x0c0000..0x0c000e (clean PCM 0x0c000e..0x0c5389, 21371 bytes)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0c538a",
+      "offset": 807818,
+      "size": 6430,
+      "sha256": "2e12a0878331d9e833ef5e94c42bf04e96f4599a902415af7f488c50bcd57d7b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.990225,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF7C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #14 (0x0e) from 40-entry table @ 0x19df0c (entry @ 0x19df7c: ws_addr=0x00ec538a -> file 0x0c538a, table_len=0x1970=6512, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0c6ca8 by 82 bytes; clamped cleanly to 0x0c6ca8 (6430 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0c6ca8",
+      "offset": 814248,
+      "size": 12844,
+      "sha256": "5c9fdd4abe0f4eb0a70f3fd32211573e9a44caf497d1d5b1d8dcd9360a269089",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.384863,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF84"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #15 (0x0f) from 40-entry table @ 0x19df0c (entry @ 0x19df84: ws_addr=0x00ec6ca8 -> file 0x0c6ca8, table_len=0x323a=12858, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0c9ed4 by 14 bytes; clamped cleanly to 0x0c9ed4 (12844 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0c9ed4",
+      "offset": 827092,
+      "size": 18432,
+      "sha256": "b292afa9ff12ad709d011de564a081aa9d23c4cb03bd75f019abb81e781ba875",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.532218,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF8C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #16 (0x10) from 40-entry table @ 0x19df0c (entry @ 0x19df8c: ws_addr=0x00ec9ed4 -> file 0x0c9ed4, table_len=0x480e=18446, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0ce6d4 by 14 bytes; clamped cleanly to 0x0ce6d4 (18432 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0ce6d4",
+      "offset": 845524,
+      "size": 5224,
+      "sha256": "a06499dd38a352ddf6357415dc4e1e4fd18c44231eaf453f5116b72ebb561d88",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.591454,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF94"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Channel 2 Voice PCM sample #17 (0x11) from 40-entry 8-byte descriptor table at 0x19df0c (entry @ 0x19df94: ws_addr=0x00ece6d4 -> file 0x0ce6d4, table_len=0x1468=5224, flags=0xffff). Played via Bandai/TOSE driver 9000:3953 (0x193953) with HBlank timer reload 0xA4=1 (3072000 / 256 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0d0000",
+      "offset": 851968,
+      "size": 11872,
+      "sha256": "173b949b0bc35878c8750e14b2f5221c3d60075bc2929b5f53cda1c33c2f401b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.944121,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF4C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #8 (0x08) from 40-entry table @ 0x19df0c (entry @ 0x19df4c: ws_addr=0x00ed0000 -> file 0x0d0000, table_len=0x2e6e=11886, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0d2e60 by 14 bytes; clamped cleanly to 0x0d2e60 (11872 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0d2e60",
+      "offset": 863840,
+      "size": 10120,
+      "sha256": "969876305d1efd34a28cff46a29c48541f9c7223fb8d90dd6570e10f299f0fc6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.878709,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF54"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #9 (0x09) from 40-entry table @ 0x19df0c (entry @ 0x19df54: ws_addr=0x00ed2e60 -> file 0x0d2e60, table_len=0x2796=10134, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0d55e8 by 14 bytes; clamped cleanly to 0x0d55e8 (10120 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0d55e8",
+      "offset": 873960,
+      "size": 26190,
+      "sha256": "3f8a81f1f6f5ab3c25e22ace253e5d039991bda0f0737432b98a03bfe63f2fad",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.556602,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF5C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #10 (0x0a) from 40-entry table @ 0x19df0c (entry @ 0x19df5c: ws_addr=0x00ed55e8 -> file 0x0d55e8, table_len=0x665c=26204, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0dbc36 by 14 bytes; clamped cleanly to 0x0dbc36 (26190 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0dbc36",
+      "offset": 900150,
+      "size": 11804,
+      "sha256": "fdc57810fb0c4b8ec4ba366fa34da3918b1cd8f4be08a40665582f852f63637b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.617883,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF64"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #11 (0x0b) from 40-entry table @ 0x19df0c (entry @ 0x19df64: ws_addr=0x00edbc36 -> file 0x0dbc36, table_len=0x2e2a=11818, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0dea52 by 14 bytes; clamped cleanly to 0x0dea52 (11804 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0dea52",
+      "offset": 911954,
+      "size": 4738,
+      "sha256": "ec1ff2ac8dcc05f0aa6b86ac79bbbd6972ac775d4acbe533b0a2fa40e40636ee",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.057994,
+      "code_refs": [
+        "9000:3953",
+        "9000:E02C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Channel 2 Voice PCM sample #36 (0x24) from 40-entry 8-byte descriptor table at 0x19df0c (entry @ 0x19e02c: ws_addr=0x00edea52 -> file 0x0dea52, table_len=0x1282=4738, flags=0xffff). Played via Bandai/TOSE driver 9000:3953 (0x193953) with HBlank timer reload 0xA4=1 (3072000 / 256 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0e0000",
+      "offset": 917504,
+      "size": 11392,
+      "sha256": "bcc1471676b7b2c271b9ba63d2b79e43c59f0f7974bf7751b6c2a36d75c97d74",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.610055,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF1C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #2 (0x02) from 40-entry table @ 0x19df0c (entry @ 0x19df1c: ws_addr=0x00ee0000 -> file 0x0e0000, table_len=0x2c8e=11406, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0e2c80 by 14 bytes; clamped cleanly to 0x0e2c80 (11392 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0e2c80",
+      "offset": 928896,
+      "size": 8090,
+      "sha256": "b4426ed897ace9b94d79f22272d81bc2426ef991a4924e945b8e5093b358d09e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.578063,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF24"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #3 (0x03) from 40-entry table @ 0x19df0c (entry @ 0x19df24: ws_addr=0x00ee2c80 -> file 0x0e2c80, table_len=0x1fa8=8104, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0e4c1a by 14 bytes; clamped cleanly to 0x0e4c1a (8090 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0e4c1a",
+      "offset": 936986,
+      "size": 14286,
+      "sha256": "f8da51b2971dc5013ebc2087b26fc5ee969fe8a6e19ff8e630563c6363f18ca5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.594715,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF2C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #4 (0x04) from 40-entry table @ 0x19df0c (entry @ 0x19df2c: ws_addr=0x00ee4c1a -> file 0x0e4c1a, table_len=0x3820=14368, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0e83e8 by 82 bytes; clamped cleanly to 0x0e83e8 (14286 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0e83e8",
+      "offset": 951272,
+      "size": 11360,
+      "sha256": "d6072f4e76de733f28ca4a25530bec827112b5bed2c469ac829db4ddeaa4aedd",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.38181,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF34"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #5 (0x05) from 40-entry table @ 0x19df0c (entry @ 0x19df34: ws_addr=0x00ee83e8 -> file 0x0e83e8, table_len=0x2c6e=11374, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0eb048 by 14 bytes; clamped cleanly to 0x0eb048 (11360 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0eb048",
+      "offset": 962632,
+      "size": 14104,
+      "sha256": "9c46c41c4109c992e8e2ea5c72b66e75c18ca70b3969ce46b110f0937ff5770f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.156305,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF3C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #6 (0x06) from 40-entry table @ 0x19df0c (entry @ 0x19df3c: ws_addr=0x00eeb048 -> file 0x0eb048, table_len=0x3bbe=15294, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0ee760 by 1190 bytes; clamped cleanly to 0x0ee760 (14104 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0ee760",
+      "offset": 976736,
+      "size": 3694,
+      "sha256": "525b61e47add2a9243a779cf7939bb73b4170c5980a92ff5f97ad9591cc48cf4",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.139219,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF44"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Channel 2 Voice PCM sample #7 (0x07) from 40-entry 8-byte descriptor table at 0x19df0c (entry @ 0x19df44: ws_addr=0x00eee760 -> file 0x0ee760, table_len=0x0e6e=3694, flags=0xffff). Played via Bandai/TOSE driver 9000:3953 (0x193953) with HBlank timer reload 0xA4=1 (3072000 / 256 = 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0f0000",
+      "offset": 983040,
+      "size": 5024,
+      "sha256": "e5b34638e5e50ec2bdae36418dcd311ef4eb8002c416abfacb7401e16fc40736",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.843839,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF0C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #0 (0x00) from 40-entry table @ 0x19df0c (entry @ 0x19df0c: ws_addr=0x00ef0000 -> file 0x0f0000, table_len=0x13ae=5038, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0f13a0 by 14 bytes; clamped cleanly to 0x0f13a0 (5024 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0f13a0",
+      "offset": 988064,
+      "size": 8294,
+      "sha256": "b542510cf54c8ab8fe4b4f3f44fdb289effcfed1f7b4fb71d517f89ba53b30b1",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.622324,
+      "code_refs": [
+        "9000:3953",
+        "9000:DF6C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #12 (0x0c) from 40-entry table @ 0x19df0c (entry @ 0x19df6c: ws_addr=0x00ef13a0 -> file 0x0f13a0, table_len=0x2074=8308, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0f3406 by 14 bytes; clamped cleanly to 0x0f3406 (8294 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0f3406",
+      "offset": 996358,
+      "size": 5824,
+      "sha256": "bf374726f95867562ec05beb54d7cd7f664499faaeb27ecfd314eeeb3cbf4461",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.370935,
+      "code_refs": [
+        "9000:3953",
+        "9000:DFFC"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #30 (0x1e) from 40-entry table @ 0x19df0c (entry @ 0x19dffc: ws_addr=0x00ef3406 -> file 0x0f3406, table_len=0x16ce=5838, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0f4ac6 by 14 bytes; clamped cleanly to 0x0f4ac6 (5824 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0f4ad4",
+      "offset": 1002196,
+      "size": 19074,
+      "sha256": "889344718ecd4d779f16e7ad340c345ec288e38d6e138595c709e390a2485260",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.65052,
+      "code_refs": [
+        "9000:3953",
+        "9000:E01C"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #34 (0x22) from 40-entry table @ 0x19df0c (entry @ 0x19e01c: ws_addr=0x00ef4ac6 -> file 0x0f4ac6, table_len=0x4a90=19088, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Stripped 14-byte leftover WAV fact/data header at 0x0f4ac6..0x0f4ad4 (clean PCM 0x0f4ad4..0x0f9556, 19074 bytes)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0f9556",
+      "offset": 1021270,
+      "size": 4534,
+      "sha256": "a43c66e573d6dd73eccd2fde3c3990035490a4438deee59c50aa413e27d7e492",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 3.732532,
+      "code_refs": [
+        "9000:3953",
+        "9000:E024"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #35 (0x23) from 40-entry table @ 0x19df0c (entry @ 0x19e024: ws_addr=0x00ef9556 -> file 0x0f9556, table_len=0x11c4=4548, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0fa70c by 14 bytes; clamped cleanly to 0x0fa70c (4534 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0fa70c",
+      "offset": 1025804,
+      "size": 13564,
+      "sha256": "920794807ad574426bbf2984a6a84c55f2e40617a233c7104513048614d1aa91",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.386146,
+      "code_refs": [
+        "9000:3953",
+        "9000:E034"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "U8 Ch2 Voice PCM #37 (0x25) from 40-entry table @ 0x19df0c (entry @ 0x19e034: ws_addr=0x00efa70c -> file 0x0fa70c, table_len=0x350a=13578, flags=0xffff). Driver 9000:3953 (0x193953) (HBlank 0xA4=1, 12000 Hz). Clamped before 0x0fdc08 by 14 bytes; clamped cleanly to 0x0fdc08 (13564 bytes) (non-overlapping)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.voice.0fdc08",
+      "offset": 1039368,
+      "size": 5838,
+      "sha256": "3eb405600aea69963d4ba4fd037cb4c756dbab81fd29b99bbc015574eb2639ce",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.295717,
+      "code_refs": [
+        "9000:3953",
+        "9000:E044"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit Channel 2 Voice PCM sample #39 (0x27) from 40-entry 8-byte descriptor table at 0x19df0c (entry @ 0x19e044: ws_addr=0x00efdc08 -> file 0x0fdc08, table_len=0x16ce=5838, flags=0xffff). Played via Bandai/TOSE driver 9000:3953 (0x193953) with HBlank timer reload 0xA4=1 (3072000 / 256 = 12000 Hz)."
       },
       "verified": true
     },

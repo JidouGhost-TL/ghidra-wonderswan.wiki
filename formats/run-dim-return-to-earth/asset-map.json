@@ -11,6 +11,56 @@
   },
   "entries": [
     {
+      "id": "pcm.sdma.142ae0",
+      "offset": 1321696,
+      "size": 2400,
+      "sha256": "71b723b70496117bd61bb0cb0669dbeadea4c985889c01ea64fffe382fbf23f0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.728127,
+      "code_refs": [
+        "F000:1C1E",
+        "F000:1BEF",
+        "F000:1725"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 4000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM SFX dispatched by F000:1C1E in SFX switch F000:1BEF (seg=0x42ae -> file 0x142ae0, len=0x0960=2400, priority=1, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via sdma_play F000:1725)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.143440",
+      "offset": 1324096,
+      "size": 1312,
+      "sha256": "ac0a1e96d555537c88d0268bb5df18e0c18cff1ab8c3996006f559bc9cfe58e4",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.798803,
+      "code_refs": [
+        "F000:1C2D",
+        "F000:1BEF",
+        "F000:1725"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 4000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM SFX dispatched by F000:1C2D in SFX switch F000:1BEF (seg=0x4344 -> file 0x143440, len=0x0520=1312, priority=1, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via sdma_play F000:1725)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.143960",
       "offset": 1325408,
       "size": 1330,
@@ -31,6 +81,31 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit PCM SFX dispatched by F000:1C4F (seg=0x4396 -> file 0x143960, priority=5, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via F000:1725). Trailing 86-byte WAV LIST/INFO chunk at 0x143e92..0x143ee8 (Sound Forge 2.0/5.0) stripped cleanly; code-pushed length 0x0968 overruns past LIST/INFO into 0x143ef0."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.143ef0",
+      "offset": 1326832,
+      "size": 3132,
+      "sha256": "9196f0095aef7a763bdd33a30162467a90e7870152a0c020452463079da6a7c2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.371962,
+      "code_refs": [
+        "F000:1CCA",
+        "F000:1BEF",
+        "F000:1725"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 4000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM SFX dispatched by F000:1CCA in SFX switch F000:1BEF (seg=0x43ef -> file 0x143ef0, len=0x0c3c=3132, priority=4, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via sdma_play F000:1725)."
       },
       "verified": true
     },
@@ -59,6 +134,56 @@
       "verified": true
     },
     {
+      "id": "pcm.sdma.1450f0",
+      "offset": 1331440,
+      "size": 18576,
+      "sha256": "8ecbd1a26f128b9a4c4498d2652fa32e14a0556b6f9f2ec10b6c744a3bb4c5c6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.620989,
+      "code_refs": [
+        "F000:1CBB",
+        "F000:1BEF",
+        "F000:1725"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 4000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM SFX dispatched by F000:1CBB in SFX switch F000:1BEF (seg=0x450f -> file 0x1450f0, len=0x4890=18576, priority=4, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via sdma_play F000:1725)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.149980",
+      "offset": 1350016,
+      "size": 2480,
+      "sha256": "063bef3b204aaa77ca52121a72981099e63579add902666480e03f53e651ed4f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 3.795345,
+      "code_refs": [
+        "F000:1C61",
+        "F000:1BEF",
+        "F000:1725"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 4000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM SFX dispatched by F000:1C61 in SFX switch F000:1BEF (seg=0x4998 -> file 0x149980, len=0x09b0=2480, priority=2, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via sdma_play F000:1725)."
+      },
+      "verified": true
+    },
+    {
       "id": "pcm.sdma.14a330",
       "offset": 1352496,
       "size": 3443,
@@ -79,6 +204,31 @@
         },
         "inner_format": "pcm",
         "evidence": "Unsigned 8-bit PCM SFX dispatched by F000:1C9B (seg=0x4a33 -> file 0x14a330, len=0x0d73=3443, priority=3, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via F000:1725). Exact code length terminates at 0x14b0a3 (1 byte before trailing 88-byte WAV LIST/INFO chunk at 0x14b0a4..0x14b0fc)."
+      },
+      "verified": true
+    },
+    {
+      "id": "pcm.sdma.14b100",
+      "offset": 1356032,
+      "size": 11840,
+      "sha256": "e9c294cd2aa952dfc111d78432761654175f6d2024ca5a651eb05d7d94627357",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.480297,
+      "code_refs": [
+        "F000:1CAC",
+        "F000:1BEF",
+        "F000:1725"
+      ],
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 4000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Unsigned 8-bit SDMA PCM SFX dispatched by F000:1CAC in SFX switch F000:1BEF (seg=0x4b10 -> file 0x14b100, len=0x2e40=11840, priority=4, ctrl=0 -> SDMA port 0x52=0x80 = 4000 Hz via sdma_play F000:1725)."
       },
       "verified": true
     },

@@ -61,15 +61,18 @@ Save code (segment:offset): writes `4000:c13a`.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1 non-overlapping entry (1 raw data range), stored uncompressed, spanning 1,216 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 269 non-overlapping entries (24 tile sets, 97 tilemaps, 147 palettes and 1 raw data range), stored uncompressed, spanning 39,648 ROM bytes, plus 16 free-space ranges (352,496 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
+| Tile sets | 24 |
+| Tilemaps (screen layouts) | 97 |
+| Palettes | 147 |
 | Other | 1 |
 
-Together the entries span 1,216 of the ROM's 4,194,304 bytes.
+Together the entries span 39,648 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 682 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 181,675 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -78,7 +81,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers verified raw ROM data ranges observed during playback. Asset interpretation, palettes, screen layouts, text and editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 
