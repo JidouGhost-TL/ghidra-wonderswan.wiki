@@ -71,7 +71,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 18,384 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 10,513 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `4d103236`, SHA-256 `d19bd67f6ea253f39921b190ab505790bbbfce9519c67e7850b4834c53ae3ae7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 10,499 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `4d103236`, SHA-256 `d19bd67f6ea253f39921b190ab505790bbbfce9519c67e7850b4834c53ae3ae7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

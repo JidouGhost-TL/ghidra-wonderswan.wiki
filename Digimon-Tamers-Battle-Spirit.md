@@ -39,7 +39,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 2,274,692 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 47,786 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-battle-spirit/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c927bfcb`, SHA-256 `58220b9c050c3bf29b4953885c9576be103ea8e00a7bcb96cca18607e19e9735`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 47,776 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-battle-spirit/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c927bfcb`, SHA-256 `58220b9c050c3bf29b4953885c9576be103ea8e00a7bcb96cca18607e19e9735`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

@@ -32,7 +32,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 53,479 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 19,067 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/naruto-konoha-ninpouchou/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `71556e6a`, SHA-256 `ef0c39149633c00778f0cb8e8dcb767283202c74b8770e3fe4931d4ece313f6b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 19,821 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/naruto-konoha-ninpouchou/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `71556e6a`, SHA-256 `ef0c39149633c00778f0cb8e8dcb767283202c74b8770e3fe4931d4ece313f6b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

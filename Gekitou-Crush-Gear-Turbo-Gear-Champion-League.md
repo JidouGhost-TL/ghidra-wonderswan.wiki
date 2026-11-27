@@ -70,7 +70,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 944,641 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 351,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8a8b827c`, SHA-256 `1bb8766f13874218d0ebda2a73b369fc20601e14d6d9d7a70c69c84b03a3cf66`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 351,750 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gekitou-crush-gear-turbo-gear-champion-league/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8a8b827c`, SHA-256 `1bb8766f13874218d0ebda2a73b369fc20601e14d6d9d7a70c69c84b03a3cf66`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

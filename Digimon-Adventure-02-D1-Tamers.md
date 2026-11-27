@@ -66,7 +66,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 405,316 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 387,457 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62f4e4b4`, SHA-256 `af76f179f51a9ea96184960616f24b1c08bfe4cb141a5bf53adcb5f2f0132bad`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 388,850 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-adventure-02-d1-tamers/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62f4e4b4`, SHA-256 `af76f179f51a9ea96184960616f24b1c08bfe4cb141a5bf53adcb5f2f0132bad`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

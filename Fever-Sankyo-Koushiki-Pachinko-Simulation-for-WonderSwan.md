@@ -59,7 +59,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 56,784 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 26,164 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8922dd0b`, SHA-256 `1c063e2168a1a3bc32e47419722f2604d23fbb8aac72c58516714642a4a6f312`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 26,122 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `8922dd0b`, SHA-256 `1c063e2168a1a3bc32e47419722f2604d23fbb8aac72c58516714642a4a6f312`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

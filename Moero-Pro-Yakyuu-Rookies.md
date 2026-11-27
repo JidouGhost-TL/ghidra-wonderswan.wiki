@@ -71,7 +71,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 93,599 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 29,114 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `eb995e86`, SHA-256 `bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 29,079 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/moero-pro-yakyuu-rookies/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `eb995e86`, SHA-256 `bdd61edcbde0678ca58caffbba9b001bee52bb2edc398254dbf17e64a8fc8d05`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

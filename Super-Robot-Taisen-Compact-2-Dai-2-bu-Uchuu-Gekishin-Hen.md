@@ -85,7 +85,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 2,291,053 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 620,044 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/asset-map.json), for the retail ROM with CRC32 `ecbb46de`, SHA-256 `c74b141ad348c5ddf4dcf3df4eefeadf18a808ea756b8b296b5250ce2e9b171b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 619,999 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/asset-map.json), for the retail ROM with CRC32 `ecbb46de`, SHA-256 `c74b141ad348c5ddf4dcf3df4eefeadf18a808ea756b8b296b5250ce2e9b171b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

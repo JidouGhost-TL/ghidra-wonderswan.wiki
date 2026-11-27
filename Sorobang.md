@@ -68,7 +68,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 30,608 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 15,643 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sorobang/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 15,609 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sorobang/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

@@ -74,7 +74,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 436,000 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 190,647 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 190,733 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

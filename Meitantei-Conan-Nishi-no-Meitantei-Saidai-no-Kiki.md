@@ -99,7 +99,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 47,055 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 7,195 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/asset-map.json), for the retail ROM with CRC32 `e226863b`, SHA-256 `183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 7,190 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/asset-map.json), for the retail ROM with CRC32 `e226863b`, SHA-256 `183ab5ec58beb95d460211fa09fa968c6f01f80f1ae2b78b5b11542f22ddd95a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

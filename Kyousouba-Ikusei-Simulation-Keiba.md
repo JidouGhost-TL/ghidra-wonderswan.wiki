@@ -87,7 +87,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 41,153 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 11,406 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 11,374 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kyousouba-ikusei-simulation-keiba/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `ecfbcb1d`, SHA-256 `60030f7593eae77591b00a60753294820d9074c5d1a42025b6090a74bab4adf7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

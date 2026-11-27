@@ -54,7 +54,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 10,479 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 37,714 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nobunaga-no-yabou-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 37,700 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nobunaga-no-yabou-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `04531734`, SHA-256 `097db90ac6d714144c4763a87cba0f0679a248260f3dce9a2e9908dd3169ea30`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

@@ -63,7 +63,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 1,374,828 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 583,546 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-anode-cathode-tamer-veedramon-version/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `77689273`, SHA-256 `72243cc16128c1de928b774dbf0a5fadd147204aa59ac2e213319f206d7a7632`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 587,566 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-anode-cathode-tamer-veedramon-version/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `77689273`, SHA-256 `72243cc16128c1de928b774dbf0a5fadd147204aa59ac2e213319f206d7a7632`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

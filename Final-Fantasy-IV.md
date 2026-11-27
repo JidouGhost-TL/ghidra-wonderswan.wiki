@@ -117,7 +117,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 285,509 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 190,321 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/asset-map.json), for the retail ROM with CRC32 `f699d6d1`, SHA-256 `ec2204974b46729b18ba9d9831029b42b48eaaca5e484e2dcb5507121a1de28f`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 190,473 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy-iv/asset-map.json), for the retail ROM with CRC32 `f699d6d1`, SHA-256 `ec2204974b46729b18ba9d9831029b42b48eaaca5e484e2dcb5507121a1de28f`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

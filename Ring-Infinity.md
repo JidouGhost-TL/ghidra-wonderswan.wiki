@@ -70,7 +70,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 2,267,020 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 929,836 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 929,331 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

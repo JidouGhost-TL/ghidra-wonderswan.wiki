@@ -245,7 +245,7 @@ Together the entries span 1,488,642 of the ROM's 4,194,304 bytes.
 
 - **Title screen:** A stored 32 × 18 title-screen grid starts at ROM offset 0x197E8. The map includes its 1,152 bytes.
 
-**Download the map:** [asset map (JSON, 160,176 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-ishi-o-tsugu-mono/asset-map.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 160,095 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-ishi-o-tsugu-mono/asset-map.json), for the retail ROM with CRC32 `70aa800e`, SHA-256 `358d234b139977b71831cbb5526b463949231582df5b50dc8460e73772435b80`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

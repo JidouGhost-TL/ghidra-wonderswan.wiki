@@ -29,7 +29,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 8,160 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 1,469 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mingle-magnet/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9baac7bb`, SHA-256 `7d25e0fd3060b9597abd9d91f3c88dcca17b6ad229448387c09935b6879747cd`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,465 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mingle-magnet/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9baac7bb`, SHA-256 `7d25e0fd3060b9597abd9d91f3c88dcca17b6ad229448387c09935b6879747cd`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

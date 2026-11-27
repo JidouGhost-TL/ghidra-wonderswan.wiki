@@ -34,7 +34,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 108,612 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 18,165 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonder-stadium-99/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `e252919d`, SHA-256 `cecd8be24f3c9c3665bc4752bae0726aa002d360384dc619a147b3038c62f5c2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 18,160 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonder-stadium-99/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `e252919d`, SHA-256 `cecd8be24f3c9c3665bc4752bae0726aa002d360384dc619a147b3038c62f5c2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

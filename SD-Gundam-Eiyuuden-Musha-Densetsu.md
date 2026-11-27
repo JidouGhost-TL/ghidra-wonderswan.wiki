@@ -91,7 +91,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 3,887,858 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 2,936,445 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/asset-map.json), for the retail ROM with CRC32 `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,960,183 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-eiyuuden-musha-densetsu/asset-map.json), for the retail ROM with CRC32 `18ecffb8`, SHA-256 `4cf3d1ee47502a485e2d9be8bd4d963704b0ea5dbee525e6c0e7e9e43efd25c7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

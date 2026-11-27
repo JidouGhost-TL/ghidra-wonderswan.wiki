@@ -83,7 +83,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 81,274 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 72,102 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `b18cdc0d`, SHA-256 `370c27863b7582b9e0c6bdb800a656e4950579282066eecbed6e7130b92aafa2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 72,027 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/alchemist-marie-and-elie-futari-no-atelier/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `b18cdc0d`, SHA-256 `370c27863b7582b9e0c6bdb800a656e4950579282066eecbed6e7130b92aafa2`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

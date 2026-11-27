@@ -239,7 +239,7 @@ Together the entries span 2,952,029 of the ROM's 4,194,304 bytes.
 
 - **Font:** The horizontal font starts at ROM offset 0x320000. A second bank at 0x330000 stores the glyphs used for vertical play.
 
-**Download the map:** [asset map (JSON, 2,616,815 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/asset-map.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,622,749 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-sorezore-no-ketsui/asset-map.json), for the retail ROM with CRC32 `d0b20c5a`, SHA-256 `49fa53e71ce4c6c1904b0ec0053ce8c004b2683d65d81367ae9cb7d79ee8aaa4`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
