@@ -1039,6 +1039,489 @@
         "evidence": "Asset #601 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xf7 off=0x0000 -> file 0x370000, size=37405, flag=1; hdr=0xa2 (SDMA+HyperVoice 12000 Hz, SDMA_CTRL=0x92, Io006a=0x1092, SDMA_LEN=len-1=37405))."
       },
       "verified": true
+    },
+    {
+      "id": "dd.rlepcm.080001",
+      "offset": 524289,
+      "size": 9262,
+      "sha256": "156556eac0c7e12c0ba1526ec93f9d6f68b68b923bf1481270e71626fbe4b9ba",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 5.726906,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #670 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xc8 off=0x0000 -> file 0x080000, size=9263, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 9262B -> 9262B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.087271",
+      "offset": 553585,
+      "size": 14914,
+      "sha256": "04345f70e09f3bb3ceff28a8ddd105ea820b1b159d342be42781c07a80196fd3",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.359805,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #676 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xc8 off=0x7270 -> file 0x087270, size=14915, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 14914B -> 14914B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.097a11",
+      "offset": 621073,
+      "size": 6972,
+      "sha256": "6ba3e734ee035ac051c88f2d6b985ca4e3e6638fc9f79157725f48b7451ef956",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.541051,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #664 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xc9 off=0x7a10 -> file 0x097a10, size=6973, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 6972B -> 9212B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.0a7ed1",
+      "offset": 687825,
+      "size": 6093,
+      "sha256": "061da864fbb345ac8cec1ee8a38e9d5083d65da00ff0e725a3d18c3e239e857d",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.811639,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #650 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xca off=0x7ed0 -> file 0x0a7ed0, size=6094, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 6093B -> 17261B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.0b2d31",
+      "offset": 732465,
+      "size": 2967,
+      "sha256": "8c4a5400bb0143f1826249b6cc75108428b0480269d5b6960ed17ed384c1b735",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 4.663733,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #630 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xcb off=0x2d30 -> file 0x0b2d30, size=2968, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 2967B -> 9317B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.0bd2e1",
+      "offset": 774881,
+      "size": 5840,
+      "sha256": "1f165545589a136bf3e3d0821b560e4d02614d0dd9eb2cf2912845b80f6731ce",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 5.305608,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #642 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xcb off=0xd2e0 -> file 0x0bd2e0, size=5841, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 5840B -> 9243B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.0c0001",
+      "offset": 786433,
+      "size": 7503,
+      "sha256": "7c8b2e1811d9b577a64d7e0377772b03cb9a8f34fe8ae37c9bda95d09aa15714",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.64319,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 3000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #604 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xcc off=0x0000 -> file 0x0c0000, size=7504, flag=1; hdr=0x04 (RLE-escaped U8 PCM @ 3000 Hz)). (payload +1B, 7503B -> 14067B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.0ca8d1",
+      "offset": 829649,
+      "size": 2254,
+      "sha256": "9051486546795566fc547486b5e04601cd7f0b0197b79f4f000c4f9f75fb44f1",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 5.540767,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 3000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #620 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xcc off=0xa8d0 -> file 0x0ca8d0, size=2255, flag=1; hdr=0x04 (RLE-escaped U8 PCM @ 3000 Hz)). (payload +1B, 2254B -> 8091B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.0fcac1",
+      "offset": 1034945,
+      "size": 5638,
+      "sha256": "81c1221b5c538420aa73b690cf4ff17c8c36ae88165bdd262e2751d7cbac0f66",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.580793,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #586 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xcf off=0xcac0 -> file 0x0fcac0, size=5639, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 5638B -> 5638B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.11f6b1",
+      "offset": 1177265,
+      "size": 1252,
+      "sha256": "0611f8c5c0188eae5b2b463423a7d86a4229c9c0b9930b5d023d47fe28ccf569",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 5.439638,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 3000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #594 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xd1 off=0xf6b0 -> file 0x11f6b0, size=1253, flag=1; hdr=0x04 (RLE-escaped U8 PCM @ 3000 Hz)). (payload +1B, 1252B -> 9572B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.14fc71",
+      "offset": 1375345,
+      "size": 398,
+      "sha256": "2f849fdbba4a461ab77f71f80d534007b26ea0dc66c88f0d294e6ec276653d0e",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.662188,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #610 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xd4 off=0xfc70 -> file 0x14fc70, size=399, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 398B -> 398B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.14fe01",
+      "offset": 1375745,
+      "size": 423,
+      "sha256": "36de63463bd8f72757e6fd0d76249109e545b692ff71c01a33d87293243c6d32",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 2.787153,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #616 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xd4 off=0xfe00 -> file 0x14fe00, size=424, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 423B -> 8412B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.248a61",
+      "offset": 2394721,
+      "size": 4576,
+      "sha256": "b51c6f7ccd33c70890aaeee9a6c1f9237b797be44ce7e6f58d2728dfbb4d0433",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.186909,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #675 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xe4 off=0x8a60 -> file 0x248a60, size=4577, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 4576B -> 5948B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.24aba1",
+      "offset": 2403233,
+      "size": 10527,
+      "sha256": "059677999cc752a3a4499a3dcc8600b8990149a916c3666df2652cc56b2ac018",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 3.680022,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #679 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xe4 off=0xaba0 -> file 0x24aba0, size=10528, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 10527B -> 23334B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.255c11",
+      "offset": 2448401,
+      "size": 7032,
+      "sha256": "e9a913c74a896539e327c33dfff5c122f8de837c7c860995a583713bfe5a3301",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.153781,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #651 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xe5 off=0x5c10 -> file 0x255c10, size=7033, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 7032B -> 18391B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.270f51",
+      "offset": 2559825,
+      "size": 3475,
+      "sha256": "9ce39d86031b5cd04039cb73d9cffd832637706fc4ba8108319041391c120272",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 5.621394,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #591 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xe7 off=0x0f50 -> file 0x270f50, size=3476, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 3475B -> 10451B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.277461",
+      "offset": 2585697,
+      "size": 5972,
+      "sha256": "75e94776074e675a23c8feef44bb7d09718706140bd06064468e72673455703c",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.604377,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #599 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xe7 off=0x7460 -> file 0x277460, size=5973, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 5972B -> 5974B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.279c41",
+      "offset": 2595905,
+      "size": 7524,
+      "sha256": "79eb6a16e5b00bb76c2192d77d7b494bf1e31eb9d1a1a430214ef7784f20de3b",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 7.141444,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #607 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xe7 off=0x9c40 -> file 0x279c40, size=7525, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 7524B -> 7524B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.320001",
+      "offset": 3276801,
+      "size": 6374,
+      "sha256": "6d47e07226b68acea45996dc75cffd46dca535bd631b71fc3961806f1ebf27a6",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.705231,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #645 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xf2 off=0x0000 -> file 0x320000, size=6375, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 6374B -> 6376B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.33d371",
+      "offset": 3396465,
+      "size": 2751,
+      "sha256": "b0db7361ffb84851edb3f606d5e26c46ae3d0468636a8dcfd1f0c185a06c2ce7",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 4.3742,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #621 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xf3 off=0xd370 -> file 0x33d370, size=2752, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 2751B -> 6254B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.379221",
+      "offset": 3641889,
+      "size": 16927,
+      "sha256": "71ec44441765788a03732429f02b58267d82a0b40d615ffd00e9e758af2b1deb",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 4.270403,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #665 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xf7 off=0x9220 -> file 0x379220, size=16928, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 16927B -> 22115B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.3a4871",
+      "offset": 3819633,
+      "size": 7089,
+      "sha256": "8907d79b8b950c2a9d8d969163ebb9c837986e7b95c6c0eb2317c761b3ae77dd",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 6.763086,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #625 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xfa off=0x4870 -> file 0x3a4870, size=7090, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 7089B -> 7094B)"
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.rlepcm.3b2f71",
+      "offset": 3878769,
+      "size": 3868,
+      "sha256": "94998f888f4e4b8b9ad8cab2dd8fe3079aa3f1ac0c0fd641f9324a0ae5ee3688",
+      "status": "mapped",
+      "format_id": "ws.codec.rle-pcm-00",
+      "entropy": 4.597251,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-rle-pcm-00",
+          "format": {
+            "sample_rate": 6000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #609 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xfb off=0x2f70 -> file 0x3b2f70, size=3869, flag=1; hdr=0x02 (RLE-escaped U8 PCM @ 6000 Hz)). (payload +1B, 3868B -> 15912B)"
+      },
+      "verified": true
     }
   ],
   "free_space": [
