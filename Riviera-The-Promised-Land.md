@@ -49,20 +49,20 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 691 non-overlapping entries (108 tile sets, 1 tilemap, 274 palettes, 2 music banks, 12 data tables, 290 compressed streams and 4 raw data ranges), mixing uncompressed ranges with ws-lz-u8-zero, ws-lz-word-counted compressed entries, spanning 3,943,341 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 706 non-overlapping entries (122 tile sets, 276 palettes, 2 sampled sounds, 290 compressed blocks, 12 data tables and 4 raw data ranges), including compressed payloads, spanning 3,953,965 ROM bytes, plus 16 free-space ranges (362,976 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 108 |
+| Tile sets | 121 |
 | Tilemaps (screen layouts) | 1 |
-| Palettes | 274 |
+| Palettes | 276 |
 | Music | 2 |
 | Data tables | 12 |
 | Other | 294 |
 
-Together the entries span 3,943,341 of the ROM's 8,388,608 bytes.
+Together the entries span 3,953,965 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 405,074 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62cb398b`, SHA-256 `8a4d77db8b8bd0a104b379e45b8e71b0b61d090e40776df165262cc520de8126`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 424,663 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62cb398b`, SHA-256 `8a4d77db8b8bd0a104b379e45b8e71b0b61d090e40776df165262cc520de8126`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -71,7 +71,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 
@@ -86,14 +86,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 1.2 KiB (1,277 B) | 0.02% |
-| Runtime-only code | 21.5 KiB (21,981 B) | 0.26% |
-| Decoded assets | 3,050.1 KiB (3,123,255 B) | 37.23% |
+| Runtime-only code | 48.1 KiB (49,281 B) | 0.59% |
+| Decoded assets | 3,060.4 KiB (3,133,843 B) | 37.36% |
 | Mapped raw assets | 800.8 KiB (820,016 B) | 9.78% |
-| Free space / padding | 688.8 KiB (705,284 B) | 8.41% |
-| Unmapped ("Dark Matter") | 3,629.7 KiB (3,716,795 B) | 44.31% |
-| **Accounted total** | **4,562.3 KiB (4,671,813 B)** | **55.69%** |
+| Free space / padding | 674.6 KiB (690,811 B) | 8.24% |
+| Runtime-read unmapped data | 98.4 KiB (100,762 B) | 1.20% |
+| Unmapped ("Dark Matter") | 3,508.4 KiB (3,592,618 B) | 42.83% |
+| **Accounted total** | **4,585.2 KiB (4,695,228 B)** | **55.97%** |
 
-Largest unmapped block: `0x351bf0` (632.5 KiB, dense / unknown); free space: 688.8 KiB.
+Largest unmapped block: `0x36aee4` (531.8 KiB, dense / unknown); free space: 674.6 KiB.
 
 ## Technical notes
 

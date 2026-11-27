@@ -47,19 +47,19 @@ Save code (segment:offset): writes `8000:5c8f`; reads `8000:59c7`, `8000:5a0a`, 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 22 non-overlapping entries (8 tile sets, 6 tilemaps, 1 palette and 7 raw data ranges), stored uncompressed, spanning 25,193 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 136 non-overlapping entries (128 tile sets, 1 palette and 7 raw data ranges), stored uncompressed, spanning 95,257 ROM bytes, plus 9 free-space ranges (624,656 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 8 |
-| Tilemaps (screen layouts) | 6 |
+| Tile sets | 116 |
+| Tilemaps (screen layouts) | 12 |
 | Palettes | 1 |
 | Other | 7 |
 | Known pointers to them | 38 |
 
-Together the entries span 25,193 of the ROM's 1,048,576 bytes.
+Together the entries span 95,257 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 22,595 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-bottom-up-teki-trump-seikatsu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c283ec5f`, SHA-256 `b5ef4cd44f5201f64e7f83a16f159638b209c31322ea28e5b810c085a13fc65d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 98,390 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-bottom-up-teki-trump-seikatsu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `c283ec5f`, SHA-256 `b5ef4cd44f5201f64e7f83a16f159638b209c31322ea28e5b810c085a13fc65d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -68,7 +68,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
@@ -93,14 +93,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 49.3 KiB (50,479 B) | 4.81% |
 | Runtime-only code | 1.7 KiB (1,748 B) | 0.17% |
-| Decoded assets | 23.8 KiB (24,400 B) | 2.33% |
+| Decoded assets | 92.3 KiB (94,464 B) | 9.01% |
 | Mapped raw assets | 0.8 KiB (793 B) | 0.08% |
-| Free space / padding | 628.2 KiB (643,254 B) | 61.35% |
-| Runtime-read unmapped data | 102.0 KiB (104,463 B) | 9.96% |
-| Unmapped ("Dark Matter") | 218.2 KiB (223,439 B) | 21.31% |
-| **Accounted total** | **703.8 KiB (720,674 B)** | **68.73%** |
+| Free space / padding | 626.2 KiB (641,190 B) | 61.15% |
+| Runtime-read unmapped data | 39.0 KiB (39,985 B) | 3.81% |
+| Unmapped ("Dark Matter") | 214.8 KiB (219,917 B) | 20.97% |
+| **Accounted total** | **770.2 KiB (788,674 B)** | **75.21%** |
 
-Largest unmapped block: `0x0e0000` (62.8 KiB, dense / unknown); free space: 628.2 KiB.
+Largest unmapped block: `0x0e0000` (62.8 KiB, dense / unknown); free space: 626.2 KiB.
 
 ## Technical notes
 

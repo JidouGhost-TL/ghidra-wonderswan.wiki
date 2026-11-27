@@ -57,20 +57,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 31 non-overlapping entries (18 tile sets, 5 tilemaps, 1 palette, 4 data tables and 3 raw data ranges), stored uncompressed, spanning 28,493 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 80 non-overlapping entries (72 tile sets, 1 palette, 4 data tables and 3 raw data ranges), stored uncompressed, spanning 69,997 ROM bytes, plus 11 free-space ranges (629,200 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 18 |
-| Tilemaps (screen layouts) | 5 |
+| Tile sets | 57 |
+| Tilemaps (screen layouts) | 15 |
 | Palettes | 1 |
 | Data tables | 4 |
 | Other | 3 |
 | Known pointers to them | 4 |
 
-Together the entries span 28,493 of the ROM's 1,048,576 bytes.
+Together the entries span 69,997 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 20,799 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `64aaf392`, SHA-256 `6067abacf412d9fe45632bd8ad362f703bf4306573bbac24e64d472fc8f5ca66`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 53,228 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `64aaf392`, SHA-256 `6067abacf412d9fe45632bd8ad362f703bf4306573bbac24e64d472fc8f5ca66`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -79,7 +79,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
@@ -103,14 +103,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 38.9 KiB (39,864 B) | 3.80% |
-| Runtime-only code | 0.5 KiB (554 B) | 0.05% |
-| Decoded assets | 27.2 KiB (27,808 B) | 2.65% |
+| Runtime-only code | 1.3 KiB (1,363 B) | 0.13% |
+| Decoded assets | 67.7 KiB (69,312 B) | 6.61% |
 | Mapped raw assets | 0.7 KiB (685 B) | 0.07% |
-| Free space / padding | 616.3 KiB (631,097 B) | 60.19% |
-| Unmapped ("Dark Matter") | 340.4 KiB (348,568 B) | 33.24% |
-| **Accounted total** | **683.6 KiB (700,008 B)** | **66.76%** |
+| Free space / padding | 616.3 KiB (631,089 B) | 60.19% |
+| Runtime-read unmapped data | 17.7 KiB (18,128 B) | 1.73% |
+| Unmapped ("Dark Matter") | 281.4 KiB (288,135 B) | 27.48% |
+| **Accounted total** | **724.9 KiB (742,313 B)** | **70.79%** |
 
-Largest unmapped block: `0x0f0002` (47.9 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 616.3 KiB.
+Largest unmapped block: `0x0f2d00` (36.6 KiB, tile graphics); dominant unmapped heuristic: structured table; free space: 616.3 KiB.
 
 ## Technical notes
 
