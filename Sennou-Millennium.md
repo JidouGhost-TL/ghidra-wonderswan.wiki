@@ -123,7 +123,7 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Unmapped ("Dark Matter") | 900.5 KiB (922,106 B) | 87.94% |
 | **Accounted total** | **62.0 KiB (63,535 B)** | **6.06%** |
 
-Largest unmapped block: `0x03de35` (446.7 KiB, compressed / high-entropy); free space: 46.5 KiB.
+Largest unmapped block: `0x03de35` (446.7 KiB, PCM audio); free space: 46.5 KiB.
 
 ## Technical notes
 

@@ -95,13 +95,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 0 B | 0.00% |
-| Runtime-only code | 19.1 KiB (19,560 B) | 1.87% |
+| Runtime-only code | 14.6 KiB (14,942 B) | 1.42% |
 | Decoded assets | 31.7 KiB (32,480 B) | 3.10% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 149.1 KiB (152,712 B) | 14.56% |
-| Runtime-read unmapped data | 12.2 KiB (12,461 B) | 1.19% |
-| Unmapped ("Dark Matter") | 811.9 KiB (831,363 B) | 79.28% |
-| **Accounted total** | **200.0 KiB (204,752 B)** | **19.53%** |
+| Runtime-read unmapped data | 12.1 KiB (12,361 B) | 1.18% |
+| Unmapped ("Dark Matter") | 816.5 KiB (836,081 B) | 79.73% |
+| **Accounted total** | **195.4 KiB (200,134 B)** | **19.09%** |
 
 Largest unmapped block: `0x07dd82` (81.1 KiB, dense / unknown); free space: 149.1 KiB.
 
