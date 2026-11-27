@@ -72,6 +72,54 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "tilemap.vram.207e20",
+      "offset": 2129440,
+      "size": 2016,
+      "sha256": "4cdefe61815fbdff20bf279f7ca0f4e6c15f953dbb50aec3a939cd9672dacd50",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.772929,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": "0x10",
+            "height": "0x3f"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "Exact 2016B PPU tilemap (base=0x1000, off=0x1020) match from initial-run@f300."
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 2125232,
+      "size": 544
+    },
+    {
+      "offset": 2287328,
+      "size": 576
+    },
+    {
+      "offset": 2898336,
+      "size": 992
+    },
+    {
+      "offset": 3723600,
+      "size": 560
+    },
+    {
+      "offset": 4069504,
+      "size": 992
+    },
+    {
+      "offset": 4135408,
+      "size": 784
     }
   ]
 }

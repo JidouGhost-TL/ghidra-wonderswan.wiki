@@ -51,6 +51,66 @@
         "inner_format": "tilemap"
       },
       "verified": true
+    },
+    {
+      "id": "tilemap.vram.081cb0",
+      "offset": 531632,
+      "size": 96,
+      "sha256": "8cedb9034d325ed80359811ac2f61ada95d2d48f89102c8eb5915d01641bf364",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.146241,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": "0x10",
+            "height": "0x3"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "Exact 96B PPU tilemap (base=0x1000, off=0x1400) match from f13_map_2_music_006@f900."
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 0,
+      "size": 524288
+    },
+    {
+      "offset": 573616,
+      "size": 16208
+    },
+    {
+      "offset": 633168,
+      "size": 22192
+    },
+    {
+      "offset": 720288,
+      "size": 608
+    },
+    {
+      "offset": 755728,
+      "size": 30704
+    },
+    {
+      "offset": 805200,
+      "size": 512
+    },
+    {
+      "offset": 831648,
+      "size": 20320
+    },
+    {
+      "offset": 886912,
+      "size": 30592
+    },
+    {
+      "offset": 981264,
+      "size": 1776
     }
   ]
 }

@@ -60,7 +60,7 @@ The starting state was prepared, rather than reached by playing from the beginni
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 4 non-overlapping entries (4 data tables), stored uncompressed, spanning 64 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 4 non-overlapping entries (4 data tables), stored uncompressed, spanning 64 ROM bytes, plus 8 free-space ranges (47,552 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
@@ -68,7 +68,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 64 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,906 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `301436ac`, SHA-256 `6871ec2d91fe3011ef133d1629442d1485b6af8470ee0e71caa160f771cf3210`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,378 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sennou-millennium/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `301436ac`, SHA-256 `6871ec2d91fe3011ef133d1629442d1485b6af8470ee0e71caa160f771cf3210`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

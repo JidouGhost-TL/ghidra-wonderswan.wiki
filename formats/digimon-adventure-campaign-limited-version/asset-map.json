@@ -206,6 +206,248 @@
         "inner_format": "font"
       },
       "verified": true
+    },
+    {
+      "id": "tiles.vram.0e909c",
+      "offset": 954524,
+      "size": 2288,
+      "sha256": "fb6f84d28959b651dcd43bcf8fcc739414080b04ab4c02ba85e062d23bc8addd",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 7.089898,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 2288B VRAM 0x3270..0x3B60 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.1100e6",
+      "offset": 1114342,
+      "size": 464,
+      "sha256": "ecfe958771df1a1829030656a38264155cce39fc4ae5619e9fdf44902959ceff",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.69097,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 464B VRAM 0x38A0..0x3A70 match from f17_digimon_count_000@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.11b2de",
+      "offset": 1159902,
+      "size": 3072,
+      "sha256": "7899d551dc7cf1870d5fac13210886262e4fe5b44dcd98ca1a97051a0df305bb",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.29351,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 3072B VRAM 0x2480..0x3080 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.11c170",
+      "offset": 1163632,
+      "size": 2672,
+      "sha256": "479c3b9f94ab7833006852e41ab4b93a03161932b00572c2981ef73ec006bcb0",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.161994,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 2672B VRAM 0x2480..0x2EF0 match from f17_digimon_count_021@f1200 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.1429da",
+      "offset": 1321434,
+      "size": 288,
+      "sha256": "937b08dc33ef015f5918bda8260fd8fca274a1091305e50c8f3aad94195b1a1f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.793831,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 288B VRAM 0x3D00..0x3E20 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.142afc",
+      "offset": 1321724,
+      "size": 288,
+      "sha256": "32d3fe124f39a7494d32dc2c226260561194ed75ded0c034c2c741769928ea5d",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.699189,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 288B VRAM 0x3ED0..0x3FF0 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.148af0",
+      "offset": 1346288,
+      "size": 128,
+      "sha256": "2124216a57f08d86759df71b52fffcdb403c341701fbfcda3710d10e1e63dbb8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.58574,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 128B VRAM 0x3350..0x33D0 match from initial-run@f600 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.148b72",
+      "offset": 1346418,
+      "size": 128,
+      "sha256": "aee47162a76f1ea14114ffbd55673350d34ca71e2e7ce36494ff6eebfbf824b6",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.603634,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 128B VRAM 0x33D0..0x3450 match from initial-run@f600 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 256784,
+      "size": 5360
+    },
+    {
+      "offset": 579888,
+      "size": 9936
+    },
+    {
+      "offset": 782592,
+      "size": 3840
+    },
+    {
+      "offset": 844784,
+      "size": 7184
+    },
+    {
+      "offset": 910128,
+      "size": 7376
+    },
+    {
+      "offset": 975808,
+      "size": 7232
+    },
+    {
+      "offset": 1042624,
+      "size": 5952
+    },
+    {
+      "offset": 1173808,
+      "size": 5840
+    },
+    {
+      "offset": 1363888,
+      "size": 12368
+    },
+    {
+      "offset": 1500576,
+      "size": 6752
+    },
+    {
+      "offset": 1568656,
+      "size": 4208
+    },
+    {
+      "offset": 1633136,
+      "size": 5264
+    },
+    {
+      "offset": 1699328,
+      "size": 4608
+    },
+    {
+      "offset": 1764368,
+      "size": 5104
+    },
+    {
+      "offset": 1893984,
+      "size": 6560
+    },
+    {
+      "offset": 2026784,
+      "size": 4832
     }
   ]
 }

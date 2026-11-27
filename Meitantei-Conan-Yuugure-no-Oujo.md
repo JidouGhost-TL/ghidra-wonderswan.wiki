@@ -89,15 +89,16 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Four LZS2-compressed tile ranges from the cartridge, each verified with its LZS2 header and uncompressed length (3,648 to 11,904 bytes decoded).
+**What the map covers:** Four LZS2-compressed tile ranges from the cartridge, each verified with its LZS2 header and uncompressed length (3,648 to 11,904 bytes decoded). The current map revision includes 39 verified entries in total (13 tile sets and 26 palettes), spanning 56,893 ROM bytes, plus 16 free-space ranges (1,031,776 bytes).
 
 | What | Entries |
 |---|---|
-| Tile sets | 4 |
+| Tile sets | 13 |
+| Palettes | 26 |
 
-Together the entries span 15,933 of the ROM's 4,194,304 bytes.
+Together the entries span 56,893 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 2,013 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/asset-map.json), for the retail ROM with CRC32 `9f6e3f8d`, SHA-256 `ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 30,138 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/meitantei-conan-yuugure-no-oujo/asset-map.json), for the retail ROM with CRC32 `9f6e3f8d`, SHA-256 `ef42b1090d4ac36ecf655401e197b57c74973d847c6494ec762041086998df28`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

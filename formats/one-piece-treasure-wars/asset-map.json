@@ -24,6 +24,1052 @@
         "opaque_class": "other"
       },
       "verified": true
+    },
+    {
+      "id": "palette.cram.r07.051044",
+      "offset": 331844,
+      "size": 32,
+      "sha256": "6a9f5b5c402cd71ca1d95a54b0e080a88a2e480c369555f745fce553e2f74518",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.60141,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 7 (0xFEE0) match from initial-run@f600 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.051066",
+      "offset": 331878,
+      "size": 2048,
+      "sha256": "6a6bc72d0ba2d9dff22f1a4a2bb8cb5470a0a62b33c1e61eab7e47b7e2df732a",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.938399,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 2048B VRAM 0x5800..0x6000 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=True).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r01.0f0122",
+      "offset": 983330,
+      "size": 32,
+      "sha256": "bb73c81acfd9fd9f8d6fe39a84719a29fdb405e96168f45e784c452101d57642",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.387199,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 1 (0xFE20) match from initial-run@f600 (cdl_data=False)."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r02.0f0142",
+      "offset": 983362,
+      "size": 32,
+      "sha256": "f0d31f524447f12eeb901976e322e183a096ebd446c083ff128869a913cf51c5",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.957555,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 2 (0xFE40) match from initial-run@f600 (cdl_data=False)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.0f0164",
+      "offset": 983396,
+      "size": 7040,
+      "sha256": "c20e721eccbe0a52659e26099edb0b3503b4bcb89bcccb48be8d9b9d68073a62",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.398345,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 7040B VRAM 0x8000..0x9B80 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r05.240000",
+      "offset": 2359296,
+      "size": 32,
+      "sha256": "a65aecc7db62d62a5e2bccd33416145ff2350a8f87ae432719614883207ae72b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 3.53723,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 5 (0xFEA0) match from initial-run@f900 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r03.251fb6",
+      "offset": 2432950,
+      "size": 32,
+      "sha256": "1d04fcb9ec3c9fb76b8248f0effbb7e4972c509ed567d08182fd970c22e09635",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.512199,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 3 (0xFE60) match from initial-run@f600 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.251fd8",
+      "offset": 2432984,
+      "size": 1024,
+      "sha256": "09b8503260b24fb7f678559dd137303829acf949fb5303b72367047158ded6b7",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.50709,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 1024B VRAM 0x4020..0x4420 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=True).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r08.2540c6",
+      "offset": 2441414,
+      "size": 32,
+      "sha256": "cb55609356fb3d505eb9948a9b1318bfe98620f3d51daa5216b5ed5f45f3f231",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.301109,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 8 (0xFF00) match from initial-run@f600 (cdl_data=False)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.254148",
+      "offset": 2441544,
+      "size": 544,
+      "sha256": "1a4e94d91885b29b5b557b879f900067e3225e6d43ddd82018f078a2da464f66",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.142467,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 544B VRAM 0x4480..0x46A0 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.25494e",
+      "offset": 2443598,
+      "size": 512,
+      "sha256": "7144f568a6633c246be44aad1e64083049847a5a367e31f065cfcb5d3e3911de",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.845641,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 512B VRAM 0x44A0..0x46A0 match from initial-run@f900 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.254bd0",
+      "offset": 2444240,
+      "size": 544,
+      "sha256": "844326e72fa38f9ddd0e70308673c695b399e361362116c88c401781a4c6de2b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.793921,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 544B VRAM 0x4700..0x4920 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r11.2555d6",
+      "offset": 2446806,
+      "size": 32,
+      "sha256": "495702ce985d02e7ddcd5c9d767af32d2bf01a5756e978dccd194b504c53eb2a",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.47641,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 11 (0xFF60) match from initial-run@f600 (cdl_data=False)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.255738",
+      "offset": 2447160,
+      "size": 320,
+      "sha256": "d72565c3906d4b483e8de0a2e0cd74644e372e7fa1dabbe678ba5459455d67f1",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.750875,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 320B VRAM 0x4F60..0x50A0 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.2560e0",
+      "offset": 2449632,
+      "size": 544,
+      "sha256": "98a3178f7ba2f268193a09b8d3a5f016d0528996ba3675fd7c68efe837632617",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.295911,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 544B VRAM 0x4C00..0x4E20 match from initial-run@f900 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.2568c6",
+      "offset": 2451654,
+      "size": 544,
+      "sha256": "e65a30f93492781132d910ddb90a63302ab063d40771895eefbb1b94e8f272db",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.443403,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 544B VRAM 0x4C00..0x4E20 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r10.256ae6",
+      "offset": 2452198,
+      "size": 32,
+      "sha256": "410a3c640ccc7ff67248a32187a2ad91ffb8709f224baecc4db44403f9a8a891",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.073391,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 10 (0xFF40) match from initial-run@f600 (cdl_data=False)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.256b68",
+      "offset": 2452328,
+      "size": 544,
+      "sha256": "cc03b9b3e3dd3d9c2d79cc61b899ea411c09d1bccc63600b2e4cf611bffc1e10",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.427846,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 544B VRAM 0x4980..0x4BA0 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r13.25756e",
+      "offset": 2454894,
+      "size": 32,
+      "sha256": "2c9f1fa5e7a58fee9d760dacd835b28412333008b9e2cfc22958b080569c3861",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.60141,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 13 (0xFFA0) match from initial-run@f600 (cdl_data=False)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.2575f0",
+      "offset": 2455024,
+      "size": 544,
+      "sha256": "dd4de6a0bbfd805a84de9e5b723cb6f83587b1fcee23157f2931e0277e656e3c",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.193291,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 544B VRAM 0x5100..0x5320 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=False).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r15.257ff6",
+      "offset": 2457590,
+      "size": 32,
+      "sha256": "68ad05ddd60438bc2a312ec347286d5193d63db1a199cfd4b46932259f915943",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.477793,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 15 (0xFFE0) match from initial-run@f600 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.258018",
+      "offset": 2457624,
+      "size": 1152,
+      "sha256": "3a4dd496e207d5c23cc649f89c8068b374fd66aa46c6bb4badc504c426f98119",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 2.124102,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 1152B VRAM 0x5320..0x57A0 match from initial-run@f600 (bpp=4, layout=planar, cdl_data=True).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.2584ba",
+      "offset": 2458810,
+      "size": 1152,
+      "sha256": "d99d2a7db26d42f59445ec79f1a974d44efdd47315700df365bfd8da9845b1b7",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 2.015627,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#004400",
+                "#ffcc66",
+                "#dd9955",
+                "#aa7733",
+                "#663333",
+                "#885544",
+                "#aa8866",
+                "#ccaa77",
+                "#eedd99",
+                "#99bb66",
+                "#008800",
+                "#009933",
+                "#00bb77",
+                "#00ccbb",
+                "#bbffee",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 1152B VRAM 0x5320..0x57A0 match from initial-run@f900 (bpp=4, layout=planar, cdl_data=True).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r01.270000",
+      "offset": 2555904,
+      "size": 32,
+      "sha256": "c872ebbb6e03f19dd955ee3126468fdccbe7f0688d0b20017339c19f57e11a7e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.429229,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 1 (0xFE20) match from initial-run@f300 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r02.270020",
+      "offset": 2555936,
+      "size": 32,
+      "sha256": "2bd12c68267842f3199d5532e09d2466b46325d758c2775a34a1b28d8b010033",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.625,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 2 (0xFE40) match from initial-run@f300 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.2702c2",
+      "offset": 2556610,
+      "size": 23136,
+      "sha256": "d0135859766fe4ecd9fe0c1284165d130cdc97123fb5b7b331ae67d362501109",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.779162,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#000000",
+                "#444444",
+                "#22bbcc",
+                "#22cccc",
+                "#33dddd",
+                "#99eeee",
+                "#115566",
+                "#226699",
+                "#0077dd",
+                "#1188dd",
+                "#44aaee",
+                "#11aacc",
+                "#77ccee",
+                "#77aaaa",
+                "#ddeeff",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 23136B VRAM 0x45A0..0xA000 match from initial-run@f300 (bpp=4, layout=planar, cdl_data=True).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    },
+    {
+      "id": "palette.cram.r08.276cc2",
+      "offset": 2583746,
+      "size": 32,
+      "sha256": "8294abaee66dc2cca997312e134c1639438475b1973cd9a29df8e51d92787a21",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.51532,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "Exact 32B CRAM row 8 (0xFF00) match from initial-run@f300 (cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.276ce4",
+      "offset": 2583780,
+      "size": 768,
+      "sha256": "b81f41455157c05684adda3a8f5aa32d700492529b972fbf812f426deca83f58",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.653514,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          },
+          "inline_palettes": {
+            "preview": {
+              "colors": [
+                "#000000",
+                "#444444",
+                "#22bbcc",
+                "#22cccc",
+                "#33dddd",
+                "#99eeee",
+                "#115566",
+                "#226699",
+                "#0077dd",
+                "#1188dd",
+                "#44aaee",
+                "#11aacc",
+                "#77ccee",
+                "#77aaaa",
+                "#ddeeff",
+                "#ffffff"
+              ]
+            }
+          },
+          "relations": {
+            "palette": "preview"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 768B VRAM 0x4020..0x4320 match from initial-run@f300 (bpp=4, layout=planar, cdl_data=True).",
+        "paired_with": "preview"
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 252752,
+      "size": 9392
+    },
+    {
+      "offset": 625952,
+      "size": 29408
+    },
+    {
+      "offset": 764480,
+      "size": 21952
+    },
+    {
+      "offset": 1007152,
+      "size": 41424
+    },
+    {
+      "offset": 2091840,
+      "size": 70848
+    },
+    {
+      "offset": 2200128,
+      "size": 28096
+    },
+    {
+      "offset": 2284048,
+      "size": 9712
+    },
+    {
+      "offset": 2331360,
+      "size": 27936
+    },
+    {
+      "offset": 2393184,
+      "size": 31648
+    },
+    {
+      "offset": 2545776,
+      "size": 10128
+    },
+    {
+      "offset": 3462800,
+      "size": 10608
+    },
+    {
+      "offset": 3645040,
+      "size": 24976
+    },
+    {
+      "offset": 3721680,
+      "size": 13872
+    },
+    {
+      "offset": 3979600,
+      "size": 18096
+    },
+    {
+      "offset": 4027280,
+      "size": 35952
+    },
+    {
+      "offset": 4113568,
+      "size": 76640
     }
   ]
 }

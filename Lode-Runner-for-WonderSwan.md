@@ -71,15 +71,15 @@ The final reload tested the repaired valid save, not the original damaged input 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (2 tilemaps), stored uncompressed, spanning 2,016 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 3 non-overlapping entries (3 tilemaps), stored uncompressed, spanning 2,112 ROM bytes, plus 9 free-space ranges (647,200 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tilemaps (screen layouts) | 2 |
+| Tilemaps (screen layouts) | 3 |
 
-Together the entries span 2,016 of the ROM's 1,048,576 bytes.
+Together the entries span 2,112 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,355 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `21279e82`, SHA-256 `79c91774cb8038dd16269957cb4e2c7401b38033bb16e4949b1a4bc0bb5776ea`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,525 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/lode-runner-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `21279e82`, SHA-256 `79c91774cb8038dd16269957cb4e2c7401b38033bb16e4949b1a4bc0bb5776ea`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

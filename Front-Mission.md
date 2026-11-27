@@ -134,16 +134,17 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (1 palette and 1 font), stored uncompressed, spanning 2,176 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 81 non-overlapping entries (54 tile sets, 26 palettes and 1 font), stored uncompressed, spanning 41,408 ROM bytes, plus 16 free-space ranges (1,404,736 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Palettes | 1 |
+| Tile sets | 54 |
+| Palettes | 26 |
 | Fonts | 1 |
 
-Together the entries span 2,176 of the ROM's 8,388,608 bytes.
+Together the entries span 41,408 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 1,395 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/asset-map.json), for the retail ROM with CRC32 `2f9e2560`, SHA-256 `d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 88,327 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/front-mission/asset-map.json), for the retail ROM with CRC32 `2f9e2560`, SHA-256 `d1d21d5199971b345e9907861c04a080ac7b44e07303f96717fd7f603f9ba380`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

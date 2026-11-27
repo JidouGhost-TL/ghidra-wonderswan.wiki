@@ -166,16 +166,16 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 3 non-overlapping entries (1 tile set and 2 tilemaps), stored uncompressed, spanning 4,012 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 33 non-overlapping entries (31 tile sets and 2 tilemaps), stored uncompressed, spanning 22,236 ROM bytes, plus 16 free-space ranges (358,224 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 31 |
 | Tilemaps (screen layouts) | 2 |
 
-Together the entries span 4,012 of the ROM's 2,097,152 bytes.
+Together the entries span 22,236 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,929 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/asset-map.json), for the retail ROM with CRC32 `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 22,559 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mobile-suit-gundam-msvs/asset-map.json), for the retail ROM with CRC32 `53b9fef8`, SHA-256 `d82239a439c51ced0fa7243e21d8f834f70340d072ef55a3ebc73f3d38f560c0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

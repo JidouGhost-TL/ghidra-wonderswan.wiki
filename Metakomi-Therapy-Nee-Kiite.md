@@ -112,7 +112,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 52 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 52 ROM bytes, plus 16 free-space ranges (122,448 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
@@ -120,7 +120,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 Together the entries span 52 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,498 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/asset-map.json), for the retail ROM with CRC32 `a3ead689`, SHA-256 `8ca9b4aad6ebfa247c134157f1f2b21fb0c43c7a517101c5d31b434671fe3d57`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,430 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/metakomi-therapy-nee-kiite/asset-map.json), for the retail ROM with CRC32 `a3ead689`, SHA-256 `8ca9b4aad6ebfa247c134157f1f2b21fb0c43c7a517101c5d31b434671fe3d57`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

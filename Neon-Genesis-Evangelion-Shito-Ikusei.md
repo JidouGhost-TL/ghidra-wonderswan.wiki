@@ -94,17 +94,18 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 7 non-overlapping entries (2 tilemaps, 4 data tables and 1 raw data range), stored uncompressed, spanning 5,248 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 37 non-overlapping entries (30 tile sets, 2 tilemaps, 4 data tables and 1 raw data range), stored uncompressed, spanning 49,968 ROM bytes, plus 16 free-space ranges (179,488 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
+| Tile sets | 30 |
 | Tilemaps (screen layouts) | 2 |
 | Data tables | 4 |
 | Other | 1 |
 
-Together the entries span 5,248 of the ROM's 2,097,152 bytes.
+Together the entries span 49,968 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 3,441 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/asset-map.json), for the retail ROM with CRC32 `bf8d9212`, SHA-256 `f638c48c81400a067697b6e21dfdb4551d2e68ec8a9c0e8d185bb15b024cc892`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 24,030 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/neon-genesis-evangelion-shito-ikusei/asset-map.json), for the retail ROM with CRC32 `bf8d9212`, SHA-256 `f638c48c81400a067697b6e21dfdb4551d2e68ec8a9c0e8d185bb15b024cc892`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

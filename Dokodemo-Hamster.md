@@ -55,16 +55,16 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 7 non-overlapping entries (2 tile sets and 5 data tables), stored uncompressed, spanning 2,912 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 30 non-overlapping entries (25 tile sets and 5 data tables), stored uncompressed, spanning 14,800 ROM bytes, plus 7 free-space ranges (550,784 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 2 |
+| Tile sets | 25 |
 | Data tables | 5 |
 
-Together the entries span 2,912 of the ROM's 1,048,576 bytes.
+Together the entries span 14,800 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 3,418 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `89e7d950`, SHA-256 `b2ddb35507dd9fd7b0b3709721c8485f9657eaf2f0646a3040f57cd6b62a1f1b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 18,807 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dokodemo-hamster/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `89e7d950`, SHA-256 `b2ddb35507dd9fd7b0b3709721c8485f9657eaf2f0646a3040f57cd6b62a1f1b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

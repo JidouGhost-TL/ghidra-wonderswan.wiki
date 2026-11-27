@@ -92,6 +92,160 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "tiles.vram.010000",
+      "offset": 65536,
+      "size": 192,
+      "sha256": "e7abb7e946f2a15cf771225fec9279efe64bfadb51e6e4525fb9a14ea89f247a",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.634821,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 192B VRAM 0x3940..0x3A00 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.02bff8",
+      "offset": 180216,
+      "size": 144,
+      "sha256": "8800715e8ed66f52c0f7728d899f1ec54067c0c8cd54188cbcbf12cbffd04446",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 1.604235,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 144B VRAM 0x3F70..0x4000 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tilemap.vram.1878b7",
+      "offset": 1603767,
+      "size": 64,
+      "sha256": "7b42fc862f63dd2442af871bf19e21656b4017a109d32aababac0489d30da8fa",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.701238,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": "0x20",
+            "height": "0x1"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "Exact 64B PPU tilemap (base=0x0800, off=0x0860) match from initial-run@f600."
+      },
+      "verified": true
+    },
+    {
+      "id": "tilemap.vram.18a02f",
+      "offset": 1613871,
+      "size": 64,
+      "sha256": "6cb617eb8ddce98934f20b093869585d69d72a3d39008bf4a57fc14736413155",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.780028,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word",
+            "width": "0x20",
+            "height": "0x1"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "Exact 64B PPU tilemap (base=0x0800, off=0x0BC0) match from f24_progress_002@f600."
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 183056,
+      "size": 5360
+    },
+    {
+      "offset": 254912,
+      "size": 7232
+    },
+    {
+      "offset": 516784,
+      "size": 7504
+    },
+    {
+      "offset": 773104,
+      "size": 13328
+    },
+    {
+      "offset": 846480,
+      "size": 5488
+    },
+    {
+      "offset": 901776,
+      "size": 15728
+    },
+    {
+      "offset": 1097312,
+      "size": 16800
+    },
+    {
+      "offset": 1164240,
+      "size": 15408
+    },
+    {
+      "offset": 1219360,
+      "size": 25824
+    },
+    {
+      "offset": 1286656,
+      "size": 24064
+    },
+    {
+      "offset": 1356192,
+      "size": 20064
+    },
+    {
+      "offset": 1419312,
+      "size": 22480
+    },
+    {
+      "offset": 1631168,
+      "size": 203840
+    },
+    {
+      "offset": 1894112,
+      "size": 6432
+    },
+    {
+      "offset": 2012704,
+      "size": 18912
+    },
+    {
+      "offset": 2080288,
+      "size": 16832
     }
   ]
 }

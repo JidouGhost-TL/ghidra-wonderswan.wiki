@@ -54,17 +54,18 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 5 non-overlapping entries (1 tilemap, 3 data tables and 1 raw data range), stored uncompressed, spanning 6,880 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 16 non-overlapping entries (11 tile sets, 1 tilemap, 3 data tables and 1 raw data range), stored uncompressed, spanning 17,504 ROM bytes, plus 16 free-space ranges (285,904 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
+| Tile sets | 11 |
 | Tilemaps (screen layouts) | 1 |
 | Data tables | 3 |
 | Other | 1 |
 
-Together the entries span 6,880 of the ROM's 1,048,576 bytes.
+Together the entries span 17,504 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 2,476 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9e0854e2`, SHA-256 `f86de74f4bc437220f449f90a933ff4d72334539c872a5687769ce7a4bf14f5c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 10,607 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/langrisser-millennium-ws-the-last-century/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9e0854e2`, SHA-256 `f86de74f4bc437220f449f90a933ff4d72334539c872a5687769ce7a4bf14f5c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

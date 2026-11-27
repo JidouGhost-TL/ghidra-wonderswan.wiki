@@ -123,16 +123,16 @@ Save code (segment:offset): writes `4000:102c`, `4000:0ff1`, `4000:f5e9`, `4000:
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (1 tile set and 1 tilemap), stored uncompressed, spanning 6,944 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 38 non-overlapping entries (37 tile sets and 1 tilemap), stored uncompressed, spanning 21,488 ROM bytes, plus 14 free-space ranges (642,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 37 |
 | Tilemaps (screen layouts) | 1 |
 
-Together the entries span 6,944 of the ROM's 1,048,576 bytes.
+Together the entries span 21,488 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,348 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/asset-map.json), for the retail ROM with CRC32 `e7e7fd4c`, SHA-256 `ecd13e1f7f5ced7bf549967a3d6d392f3603a92a3d6e6a2585c52da72aea4b13`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 25,857 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mahjong-touryuumon/asset-map.json), for the retail ROM with CRC32 `e7e7fd4c`, SHA-256 `ecd13e1f7f5ced7bf549967a3d6d392f3603a92a3d6e6a2585c52da72aea4b13`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

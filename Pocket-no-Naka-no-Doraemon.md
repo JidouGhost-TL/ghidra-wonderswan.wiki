@@ -57,15 +57,16 @@ Save code (segment:offset): writes `d000:9dfb`; reads `d000:68ef`.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** The Japanese cartridge has 7 8×8 tiles in 3 uncompressed four-bit planar ranges, covering 224 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map.
+**What the map covers:** The Japanese cartridge has 7 8×8 tiles in 3 uncompressed four-bit planar ranges, covering 224 cartridge bytes. These were copied from the cartridge into video memory and appeared in the captured scenes. The map gives the exact offsets and lengths for each range. Swankit exports one PNG per tile entry with its source details in the output index. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. The current map revision includes 4 verified entries in total (3 tile sets and 1 tilemap), spanning 2,240 ROM bytes, plus 6 free-space ranges (4,448 bytes).
 
 | What | Entries |
 |---|---|
 | Tile sets | 3 |
+| Tilemaps (screen layouts) | 1 |
 
-Together the entries span 224 of the ROM's 4,194,304 bytes.
+Together the entries span 2,240 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,892 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `2b61bb2b`, SHA-256 `599e43a86f4942d8689450050bed827e20ceda672ca4c0f5cfd47cfdce579077`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,892 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/pocket-no-naka-no-doraemon/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `2b61bb2b`, SHA-256 `599e43a86f4942d8689450050bed827e20ceda672ca4c0f5cfd47cfdce579077`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

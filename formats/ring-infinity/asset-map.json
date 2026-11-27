@@ -30,6 +30,116 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "tiles.vram.2abf28",
+      "offset": 2801448,
+      "size": 3248,
+      "sha256": "4f3e7174688c8edd323a5a43fb98d43e58b1c3738c40ca469e37813d834a29e0",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.407332,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 3248B VRAM 0x2000..0x2CB0 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    },
+    {
+      "id": "tiles.vram.2ada7a",
+      "offset": 2808442,
+      "size": 2240,
+      "sha256": "0902f9eb4f8b2d7c2457185e699eb20730f61c07120ae4d63ec46032fcc40b4e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.560293,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Exact 2240B VRAM 0x2CB0..0x3570 match from initial-run@f900 (bpp=2, layout=planar, cdl_data=True)."
+      },
+      "verified": true
+    }
+  ],
+  "free_space": [
+    {
+      "offset": 52560,
+      "size": 12976
+    },
+    {
+      "offset": 192912,
+      "size": 3696
+    },
+    {
+      "offset": 261040,
+      "size": 1104
+    },
+    {
+      "offset": 326960,
+      "size": 720
+    },
+    {
+      "offset": 392528,
+      "size": 688
+    },
+    {
+      "offset": 654336,
+      "size": 1024
+    },
+    {
+      "offset": 959616,
+      "size": 672
+    },
+    {
+      "offset": 960992,
+      "size": 736
+    },
+    {
+      "offset": 1328432,
+      "size": 1088
+    },
+    {
+      "offset": 1330480,
+      "size": 1168
+    },
+    {
+      "offset": 1651504,
+      "size": 4016
+    },
+    {
+      "offset": 2533664,
+      "size": 5616
+    },
+    {
+      "offset": 3018368,
+      "size": 2816
+    },
+    {
+      "offset": 3031760,
+      "size": 912
+    },
+    {
+      "offset": 3034576,
+      "size": 752
+    },
+    {
+      "offset": 3463840,
+      "size": 9568
     }
   ]
 }

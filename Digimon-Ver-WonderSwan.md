@@ -76,17 +76,17 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 11 non-overlapping entries (1 tile set, 2 tilemaps and 8 raw data ranges), stored uncompressed, spanning 8,020 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 38 non-overlapping entries (28 tile sets, 2 tilemaps and 8 raw data ranges), stored uncompressed, spanning 26,212 ROM bytes, plus 16 free-space ranges (371,344 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 28 |
 | Tilemaps (screen layouts) | 2 |
 | Other | 8 |
 
-Together the entries span 8,020 of the ROM's 2,097,152 bytes.
+Together the entries span 26,212 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 5,158 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/asset-map.json), for the retail ROM with CRC32 `94ea6ffc`, SHA-256 `93fbc61d92336a6f276c918815b095696d4d16f18f92bc77483ec58eac54587e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 23,846 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-ver-wonderswan/asset-map.json), for the retail ROM with CRC32 `94ea6ffc`, SHA-256 `93fbc61d92336a6f276c918815b095696d4d16f18f92bc77483ec58eac54587e`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

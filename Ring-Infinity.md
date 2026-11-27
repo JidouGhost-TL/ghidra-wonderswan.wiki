@@ -58,15 +58,15 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 1 non-overlapping entry (1 tile set), stored uncompressed, spanning 3,760 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 3 non-overlapping entries (3 tile sets), stored uncompressed, spanning 9,248 ROM bytes, plus 16 free-space ranges (47,552 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 3 |
 
-Together the entries span 3,760 of the ROM's 4,194,304 bytes.
+Together the entries span 9,248 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 819 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 3,043 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

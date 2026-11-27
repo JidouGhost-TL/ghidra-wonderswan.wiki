@@ -146,16 +146,16 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (1 tile set and 1 tilemap), stored uncompressed, spanning 10,592 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 11 non-overlapping entries (10 tile sets and 1 tilemap), stored uncompressed, spanning 36,864 ROM bytes, plus 1 free-space range (1,008 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 10 |
 | Tilemaps (screen layouts) | 1 |
 
-Together the entries span 10,592 of the ROM's 1,048,576 bytes.
+Together the entries span 36,864 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,349 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/asset-map.json), for the retail ROM with CRC32 `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 7,364 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gomoku-narabe-and-reversi-touryuumon/asset-map.json), for the retail ROM with CRC32 `a9f11523`, SHA-256 `b07c6d180ab7c456c3c7b4ca7e3aa910507037f1682ae7aa01513faeb360e09d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

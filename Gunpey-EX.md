@@ -65,18 +65,18 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 17 non-overlapping entries (7 tile sets, 4 tilemaps, 4 palettes and 2 data tables), stored uncompressed, spanning 104,640 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 150 non-overlapping entries (37 tile sets, 7 tilemaps, 104 palettes and 2 data tables), stored uncompressed, spanning 161,152 ROM bytes, plus 16 free-space ranges (68,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 7 |
-| Tilemaps (screen layouts) | 4 |
-| Palettes | 4 |
+| Tile sets | 37 |
+| Tilemaps (screen layouts) | 7 |
+| Palettes | 104 |
 | Data tables | 2 |
 
-Together the entries span 104,640 of the ROM's 1,048,576 bytes.
+Together the entries span 161,152 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 10,888 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0c9cb12c`, SHA-256 `43b376896da49f3aa1230ac37794e6f5379e809672cfa9720a03c3382701e69c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 112,551 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/gunpey-ex/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0c9cb12c`, SHA-256 `43b376896da49f3aa1230ac37794e6f5379e809672cfa9720a03c3382701e69c`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

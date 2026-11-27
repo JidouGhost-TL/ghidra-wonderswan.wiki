@@ -57,17 +57,18 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 13 non-overlapping entries (5 tilemaps, 7 data tables and 1 raw data range), stored uncompressed, spanning 6,160 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 26 non-overlapping entries (13 tile sets, 5 tilemaps, 7 data tables and 1 raw data range), stored uncompressed, spanning 30,608 ROM bytes, plus 16 free-space ranges (559,504 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
+| Tile sets | 13 |
 | Tilemaps (screen layouts) | 5 |
 | Data tables | 7 |
 | Other | 1 |
 
-Together the entries span 6,160 of the ROM's 1,048,576 bytes.
+Together the entries span 30,608 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 6,269 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sorobang/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 15,643 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sorobang/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0e467d97`, SHA-256 `07ab6241562959a446b38fb3ce5e44a1550d6439e94ca885f7c447cd8046a20a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 

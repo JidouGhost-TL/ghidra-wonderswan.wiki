@@ -70,5 +70,39 @@
       },
       "verified": true
     }
+  ],
+  "free_space": [
+    {
+      "offset": 184096,
+      "size": 12512
+    },
+    {
+      "offset": 710944,
+      "size": 9952
+    },
+    {
+      "offset": 785856,
+      "size": 576
+    },
+    {
+      "offset": 850880,
+      "size": 1088
+    },
+    {
+      "offset": 912304,
+      "size": 5200
+    },
+    {
+      "offset": 977760,
+      "size": 5280
+    },
+    {
+      "offset": 1024448,
+      "size": 7744
+    },
+    {
+      "offset": 1043360,
+      "size": 5200
+    }
   ]
 }

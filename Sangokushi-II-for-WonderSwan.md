@@ -61,17 +61,17 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 16 non-overlapping entries (10 tile sets, 1 palette and 5 raw data ranges), stored uncompressed, spanning 12,219 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 27 non-overlapping entries (21 tile sets, 1 palette and 5 raw data ranges), stored uncompressed, spanning 22,683 ROM bytes, plus 2 free-space ranges (524,960 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 10 |
+| Tile sets | 21 |
 | Palettes | 1 |
 | Other | 5 |
 
-Together the entries span 12,219 of the ROM's 1,048,576 bytes.
+Together the entries span 22,683 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 8,140 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `440b2630`, SHA-256 `f3a2abc993324172a2c345fbb6ad576da977789af747148c84490b2b81f56164`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 15,513 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sangokushi-ii-for-wonderswan/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `440b2630`, SHA-256 `f3a2abc993324172a2c345fbb6ad576da977789af747148c84490b2b81f56164`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
