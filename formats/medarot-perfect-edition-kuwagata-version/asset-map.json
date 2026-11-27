@@ -159,6 +159,126 @@
         "opaque_class": "table"
       },
       "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.012630",
+      "offset": 75312,
+      "size": 27965,
+      "sha256": "2dce433e7d96cc3817fce0e93f537eb33271d887bd9dd27bef7480fafce4a11f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.461213,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #2 from 8B linked-list table @ 0x0f1d0b (BANK_ROM0=0xf1, len=27965B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.01936e",
+      "offset": 103278,
+      "size": 24795,
+      "sha256": "a64475383b4bdcc9b6735ceb777a35dd60605b9435cbb8d7f2668c8e59637388",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.222457,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #1 from 8B linked-list table @ 0x0f1d0b (BANK_ROM0=0xf1, len=24795B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.05c680",
+      "offset": 378496,
+      "size": 14173,
+      "sha256": "b3d56da596a08e9315f82e87f6618d3fe4bb05181a9afaf4a41756424eb17399",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.953771,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #5 from 8B linked-list table @ 0x0f1d0b (BANK_ROM0=0xf5, len=14173B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.008990",
+      "offset": 35216,
+      "size": 11353,
+      "sha256": "6c1780392ac424c4058deb6cb76c35e3da73cee6339135a8825738ed4199d95e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.829343,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #3 from 8B linked-list table @ 0x0f1d0b (BANK_ROM0=0xf0, len=11353B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.00b5ea",
+      "offset": 46570,
+      "size": 10935,
+      "sha256": "0b5908f2803594f64d49736692eba28b1e9d45c30c760f2c03012e50487242e7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.820642,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #4 from 8B linked-list table @ 0x0f1d0b (BANK_ROM0=0xf0, len=10935B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.00e0a2",
+      "offset": 57506,
+      "size": 7765,
+      "sha256": "bcfe1a8c9324ec9a63165cb83b5e73e33b712b2d37553843e360480d8d68026b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.715857,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x0f1d0b (BANK_ROM0=0xf0, len=7765B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
     }
   ]
 }

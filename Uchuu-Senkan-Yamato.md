@@ -225,17 +225,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 77 non-overlapping entries (27 tile sets, 45 palettes and 5 data tables), stored uncompressed, spanning 8,432 ROM bytes, plus 16 free-space ranges (152,528 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 4,664 non-overlapping entries (1,125 tile sets, 965 palettes, 1 font, 78 sampled sounds, 1,702 data tables and 793 compressed streams), mixing uncompressed ranges with ws-rle-77ee compressed entries, spanning 2,966,008 ROM bytes, plus 14 free-space ranges (139,520 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 27 |
-| Palettes | 45 |
-| Data tables | 5 |
+| Tile sets | 1,125 |
+| Palettes | 965 |
+| Fonts | 1 |
+| Sampled sounds | 78 |
+| Data tables | 1,702 |
+| Other | 793 |
 
-Together the entries span 8,432 of the ROM's 4,194,304 bytes.
+Together the entries span 2,966,008 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 62,475 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/asset-map.json), for the retail ROM with CRC32 `5793bdda`, SHA-256 `68cda4b6bcfd9abdea53c4313d1b84ef7c41986f9909d55dc315f7a41a44ecb8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,555,699 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/uchuu-senkan-yamato/asset-map.json), for the retail ROM with CRC32 `5793bdda`, SHA-256 `68cda4b6bcfd9abdea53c4313d1b84ef7c41986f9909d55dc315f7a41a44ecb8`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -244,7 +247,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
@@ -277,14 +280,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 37.1 KiB (37,944 B) | 0.90% |
 | Runtime-only code | 16.9 KiB (17,267 B) | 0.41% |
-| Decoded assets | 8.2 KiB (8,352 B) | 0.20% |
-| Mapped raw assets | 0.0 KiB (51 B) | 0.00% |
-| Free space / padding | 280.4 KiB (287,150 B) | 6.85% |
-| Runtime-read unmapped data | 91.7 KiB (93,921 B) | 2.24% |
-| Unmapped ("Dark Matter") | 3,661.7 KiB (3,749,619 B) | 89.40% |
-| **Accounted total** | **342.5 KiB (350,764 B)** | **8.36%** |
+| Decoded assets | 1,899.1 KiB (1,944,641 B) | 46.36% |
+| Mapped raw assets | 997.4 KiB (1,021,338 B) | 24.35% |
+| Free space / padding | 206.5 KiB (211,423 B) | 5.04% |
+| Runtime-read unmapped data | 44.5 KiB (45,608 B) | 1.09% |
+| Unmapped ("Dark Matter") | 894.6 KiB (916,083 B) | 21.84% |
+| **Accounted total** | **3,156.8 KiB (3,232,613 B)** | **77.07%** |
 
-Largest unmapped block: `0x0c0000` (126.3 KiB, dense / unknown); free space: 280.4 KiB.
+Largest unmapped block: `0x100000` (58.3 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 206.5 KiB.
 
 ## Technical notes
 

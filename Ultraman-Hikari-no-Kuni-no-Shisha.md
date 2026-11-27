@@ -93,18 +93,20 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 99 non-overlapping entries (42 tile sets, 52 palettes, 4 data tables and 1 raw data range), stored uncompressed, spanning 11,424 ROM bytes, plus 16 free-space ranges (174,384 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 467 non-overlapping entries (56 tile sets, 144 palettes, 41 sampled sounds, 1 music bank, 63 data tables, 159 compressed streams and 3 raw data ranges), mixing uncompressed ranges with ws-rle-77ee compressed entries, spanning 569,038 ROM bytes, plus 16 free-space ranges (174,384 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 42 |
-| Palettes | 52 |
-| Data tables | 4 |
-| Other | 1 |
+| Tile sets | 56 |
+| Palettes | 144 |
+| Music | 1 |
+| Sampled sounds | 41 |
+| Data tables | 63 |
+| Other | 162 |
 
-Together the entries span 11,424 of the ROM's 2,097,152 bytes.
+Together the entries span 569,038 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 90,001 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/asset-map.json), for the retail ROM with CRC32 `de2208ab`, SHA-256 `c305a8fe3a06085551fb0db14f531c53f59df16ca6a5ea5ae72ad438f20c9ce6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 291,608 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ultraman-hikari-no-kuni-no-shisha/asset-map.json), for the retail ROM with CRC32 `de2208ab`, SHA-256 `c305a8fe3a06085551fb0db14f531c53f59df16ca6a5ea5ae72ad438f20c9ce6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -140,14 +142,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 22.5 KiB (23,017 B) | 1.10% |
 | Runtime-only code | 14.6 KiB (14,999 B) | 0.72% |
-| Decoded assets | 9.9 KiB (10,144 B) | 0.48% |
-| Mapped raw assets | 1.2 KiB (1,251 B) | 0.06% |
-| Free space / padding | 193.1 KiB (197,711 B) | 9.43% |
-| Runtime-read unmapped data | 165.1 KiB (169,096 B) | 8.06% |
-| Unmapped ("Dark Matter") | 1,641.5 KiB (1,680,934 B) | 80.15% |
-| **Accounted total** | **241.3 KiB (247,122 B)** | **11.78%** |
+| Decoded assets | 392.4 KiB (401,821 B) | 19.16% |
+| Mapped raw assets | 163.3 KiB (167,188 B) | 7.97% |
+| Free space / padding | 193.1 KiB (197,710 B) | 9.43% |
+| Runtime-read unmapped data | 74.1 KiB (75,834 B) | 3.62% |
+| Unmapped ("Dark Matter") | 1,188.1 KiB (1,216,583 B) | 58.01% |
+| **Accounted total** | **785.9 KiB (804,735 B)** | **38.37%** |
 
-Largest unmapped block: `0x1a0000` (99.4 KiB, compressed / dense); free space: 193.1 KiB.
+Largest unmapped block: `0x070000` (63.6 KiB, compressed / dense); free space: 193.1 KiB.
 
 ## Technical notes
 

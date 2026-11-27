@@ -103,19 +103,20 @@ Lead only, not a usable feature. A working route has not been documented; these 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 57 non-overlapping entries (10 tile sets, 1 tilemap, 1 palette, 4 data tables and 41 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 41,089 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 71 non-overlapping entries (8 tile sets, 1 tilemap, 1 palette, 14 sampled sounds, 4 data tables, 3 compressed streams and 40 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 185,201 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tile sets | 10 |
 | Tilemaps (screen layouts) | 1 |
 | Palettes | 1 |
+| Sampled sounds | 14 |
 | Data tables | 4 |
 | Other | 41 |
 
-Together the entries span 41,089 of the ROM's 1,048,576 bytes.
+Together the entries span 185,201 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 25,382 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tare-panda-no-gunpey/asset-map.json), for the retail ROM with CRC32 `a5643aa3`, SHA-256 `3803794554c0b53357b6a14a05e46c4afb85d21fa4fa37d37cbef0871d3f19d3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 34,473 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tare-panda-no-gunpey/asset-map.json), for the retail ROM with CRC32 `a5643aa3`, SHA-256 `3803794554c0b53357b6a14a05e46c4afb85d21fa4fa37d37cbef0871d3f19d3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -179,11 +180,11 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 70.6 KiB (72,247 B) | 6.89% |
 | Runtime-only code | 0.4 KiB (407 B) | 0.04% |
-| Decoded assets | 11.3 KiB (11,583 B) | 1.10% |
+| Decoded assets | 152.0 KiB (155,695 B) | 14.85% |
 | Mapped raw assets | 28.8 KiB (29,492 B) | 2.81% |
 | Free space / padding | 298.5 KiB (305,689 B) | 29.15% |
-| Unmapped ("Dark Matter") | 614.4 KiB (629,158 B) | 60.00% |
-| **Accounted total** | **409.6 KiB (419,418 B)** | **40.00%** |
+| Unmapped ("Dark Matter") | 473.7 KiB (485,046 B) | 46.26% |
+| **Accounted total** | **550.3 KiB (563,530 B)** | **53.74%** |
 
 Largest unmapped block: `0x050000` (82.9 KiB, compressed / dense); free space: 298.5 KiB.
 

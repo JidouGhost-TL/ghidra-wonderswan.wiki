@@ -90,7 +90,7 @@ This download has been checked for extraction. Screen composition and editing ar
 
 ### Sampled sound
 
-**What the map covers:** The map lists 119 mono samples stored as unsigned 8-bit PCM at 6 kHz. For 15 earlier entries, emulated runs showed the game reading each entire sample through its sound transfer unit. Fourteen were observed in runs from power-on. Sample `sample-078` was observed in a replay from a prepared save state. The 104 additional entries are stored PCM in RIFF data chunks. Their use by the game has not been established. Swankit 0.1.1 writes a WAV per sound entry from the stored samples. This recipe does not verify rendered or mixed game audio. The current map revision includes 130 verified entries in total (119 PCM samples, 7 palettes and 4 tile sets), spanning 586,554 ROM bytes.
+**What the map covers:** Verified map with 511 non-overlapping entries (176 tile sets, 6 tilemaps, 165 palettes, 119 sampled sounds, 5 data tables and 40 raw data ranges), stored uncompressed, spanning 4,214,327 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 ### Graphics tiles
 
@@ -100,13 +100,16 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 4 |
-| Palettes | 7 |
+| Tile sets | 176 |
+| Tilemaps (screen layouts) | 6 |
+| Palettes | 165 |
 | Sampled sounds | 119 |
+| Data tables | 5 |
+| Other | 40 |
 
-Together the entries span 586,554 of the ROM's 8,388,608 bytes.
+Together the entries span 4,214,327 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 63,743 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 290,802 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-treasure-wars-2-buggy-land-e-youkoso/asset-map.json), for the retail ROM with CRC32 `0d1048f0`, SHA-256 `0cb0ba5c0a7d3bbe05fe62536e48fff6c8d47d7311fe97c4595718f17f88c812`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -115,7 +118,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The PNGs use a fallback palette to show tile indices. The cartridge palette, full screen composition and editing are outside the verified extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 
@@ -138,13 +141,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 42.2 KiB (43,178 B) | 0.51% |
 | Runtime-only code | 8.0 KiB (8,199 B) | 0.10% |
-| Decoded assets | 572.8 KiB (586,554 B) | 6.99% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 2,171.1 KiB (2,223,157 B) | 26.50% |
-| Unmapped ("Dark Matter") | 5,398.0 KiB (5,527,520 B) | 65.89% |
-| **Accounted total** | **2,794.0 KiB (2,861,088 B)** | **34.11%** |
+| Decoded assets | 1,796.7 KiB (1,839,790 B) | 21.93% |
+| Mapped raw assets | 2,318.9 KiB (2,374,537 B) | 28.31% |
+| Free space / padding | 2,031.4 KiB (2,080,177 B) | 24.80% |
+| Unmapped ("Dark Matter") | 1,994.9 KiB (2,042,727 B) | 24.35% |
+| **Accounted total** | **6,197.1 KiB (6,345,881 B)** | **75.65%** |
 
-Largest unmapped block: `0x300000` (63.4 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 2,171.1 KiB.
+Largest unmapped block: `0x300000` (63.4 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 2,031.4 KiB.
 
 ## Technical notes
 

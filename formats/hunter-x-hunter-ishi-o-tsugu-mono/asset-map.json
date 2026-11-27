@@ -4596,6 +4596,1560 @@
         "inner_format": "tilemap"
       },
       "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b15",
+      "offset": 983040,
+      "size": 64768,
+      "sha256": "3a06a5410270d52e5fcd39ebef2aaf535bbec84ae8f8d918357e3ab83afd2bf2",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.602729,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B15"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b19",
+      "offset": 1245184,
+      "size": 61280,
+      "sha256": "1be64c2a2c13958b42925f69b5769bd2166d6238a311b01ce13e8aee4a431d75",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.868696,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B19"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b20",
+      "offset": 1310720,
+      "size": 61280,
+      "sha256": "a588efda419221115c822143263d9b064fc50073e03ed9dbeed49141142705d9",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.153565,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B20"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b21",
+      "offset": 1376256,
+      "size": 61280,
+      "sha256": "e2cc51981f2c21c2b4b78321002401d1f9e7b440ba22c668080546af54b0924e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.495549,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B21"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b22",
+      "offset": 1441792,
+      "size": 61280,
+      "sha256": "322fcc575e79ef0cb6f2f6a72709d20caa8053a15724cd836eaa382cee591568",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.984598,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B22"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b23",
+      "offset": 1507328,
+      "size": 61280,
+      "sha256": "402ab1ee41279ab385af46fd65fcda4c1035a1fdc19b0ad1a37db9cc6ee8b4d7",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.243584,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B23"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b24",
+      "offset": 1572864,
+      "size": 61280,
+      "sha256": "80f5878e735140e17e73346bb434dda729fdd8facac75563210414203198e137",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.89337,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B24"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b25",
+      "offset": 1638400,
+      "size": 61280,
+      "sha256": "1c73ee14436e06d004a55c0fb6e090f8f0092f549dcd924d4c2b7444189900b7",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.423558,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B25"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b26",
+      "offset": 1703936,
+      "size": 61280,
+      "sha256": "ccc54180bd8ae233a495ef6b5b3cf8863f9b836bc55bb7ebf53e2da5c16e2056",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.033809,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B26"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b27",
+      "offset": 1769472,
+      "size": 61280,
+      "sha256": "e2cc51981f2c21c2b4b78321002401d1f9e7b440ba22c668080546af54b0924e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.495549,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B27"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b04",
+      "offset": 262144,
+      "size": 59904,
+      "sha256": "f0b6c99960ae8c4066e960ee2ddc4c9a0468bb8f83ec7a1d1da52fb86cdded50",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.407896,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B04"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b06",
+      "offset": 393216,
+      "size": 59904,
+      "sha256": "f1172c016a3646e9ab41684f682a731eb42dca8ed9368cba6321af3b65860743",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 3.170511,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B06"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b05",
+      "offset": 327680,
+      "size": 58032,
+      "sha256": "baa9aa378247ee0fd308cc045bf0f50ce2b478b8ba95c6346a83f1789b589b73",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.615977,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B05"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b07",
+      "offset": 458752,
+      "size": 58032,
+      "sha256": "d839520c9369464455136de09ae16aebffa9e78969e95b59a2a5d2e39029020e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.659099,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B07"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b09",
+      "offset": 589824,
+      "size": 56128,
+      "sha256": "fb07bc6b84074eb62da4baa2a0f236764c1e99c705c7e51efed1d87c632b9087",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.984323,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B09"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b10",
+      "offset": 655360,
+      "size": 50544,
+      "sha256": "3e31994d7a9b7f042bd66d8504a9be18f6f2f586b8d04ee242e2a201f61ad759",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.696134,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B10"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.tiles2bpp.b08",
+      "offset": 524288,
+      "size": 46800,
+      "sha256": "7afa1cec3ad27054673f83c45cdacc4436c7dac2ce50b81791b0b19ac038b24d",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.581058,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Ishi o Tsugu Mono raw 2bpp monochrome tile bank B08"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.01a710",
+      "offset": 108304,
+      "size": 1152,
+      "sha256": "28c9c6060be5ef6cef5c546f3ee10dc74b193fa9b41cb80d546a2fcfe570cb92",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.799804,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3527b9 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.01ab90",
+      "offset": 109456,
+      "size": 1152,
+      "sha256": "76fd96c0e0152802d94d18b6a024f08c30ec6323f4f346cf71799e2200f96a05",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.758478,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3527e7 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.01b010",
+      "offset": 110608,
+      "size": 1152,
+      "sha256": "0a057befaad9bc5fdb3efbc93290180ab66469c25a5a55e538f8ca6ef03bdfe3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.621892,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x352916 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.11e96c",
+      "offset": 1173868,
+      "size": 1152,
+      "sha256": "374fdeefe95f0693a2e2207a3caced3e8b7ae088e68c6ffc8ef89f3a38ccae2f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x352f15 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.11f0ec",
+      "offset": 1175788,
+      "size": 1152,
+      "sha256": "607845174df649805ff1cc3707eeb2926723cecef074550183336d1aee7464ef",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.678828,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x352e15 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c3000",
+      "offset": 1847296,
+      "size": 1152,
+      "sha256": "d636a1aa37b2415f2a463db56faec634847597d2398451e2bf42e9187bb35e0f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.048657,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3535bf (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c3480",
+      "offset": 1848448,
+      "size": 1152,
+      "sha256": "374589aec7d0c5c56dd07f00313a56218dea263bfba99c20d362645f8fc026bf",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.440575,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3535ed (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c3900",
+      "offset": 1849600,
+      "size": 1152,
+      "sha256": "4548b10eef49ac5971c5767db84f89ab4b0ae40bd80809323a8b2533b21de732",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.756936,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35364c (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c3d80",
+      "offset": 1850752,
+      "size": 1152,
+      "sha256": "5ebb020ecb99adb8478de6ef233b03bbb8f09e4918b23e57fd5c646b761caea7",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.446842,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35367a (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c4200",
+      "offset": 1851904,
+      "size": 1152,
+      "sha256": "3a1fc55b8c7690e2cb12f761112537d4f71cda9a6cbe39889b0a8d596e78112d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.793939,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3536d9 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c4680",
+      "offset": 1853056,
+      "size": 1152,
+      "sha256": "962c57fb54b4144b1053a24991593ef94c2c35593e594fd668a834bd6b24db4d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.278949,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353707 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c4b00",
+      "offset": 1854208,
+      "size": 1152,
+      "sha256": "89ac89b4734b33faa51210eb4ebfde4a56bd0e42b2f0cb1cc6f666b0de646253",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.927002,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353766 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c4f80",
+      "offset": 1855360,
+      "size": 1152,
+      "sha256": "e480cf28189fc1ab6bc69322b14caf056613537dd95b8d46f8346d424af82c73",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.525425,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353794 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c5400",
+      "offset": 1856512,
+      "size": 1152,
+      "sha256": "c5266cda3426437897b92e5704f225bfaed14d5d051c47671da77d0d8e1cbcbf",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.635937,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3537f3 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c5880",
+      "offset": 1857664,
+      "size": 1152,
+      "sha256": "4b12ce185c13715398b8ad79c9673b1a23c6d66e1101ccce502fa67ad6ece86e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.531243,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353821 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c5d00",
+      "offset": 1858816,
+      "size": 1152,
+      "sha256": "c2c562a8118d39f0c5b156e4443cb7aba70db690ffa2883e6a587720c47afccb",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.335758,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353880 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c6180",
+      "offset": 1859968,
+      "size": 1152,
+      "sha256": "b7a64c41ad8eb2bc2204bc2631ae36ea86675867c642eb087ecbfedc300215e6",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.360657,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3538ae (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c6600",
+      "offset": 1861120,
+      "size": 1152,
+      "sha256": "21eca75efbb514b3394156c2a4a3be43504d93caef682c306e688a2d1a0e2470",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.538469,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35390d (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c6a80",
+      "offset": 1862272,
+      "size": 1152,
+      "sha256": "f138eba20fcd8935ef4f9664d786c3ffc05040f7f7cf90d58baf8a1bb6c89c61",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.381905,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35393b (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c6f00",
+      "offset": 1863424,
+      "size": 1152,
+      "sha256": "09fa8575b53b29ec6a11a24aba81c1fbe9a186e55d3759de408f41404fe90f27",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.406927,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35399a (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c7380",
+      "offset": 1864576,
+      "size": 1152,
+      "sha256": "2cac0d2f39e38254930a3ac0cc2774576551989614f42ddf123d492a920c4bfc",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.548803,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3539c8 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c7800",
+      "offset": 1865728,
+      "size": 1152,
+      "sha256": "d17712c6bb73f0b8c1f23694da189880f46d301d50b1de9f0b1df47346b34f49",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.505884,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353a27 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c7c80",
+      "offset": 1866880,
+      "size": 1152,
+      "sha256": "fbbe7feb651dd8f9a63e1e22ff5d90e546bfb23f064a6a77fe3546a3b0426f7d",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.494419,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353a55 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c8100",
+      "offset": 1868032,
+      "size": 1152,
+      "sha256": "ce382edaf0051c46454ee00bface782232c46f462ca54867c8f733d424da8795",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.347048,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353ab4 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c8580",
+      "offset": 1869184,
+      "size": 1152,
+      "sha256": "9208e4e0c9d36917ad8bd3996631224b6ceb65bf1b3dfd303c7b72c9b7d47689",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.446224,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353ae2 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c8a00",
+      "offset": 1870336,
+      "size": 1152,
+      "sha256": "7e8648a6d9d64b90ac00627730d406324b908aa4cab5a19f63e67a7562f0ac89",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.867622,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353b41 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c8e80",
+      "offset": 1871488,
+      "size": 1152,
+      "sha256": "c78045295ef5a1da9e1b65c20b9fec2f735aeea71575dfaaf53b7d1cb6941003",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.437261,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x353b6f (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.1c9300",
+      "offset": 1872640,
+      "size": 1152,
+      "sha256": "3578680768638dd4a596f44a79aa4420d9fa9e04152a0e06b09d10fe9817ddb8",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.592241,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35348b (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.1c9780",
+      "offset": 1873792,
+      "size": 1152,
+      "sha256": "bf3f073fc8f9b11cb61b817e6144dd77cb779a0fb529e3d714adda3f9bd2eec1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.412294,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3534b9 (kind=2, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k2.11c140",
+      "offset": 1163584,
+      "size": 704,
+      "sha256": "9b8c890b32918c458a667b597002f8b999f5f5d6632ceae1d396bc251ef0ed1e",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.681863,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35417a (kind=2, cnt=0x160)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01bd3c",
+      "offset": 113980,
+      "size": 320,
+      "sha256": "721842d8f870f952f2facb62783cbce27a03ffadba5db44a0b9ae837069ef9d5",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.818243,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x350be8 (kind=3, cnt=0x50)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.10d004",
+      "offset": 1101828,
+      "size": 320,
+      "sha256": "43264d3f743535e83c627525491198c51a83d24e5d0d1b7f2572ea381bbb19a5",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.260964,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x358b36 (kind=3, cnt=0x50)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01cd60",
+      "offset": 118112,
+      "size": 248,
+      "sha256": "5e8ddfb44b2838d111446c94c75f273c73ff38ebe9ebb7306faaa9915dde64bc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.00784,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x352cd9 (kind=3, cnt=0x3e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01ce58",
+      "offset": 118360,
+      "size": 248,
+      "sha256": "5a928e70a6b2cb54079f097c6893332c568f2da534137ff41c5d01e894910fbe",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.00784,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x352d09 (kind=3, cnt=0x3e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01cf50",
+      "offset": 118608,
+      "size": 224,
+      "sha256": "4e43850a0e37c9da77d5d65512ef2868066baeaf3fae883e512640159e30af62",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.698146,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3528e8 (kind=3, cnt=0x38)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01be7c",
+      "offset": 114300,
+      "size": 108,
+      "sha256": "2d0db8cbe0c9b82e2ae23f4bb143166761acfffd5d2e371d4dce970ca5ec0490",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.377444,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x350e53 (kind=3, cnt=0x1b)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01c150",
+      "offset": 115024,
+      "size": 96,
+      "sha256": "5aee4e621d1e83b41218678c798cfa28fe3fcdd87ba4af5b170934558a5ec9f0",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.159451,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x351079 (kind=3, cnt=0x18)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01bf34",
+      "offset": 114484,
+      "size": 60,
+      "sha256": "67c6475035b31654056520da3ee2253e4b8028776cd63bd415b5c80697ebe949",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.866027,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35181a (kind=3, cnt=0xf)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01bf0c",
+      "offset": 114444,
+      "size": 40,
+      "sha256": "7cf08589db0f1c6cb1f34c7744fb6e01083482a0e8ec2e3b7b055820186e72e0",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.660964,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x351a82 (kind=3, cnt=0xa)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01bee8",
+      "offset": 114408,
+      "size": 36,
+      "sha256": "c74a8f11248f8a45a1238a3d1500115f75fd70b5b17714e9a2288b20cb60062e",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.584963,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x350f66 (kind=3, cnt=0x9)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01cd20",
+      "offset": 118048,
+      "size": 16,
+      "sha256": "91e766041818bea46c3c2a1fda1b0d18aee50ca528d09b1a6efcaf88cf5e4d82",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3510ac (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01cd30",
+      "offset": 118064,
+      "size": 16,
+      "sha256": "6d4b718623216f18445676e5b049b292903ebc5f89d84125f04713d40c4a997a",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3511aa (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01cd40",
+      "offset": 118080,
+      "size": 16,
+      "sha256": "970cb285c1d84ef8dd12f25b34d3f6125747b8f96dd7dbc5b4838624056fc67a",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3511db (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01cd50",
+      "offset": 118096,
+      "size": 16,
+      "sha256": "35f3a5d2eba5bc1cc202e710a93a73f836f74deda889792f53d4d977ed167f1b",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35120b (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.11f5b2",
+      "offset": 1177010,
+      "size": 16,
+      "sha256": "a48113759e80acdc27e0d95569c5c723a9ed4bd19d2cd0f9502f1eac1b4b61c5",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35bff6 (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01c1b0",
+      "offset": 115120,
+      "size": 8,
+      "sha256": "712fdd8785c3e51bda130175d87848dac1d5c46b4ce83e92140172e795dc85a1",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x351370 (kind=3, cnt=0x2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01c1b8",
+      "offset": 115128,
+      "size": 8,
+      "sha256": "cc08e425b028f897edd2c5c8fe9d81afc13eb3715631921e450257ba3fe5b094",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3513a0 (kind=3, cnt=0x2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01c1c0",
+      "offset": 115136,
+      "size": 8,
+      "sha256": "90a047ee6cb9469122e2c897bc0ffdf55be8c30c4762a4820961b0c6c7597b7b",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3513e5 (kind=3, cnt=0x2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01c1c8",
+      "offset": 115144,
+      "size": 8,
+      "sha256": "d0f0d83ef711e23dd457bc98a693b528e6c7188efe94bfc237682a39dcd0d337",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x3514c3 (kind=3, cnt=0x2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01c1d0",
+      "offset": 115152,
+      "size": 8,
+      "sha256": "f276ce6f0224d200425e00ee22f83936eb93775c22b4628944e8f1ed8df55e75",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x351418 (kind=3, cnt=0x2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01c1d8",
+      "offset": 115160,
+      "size": 8,
+      "sha256": "6636742e6ace4bf73b71c60cde1470c923033cc7f323cbd07e1190d50b375f04",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:070b @ 0x35153a (kind=3, cnt=0x2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farptrtbl.b60",
+      "offset": 3932160,
+      "size": 340,
+      "sha256": "436861014f4b35b32c663483ca18d479a5ac1e0a75e5c5f7146d74fda07a66a9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.653936,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer table B60 (85 entries)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farptrtbl.b55",
+      "offset": 3604480,
+      "size": 280,
+      "sha256": "6162c5d0ea22291fe10da19b887e3fc1e313dd1fffeb423ed245892410f8d350",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.781699,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer table B55 (70 entries)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farptrtbl.b56",
+      "offset": 3670016,
+      "size": 240,
+      "sha256": "743eaa10c9525326b22d99733c5db9b1237687fc3279a061cdbb4a84352809f0",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.630003,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer table B56 (60 entries)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farptrtbl.b54",
+      "offset": 3538944,
+      "size": 224,
+      "sha256": "2e07de601a7e60b6642aa20fd885deaa668b2607b4a63f8c12dd07c7650ba9f7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.187517,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer table B54 (56 entries)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.ptrtbl.b61",
+      "offset": 3997696,
+      "size": 36,
+      "sha256": "b4350547a5100e6131d2e0514ce5cdac236afaffe4b8b8e4b7b38d1b2a8ca961",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.003258,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono 16-bit LE pointer table B61 (18 entries)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farbody.b60",
+      "offset": 3932500,
+      "size": 62071,
+      "sha256": "597ea2943d4bdd94de16610c939060a8321e37e409780aa6ed4b2f37a55beeb7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.231756,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer indexed records B60"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.body.b61",
+      "offset": 3997732,
+      "size": 56287,
+      "sha256": "2588625c0ec5c77e009e9c02a59c884b4e5c5de2eef88cead218081d700bb687",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.95127,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono B61 indexed data records"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farbody.b55",
+      "offset": 3604760,
+      "size": 52385,
+      "sha256": "b53aea7a1d142129ac6398acaa7c125264e37c0b03508641d837a0f48e5f3db9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.344231,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer indexed records B55"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farbody.b56",
+      "offset": 3670256,
+      "size": 51233,
+      "sha256": "d26eca0c858761efa15015e90f528be3f70da37a551b7e8556f0fc3dceebe3a6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.96097,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer indexed records B56"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.ishi.farbody.b54",
+      "offset": 3539168,
+      "size": 16170,
+      "sha256": "9b956946d25a6b6f2d0161149ff06cf2b179affa890fc521eeb47149ef6eb8a9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.910314,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Ishi o Tsugu Mono far-pointer indexed records B54"
+      },
+      "verified": true
     }
   ]
 }

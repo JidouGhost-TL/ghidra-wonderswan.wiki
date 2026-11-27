@@ -39,16 +39,17 @@ No checksum over the save blocks was found.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 2 non-overlapping entries (1 tilemap and 1 raw data range), stored uncompressed, spanning 2,016 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 14 non-overlapping entries (1 tilemap, 12 sampled sounds and 1 raw data range), stored uncompressed, spanning 143,565 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tilemaps (screen layouts) | 1 |
+| Sampled sounds | 12 |
 | Other | 1 |
 
-Together the entries span 2,016 of the ROM's 2,097,152 bytes.
+Together the entries span 143,565 of the ROM's 2,097,152 bytes.
 
-**Download the map:** [asset map (JSON, 1,245 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/chou-denki-card-battle-youfu-makai/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `56e2c069`, SHA-256 `7180a30de6aa08ff7af4286fa97ce558112e6387a8317c0691b20bb2ea65ed0a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 9,060 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/chou-denki-card-battle-youfu-makai/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `56e2c069`, SHA-256 `7180a30de6aa08ff7af4286fa97ce558112e6387a8317c0691b20bb2ea65ed0a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -87,14 +88,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 0 B | 0.00% |
 | Runtime-only code | 11.4 KiB (11,653 B) | 0.56% |
-| Decoded assets | 1.0 KiB (1,008 B) | 0.05% |
+| Decoded assets | 139.2 KiB (142,557 B) | 6.80% |
 | Mapped raw assets | 1.0 KiB (1,008 B) | 0.05% |
 | Free space / padding | 491.7 KiB (503,476 B) | 24.01% |
-| Runtime-read unmapped data | 201.0 KiB (205,842 B) | 9.82% |
-| Unmapped ("Dark Matter") | 1,342.0 KiB (1,374,165 B) | 65.53% |
-| **Accounted total** | **505.0 KiB (517,145 B)** | **24.66%** |
+| Runtime-read unmapped data | 185.6 KiB (190,083 B) | 9.06% |
+| Unmapped ("Dark Matter") | 1,219.1 KiB (1,248,375 B) | 59.53% |
+| **Accounted total** | **643.3 KiB (658,694 B)** | **31.41%** |
 
-Largest unmapped block: `0x130000` (63.2 KiB, PCM audio); dominant unmapped heuristic: structured table; free space: 491.7 KiB.
+Largest unmapped block: `0x180000` (62.4 KiB, dense / unknown); dominant unmapped heuristic: structured table; free space: 491.7 KiB.
 
 ## Technical notes
 

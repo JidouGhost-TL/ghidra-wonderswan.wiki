@@ -97349,6 +97349,4362 @@
         "opaque_class": "script"
       },
       "verified": true
+    },
+    {
+      "id": "r2.lz7f.139004",
+      "offset": 1282052,
+      "size": 13510,
+      "sha256": "1c0ef90bf428851efc0acf13176e9f4a0c01cb12521807733c570779c1e514fe",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.213821,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.172ffa",
+      "offset": 1519610,
+      "size": 12519,
+      "sha256": "185e0e99d5890655ce725f12458bd2b384d55e03504e03e3024f8b5074e037da",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.087018,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1653d1",
+      "offset": 1463249,
+      "size": 12105,
+      "sha256": "fccd0221589a44b0390f14bc07b1c850a2c107e4f66ca94106d221853f9c5f2c",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.300871,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1423d2",
+      "offset": 1319890,
+      "size": 12007,
+      "sha256": "d5025047343cdc400458f27479d261c09e4517c5c299922cccfb4bc95f664e08",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.955483,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.160000",
+      "offset": 1441792,
+      "size": 11783,
+      "sha256": "02481ef74821ab8afd692ce8c9cf59eb92a17a27228d3bf9a9cdb088826530b7",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.144536,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0843b1",
+      "offset": 541617,
+      "size": 11473,
+      "sha256": "3357da0a265c21238e11824d0d3558053fb2a4c4c332374617568d2000847aea",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.043913,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.198564",
+      "offset": 1672548,
+      "size": 11300,
+      "sha256": "da7d0bee1ca3c55a01241b8180e9dc575b09da09b18d7f639e36b942d410a65a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.946955,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.187348",
+      "offset": 1602376,
+      "size": 11292,
+      "sha256": "f4d4045c9ece2a40846ec45a9ab06c451d4fef8127f50159daaeca38235b85c9",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.981856,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.170000",
+      "offset": 1507328,
+      "size": 11258,
+      "sha256": "c7ae77d262f0310feb56b3552f1757feab69c5c5bc9d2d092ba54f3dae0e3796",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.982275,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.18a364",
+      "offset": 1614692,
+      "size": 11080,
+      "sha256": "83471822ae3e9c6a1932ef8164a1892ee3b00b5d89075da79ced8837a9f99403",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.000834,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.150000",
+      "offset": 1376256,
+      "size": 11056,
+      "sha256": "714b7bf1518c73d36ea5472f721b6662dda580287ed30e3252436a300b8b1bd6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.077,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.184436",
+      "offset": 1590326,
+      "size": 11026,
+      "sha256": "b8d9b49889b0e724537a169a40b946caa41aaf02ec14f4fc27cab9b5234b89b8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.119103,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.096094",
+      "offset": 614548,
+      "size": 10968,
+      "sha256": "22d4fedcc14875f0a55d45c48466657ad1fa6b6a97532b607a388f74bca79dc7",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.460884,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1324ab",
+      "offset": 1254571,
+      "size": 10788,
+      "sha256": "a910c0bf3df678056cb881c70edce95620cf5d118b2f60b4a0dc4273d1a622e3",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.984913,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.195759",
+      "offset": 1660761,
+      "size": 10763,
+      "sha256": "688e84529287dbc3c148c6258d0a95deed7f087f46cc4fd3002298d298f47c90",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.206516,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.13c8c8",
+      "offset": 1296584,
+      "size": 10755,
+      "sha256": "93896cb547eb7bcafbb71d254f3c95ec3363508ad42873cb4026c54204004016",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.983849,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.08a0c5",
+      "offset": 565445,
+      "size": 10741,
+      "sha256": "2633d83f1b6b8e2b7e9303f3b6a60fc7a980351c998788b73212b71f4b296678",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.443591,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.169e8e",
+      "offset": 1482382,
+      "size": 10662,
+      "sha256": "44c1f00942c943b75eceb6963ce3cd7516270efd672cdb9956cbf6dedc097e1a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.969718,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.092806",
+      "offset": 600070,
+      "size": 10402,
+      "sha256": "a5a469912904eec9b6e0ee3ddd1658c2d9cfec49af7a9eb1119fd11b472ba4fd",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.375685,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.190000",
+      "offset": 1638400,
+      "size": 10173,
+      "sha256": "ff9fea7aa2834cf184ed5875b5edd717defb51960dcad8a48921b5dfd811c654",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.916227,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0da5be",
+      "offset": 894398,
+      "size": 10146,
+      "sha256": "bc2c5217cd38e50ebf4221d19c7d57cc57195e52cc6be4073e4eb537eef4557e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.055174,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.192bbd",
+      "offset": 1649597,
+      "size": 10140,
+      "sha256": "9d2a22fcc52e58c43f75bc1b2fb4a0fe486cf770fc44fd16a6a04228a9d1db4a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.060776,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.147f88",
+      "offset": 1343368,
+      "size": 10136,
+      "sha256": "c3c3261c03072dd237d1e21618c42d1db0470f7c4f0e4b46a1e64f085c421ffb",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.058895,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.15ab9e",
+      "offset": 1420190,
+      "size": 10011,
+      "sha256": "d20a2cea77142bded08f560758f48b3239aa4b038e110e12605ef2986f980a62",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.149682,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.152f30",
+      "offset": 1388336,
+      "size": 9998,
+      "sha256": "0557ca10ea665f2aa49b12b467254f80e26e0a123cc69d8879979047b7b5ed5d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.01911,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0b113f",
+      "offset": 725311,
+      "size": 9984,
+      "sha256": "ac313f9858d89de6110d3a66054866e3f3915418cc61197a277d082ea5aed9b6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.279225,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1581fb",
+      "offset": 1409531,
+      "size": 9635,
+      "sha256": "bcebb5f887ad4d93007a30b1c3020426f69c67abd9206c13350ed663eeb36676",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.136426,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0fb462",
+      "offset": 1029218,
+      "size": 9592,
+      "sha256": "b5ea50a760c6cf494aa3cc82a23645b8341aa1236b08e3516e066da4e5ebbaf8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.280568,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.16cc34",
+      "offset": 1494068,
+      "size": 9463,
+      "sha256": "6816d81eafd42c8c5bbb2d90cddc3515b12d16cda22a3d51c824f8eb824e880b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.012287,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.14ab20",
+      "offset": 1354528,
+      "size": 9440,
+      "sha256": "d9eacda79f0469b475b73ba6e2c1566ad24a08b2d3c5202e14fbe3756066ddc5",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.007488,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1456b9",
+      "offset": 1332921,
+      "size": 9423,
+      "sha256": "67588af2a9237e604847c30fe0425c943e86bb6316613deabcb481c89f8cc5c6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.018418,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.180000",
+      "offset": 1572864,
+      "size": 9231,
+      "sha256": "cc800aea81fd7683d1838b31a29398741457560a3ed73ddad975ea32edb91ae9",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.986972,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.120000",
+      "offset": 1179648,
+      "size": 9165,
+      "sha256": "c798b6f002c5de3e98d63b384840699e26f52b42bae5e7db89dcda6774af86d2",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.065545,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.155a3e",
+      "offset": 1399358,
+      "size": 9149,
+      "sha256": "25bd57a76892bba00248cb286e3c4f5836769675ae5c43aff0c1ad1b69140afc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.887314,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0e793a",
+      "offset": 948538,
+      "size": 9045,
+      "sha256": "8f6daa61be2e9655dfaada5c9b3a93e7aedfd043bb664d44c1cda915e2d528c3",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.314463,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.119d27",
+      "offset": 1154343,
+      "size": 8990,
+      "sha256": "c6a02c5285c21b801cbaf20468354fe87faa47ecfe4cb7e203706b91ecfd705e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.119996,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.10648b",
+      "offset": 1074315,
+      "size": 8827,
+      "sha256": "21f7dffa040d31f6e465b8d1387a74a8475a515aaebd6a8962e84467862572e6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.083532,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0ebe3c",
+      "offset": 966204,
+      "size": 8718,
+      "sha256": "cb32aca1ec827ab2342b851f3f1119be5a793e36b95f7f3ba3d55fb315a594b3",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.077186,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.100000",
+      "offset": 1048576,
+      "size": 8468,
+      "sha256": "bcbe8082e7ad5ea3d56068b3223db5c646abe90dfbe60f399358ed5598d7657c",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.179951,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0e1f0d",
+      "offset": 925453,
+      "size": 8432,
+      "sha256": "3d36b7a7705dc4d5a396e5657a5ad612d19c65a204d8315fea1391ffe537db00",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.985711,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.17bba0",
+      "offset": 1555360,
+      "size": 8400,
+      "sha256": "94363e296d5160ba9c989d9c1f13d0b3c64099bcb231739085084bff0576b885",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.120111,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0dd160",
+      "offset": 905568,
+      "size": 8363,
+      "sha256": "a89351e5f601bf6dc7847a6e02a8cf2e591484a8275e04f2f49af6cd302543ae",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.939563,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.130000",
+      "offset": 1245184,
+      "size": 8363,
+      "sha256": "a89351e5f601bf6dc7847a6e02a8cf2e591484a8275e04f2f49af6cd302543ae",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.939563,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1268bd",
+      "offset": 1206461,
+      "size": 8302,
+      "sha256": "0bbe208480aba74b96995f13486619a993225cd45927f646c0ba2ac07640abea",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.164445,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1089ee",
+      "offset": 1083886,
+      "size": 8295,
+      "sha256": "5f26e276a8c6e6ac39accd4423af52e3e2ff41feb3f6846f21fac419d945dbdc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.00697,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.117b62",
+      "offset": 1145698,
+      "size": 8285,
+      "sha256": "48d13679299a7d270000b2710cc77e7e6db5daa6c90a6ffef1affbf7bcb13dc0",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.17297,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0f9145",
+      "offset": 1020229,
+      "size": 8245,
+      "sha256": "7f4f3810c7e436f6318dda5f12e18850a853333f0750b5c00b50b9a71816981a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.152875,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.140000",
+      "offset": 1310720,
+      "size": 8184,
+      "sha256": "f5861d36f0275eed7f2ed0c75042eafff2400d3c25462ab08cba2568efe53ef8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.060443,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.10ad3d",
+      "offset": 1092925,
+      "size": 8084,
+      "sha256": "918598088a1b858ffe4995d4def0e37db82363a604b9cbff15905571dc63532a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.024109,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.111a61",
+      "offset": 1120865,
+      "size": 8007,
+      "sha256": "2a952354a317eda1851b2d3cb1448f9e6f37133c46e0154bc9f9c0f47cfe0ef3",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.044361,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.12468f",
+      "offset": 1197711,
+      "size": 8006,
+      "sha256": "b6c3f2f1ef3c426f668444486b489f1d6f76e1616676df36628501dadc85ae0e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.020583,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.12aabb",
+      "offset": 1223355,
+      "size": 8001,
+      "sha256": "5366793a44fc0cdec4badca981f3b93cda83656bfe7c35d4115fc57417f39458",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.050917,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.090000",
+      "offset": 589824,
+      "size": 7823,
+      "sha256": "2615582bc2ee853b08231d1847d23102035623dc032bcc5e6943e31131c5a7c4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.2514,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.10435d",
+      "offset": 1065821,
+      "size": 7750,
+      "sha256": "ba93d037ec44089bdb107469b07ec99046bd84a12c64fe08e0416dfb7b4bb41f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.979371,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.179964",
+      "offset": 1546596,
+      "size": 7740,
+      "sha256": "c8250ec04c2bb7354e2b578338ceeeb59f347f6f0c2cb9fc65bce7c842b0463e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.985611,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.115a6a",
+      "offset": 1137258,
+      "size": 7696,
+      "sha256": "28d51c7c337aa6dc0e3890cc811b7c8a87213047842fc6f0ea92193b35885740",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.88108,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.163207",
+      "offset": 1454599,
+      "size": 7626,
+      "sha256": "dce1bdc30ed5eb152f852c386c114ead9e9c108eaaa8a7b21d587c8f784b51f3",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.912832,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0f371e",
+      "offset": 997150,
+      "size": 7618,
+      "sha256": "23f63a32a28187cfde0d20a8358416c2c979aeff2c4ce54b3c10e270afac9e8e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.89353,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1825ed",
+      "offset": 1582573,
+      "size": 7545,
+      "sha256": "c876930b25464530b631f0e81a9923cdcc426a310a91e540384121ae654a4926",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.035891,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0ad9aa",
+      "offset": 711082,
+      "size": 7441,
+      "sha256": "88a1a54305e92cf65b10d5ebeda214b2e07308d1919b3e86c18caf3a9f4537dc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.919595,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0e9f77",
+      "offset": 958327,
+      "size": 7423,
+      "sha256": "7407086e77991d36310943ed5428cae57a3825a031db2771112eed429acd6f3d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.075017,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1226b5",
+      "offset": 1189557,
+      "size": 7410,
+      "sha256": "24cce4ed2fe91023536676247d9c7f6e8531beecb734a20eb6f4c81017e5b786",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.092475,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.128c07",
+      "offset": 1215495,
+      "size": 7404,
+      "sha256": "d22b87b06db535a7426bb2a45a44be80d16cad2deb8c3994716945e4003db40b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.181612,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1352cf",
+      "offset": 1266383,
+      "size": 7347,
+      "sha256": "ccff8b95bae8f93a63d0a4a5b347825eb667fefa5d75279bb9382fac66e33c34",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.315875,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.19b588",
+      "offset": 1684872,
+      "size": 7346,
+      "sha256": "2e8567413f038628dd30fc0e9c323fd851db4a378ee5674f335ae7e7a112a3ad",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.989019,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.137190",
+      "offset": 1274256,
+      "size": 7300,
+      "sha256": "f1fc8baf400909b945d5de391f4887c1e76a0ae1556517f04e7aa7d0bd016042",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.945442,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0b5764",
+      "offset": 743268,
+      "size": 7290,
+      "sha256": "b76a88e318d468789cb55a189ab97b02d318c5f3f5d56af1ac36bc1931ebc352",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.020521,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1023fc",
+      "offset": 1057788,
+      "size": 7289,
+      "sha256": "f8247753a9006f8f262f903bff76644edfaf964900a2920e11ec53abd48081fc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.906602,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0f7203",
+      "offset": 1012227,
+      "size": 7258,
+      "sha256": "63570fec1f7dcfcef486f7ee9dbb3fa970e6f8a91355ae08492131c6a872267d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.11451,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0e0000",
+      "offset": 917504,
+      "size": 7205,
+      "sha256": "aafd9220ca65619b8b8574e9df2ebb8844b1433048ed6dddf6a5ab551d52f311",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.093868,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.12cce4",
+      "offset": 1232100,
+      "size": 7205,
+      "sha256": "aafd9220ca65619b8b8574e9df2ebb8844b1433048ed6dddf6a5ab551d52f311",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.093868,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0d46c8",
+      "offset": 870088,
+      "size": 6955,
+      "sha256": "a26302e95d89c85f093f89ba36e0e79399574e4d87885703cf04c4ee33474823",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.006878,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0e5b3b",
+      "offset": 940859,
+      "size": 6935,
+      "sha256": "843a838473d964ae2f2a886f6798581c5778f613e1dcb596f669ad20c7644ed8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.876232,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.113c90",
+      "offset": 1129616,
+      "size": 6898,
+      "sha256": "2d5096d0a13c3a9221f910beacf0fa6f482622f0fabc96644e29d881195fc014",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.977248,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.177c55",
+      "offset": 1539157,
+      "size": 6795,
+      "sha256": "e4fbec455b3e466364d452ce2b61813afcdfa19e87d7ddf4ea24745e321ea67b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.063232,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0b7746",
+      "offset": 751430,
+      "size": 6779,
+      "sha256": "f83947c7641fbf85fd9ff02135fb9dc652df48be6c008342fcf5d3325414d6ae",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.110895,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0a0000",
+      "offset": 655360,
+      "size": 6554,
+      "sha256": "303afeba53c9288ceedc6e0a246e6b56fb60b280514d8f9cb493b1b00982a809",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.98569,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0f0000",
+      "offset": 983040,
+      "size": 6421,
+      "sha256": "5b43e06af3c82c47f881245a30e5bfeabe1f011b1aee7ed0f05b7fc3ed1a408e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.958712,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0f1b3f",
+      "offset": 990015,
+      "size": 6391,
+      "sha256": "d0bdb5592ac3ed41289af60bbe50ed14fc3fc71c688858c89e3d5842ecc617db",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.992794,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0d67b3",
+      "offset": 878515,
+      "size": 6280,
+      "sha256": "54f93692fbb87f8d418b08c0fd8c06127be093fcbe9001bf0b47f8a8e691a692",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.725783,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0b3ba7",
+      "offset": 736167,
+      "size": 6229,
+      "sha256": "9d1c24237d63e3dadc0aee0f98653fbc9dbd1cf3c2e5aacb38ed8aacf09295d4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.123333,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.10cfb9",
+      "offset": 1101753,
+      "size": 6065,
+      "sha256": "06117dbb2ae0b94b81c61879b496bd141c0ce3061598ce14267d6d50b7ae9172",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.140261,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.110000",
+      "offset": 1114112,
+      "size": 6009,
+      "sha256": "b86f53ce2d118293d68f6d39a9e3a51f5c085ebfc09178b1ade191d88edca812",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.028354,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0f57c8",
+      "offset": 1005512,
+      "size": 5971,
+      "sha256": "326d3caf4b360190eaa75df64c45abde41a724716b20ae6a344b929419d3d75d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.16096,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0a8e08",
+      "offset": 691720,
+      "size": 5803,
+      "sha256": "baca025a8d26bbcc8a506da4f0225b4a6e808aae2139c0dcce57cbadc1ae212c",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.943275,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0e42e5",
+      "offset": 934629,
+      "size": 5486,
+      "sha256": "0acba72419a9ec90d45ef6a32dbb1bffc387032152eb79f6254d9782470ac83c",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.997365,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0a76b5",
+      "offset": 685749,
+      "size": 5099,
+      "sha256": "6a59af53169bb0d59c9ecca741074730caf708b92d6d03d81d7af3d3bebf77a4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.836237,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.11c32d",
+      "offset": 1164077,
+      "size": 5012,
+      "sha256": "511e9613dc530b77aa5fb62457bca614ad85f0c82ffb740a310dae0151e28906",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.008178,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.16871a",
+      "offset": 1476378,
+      "size": 4980,
+      "sha256": "15406f715aaa3deec2133f227427883429ec8e35fc3bf90be05d40040c33ab3e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.068866,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1764e1",
+      "offset": 1533153,
+      "size": 4980,
+      "sha256": "15406f715aaa3deec2133f227427883429ec8e35fc3bf90be05d40040c33ab3e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.068866,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0a1d02",
+      "offset": 662786,
+      "size": 4873,
+      "sha256": "6b4d221b11a7c1c54b94d3b7da5879361ee4029590a2de304c1cbfc838875fd3",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.789515,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0a6082",
+      "offset": 680066,
+      "size": 4811,
+      "sha256": "de037387538ab780bc30e0394002f056aa2d50df72317fe7978d36e6dc7cfeb5",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.935498,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0bccb0",
+      "offset": 773296,
+      "size": 4677,
+      "sha256": "25d2515c09614d59184cc393738398bb683cd72ee4b0d5a3f0b293afec575828",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.706595,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0d2ef6",
+      "offset": 863990,
+      "size": 4626,
+      "sha256": "e4eec059229f51f89d22487ccfaf4e2461cfb5ae8e8523d29e9b953d8b17eba4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.642701,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0ac4dd",
+      "offset": 705757,
+      "size": 4453,
+      "sha256": "2dca63e86c61ce0febe755b8ae618de92bd8c1f765fa90e374c26d56f44d411f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.898873,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.099882",
+      "offset": 628866,
+      "size": 4223,
+      "sha256": "0a412a5ed17599c866cfe43fd64108de2e593a0f072173e40fb6136cfe480ba6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.7954,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c3e15",
+      "offset": 802325,
+      "size": 4155,
+      "sha256": "d24047026d00a9436e2fc8b71d8ee8a170ee8f2e5f039d32daf3380fc68afcb2",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.830332,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.088106",
+      "offset": 557318,
+      "size": 4140,
+      "sha256": "70bf72c7127dac4d7653f488dec898657d641c5741e5e54abb178c3d42a344a7",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.854443,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0b0000",
+      "offset": 720896,
+      "size": 4021,
+      "sha256": "17b9251a998ae204ac56c673b7a539e1fa41d6cd3b7ec88967bd152067396d15",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.876381,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c0f51",
+      "offset": 790353,
+      "size": 3971,
+      "sha256": "1e2893cf7cf48baf6cb92cd556af03b5b41225108f16ec6339356f0e3d8ca9c1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.778266,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0a3373",
+      "offset": 668531,
+      "size": 3957,
+      "sha256": "2dd8b7fa82e8a4219c462be1b909d3256732560195d9ce34dc9f6f2f5d94f35c",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.148232,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0bb9e9",
+      "offset": 768489,
+      "size": 3935,
+      "sha256": "13e9a175da4f03e5c033d52533fb8321970cd83a9d0c1d0ad96097b2ee2394b5",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.523671,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0ba728",
+      "offset": 763688,
+      "size": 3929,
+      "sha256": "3e4dc9b6e302f21b827ae8f810594cf35c7b3d74df745fe796fb376b16a5c3e1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.088879,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0ab22a",
+      "offset": 700970,
+      "size": 3915,
+      "sha256": "8ad37c2bff309ad5217a3f74f27da68f59f60a04c9115a1a4efd971586d3ea25",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.893731,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f71c9",
+      "offset": 2060745,
+      "size": 3826,
+      "sha256": "901cd011a26791e82ed1a0e1fabfba627232025d209f3d8a0d778535914f902f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.365387,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f0fd8",
+      "offset": 2035672,
+      "size": 3767,
+      "sha256": "4408f926becbe4b2593857787805898faa8216143085ba8bcfcdf358a341567f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.245587,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c51b8",
+      "offset": 807352,
+      "size": 3751,
+      "sha256": "ccee60d26729863472b52884978157d69a0216bee00508aa51b1b1afb88122e6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.071401,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f0000",
+      "offset": 2031616,
+      "size": 3750,
+      "sha256": "8ada4038d4a45b28d192e745fc85b8f4e32f7d3f27772129a115107e3501e631",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.348147,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0b9529",
+      "offset": 759081,
+      "size": 3735,
+      "sha256": "159027752a32489017b7c4ee566191a0e2cc808becec5b5171c7a8926b3a8b23",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.211982,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.205f76",
+      "offset": 2121590,
+      "size": 3601,
+      "sha256": "2dada29d3f8a516e80caf895746f10eb46baf412d13ce9e2bcd774c0176822bf",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.220329,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f1fc1",
+      "offset": 2039745,
+      "size": 3587,
+      "sha256": "f40ad1cfb2b26c2dcf0dd26b4270a608bf947455343cd22f30f6f36980d12df9",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.106364,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1cd491",
+      "offset": 1889425,
+      "size": 3572,
+      "sha256": "dc02ad8ded834c8e968538b464d11a26d6791633f80727ad55308d85e371d917",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.188003,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.23997f",
+      "offset": 2333055,
+      "size": 3572,
+      "sha256": "dc02ad8ded834c8e968538b464d11a26d6791633f80727ad55308d85e371d917",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.188003,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.206eb9",
+      "offset": 2125497,
+      "size": 3437,
+      "sha256": "56f21e528f4247bd27fff206c50c6eba386eb7a4696113f50c322ec2cc2faa61",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.10843,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e6ded",
+      "offset": 1994221,
+      "size": 3416,
+      "sha256": "6ccd1c77f801b57571be470b4dd51be997a8cb5a6bc4fa13c60279baaca38398",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.155817,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c99ef",
+      "offset": 825839,
+      "size": 3404,
+      "sha256": "6fe4daabc3c13a7e453a364d79f1a7210997932a61cacd1dc8f603a1c93311c5",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.87064,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e39c4",
+      "offset": 1980868,
+      "size": 3399,
+      "sha256": "2a592f0b2cbdbf92e994c74cac049619b9f8607364362943dc917f8ab2d6cee8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.093758,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.18d2ac",
+      "offset": 1626796,
+      "size": 3395,
+      "sha256": "9b45784de283144616592b7dce88e3f9dd762d7ea253395479c94473efc58b17",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.049158,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2343f6",
+      "offset": 2311158,
+      "size": 3395,
+      "sha256": "4c64d32c5a740e48d62ee6010f02bbc42d710ee77405042ec6124a7c5c75145b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.040546,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.20c426",
+      "offset": 2147366,
+      "size": 3392,
+      "sha256": "cae581b3099ae16ff00bbb1c5afefa899cbea7b2f2a6aedbd0bb918c238c91a9",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.193519,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1fd3a7",
+      "offset": 2085799,
+      "size": 3317,
+      "sha256": "e7b23871cd3ad06418a06df14fb7fcb8c7ff98943f3f5274cb80aea154af0071",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.107779,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.210c51",
+      "offset": 2165841,
+      "size": 3269,
+      "sha256": "dfc86d29ad4b5d258d8df8d6e1a88de25e2b08b0b7900f5e2719646466b25ea8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.97786,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.220000",
+      "offset": 2228224,
+      "size": 3212,
+      "sha256": "0c31c2c3ac6592fca0499ac0663821bc94e8d69c648a493069a40ab94d70067e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.105701,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a4881",
+      "offset": 1722497,
+      "size": 3183,
+      "sha256": "ad30afb1fabdbb44366b1abe00a43795c8bb5f203a2c7888289bc05f3dd09325",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.069895,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.223bda",
+      "offset": 2243546,
+      "size": 3166,
+      "sha256": "6757496899ecb2403d1758d1a81850538f9fadee1b833da8b2d679cb9f66b9d9",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.149848,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2051ec",
+      "offset": 2118124,
+      "size": 3160,
+      "sha256": "bbe48e166a127df4fb9777d94b7dc4105419bf7ba3b14fcc817dac3767d95a22",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.981884,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f81ed",
+      "offset": 2064877,
+      "size": 3156,
+      "sha256": "0523a145049e9698381a06a8cd29ae9e0bf9b7a69afd7f8ea0d0feea7a08018b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.096119,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.21944e",
+      "offset": 2200654,
+      "size": 3154,
+      "sha256": "2d4aee305a5d56f4d92093fb8085369f3fa95db92b18cfceb676acade77963c1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.12207,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.21c255",
+      "offset": 2212437,
+      "size": 3116,
+      "sha256": "6569e6fd9d172daa2494e50d409f7f70f04c416833cbccb15d75a046bc316cfc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.900174,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0d0000",
+      "offset": 851968,
+      "size": 3115,
+      "sha256": "a4bfbb618252d8d3643679149da94d1e56e9530848d0f154b1f77050de5c3769",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.076471,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1d2988",
+      "offset": 1911176,
+      "size": 3112,
+      "sha256": "352343c0721ae99a33b0ea1d5b0525470474abfd5f28c7e184c34089835b2f79",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.24041,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2295a2",
+      "offset": 2266530,
+      "size": 3094,
+      "sha256": "e5b25da7adeda20e36a440087d7ed568faefca25ac7657b0a0f259b6b5d39058",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.056849,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0d96ea",
+      "offset": 890602,
+      "size": 3092,
+      "sha256": "b773ad8c3192976e3c695aabeb10a5cbd68398de43f5ee4a69db213ea3c185cb",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.046529,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c72b3",
+      "offset": 815795,
+      "size": 3077,
+      "sha256": "59474164c64733ef7e703b988a4b004b05c62c544529c0c988ad3a1cbbc40ba0",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.71666,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.208904",
+      "offset": 2132228,
+      "size": 3072,
+      "sha256": "7d6e92629c807d2069aab7b4713b234c069b24b327a743de61ca0eb8fc9963f8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.029907,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.23526b",
+      "offset": 2314859,
+      "size": 3062,
+      "sha256": "f81a97551fb57dab1f5e7deb8d05b9968c569bb087d54b097a96ba713e5f87bf",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.059989,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0a512c",
+      "offset": 676140,
+      "size": 3054,
+      "sha256": "2c596f5ccea9d6ffee075ed9bda1c76b06fefd0b897a8a4909c0a4f2f9dce524",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.781754,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c0000",
+      "offset": 786432,
+      "size": 3049,
+      "sha256": "e9f6d50df023964b57c7c43e1e979c78b3f0cdb272d30b2996da7370494bf4a7",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.877132,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1b8cff",
+      "offset": 1805567,
+      "size": 3048,
+      "sha256": "652553ff5f7ee13f3fc2ebdfcaa8e397e4c734d6e15a915837f162d1ffdc6540",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.003359,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e60d7",
+      "offset": 1990871,
+      "size": 3044,
+      "sha256": "9307befb982a4e5975f42f2c948fe93863fde70ef535ae8b27579bd8a00b3309",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.026353,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c2eef",
+      "offset": 798447,
+      "size": 3005,
+      "sha256": "e0f97605926b7b71f32e09b3ca8d138199528afce3f120087d23ca0ff94478d4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.184658,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.235f93",
+      "offset": 2318227,
+      "size": 2995,
+      "sha256": "24b780514e3667106ac077e5fe409258bc3692195508200618c665d572c54ab1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.091547,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.202ec1",
+      "offset": 2109121,
+      "size": 2989,
+      "sha256": "dfdfca0f3972768489c3189fda8ac06350c5b3a845b38164ec52e70f3d45d714",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.010705,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.22b66a",
+      "offset": 2274922,
+      "size": 2985,
+      "sha256": "c61671bf1f9b87107120c9cb401a3c9af56380105569fdbe9a9b461d5fb326cb",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.114436,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f6508",
+      "offset": 2057480,
+      "size": 2959,
+      "sha256": "cf74f22bae7ef4a63c8658c3b21cb59f3496f1df2cbf87b3a90c18e9ec55902e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.136152,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c63c7",
+      "offset": 811975,
+      "size": 2948,
+      "sha256": "0a71adc597bfd0a29e693655083568c00ca46a1e5c031f98c8fff410311760f8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.920629,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f5860",
+      "offset": 2054240,
+      "size": 2934,
+      "sha256": "fd1e7c6911a3aa6b159a1a84e65b5b7f26353adcdeccf448f26750bc5a4a174c",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.185171,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e543c",
+      "offset": 1987644,
+      "size": 2921,
+      "sha256": "9e237df03c598b93c10f60b023cd9899c7bf49ceb5b11c34803eef212d453719",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.086572,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.226595",
+      "offset": 2254229,
+      "size": 2918,
+      "sha256": "93200d76a36a88ca7736ad351ee7a04069bc27a15101e2f7ccde426735035715",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.879722,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.213b7e",
+      "offset": 2177918,
+      "size": 2903,
+      "sha256": "8adf9f8d45449c8e5bff7864306ad9625ab9ec126e6dd4fb1bd883751a83fdfd",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.851506,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1bcecd",
+      "offset": 1822413,
+      "size": 2893,
+      "sha256": "e4a414a1016a201bebf389a6485d24d10cda97a652b2b7811adadcf2104353fd",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.151277,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.238d00",
+      "offset": 2329856,
+      "size": 2893,
+      "sha256": "e4a414a1016a201bebf389a6485d24d10cda97a652b2b7811adadcf2104353fd",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.151277,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.214807",
+      "offset": 2181127,
+      "size": 2892,
+      "sha256": "b19cfa9617b847b6daff8fdcd41d5485b91e3d16331cad218b7660e09ef663ad",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.848525,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.230a66",
+      "offset": 2296422,
+      "size": 2890,
+      "sha256": "fce52bedb5dd83f4e8d4dfdec402b67066083ce8f2d4f96c3efd2927f341db8e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.017227,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1f2ef6",
+      "offset": 2043638,
+      "size": 2882,
+      "sha256": "160d60280c7bdddbf2b5b335b4e619855bfe69ba30664ef3a8ddadb57c3ebfab",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.286628,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e0b98",
+      "offset": 1969048,
+      "size": 2876,
+      "sha256": "61055de4fc80e626aac8c36abe7f0b6bc55b13fe3e2949f52bb088e844c66291",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.945415,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2316e2",
+      "offset": 2299618,
+      "size": 2871,
+      "sha256": "4ecc8f82934e58d56fcb3adea4221e4931047c6082ea255fea6a74e44727c129",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.923066,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1cbc42",
+      "offset": 1883202,
+      "size": 2869,
+      "sha256": "5a5a5b5eadbac5a4077c8041a80fedd5cba66ab15717c5abac27e2df0a103e96",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.73571,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.233793",
+      "offset": 2307987,
+      "size": 2865,
+      "sha256": "ce534b922389b55f3e07a6e85a2d9e2e8e757d9bb1e6038b06cbbe72d62041c2",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.058514,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0d85fb",
+      "offset": 886267,
+      "size": 2863,
+      "sha256": "b4ca200a80f2c4886832b151e4a424351904434e7d38e203472f5fe400c0ab1a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.762407,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1ba35b",
+      "offset": 1811291,
+      "size": 2856,
+      "sha256": "b128901a697c067819f9153077a0412702954ec385fe3108de53b9ec2b76bf8d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.15885,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.210000",
+      "offset": 2162688,
+      "size": 2847,
+      "sha256": "1ebf1116df430ba9e9e4c2a9518a403667ec75508f7f8e954b8771545d071555",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.091185,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e2d75",
+      "offset": 1977717,
+      "size": 2845,
+      "sha256": "c0e4ed95a14207905f3285726b191b6a19f3770631e163964b25b630c3d0c019",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.231755,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a61f5",
+      "offset": 1729013,
+      "size": 2830,
+      "sha256": "89bbf0f5f924e77a258e1497575db8b03af7b0cb33fef9ef2d2ba45c8b61b9ce",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.274212,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1fb077",
+      "offset": 2076791,
+      "size": 2825,
+      "sha256": "e0357be4bbd4064fb1a4f8b614bc4d799b246a2f5bda303c75252fcc9d8a22a0",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.99323,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1fa43f",
+      "offset": 2073663,
+      "size": 2822,
+      "sha256": "a38a8d44ed46c6d35cd39f4d491e65c60a687564e16afc6bc7d126bf896027b6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.849986,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1d676d",
+      "offset": 1927021,
+      "size": 2782,
+      "sha256": "675521bd0c1f3a489b5437ea09c0b1d02a104f83054d470c97793dccb37e7744",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.969254,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1ec6b9",
+      "offset": 2016953,
+      "size": 2778,
+      "sha256": "0102c97de312dbb7c5f964f6102961a054bc868593fbf68d576bf20c6087de03",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.881099,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0c8bb1",
+      "offset": 822193,
+      "size": 2774,
+      "sha256": "99e63c57ab56c1e15b1ef35f52b9e251074ce84f552bb4bcbb367fac57db18fc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.989327,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1dce6e",
+      "offset": 1953390,
+      "size": 2772,
+      "sha256": "7b6b2bc8413eebd3f77bfa291c8765ced4e61d96022579b695fcf9d05aad67d4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.876099,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e483b",
+      "offset": 1984571,
+      "size": 2767,
+      "sha256": "2accedb62d554a64cf4a7a0f548c63113ee1868fbbcd29babb1521c006e2cd22",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.145472,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.22245f",
+      "offset": 2237535,
+      "size": 2746,
+      "sha256": "7bf82730cb0581f0803b04ade8e20ec9e47447c59d1b1d8bfa0b9eadb4b8959e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.810793,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1cc8a9",
+      "offset": 1886377,
+      "size": 2742,
+      "sha256": "089fd492c3b1f83350506f9f8659188a38b0d7a2900e107cec1b3e1201dc2e48",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.320408,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.21b66f",
+      "offset": 2209391,
+      "size": 2740,
+      "sha256": "844c3397e9712d4233a7ee99b285cdc44da59581195b6f5f47784f63c3b90e22",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.958189,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e8771",
+      "offset": 2000753,
+      "size": 2736,
+      "sha256": "f731b2a18ed8eae0713f04900ad88cd7a55be4c39b9b58026b26f8c0647da41a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.163543,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.20ad85",
+      "offset": 2141573,
+      "size": 2736,
+      "sha256": "03209a4855ac984d12efb48ba27bb5a79df8d2b0449fa0f320077addefeb9a18",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.896493,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1b60f0",
+      "offset": 1794288,
+      "size": 2733,
+      "sha256": "1fa4c0f7a1404bceee305fc8057b4cc2894e7007469d7c2e8a05a328e8163c98",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.101996,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.209636",
+      "offset": 2135606,
+      "size": 2724,
+      "sha256": "26afc760bb69c529963e96d5421ec854cfeda8de2fd8ac25a5b2115877eed76a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.868502,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a5622",
+      "offset": 1725986,
+      "size": 2721,
+      "sha256": "a1c450de5c4b71da3d7846f2a61ab77be27b45d64814a71be7ed332fafbe3cfc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.240631,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.221895",
+      "offset": 2234517,
+      "size": 2712,
+      "sha256": "469b18cf532df6d2430a8400695f91d095026029b882cfe72592e29f9f4e26d6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.781047,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a84f5",
+      "offset": 1737973,
+      "size": 2703,
+      "sha256": "12c1cda796b66e94917465b07d821f34facb7b29ae0731cbdab5645482ad1286",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.150744,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.0d11eb",
+      "offset": 856555,
+      "size": 2697,
+      "sha256": "67656e071809959c11cc1357f6038cb204de437a741408b28355c8fd14e3cff4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.258257,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.236c78",
+      "offset": 2321528,
+      "size": 2695,
+      "sha256": "3ab5df2ad96ffbb27e663092619e9cf2bcc21d4bd902074a331b320ccf5cd01b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.852165,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.216961",
+      "offset": 2189665,
+      "size": 2694,
+      "sha256": "3999ad57fcb656f1e95f936f119bb21190aa549879d31f107cedd12e71d23235",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.745812,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2289ec",
+      "offset": 2263532,
+      "size": 2692,
+      "sha256": "fb6bf42c77bc23eac96f9acc44fd6d8fd64f2113da8913de4c697b6bdb5184dc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.890218,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a7943",
+      "offset": 1734979,
+      "size": 2688,
+      "sha256": "ce7f1a84985f3ecad9d3896359acc38850260d1e162b0f1a3897bb08704ffb46",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.984532,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.207d58",
+      "offset": 2129240,
+      "size": 2682,
+      "sha256": "9246bccdcb2fe856e04934cdd76c32c9ca46a2f33dd3da42650b28e7bcce5f44",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.25099,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1ce3b7",
+      "offset": 1893303,
+      "size": 2681,
+      "sha256": "7f77baebfb512ec10e441149dd0f674ea8ae164f1e4fce71b1814933966b8335",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.234773,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.23b39f",
+      "offset": 2339743,
+      "size": 2681,
+      "sha256": "7f77baebfb512ec10e441149dd0f674ea8ae164f1e4fce71b1814933966b8335",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.234773,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.21dad6",
+      "offset": 2218710,
+      "size": 2674,
+      "sha256": "964922cce0b09558e294fa55f82b60adaa4947bebc4bfab9dfd1588e52893582",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.825857,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c7e42",
+      "offset": 1867330,
+      "size": 2667,
+      "sha256": "53c680b478a410767802cde306bb1981babf8e70b0b4cba1a27bdfaa8685b2e1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.947398,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1aa69c",
+      "offset": 1746588,
+      "size": 2663,
+      "sha256": "d9d1eefbb54d3928085e76792025787ae921ec9ecce09448e628acb254788748",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.260998,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e0000",
+      "offset": 1966080,
+      "size": 2662,
+      "sha256": "9b360109e3f489a1ce4413bfd7a22329110321d8790f611f70a98316c6022376",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.873027,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1dc2dc",
+      "offset": 1950428,
+      "size": 2656,
+      "sha256": "10e18f2e413c93fbbe51ccfe010fa724081b05432c4ccc0905a1e13317415d7d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.993143,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1fe1ce",
+      "offset": 2089422,
+      "size": 2656,
+      "sha256": "b2b5c63f4be8f7e5b9c82ee1aaa9644edcb4ddfa2ea45d339cca41453fe96348",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.744468,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.23816e",
+      "offset": 2326894,
+      "size": 2656,
+      "sha256": "0ad1cedf05767680f5ca7a89da54e7f7180be01f3df94184e9d3284ec3d8cd89",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.271384,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.22304b",
+      "offset": 2240587,
+      "size": 2653,
+      "sha256": "81753a1561419fc9a0d97cba8d041b14f305a39aeda74278010196a43cba2a70",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.252983,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1dad8d",
+      "offset": 1944973,
+      "size": 2652,
+      "sha256": "618e4a5e419e7691241cd31ec2c5ba89a1776ee2d28e795ca5131346dc6ccf4f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.97152,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c0000",
+      "offset": 1835008,
+      "size": 2650,
+      "sha256": "2973dbf7172256b5c9b46f8f005cb4ed3c672018f32afb98de7ad5dbb45be595",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.817094,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c72b6",
+      "offset": 1864374,
+      "size": 2650,
+      "sha256": "db040f3cbd9d2396f4d2288eede64837869669664010a241004ae6faf9c24992",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.022054,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1fc81d",
+      "offset": 2082845,
+      "size": 2648,
+      "sha256": "fe5992dc010534aef88449c6a88b9970446963aaad3d81bab02705058d4c638a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.915353,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1b8183",
+      "offset": 1802627,
+      "size": 2634,
+      "sha256": "c65d340b6e50b1f507a99d43d881c334a71743ec58f028ed883dcd65a5763148",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.129371,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.20ddd9",
+      "offset": 2153945,
+      "size": 2633,
+      "sha256": "8845f34381e2a41e8390a27af31e08f45d46a4e5534574128aa12753c7292ad6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.308778,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c3e09",
+      "offset": 1850889,
+      "size": 2631,
+      "sha256": "8d91d843ff9ebc5684c52d3b83c43d94440dc9d9c60b0c97e7f94e2908da8e1e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.178646,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.20a20c",
+      "offset": 2138636,
+      "size": 2631,
+      "sha256": "84047557310854e2a40902c869d564b3460acf75a502e4ce5d4c859f1d99843d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.851235,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c9230",
+      "offset": 1872432,
+      "size": 2627,
+      "sha256": "1aae2029d6c33453fd53307678b4b52b26008e9035820956bf0208ce1643d1fa",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.930816,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2188e1",
+      "offset": 2197729,
+      "size": 2621,
+      "sha256": "f3f832dd5532956010a5ece4af703c60ddd83457c7ee1cfbfd07163f506fb54e",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.021596,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e9d5c",
+      "offset": 2006364,
+      "size": 2618,
+      "sha256": "2086d75920f8894648e95086599854e3cfcb279fc484030d66de147f51955b9b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.871591,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1fbcb2",
+      "offset": 2079922,
+      "size": 2617,
+      "sha256": "d739a34b6faee6d37d75190e3e7b744b8dfd1faa5f56db21fa55f7f95fb5c56b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.93177,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1ab235",
+      "offset": 1749557,
+      "size": 2610,
+      "sha256": "e2865bf32b06cd713ad5880c09abaa032a8b1272070f822469a09ad952b7afd4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.364809,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.202366",
+      "offset": 2106214,
+      "size": 2601,
+      "sha256": "6c0abf385297d912998569203ec33b2fcb5dcf4f83158388e2f2f700b0512143",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.887486,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2124e9",
+      "offset": 2172137,
+      "size": 2595,
+      "sha256": "77d84e61679604cef6b1d7d2062ec380ce70e3007413ee33ff28aac57e12ca66",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.035297,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c32bc",
+      "offset": 1847996,
+      "size": 2587,
+      "sha256": "3c30957df256ec126e386cb00f2dcf7662cc06670fa3a0ba59e357efd12fa805",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.149278,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.20d298",
+      "offset": 2151064,
+      "size": 2575,
+      "sha256": "d25b5360fa610e0e512f874c2dfb631c02c8116e727aeffa26b541cdc2e7e3cf",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.018371,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.21303e",
+      "offset": 2175038,
+      "size": 2574,
+      "sha256": "ee73aac409e92c2a507a7a4b366c1deb7c0432a0e0b9c1cdd1025560042171c5",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.82781,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.2046b3",
+      "offset": 2115251,
+      "size": 2567,
+      "sha256": "72d4d0367ea5eddcd2c7a861c1163f1a60173e12b6e9f48daf099a33864454c6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.044673,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a90b6",
+      "offset": 1740982,
+      "size": 2557,
+      "sha256": "52cc244d570b352bc147ebaad819d8bdc5f170327a2e862d48ca20751e8a07b9",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.213999,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1b7659",
+      "offset": 1799769,
+      "size": 2552,
+      "sha256": "bbae757ab73a5b24dd6ff23ed8f0bb4cec9152592055aaf7e8a9a118b82288f8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.104069,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a1dda",
+      "offset": 1711578,
+      "size": 2550,
+      "sha256": "0c01099c106c5a4ced39469f40d126cddeb60223df782a53577f50ad0a4e5a40",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.89638,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.21cfb3",
+      "offset": 2215859,
+      "size": 2545,
+      "sha256": "7e5e7f8ccda4d3e61b91527a01effe7ac3a708da4282954ce9d74bac429a1a6b",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.098341,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a3d61",
+      "offset": 1719649,
+      "size": 2542,
+      "sha256": "50e0e67f6c74716c3bb7ed2b724fe27ac5c43b8f6003889e025eb8154c0b2a3d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.075465,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1de57b",
+      "offset": 1959291,
+      "size": 2541,
+      "sha256": "46dd3f6623c1cd7cd87bce1d480e9314744c940bf17b871d2f3843aa2819724a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.59587,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1eddce",
+      "offset": 2022862,
+      "size": 2541,
+      "sha256": "c27e332eb29c9cf035ff1c1d8455f1d23c4aa8c929d07594be13825c5f54a696",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.606467,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c9da5",
+      "offset": 1875365,
+      "size": 2540,
+      "sha256": "a305adb66b010f2f2ebaba0e034c9df540aac48a0015261c884dce75942c76a3",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.925919,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.23234b",
+      "offset": 2302795,
+      "size": 2538,
+      "sha256": "eb50a88f45973029fe2a0026dbe2855cebe9d6f161d221f507d502364745b0df",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.208673,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.203ba0",
+      "offset": 2112416,
+      "size": 2529,
+      "sha256": "b55ab8ce2abf71c8a94f7620b233e3be4272d5ced1f02a70cc8d0e498022920d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.196086,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a6e35",
+      "offset": 1732149,
+      "size": 2524,
+      "sha256": "cbebdc380c3f8b7f0e2d2b47b5fb3d033700b841367b11b18836403ce20a28b8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.087522,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1bafb5",
+      "offset": 1814453,
+      "size": 2519,
+      "sha256": "bca4a1c0e4bf139009451f33d748e7e30660e10060271e2a73a14fba66801145",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.991155,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1ed2c5",
+      "offset": 2020037,
+      "size": 2519,
+      "sha256": "14dcf40902190d8c522d0dc9766b962afc4f0d47e7273c05ba38b7654aebdad4",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.824968,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1dda74",
+      "offset": 1956468,
+      "size": 2517,
+      "sha256": "b43fec17fadfd199848cea28ca887a2d6f2d042a3496519034ecf9622bb5afd6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.829467,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e7c77",
+      "offset": 1997943,
+      "size": 2504,
+      "sha256": "cf2afe067a7914583b91e129749d6bff655c456a246500359dcbde9ca11297a1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.026573,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.23a8a5",
+      "offset": 2336933,
+      "size": 2504,
+      "sha256": "cf2afe067a7914583b91e129749d6bff655c456a246500359dcbde9ca11297a1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.026573,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1d91a1",
+      "offset": 1937825,
+      "size": 2500,
+      "sha256": "0d2d99b39c6eed300c7309343adfdd75ad252198ade8b3dd6a2acfa055cc8ee8",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.993668,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c0b8c",
+      "offset": 1837964,
+      "size": 2488,
+      "sha256": "f4d40e44470ece0026cced518c15139862054e6e2fbb74c3920bad20e78cb4e7",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.090202,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1e2298",
+      "offset": 1974936,
+      "size": 2475,
+      "sha256": "ea14f04f216c5ca8e7d3a5fc917ee3aebcc090d226d0d244d27a97a476d19b0f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.055673,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.220dbe",
+      "offset": 2231742,
+      "size": 2469,
+      "sha256": "b78a8b49c3e05d3416ca9956e06c7c054c7361c6b5833455a8fa80499ea8e2f1",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.021278,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1c1fe7",
+      "offset": 1843175,
+      "size": 2456,
+      "sha256": "f471a9506507857f620f3f0beded5a13b495a5cd29a24ba94b99c3f3c562b07f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.914724,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a32a2",
+      "offset": 1716898,
+      "size": 2445,
+      "sha256": "4376641639beb08d5ad6cd75506a481541fe819388cb92d564ed07a1cebee664",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.901168,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.20b967",
+      "offset": 2144615,
+      "size": 2445,
+      "sha256": "1f104d9a984806833498b87b937d5768ae7cdc55eaf98de2e8b3bc73130ca101",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.173562,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1d1ecf",
+      "offset": 1908431,
+      "size": 2439,
+      "sha256": "f5e5e1283a9051ac538f9c328048ac6104b2fd45e9e1e6b18ceea05ebd2df49f",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.501891,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.1a9be5",
+      "offset": 1743845,
+      "size": 2437,
+      "sha256": "efe2859de72696f5f3956ffb75ea3efa9c63c78c856e4caa93702dbe9f7b91f6",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.220275,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.21a1d2",
+      "offset": 2204114,
+      "size": 2437,
+      "sha256": "ac0322db298557ad3e01a59a0b93ab5f68bc769bf947f406e101bf362b463b07",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.810433,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:07aa"
+      },
+      "verified": true
     }
   ]
 }

@@ -43875,6 +43875,1904 @@
         "inner_format": "font"
       },
       "verified": true
+    },
+    {
+      "id": "r2.lz7f.0e3b2a",
+      "offset": 932650,
+      "size": 7026,
+      "sha256": "77c7e7341f9ebf775062081764bfbc9bae3140b28f5fd30f3e5b92c96125d7ed",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 7.215545,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:0913"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.09b40d",
+      "offset": 635917,
+      "size": 460,
+      "sha256": "5b8014ffc32cc84842ef8d69e6a87516c93dbda1acc6b38b1a5e8639f1480b34",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.814223,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:0913"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.09b5d9",
+      "offset": 636377,
+      "size": 450,
+      "sha256": "ef48bfda3b03001e3b4697f9ed7b53ff7724362d8b2399b7d2df660e0a5bfbd9",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.764282,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:0913"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.09b09a",
+      "offset": 635034,
+      "size": 446,
+      "sha256": "8d17e95eabbcd66b784105435e988d11aa80aac3921294af268be8c7a8343f45",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.784709,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:0913"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.09aee2",
+      "offset": 634594,
+      "size": 440,
+      "sha256": "a4ec30e8cbe7b5cb01390dc5bba2043d82de01a54ae983c04930acc82fc7317a",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.879041,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:0913"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.09b258",
+      "offset": 635480,
+      "size": 437,
+      "sha256": "f28143b761f296090589bf5ce4931f35e930d6126eb2fb238112131d91f43392",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 6.693364,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:0913"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lz7f.053289",
+      "offset": 340617,
+      "size": 201,
+      "sha256": "56a72d52187e4e4772b54f04d2f6d1f4d01e29a8e85478eb71c6a4679f70969d",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-rle-7f",
+      "entropy": 4.901597,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-rle-7f"
+        },
+        "inner_format": "other",
+        "evidence": "Self-delimiting ws-lz-rle-7f (0x7f 0xff) verified via ram:4000:0913"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3d4786",
+      "offset": 4016006,
+      "size": 23882,
+      "sha256": "aab19d9330b07c85b9ea8b9b736bd0edec976e01bcedc264a57b9c192943fea6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.080307,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3d0016 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3da4e1",
+      "offset": 4039905,
+      "size": 16002,
+      "sha256": "467a8642c9ae14b1541ae860bace7ba584d4edf66c275de86d5c03183e6fc46f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.653591,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3d0021 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3d002c",
+      "offset": 3997740,
+      "size": 9300,
+      "sha256": "dc503dcc3e91de9ced2ae32a4294bb685c891579c08deb147044ab607270077e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.138797,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3d0000 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3d2480",
+      "offset": 4007040,
+      "size": 8966,
+      "sha256": "27a1bbabdadaa627450605ac0dc00d9c3b7f8da2d7389b310b80cd0d7ea8fa4f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.727081,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3d000b -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f3d27",
+      "offset": 4144423,
+      "size": 4904,
+      "sha256": "c129d98f0c27153af4a9a54883e6df76b41831dbab61e621df44189a03657ae7",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.390773,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f0058 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f3067",
+      "offset": 4141159,
+      "size": 3264,
+      "sha256": "864cfa30dd35f25a3ce4297ce1ff4d45d3fe01ee06bd2af34f76e01468726a0e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.25134,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f004d -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f24c9",
+      "offset": 4138185,
+      "size": 2974,
+      "sha256": "587da5e784bc8b6db93c73d2f5f8f336b2e1e1409adc5937611228d835135113",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.792366,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f0042 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f1951",
+      "offset": 4135249,
+      "size": 2936,
+      "sha256": "81bd6cf9ee16dce81cbe2396f3cae2102570277aff9f63433edb115b20742b2d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.751254,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f0037 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f1279",
+      "offset": 4133497,
+      "size": 1752,
+      "sha256": "c801962b488566bf76239510b2d3df04dca420b3f89a239cb4f199f243be8152",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.198284,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f002c -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f024d",
+      "offset": 4129357,
+      "size": 1676,
+      "sha256": "db71ccb14388371954b763e870b825a9034e289a545774b9906f6f39d3c3bd97",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.601526,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f000b -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f08d9",
+      "offset": 4131033,
+      "size": 1476,
+      "sha256": "fb18ec50f074b54a5ae575b3b403eb396c4a00682635de468ebd5eebc6760634",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.637624,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f0016 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.0139fb",
+      "offset": 80379,
+      "size": 1152,
+      "sha256": "10c0bfb97390e651970b661d13b8cb7eaf8547be55238c52955df1a882091651",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.669391,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x37112b (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.013e7b",
+      "offset": 81531,
+      "size": 1152,
+      "sha256": "bb98f521b5c27255d9c79b86da3ee32217205bc0ef34aebc2fce2ec7ee456b0f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.65876,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x37128f (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.0142fb",
+      "offset": 82683,
+      "size": 1152,
+      "sha256": "f87bf819522c3c3d454fb4a80f724792df536e913fd554318df95e9ba5c97c56",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.657875,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3712f7 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.01477b",
+      "offset": 83835,
+      "size": 1152,
+      "sha256": "cee6460a30e85866549f288de6988ab5ecee173740556cbb191349fc75b4cb93",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.586467,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x37115b (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.014bfb",
+      "offset": 84987,
+      "size": 1152,
+      "sha256": "cd23c101903741e7a6ae353fa7d840e48a32e1b9f5f6c2e0c6fd208370f852e2",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.602193,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3712bf (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.01507b",
+      "offset": 86139,
+      "size": 1152,
+      "sha256": "d1f34ad78f3826bec93db79cc0abacfe4b9adc4ea145d2d001190f988a441e9a",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.621007,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371327 (kind=1, cnt=0x240)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f0e9d",
+      "offset": 4132509,
+      "size": 988,
+      "sha256": "347270b2aee4269e6af75079235ad9318a20580e83c3e9d500c46b8bbd9ce46c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.909347,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f0021 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f504f",
+      "offset": 4149327,
+      "size": 609,
+      "sha256": "b222308553aff916a2563dd15bc47544d2e12c5d7cd10340c4db463918d09424",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.248526,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f0063 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.02c91f",
+      "offset": 182559,
+      "size": 484,
+      "sha256": "5555b0fdccef5a85632aebf9b9e1eded7283517a975a95b79e9a873c53f71bcc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.37322,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x378eec (kind=3, cnt=0x79)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.02cb03",
+      "offset": 183043,
+      "size": 484,
+      "sha256": "5555b0fdccef5a85632aebf9b9e1eded7283517a975a95b79e9a873c53f71bcc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.37322,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x378f1d (kind=3, cnt=0x79)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.02cce7",
+      "offset": 183527,
+      "size": 484,
+      "sha256": "73fb09ffde052c6f15b47f55579d9e946c2738310d2fb7cbc577f2ee3453551d",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.369088,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x378f4e (kind=3, cnt=0x79)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.02cecb",
+      "offset": 184011,
+      "size": 484,
+      "sha256": "5555b0fdccef5a85632aebf9b9e1eded7283517a975a95b79e9a873c53f71bcc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.37322,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x378f7f (kind=3, cnt=0x79)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.02d0af",
+      "offset": 184495,
+      "size": 484,
+      "sha256": "21131c05f10f2c8d05e30f7e2944c70162b83d353ec9f9ac0d9c532b3221ba77",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.399458,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x378fb0 (kind=3, cnt=0x79)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.02d293",
+      "offset": 184979,
+      "size": 484,
+      "sha256": "5555b0fdccef5a85632aebf9b9e1eded7283517a975a95b79e9a873c53f71bcc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.37322,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x378fe1 (kind=3, cnt=0x79)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.02d477",
+      "offset": 185463,
+      "size": 484,
+      "sha256": "5555b0fdccef5a85632aebf9b9e1eded7283517a975a95b79e9a873c53f71bcc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 5.37322,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x379011 (kind=3, cnt=0x79)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.3f00b0",
+      "offset": 4128944,
+      "size": 413,
+      "sha256": "33b5d2f3a9229bc542a427a3d5b8ff015d0b701cc713578457615cf8bee0b1c5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.056669,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor @ 0x3f0000 -> ram:e000:01f7"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.273712",
+      "offset": 2570002,
+      "size": 312,
+      "sha256": "4c417271c74a7b447dd7a69cd1315072373b278718ea9a48de01abaae48a48c1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.249742,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x34359c (kind=1, cnt=0xd0c)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k1.27384a",
+      "offset": 2570314,
+      "size": 312,
+      "sha256": "55eb9ab849b5532cb0a1016a6dd9cbe6b43a0150a2f2248d0ecbe452b8ceac7f",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.610745,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3435cc (kind=1, cnt=0xd0c)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.0559b5",
+      "offset": 350645,
+      "size": 256,
+      "sha256": "52d3f07f2c5e97bdcb350f30010c34e26c4407990aab48cdf2452e10a7da100a",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.804229,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x357454 (kind=3, cnt=0x40)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.0266b9",
+      "offset": 157369,
+      "size": 216,
+      "sha256": "bfcbc1d65c21734e08c21cf0d424b1368d3e574b3c626fa1e8b49215a84592bc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.555617,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371b85 (kind=3, cnt=0x36)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026965",
+      "offset": 158053,
+      "size": 180,
+      "sha256": "3af3ec428d438886e0fdf852ce7a31e99f7e5c74d784842d719de4bf6340e42b",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.372963,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3717ed (kind=3, cnt=0x2d)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.0267fd",
+      "offset": 157693,
+      "size": 156,
+      "sha256": "51990a3fe59dee6a84be837eb42045b91c2f7ae229ae0f2c8a1b1d2909c86796",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.642701,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371be7 (kind=3, cnt=0x27)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026899",
+      "offset": 157849,
+      "size": 156,
+      "sha256": "19ebc2a65cf9d793b8b2b49e6dd23b975e8d8052ff8b80365bae0e0dc219444c",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.652535,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371c18 (kind=3, cnt=0x27)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.0531b9",
+      "offset": 340409,
+      "size": 144,
+      "sha256": "b27a9937d1d1c57b42ed56c8721520204254248f27754f5fa3f9a0ec2abe1bc5",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 1.508229,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x373242 (kind=3, cnt=0x24)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.08007b",
+      "offset": 524411,
+      "size": 144,
+      "sha256": "b9deaf599a5a71470d27e6322058c92f6e26b9b459123f2909966ae0e351f9c1",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 1.707791,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x346479 (kind=3, cnt=0x24)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026635",
+      "offset": 157237,
+      "size": 132,
+      "sha256": "e69d6b7a27e09fbbc9135ced7d7b2520c8f63965b79dca759ad98d00406e80f4",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.42386,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371b54 (kind=3, cnt=0x21)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.00bad3",
+      "offset": 47827,
+      "size": 128,
+      "sha256": "9dae5400bba976ef2a5098b05c9b86958f84ca2ae68077eaea9fec2bc4efc6dd",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.37883,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x344b7d (kind=3, cnt=0x20)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.04df98",
+      "offset": 319384,
+      "size": 128,
+      "sha256": "30210e8f4a00905e83e7eb4d6c570406fa5bcc855b4a6605c911af1a0263262a",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.457134,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x370781 (kind=3, cnt=0x20)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.082c6e",
+      "offset": 535662,
+      "size": 120,
+      "sha256": "9466188923ff2211578411441446b72b1c5fca444d18d4dce5c4dfa4ef82f0e3",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.045211,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x345ccf (kind=3, cnt=0x1e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.082ce6",
+      "offset": 535782,
+      "size": 120,
+      "sha256": "7904d1ddb4a1cb5b6664df328ee0be676938a4c6ff5b82d48c36b66c8105edd5",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.295659,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x34678f (kind=3, cnt=0x1e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.082d5e",
+      "offset": 535902,
+      "size": 120,
+      "sha256": "999ee324658df0b85ca66d69a0c6c2580a3b7f741bbe4d8af9f8ba3f428e7c5f",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.295659,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3467f7 (kind=3, cnt=0x1e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.08327a",
+      "offset": 537210,
+      "size": 120,
+      "sha256": "9f928e8e60d1858cef817c5e6cd397c6c90cefa229da732232c074ed3e3f447f",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.736837,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x345d2d (kind=3, cnt=0x1e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.0832f2",
+      "offset": 537330,
+      "size": 120,
+      "sha256": "8d23f8a6485c4cbd038a77bd2b11ee506e9010d659f288bddb46c104a5845505",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.00383,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3467bf (kind=3, cnt=0x1e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.08336a",
+      "offset": 537450,
+      "size": 120,
+      "sha256": "f85c3258385c24999e8ba05b43fef1c9d08d36281032fdf340aa70c7fddf568c",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.00383,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x346827 (kind=3, cnt=0x1e)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026791",
+      "offset": 157585,
+      "size": 108,
+      "sha256": "a2c5e63b69d6a0886bdc46cee6907f6ee3c69504292b97870f4a00e6650336ee",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.243275,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371bb6 (kind=3, cnt=0x1b)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026515",
+      "offset": 156949,
+      "size": 96,
+      "sha256": "388f2dab65338e6287c2e3e13e4418a23124fb5cd846735e3152274e4157aa6f",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.292481,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371ac1 (kind=3, cnt=0x18)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026575",
+      "offset": 157045,
+      "size": 96,
+      "sha256": "3d82af5badd906180f981b601e284e73c3b3f084858e319dec7289d2f44168f6",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.292481,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371af2 (kind=3, cnt=0x18)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.0265d5",
+      "offset": 157141,
+      "size": 96,
+      "sha256": "60309aa18ccee2a34da1712995894812e1e55b4aee7069d0d42421b731cd651e",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 4.19812,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371b23 (kind=3, cnt=0x18)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.0233af",
+      "offset": 144303,
+      "size": 60,
+      "sha256": "d0ad5bbc2dc6392abc645508e14e1c2c2ef6bd3937940c0c6753289aa4eb61bd",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.562198,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3717bf (kind=3, cnt=0xf)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.055610",
+      "offset": 349712,
+      "size": 56,
+      "sha256": "a778fcddbd49fe74f0b97b4e983b39a8d200a284e121935895b772389ceb646d",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.489047,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x357892 (kind=3, cnt=0xe)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.012d69",
+      "offset": 77161,
+      "size": 32,
+      "sha256": "c074ac538c3d3f66c69162ff37ea5860738bd2ba3a60122d4b7e78978c92ecb3",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.9375,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3480ce (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.012d89",
+      "offset": 77193,
+      "size": 32,
+      "sha256": "1dee5002352dfaf64f1d885c2a219f8674b5e01a30fb741dd533df6a3f0a47bc",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.4375,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3480ff (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.012da9",
+      "offset": 77225,
+      "size": 32,
+      "sha256": "5ee2300e9dc21d183328027e452dcf52f1440bed80b7d4edfa3f7c1028b6b908",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 2.828535,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x348130 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.012dc9",
+      "offset": 77257,
+      "size": 32,
+      "sha256": "89d5bb1d324d1053322a19968104f5f5407db76d90f8cc5fb92bbf6e828e0f34",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.176109,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x348161 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.012de9",
+      "offset": 77289,
+      "size": 32,
+      "sha256": "a7f43b1eb4c8b4a07b79f28c222db99e30249f4f68fc31d2d2d9e3055425669b",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.387199,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x348192 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.012e09",
+      "offset": 77321,
+      "size": 32,
+      "sha256": "ac5dff43fb5b0f7fe1e24a938c1dc69fd751063aeee655d56f08205917a9fa61",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3481c2 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f2d6",
+      "offset": 127702,
+      "size": 32,
+      "sha256": "e195eeb72bb1c28c28d93519020960cbf622136ee3fc80c03e3147dab2091818",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.32782,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3584c2 (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f2f6",
+      "offset": 127734,
+      "size": 32,
+      "sha256": "1e79a376575a59c5b1a0da61bf995dede9059abba5efed6c12838eefc1b7a9fc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.32782,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358b7e (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f316",
+      "offset": 127766,
+      "size": 32,
+      "sha256": "f5452f1145a6ef9a8cb5f5eb5a134b84fc2068b7ce23714c84efa3e97603acbd",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.41391,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3584f0 (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f336",
+      "offset": 127798,
+      "size": 32,
+      "sha256": "dcab1ed02bd00357109e1f37b40dfd11026eca1d49f14250dadb742db3fa397d",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.41391,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358baf (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f356",
+      "offset": 127830,
+      "size": 32,
+      "sha256": "20c99a1913e7daef36a81507a820027fec76b4eb42c7d4a10436870a5b267fca",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.25,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x35851e (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f376",
+      "offset": 127862,
+      "size": 32,
+      "sha256": "671b8d90c92366dda11b2d6a5ab56f2591d816fb09480b0c80e0101aa57b5f07",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.25,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358bdf (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.053249",
+      "offset": 340553,
+      "size": 32,
+      "sha256": "f98814d4b595d63e50404ac3f2d4e756551a5c3faa7957d05d281bd15a5f26a4",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.030639,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x373214 (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.055548",
+      "offset": 349512,
+      "size": 32,
+      "sha256": "0e93fc6cd5f0d0f567e4fc95b0b841bbe6288b71b3b44cc3b754847c983757b8",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.01532,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x357676 (kind=3, cnt=0x8)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.08fa75",
+      "offset": 588405,
+      "size": 32,
+      "sha256": "ad421c0b629fd0a63e1a4231893423378f9419fa88fc106d7d2cff093ab70250",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.125,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3469f4 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.08fa95",
+      "offset": 588437,
+      "size": 32,
+      "sha256": "aa81d849881b2a96aa6e51c6aa050f86bf1993d218772e72d37a571cc00885d8",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.32782,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3469c3 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.08fab5",
+      "offset": 588469,
+      "size": 32,
+      "sha256": "8c33359f8ea322ad8579387280be7bac2e7038c135b18023e9498f04c5ad0b8e",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x346992 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.08fad5",
+      "offset": 588501,
+      "size": 32,
+      "sha256": "3cefc3df22eb80348b8238c1f8bcf76df3e7a76d9055811c401e99c969bc47fe",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x346961 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.08faf5",
+      "offset": 588533,
+      "size": 32,
+      "sha256": "5d12b4c596623f4accd4a85ec527a7fa8b3adefca5937587f293178016991c67",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x346930 (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k4.08fb15",
+      "offset": 588565,
+      "size": 32,
+      "sha256": "13ba5ae01ed17cf755da8870bc3f28c7ac502f9f987764673275a7ffd47d32c6",
+      "status": "mapped",
+      "format_id": "ws.palette.rgb444",
+      "entropy": 4.47641,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "palette_format": "rgb444"
+          }
+        },
+        "inner_format": "palette",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x3468ff (kind=4, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f256",
+      "offset": 127574,
+      "size": 16,
+      "sha256": "68ccddb049dc8346351613ad4df11be941ff174422132f88cb0a549279871f3c",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358466 (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f266",
+      "offset": 127590,
+      "size": 16,
+      "sha256": "badd1a158f5ab9db4a4985d7aa722983a7b35961b9504c98728fea1334b7943d",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358b1c (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f276",
+      "offset": 127606,
+      "size": 16,
+      "sha256": "de8fc4e8a00728aa5616dc6dd52c01e3e90918e4e047682b95854a50291378d4",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358494 (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f286",
+      "offset": 127622,
+      "size": 16,
+      "sha256": "e7453fb8c905580f5036ddeb575696c9bbf5cd8caa80b39911d9e0517078a8bd",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358b4d (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f296",
+      "offset": 127638,
+      "size": 16,
+      "sha256": "326c1afd3b4bbe563a2207f48c9b2ad4443117af6f4acd81d6b47c9e6a4679c8",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x35840a (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f2a6",
+      "offset": 127654,
+      "size": 16,
+      "sha256": "cd88328a45e1574b5ce594a25315ff0a425113661a8f374116283cf83c1230fc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358aba (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f2b6",
+      "offset": 127670,
+      "size": 16,
+      "sha256": "634337ccce5ca03ceeda7e969e8452d4ddadeecfd59153da6bcf0bfeb4fd3d2d",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358438 (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f2c6",
+      "offset": 127686,
+      "size": 16,
+      "sha256": "91e3a93bfdaf427d4b8ffbdb22ffe8f13e88a51793b1dfe14ad34a1ec2d7b8d5",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x358aeb (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.01f396",
+      "offset": 127894,
+      "size": 16,
+      "sha256": "c5214f8672580e2f12a0958401a5ed8a684f8af8c6b2d63b3aea6eb068845ad8",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.5,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x35854c (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026935",
+      "offset": 158005,
+      "size": 16,
+      "sha256": "acd6b046520f48a5172c7420dc2b32eda88725f70d6e60a37a7e11328fe9748e",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371caa (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026945",
+      "offset": 158021,
+      "size": 16,
+      "sha256": "14efe72eedc9791dbf684c2ef82257fe6e8f4c80733d044b44f20009b6228081",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371c7a (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.026955",
+      "offset": 158037,
+      "size": 16,
+      "sha256": "53660800fff4dbedbecfaf5af2ac746641320b7c7fb2ff9a04c89d0555caddca",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x371c49 (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.08006b",
+      "offset": 524395,
+      "size": 16,
+      "sha256": "46d610a47f70054b0ab44d73f55dd86b3971f8125060ea6bb87103fc89f40c4c",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 3.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x345659 (kind=3, cnt=0x4)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.044a78",
+      "offset": 281208,
+      "size": 8,
+      "sha256": "3c23581f3b1fa2ba2e001fe0ff8199c72604ce36dd665966587e21ee6bb737cd",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.25,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x376649 (kind=3, cnt=0x2)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.055540",
+      "offset": 349504,
+      "size": 4,
+      "sha256": "8d3bd1862f93fa29704cda49ea5298189b166b7ca80e9b592c5ab34d1f9d679e",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x356e91 (kind=3, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.access.k3.055544",
+      "offset": 349508,
+      "size": 4,
+      "sha256": "46071811185d862c359a2855fbecb61531db50f7381e27157e5beb56e17ee3bc",
+      "status": "mapped",
+      "format_id": "ws.sprite-table.ws-oam",
+      "entropy": 2.0,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-oam"
+          }
+        },
+        "inner_format": "sprite-table",
+        "evidence": "CALL FAR ram:4000:0b2d @ 0x356f38 (kind=3, cnt=0x1)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.tbl.b63",
+      "offset": 4128768,
+      "size": 110,
+      "sha256": "a8b12193e758a857cbaee379f02405b2a2cd8edf4ca4bf1b0549b8a678360aad",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.245271,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor table (10 entries)"
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.varb.tbl.b61",
+      "offset": 3997696,
+      "size": 44,
+      "sha256": "812023469d28f1c137569690890e81c59d004d33db1c02eed29ff0220ac36fd7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.856492,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Access SDMA Variant-B 11-byte descriptor table (4 entries)"
+      },
+      "verified": true
     }
   ]
 }

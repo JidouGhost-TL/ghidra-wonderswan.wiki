@@ -7848,6 +7848,66 @@
         "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
       },
       "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.290caa",
+      "offset": 2690218,
+      "size": 35165,
+      "sha256": "bb808b222394b677cf56f17a65b47460f6931972b78725a5b0da734aab29df5d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 3.977435,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #2 from 8B linked-list table @ 0x3557ac (BANK_ROM0=0xe9, len=35165B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.299607",
+      "offset": 2725383,
+      "size": 24870,
+      "sha256": "8f1dd41294322c3317f62ca87dad244ac06c1ee9a7163fea7f7adeb3bd72b299",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.725855,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #4 from 8B linked-list table @ 0x3557ac (BANK_ROM0=0xe9, len=24870B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.290142",
+      "offset": 2687298,
+      "size": 2920,
+      "sha256": "b4c9a403655c66303f0b467aa8a9d8a65b1cfc451e03a96a4dd54b63bff30586",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.547804,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x3557ac (BANK_ROM0=0xe9, len=2920B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
     }
   ],
   "free_space": [

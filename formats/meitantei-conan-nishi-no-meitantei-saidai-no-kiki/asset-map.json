@@ -180,6 +180,46 @@
         "evidence": "Exact 64B PPU tilemap (base=0x0800, off=0x0BC0) match from f24_progress_002@f600."
       },
       "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.039805",
+      "offset": 235525,
+      "size": 19373,
+      "sha256": "85071e578c4be598d0496415bb64ceddb894321b007f4967a5b9ad2936c463b2",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.464059,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #1 from 8B linked-list table @ 0x03621a (BANK_ROM0=0xe3, len=19373B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.03622a",
+      "offset": 221738,
+      "size": 13787,
+      "sha256": "7132a3c7bb37f0bb332499b152a7e073447b78bfb875e2dc129685a4fb2cb79e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.072627,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x03621a (BANK_ROM0=0xe3, len=13787B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
     }
   ],
   "free_space": [

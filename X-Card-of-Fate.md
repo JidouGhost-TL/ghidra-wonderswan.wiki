@@ -106,18 +106,21 @@ Save code (segment:offset): writes `5000:7ebc`.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extracting the listed samples.
 
-**What the map covers:** Three unsigned 8-bit PCM sample ranges (4,992, 16,109 and 10,055 bytes; 31,156 bytes in all) observed being read in full through the console's sound DMA unit. The current map revision includes 141 verified entries in total (16 tile sets, 4 tilemaps, 113 palettes and 8 sampled sounds), spanning 81,417 ROM bytes, plus 16 free-space ranges (281,600 bytes).
+**What the map covers:** Verified map with 880 non-overlapping entries (17 tile sets, 161 tilemaps, 168 palettes, 49 sprite tables, 17 sampled sounds, 1 data table and 467 compressed streams), mixing uncompressed ranges with ws-lz-rle-7f compressed entries, spanning 2,085,314 ROM bytes, plus 16 free-space ranges (281,600 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 16 |
-| Tilemaps (screen layouts) | 4 |
-| Palettes | 113 |
-| Sampled sounds | 8 |
+| Tile sets | 17 |
+| Tilemaps (screen layouts) | 161 |
+| Palettes | 168 |
+| Sampled sounds | 17 |
+| Data tables | 1 |
+| Sprite tables | 49 |
+| Other | 467 |
 
-Together the entries span 81,417 of the ROM's 4,194,304 bytes.
+Together the entries span 2,085,314 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 96,157 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 496,662 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/x-card-of-fate/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `66b617d5`, SHA-256 `ad47459e90ff650d7b9f3d6b997330bc9c74511a6ec313b69c5f0b29303a8f6d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -126,7 +129,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map uses 6 kHz as a provisional sample rate; the driver's exact playback rate, in-game trigger cues and mixed audio output remain unverified.
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Link play
 
@@ -154,14 +157,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 89.8 KiB (91,928 B) | 2.19% |
 | Runtime-only code | 6.0 KiB (6,158 B) | 0.15% |
-| Decoded assets | 79.5 KiB (81,417 B) | 1.94% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 467.8 KiB (479,052 B) | 11.42% |
-| Runtime-read unmapped data | 292.2 KiB (299,178 B) | 7.13% |
-| Unmapped ("Dark Matter") | 3,160.7 KiB (3,236,571 B) | 77.17% |
-| **Accounted total** | **643.1 KiB (658,555 B)** | **15.70%** |
+| Decoded assets | 2,036.4 KiB (2,085,312 B) | 49.72% |
+| Mapped raw assets | 0.0 KiB (2 B) | 0.00% |
+| Free space / padding | 466.7 KiB (477,900 B) | 11.39% |
+| Runtime-read unmapped data | 27.5 KiB (28,125 B) | 0.67% |
+| Unmapped ("Dark Matter") | 1,469.6 KiB (1,504,879 B) | 35.88% |
+| **Accounted total** | **2,598.9 KiB (2,661,300 B)** | **63.45%** |
 
-Largest unmapped block: `0x040000` (128.0 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 467.8 KiB.
+Largest unmapped block: `0x150000` (62.8 KiB, tile graphics); free space: 466.7 KiB.
 
 ## Technical notes
 

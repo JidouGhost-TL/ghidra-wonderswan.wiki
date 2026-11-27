@@ -21,15 +21,16 @@ Emulator screenshots of the unmodified game, from power-on and the first menus. 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 3 non-overlapping entries (3 data tables), stored uncompressed, spanning 48 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 11 non-overlapping entries (8 sampled sounds and 3 data tables), stored uncompressed, spanning 29,646 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
+| Sampled sounds | 8 |
 | Data tables | 3 |
 
-Together the entries span 48 of the ROM's 1,048,576 bytes.
+Together the entries span 29,646 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 1,525 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonderswan-handy-sonar/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d4188811`, SHA-256 `9b35301b9ba78820899f2a24ddcf01c8864ef8dc5bc8687072de2450bcf53407`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 6,719 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonderswan-handy-sonar/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d4188811`, SHA-256 `9b35301b9ba78820899f2a24ddcf01c8864ef8dc5bc8687072de2450bcf53407`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -38,7 +39,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sound
 
@@ -63,11 +64,11 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 12.9 KiB (13,253 B) | 1.26% |
 | Runtime-only code | 0.8 KiB (786 B) | 0.07% |
-| Decoded assets | 0 B | 0.00% |
+| Decoded assets | 28.9 KiB (29,598 B) | 2.82% |
 | Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
 | Free space / padding | 521.5 KiB (534,007 B) | 50.93% |
-| Unmapped ("Dark Matter") | 488.8 KiB (500,482 B) | 47.73% |
-| **Accounted total** | **535.2 KiB (548,094 B)** | **52.27%** |
+| Unmapped ("Dark Matter") | 459.8 KiB (470,884 B) | 44.91% |
+| **Accounted total** | **564.2 KiB (577,692 B)** | **55.09%** |
 
 Largest unmapped block: `0x0a0000` (54.0 KiB, compressed / dense); free space: 521.5 KiB.
 

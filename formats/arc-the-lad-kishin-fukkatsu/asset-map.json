@@ -8790,6 +8790,1216 @@
         "evidence": "Bandai/TOSE bank-local u16 offset table (4 entries, bank 0x7e)."
       },
       "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e7c89",
+      "offset": 7240841,
+      "size": 9318,
+      "sha256": "63a2399adb4749e95e2c1fc9e588157145e5c95d5495dc6dc54b4b0747291ac1",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.269416,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #10 @ 0x7c87; 9318B -> 13280B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f39dc",
+      "offset": 6240732,
+      "size": 8637,
+      "sha256": "d94bcff1e6edbc9ee812c4505cba58c3e4f302c24581ef6cbd8fed92df2f9a22",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.26484,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #3 @ 0x39da; 8637B -> 12736B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f19af",
+      "offset": 6232495,
+      "size": 8235,
+      "sha256": "da1863f5605e27762389f651665a9224b99ce17cac79770fde9ec4a3fb7bb2c8",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.179652,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #2 @ 0x19ad; 8235B -> 13728B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.584447",
+      "offset": 5784647,
+      "size": 7583,
+      "sha256": "6aa556f9ba51492b4603b6206a94c7852235edac82329d81c4045245f9e278a7",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.133713,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #7 @ 0x4445; 7583B -> 13664B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e0545",
+      "offset": 7210309,
+      "size": 7479,
+      "sha256": "c1ef742e9b95d0133f47f42b9b1b58d6d8048dc62597ed9a2d3cdff259088011",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.268219,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #1 @ 0x0543; 7479B -> 10272B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f8678",
+      "offset": 6260344,
+      "size": 6911,
+      "sha256": "4e236cbe59da0a64115f43c6d3138fe8a0ccd247abfeb477307c631c6b1d6a7b",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.342185,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #7 @ 0x8676; 6911B -> 13760B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5fcc66",
+      "offset": 6278246,
+      "size": 5813,
+      "sha256": "a67c3e0798d04c5754045f23777e2ea40ae8462601a238b67abd676228692b87",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.137625,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #10 @ 0xcc64; 5813B -> 10784B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f0032",
+      "offset": 6225970,
+      "size": 5776,
+      "sha256": "f31e53168eaf29dd742c0752abf71014c3efae8f06f29860822f240e78a05d8a",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.941701,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #0 @ 0x0030; 5776B -> 10528B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5fb697",
+      "offset": 6272663,
+      "size": 5581,
+      "sha256": "7768dbca6961f05b0745c7c37fbf1cb594f7fa05b3963e7691b30fe2683d8c62",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.345451,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #9 @ 0xb695; 5581B -> 13856B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f70ef",
+      "offset": 6254831,
+      "size": 5511,
+      "sha256": "6d6181d0131498315df1eed72a4a3950f1e7797e64feb152611be73de5f606b9",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.319618,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #6 @ 0x70ed; 5511B -> 11424B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5fa179",
+      "offset": 6267257,
+      "size": 5404,
+      "sha256": "c329c0e0b6545fc49786ec7324a2666742cf628c19276d80f18969ac6ea4ab70",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.376397,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #8 @ 0xa177; 5404B -> 13760B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6ea0f1",
+      "offset": 7250161,
+      "size": 5261,
+      "sha256": "96537e31b7c7d8cd503ce7ae28009fceea32931680235112325029ec3a436518",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.211551,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #11 @ 0xa0ef; 5261B -> 9376B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.58b1db",
+      "offset": 5812699,
+      "size": 4822,
+      "sha256": "b9c18325cde7ee3de5a1cda4637af948bf6666263df9bb04200df378c45b5da5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.193437,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #15 @ 0xb1d9; 4822B -> 11712B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e227e",
+      "offset": 7217790,
+      "size": 4439,
+      "sha256": "961e51a2fec43bdcdb154d317892565bb29c8bf1d8598631cebeadfcca4d2c83",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.134502,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #2 @ 0x227c; 4439B -> 6752B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.58c6a2",
+      "offset": 5818018,
+      "size": 4433,
+      "sha256": "e0deb2042c20e399ef5b3751de180c2e824edf1b1dd3b30b98c0fea881a7934d",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.900281,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #17 @ 0xc6a0; 4433B -> 7040B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.587ff2",
+      "offset": 5799922,
+      "size": 4405,
+      "sha256": "be5844dded78b6c3f3d5001d6c62bba6ac246995854ddef299eedd522aab67e9",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.921094,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #11 @ 0x7ff0; 4405B -> 7744B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.589b1f",
+      "offset": 5806879,
+      "size": 4083,
+      "sha256": "a8a0464cbdce9a776ad36fe754c8d8e597a8131b46b3c49711ff354a1bac23d5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.044589,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #13 @ 0x9b1d; 4083B -> 7488B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.581ad4",
+      "offset": 5774036,
+      "size": 3879,
+      "sha256": "b68c2a90df4f84cdc48b3e910f6de9b6c021e39ba704a252bbaf03839f1989af",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.213918,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #3 @ 0x1ad2; 3879B -> 8672B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5803cb",
+      "offset": 5768139,
+      "size": 3780,
+      "sha256": "c88e135caea51b302304c0592b51990bf05c541c617a8e834a849125abf05fbd",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.232769,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #1 @ 0x03c9; 3780B -> 8192B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.583627",
+      "offset": 5781031,
+      "size": 3614,
+      "sha256": "009b74995243cf699b0fdf87daf1789cbffe2d122eba4bc2ecfa6768c47807c2",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.024484,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #6 @ 0x3625; 3614B -> 6336B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f5b9b",
+      "offset": 6249371,
+      "size": 3381,
+      "sha256": "204e557af050ca0c52c2f3a4245a632302aa7609d9f0446713fe7fd43dca0007",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.067691,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #4 @ 0x5b99; 3381B -> 5568B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e7004",
+      "offset": 7237636,
+      "size": 3203,
+      "sha256": "e3bc5edbba31aa936435ec9d77db1bc48abe7b4ebfeb7194bc112a174225bd8b",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.999819,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #9 @ 0x7002; 3203B -> 7232B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e33d7",
+      "offset": 7222231,
+      "size": 3104,
+      "sha256": "b9dac3cd3d7ff63b6332dac3b92d7c9508a1a32d61a5aacc05db893c1f991e6e",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.984501,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #3 @ 0x33d5; 3104B -> 6432B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.58740d",
+      "offset": 5796877,
+      "size": 3043,
+      "sha256": "623f00a3d135ed0aad7cce63710e34b4c6413d74bd21386b389dde82a13da305",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.21684,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #10 @ 0x740b; 3043B -> 10912B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e4b36",
+      "offset": 7228214,
+      "size": 2995,
+      "sha256": "4e60b248fce414398a539efcbaae63cfd55c27d53badfeac08e60a743f7d75cd",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.977732,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #5 @ 0x4b34; 2995B -> 6048B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e3ff9",
+      "offset": 7225337,
+      "size": 2875,
+      "sha256": "50ed88a416037e41eed0638411a1d843667a3b19094ebef1ba93773c9883101f",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.986319,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #4 @ 0x3ff7; 2875B -> 5952B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.58d7f5",
+      "offset": 5822453,
+      "size": 2765,
+      "sha256": "aa3b6c75c8e179bab2856326b96f3b6e7a7520742f5bfc3133c52f63afea2fc2",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.996625,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #18 @ 0xd7f3; 2765B -> 4608B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.589129",
+      "offset": 5804329,
+      "size": 2548,
+      "sha256": "beb45ef623208cc0a738e476106861b8ff9ee7e61ae8aee30ddbee0ea4674896",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.826871,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #12 @ 0x9127; 2548B -> 5024B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.586a8a",
+      "offset": 5794442,
+      "size": 2433,
+      "sha256": "34655b7dd953d08d427c165942534043e9f3131f4c80efd1c568c233c8d28231",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.102217,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #9 @ 0x6a88; 2433B -> 5216B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e56eb",
+      "offset": 7231211,
+      "size": 2263,
+      "sha256": "6f59362f5c5832dcd1ba3e17bab94e8f5ba744ab3eb846516c3c7e42d0ae59da",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.855228,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #6 @ 0x56e9; 2263B -> 4160B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5861e8",
+      "offset": 5792232,
+      "size": 2208,
+      "sha256": "c57819a47328e71add3b19c471b5ee45d682882d2ad80f40bfb23ba21d2f6e3d",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.816457,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #8 @ 0x61e6; 2208B -> 4736B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.581291",
+      "offset": 5771921,
+      "size": 2113,
+      "sha256": "f724f03f2733e5bce07d12a4fcb6ebf12bf413fe442a4123e05ba4c2ba25c2b5",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 7.084677,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #2 @ 0x128f; 2113B -> 4352B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e67dc",
+      "offset": 7235548,
+      "size": 2086,
+      "sha256": "add3815e617df9b2264de6024545e0ebf9d14be9734c96c309930e1b5c1f4df7",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.759427,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #8 @ 0x67da; 2086B -> 3872B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f68d2",
+      "offset": 6252754,
+      "size": 2075,
+      "sha256": "e7c9a8ace07aec5bd3d64b4b154624bfc86b285102303c02709ac117eb75b817",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.811128,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #5 @ 0x68d0; 2075B -> 4000B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e5fc4",
+      "offset": 7233476,
+      "size": 2070,
+      "sha256": "c70fc6f450fa8568fd9f6306dcdf8b70eaaf313db8e069c46dac82f3843db7cc",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.777768,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #7 @ 0x5fc2; 2070B -> 3808B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6ec3c6",
+      "offset": 7259078,
+      "size": 1922,
+      "sha256": "e3a6ba804fd7435d52b39ae71f033a52610a8be34ad7a88ea85554916ba4a4f8",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.592938,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #18 @ 0xc3c4; 1922B -> 2784B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.58ab14",
+      "offset": 5810964,
+      "size": 1733,
+      "sha256": "7c9ce602904f4b8b411168efdcfd69b72135e26b2b48f32dd76c50f499fb8d68",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.669879,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #14 @ 0xab12; 1733B -> 2880B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.582fed",
+      "offset": 5779437,
+      "size": 1592,
+      "sha256": "4e1a8b7e3ab29a9c0e605903cd675cedc2453fdde4543f14b9bcdb6ee1bda4bd",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.692049,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #5 @ 0x2feb; 1592B -> 2464B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5fe31d",
+      "offset": 6284061,
+      "size": 1540,
+      "sha256": "4c6a213505bd910825103adf3d95d22b2746917bb5ad3188d8afa0edc1fdd17b",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.607143,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #11 @ 0xe31b; 1540B -> 2624B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5829fd",
+      "offset": 5777917,
+      "size": 1518,
+      "sha256": "a57d9bf470a4a0e7709187539e3ff06e0c37b643e916b31a63c3eedaeb8915c3",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.759216,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #4 @ 0x29fb; 1518B -> 2432B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6e0028",
+      "offset": 7209000,
+      "size": 1307,
+      "sha256": "a4c62cc42a8fac7ece59e91ef4b1edec712137f8de47a1c39a4f3983515d5c2d",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.885076,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #0 @ 0x0026; 1307B -> 3872B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6ebd9f",
+      "offset": 7257503,
+      "size": 1127,
+      "sha256": "10c5e288708f177b141846cb35b50b590f29e442b6989d51c0c8de0252addc64",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.74573,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #15 @ 0xbd9d; 1127B -> 4224B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6eb9de",
+      "offset": 7256542,
+      "size": 959,
+      "sha256": "203e567dfc607625e9da1bdb157fa590506c5496b0f7562223d846ae98913672",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.292879,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #14 @ 0xb9dc; 959B -> 4192B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.580032",
+      "offset": 5767218,
+      "size": 919,
+      "sha256": "530cd3ebdfb1dccab2243f3e1308a7ca4425ca1870d919f0727788e5cf56fcea",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.852767,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #0 @ 0x0030; 919B -> 2272B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.5f16c4",
+      "offset": 6231748,
+      "size": 745,
+      "sha256": "3f82dea12a44f5e3666de02649dc9506f00264928fe83eb0f8d15d9c56041515",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 6.543858,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x5f (ptr #1 @ 0x16c2; 745B -> 1568B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6eb580",
+      "offset": 7255424,
+      "size": 604,
+      "sha256": "6893ad96fd3d374522d73e7b37c7fedf9951d91ea441d8d14afd12ac59153abb",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.716031,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #12 @ 0xb57e; 604B -> 1600B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6eb7de",
+      "offset": 7256030,
+      "size": 510,
+      "sha256": "ba0fce25e161e62333df25595e97840c9098dbfc2884b4fe2ab6ec129dcf2d7b",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.767914,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #13 @ 0xb7dc; 510B -> 1632B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.58c4b3",
+      "offset": 5817523,
+      "size": 493,
+      "sha256": "fe7dc3f9b18e6afce9c86c766041fbe7887f03b8f63200e54dfc4c01245a1c46",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 5.956248,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x58 (ptr #16 @ 0xc4b1; 493B -> 928B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6ec208",
+      "offset": 7258632,
+      "size": 390,
+      "sha256": "d1393e5d4ec79b097db29ece08b49abf653f094a35544155e1706d7085870fa6",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 3.652701,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #16 @ 0xc206; 390B -> 2272B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.70a008",
+      "offset": 7381000,
+      "size": 77,
+      "sha256": "ced6b3028a9f5087fa4be56b8c86ae65cdf8e7b57692a2617b5968e09df8a409",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 4.707719,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto ws-lzss-u16-zero stream in bank 0x70 (ptr #16 @ 0xa008; 77B -> 208B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.703a56",
+      "offset": 7354966,
+      "size": 75,
+      "sha256": "0d2d39b29669f3a54b03664938f8e03c1dda4ee5223add7790abd88be0d84f6b",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 4.401714,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto ws-lzss-u16-zero stream in bank 0x70 (ptr #6 @ 0x3a56; 75B -> 208B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.705f1a",
+      "offset": 7364378,
+      "size": 75,
+      "sha256": "4c785c1a1a83d84888791d92e6f8476f2defca8b0888a9ad35a7458386a6c2ae",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 4.688511,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto ws-lzss-u16-zero stream in bank 0x70 (ptr #9 @ 0x5f1a; 75B -> 208B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.702946",
+      "offset": 7350598,
+      "size": 70,
+      "sha256": "989862e94da7292908d5f52d029eb0d6f40a3ab3d8635f1be7db5cd02d37480e",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 4.665776,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto ws-lzss-u16-zero stream in bank 0x70 (ptr #4 @ 0x2946; 70B -> 208B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.70240c",
+      "offset": 7349260,
+      "size": 67,
+      "sha256": "ec37d37e56d47076bb20971e6656f25af1128d9256608e89982b22e606cdacd7",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 4.373165,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto ws-lzss-u16-zero stream in bank 0x70 (ptr #3 @ 0x240c; 67B -> 208B decoded)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.lzss.u16z.6ec390",
+      "offset": 7259024,
+      "size": 52,
+      "sha256": "bc4b3ba809eb0eb46b7aa3264870ef560bc178cc635207edd6c2e6293e809c7e",
+      "status": "mapped",
+      "format_id": "ws.codec.lzss-u16-zero",
+      "entropy": 4.776611,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lzss-u16-zero",
+          "codec_params": {
+            "destination": "0x2000",
+            "prehistory": "low5-prefix"
+          }
+        },
+        "inner_format": "other",
+        "evidence": "Banpresto 0xC000-tagged ws-lzss-u16-zero stream in bank 0x6e (ptr #17 @ 0xc38e; 52B -> 64B decoded)."
+      },
+      "verified": true
     }
   ],
   "free_space": [

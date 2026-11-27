@@ -58,15 +58,19 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 3 non-overlapping entries (3 tile sets), stored uncompressed, spanning 9,248 ROM bytes, plus 16 free-space ranges (47,552 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 1,414 non-overlapping entries (575 tile sets, 396 tilemaps, 403 sprite tables, 18 data tables and 22 compressed streams), mixing uncompressed ranges with ws-rle-pcm-00 compressed entries, spanning 2,267,020 ROM bytes, plus 9 free-space ranges (31,184 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 3 |
+| Tile sets | 575 |
+| Tilemaps (screen layouts) | 396 |
+| Sampled sounds | 22 |
+| Data tables | 18 |
+| Sprite tables | 403 |
 
-Together the entries span 9,248 of the ROM's 4,194,304 bytes.
+Together the entries span 2,267,020 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 3,043 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 929,836 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ring-infinity/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `14adbd4b`, SHA-256 `3a3508188d3d56c8e3bbac4f190ef444d76716ca772b6763d5b7a2865a2023f0`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -75,7 +79,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 
@@ -108,14 +112,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 23.0 KiB (23,558 B) | 0.56% |
 | Runtime-only code | 3.8 KiB (3,903 B) | 0.09% |
-| Decoded assets | 9.0 KiB (9,248 B) | 0.22% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 53.5 KiB (54,796 B) | 1.31% |
-| Runtime-read unmapped data | 95.1 KiB (97,385 B) | 2.32% |
-| Unmapped ("Dark Matter") | 3,911.5 KiB (4,005,414 B) | 95.50% |
-| **Accounted total** | **89.4 KiB (91,505 B)** | **2.18%** |
+| Decoded assets | 1,937.3 KiB (1,983,755 B) | 47.30% |
+| Mapped raw assets | 276.6 KiB (283,265 B) | 6.75% |
+| Free space / padding | 34.5 KiB (35,288 B) | 0.84% |
+| Runtime-read unmapped data | 80.7 KiB (82,682 B) | 1.97% |
+| Unmapped ("Dark Matter") | 1,740.1 KiB (1,781,853 B) | 42.48% |
+| **Accounted total** | **2,275.2 KiB (2,329,769 B)** | **55.55%** |
 
-Largest unmapped block: `0x1942e5` (396.1 KiB, compressed / dense); free space: 53.5 KiB.
+Largest unmapped block: `0x31ffc6` (128.0 KiB, dense / unknown); dominant unmapped heuristic: compressed / high-entropy; free space: 34.5 KiB.
 
 ## Technical notes
 

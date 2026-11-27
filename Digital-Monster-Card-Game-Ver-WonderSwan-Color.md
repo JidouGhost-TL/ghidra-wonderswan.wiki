@@ -109,18 +109,19 @@ The game's save code uses an EEPROM on the cartridge.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 38 non-overlapping entries (16 tile sets, 18 palettes, 3 data tables and 1 raw data range), stored uncompressed, spanning 44,656 ROM bytes, plus 16 free-space ranges (588,592 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 2,436 non-overlapping entries (610 tile sets, 811 palettes, 34 sampled sounds, 619 data tables, 361 compressed streams and 1 raw data range), mixing uncompressed ranges with ws-rle-77ee compressed entries, spanning 1,700,776 ROM bytes, plus 13 free-space ranges (555,360 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 16 |
-| Palettes | 18 |
-| Data tables | 3 |
-| Other | 1 |
+| Tile sets | 610 |
+| Palettes | 811 |
+| Sampled sounds | 34 |
+| Data tables | 619 |
+| Other | 362 |
 
-Together the entries span 44,656 of the ROM's 4,194,304 bytes.
+Together the entries span 1,700,776 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 34,463 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/asset-map.json), for the retail ROM with CRC32 `1e760c41`, SHA-256 `ce26d60a3fd3b7737c75e4f538543df2150de0336b81441f9f8855cdc8a284d6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,362,380 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digital-monster-card-game-ver-wonderswan-color/asset-map.json), for the retail ROM with CRC32 `1e760c41`, SHA-256 `ce26d60a3fd3b7737c75e4f538543df2150de0336b81441f9f8855cdc8a284d6`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -163,14 +164,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 27.4 KiB (28,008 B) | 0.67% |
 | Runtime-only code | 9.4 KiB (9,601 B) | 0.23% |
-| Decoded assets | 42.4 KiB (43,392 B) | 1.03% |
-| Mapped raw assets | 1.2 KiB (1,248 B) | 0.03% |
-| Free space / padding | 691.2 KiB (707,835 B) | 16.88% |
-| Runtime-read unmapped data | 46.7 KiB (47,782 B) | 1.14% |
-| Unmapped ("Dark Matter") | 3,277.8 KiB (3,356,438 B) | 80.02% |
-| **Accounted total** | **771.6 KiB (790,084 B)** | **18.84%** |
+| Decoded assets | 1,085.0 KiB (1,111,065 B) | 26.49% |
+| Mapped raw assets | 575.8 KiB (589,657 B) | 14.06% |
+| Free space / padding | 646.6 KiB (662,093 B) | 15.79% |
+| Runtime-read unmapped data | 26.5 KiB (27,181 B) | 0.65% |
+| Unmapped ("Dark Matter") | 1,725.3 KiB (1,766,699 B) | 42.12% |
+| **Accounted total** | **2,344.2 KiB (2,400,424 B)** | **57.23%** |
 
-Largest unmapped block: `0x2d0000` (127.6 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 691.2 KiB.
+Largest unmapped block: `0x140000` (61.8 KiB, dense / unknown); free space: 646.6 KiB.
 
 ## Technical notes
 

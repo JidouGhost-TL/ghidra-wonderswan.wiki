@@ -55,7 +55,7 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 4,133 non-overlapping entries (136 tile sets, 16 tilemaps, 3,916 palettes, 61 pointer tables and 4 data tables), stored uncompressed, spanning 4,075,532 ROM bytes, plus 16 free-space ranges (764,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 4,188 non-overlapping entries (136 tile sets, 16 tilemaps, 3,916 palettes, 55 sampled sounds, 61 pointer tables and 4 data tables), stored uncompressed, spanning 4,433,907 ROM bytes, plus 16 free-space ranges (764,000 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
@@ -63,11 +63,12 @@ This download has been checked for extraction. Screen composition and editing ar
 | Tilemaps (screen layouts) | 16 |
 | Palettes | 3,916 |
 | Pointer tables | 61 |
+| Sampled sounds | 55 |
 | Data tables | 4 |
 
-Together the entries span 4,075,532 of the ROM's 8,388,608 bytes.
+Together the entries span 4,433,907 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 2,394,228 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `4d21a347`, SHA-256 `5ac156cde93438ca1274513c602785de50af1544673fcb27e6d81ddb28276f1d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,430,021 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/sd-gundam-g-generation-gather-beat-2/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `4d21a347`, SHA-256 `5ac156cde93438ca1274513c602785de50af1544673fcb27e6d81ddb28276f1d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -97,12 +98,12 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 251.1 KiB (257,169 B) | 3.07% |
 | Runtime-only code | 6.3 KiB (6,418 B) | 0.08% |
-| Decoded assets | 3,979.9 KiB (4,075,468 B) | 48.58% |
+| Decoded assets | 4,329.9 KiB (4,433,843 B) | 52.86% |
 | Mapped raw assets | 0.1 KiB (62 B) | 0.00% |
 | Free space / padding | 1,125.3 KiB (1,152,271 B) | 13.74% |
-| Runtime-read unmapped data | 26.4 KiB (27,026 B) | 0.32% |
-| Unmapped ("Dark Matter") | 2,802.9 KiB (2,870,194 B) | 34.22% |
-| **Accounted total** | **5,362.7 KiB (5,491,388 B)** | **65.46%** |
+| Runtime-read unmapped data | 11.5 KiB (11,765 B) | 0.14% |
+| Unmapped ("Dark Matter") | 2,467.9 KiB (2,527,080 B) | 30.13% |
+| **Accounted total** | **5,712.7 KiB (5,849,763 B)** | **69.73%** |
 
 Largest unmapped block: `0x270000` (125.5 KiB, dense / unknown); free space: 1,125.3 KiB.
 

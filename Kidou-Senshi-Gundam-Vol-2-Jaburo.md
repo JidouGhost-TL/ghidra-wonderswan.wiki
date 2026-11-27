@@ -61,18 +61,21 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 82 non-overlapping entries (34 tile sets, 7 tilemaps, 9 palettes and 32 raw data ranges), stored uncompressed, spanning 71,373 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 3,645 non-overlapping entries (1,358 tile sets, 1,137 tilemaps, 952 palettes, 49 sampled sounds, 97 pointer tables, 20 data tables and 32 raw data ranges), stored uncompressed, spanning 7,145,811 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 34 |
-| Tilemaps (screen layouts) | 7 |
-| Palettes | 9 |
+| Tile sets | 1,358 |
+| Tilemaps (screen layouts) | 1,137 |
+| Palettes | 952 |
+| Pointer tables | 97 |
+| Sampled sounds | 49 |
+| Data tables | 20 |
 | Other | 32 |
 
-Together the entries span 71,373 of the ROM's 8,388,608 bytes.
+Together the entries span 7,145,811 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 44,846 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `39a1391a`, SHA-256 `dd9b62efd251053b24ecc33cf2ca7f19feeb2d51dff0dc23d5d838602f118607`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,197,762 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-2-jaburo/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `39a1391a`, SHA-256 `dd9b62efd251053b24ecc33cf2ca7f19feeb2d51dff0dc23d5d838602f118607`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -115,13 +118,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 24.5 KiB (25,039 B) | 0.30% |
 | Runtime-only code | 14.7 KiB (15,044 B) | 0.18% |
-| Decoded assets | 58.1 KiB (59,480 B) | 0.71% |
-| Mapped raw assets | 11.6 KiB (11,893 B) | 0.14% |
-| Free space / padding | 26.7 KiB (27,349 B) | 0.33% |
-| Unmapped ("Dark Matter") | 8,056.4 KiB (8,249,803 B) | 98.35% |
-| **Accounted total** | **135.6 KiB (138,805 B)** | **1.65%** |
+| Decoded assets | 6,936.1 KiB (7,102,590 B) | 84.67% |
+| Mapped raw assets | 42.2 KiB (43,221 B) | 0.52% |
+| Free space / padding | 25.3 KiB (25,858 B) | 0.31% |
+| Unmapped ("Dark Matter") | 1,149.3 KiB (1,176,856 B) | 14.03% |
+| **Accounted total** | **7,042.7 KiB (7,211,752 B)** | **85.97%** |
 
-Largest unmapped block: `0x1ba094` (1,923.9 KiB, tile graphics); free space: 26.7 KiB.
+Largest unmapped block: `0x73fe7c` (296.9 KiB, dense / unknown); free space: 25.3 KiB.
 
 ## Technical notes
 

@@ -267,6 +267,26 @@
         "evidence": "Exact 2048B PPU tilemap (base=0x0800, off=0x0800) match from initial-run@f600."
       },
       "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.0e0000",
+      "offset": 917504,
+      "size": 10755,
+      "sha256": "15ca9969ee936bc1fea761ee6bdfa1a263eba2a5453cd88c0e1488342893dc66",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.583508,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x0fae84 (BANK_ROM0=0xfe, len=10755B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
     }
   ],
   "free_space": [

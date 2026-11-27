@@ -29407,6 +29407,1106 @@
         "evidence": "G-Generation A2-a frame offset table (6 frames, bank 0x71)."
       },
       "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6f0000",
+      "offset": 7274496,
+      "size": 23760,
+      "sha256": "ec28f5d319c027a7390178e604e1f0babfc19b1d9b1ee25c60902f52c1014bae",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.242107,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #45 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=23760B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6a62c2",
+      "offset": 6972098,
+      "size": 17903,
+      "sha256": "4bc71de42c7f3c4e427e32b0b0b130bdc70ddde69dc8379905e8b41cd353caa8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.658963,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #4 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=17903B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6d3652",
+      "offset": 7157330,
+      "size": 17769,
+      "sha256": "ef85d3abd42e5108e3c9f09b171b89b48809659f3305b90f6e071688ef93e63d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.549405,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #32 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xed, len=17769B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6c394c",
+      "offset": 7092556,
+      "size": 15750,
+      "sha256": "bb6081aa8c8ea63d9584d9d0c8e42c8dde0dda7f5d6716ce009ec3dc5be29a51",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.395475,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #25 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=15750B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6e0000",
+      "offset": 7208960,
+      "size": 15215,
+      "sha256": "5b223f5056c60680268069a5dc7668c87451a6519037a6af298eea983beeb6a1",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.741279,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #38 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xee, len=15215B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6d0000",
+      "offset": 7143424,
+      "size": 13906,
+      "sha256": "d5b216b701213a9d42ad0a69010b425868d711d42163ae7aa6bde504f1b2dc6b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.566897,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #31 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xed, len=13906B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6f5cd0",
+      "offset": 7298256,
+      "size": 12790,
+      "sha256": "0dbf9dfb8372ac2f9b470146e82c5c3c782dde116554224f70f77301a3e80b00",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.90819,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #46 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=12790B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6e8016",
+      "offset": 7241750,
+      "size": 11706,
+      "sha256": "dfaafacd8d4bed2d8fa6539b9495be0c95db75c929e467187a09420b37069c37",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.935761,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #41 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xee, len=11706B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6e3b6f",
+      "offset": 7224175,
+      "size": 11603,
+      "sha256": "66c23471fa87c273512adf6e447ac589f58c3cfdc3721a6f4cae0ca43f900a5e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.496198,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #39 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xee, len=11603B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6a3749",
+      "offset": 6960969,
+      "size": 10295,
+      "sha256": "d46098749ee08caae5eac01694700d5799c04e493b700dda125c48f50c72cac1",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.566435,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #2 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=10295B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6aa8b1",
+      "offset": 6990001,
+      "size": 9181,
+      "sha256": "35f2b3e1593080baef511be4cb4e20928b4b95439118b9ab6d53ce1e8dc6aee9",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.493532,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #5 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=9181B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b0000",
+      "offset": 7012352,
+      "size": 9003,
+      "sha256": "84df8a2a78679b920b8a9ee9e32fcb5512e8cf01f7165b79dab8da441eccfa82",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.515466,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #7 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=9003B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6c76d2",
+      "offset": 7108306,
+      "size": 8941,
+      "sha256": "54684c2283b626f03e449fa27914495efed0081bc27447cb7eed1777e57432cd",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.629896,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #26 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=8941B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b5358",
+      "offset": 7033688,
+      "size": 8788,
+      "sha256": "aa412cc1b2eb7028dbe958a63376112944b802db73ef8e93ac813341656305c1",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.603904,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #12 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=8788B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6ed5fc",
+      "offset": 7263740,
+      "size": 8065,
+      "sha256": "7cda2d36db777eb792722a8c26b47ca377376e83d13accb930c4c975db5e6e6d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.677542,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #44 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xee, len=8065B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6cd955",
+      "offset": 7133525,
+      "size": 7915,
+      "sha256": "8049c1e280b3ec02a8b2b1eb51ff7e2dd4ec42b89f1eb305ab56468f2092a300",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.502193,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #30 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=7915B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6c1afc",
+      "offset": 7084796,
+      "size": 7760,
+      "sha256": "8b31d65baddfb8f10912ed49b97592e862446a16510591be5ee820e850cf462e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.669383,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #24 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=7760B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6bb7d3",
+      "offset": 7059411,
+      "size": 7493,
+      "sha256": "59443103c340443983266ce5b9122f34155e2225249f22d5763bc715131d43bb",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.898188,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #18 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=7493B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6a1a3e",
+      "offset": 6953534,
+      "size": 7435,
+      "sha256": "1027fcad5b81e80b66a8ff646a6afa9670e6d46965eb151c4c92ef678676cb12",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.610287,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #1 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=7435B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6c0000",
+      "offset": 7077888,
+      "size": 6908,
+      "sha256": "30b530354347115397553139fe6faa5e365114f490a403bf7064bb84ec67736f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.499563,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #23 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=6908B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6a0000",
+      "offset": 6946816,
+      "size": 6718,
+      "sha256": "fa44b3557d89effc98920db1ab9c9d7afc47ee4a18ee0cb069fd5d8988755197",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.393475,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #0 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=6718B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6cacd0",
+      "offset": 7122128,
+      "size": 6701,
+      "sha256": "000937149377158991053c6f78281a18d648a133efb9c44b8de63c2dd8ccbf9f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.457255,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #28 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=6701B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6acc8e",
+      "offset": 6999182,
+      "size": 6553,
+      "sha256": "4e9820460a2c83989836b19d51cb24a75aeb4ac081d37c79da9842d33b6e5d6e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.521204,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #6 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=6553B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6eadd0",
+      "offset": 7253456,
+      "size": 6309,
+      "sha256": "3536683b27e38b9c8c56a618f9bb8cca92f8808b96b957f32b1a6a92332e211b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.146024,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #42 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xee, len=6309B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6e68c2",
+      "offset": 7235778,
+      "size": 5972,
+      "sha256": "113d80e1a3ea4901471be8643e14276daa2f275a660d8f71c7aa165bd5d4a40e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.183571,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #40 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xee, len=5972B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6d8f0d",
+      "offset": 7180045,
+      "size": 5731,
+      "sha256": "6a4034483ef3f71b6c33fa7c3fa193a598aaf880c4db97865d95eeff2708aa9b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.487242,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #34 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xed, len=5731B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6bd518",
+      "offset": 7066904,
+      "size": 5538,
+      "sha256": "42c565a68d0b4f3f107ba4b8e160cffabeb8144ada8f9a3b3d08586b1d368070",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.630873,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #19 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=5538B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6fba30",
+      "offset": 7322160,
+      "size": 5527,
+      "sha256": "d061ab01b6b35735264a78b77f132dd28674649fa453be44eb0ab6db5fdc06bc",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.268824,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #54 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=5527B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b968f",
+      "offset": 7050895,
+      "size": 5401,
+      "sha256": "98418123294b0d6863b93de187449963fd7270b97b52bc48442318fa8d10092d",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.558366,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #16 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=5401B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b3f32",
+      "offset": 7028530,
+      "size": 5158,
+      "sha256": "06ee744f37b6b59e61650269b9f82fe5e4454a11341aff7e7cc4f7ec470712e8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.346118,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #11 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=5158B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6db787",
+      "offset": 7190407,
+      "size": 4983,
+      "sha256": "874c976452803bdd0ee9fa487d5d1e8968aa9f7a049ab49a52f3f473039d2778",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.02813,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #37 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xed, len=4983B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6d7bbb",
+      "offset": 7175099,
+      "size": 4946,
+      "sha256": "dbfeb64268e18bda400a46cc38f291247537b180c5b060204e1c4950481e5f5b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.428096,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #33 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xed, len=4946B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6c99bf",
+      "offset": 7117247,
+      "size": 4881,
+      "sha256": "d3403d6e026d2befc08ca4c6a744c12fab1a13171ca377c6196eb8dd1f8d31a0",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.616878,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #27 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=4881B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6ae627",
+      "offset": 7005735,
+      "size": 4809,
+      "sha256": "07a1c65f658d366029645a308d50354bed00b85c04e185769c49487e521bdeaa",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.205119,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #21 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=4809B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b2c84",
+      "offset": 7023748,
+      "size": 4782,
+      "sha256": "2e5fa63cf280cd5de9510f8fb5dfe0dab997235353db497150bb89c1aa32547c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.604763,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #10 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=4782B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6cc6fd",
+      "offset": 7128829,
+      "size": 4696,
+      "sha256": "41226d15e6fd917853e5281879d4a03d3ae7fb3173bc794b7b8a717d8069b845",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.488411,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #29 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xec, len=4696B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6f8ec6",
+      "offset": 7311046,
+      "size": 4040,
+      "sha256": "d380c8218b98f57e04eb2b48abf123c66157710c358469eed08003a883a4f0a5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.240391,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #47 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=4040B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6ec675",
+      "offset": 7259765,
+      "size": 3975,
+      "sha256": "4f07aa10b44b213ac55b491bf26a9a5fad2ab00f721acaa88e11a1bf40406d25",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.609418,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #43 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xee, len=3975B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b75ac",
+      "offset": 7042476,
+      "size": 3948,
+      "sha256": "2736cc949c5d95a9b212d7cac16d844c5cb6949679f834eab169dd2157964771",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.197277,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #13 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=3948B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b8951",
+      "offset": 7047505,
+      "size": 3390,
+      "sha256": "846a6528267d5c4eafe4bc630fd0eeff1f914d9b33876d008a69662bee5b4667",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.56004,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #15 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=3390B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6baba8",
+      "offset": 7056296,
+      "size": 3115,
+      "sha256": "2c1c4b92f59f2a7f5d0edb0d1f1f1d907124850569a0ccac6ab10d770ab2d26c",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.941084,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #17 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=3115B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6dac1a",
+      "offset": 7187482,
+      "size": 2925,
+      "sha256": "6e2f03c1d4066af549e256413fcac24eabaa3ec2a935bee17b81b2897d18dc0b",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.15763,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #36 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xed, len=2925B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6f9e8e",
+      "offset": 7315086,
+      "size": 2286,
+      "sha256": "b50e964a9117377eb63412e9a75466721e50d04836d1a1dbdefbc4c7e34abe8f",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.036507,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #48 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=2286B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6fb257",
+      "offset": 7320151,
+      "size": 2009,
+      "sha256": "e9e0b99fc93e885ba0cb2c3317b9d7b706b9913352fc42c40104a2c1a9183ad1",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.510897,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #53 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=2009B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b24ed",
+      "offset": 7021805,
+      "size": 1943,
+      "sha256": "0342a5a54f878394942595fc6ec81756b7bdf97cea76226650c3e1cf561f8e33",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.507242,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #9 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=1943B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6beaba",
+      "offset": 7072442,
+      "size": 1828,
+      "sha256": "c29fa9b0718c6d7f903bf399f375ecdb71caa47148b4b7c2551ead08f250a872",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.680977,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #20 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=1828B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6da570",
+      "offset": 7185776,
+      "size": 1706,
+      "sha256": "02956dce22883f82059c754ddc9bf990ae5a59e6817cd5cb15aafefea4fec2e8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.406055,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #35 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xed, len=1706B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6bf1de",
+      "offset": 7074270,
+      "size": 1201,
+      "sha256": "9508d111e64fbfb9dc1c76876505ae1c5055d7060da177905e07be5f8b9a6ea6",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.239003,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #22 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=1201B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b8518",
+      "offset": 7046424,
+      "size": 1081,
+      "sha256": "cf5906d009bc322500265514243a7ed7146b8565d22c1384ee60ceebb3c40540",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.454792,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #14 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=1081B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6fac4f",
+      "offset": 7318607,
+      "size": 950,
+      "sha256": "41ae41cef188a5d13e0fc9d0f35b014f1cf431e6b8dfd32ac5db5bcbd244c7f8",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.797492,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #51 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=950B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6a5f80",
+      "offset": 6971264,
+      "size": 834,
+      "sha256": "b7f11efa653f21321573c92e1566800823a079438cc0024904142a0f84b76dc9",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.489489,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #3 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xea, len=834B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6fa98d",
+      "offset": 7317901,
+      "size": 706,
+      "sha256": "99787e3a13b120b6b62f822d3da2c4259b77424de1c9e39c50661ea4a1086d12",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.634388,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #50 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=706B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6fb005",
+      "offset": 7319557,
+      "size": 594,
+      "sha256": "6b8e20e0a1556e000e04cabb3c1fcd2945a8ef3a8020e38b3082d1378adaed9a",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.703464,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #52 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=594B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6fa77c",
+      "offset": 7317372,
+      "size": 529,
+      "sha256": "ff7100f22344f6b64dfb1dab32de69df8c4a9922193a833c5f14aac0c002c2ca",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 7.525938,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #49 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xef, len=529B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.pcm.wwsound.6b232b",
+      "offset": 7021355,
+      "size": 450,
+      "sha256": "81cc548d81cee1e365057468ce59adcb068d7cd039799feb6f0c786efbc855b5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.700135,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "WW_SOUND/SoundIL U8 Ch2 Voice PCM #8 from 8B linked-list table @ 0x7ffa96 (BANK_ROM0=0xeb, len=450B, one-shot (next=-1); HBlank HTMR_FREQ=1 -> 12000 Hz)."
+      },
+      "verified": true
     }
   ]
 }

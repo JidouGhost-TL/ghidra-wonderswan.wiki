@@ -49,18 +49,20 @@ The cartridge header declares battery-backed SRAM on the cartridge (32 KB).
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 36 non-overlapping entries (28 tile sets, 1 tilemap, 4 palettes and 3 raw data ranges), mixing uncompressed ranges with ws-lz-u8-zero, ws-lz-word-counted compressed entries, spanning 50,845 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 691 non-overlapping entries (108 tile sets, 1 tilemap, 274 palettes, 2 music banks, 12 data tables, 290 compressed streams and 4 raw data ranges), mixing uncompressed ranges with ws-lz-u8-zero, ws-lz-word-counted compressed entries, spanning 3,943,341 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 28 |
+| Tile sets | 108 |
 | Tilemaps (screen layouts) | 1 |
-| Palettes | 4 |
-| Other | 3 |
+| Palettes | 274 |
+| Music | 2 |
+| Data tables | 12 |
+| Other | 294 |
 
-Together the entries span 50,845 of the ROM's 8,388,608 bytes.
+Together the entries span 3,943,341 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 19,641 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62cb398b`, SHA-256 `8a4d77db8b8bd0a104b379e45b8e71b0b61d090e40776df165262cc520de8126`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 395,497 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/riviera-the-promised-land/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `62cb398b`, SHA-256 `8a4d77db8b8bd0a104b379e45b8e71b0b61d090e40776df165262cc520de8126`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -85,13 +87,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 1.2 KiB (1,277 B) | 0.02% |
 | Runtime-only code | 21.5 KiB (21,981 B) | 0.26% |
-| Decoded assets | 49.7 KiB (50,845 B) | 0.61% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 700.1 KiB (716,878 B) | 8.55% |
-| Unmapped ("Dark Matter") | 7,419.6 KiB (7,597,627 B) | 90.57% |
-| **Accounted total** | **772.4 KiB (790,981 B)** | **9.43%** |
+| Decoded assets | 3,050.1 KiB (3,123,255 B) | 37.23% |
+| Mapped raw assets | 800.8 KiB (820,016 B) | 9.78% |
+| Free space / padding | 688.8 KiB (705,284 B) | 8.41% |
+| Unmapped ("Dark Matter") | 3,629.7 KiB (3,716,795 B) | 44.31% |
+| **Accounted total** | **4,562.3 KiB (4,671,813 B)** | **55.69%** |
 
-Largest unmapped block: `0x351bf0` (632.5 KiB, dense / unknown); free space: 700.1 KiB.
+Largest unmapped block: `0x351bf0` (632.5 KiB, dense / unknown); free space: 688.8 KiB.
 
 ## Technical notes
 

@@ -786,6 +786,402 @@
         "evidence": "Exact 224B VRAM 0x2400..0x24E0 match from f32_eval_kind_036@f1200 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.080000",
+      "offset": 524288,
+      "size": 65504,
+      "sha256": "a77c719becab6a6d4e953c184ebfc793feb668bb87ceac618c528a817e483689",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.840466,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xe8 (65508B, ent=5.84); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.070000",
+      "offset": 458752,
+      "size": 64656,
+      "sha256": "0742e55eb504c0083ee3bc683a2e7cc1e220370b2ce46c6cc8231604c11ee2d5",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.021012,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xe7 (64656B, ent=6.02); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.1b0000",
+      "offset": 1769472,
+      "size": 64016,
+      "sha256": "a7da5b360babe0c1cf7d3f7d283b8fd888a5a1577706adb9c2b2518ce49fbe43",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.759581,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xfb (64018B, ent=5.76); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.090000",
+      "offset": 589824,
+      "size": 63952,
+      "sha256": "e3eb9b7a8e58d63338a090e9a55900225d46168596a27dedb85e3b1e9f1da4ab",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.191362,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xe9 (63962B, ent=6.19); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.0b0000",
+      "offset": 720896,
+      "size": 63728,
+      "sha256": "859b91ba60e5e131dcd0b5b2bff9c2ef3247facf6a75efe9e8015278b3562d79",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.260564,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xeb (63728B, ent=6.26); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.150000",
+      "offset": 1376256,
+      "size": 62816,
+      "sha256": "3bb8e1d64f283946fc414ab839dc15735289cf61c460462266efd12d52d061a8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.156673,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xf5 (62818B, ent=6.16); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.100000",
+      "offset": 1048576,
+      "size": 62464,
+      "sha256": "9c205110c85907d3072e323be81e0d0e88012ec4eed872b23e7790cec6d7d41c",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.483626,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xf0 (62464B, ent=4.48); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.020000",
+      "offset": 131072,
+      "size": 62096,
+      "sha256": "2ef9fef086c45472d7b925f0baf06b8a8957592a9df00c07c6f290888c0340c6",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.678934,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xe2 (62098B, ent=4.68); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.040000",
+      "offset": 262144,
+      "size": 61472,
+      "sha256": "22dab38c5367d7cc6c435cc1acd80e927c2e9c5a9a4498dd02d49282c71170af",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.464362,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xe4 (61476B, ent=5.46); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.160000",
+      "offset": 1441792,
+      "size": 58800,
+      "sha256": "e7d3ca8a5fd59926f42e957f288fcb6e3f9964446cb8a07a84109d6f17e3f088",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.207719,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xf6 (58815B, ent=6.21); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.170000",
+      "offset": 1507328,
+      "size": 58672,
+      "sha256": "01334f18ee58988edcb19b6ff9968851341fd76c58cbf2d047a5dc1c8a042f1f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.446249,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xf7 (58681B, ent=6.45); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.050000",
+      "offset": 327680,
+      "size": 58560,
+      "sha256": "e51c25a5dbd5ad56bc7cc01ce56e5317b140dab3cdf3f65626a587431fcc4452",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.242005,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xe5 (58572B, ent=5.24); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.1d0000",
+      "offset": 1900544,
+      "size": 56000,
+      "sha256": "c209549f230b6796b5004b66e19985eb379f2c911e4f22a278f370149593055e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.193248,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xfd (56004B, ent=6.19); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.0e0000",
+      "offset": 917504,
+      "size": 55872,
+      "sha256": "8b9c9a51038cbc27deb21d5db3583277e4277ad2250be883bebe5eb4f0344254",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.163016,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xee (55872B, ent=6.16); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.1a0000",
+      "offset": 1703936,
+      "size": 55648,
+      "sha256": "65900da69625d9db685f27f47b930b93b931b37a4024e452192be65a1c8d7474",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.70487,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xfa (55648B, ent=5.70); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.110000",
+      "offset": 1114112,
+      "size": 55392,
+      "sha256": "efb8aaa76b6aca3c1e3a15982c3a13b2a896f2f9e8bedcb450adae26e8dd0518",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.365874,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xf1 (55393B, ent=5.37); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.1e0000",
+      "offset": 1966080,
+      "size": 54656,
+      "sha256": "ce2e1f093b2709ed177f2dde1de0411b09619d6818d34f41e7fc7e8edd184c0f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 6.019322,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xfe (54666B, ent=6.02); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
+    },
+    {
+      "id": "r2.wiz.tiles.120000",
+      "offset": 1179648,
+      "size": 47088,
+      "sha256": "7176c7f0624869e5def31c34e9f221b4373335b3d1e33388842194656a73017e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.427187,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Wiz uncompressed 2bpp graphics/data bank 0xf2 (47100B, ent=5.43); loaded via BANK_ROM0/DMA."
+      },
+      "verified": true
     }
   ],
   "free_space": [
