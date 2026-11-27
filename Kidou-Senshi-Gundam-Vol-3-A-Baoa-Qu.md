@@ -44,16 +44,17 @@ No checksum over the save blocks was found.
 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 
-**What the map covers:** Only the title screen so far. It was found automatically, by matching what the emulator showed on the title screen against the bytes in the ROM: two tile sets, the background tilemap, the logo tilemap and five palettes. The New Game marker in the top corner is a sprite and is not included. Text and the rest of the game are not mapped yet.
+**What the map covers:** Verified map with 3,445 non-overlapping entries (1,253 tile sets, 1,089 tilemaps, 1,046 palettes, 1 font and 56 sampled sounds), stored uncompressed, spanning 7,068,556 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 2 |
-| Tilemaps (screen layouts) | 2 |
-| Palettes | 5 |
+| Tile sets | 1,253 |
+| Tilemaps (screen layouts) | 1,089 |
+| Palettes | 1,046 |
 | Fonts | 1 |
+| Sampled sounds | 56 |
 
-Together the entries span 21,072 of the ROM's 8,388,608 bytes.
+Together the entries span 7,068,556 of the ROM's 8,388,608 bytes.
 
 **Where things are** ([ROM offsets](Glossary#addresses-c0002837-0x0500-0x32078a)):
 
@@ -61,7 +62,7 @@ Together the entries span 21,072 of the ROM's 8,388,608 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet.
 
-**Download the map:** [asset map (JSON, 10,648 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 1,984,965 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/kidou-senshi-gundam-vol-3-a-baoa-qu/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `a9f5bf54`, SHA-256 `b60511cd6dcac1a9a7e8ed4775ee3e8426b0982e1fd5646398f7dd579e35cbfd`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -123,15 +124,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 23.1 KiB (23,637 B) | 0.28% |
-| Runtime-only code | 18.3 KiB (18,725 B) | 0.22% |
-| Decoded assets | 20.6 KiB (21,072 B) | 0.25% |
+| Runtime-only code | 18.3 KiB (18,735 B) | 0.22% |
+| Decoded assets | 6,902.9 KiB (7,068,556 B) | 84.26% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 117.0 KiB (119,796 B) | 1.43% |
-| Runtime-read unmapped data | 86.7 KiB (88,829 B) | 1.06% |
-| Unmapped ("Dark Matter") | 7,926.3 KiB (8,116,549 B) | 96.76% |
-| **Accounted total** | **178.9 KiB (183,230 B)** | **2.18%** |
+| Runtime-read unmapped data | 27.2 KiB (27,824 B) | 0.33% |
+| Unmapped ("Dark Matter") | 1,103.6 KiB (1,130,060 B) | 13.47% |
+| **Accounted total** | **7,061.3 KiB (7,230,724 B)** | **86.20%** |
 
-Largest unmapped block: `0x1cf088` (2,818.6 KiB, dense / unknown); free space: 117.0 KiB.
+Largest unmapped block: `0x7cb27b` (124.5 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 117.0 KiB.
 
 ## Technical notes
 

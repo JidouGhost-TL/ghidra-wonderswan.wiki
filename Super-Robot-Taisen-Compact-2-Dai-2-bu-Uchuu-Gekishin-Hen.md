@@ -72,17 +72,20 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 27 non-overlapping entries (19 tile sets, 7 tilemaps and 1 compressed data range), including compressed entries, spanning 17,542 ROM bytes, plus 16 free-space ranges (589,072 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 962 non-overlapping entries (19 tile sets, 7 tilemaps, 1 font, 2 music banks, 116 data tables and 817 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 2,291,053 ROM bytes, plus 16 free-space ranges (589,072 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tile sets | 19 |
 | Tilemaps (screen layouts) | 7 |
-| Other | 1 |
+| Fonts | 1 |
+| Music | 2 |
+| Data tables | 116 |
+| Other | 817 |
 
-Together the entries span 17,542 of the ROM's 4,194,304 bytes.
+Together the entries span 2,291,053 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 18,683 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/asset-map.json), for the retail ROM with CRC32 `ecbb46de`, SHA-256 `c74b141ad348c5ddf4dcf3df4eefeadf18a808ea756b8b296b5250ce2e9b171b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 620,044 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-2-bu-uchuu-gekishin-hen/asset-map.json), for the retail ROM with CRC32 `ecbb46de`, SHA-256 `c74b141ad348c5ddf4dcf3df4eefeadf18a808ea756b8b296b5250ce2e9b171b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -91,7 +94,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; palettes, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 
@@ -107,14 +110,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 36.5 KiB (37,376 B) | 0.89% |
 | Runtime-only code | 36.0 KiB (36,836 B) | 0.88% |
-| Decoded assets | 17.1 KiB (17,542 B) | 0.42% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 962.1 KiB (985,144 B) | 23.49% |
-| Runtime-read unmapped data | 61.2 KiB (62,656 B) | 1.49% |
-| Unmapped ("Dark Matter") | 2,983.2 KiB (3,054,750 B) | 72.83% |
-| **Accounted total** | **1,051.7 KiB (1,076,898 B)** | **25.68%** |
+| Decoded assets | 908.0 KiB (929,800 B) | 22.17% |
+| Mapped raw assets | 1,329.3 KiB (1,361,253 B) | 32.45% |
+| Free space / padding | 940.2 KiB (962,741 B) | 22.95% |
+| Runtime-read unmapped data | 33.2 KiB (34,043 B) | 0.81% |
+| Unmapped ("Dark Matter") | 812.7 KiB (832,255 B) | 19.84% |
+| **Accounted total** | **3,250.0 KiB (3,328,006 B)** | **79.35%** |
 
-Largest unmapped block: `0x120201` (63.5 KiB, compressed / dense); free space: 962.1 KiB.
+Largest unmapped block: `0x3a03ec` (59.1 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 940.2 KiB.
 
 ## Technical notes
 

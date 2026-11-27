@@ -738,6 +738,22 @@
         "evidence": "Exact 1856B VRAM 0x2AA0..0x31E0 match from f10_extra_unlock_fla_004@f1200 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "table.pcm_dir.e95310",
+      "offset": 15291152,
+      "size": 2108,
+      "sha256": "e71740ad1ced8977d579f5c852a4c121a0bb4c2d40bf06d257719a8c187bb102",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.735333,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Master song/keysound PCM directory anchored from ROM[0..2] (0xe95310)."
+      },
+      "verified": true
     }
   ],
   "free_space": [

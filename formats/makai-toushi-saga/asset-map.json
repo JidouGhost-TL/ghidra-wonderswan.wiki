@@ -632,6 +632,22 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "dd.saga.gb_original_rom.320000",
+      "offset": 3276800,
+      "size": 131072,
+      "sha256": "81fac5cd7d4afd4c3b18e48216876aea02c5b585dc7925ce9fd2ab2996aeb0b5",
+      "status": "mapped",
+      "format_id": "ws.data.raw",
+      "entropy": 7.420053,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "other",
+        "opaque_class": "other",
+        "evidence": "Embedded 128 KiB Game Boy Original Mode ROM image (stripped header, intact LR35902 jump table)."
+      },
+      "verified": true
     }
   ]
 }

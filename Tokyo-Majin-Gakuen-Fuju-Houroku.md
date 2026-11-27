@@ -100,17 +100,18 @@ These are startup recovery tests, not tests of Load from the title menu. The dam
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 6 non-overlapping entries (2 tilemaps, 3 data tables and 1 raw data range), stored uncompressed, spanning 7,824 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 21 non-overlapping entries (2 tilemaps, 2 pointer tables, 16 data tables and 1 raw data range), stored uncompressed, spanning 766,765 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tilemaps (screen layouts) | 2 |
-| Data tables | 3 |
+| Pointer tables | 2 |
+| Data tables | 16 |
 | Other | 1 |
 
-Together the entries span 7,824 of the ROM's 8,388,608 bytes.
+Together the entries span 766,765 of the ROM's 8,388,608 bytes.
 
-**Download the map:** [asset map (JSON, 3,014 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/asset-map.json), for the retail ROM with CRC32 `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 10,850 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/tokyo-majin-gakuen-fuju-houroku/asset-map.json), for the retail ROM with CRC32 `91117d1b`, SHA-256 `5253edac62fd0d872fbc3f4e9b56199d4b2f06edbcab9c2a549a8d486ad78f83`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -157,14 +158,15 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 | Layer | Bytes / KiB | % of ROM |
 |---|---|---|
 | Static code | 10.0 KiB (10,224 B) | 0.12% |
-| Runtime-only code | 0.4 KiB (436 B) | 0.01% |
-| Decoded assets | 2.0 KiB (2,016 B) | 0.02% |
-| Mapped raw assets | 5.7 KiB (5,808 B) | 0.07% |
-| Free space / padding | 1,407.0 KiB (1,440,747 B) | 17.18% |
-| Unmapped ("Dark Matter") | 6,767.0 KiB (6,929,377 B) | 82.60% |
-| **Accounted total** | **1,425.0 KiB (1,459,231 B)** | **17.40%** |
+| Runtime-only code | 1.9 KiB (1,974 B) | 0.02% |
+| Decoded assets | 2.3 KiB (2,354 B) | 0.03% |
+| Mapped raw assets | 746.5 KiB (764,411 B) | 9.11% |
+| Free space / padding | 1,399.2 KiB (1,432,792 B) | 17.08% |
+| Runtime-read unmapped data | 159.3 KiB (163,169 B) | 1.95% |
+| Unmapped ("Dark Matter") | 5,872.7 KiB (6,013,684 B) | 71.69% |
+| **Accounted total** | **2,159.9 KiB (2,211,755 B)** | **26.37%** |
 
-Largest unmapped block: `0x0d0000` (1,855.7 KiB, tile graphics); free space: 1,407.0 KiB.
+Largest unmapped block: `0x0d0000` (1,664.0 KiB, tile graphics); free space: 1,399.2 KiB.
 
 ## Technical notes
 

@@ -6224,6 +6224,314 @@
         "evidence": "Exact 64B PPU tilemap (base=0x3800, off=0x3EE0) match from f4_scenario_105@f600."
       },
       "verified": true
+    },
+    {
+      "id": "dd.hh.lzu8.181ff3",
+      "offset": 1581043,
+      "size": 614,
+      "sha256": "858854485cda81c1917f07b5d8b397a5d2bc1a829e1c561812aac7dd75ecf123",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-u8-zero",
+      "entropy": 5.639808,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-u8-zero"
+        },
+        "inner_format": "other",
+        "evidence": "STING ws-lz-u8-zero compressed tile stream (614B -> 1920B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.lzu8.271a64",
+      "offset": 2562660,
+      "size": 1094,
+      "sha256": "633b6dd7324092f67f56a30f519bd5d4afa917c15efd48cab16067501f1af194",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-u8-zero",
+      "entropy": 6.348117,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-u8-zero"
+        },
+        "inner_format": "other",
+        "evidence": "STING ws-lz-u8-zero compressed tile stream (1094B -> 2560B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.lzu8.2a4b5c",
+      "offset": 2771804,
+      "size": 1106,
+      "sha256": "8cfdf547522c4d2287d227b7b8054db616cb865cb0ce5197e979cc7752d70fbc",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-u8-zero",
+      "entropy": 5.54172,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-u8-zero"
+        },
+        "inner_format": "other",
+        "evidence": "STING ws-lz-u8-zero compressed tile stream (1106B -> 5056B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.lzu8.2c19bc",
+      "offset": 2890172,
+      "size": 660,
+      "sha256": "5ddf4bc158a54d051cf7e5815c83fe3b9768965402c4693c9ab99abd330e3873",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-u8-zero",
+      "entropy": 6.189242,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-u8-zero"
+        },
+        "inner_format": "other",
+        "evidence": "STING ws-lz-u8-zero compressed tile stream (660B -> 4608B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.lzu8.2c3284",
+      "offset": 2896516,
+      "size": 1207,
+      "sha256": "2a6c2a1ba945a8cc4c005215f34920b9d632edc7feb0443c91b72b9653c91513",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-u8-zero",
+      "entropy": 6.487715,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-u8-zero"
+        },
+        "inner_format": "other",
+        "evidence": "STING ws-lz-u8-zero compressed tile stream (1207B -> 4608B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.lzu8.2c50fa",
+      "offset": 2904314,
+      "size": 808,
+      "sha256": "bb4a337cb1de0cc67dc63e3a7a78059bcda61c145900526f80ece112cdc58170",
+      "status": "mapped",
+      "format_id": "ws.codec.lz-u8-zero",
+      "entropy": 5.718182,
+      "mapping": {
+        "kind": "compressed",
+        "params": {
+          "codec": "ws-lz-u8-zero"
+        },
+        "inner_format": "other",
+        "evidence": "STING ws-lz-u8-zero compressed tile stream (808B -> 2272B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.pcm.00.387002",
+      "offset": 3698690,
+      "size": 22097,
+      "sha256": "4a7cd96d75415f9a27a9cdb8218db4852f5038b99efd138a7193520f91653a32",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.54819,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Hanjuku Hero unsigned 8-bit PCM voice clip #0 (22097B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.pcm.01.38c655",
+      "offset": 3720789,
+      "size": 14300,
+      "sha256": "9e0e1d3ebe3d7c3fafca1eccd8167656f7c6b090e7e1c13dc71e0eedcb3a46b4",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 3.882159,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Hanjuku Hero unsigned 8-bit PCM voice clip #1 (14300B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.pcm.02.390002",
+      "offset": 3735554,
+      "size": 18151,
+      "sha256": "217b3285efbc8d93f70c34b591040edc8ceee3f9757d5cb75c8288dfbdec4f08",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.196833,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Hanjuku Hero unsigned 8-bit PCM voice clip #2 (18151B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.pcm.03.3946eb",
+      "offset": 3753707,
+      "size": 14784,
+      "sha256": "4b778261b91bcb6b119346480ceb0bcbf5796747e72fc2322963ba0ffeffca64",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.356704,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Hanjuku Hero unsigned 8-bit PCM voice clip #3 (14784B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.pcm.04.3980ad",
+      "offset": 3768493,
+      "size": 16661,
+      "sha256": "2e0929797de71287067217b32beeef2f8368b1b4049eb7514dd19ace20eb3db9",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.326756,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Hanjuku Hero unsigned 8-bit PCM voice clip #4 (16661B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.pcm.05.39c1c4",
+      "offset": 3785156,
+      "size": 8221,
+      "sha256": "8eff5f49e204155f0b3706386cc172e6faede06deabbdc29c5e338d9fcfb1b5e",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.210754,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Hanjuku Hero unsigned 8-bit PCM voice clip #5 (8221B)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.script.b3b.3b0000",
+      "offset": 3866624,
+      "size": 57313,
+      "sha256": "6b910b03e7164d37394f667f1f80adc83b5f6d3f34b242d49913d0c707c48191",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.038764,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Hanjuku Hero Shift-JIS + 0xF0-opcode script bank 0x3b."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.script.b3c.3c0000",
+      "offset": 3932160,
+      "size": 55728,
+      "sha256": "3d5ef4a8ce6dca82baa12492bf1a224728231c1c189b3970b2b900e43d47c519",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.273208,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Hanjuku Hero Shift-JIS + 0xF0-opcode script bank 0x3c."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.script.b3d.3d0000",
+      "offset": 3997696,
+      "size": 60506,
+      "sha256": "77115ea35763f9c141c57e4c2a2e9ff57b6eca59b6d76100977bfcf1775d9e01",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.270086,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Hanjuku Hero Shift-JIS + 0xF0-opcode script bank 0x3d."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.script.b3e.3e0000",
+      "offset": 4063232,
+      "size": 57585,
+      "sha256": "b374d27d6817bf5426056c1924927f7620c077d65ce1789290441308373086e5",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.28136,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Hanjuku Hero Shift-JIS + 0xF0-opcode script bank 0x3e."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.hh.script.b3f.3f0000",
+      "offset": 4128768,
+      "size": 65517,
+      "sha256": "256b0f6df68cf440f53dafd1af8b8882a7959b7083e72dd3127685f243c86c8d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.825181,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Hanjuku Hero Shift-JIS + 0xF0-opcode script bank 0x3f."
+      },
+      "verified": true
     }
   ],
   "free_space": [

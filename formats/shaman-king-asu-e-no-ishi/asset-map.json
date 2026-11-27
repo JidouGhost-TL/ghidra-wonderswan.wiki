@@ -1344,6 +1344,31 @@
         "evidence": "Verified against WonderSwan Color WRAM palette memory during emulator run."
       },
       "verified": true
+    },
+    {
+      "id": "dd.e1a.b00.u16tbl.000000",
+      "offset": 0,
+      "size": 12,
+      "sha256": "4efa5d48183390986987e8cb3eaddb776f6ca742ed726d6f74cfcb84d391d59c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.459148,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 6
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bandai/TOSE bank-local u16 offset table (6 entries, bank 0x00)."
+      },
+      "verified": true
     }
   ]
 }

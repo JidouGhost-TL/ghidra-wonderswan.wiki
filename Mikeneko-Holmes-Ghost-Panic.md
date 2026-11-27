@@ -59,16 +59,17 @@ A hidden menu headed "DEBUG_MODE" with four rows: JUMP (start the game at a chos
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 5 non-overlapping entries (5 palettes), stored uncompressed, spanning 256 ROM bytes. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 91 non-overlapping entries (5 palettes, 1 font and 85 sampled sounds), stored uncompressed, spanning 1,543,481 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Palettes | 5 |
 | Fonts | 1 |
+| Sampled sounds | 85 |
 
-Together the entries span 1,472 of the ROM's 4,194,304 bytes.
+Together the entries span 1,543,481 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 3,611 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mikeneko-holmes-ghost-panic/asset-map.json), for the retail ROM with CRC32 `d75effc2`, SHA-256 `fb327232a84be62b0181a51568d18d252752645525f945e857501b7cb6a7c249`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 61,515 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mikeneko-holmes-ghost-panic/asset-map.json), for the retail ROM with CRC32 `d75effc2`, SHA-256 `fb327232a84be62b0181a51568d18d252752645525f945e857501b7cb6a7c249`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -77,7 +78,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; screen layouts, readable game text and in-place editing are outside this extraction scope.
 
 ## Sampled sound
 
@@ -106,13 +107,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 6.3 KiB (6,463 B) | 0.15% |
 | Runtime-only code | 1.6 KiB (1,646 B) | 0.04% |
-| Decoded assets | 1.4 KiB (1,472 B) | 0.04% |
+| Decoded assets | 1,507.3 KiB (1,543,481 B) | 36.80% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 839.9 KiB (860,088 B) | 20.51% |
-| Unmapped ("Dark Matter") | 3,246.7 KiB (3,324,635 B) | 79.27% |
-| **Accounted total** | **849.3 KiB (869,669 B)** | **20.73%** |
+| Unmapped ("Dark Matter") | 1,740.8 KiB (1,782,626 B) | 42.50% |
+| **Accounted total** | **2,355.2 KiB (2,411,678 B)** | **57.50%** |
 
-Largest unmapped block: `0x250000` (127.7 KiB, compressed / high-entropy); free space: 839.9 KiB.
+Largest unmapped block: `0x030000` (63.6 KiB, compressed / high-entropy); free space: 839.9 KiB.
 
 ## Technical notes
 

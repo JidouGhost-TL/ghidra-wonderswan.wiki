@@ -151,6 +151,223 @@
         "inner_format": "palette"
       },
       "verified": true
+    },
+    {
+      "id": "dd.sh.item_ptrs.3800f8",
+      "offset": 3670264,
+      "size": 408,
+      "sha256": "e43f3992bafe5f46b0f1bda8845a170576174de7c3b86461377ac4cf6c164c0d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.002465,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 204
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 56 item/equipment Shift-JIS u16 pointer table (204 entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b19.190000",
+      "offset": 1638400,
+      "size": 65192,
+      "sha256": "40b100e2a104f15169176b59c6e4ef2d409327181cd58473ada43f645c08b8ca",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.71586,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x19 (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b1a.1a0000",
+      "offset": 1703936,
+      "size": 65498,
+      "sha256": "10252e834d38a149c39675dfd3be93f53b9e835f2ad1bbc9681ef440e09ec0a3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.774133,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x1a (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b1b.1b0000",
+      "offset": 1769472,
+      "size": 65324,
+      "sha256": "4c58b85061eed329cd6ef106f354f84cee882632dcb33aee2252f2d21b9933be",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.727213,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x1b (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b1c.1c0000",
+      "offset": 1835008,
+      "size": 65368,
+      "sha256": "7bf73cb9bcf5093ac86ec10c7024cf4d81bbd0195f767bb75848be9d26a03a87",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.746328,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x1c (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b1d.1d0000",
+      "offset": 1900544,
+      "size": 65092,
+      "sha256": "c8299d2cdcca656ca285c055152ef794d9da56f55d12506a19a049b984306ee1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.74242,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x1d (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b1e.1e0000",
+      "offset": 1966080,
+      "size": 65038,
+      "sha256": "6ef8faf4be12329015f6d7c9a0893c84d7b75e38b90941cb41721725dfad5e31",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.748238,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x1e (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b1f.1f0000",
+      "offset": 2031616,
+      "size": 65396,
+      "sha256": "7c8a9e13af69e021847e7ac42d74ed6b4e1c624622a022672601f2dd2d3382cd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.732574,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x1f (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.event_script.b20.200000",
+      "offset": 2097152,
+      "size": 40110,
+      "sha256": "252628530875e78450f0977a764cc32735e1620ddde35149f653255849418def",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.745219,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Map event bytecode + Shift-JIS dialogue bank 0x20 (0x02 0x00 .. 0x1A 0x1A)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.sys_msgs.b21.210000",
+      "offset": 2162688,
+      "size": 38454,
+      "sha256": "09de6110c9b8f78d609adb26b99fc21d0977faae0a3b4145002c6db29247f098",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.6527,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS sys msgs bank 0x21."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.ui_msgs.b36.360000",
+      "offset": 3538944,
+      "size": 3570,
+      "sha256": "43963669a3f02aac6c08b82ae8507078c027c503bfe7fc1906eecb7b61213b7e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.886171,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS ui msgs bank 0x36."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.ui_msgs.b36.360eba",
+      "offset": 3542714,
+      "size": 33974,
+      "sha256": "dae997651b8ea984957b52ef3794e57786278ca0a72a19a2bf3e094280cda116",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.135194,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS ui msgs bank 0x36."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.sh.ui_msgs.b36.369390",
+      "offset": 3576720,
+      "size": 7211,
+      "sha256": "fec08ed7eeee0ace6ac5b8c1eb70ae58b943ed51afc9e571c0dc530b423ef900",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.812026,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS ui msgs bank 0x36."
+      },
+      "verified": true
     }
   ]
 }

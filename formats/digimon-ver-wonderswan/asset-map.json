@@ -787,6 +787,56 @@
         "evidence": "Exact 144B VRAM 0x3F60..0x3FF0 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "dd.a1.b11.ptrs.110008",
+      "offset": 1114120,
+      "size": 120,
+      "sha256": "c36b87e88c60442e97d759074ae247d9d5ff4ffe5bd01c191b6f0e92d2ba1e15",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.263451,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 30
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x11)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b12.ptrs.120008",
+      "offset": 1179656,
+      "size": 108,
+      "sha256": "ca988f9e21b7eb0a90b1969b19ed50893a724b7764fe4e370484fd0d7daebb61",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.256045,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 27
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x12)."
+      },
+      "verified": true
     }
   ],
   "free_space": [

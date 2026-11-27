@@ -457,6 +457,223 @@
         "inner_format": "palette"
       },
       "verified": true
+    },
+    {
+      "id": "dd.a1.b10.tiles2.1000aa",
+      "offset": 1048746,
+      "size": 4688,
+      "sha256": "120d5dd1cd7ea3981cbab34a27a53dd74c95172e6445247eb346e10c66b77b49",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.382871,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Class A1 2bpp planar tileset (293 tiles, bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b10.map.1012fe",
+      "offset": 1053438,
+      "size": 1008,
+      "sha256": "5728d3322689be3a589aabeec189f2c77db2baa99642e54f88aff424c7a610d3",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.419219,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "Class A1 16-bit tilemap (28x18, bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b10.ptrs.100008",
+      "offset": 1048584,
+      "size": 144,
+      "sha256": "e7335d5f2020c07a6b13f0993058e6738c5c66821f70b0b76fc863e674ce4b4c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.255426,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 36
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b2a.ptrs.2a0008",
+      "offset": 2752520,
+      "size": 144,
+      "sha256": "c059119466375f52562097c75c94a5030c7c999e1c40a691eebbca9446498dc3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.998169,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 36
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x2a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b2b.ptrs.2b0008",
+      "offset": 2818056,
+      "size": 156,
+      "sha256": "e480894e0e5576fe79d5b480708013ed8619a5664e9529438abde2950d91d0b9",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.240677,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 39
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x2b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b2c.ptrs.2c0008",
+      "offset": 2883592,
+      "size": 96,
+      "sha256": "5c465ce6c753e183310275250d217253518f7d17dcdf4b8e0b51a170c6578834",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.921177,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 24
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x2c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b2d.ptrs.2d0008",
+      "offset": 2949128,
+      "size": 192,
+      "sha256": "a22dd0053d9c5c16230dc8fe4d58ba45863ed63b76b64188289ae6b35c77a80d",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.401797,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 48
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x2d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b2e.ptrs.2e0008",
+      "offset": 3014664,
+      "size": 108,
+      "sha256": "1c44ba09c0d49233e22369644974c2e922009e3c59c9a5982524997dc5bd06b6",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.014996,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 27
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x2e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a1.b30.ptrs.300008",
+      "offset": 3145736,
+      "size": 120,
+      "sha256": "499ace5f5ae93b66298dfd7eb5614f3ece0f0f33c5b82b7b813d00842601cbc8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.948157,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 30
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Class A1 2-level normalized far-pointer table (bank 0x30)."
+      },
+      "verified": true
     }
   ]
 }

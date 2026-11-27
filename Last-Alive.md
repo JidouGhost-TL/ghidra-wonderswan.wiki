@@ -84,16 +84,19 @@ Save blocks seen being loaded or saved (where they sit in save memory, and the [
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Thirty-five uncompressed four-bit planar tile ranges from the Japanese cartridge, covering 655 distinct 8×8 source tiles and 20,960 cartridge bytes. The first verified checkpoint covers 353 tiles in 14 ranges. Separate emulated checkpoints cover another 302 tiles in 21 ranges. The game copied these tiles into video memory, and their patterns were visible at the checked checkpoints. The map gives the exact cartridge offset and length for each range. With Swankit 0.1.1 installed, run `swankit assets verify "ROM" "MAP"`, then `swankit assets extract "ROM" "MAP" "tiles-out"`. Replace `ROM` with the path to your cartridge image and `MAP` with the path to the downloaded map. Swankit writes one tile sheet per range and an index of their source offsets. The current map revision includes 39 verified entries in total (36 tile sets and 3 palettes), spanning 21,696 ROM bytes.
+**What the map covers:** Verified map with 1,149 non-overlapping entries (400 tile sets, 280 tilemaps, 366 palettes, 86 sprite tables and 17 data tables), stored uncompressed, spanning 2,271,756 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
-| Tile sets | 36 |
-| Palettes | 3 |
+| Tile sets | 400 |
+| Tilemaps (screen layouts) | 280 |
+| Palettes | 366 |
+| Data tables | 17 |
+| Sprite tables | 86 |
 
-Together the entries span 21,696 of the ROM's 4,194,304 bytes.
+Together the entries span 2,271,756 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 22,913 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/asset-map.json), for the retail ROM with CRC32 `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 651,151 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/last-alive/asset-map.json), for the retail ROM with CRC32 `da4479bf`, SHA-256 `ea8e65d5039dff7a63828e3ac254bbe2ad245b4d80c2976ea649613738297fd9`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -102,7 +105,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The PNGs use grayscale to show the stored color indices. The game's palette, sprite assignments, full-screen composition and editing are outside the evidence for these ranges.
+**Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
 ## Online features
 
@@ -126,13 +129,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 23.0 KiB (23,561 B) | 0.56% |
 | Runtime-only code | 1.8 KiB (1,846 B) | 0.04% |
-| Decoded assets | 21.2 KiB (21,696 B) | 0.52% |
-| Mapped raw assets | 0 B | 0.00% |
+| Decoded assets | 1,818.2 KiB (1,861,840 B) | 44.39% |
+| Mapped raw assets | 400.3 KiB (409,916 B) | 9.77% |
 | Free space / padding | 32.8 KiB (33,603 B) | 0.80% |
-| Unmapped ("Dark Matter") | 4,017.2 KiB (4,113,598 B) | 98.08% |
-| **Accounted total** | **78.8 KiB (80,706 B)** | **1.92%** |
+| Unmapped ("Dark Matter") | 1,819.9 KiB (1,863,538 B) | 44.43% |
+| **Accounted total** | **2,276.1 KiB (2,330,766 B)** | **55.57%** |
 
-Largest unmapped block: `0x220000` (895.4 KiB, compressed / dense); free space: 32.8 KiB.
+Largest unmapped block: `0x35ffd8` (112.8 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 32.8 KiB.
 
 ## Technical notes
 

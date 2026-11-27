@@ -53,17 +53,20 @@ Save code ([segment:offset](Glossary#addresses-c0002837-0x0500-0x32078a)): write
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 15 non-overlapping entries (7 tile sets, 7 tilemaps and 1 compressed data range), including compressed entries, spanning 13,204 ROM bytes, plus 16 free-space ranges (468,624 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 982 non-overlapping entries (7 tile sets, 7 tilemaps, 1 font, 2 music banks, 114 data tables and 851 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 2,442,240 ROM bytes, plus 16 free-space ranges (468,624 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tile sets | 7 |
 | Tilemaps (screen layouts) | 7 |
-| Other | 1 |
+| Fonts | 1 |
+| Music | 2 |
+| Data tables | 114 |
+| Other | 851 |
 
-Together the entries span 13,204 of the ROM's 4,194,304 bytes.
+Together the entries span 2,442,240 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 10,776 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0b0f8981`, SHA-256 `aba392f0c89ced399fbc3fa2bda2816cf14465761c3dc67fda7451504656b803`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 633,724 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-3-bu-ginga-kessen-hen/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `0b0f8981`, SHA-256 `aba392f0c89ced399fbc3fa2bda2816cf14465761c3dc67fda7451504656b803`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -72,7 +75,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; palettes, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 
@@ -88,14 +91,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 36.8 KiB (37,723 B) | 0.90% |
 | Runtime-only code | 17.1 KiB (17,549 B) | 0.42% |
-| Decoded assets | 12.9 KiB (13,204 B) | 0.31% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 779.6 KiB (798,302 B) | 19.03% |
-| Runtime-read unmapped data | 45.2 KiB (46,326 B) | 1.10% |
-| Unmapped ("Dark Matter") | 3,204.3 KiB (3,281,200 B) | 78.23% |
-| **Accounted total** | **846.5 KiB (866,778 B)** | **20.67%** |
+| Decoded assets | 952.0 KiB (974,806 B) | 23.24% |
+| Mapped raw assets | 1,433.0 KiB (1,467,434 B) | 34.99% |
+| Free space / padding | 757.7 KiB (775,908 B) | 18.50% |
+| Runtime-read unmapped data | 21.5 KiB (22,025 B) | 0.53% |
+| Unmapped ("Dark Matter") | 877.8 KiB (898,859 B) | 21.43% |
+| **Accounted total** | **3,196.7 KiB (3,273,420 B)** | **78.04%** |
 
-Largest unmapped block: `0x3a0000` (79.6 KiB, compressed / dense); free space: 779.6 KiB.
+Largest unmapped block: `0x3a0000` (64.0 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 757.7 KiB.
 
 ## Technical notes
 

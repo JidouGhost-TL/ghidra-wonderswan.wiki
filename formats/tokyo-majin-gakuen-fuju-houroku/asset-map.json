@@ -111,6 +111,264 @@
         "inner_format": "tilemap"
       },
       "verified": true
+    },
+    {
+      "id": "dd.tmg.card_ptrs.7653d5",
+      "offset": 7754709,
+      "size": 208,
+      "sha256": "f9eb987fae8821a386123017ebee883c9d45a3b952c50597db8af525670588ad",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.196562,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 104
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 118 card-effect Shift-JIS u16 pointer table (104 entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.tutorial_ptrs.7f0000",
+      "offset": 8323072,
+      "size": 130,
+      "sha256": "37ffa9d5d99dc074a78be16c29735643daca7d0386f178883c904ed37106d279",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 6.150951,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 65
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 127 battle-rules/tutorial Shift-JIS u16 pointer table (65 entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b60.600000",
+      "offset": 6291456,
+      "size": 59495,
+      "sha256": "7a8d88477e3fefaa6c6769eac844fef13c0880a8abdb29ecb46ee35f24ce2092",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.679396,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x60."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b61.610000",
+      "offset": 6356992,
+      "size": 64020,
+      "sha256": "170cd0ab34b4eae54c30403e29d9c7ee78884fdb5f56691bae1b3e915d73bf06",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.740263,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x61."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b62.620000",
+      "offset": 6422528,
+      "size": 25267,
+      "sha256": "907f2b225e90f21fa400c5a47b8ff716ccf6de1f0fe95ea2f5242b804a178b7d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.535691,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x62."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b63.630000",
+      "offset": 6488064,
+      "size": 58909,
+      "sha256": "71e46ad3a6befcc89576c9d9a5a212de1dc16c8255cf9da7f0e0f89025eb047a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.668801,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x63."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b64.640000",
+      "offset": 6553600,
+      "size": 64705,
+      "sha256": "255f5a05263b0255422f82e8d3c4d43b0c3bfc2a50c6019bc0efcdf69b146c3e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.749622,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x64."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b65.650000",
+      "offset": 6619136,
+      "size": 64403,
+      "sha256": "b0999798d3e477a745ab78a7d264da2ee473257637c539943805a177b57ad14b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.919269,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x65."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b66.660000",
+      "offset": 6684672,
+      "size": 63173,
+      "sha256": "6941c80e5a55a26a800e817964fc4afce36fdcebc922a0552a957ef67350b730",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.81867,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x66."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b67.670000",
+      "offset": 6750208,
+      "size": 62405,
+      "sha256": "aa4c9cfd7846d070ff06842cbd06344809da46d3cdacdfc59e0319122dd950a3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.730382,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x67."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b68.680000",
+      "offset": 6815744,
+      "size": 64389,
+      "sha256": "73d9728811f0ce2cb9689b6fa17b7ca16b6b0d2157aabaf3d673ada77de4bab1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.741255,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x68."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b69.690000",
+      "offset": 6881280,
+      "size": 62329,
+      "sha256": "1d2b02aefe505c85fcbe98a6230b66370e120a3796bba735efd24c30bf3b1d5f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.843456,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x69."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b6a.6a0000",
+      "offset": 6946816,
+      "size": 65522,
+      "sha256": "d5355a1a9a05248a876631b60c64e04cdacd3fa6cb03bceca8d012a4b0ed4d1b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.715132,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x6a."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b6b.6b0000",
+      "offset": 7012352,
+      "size": 63395,
+      "sha256": "b00e09b6ce1352b6b522ba01972ebb42d7850d8b59f8218e7207ab2d57fc47d8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.783011,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x6b."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.tmg.scenario.b6c.6c0000",
+      "offset": 7077888,
+      "size": 40591,
+      "sha256": "b9b011dfdd9bf7154e50890c2cb5d6dd4b29631d19fd5daaec2515237d31b5cc",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.697663,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "ASCII-opcode Shift-JIS scenario script bank 0x6c."
+      },
+      "verified": true
     }
   ]
 }

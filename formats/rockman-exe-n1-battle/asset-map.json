@@ -827,6 +827,106 @@
         "inner_format": "tiles"
       },
       "verified": true
+    },
+    {
+      "id": "dd.ptrs.b14.140000",
+      "offset": 1310720,
+      "size": 328,
+      "sha256": "5394c1f86195107542eea4740387df93c86c4fb6ed47388770a3161ab6fe4e7f",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.018133,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 82
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x14 normalized far-pointer table (82 entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.ptrs.b1b.1b0000",
+      "offset": 1769472,
+      "size": 416,
+      "sha256": "14da7ce0ec1222e6915d72dfb1681fe7f26b4988e90f59e014e636766f1476b4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.796862,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 104
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x1b normalized far-pointer table (104 entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.ptrs.b1f.1f0000",
+      "offset": 2031616,
+      "size": 416,
+      "sha256": "89e167d77ad1da5eba7072e6a845cead764b06e5e37687b1682bcced579841d0",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.816361,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 104
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x1f normalized far-pointer table (104 entries)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.ptrs.b29.290000",
+      "offset": 2686976,
+      "size": 44,
+      "sha256": "fa11d353c1d9946f9ea39a927add4f2176059ef4ac9aacf85c4a3edadb4ab7d1",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.264695,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 4,
+              "endian": "little"
+            },
+            "stride": 4,
+            "count": 11
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "Bank 0x29 u32 offset pointer table (11 entries)."
+      },
+      "verified": true
     }
   ]
 }

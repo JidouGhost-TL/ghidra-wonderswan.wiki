@@ -979,6 +979,66 @@
         "evidence": "Exact 2800B VRAM 0x2000..0x2AF0 match from f2_chapter_012@f600 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "dd.pcm.sdma.0d0000",
+      "offset": 851968,
+      "size": 15173,
+      "sha256": "c190426039f4b3f8a6f0afb97d7390fdf9f26e9e7ca974349109571d09a51aff",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 4.522597,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #600 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xcd off=0x0000 -> file 0x0d0000, size=15173, flag=1; hdr=0xa2 (SDMA+HyperVoice 12000 Hz, SDMA_CTRL=0x92, Io006a=0x1092, SDMA_LEN=len-1=15173))."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.pcm.sdma.0d3b50",
+      "offset": 867152,
+      "size": 46543,
+      "sha256": "50bdd9fcc6b8ce3c86bc84f3787481cf2f1d887f9d9ec088027b24abac0841bc",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 6.534478,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #602 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xcd off=0x3b50 -> file 0x0d3b50, size=46543, flag=1; hdr=0xa2 (SDMA+HyperVoice 12000 Hz, SDMA_CTRL=0x92, Io006a=0x1092, SDMA_LEN=len-1=46543))."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.pcm.sdma.370000",
+      "offset": 3604480,
+      "size": 37405,
+      "sha256": "956e6751b1714b71746cb630afc2bb75bf7fb77341a9e7d02fb399c3a53627e5",
+      "status": "mapped",
+      "format_id": "ws.pcm.u8",
+      "entropy": 5.989854,
+      "mapping": {
+        "kind": "raw-audio",
+        "params": {
+          "format": {
+            "sample_rate": 12000
+          }
+        },
+        "inner_format": "pcm",
+        "evidence": "Asset #601 from 3-parallel-array table (ptr=0x3ff760, flag=0x34ebf0, len=0x34eec8; BANK_ROM0=0xf7 off=0x0000 -> file 0x370000, size=37405, flag=1; hdr=0xa2 (SDMA+HyperVoice 12000 Hz, SDMA_CTRL=0x92, Io006a=0x1092, SDMA_LEN=len-1=37405))."
+      },
+      "verified": true
     }
   ],
   "free_space": [

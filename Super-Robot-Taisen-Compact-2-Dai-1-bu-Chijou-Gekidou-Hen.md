@@ -72,17 +72,20 @@ The game's save code uses battery-backed SRAM on the cartridge.
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 25 non-overlapping entries (16 tile sets, 7 tilemaps and 2 raw data ranges), stored uncompressed, spanning 13,040 ROM bytes, plus 16 free-space ranges (851,376 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 802 non-overlapping entries (16 tile sets, 7 tilemaps, 1 font, 2 music banks, 97 data tables, 677 compressed streams and 2 raw data ranges), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 1,976,330 ROM bytes, plus 16 free-space ranges (851,376 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tile sets | 16 |
 | Tilemaps (screen layouts) | 7 |
-| Other | 2 |
+| Fonts | 1 |
+| Music | 2 |
+| Data tables | 97 |
+| Other | 679 |
 
-Together the entries span 13,040 of the ROM's 4,194,304 bytes.
+Together the entries span 1,976,330 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 17,076 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/asset-map.json), for the retail ROM with CRC32 `782877bc`, SHA-256 `fec0f1c16c2892d41c00655e498b1373b21eca0c1bd2ee33c37ae42e2a8e5588`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 516,693 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-2-dai-1-bu-chijou-gekidou-hen/asset-map.json), for the retail ROM with CRC32 `782877bc`, SHA-256 `fec0f1c16c2892d41c00655e498b1373b21eca0c1bd2ee33c37ae42e2a8e5588`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -91,7 +94,7 @@ swankit map verify "<rom>" "asset-map.json" --json
 swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 ```
 
-**Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
+**Limits:** The map covers the listed verified entries for extraction only; palettes, readable game text and in-place editing are outside this extraction scope.
 
 ## Controls
 
@@ -107,14 +110,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 35.7 KiB (36,601 B) | 0.87% |
 | Runtime-only code | 34.5 KiB (35,321 B) | 0.84% |
-| Decoded assets | 8.7 KiB (8,944 B) | 0.21% |
-| Mapped raw assets | 4.0 KiB (4,096 B) | 0.10% |
-| Free space / padding | 1,308.3 KiB (1,339,723 B) | 31.94% |
-| Runtime-read unmapped data | 57.4 KiB (58,812 B) | 1.40% |
-| Unmapped ("Dark Matter") | 2,647.3 KiB (2,710,807 B) | 64.63% |
-| **Accounted total** | **1,391.3 KiB (1,424,685 B)** | **33.97%** |
+| Decoded assets | 784.8 KiB (803,598 B) | 19.16% |
+| Mapped raw assets | 1,145.2 KiB (1,172,732 B) | 27.96% |
+| Free space / padding | 1,270.6 KiB (1,301,104 B) | 31.02% |
+| Runtime-read unmapped data | 27.3 KiB (27,948 B) | 0.67% |
+| Unmapped ("Dark Matter") | 797.9 KiB (817,000 B) | 19.48% |
+| **Accounted total** | **3,270.9 KiB (3,349,356 B)** | **79.85%** |
 
-Largest unmapped block: `0x120201` (63.2 KiB, compressed / dense); free space: 1,308.3 KiB.
+Largest unmapped block: `0x260000` (62.6 KiB, dense / unknown); free space: 1,270.6 KiB.
 
 ## Technical notes
 

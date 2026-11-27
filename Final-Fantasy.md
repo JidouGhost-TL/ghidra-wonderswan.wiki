@@ -90,19 +90,19 @@ These results cover the tested prepared values and load route. They do not estab
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 74 non-overlapping entries (64 tile sets, 1 tilemap, 3 palettes and 6 raw data ranges), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 23,205 ROM bytes. Includes 1 screen composition. Use `swankit assets verify` and `swankit assets extract` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 479 non-overlapping entries (63 tile sets, 1 tilemap, 3 palettes, 410 compressed streams and 2 raw data ranges), mixing uncompressed ranges with ws-lzss-12 compressed entries, spanning 1,524,730 ROM bytes. Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tile sets | 64 |
 | Tilemaps (screen layouts) | 1 |
 | Palettes | 3 |
-| Other | 6 |
+| Other | 411 |
 | Known pointers to them | 1 |
 
-Together the entries span 23,205 of the ROM's 4,194,304 bytes.
+Together the entries span 1,524,730 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 284,245 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/asset-map.json), for the retail ROM with CRC32 `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 540,896 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/final-fantasy/asset-map.json), for the retail ROM with CRC32 `b7243e88`, SHA-256 `1f83f3b0a97e0ba3cdf6b3b34288c7b2b9c4c3199f56c51bc8d75f2eb54a7538`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -127,13 +127,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 12.2 KiB (12,465 B) | 0.30% |
 | Runtime-only code | 21.4 KiB (21,871 B) | 0.52% |
-| Decoded assets | 22.3 KiB (22,855 B) | 0.54% |
+| Decoded assets | 1,488.7 KiB (1,524,380 B) | 36.34% |
 | Mapped raw assets | 0.3 KiB (350 B) | 0.01% |
 | Free space / padding | 873.0 KiB (893,978 B) | 21.31% |
-| Unmapped ("Dark Matter") | 3,166.8 KiB (3,242,785 B) | 77.31% |
-| **Accounted total** | **929.2 KiB (951,519 B)** | **22.69%** |
+| Unmapped ("Dark Matter") | 1,700.4 KiB (1,741,260 B) | 41.51% |
+| **Accounted total** | **2,395.6 KiB (2,453,044 B)** | **58.49%** |
 
-Largest unmapped block: `0x2e0000` (447.7 KiB, compressed / dense); free space: 873.0 KiB.
+Largest unmapped block: `0x260000` (89.8 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 873.0 KiB.
 
 ## Technical notes
 

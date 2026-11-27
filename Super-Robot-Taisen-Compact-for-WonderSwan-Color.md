@@ -59,19 +59,21 @@ Save code (segment:offset): writes `d000:a7aa`, `d000:aa24`; reads `d000:ad15`, 
 This game's [asset map](Asset-maps) gives the locations, sizes and formats of selected resources in the ROM. Use it with your own copy of the cartridge image.
 This download has been checked for extraction. Screen composition and editing are separate workflows.
 
-**What the map covers:** Verified map with 34 non-overlapping entries (3 tile sets, 1 tilemap, 28 palettes, 1 font and 1 compressed data range), including compressed entries, spanning 15,178 ROM bytes, plus 16 free-space ranges (653,312 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
+**What the map covers:** Verified map with 1,373 non-overlapping entries (3 tile sets, 1 tilemap, 170 palettes, 2 fonts, 1 music bank, 99 data tables and 1,097 compressed streams), mixing uncompressed ranges with ws-lzss-u16-zero compressed entries, spanning 2,304,737 ROM bytes, plus 16 free-space ranges (653,312 bytes). Use `swankit map verify` and `swankit assets export` with your own matching ROM to validate and unpack the listed entries.
 
 | What | Entries |
 |---|---|
 | Tile sets | 3 |
 | Tilemaps (screen layouts) | 1 |
-| Palettes | 28 |
-| Fonts | 1 |
-| Other | 1 |
+| Palettes | 170 |
+| Fonts | 2 |
+| Music | 1 |
+| Data tables | 99 |
+| Other | 1,097 |
 
-Together the entries span 15,178 of the ROM's 4,194,304 bytes.
+Together the entries span 2,304,737 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 24,007 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `16e0d929`, SHA-256 `441a6e4e4a4fdcca40c4522d20a799bb5d6875b828c40537dec436a122b1ab70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 881,084 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/super-robot-taisen-compact-for-wonderswan-color/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `16e0d929`, SHA-256 `441a6e4e4a4fdcca40c4522d20a799bb5d6875b828c40537dec436a122b1ab70`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -96,14 +98,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 19.1 KiB (19,603 B) | 0.47% |
 | Runtime-only code | 56.6 KiB (57,962 B) | 1.38% |
-| Decoded assets | 14.8 KiB (15,178 B) | 0.36% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 1,045.1 KiB (1,070,167 B) | 25.51% |
-| Runtime-read unmapped data | 69.3 KiB (70,940 B) | 1.69% |
-| Unmapped ("Dark Matter") | 2,891.1 KiB (2,960,454 B) | 70.58% |
-| **Accounted total** | **1,135.7 KiB (1,162,910 B)** | **27.73%** |
+| Decoded assets | 1,139.0 KiB (1,166,317 B) | 27.81% |
+| Mapped raw assets | 1,111.7 KiB (1,138,420 B) | 27.14% |
+| Free space / padding | 1,021.4 KiB (1,045,948 B) | 24.94% |
+| Runtime-read unmapped data | 27.6 KiB (28,254 B) | 0.67% |
+| Unmapped ("Dark Matter") | 720.5 KiB (737,800 B) | 17.59% |
+| **Accounted total** | **3,347.9 KiB (3,428,250 B)** | **81.74%** |
 
-Largest unmapped block: `0x010000` (62.5 KiB, dense / unknown); dominant unmapped heuristic: compressed / dense; free space: 1,045.1 KiB.
+Largest unmapped block: `0x264fbc` (40.1 KiB, dense / unknown); free space: 1,021.4 KiB.
 
 ## Technical notes
 

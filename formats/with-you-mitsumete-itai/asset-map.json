@@ -544,6 +544,278 @@
         "opaque_class": "table"
       },
       "verified": true
+    },
+    {
+      "id": "dd.wy.scene_master_tbl.3c0000",
+      "offset": 3932160,
+      "size": 591,
+      "sha256": "e55bd2186e445e45e30ce7a5062016360f712319508776f9304635d13c81f5cd",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 6.299003,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Master 3-byte scene table (197 scenes: u8 bank_reg 0xC0..0xCF, u16 para_off)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b00.000000",
+      "offset": 0,
+      "size": 65536,
+      "sha256": "cd94ce0461ee94ba5e3213a6e2e16719d44de72f50becbf1749bb816a4b32e28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.830874,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x00 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b01.010000",
+      "offset": 65536,
+      "size": 65536,
+      "sha256": "53d9bca7c8f717e9855e570599ab36cd85365d7f310b59906a384b8d546d845a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.739369,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x01 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b02.020000",
+      "offset": 131072,
+      "size": 65536,
+      "sha256": "d43aa33e4920c641aa814ff413ee6e3df67fabc2a34be1e22c31e7b93192e305",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.8279,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x02 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b03.030000",
+      "offset": 196608,
+      "size": 65536,
+      "sha256": "3429c8ed7ec2541158776ff9d3ff9f3fee11292d59ea9a5fc13630bd4dd14f1d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.918446,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x03 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b04.040000",
+      "offset": 262144,
+      "size": 65536,
+      "sha256": "1befdb847263f1a398ea76732b52b28e76b063260a318f271bf9475cdc8dc70e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.853592,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x04 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b05.050000",
+      "offset": 327680,
+      "size": 65536,
+      "sha256": "a87c54988dd3f56c81eef9aed720d970420b296d9fd4733398ed6ecae2d5e30d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.843579,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x05 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b06.060000",
+      "offset": 393216,
+      "size": 65536,
+      "sha256": "690ab0a317d7ee6c9bcac139f5b940198cbdeced263971fb4882f25986b0ac5e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.85953,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x06 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b07.070000",
+      "offset": 458752,
+      "size": 65536,
+      "sha256": "bc85ffa35ff40d70a686a43d5822d79963e7badeeeeccbb268fbab44ddd42193",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.885964,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x07 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b08.080000",
+      "offset": 524288,
+      "size": 65535,
+      "sha256": "32cf7e4943fae2650e7a67faf4d0efbf1e0b6d011190c7f4f7a611a222a09a40",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.879227,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x08 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b09.090000",
+      "offset": 589824,
+      "size": 65536,
+      "sha256": "d8c7ea05c462e27ac7ff11e5bf65bb792a421b89db73330d21b3949c8dcbc86a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.825656,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x09 (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b0a.0a0000",
+      "offset": 655360,
+      "size": 65536,
+      "sha256": "f98526074b4905b0d5ab4696c18b63a6a06cc5f7d6592df6119bc91de3bca5d6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.856653,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x0a (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b0b.0b0000",
+      "offset": 720896,
+      "size": 65536,
+      "sha256": "725a408dc0246b0215237a3f51299eeb022eae382ef84c0907574cb951a75dc2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.774003,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x0b (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b0c.0c0000",
+      "offset": 786432,
+      "size": 65536,
+      "sha256": "908ec4fc7db0b6b68a0a1fc36bb94005c6a995d292aed2b05f3a0002110525da",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.84075,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x0c (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b0d.0d0000",
+      "offset": 851968,
+      "size": 65536,
+      "sha256": "c40cb92be2476e08556ad8126d1e4169b55e44da0e0909c2c5bf92599ed2613c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.8265,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x0d (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b0e.0e0000",
+      "offset": 917504,
+      "size": 65536,
+      "sha256": "3a180392441dc3e4f189f7aa7b00ae09dc4b7893ce8150d3de5c5a91d233fbeb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.871779,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x0e (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.wy.script.b0f.0f0000",
+      "offset": 983040,
+      "size": 47205,
+      "sha256": "d538fd69515f4ffa44efe9058efc33e796917bddc206e297e1bc3cdd33e8bd01",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.816585,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "script",
+        "evidence": "Shift-JIS visual novel scene script bank 0x0f (null-terminated with %XX/#XX tags)."
+      },
+      "verified": true
     }
   ]
 }

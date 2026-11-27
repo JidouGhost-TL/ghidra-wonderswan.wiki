@@ -685,6 +685,1471 @@
         "evidence": "Exact 256B VRAM 0x2060..0x2160 match from initial-run@f300 (bpp=2, layout=planar, cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "dd.a2a.b00.tiles.000060",
+      "offset": 96,
+      "size": 7344,
+      "sha256": "c533a5702c1fd927744a22bbb47b6e1150a8f2cd89f38771c7905943711cee70",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.096648,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b00.tiles.0021e0",
+      "offset": 8672,
+      "size": 24096,
+      "sha256": "c8082acc50e45de8148a41a89a379cf489733068a9528cf8c4f729efee507efe",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.377125,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b01.tiles.013892",
+      "offset": 80018,
+      "size": 18288,
+      "sha256": "a6c3d38749d845b1686ff0cef4ed5a8a6cfd65b606a8beed4a2abf3334d63db1",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.277748,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b02.tiles.02465e",
+      "offset": 149086,
+      "size": 14784,
+      "sha256": "0faa18911fc348172d474f8628a8f1de6e100ed82eebb1596ad4790a074a28ea",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.55065,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b03.tiles.033736",
+      "offset": 210742,
+      "size": 18656,
+      "sha256": "e832a79ab6db87d7bc02610eb908877d58e938fd085e6a826e6057725d05435c",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.485808,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x03)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b04.tiles.0407ba",
+      "offset": 264122,
+      "size": 30800,
+      "sha256": "3629ffe74a489170adb24ab408dfd693637dc3f9086f3c3ac398fd7e3243e22f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.662512,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x04)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b05.tiles.050d18",
+      "offset": 331032,
+      "size": 29424,
+      "sha256": "0f56fc0f5d5d31edf638b9f1f84b31e1c02dbb7597a5b3eccbe53326c4d58f73",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.725508,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b06.tiles.066480",
+      "offset": 418944,
+      "size": 7040,
+      "sha256": "67d1065db46734a6bdaee58fb40d197b877c1f0c2c637611f42ff2a88cfc5479",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.269105,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x06)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b07.tiles.0729c0",
+      "offset": 469440,
+      "size": 22096,
+      "sha256": "d27c4894b1d7b131739b223bc2a081781fdcbe91ebf2f0471cdc862d20f36383",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.384,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x07)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b08.tiles.081658",
+      "offset": 530008,
+      "size": 27072,
+      "sha256": "98f1c42b2c5811b6a031e6dd5f2c6813043018e27d48a4db36385e9c871621c2",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.526165,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x08)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b09.tiles.091cce",
+      "offset": 597198,
+      "size": 25456,
+      "sha256": "ee9baed9c2c27ae27fa50bb1b06f0221f7878a020752bee1197ffd3f493173b9",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.57493,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0a.tiles.0a0fdc",
+      "offset": 659420,
+      "size": 28720,
+      "sha256": "e76059b6adddd96aa665e2bbc6ce92e2c4191e934b76b139e1c96e1ad942a11e",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.515555,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0b.tiles.0b244c",
+      "offset": 730188,
+      "size": 23504,
+      "sha256": "e8ad64798eaf38a56ccd13f43e2ca06deb7eac99118df06eb9db5344340b4099",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.697541,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0c.tiles.0c3f5a",
+      "offset": 802650,
+      "size": 16592,
+      "sha256": "76d1fe0440423361448959588acde0ef46ccf7fc5599e2a2c531944656ea9685",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.955038,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0d.tiles.0d11a2",
+      "offset": 856482,
+      "size": 28288,
+      "sha256": "4ce0a0de146cfa48b46f44202033fcd901a3fc6157bffc11285e75994ff18c17",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.489048,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0e.tiles.0e2af8",
+      "offset": 928504,
+      "size": 21776,
+      "sha256": "559b1fde567a38860913caf0b6025fe6f52f2320e8a60dde830ff55b6173528f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.42747,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0f.tiles.0f07b6",
+      "offset": 985014,
+      "size": 30800,
+      "sha256": "110449a3da3d2f7bd817acb62dd63c1c13d3f6f2d363ce54668301033583c194",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.470878,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x0f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b10.tiles.100ae8",
+      "offset": 1051368,
+      "size": 29984,
+      "sha256": "e2103d9ee5338bdd5e6fedb1e44004cb35758746fec4d8c998387c42bdb0ec93",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.447332,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b11.tiles.1114c2",
+      "offset": 1119426,
+      "size": 27472,
+      "sha256": "4ed2339dadeb5af07a10aff6db039374c1091cb01f4fd42d59afdeb1ad3f2b8b",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.510441,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x11)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b12.tiles.124c72",
+      "offset": 1199218,
+      "size": 13216,
+      "sha256": "1ffbbb0f387acecc3c44f14676c7cf13ce0bcb280ae5865f0d6b1f54110bc011",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.442577,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x12)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b13.tiles.130f9c",
+      "offset": 1249180,
+      "size": 28800,
+      "sha256": "51de1122e3d66b3912bc34f0867ea3cc731c74a9b0d40880c3fe0d350c5ebff5",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.576632,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x13)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b14.tiles.147474",
+      "offset": 1340532,
+      "size": 2976,
+      "sha256": "b2b4b2906de0dea48e794db8b973adc553b203ae860553b084d568d5a46540a8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.685741,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b15.map.15000c",
+      "offset": 1376268,
+      "size": 672,
+      "sha256": "f84e1cd63b6fe9f3473121bc4db2b691ae741c1858a88017e75ff3fc8c13f7a1",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 4.847806,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x12, bank 0x15)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b15.tiles.1502ac",
+      "offset": 1376940,
+      "size": 33728,
+      "sha256": "399d5e16a0f15ad24fcfe30cfefd6f6f85499cdbc9d29fd35dc480529fa88f6d",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.089619,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x15)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.tiles.1600f8",
+      "offset": 1442040,
+      "size": 3008,
+      "sha256": "c69fe2a4848e013a84b786374d292a788a3ab79b0effb274c4fd9798b35fe831",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.430736,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.tiles.1610d8",
+      "offset": 1446104,
+      "size": 704,
+      "sha256": "af420584701225809d06bbcfd6cd76dbe500258dc6dae585292f8d149eb28d0f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.288631,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.tiles.161428",
+      "offset": 1446952,
+      "size": 32,
+      "sha256": "c5a17d61d116c6ef88463de8cff8a7f685ce23807d176200fec9f2cbe3f47404",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 2.770055,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.tiles.1614d8",
+      "offset": 1447128,
+      "size": 27520,
+      "sha256": "008efd979fe87f792ffea3943f73cb113d812355e92555e168b004feb3333b88",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.621645,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b17.map.170010",
+      "offset": 1507344,
+      "size": 896,
+      "sha256": "30dabd755c15ab56bbd088900c9b7535eb28609720740bd083f9ac416ebb2d53",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 1.768783,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x16, bank 0x17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b17.tiles.170390",
+      "offset": 1508240,
+      "size": 58992,
+      "sha256": "1c99e844b03bddbc428ef6aeae25d03bd5d7250be81026b6797dfe5152638e14",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.832892,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b18.map.180010",
+      "offset": 1572880,
+      "size": 896,
+      "sha256": "4cdc8609eab187439fad78362ec72fbb028023a8b343b6f266fc8028fa1a2578",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 2.094881,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x16, bank 0x18)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b18.tiles.180390",
+      "offset": 1573776,
+      "size": 52944,
+      "sha256": "5c3382ec3e5ecb17e2c2c65be363ee8a3f657d7b050a9a8da3ca8f49409ac5b3",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.521963,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x18)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b20.map.20000c",
+      "offset": 2097164,
+      "size": 216,
+      "sha256": "52b6246f5758c393e69ea411f2efed07c21ad4256885496d6c0af9f785946abe",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 3.52865,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (18x6, bank 0x20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b20.tiles.2004c4",
+      "offset": 2098372,
+      "size": 3168,
+      "sha256": "781230edafb5340037797efb1f923105be396dcc1eb27e401966bcb3b54faf5f",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.239842,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b20.tiles.201274",
+      "offset": 2101876,
+      "size": 58304,
+      "sha256": "99d4d180bd3bd2b300439dcfac3d2c98647937043de06d49e4a7ecb28edeec28",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 4.111033,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b20.tiles.20f734",
+      "offset": 2160436,
+      "size": 2000,
+      "sha256": "59c4df173a2f450eb7af2322230b4b84f7dc44ad3715a9ff73e85542b81dad68",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.878471,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x20)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b23.tiles.233c22",
+      "offset": 2309154,
+      "size": 17392,
+      "sha256": "65e6783bd3fa72c1a83914368112c94e97fb95d331a892db786668d41f246e50",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.902624,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-a 2bpp planar unit tileset (bank 0x23)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b24.map.24000c",
+      "offset": 2359308,
+      "size": 672,
+      "sha256": "3e8207f87d111e74e63d1c096f567fc9df67610aaea39c621eeb08664bca747c",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.138173,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x12, bank 0x24)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b24.tiles.2402ac",
+      "offset": 2359980,
+      "size": 63088,
+      "sha256": "ead5ee202c971d26492f5b38fc0f860753bd901c3d9ef1d6923a9463f7f3bef8",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.869523,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x24)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b25.map.25000c",
+      "offset": 2424844,
+      "size": 672,
+      "sha256": "4cec0f3be8ee4fa3d7610981fda5845a468263f0b80b43667adec8d79c50449b",
+      "status": "mapped",
+      "format_id": "ws.tilemap.ws-word",
+      "entropy": 5.285648,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "entry": "ws-word"
+          }
+        },
+        "inner_format": "tilemap",
+        "evidence": "G-Generation A2-b WS BG tilemap (28x12, bank 0x25)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2b.b25.tiles.2502ac",
+      "offset": 2425516,
+      "size": 61232,
+      "sha256": "c219e8f5880324628f3bfad0696c4d80b712dd10f54cb2fc7f2d154f34dac914",
+      "status": "mapped",
+      "format_id": "ws.tiles.2bpp-planar",
+      "entropy": 5.528213,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 2,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "G-Generation A2-b WS 2bpp planar BG tileset (bank 0x25)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b00.frames.00005c",
+      "offset": 92,
+      "size": 4,
+      "sha256": "0bcf92da1e17c1066bd1a97bef2dc4e5ef600b13db4e7329efdeed465b60519e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 2
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (1 frames, bank 0x00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b01.frames.013818",
+      "offset": 79896,
+      "size": 122,
+      "sha256": "20fa63bb535a01eae6578958114ce577d2ccee5f2147abb1cfe238fb7cb69ae8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.409443,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 61
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (60 frames, bank 0x01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b02.frames.024624",
+      "offset": 149028,
+      "size": 58,
+      "sha256": "440eccabbea0082fc0c48462d8267c4f15e8c456acb6f8425218b87ff31c8cd8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.381953,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 29
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (28 frames, bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b03.frames.0336cc",
+      "offset": 210636,
+      "size": 106,
+      "sha256": "607a3c79dd9818d3ab51655767aec03743251f4eea58364a732fa332c5dc7c79",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.718771,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 53
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (52 frames, bank 0x03)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b04.frames.0407a2",
+      "offset": 264098,
+      "size": 24,
+      "sha256": "ed7fb75c8ef3097c870ac31c8cc344ad8576c41db45d5770337cef78495c4e29",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.756867,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 12
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (11 frames, bank 0x04)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b05.frames.050cf4",
+      "offset": 330996,
+      "size": 36,
+      "sha256": "26b8eb0bfbabb5ba8586deb99c0e3bba847278f2ee35de0ba9c5b33c814b9513",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.13883,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 18
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b06.frames.066428",
+      "offset": 418856,
+      "size": 88,
+      "sha256": "46ff8dd360d77b58028a4f059c152da64ee1893206d28ed955039444761877e2",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.853088,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 44
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (43 frames, bank 0x06)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b07.frames.072994",
+      "offset": 469396,
+      "size": 44,
+      "sha256": "854177f26117924b6a7dbd7657e779639feb3913d54aedd94dec06cb65117451",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.941386,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 22
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (21 frames, bank 0x07)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b08.frames.08162a",
+      "offset": 529962,
+      "size": 46,
+      "sha256": "a8b5618de8a329fc956d387afc69663ffcf79265c86b7db8f572ce5beff12a3e",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.835138,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 23
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (22 frames, bank 0x08)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b09.frames.091c94",
+      "offset": 597140,
+      "size": 58,
+      "sha256": "b7723dca168e9b659e81938f58c67e6b821c6ddd57fef663a6984a5921000be6",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.940276,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 29
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (28 frames, bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0a.frames.0a0fae",
+      "offset": 659374,
+      "size": 46,
+      "sha256": "40b0199ef4699b8af3dbbe5b8a5181af0c88b0f0c7b7e4161e38c7e538b7bf24",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.180639,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 23
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (22 frames, bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0b.frames.0b2410",
+      "offset": 730128,
+      "size": 60,
+      "sha256": "c0d172750ab3a122a9e9028d0644f0f7c768df9198bce47375bf461564334ee4",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.316504,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 30
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (29 frames, bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0c.frames.0c3f28",
+      "offset": 802600,
+      "size": 50,
+      "sha256": "e4683adf171872503ef3287c10d9d5da3d683b84a83d64e3df0c7bd51b17ec43",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.414177,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 25
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (24 frames, bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0d.frames.0d117e",
+      "offset": 856446,
+      "size": 36,
+      "sha256": "953b8996c956f478d1e016bd97855d8e2db6ed0168befd749cc44b723848c8dd",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.308271,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 18
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x0d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0e.frames.0e2ac6",
+      "offset": 928454,
+      "size": 50,
+      "sha256": "26486a3de16e8d9362c6b028f2bd01700749d02813dc751b11f307e0a215a0a8",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.56637,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 25
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (24 frames, bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b0f.frames.0f0798",
+      "offset": 984984,
+      "size": 30,
+      "sha256": "ad52fc5b3dc3b619fdfbfe826c39b2027d021a1a54b71396c1cd8145984046cd",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.777747,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 15
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (14 frames, bank 0x0f)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b10.frames.100ad0",
+      "offset": 1051344,
+      "size": 24,
+      "sha256": "0fa56635525a2b149df5477f833fda99ebaf77308cd3f5e260f94100d5f8c971",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 3.601227,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 12
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (11 frames, bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b11.frames.11149e",
+      "offset": 1119390,
+      "size": 36,
+      "sha256": "d57fc78218dfdff75f71afa32431bb0b9029f2e8a4a10b6f5df591dfca191618",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.836592,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 18
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (17 frames, bank 0x11)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b12.frames.124bf4",
+      "offset": 1199092,
+      "size": 126,
+      "sha256": "2965a023c45706047be21812835bb0c6848dfd244e15e25d10cdf9d2410d86a1",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 5.532397,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 63
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (62 frames, bank 0x12)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b13.frames.130f64",
+      "offset": 1249124,
+      "size": 56,
+      "sha256": "7745c98bee29b0f614777eb2cd1a1601731883cefeed6e5fb05e7463c09623f3",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 2.126115,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 28
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (27 frames, bank 0x13)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b14.frames.147430",
+      "offset": 1340464,
+      "size": 68,
+      "sha256": "b29d74b1cb06adcd0682cef063de75cf985f72ce379a24bc3ec685ffdeea4050",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.728586,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 34
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (33 frames, bank 0x14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b16.frames.1600f4",
+      "offset": 1442036,
+      "size": 4,
+      "sha256": "53007f2ac52b535d5df1ca4d4652b16aa57d929896a8707ef8bec1b6cb6a4e2c",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 1.5,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 2
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (1 frames, bank 0x16)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.a2a.b23.frames.233bfa",
+      "offset": 2309114,
+      "size": 40,
+      "sha256": "d4a627402f1a09f45dad3fda80965ddb3a865faf4bdced899da953817b9014b9",
+      "status": "mapped",
+      "format_id": "ws.pointer-table",
+      "entropy": 4.596439,
+      "mapping": {
+        "kind": "exe-indexed",
+        "params": {
+          "format": {
+            "pointer": {
+              "width": 2,
+              "endian": "little"
+            },
+            "stride": 2,
+            "count": 20
+          }
+        },
+        "inner_format": "pointer-table",
+        "evidence": "G-Generation A2-a frame offset table (19 frames, bank 0x23)."
+      },
+      "verified": true
     }
   ],
   "free_space": [

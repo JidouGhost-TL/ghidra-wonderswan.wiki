@@ -6172,6 +6172,1682 @@
         "evidence": "Exact 32B CRAM row 1 (0xFE20) match from x_f0_00_f11_06@f900 (cdl_data=True)."
       },
       "verified": true
+    },
+    {
+      "id": "dd.dimps.b00.tiles.000000",
+      "offset": 0,
+      "size": 65504,
+      "sha256": "9b2a20a60b7c1316452e92ea39d2ae84e203f8a2018a2f6f27aa803962146f09",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.346259,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x00)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b01.tiles.010000",
+      "offset": 65536,
+      "size": 65504,
+      "sha256": "de7f321bcf532fd09b9ebea90f351c24832e6160643b418b4eebf6eaeba7b997",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.386813,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x01)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b02.tiles.020000",
+      "offset": 131072,
+      "size": 64288,
+      "sha256": "583517589808535a8a1b8e48a6ea94ea617c2f671aa5fb8731617f208f80a221",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.61234,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b02.tiles.02fbe0",
+      "offset": 195552,
+      "size": 448,
+      "sha256": "e803d4d68c1a06ae163d22a558c736cafb80aec71174e788fde731d67bfb4aa9",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.263541,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b02.tiles.02fe80",
+      "offset": 196224,
+      "size": 352,
+      "sha256": "25b9b38d05a6e20c0056889e4e53ea34e563ba24ae93589b3209e6b2f7556a9d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.551326,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x02)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b05.tiles.050ea0",
+      "offset": 331424,
+      "size": 8576,
+      "sha256": "bb07d1b91c58fd4c77a5f5168a32f830d2b648f47edbdf649d53eb40832fd507",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.250088,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b05.tiles.053a60",
+      "offset": 342624,
+      "size": 1216,
+      "sha256": "7edb1a909f940b9215a247c4016c2afb98548c2911db1d20848ceece48328333",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.999662,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b05.tiles.054b20",
+      "offset": 346912,
+      "size": 46272,
+      "sha256": "64bd56787adf65b97a306838a962f35272b8dec0a87b86c7d1041b77543cd34f",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.032945,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x05)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b06.tiles.060000",
+      "offset": 393216,
+      "size": 65504,
+      "sha256": "77233979a3dc247341b3d5b3629ff6e9bbc3c677437e15d9c92effa7f0995e8e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.421169,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x06)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b09.tiles.090000",
+      "offset": 589824,
+      "size": 65504,
+      "sha256": "115bb00426754f56e9e4b9d7dde8102d7bf9d3a4dde4592f85eab6d3ae2a5030",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.963316,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x09)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0a.tiles.0a09e0",
+      "offset": 657888,
+      "size": 8480,
+      "sha256": "a4ebaa212109f4dd834f9e66b3ff8a74ed585c7fe163d7062ecd61412384bf6d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.631295,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0a.tiles.0a31e0",
+      "offset": 668128,
+      "size": 1280,
+      "sha256": "f5808eff17c9faa43687aef415b2048fef944ccadc427b734aaa297439f3b0ec",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.476929,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0a.tiles.0a3fe0",
+      "offset": 671712,
+      "size": 49152,
+      "sha256": "fd29c99e2c94d2d4d4479f73261cd676262a0a03e1c743f5bac03754fd0cf0bc",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.66459,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0b.tiles.0b10c0",
+      "offset": 725184,
+      "size": 6272,
+      "sha256": "9d381de39927297b509bf2d231f53005e7ca492feafb5400242b7412340b685b",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.116914,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0b.tiles.0b3520",
+      "offset": 734496,
+      "size": 1856,
+      "sha256": "3f6ac3a50517caaade1605ffa2d05d1528045721866f539c080d6ea8d8f22176",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.238421,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0b.tiles.0b4740",
+      "offset": 739136,
+      "size": 47264,
+      "sha256": "52642de2e99d2a1cdeef4d9b9dfe97e7a2ce704ae94d8306e757a24f4904d8e6",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.989669,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0b)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0c.tiles.0c0000",
+      "offset": 786432,
+      "size": 65504,
+      "sha256": "7ba30c9de38de1823ef16391426c942bc02a524f968cc318058b4a63dddc51f5",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.961954,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0c)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0d.tiles.0d0000",
+      "offset": 851968,
+      "size": 65504,
+      "sha256": "cc533f45f9adb208bbf8e220262a4de6131f0c84aeb7def7a48d2845485fb702",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.029609,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0d)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b0e.tiles.0e0000",
+      "offset": 917504,
+      "size": 65504,
+      "sha256": "2d88758060634bc1a62a68c16952c28b2f09ac0a79f0625058821b244ff2f8a4",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.847476,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x0e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b10.tiles.100000",
+      "offset": 1048576,
+      "size": 64768,
+      "sha256": "a76dbb4bb247a331d2b3bdbecbb2143669b7625f8e9cb4026cef4e0e8b57bfca",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.856763,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x10)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b12.tiles.120000",
+      "offset": 1179648,
+      "size": 65504,
+      "sha256": "e65a9f46e7903ad88809114a272171090243a289f5b7a9c1887dd64cb6eab603",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.756498,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x12)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b13.tiles.130000",
+      "offset": 1245184,
+      "size": 65504,
+      "sha256": "c717c8a37c8a28e14240a5f98e1b3ad83665c29dd50f76b0417629fb39477989",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 6.197015,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x13)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b14.tiles.140000",
+      "offset": 1310720,
+      "size": 65504,
+      "sha256": "dc94d28a0ee5dd45d75451e84e0201dd751d51c47b143d0f4e4d3d81a98ec405",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.106724,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x14)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b15.tiles.150000",
+      "offset": 1376256,
+      "size": 65504,
+      "sha256": "618f4ed2f1df2f1ee403e22db9ae9ccd18fa4af34ea0d24c4792383d766da757",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.079674,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x15)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b17.tiles.170000",
+      "offset": 1507328,
+      "size": 63680,
+      "sha256": "8a96718acdfd64379fa574fdb6a7045b11cb7bbb60907f792d54084b03ff96fe",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.617273,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b17.tiles.17ff60",
+      "offset": 1572704,
+      "size": 128,
+      "sha256": "ca4637e7b4b260605cda98601ad84ed5ad3fdc2b6ebedc29f37b45ea8ae31d63",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.566778,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x17)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b18.tiles.180000",
+      "offset": 1572864,
+      "size": 10592,
+      "sha256": "ded6762a5f6ceb87ea5f9e5ea07c0c7f14bf7aef9a24d00789eaa2daa5298c28",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.804922,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x18)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b18.tiles.182b20",
+      "offset": 1583904,
+      "size": 1760,
+      "sha256": "cb438bbda9382b696b8ba3835376f291026493681011416e45679295fd1e4503",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.650081,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x18)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b18.tiles.183aa0",
+      "offset": 1587872,
+      "size": 50496,
+      "sha256": "1bffd2b23dc4effb5a8b3dabbb9483d28203b7b206056c78347a6cb701e2388e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.439672,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x18)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b1a.tiles.1a0000",
+      "offset": 1703936,
+      "size": 65504,
+      "sha256": "89e92474e88acc5e8bd226e2f565d8d7e3cf940716d65bf6a278fa88acbba0a3",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.175746,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x1a)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b2e.tiles.2e0000",
+      "offset": 3014656,
+      "size": 28288,
+      "sha256": "41f607c3d72c4c5471f75bc02b7013d05f0be46d236ae7186b79f9ac5a9123fc",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.351925,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x2e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b2e.tiles.2e6ee0",
+      "offset": 3043040,
+      "size": 20704,
+      "sha256": "12af3bb3e6035abb365261b96e27160eb224a18eed589ac4ba7bc75fa8b21cfd",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.981006,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x2e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b2e.tiles.2ef200",
+      "offset": 3076608,
+      "size": 2016,
+      "sha256": "1bb6a87747cdd900833d3383487a41e67be374dcb7363cf460d035298f692790",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.408935,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x2e)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b31.tiles.310000",
+      "offset": 3211264,
+      "size": 43200,
+      "sha256": "fb66ce97d683d20c8613783bd7513da224b30b7436e21e63d08c5a31eb954710",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.438698,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x31)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b31.tiles.31b580",
+      "offset": 3257728,
+      "size": 480,
+      "sha256": "d0150113cc411465ac55cf7e4f67f378edee282a7cbc6e00c3f56ed83779abc0",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.268526,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x31)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b31.tiles.31bc60",
+      "offset": 3259488,
+      "size": 14560,
+      "sha256": "b42ec251aa73a5a284f3ea202753a50afc656344ea0b60bf09edf8233324ef0e",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.294942,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x31)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b32.tiles.320000",
+      "offset": 3276800,
+      "size": 5088,
+      "sha256": "b23f09f8bf244fc101f0c0d77c4d81785311f0466cc5961fc7292cd60238363d",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.16663,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b32.tiles.321480",
+      "offset": 3282048,
+      "size": 4032,
+      "sha256": "3848eb1e03887ee9a25e99050492fbc9a94d3c2d3945ea874af7c922856db1a3",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.266913,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b32.tiles.3224a0",
+      "offset": 3286176,
+      "size": 32,
+      "sha256": "c8f7b90144e6cb2509d6bf23f34cbadca8a6254546f17307460bfe214aaf5cf2",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 3.084282,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b32.tiles.322520",
+      "offset": 3286304,
+      "size": 7232,
+      "sha256": "2a1debe449accb9cb4aaeb81536fce33e278637e2ac0410a192d2fa2c0c11349",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 5.040975,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b32.tiles.324980",
+      "offset": 3295616,
+      "size": 32,
+      "sha256": "8185252533968f18574dd09ba1b621acee1b4adf4e0a73b515b537cb12ce0737",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 2.367445,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.b32.tiles.325320",
+      "offset": 3298080,
+      "size": 3584,
+      "sha256": "0b6393592ef71b23b53f7d37ef9399e477263135229b85ef3b3568ec9a2509a9",
+      "status": "mapped",
+      "format_id": "ws.tiles.4bpp-planar",
+      "entropy": 4.102461,
+      "mapping": {
+        "kind": "raw-image",
+        "params": {
+          "format": {
+            "bpp": 4,
+            "layout": "planar",
+            "width": "0x10"
+          }
+        },
+        "inner_format": "tiles",
+        "evidence": "Dimps uncompressed 4bpp planar WSC tile bank (bank 0x32)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.04ff50",
+      "offset": 327504,
+      "size": 176,
+      "sha256": "67bf6cdfb128c456a8d2c67a5dc69bdfb5faa724876e1c5f4010a5e3d1d9c68f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.81525,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (4 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.11fd10",
+      "offset": 1178896,
+      "size": 712,
+      "sha256": "7c86f678e7381262dee46c1df7328ffa192623bbbf0c79e612d6e06b67fa71b8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.607128,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (14 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.16c5b0",
+      "offset": 1492400,
+      "size": 14332,
+      "sha256": "ddd12f3b947a9bbf368b6f37bfc971abb220b1dfd5bed49da05c12a94f011b57",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.347967,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (184 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.1ba3d0",
+      "offset": 1811408,
+      "size": 22200,
+      "sha256": "ee90508880538064047a59545bb24aebbca0d11bead0e1fae3e74171b797210f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.050447,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (263 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.1e0010",
+      "offset": 1966096,
+      "size": 28616,
+      "sha256": "bd6c83d25b1c9a76738d5fb90c8ceec9e5f41450ca003ffc29ef8ecae9efa644",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.566488,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (304 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.1ef700",
+      "offset": 2029312,
+      "size": 2148,
+      "sha256": "95ee6e525a7b134879374f5ad7d29b63f0c145ec9109c57c82ce6300beb413f2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.404269,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (34 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.1f0010",
+      "offset": 2031632,
+      "size": 24480,
+      "sha256": "10207cfd9a955fe56aa575fd7660af19734874b0d6543f2e5d0939c68fb4da16",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.183644,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (259 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.1f5fb0",
+      "offset": 2056112,
+      "size": 19636,
+      "sha256": "191e75c6211e456a53b9a2873d4c902d072d1de1162163ff7b6f4deb3db2e9fb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.135682,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (216 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.20f880",
+      "offset": 2160768,
+      "size": 1880,
+      "sha256": "6a90b6db556e88b15c31388b85120d8dbc6c1fad7498fad4051c02f702cf2cc2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.015146,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (28 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.217e10",
+      "offset": 2194960,
+      "size": 7276,
+      "sha256": "d0c187662da89f53824e9c45ea115343d4ed6472e6c935ba143bf979e1edfdf2",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.580365,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (49 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.21b640",
+      "offset": 2209344,
+      "size": 6832,
+      "sha256": "fc04b1ee912fed7d95881feeb007237119306b3931ee69f8c0d84db1fa157645",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.688861,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (46 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.221a90",
+      "offset": 2235024,
+      "size": 6580,
+      "sha256": "34d525977f7e4e26806d472339b7e7fa3d8072da4f3db77e1ed591b18126a5a3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.656377,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (45 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.224c10",
+      "offset": 2247696,
+      "size": 6080,
+      "sha256": "83eedb1997edbf1b55d95e49ae8a9dcb721003b0800049238b46e4e6d17d8462",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.823176,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (46 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.2291d0",
+      "offset": 2265552,
+      "size": 5544,
+      "sha256": "2189a2c41934d1e044be4838351f600f3bd269813804201190e489b64967b8eb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.628585,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (38 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.22e540",
+      "offset": 2286912,
+      "size": 5024,
+      "sha256": "5f354e9de55dfc704de89f02eb94c3fa5a90bb5698a6dc32a4d8608b4b5aac74",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.015732,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (47 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.22f8e0",
+      "offset": 2291936,
+      "size": 1012,
+      "sha256": "7c7d1a1c46c740225b3ac83d25e15aba1eee6776851e828cda91e5d42f844737",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.811781,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.230010",
+      "offset": 2293776,
+      "size": 3280,
+      "sha256": "c8ae9db984d899be329b497c40a6bacaaf84130f90b4fc3b06f5bf038e5d99c7",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.181303,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (23 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.231310",
+      "offset": 2298640,
+      "size": 4840,
+      "sha256": "c37195f29f0801cfebdb4816803abe172d39bec998772e3312837723f5f544d3",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.562512,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (34 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.238100",
+      "offset": 2326784,
+      "size": 4436,
+      "sha256": "6b1a7c8754c41c281ce8912453542a855d3b712f5d47bdc8ab2125c72a260d08",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.13727,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (84 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.239260",
+      "offset": 2331232,
+      "size": 4388,
+      "sha256": "af356a195b0cef91feca8ff41f0a4f8c2f11c3a545437fe85bd4b93267107112",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.341063,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (46 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.2427b0",
+      "offset": 2369456,
+      "size": 680,
+      "sha256": "b338065cc99c720db03bfff7907d7defb20f9aacbd17aca1d543a07022f7e727",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.832841,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (5 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.24b320",
+      "offset": 2405152,
+      "size": 1424,
+      "sha256": "88b09c4a4e8c6472321fb3d225d1b671840a1a06a5f604705c5b1fc1f655bf12",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.308131,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (74 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.24f380",
+      "offset": 2421632,
+      "size": 996,
+      "sha256": "0f3deb2cb20950937bfcd00a0b4bd68554a32af16b831032236d2718f3278d1c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.038093,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.253820",
+      "offset": 2439200,
+      "size": 676,
+      "sha256": "74c3f4b3c78ad3ae6af2d169cdc1be4f66b7140d2ba8d1c2f0bdef89fd0bc433",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.90438,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (16 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.2542b0",
+      "offset": 2441904,
+      "size": 648,
+      "sha256": "15969b9f868317efd359a81a6b1c5369c8c68a628b799b14f28714462bd15a17",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 5.417059,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (4 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.254a40",
+      "offset": 2443840,
+      "size": 632,
+      "sha256": "f8c91d208ebeb4e7a50bb796d96e7dff7a792a6a57063b5bbd233d093e8744b1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.269112,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (31 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.254f40",
+      "offset": 2445120,
+      "size": 604,
+      "sha256": "6d69def6e5de9ba8a546042a13ce66b3ae1e19007414ad60ae76f0cf8ed7c34e",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.184887,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.255860",
+      "offset": 2447456,
+      "size": 556,
+      "sha256": "0db9070559bf8f0ce2782fc404aaa48070644e153ff236b1c4727a60c4c7b64c",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.756364,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (15 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.2560f0",
+      "offset": 2449648,
+      "size": 512,
+      "sha256": "520547a7e4085681b8b7e66b0267631bccf2c1511751e4a335b7c6bc4d46db28",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.396109,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (15 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.256aa0",
+      "offset": 2452128,
+      "size": 476,
+      "sha256": "81d4404167133dd62c1226c495c7e81cf23a9ea6ffc029347c63f8d944771cd8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.142608,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (23 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.257a00",
+      "offset": 2456064,
+      "size": 392,
+      "sha256": "fe7118a0575f6c7c9f782e89414406d567174163acf9c203e3b80e560f709446",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.486687,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (6 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.257d10",
+      "offset": 2456848,
+      "size": 376,
+      "sha256": "012246611e3b1f18eebd11b6a98db6653d93dc003793081deb990c2048e403e1",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.711144,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (10 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.2588e0",
+      "offset": 2459872,
+      "size": 284,
+      "sha256": "928b39e64cd16f5c02f9f26a1713137889ccdce3b32e47409d49aed015f3a39b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.645026,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (6 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.258c40",
+      "offset": 2460736,
+      "size": 260,
+      "sha256": "f45a12267d16cb714c8e61ffb2a57a3a2f6d3fb1e83f2a7d96147a750298fcc4",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.743406,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (15 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.258d50",
+      "offset": 2461008,
+      "size": 268,
+      "sha256": "5da55edfbe79411f6b29c01b49c17bc8f833d85de79d628a38b6edf43bec2f05",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.607026,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (20 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.259440",
+      "offset": 2462784,
+      "size": 220,
+      "sha256": "172e6bcd18948609453bbcbfc89b92061ee7bbd844fca3d410b18bd32bb10391",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.169943,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (6 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.259890",
+      "offset": 2463888,
+      "size": 188,
+      "sha256": "2bb0e5569bea5ea6b42bd21c071046fb18a179bc0f7d8437a593489184a0dea9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.15146,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.259950",
+      "offset": 2464080,
+      "size": 188,
+      "sha256": "a9125bbca3ffc1b80536692bdef5d2bb24309de514abf66483a9cf0d74f9814b",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.325305,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25a220",
+      "offset": 2466336,
+      "size": 160,
+      "sha256": "f4f595ab5fe2fd846530c04840c32ce19556ad3a330c93296b99d718c800f00f",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.162451,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (6 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25a360",
+      "offset": 2466656,
+      "size": 156,
+      "sha256": "9530df268526dbe478febbfa481342b3e1590a052d7fcdd292745fbb693a33fb",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.629595,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25a4a0",
+      "offset": 2466976,
+      "size": 156,
+      "sha256": "48083ddb03a82041eaf4537e0d501edf755cef281188fc5a497374fb6a38a0a6",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.072856,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (4 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25a5e0",
+      "offset": 2467296,
+      "size": 148,
+      "sha256": "8186f60c604f9dfe97caded1507ca572797df0a534b1b7035f1c4f37103b1e53",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.298788,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (4 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25a680",
+      "offset": 2467456,
+      "size": 160,
+      "sha256": "309cae0ae66dee75cc2ebda9e87c0acd6bf08282b150e950024bbfb5be0113c9",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 4.1088,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (6 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25a720",
+      "offset": 2467616,
+      "size": 160,
+      "sha256": "5869015f643a1a2242304854db19f88471bb802c2f58cfa9b778e2a2d114324a",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.733143,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (4 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25af80",
+      "offset": 2469760,
+      "size": 128,
+      "sha256": "63bf45d1808049ef826c137aa29b8f84bb0a1f8ee3fb6cd349c350b5a4a5518d",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.034998,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (4 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25b380",
+      "offset": 2470784,
+      "size": 112,
+      "sha256": "6511e3cffc8dc14de721ac991e2a7996a18190fcda326bea553b2d087a2e6ca8",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.055313,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (12 animation frames)."
+      },
+      "verified": true
+    },
+    {
+      "id": "dd.dimps.oam.25b970",
+      "offset": 2472304,
+      "size": 72,
+      "sha256": "2139481eeb6f7ec5452ae6dc57b40a72ba051dee0eab6b5f9e14511ad43d9f82",
+      "status": "mapped",
+      "format_id": "ws.data.table",
+      "entropy": 3.022444,
+      "mapping": {
+        "kind": "opaque",
+        "inner_format": "data-table",
+        "opaque_class": "table",
+        "evidence": "Dimps OAM metasprite frame table (7 animation frames)."
+      },
+      "verified": true
     }
   ],
   "free_space": [
