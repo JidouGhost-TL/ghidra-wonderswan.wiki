@@ -127,6 +127,24 @@ Seen on screen in our own play of the game.
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, A, B, START individually; X2, X4, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/digital-monster-d-project/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 5.0 KiB (5,077 B) | 0.12% |
+| Runtime-only code | 4.5 KiB (4,641 B) | 0.11% |
+| Decoded assets | 91.7 KiB (93,920 B) | 2.24% |
+| Mapped raw assets | 1.8 KiB (1,792 B) | 0.04% |
+| Free space / padding | 1,476.2 KiB (1,511,581 B) | 36.04% |
+| Unmapped ("Dark Matter") | 2,516.9 KiB (2,577,293 B) | 61.45% |
+| **Accounted total** | **1,579.1 KiB (1,617,011 B)** | **38.55%** |
+
+Largest unmapped block: `0x0c06cb` (90.4 KiB, tile graphics); free space: 1,476.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

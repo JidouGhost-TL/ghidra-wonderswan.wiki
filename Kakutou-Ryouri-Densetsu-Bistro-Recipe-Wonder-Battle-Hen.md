@@ -82,6 +82,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 **Limits:** The map covers the listed verified entries for extraction only; palettes, fonts, readable game text and in-place editing are outside this extraction scope.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kakutou-ryouri-densetsu-bistro-recipe-wonder-battle-hen/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 20.2 KiB (20,729 B) | 1.98% |
+| Runtime-only code | 3.7 KiB (3,807 B) | 0.36% |
+| Decoded assets | 18.0 KiB (18,384 B) | 1.75% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 70.1 KiB (71,772 B) | 6.84% |
+| Runtime-read unmapped data | 11.6 KiB (11,879 B) | 1.13% |
+| Unmapped ("Dark Matter") | 900.4 KiB (922,005 B) | 87.93% |
+| **Accounted total** | **112.0 KiB (114,692 B)** | **10.94%** |
+
+Largest unmapped block: `0x060000` (191.7 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 70.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

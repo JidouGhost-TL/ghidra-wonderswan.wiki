@@ -122,6 +122,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y2, A, B, START individually; Y1, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/shaman-king-asu-e-no-ishi/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 19.0 KiB (19,423 B) | 0.46% |
+| Runtime-only code | 9.5 KiB (9,772 B) | 0.23% |
+| Decoded assets | 17.1 KiB (17,512 B) | 0.42% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,534.9 KiB (1,571,749 B) | 37.47% |
+| Unmapped ("Dark Matter") | 2,515.5 KiB (2,575,848 B) | 61.41% |
+| **Accounted total** | **1,580.5 KiB (1,618,456 B)** | **38.59%** |
+
+Largest unmapped block: `0x340000` (61.2 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 1,534.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -98,6 +98,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y2, Y3, Y4, A, B, START individually; Y1 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/o-chan-no-oekaki-logic/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 0 B | 0.00% |
+| Decoded assets | 43.5 KiB (44,496 B) | 8.49% |
+| Mapped raw assets | 3.5 KiB (3,584 B) | 0.68% |
+| Free space / padding | 101.0 KiB (103,416 B) | 19.73% |
+| Unmapped ("Dark Matter") | 364.1 KiB (372,792 B) | 71.10% |
+| **Accounted total** | **147.9 KiB (151,496 B)** | **28.90%** |
+
+Largest unmapped block: `0x060000` (56.6 KiB, PCM audio); dominant unmapped heuristic: dense / unknown; free space: 101.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

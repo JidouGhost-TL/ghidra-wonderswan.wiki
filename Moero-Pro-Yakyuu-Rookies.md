@@ -106,6 +106,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks START individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/moero-pro-yakyuu-rookies/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.3 KiB (6,415 B) | 0.61% |
+| Runtime-only code | 24.9 KiB (25,454 B) | 2.43% |
+| Decoded assets | 18.3 KiB (18,720 B) | 1.79% |
+| Mapped raw assets | 14.3 KiB (14,640 B) | 1.40% |
+| Free space / padding | 101.6 KiB (104,032 B) | 9.92% |
+| Runtime-read unmapped data | 53.5 KiB (54,788 B) | 5.22% |
+| Unmapped ("Dark Matter") | 805.2 KiB (824,527 B) | 78.63% |
+| **Accounted total** | **165.3 KiB (169,261 B)** | **16.14%** |
+
+Largest unmapped block: `0x070000` (63.0 KiB, dense / unknown); free space: 101.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -83,6 +83,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, A, B, START individually; Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/medarot-perfect-edition-kabuto-version/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 18.4 KiB (18,830 B) | 1.80% |
+| Runtime-only code | 1.2 KiB (1,197 B) | 0.11% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 10.2 KiB (10,466 B) | 1.00% |
+| Free space / padding | 42.8 KiB (43,838 B) | 4.18% |
+| Unmapped ("Dark Matter") | 951.4 KiB (974,245 B) | 92.91% |
+| **Accounted total** | **72.6 KiB (74,331 B)** | **7.09%** |
+
+Largest unmapped block: `0x0b0000` (127.5 KiB, compressed / dense); free space: 42.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

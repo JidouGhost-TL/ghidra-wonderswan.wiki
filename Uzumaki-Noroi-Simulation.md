@@ -145,6 +145,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/uzumaki-noroi-simulation/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 28.9 KiB (29,553 B) | 1.41% |
+| Runtime-only code | 12.2 KiB (12,449 B) | 0.59% |
+| Decoded assets | 17.8 KiB (18,272 B) | 0.87% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 486.2 KiB (497,888 B) | 23.74% |
+| Runtime-read unmapped data | 27.0 KiB (27,631 B) | 1.32% |
+| Unmapped ("Dark Matter") | 1,475.9 KiB (1,511,327 B) | 72.07% |
+| **Accounted total** | **545.1 KiB (558,194 B)** | **26.62%** |
+
+Largest unmapped block: `0x1c0000` (125.6 KiB, dense / unknown); free space: 486.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

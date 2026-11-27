@@ -105,6 +105,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | side story viewing: Dialogue-confirmed Sayla/Kai side stories; endpoint absent from ROM; F-stack orphaned | yes | not without data we do not have |
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kidou-senshi-gundam-vol-2-jaburo/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.5 KiB (25,039 B) | 0.30% |
+| Runtime-only code | 31.2 KiB (31,926 B) | 0.38% |
+| Decoded assets | 58.1 KiB (59,480 B) | 0.71% |
+| Mapped raw assets | 11.6 KiB (11,893 B) | 0.14% |
+| Free space / padding | 26.7 KiB (27,345 B) | 0.33% |
+| Runtime-read unmapped data | 98.6 KiB (101,005 B) | 1.20% |
+| Unmapped ("Dark Matter") | 7,941.3 KiB (8,131,920 B) | 96.94% |
+| **Accounted total** | **152.0 KiB (155,683 B)** | **1.86%** |
+
+Largest unmapped block: `0x1cf088` (1,839.9 KiB, tile graphics); free space: 26.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

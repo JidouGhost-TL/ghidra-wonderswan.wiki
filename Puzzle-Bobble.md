@@ -144,6 +144,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/puzzle-bobble/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 28.4 KiB (29,039 B) | 2.77% |
+| Runtime-only code | 3.7 KiB (3,812 B) | 0.36% |
+| Decoded assets | 8.7 KiB (8,944 B) | 0.85% |
+| Mapped raw assets | 0.3 KiB (302 B) | 0.03% |
+| Free space / padding | 713.7 KiB (730,824 B) | 69.70% |
+| Unmapped ("Dark Matter") | 269.2 KiB (275,655 B) | 26.29% |
+| **Accounted total** | **754.8 KiB (772,921 B)** | **73.71%** |
+
+Largest unmapped block: `0x0c55c0` (41.3 KiB, dense / unknown); free space: 713.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

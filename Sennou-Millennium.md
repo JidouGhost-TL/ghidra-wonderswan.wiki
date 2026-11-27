@@ -106,6 +106,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, Y1, Y4, A, B, START individually; X1, X2, X4, Y2, Y3 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sennou-millennium/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.9 KiB (13,183 B) | 1.26% |
+| Runtime-only code | 2.6 KiB (2,692 B) | 0.26% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
+| Free space / padding | 46.5 KiB (47,596 B) | 4.54% |
+| Runtime-read unmapped data | 61.5 KiB (62,935 B) | 6.00% |
+| Unmapped ("Dark Matter") | 900.5 KiB (922,106 B) | 87.94% |
+| **Accounted total** | **62.0 KiB (63,535 B)** | **6.06%** |
+
+Largest unmapped block: `0x03de35` (446.7 KiB, compressed / high-entropy); free space: 46.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

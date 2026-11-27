@@ -89,6 +89,24 @@ Modes: Multiplayer.
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/one-piece-mezase-kaizoku-ou/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 30.1 KiB (30,831 B) | 2.94% |
+| Runtime-only code | 1.4 KiB (1,403 B) | 0.13% |
+| Decoded assets | 2.1 KiB (2,160 B) | 0.21% |
+| Mapped raw assets | 3.7 KiB (3,776 B) | 0.36% |
+| Free space / padding | 29.2 KiB (29,870 B) | 2.85% |
+| Unmapped ("Dark Matter") | 957.6 KiB (980,536 B) | 93.51% |
+| **Accounted total** | **66.4 KiB (68,040 B)** | **6.49%** |
+
+Largest unmapped block: `0x061166` (122.9 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 29.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

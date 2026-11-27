@@ -63,6 +63,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/guilty-gear-petit-2/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 63.2 KiB (64,727 B) | 1.54% |
+| Runtime-only code | 1.4 KiB (1,468 B) | 0.03% |
+| Decoded assets | 2.8 KiB (2,848 B) | 0.07% |
+| Mapped raw assets | 11.0 KiB (11,296 B) | 0.27% |
+| Free space / padding | 718.5 KiB (735,786 B) | 17.54% |
+| Unmapped ("Dark Matter") | 3,299.0 KiB (3,378,179 B) | 80.54% |
+| **Accounted total** | **797.0 KiB (816,125 B)** | **19.46%** |
+
+Largest unmapped block: `0x160000` (190.4 KiB, tile graphics); free space: 718.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

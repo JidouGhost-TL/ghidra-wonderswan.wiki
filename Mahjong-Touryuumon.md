@@ -161,6 +161,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/mahjong-touryuumon/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 19.7 KiB (20,202 B) | 1.93% |
+| Runtime-only code | 15.2 KiB (15,580 B) | 1.49% |
+| Decoded assets | 21.0 KiB (21,488 B) | 2.05% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 682.6 KiB (698,978 B) | 66.66% |
+| Runtime-read unmapped data | 52.5 KiB (53,750 B) | 5.13% |
+| Unmapped ("Dark Matter") | 233.0 KiB (238,578 B) | 22.75% |
+| **Accounted total** | **738.5 KiB (756,248 B)** | **72.12%** |
+
+Largest unmapped block: `0x079eac` (18.0 KiB, tile graphics); free space: 682.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -102,6 +102,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/super-robot-taisen-compact/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 14.6 KiB (14,982 B) | 0.71% |
+| Runtime-only code | 37.6 KiB (38,501 B) | 1.84% |
+| Decoded assets | 6.0 KiB (6,120 B) | 0.29% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 230.3 KiB (235,834 B) | 11.25% |
+| Runtime-read unmapped data | 38.5 KiB (39,456 B) | 1.88% |
+| Unmapped ("Dark Matter") | 1,721.0 KiB (1,762,259 B) | 84.03% |
+| **Accounted total** | **288.5 KiB (295,437 B)** | **14.09%** |
+
+Largest unmapped block: `0x060000` (63.5 KiB, dense / unknown); free space: 230.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -95,6 +95,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/digimon-anode-cathode-tamer-veedramon-version/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 161.7 KiB (165,590 B) | 3.95% |
+| Runtime-only code | 0.6 KiB (572 B) | 0.01% |
+| Decoded assets | 10.0 KiB (10,272 B) | 0.24% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 982.3 KiB (1,005,869 B) | 23.98% |
+| Unmapped ("Dark Matter") | 2,941.4 KiB (3,012,001 B) | 71.81% |
+| **Accounted total** | **1,154.6 KiB (1,182,303 B)** | **28.19%** |
+
+Largest unmapped block: `0x020000` (126.8 KiB, tile graphics); free space: 982.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -112,6 +112,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/magical-drop-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0.1 KiB (98 B) | 0.01% |
+| Runtime-only code | 8.2 KiB (8,384 B) | 0.80% |
+| Decoded assets | 0.3 KiB (352 B) | 0.03% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 154.5 KiB (158,258 B) | 15.09% |
+| Unmapped ("Dark Matter") | 860.8 KiB (881,484 B) | 84.06% |
+| **Accounted total** | **163.2 KiB (167,092 B)** | **15.94%** |
+
+Largest unmapped block: `0x0f0000` (64.0 KiB, dense / unknown); free space: 154.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -43,6 +43,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 **Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/run-dim-return-to-earth/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 2.9 KiB (2,973 B) | 0.14% |
+| Runtime-only code | 10.1 KiB (10,372 B) | 0.49% |
+| Decoded assets | 122.9 KiB (125,881 B) | 6.00% |
+| Mapped raw assets | 2.1 KiB (2,151 B) | 0.10% |
+| Free space / padding | 19.2 KiB (19,638 B) | 0.94% |
+| Unmapped ("Dark Matter") | 1,890.8 KiB (1,936,137 B) | 92.32% |
+| **Accounted total** | **157.2 KiB (161,015 B)** | **7.68%** |
+
+Largest unmapped block: `0x0ffff1` (266.7 KiB, compressed / dense); free space: 19.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

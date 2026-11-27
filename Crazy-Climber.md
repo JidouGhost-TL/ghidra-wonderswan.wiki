@@ -45,6 +45,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks A, B, START individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/crazy-climber/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 8.0 KiB (8,142 B) | 0.78% |
+| Runtime-only code | 1.5 KiB (1,572 B) | 0.15% |
+| Decoded assets | 1.2 KiB (1,216 B) | 0.12% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 948.3 KiB (971,015 B) | 92.60% |
+| Unmapped ("Dark Matter") | 65.1 KiB (66,631 B) | 6.35% |
+| **Accounted total** | **958.9 KiB (981,945 B)** | **93.65%** |
+
+Largest unmapped block: `0x0c4f80` (11.7 KiB, tile graphics); free space: 948.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

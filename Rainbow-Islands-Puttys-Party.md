@@ -61,6 +61,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | item lottery: Success-gated item/illust grant, content ROM-resident (inferred) | partly | easily |
 | wg session: wgb01 host in ROM (S-prime build) | partly | with moderate work |
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/rainbow-islands-puttys-party/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 8.0 KiB (8,231 B) | 0.39% |
+| Runtime-only code | 1.7 KiB (1,730 B) | 0.08% |
+| Decoded assets | 33.7 KiB (34,496 B) | 1.64% |
+| Mapped raw assets | 1.2 KiB (1,274 B) | 0.06% |
+| Free space / padding | 317.1 KiB (324,745 B) | 15.49% |
+| Unmapped ("Dark Matter") | 1,686.2 KiB (1,726,676 B) | 82.33% |
+| **Accounted total** | **361.8 KiB (370,476 B)** | **17.67%** |
+
+Largest unmapped block: `0x040000` (672.0 KiB, dense / unknown); free space: 317.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -97,6 +97,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/gorakuou-tango/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 7.3 KiB (7,522 B) | 0.72% |
+| Runtime-only code | 1.2 KiB (1,223 B) | 0.12% |
+| Decoded assets | 0.8 KiB (848 B) | 0.08% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 778.2 KiB (796,899 B) | 76.00% |
+| Unmapped ("Dark Matter") | 236.4 KiB (242,084 B) | 23.09% |
+| **Accounted total** | **787.6 KiB (806,492 B)** | **76.91%** |
+
+Largest unmapped block: `0x0c0000` (29.9 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 778.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

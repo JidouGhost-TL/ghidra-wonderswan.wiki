@@ -86,6 +86,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sangokushi-ii-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 205.3 KiB (210,224 B) | 20.05% |
+| Runtime-only code | 3.3 KiB (3,344 B) | 0.32% |
+| Decoded assets | 21.2 KiB (21,664 B) | 2.07% |
+| Mapped raw assets | 1.0 KiB (1,019 B) | 0.10% |
+| Free space / padding | 514.7 KiB (527,047 B) | 50.26% |
+| Runtime-read unmapped data | 29.6 KiB (30,299 B) | 2.89% |
+| Unmapped ("Dark Matter") | 249.0 KiB (254,979 B) | 24.32% |
+| **Accounted total** | **745.4 KiB (763,298 B)** | **72.79%** |
+
+Largest unmapped block: `0x0f08c0` (57.8 KiB, compressed / high-entropy); free space: 514.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

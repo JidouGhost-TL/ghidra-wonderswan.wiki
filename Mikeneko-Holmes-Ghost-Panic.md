@@ -96,6 +96,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/mikeneko-holmes-ghost-panic/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.3 KiB (6,463 B) | 0.15% |
+| Runtime-only code | 1.6 KiB (1,646 B) | 0.04% |
+| Decoded assets | 1.4 KiB (1,472 B) | 0.04% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 839.2 KiB (859,387 B) | 20.49% |
+| Unmapped ("Dark Matter") | 3,247.4 KiB (3,325,336 B) | 79.28% |
+| **Accounted total** | **848.6 KiB (868,968 B)** | **20.72%** |
+
+Largest unmapped block: `0x250000` (127.7 KiB, compressed / high-entropy); free space: 839.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

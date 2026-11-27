@@ -125,6 +125,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kyousouba-ikusei-simulation-keiba/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 21.0 KiB (21,457 B) | 2.05% |
+| Runtime-only code | 2.3 KiB (2,308 B) | 0.22% |
+| Decoded assets | 14.1 KiB (14,432 B) | 1.38% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 498.0 KiB (510,002 B) | 48.64% |
+| Runtime-read unmapped data | 8.4 KiB (8,556 B) | 0.82% |
+| Unmapped ("Dark Matter") | 480.3 KiB (491,789 B) | 46.90% |
+| **Accounted total** | **535.4 KiB (548,231 B)** | **52.28%** |
+
+Largest unmapped block: `0x08194f` (48.9 KiB, dense / unknown); free space: 498.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

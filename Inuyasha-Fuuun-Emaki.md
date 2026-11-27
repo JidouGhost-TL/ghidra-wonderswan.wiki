@@ -138,6 +138,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/inuyasha-fuuun-emaki/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 17.7 KiB (18,083 B) | 0.43% |
+| Runtime-only code | 27.1 KiB (27,738 B) | 0.66% |
+| Decoded assets | 69.8 KiB (71,477 B) | 1.70% |
+| Mapped raw assets | 0.1 KiB (80 B) | 0.00% |
+| Free space / padding | 1,818.0 KiB (1,861,592 B) | 44.38% |
+| Runtime-read unmapped data | 71.8 KiB (73,542 B) | 1.75% |
+| Unmapped ("Dark Matter") | 2,091.6 KiB (2,141,792 B) | 51.06% |
+| **Accounted total** | **1,932.6 KiB (1,978,970 B)** | **47.18%** |
+
+Largest unmapped block: `0x080000` (123.8 KiB, dense / unknown); free space: 1,818.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -98,6 +98,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks Y1, Y2, Y3, Y4 individually; X1, X2, X3, X4, A, B, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/macross-true-love-song/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 36.4 KiB (37,268 B) | 0.89% |
+| Runtime-only code | 0.5 KiB (509 B) | 0.01% |
+| Decoded assets | 7.5 KiB (7,676 B) | 0.18% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 344.5 KiB (352,757 B) | 8.41% |
+| Unmapped ("Dark Matter") | 3,707.1 KiB (3,796,094 B) | 90.51% |
+| **Accounted total** | **388.9 KiB (398,210 B)** | **9.49%** |
+
+Largest unmapped block: `0x0c0000` (174.0 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 344.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

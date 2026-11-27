@@ -322,6 +322,24 @@ This is the sampled-sound path. The music and effects can also use the console's
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/hunter-x-hunter-michibikareshi-mono/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 114.2 KiB (116,956 B) | 2.79% |
+| Runtime-only code | 0.5 KiB (539 B) | 0.01% |
+| Decoded assets | 2,421.6 KiB (2,479,744 B) | 59.12% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 379.9 KiB (389,029 B) | 9.28% |
+| Unmapped ("Dark Matter") | 1,179.7 KiB (1,208,036 B) | 28.80% |
+| **Accounted total** | **2,916.3 KiB (2,986,268 B)** | **71.20%** |
+
+Largest unmapped block: `0x290000` (62.6 KiB, dense / unknown); free space: 379.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

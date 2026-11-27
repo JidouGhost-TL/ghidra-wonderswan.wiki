@@ -132,6 +132,25 @@ Menu text: TRAINING/PUZZLE/VS COM/BATTLE.
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/engacho-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.3 KiB (12,615 B) | 1.20% |
+| Runtime-only code | 4.4 KiB (4,484 B) | 0.43% |
+| Decoded assets | 27.7 KiB (28,415 B) | 2.71% |
+| Mapped raw assets | 0.0 KiB (4 B) | 0.00% |
+| Free space / padding | 184.1 KiB (188,505 B) | 17.98% |
+| Runtime-read unmapped data | 105.1 KiB (107,573 B) | 10.26% |
+| Unmapped ("Dark Matter") | 690.4 KiB (706,980 B) | 67.42% |
+| **Accounted total** | **228.5 KiB (234,023 B)** | **22.32%** |
+
+Largest unmapped block: `0x030000` (63.7 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 184.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

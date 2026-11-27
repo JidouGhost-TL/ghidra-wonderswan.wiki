@@ -152,6 +152,24 @@ swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
 swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
 ```
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/last-stand/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 5.0 KiB (5,075 B) | 0.24% |
+| Decoded assets | 3.2 KiB (3,296 B) | 0.16% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 477.2 KiB (488,626 B) | 23.30% |
+| Unmapped ("Dark Matter") | 1,562.7 KiB (1,600,155 B) | 76.30% |
+| **Accounted total** | **485.3 KiB (496,997 B)** | **23.70%** |
+
+Largest unmapped block: `0x000000` (64.0 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 477.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

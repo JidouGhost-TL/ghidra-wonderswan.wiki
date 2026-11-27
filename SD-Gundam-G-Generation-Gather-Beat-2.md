@@ -85,6 +85,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | content download: Per-gate-file unit/scenario downloads; driver untraced, mirror of GB1. | yes | only with a lot of work |
 | gate fetch: Static GET of gggbgate2.txt; minimal request, no auth; gate grammar unknown. | yes | with moderate work |
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sd-gundam-g-generation-gather-beat-2/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 251.1 KiB (257,169 B) | 3.07% |
+| Runtime-only code | 71.4 KiB (73,081 B) | 0.87% |
+| Decoded assets | 15.7 KiB (16,096 B) | 0.19% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 1,153.2 KiB (1,180,828 B) | 14.08% |
+| Runtime-read unmapped data | 55.7 KiB (57,080 B) | 0.68% |
+| Unmapped ("Dark Matter") | 6,644.8 KiB (6,804,290 B) | 81.11% |
+| **Accounted total** | **1,491.4 KiB (1,527,238 B)** | **18.21%** |
+
+Largest unmapped block: `0x140000` (319.6 KiB, dense / unknown); free space: 1,153.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

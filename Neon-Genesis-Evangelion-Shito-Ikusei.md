@@ -129,6 +129,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/neon-genesis-evangelion-shito-ikusei/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.6 KiB (11,853 B) | 0.57% |
+| Runtime-only code | 21.2 KiB (21,702 B) | 1.03% |
+| Decoded assets | 45.6 KiB (46,736 B) | 2.23% |
+| Mapped raw assets | 3.2 KiB (3,232 B) | 0.15% |
+| Free space / padding | 244.6 KiB (250,430 B) | 11.94% |
+| Runtime-read unmapped data | 90.6 KiB (92,822 B) | 4.43% |
+| Unmapped ("Dark Matter") | 1,631.2 KiB (1,670,377 B) | 79.65% |
+| **Accounted total** | **326.1 KiB (333,953 B)** | **15.92%** |
+
+Largest unmapped block: `0x080000` (126.5 KiB, dense / unknown); free space: 244.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

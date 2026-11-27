@@ -78,6 +78,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/dicing-knight/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 47.8 KiB (48,937 B) | 2.33% |
+| Runtime-only code | 1.1 KiB (1,156 B) | 0.06% |
+| Decoded assets | 0.5 KiB (512 B) | 0.02% |
+| Mapped raw assets | 0.2 KiB (192 B) | 0.01% |
+| Free space / padding | 1,539.9 KiB (1,576,822 B) | 75.19% |
+| Unmapped ("Dark Matter") | 458.5 KiB (469,533 B) | 22.39% |
+| **Accounted total** | **1,589.5 KiB (1,627,619 B)** | **77.61%** |
+
+Largest unmapped block: `0x183fe0` (223.8 KiB, compressed / dense); free space: 1,539.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

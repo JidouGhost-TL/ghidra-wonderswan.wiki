@@ -153,6 +153,25 @@ Two players can play against each other with two consoles and a link cable.
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, X4, Y1, Y2, Y3, Y4, A, B individually; X2, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/digital-monster-card-game-ver-wonderswan-color/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.4 KiB (28,008 B) | 0.67% |
+| Runtime-only code | 22.0 KiB (22,538 B) | 0.54% |
+| Decoded assets | 42.4 KiB (43,392 B) | 1.03% |
+| Mapped raw assets | 1.2 KiB (1,264 B) | 0.03% |
+| Free space / padding | 688.7 KiB (705,258 B) | 16.81% |
+| Runtime-read unmapped data | 46.7 KiB (47,782 B) | 1.14% |
+| Unmapped ("Dark Matter") | 3,267.6 KiB (3,346,062 B) | 79.78% |
+| **Accounted total** | **781.7 KiB (800,460 B)** | **19.08%** |
+
+Largest unmapped block: `0x2d0000` (127.6 KiB, dense / unknown); free space: 688.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

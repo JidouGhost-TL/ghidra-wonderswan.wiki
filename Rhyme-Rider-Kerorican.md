@@ -44,6 +44,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/rhyme-rider-kerorican/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 32.2 KiB (33,003 B) | 0.79% |
+| Runtime-only code | 1.4 KiB (1,479 B) | 0.04% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 1.2 KiB (1,216 B) | 0.03% |
+| Free space / padding | 810.2 KiB (829,645 B) | 19.78% |
+| Unmapped ("Dark Matter") | 3,250.9 KiB (3,328,961 B) | 79.37% |
+| **Accounted total** | **845.1 KiB (865,343 B)** | **20.63%** |
+
+Largest unmapped block: `0x260000` (190.7 KiB, compressed / dense); free space: 810.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

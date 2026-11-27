@@ -144,6 +144,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/x-card-of-fate/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 89.8 KiB (91,928 B) | 2.19% |
+| Runtime-only code | 40.4 KiB (41,350 B) | 0.99% |
+| Decoded assets | 79.5 KiB (81,417 B) | 1.94% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 465.6 KiB (476,750 B) | 11.37% |
+| Runtime-read unmapped data | 292.3 KiB (299,272 B) | 7.14% |
+| Unmapped ("Dark Matter") | 3,128.5 KiB (3,203,587 B) | 76.38% |
+| **Accounted total** | **675.2 KiB (691,445 B)** | **16.49%** |
+
+Largest unmapped block: `0x0d0000` (63.7 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 465.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

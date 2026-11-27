@@ -72,6 +72,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 **Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sd-gundam-g-generation-mono-eye-gundams/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 282.0 KiB (288,818 B) | 3.44% |
+| Runtime-only code | 70.4 KiB (72,131 B) | 0.86% |
+| Decoded assets | 4.6 KiB (4,704 B) | 0.06% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 556.6 KiB (569,923 B) | 6.79% |
+| Runtime-read unmapped data | 70.9 KiB (72,600 B) | 0.87% |
+| Unmapped ("Dark Matter") | 7,207.4 KiB (7,380,384 B) | 87.98% |
+| **Accounted total** | **913.7 KiB (935,624 B)** | **11.15%** |
+
+Largest unmapped block: `0x1b0000` (315.5 KiB, compressed / dense); free space: 556.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

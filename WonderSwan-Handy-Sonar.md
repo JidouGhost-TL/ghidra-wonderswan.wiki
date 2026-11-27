@@ -53,6 +53,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads X3, X4, Y1, Y2, Y3, Y4, START. Its code checks START individually; X3, X4, Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/wonderswan-handy-sonar/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.9 KiB (13,253 B) | 1.26% |
+| Runtime-only code | 0.8 KiB (786 B) | 0.07% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 521.5 KiB (534,007 B) | 50.93% |
+| Unmapped ("Dark Matter") | 488.8 KiB (500,482 B) | 47.73% |
+| **Accounted total** | **535.2 KiB (548,094 B)** | **52.27%** |
+
+Largest unmapped block: `0x0a0000` (54.0 KiB, compressed / dense); free space: 521.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -84,6 +84,25 @@ Two players can play against each other with two consoles and a link cable.
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/time-bokan-series-bokan-densetsu-buta-mo-odaterya-doronboo/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0.0 KiB (17 B) | 0.00% |
+| Runtime-only code | 23.9 KiB (24,500 B) | 2.34% |
+| Decoded assets | 12.1 KiB (12,416 B) | 1.18% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 8.7 KiB (8,950 B) | 0.85% |
+| Runtime-read unmapped data | 115.0 KiB (117,789 B) | 11.23% |
+| Unmapped ("Dark Matter") | 864.2 KiB (884,904 B) | 84.39% |
+| **Accounted total** | **44.8 KiB (45,883 B)** | **4.38%** |
+
+Largest unmapped block: `0x041ed5` (73.3 KiB, compressed / high-entropy); free space: 8.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

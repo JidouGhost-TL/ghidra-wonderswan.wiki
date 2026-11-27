@@ -119,6 +119,25 @@ Modes: link game.
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/taikyoku-igo-heisei-kiin/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 97.6 KiB (99,962 B) | 19.07% |
+| Decoded assets | 31.6 KiB (32,328 B) | 6.17% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 156.3 KiB (160,063 B) | 30.53% |
+| Runtime-read unmapped data | 67.2 KiB (68,775 B) | 13.12% |
+| Unmapped ("Dark Matter") | 159.3 KiB (163,160 B) | 31.12% |
+| **Accounted total** | **285.5 KiB (292,353 B)** | **55.76%** |
+
+No contiguous unmapped blocks of 256 bytes or more; free space: 156.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

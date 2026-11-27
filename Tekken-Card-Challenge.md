@@ -88,6 +88,25 @@ Screenshots from the two-console test:
 
 The game reads X1, X2, X3, X4, Y1, Y2, Y3, Y4.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/tekken-card-challenge/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.3 KiB (12,567 B) | 1.20% |
+| Runtime-only code | 12.4 KiB (12,741 B) | 1.22% |
+| Decoded assets | 162.9 KiB (166,848 B) | 15.91% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 189.8 KiB (194,305 B) | 18.53% |
+| Runtime-read unmapped data | 221.7 KiB (227,050 B) | 21.65% |
+| Unmapped ("Dark Matter") | 424.9 KiB (435,065 B) | 41.49% |
+| **Accounted total** | **377.4 KiB (386,461 B)** | **36.86%** |
+
+Largest unmapped block: `0x0d2b18` (21.9 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 189.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

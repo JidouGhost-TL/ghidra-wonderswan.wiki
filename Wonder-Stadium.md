@@ -77,6 +77,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/wonder-stadium/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 44.5 KiB (45,574 B) | 4.35% |
+| Runtime-only code | 3.8 KiB (3,905 B) | 0.37% |
+| Decoded assets | 46.6 KiB (47,688 B) | 4.55% |
+| Mapped raw assets | 0.9 KiB (916 B) | 0.09% |
+| Free space / padding | 282.0 KiB (288,770 B) | 27.54% |
+| Unmapped ("Dark Matter") | 646.2 KiB (661,723 B) | 63.11% |
+| **Accounted total** | **377.8 KiB (386,853 B)** | **36.89%** |
+
+Largest unmapped block: `0x080000` (56.0 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 282.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

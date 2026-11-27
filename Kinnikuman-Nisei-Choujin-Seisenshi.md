@@ -141,6 +141,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks A individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, B, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kinnikuman-nisei-choujin-seisenshi/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 32.8 KiB (33,587 B) | 0.80% |
+| Runtime-only code | 7.4 KiB (7,587 B) | 0.18% |
+| Decoded assets | 0.9 KiB (967 B) | 0.02% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 369.0 KiB (377,894 B) | 9.01% |
+| Unmapped ("Dark Matter") | 3,685.8 KiB (3,774,269 B) | 89.99% |
+| **Accounted total** | **410.2 KiB (420,035 B)** | **10.01%** |
+
+Largest unmapped block: `0x110000` (127.3 KiB, dense / unknown); free space: 369.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -116,6 +116,25 @@ Our emulator currently needs a small timing workaround for this game: without it
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/senkaiden-ni-tv-animation-senkaiden-houshin-engi-yori/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 25.5 KiB (26,117 B) | 0.62% |
+| Runtime-only code | 31.4 KiB (32,105 B) | 0.77% |
+| Decoded assets | 64.0 KiB (65,504 B) | 1.56% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 933.7 KiB (956,144 B) | 22.80% |
+| Runtime-read unmapped data | 106.0 KiB (108,535 B) | 2.59% |
+| Unmapped ("Dark Matter") | 2,935.4 KiB (3,005,899 B) | 71.67% |
+| **Accounted total** | **1,054.6 KiB (1,079,870 B)** | **25.75%** |
+
+Largest unmapped block: `0x06e9df` (65.1 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 933.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

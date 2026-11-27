@@ -74,6 +74,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/fever-sankyo-koushiki-pachinko-simulation-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 14.0 KiB (14,287 B) | 0.68% |
+| Runtime-only code | 16.7 KiB (17,099 B) | 0.82% |
+| Decoded assets | 55.2 KiB (56,561 B) | 2.70% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 623.8 KiB (638,820 B) | 30.46% |
+| Runtime-read unmapped data | 52.3 KiB (53,548 B) | 2.55% |
+| Unmapped ("Dark Matter") | 1,285.9 KiB (1,316,789 B) | 62.79% |
+| **Accounted total** | **709.8 KiB (726,815 B)** | **34.66%** |
+
+Largest unmapped block: `0x1a0000` (192.0 KiB, text / script); dominant unmapped heuristic: tile graphics; free space: 623.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

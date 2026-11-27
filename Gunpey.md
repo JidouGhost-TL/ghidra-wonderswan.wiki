@@ -154,6 +154,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, START individually; A, B are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/gunpey/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 57.9 KiB (59,289 B) | 5.65% |
+| Runtime-only code | 10.9 KiB (11,158 B) | 1.06% |
+| Decoded assets | 14.8 KiB (15,190 B) | 1.45% |
+| Mapped raw assets | 4.9 KiB (5,001 B) | 0.48% |
+| Free space / padding | 14.0 KiB (14,350 B) | 1.37% |
+| Runtime-read unmapped data | 200.8 KiB (205,644 B) | 19.61% |
+| Unmapped ("Dark Matter") | 720.6 KiB (737,944 B) | 70.38% |
+| **Accounted total** | **102.5 KiB (104,988 B)** | **10.01%** |
+
+Largest unmapped block: `0x010000` (90.3 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 14.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

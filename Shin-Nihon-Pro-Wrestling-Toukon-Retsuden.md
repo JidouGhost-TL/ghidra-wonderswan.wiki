@@ -90,6 +90,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, START individually; X1, X2, A, B are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/shin-nihon-pro-wrestling-toukon-retsuden/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 7.5 KiB (7,727 B) | 0.74% |
+| Runtime-only code | 7.5 KiB (7,697 B) | 0.73% |
+| Decoded assets | 1.0 KiB (976 B) | 0.09% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 409.5 KiB (419,293 B) | 39.99% |
+| Unmapped ("Dark Matter") | 598.5 KiB (612,883 B) | 58.45% |
+| **Accounted total** | **425.5 KiB (435,693 B)** | **41.55%** |
+
+Largest unmapped block: `0x070000` (60.1 KiB, dense / unknown); free space: 409.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

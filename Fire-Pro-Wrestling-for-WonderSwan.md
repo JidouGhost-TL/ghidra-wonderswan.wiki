@@ -126,6 +126,24 @@ Menu text: レスラーエディット/通信対戦/ファイヤーゲート; �
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/fire-pro-wrestling-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 41.5 KiB (42,528 B) | 1.01% |
+| Runtime-only code | 3.3 KiB (3,378 B) | 0.08% |
+| Decoded assets | 0.3 KiB (352 B) | 0.01% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 113.0 KiB (115,690 B) | 2.76% |
+| Unmapped ("Dark Matter") | 3,937.8 KiB (4,032,356 B) | 96.14% |
+| **Accounted total** | **158.2 KiB (161,948 B)** | **3.86%** |
+
+Largest unmapped block: `0x240000` (817.5 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 113.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

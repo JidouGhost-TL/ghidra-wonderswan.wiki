@@ -57,6 +57,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads Y1, Y2, Y3, Y4, A, B, START. Its code checks Y1, Y2, A, B, START individually; Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/rockman-and-forte-mirai-kara-no-chousensha/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 36.3 KiB (37,199 B) | 1.77% |
+| Runtime-only code | 1.0 KiB (1,034 B) | 0.05% |
+| Decoded assets | 14.6 KiB (14,932 B) | 0.71% |
+| Mapped raw assets | 0.8 KiB (853 B) | 0.04% |
+| Free space / padding | 1,290.9 KiB (1,321,885 B) | 63.03% |
+| Unmapped ("Dark Matter") | 704.3 KiB (721,249 B) | 34.39% |
+| **Accounted total** | **1,343.7 KiB (1,375,903 B)** | **65.61%** |
+
+Largest unmapped block: `0x14bc4b` (70.0 KiB, compressed / dense); free space: 1,290.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

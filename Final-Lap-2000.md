@@ -117,6 +117,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X2, X4, Y3, A, B, START individually; X1, X3, Y1, Y2, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/final-lap-2000/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 16.5 KiB (16,940 B) | 1.62% |
+| Runtime-only code | 0.9 KiB (954 B) | 0.09% |
+| Decoded assets | 8.8 KiB (9,056 B) | 0.86% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
+| Free space / padding | 351.0 KiB (359,415 B) | 34.28% |
+| Unmapped ("Dark Matter") | 646.6 KiB (662,147 B) | 63.15% |
+| **Accounted total** | **377.4 KiB (386,429 B)** | **36.85%** |
+
+Largest unmapped block: `0x0c0000` (62.9 KiB, tile graphics); free space: 351.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

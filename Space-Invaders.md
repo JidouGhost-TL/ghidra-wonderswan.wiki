@@ -114,6 +114,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/space-invaders/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.9 KiB (13,201 B) | 1.26% |
+| Runtime-only code | 0.5 KiB (463 B) | 0.04% |
+| Decoded assets | 0.7 KiB (720 B) | 0.07% |
+| Mapped raw assets | 0.2 KiB (208 B) | 0.02% |
+| Free space / padding | 885.8 KiB (907,044 B) | 86.50% |
+| Unmapped ("Dark Matter") | 124.0 KiB (126,940 B) | 12.11% |
+| **Accounted total** | **900.0 KiB (921,636 B)** | **87.89%** |
+
+Largest unmapped block: `0x0a0000` (30.5 KiB, PCM audio); dominant unmapped heuristic: tile graphics; free space: 885.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

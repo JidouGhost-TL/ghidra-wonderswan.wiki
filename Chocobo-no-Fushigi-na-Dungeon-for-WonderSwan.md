@@ -40,6 +40,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 **Limits:** The map covers the listed verified entries for extraction only; palettes, screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/chocobo-no-fushigi-na-dungeon-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 95.8 KiB (98,087 B) | 4.68% |
+| Runtime-only code | 3.6 KiB (3,666 B) | 0.17% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 122.5 KiB (125,419 B) | 5.98% |
+| Unmapped ("Dark Matter") | 1,826.1 KiB (1,869,916 B) | 89.16% |
+| **Accounted total** | **221.9 KiB (227,236 B)** | **10.84%** |
+
+Largest unmapped block: `0x190008` (127.4 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 122.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

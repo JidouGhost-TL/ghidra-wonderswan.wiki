@@ -108,6 +108,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | content download | yes | not without data we do not have |
 | gate fetch | yes | not without data we do not have |
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sd-gundam-g-generation-gather-beat/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 109.4 KiB (111,987 B) | 2.67% |
+| Runtime-only code | 87.9 KiB (90,052 B) | 2.15% |
+| Decoded assets | 17.7 KiB (18,080 B) | 0.43% |
+| Mapped raw assets | 0.7 KiB (757 B) | 0.02% |
+| Free space / padding | 521.9 KiB (534,419 B) | 12.74% |
+| Runtime-read unmapped data | 36.6 KiB (37,513 B) | 0.89% |
+| Unmapped ("Dark Matter") | 3,321.8 KiB (3,401,496 B) | 81.10% |
+| **Accounted total** | **737.6 KiB (755,295 B)** | **18.01%** |
+
+Largest unmapped block: `0x0afe7b` (191.9 KiB, dense / unknown); free space: 521.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

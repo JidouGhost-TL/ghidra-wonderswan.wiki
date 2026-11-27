@@ -68,6 +68,24 @@ Modes: ともだちとバトル.
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/digimon-tamers-battle-spirit/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 51.4 KiB (52,621 B) | 1.25% |
+| Runtime-only code | 11.6 KiB (11,900 B) | 0.28% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 1.2 KiB (1,264 B) | 0.03% |
+| Free space / padding | 689.1 KiB (705,648 B) | 16.82% |
+| Unmapped ("Dark Matter") | 3,342.6 KiB (3,422,871 B) | 81.61% |
+| **Accounted total** | **753.4 KiB (771,433 B)** | **18.39%** |
+
+Largest unmapped block: `0x000000` (578.3 KiB, tile graphics); free space: 689.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

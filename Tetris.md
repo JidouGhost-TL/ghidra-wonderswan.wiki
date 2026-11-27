@@ -106,6 +106,25 @@ Screenshots from the two-console test:
 </table>
 
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/tetris/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 40.7 KiB (41,692 B) | 3.98% |
+| Runtime-only code | 1.3 KiB (1,354 B) | 0.13% |
+| Decoded assets | 55.6 KiB (56,896 B) | 5.43% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 732.0 KiB (749,566 B) | 71.48% |
+| Runtime-read unmapped data | 17.2 KiB (17,655 B) | 1.68% |
+| Unmapped ("Dark Matter") | 177.1 KiB (181,365 B) | 17.30% |
+| **Accounted total** | **829.6 KiB (849,556 B)** | **81.02%** |
+
+Largest unmapped block: `0x090025` (43.8 KiB, structured table); free space: 732.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -75,6 +75,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y3, Y4, A, B, START individually; Y1, Y2 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sd-gundam-gashapon-senki-episode-one/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.2 KiB (27,872 B) | 2.66% |
+| Runtime-only code | 8.1 KiB (8,247 B) | 0.79% |
+| Decoded assets | 4.2 KiB (4,256 B) | 0.41% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 532.5 KiB (545,314 B) | 52.01% |
+| Unmapped ("Dark Matter") | 452.0 KiB (462,887 B) | 44.14% |
+| **Accounted total** | **572.0 KiB (585,689 B)** | **55.86%** |
+
+Largest unmapped block: `0x0bb13c` (112.5 KiB, dense / unknown); free space: 532.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

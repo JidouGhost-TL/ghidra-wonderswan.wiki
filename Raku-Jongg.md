@@ -69,6 +69,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y2, Y3, A, B individually; Y1, Y4, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/raku-jongg/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 26.8 KiB (27,420 B) | 2.61% |
+| Runtime-only code | 5.9 KiB (6,065 B) | 0.58% |
+| Decoded assets | 17.3 KiB (17,696 B) | 1.69% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 90.9 KiB (93,046 B) | 8.87% |
+| Unmapped ("Dark Matter") | 883.2 KiB (904,349 B) | 86.25% |
+| **Accounted total** | **140.8 KiB (144,227 B)** | **13.75%** |
+
+Largest unmapped block: `0x07ff8f` (62.7 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 90.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

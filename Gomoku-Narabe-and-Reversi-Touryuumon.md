@@ -184,6 +184,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/gomoku-narabe-and-reversi-touryuumon/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 18.3 KiB (18,724 B) | 1.79% |
+| Runtime-only code | 8.1 KiB (8,302 B) | 0.79% |
+| Decoded assets | 36.0 KiB (36,864 B) | 3.52% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 734.0 KiB (751,568 B) | 71.68% |
+| Unmapped ("Dark Matter") | 227.7 KiB (233,118 B) | 22.23% |
+| **Accounted total** | **796.3 KiB (815,458 B)** | **77.77%** |
+
+Largest unmapped block: `0x0a0d50` (111.1 KiB, structured table); free space: 734.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

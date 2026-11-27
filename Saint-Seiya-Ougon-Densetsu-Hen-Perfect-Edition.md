@@ -45,6 +45,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X3, A, START individually; X2, X4, Y1, Y2, Y3, Y4, B are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/saint-seiya-ougon-densetsu-hen-perfect-edition/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.5 KiB (23,000 B) | 1.10% |
+| Runtime-only code | 6.1 KiB (6,242 B) | 0.30% |
+| Decoded assets | 0.4 KiB (448 B) | 0.02% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,013.7 KiB (1,038,069 B) | 49.50% |
+| Unmapped ("Dark Matter") | 1,005.3 KiB (1,029,393 B) | 49.09% |
+| **Accounted total** | **1,042.7 KiB (1,067,759 B)** | **50.91%** |
+
+Largest unmapped block: `0x1e0498` (126.3 KiB, compressed / dense); free space: 1,013.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

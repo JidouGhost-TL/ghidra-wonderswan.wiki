@@ -130,6 +130,25 @@ swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
 swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
 ```
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/ultraman-hikari-no-kuni-no-shisha/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.5 KiB (23,017 B) | 1.10% |
+| Runtime-only code | 31.6 KiB (32,319 B) | 1.54% |
+| Decoded assets | 9.9 KiB (10,144 B) | 0.48% |
+| Mapped raw assets | 1.3 KiB (1,280 B) | 0.06% |
+| Free space / padding | 189.7 KiB (194,247 B) | 9.26% |
+| Runtime-read unmapped data | 164.3 KiB (168,196 B) | 8.02% |
+| Unmapped ("Dark Matter") | 1,628.9 KiB (1,667,949 B) | 79.53% |
+| **Accounted total** | **254.9 KiB (261,007 B)** | **12.45%** |
+
+Largest unmapped block: `0x1a0000` (99.4 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 189.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

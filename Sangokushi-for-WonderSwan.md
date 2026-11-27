@@ -87,6 +87,24 @@ Screenshots from the two-console test:
 </table>
 
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sangokushi-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 0 B | 0.00% |
+| Decoded assets | 3.3 KiB (3,360 B) | 0.64% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 92.9 KiB (95,170 B) | 18.15% |
+| Unmapped ("Dark Matter") | 415.8 KiB (425,758 B) | 81.21% |
+| **Accounted total** | **96.2 KiB (98,530 B)** | **18.79%** |
+
+Largest unmapped block: `0x070000` (62.5 KiB, compressed / dense); free space: 92.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

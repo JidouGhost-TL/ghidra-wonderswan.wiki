@@ -83,6 +83,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/tenori-on/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 20.6 KiB (21,064 B) | 4.02% |
+| Decoded assets | 12.1 KiB (12,432 B) | 2.37% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 393.9 KiB (403,318 B) | 76.93% |
+| Runtime-read unmapped data | 12.7 KiB (12,974 B) | 2.47% |
+| Unmapped ("Dark Matter") | 72.8 KiB (74,500 B) | 14.21% |
+| **Accounted total** | **426.6 KiB (436,814 B)** | **83.32%** |
+
+Largest unmapped block: `0x070008` (54.2 KiB, compressed / dense); free space: 393.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

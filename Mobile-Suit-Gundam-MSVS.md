@@ -202,6 +202,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, A, B individually; X1, X2, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/mobile-suit-gundam-msvs/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 163.8 KiB (167,714 B) | 8.00% |
+| Runtime-only code | 22.6 KiB (23,182 B) | 1.11% |
+| Decoded assets | 20.6 KiB (21,068 B) | 1.00% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 335.5 KiB (343,525 B) | 16.38% |
+| Runtime-read unmapped data | 22.2 KiB (22,687 B) | 1.08% |
+| Unmapped ("Dark Matter") | 1,483.4 KiB (1,518,976 B) | 72.43% |
+| **Accounted total** | **542.5 KiB (555,489 B)** | **26.49%** |
+
+Largest unmapped block: `0x050000` (63.5 KiB, tile graphics); free space: 335.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

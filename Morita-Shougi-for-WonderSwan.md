@@ -62,6 +62,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/morita-shougi-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.3 KiB (24,892 B) | 2.37% |
+| Runtime-only code | 2.8 KiB (2,840 B) | 0.27% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 8.0 KiB (8,224 B) | 0.78% |
+| Free space / padding | 286.5 KiB (293,383 B) | 27.98% |
+| Runtime-read unmapped data | 104.3 KiB (106,818 B) | 10.19% |
+| Unmapped ("Dark Matter") | 598.1 KiB (612,419 B) | 58.40% |
+| **Accounted total** | **321.6 KiB (329,339 B)** | **31.41%** |
+
+Largest unmapped block: `0x000000` (512.0 KiB, structured table); free space: 286.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -114,6 +114,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 |---|---|---|
 | sub scenario download: 4 recollection scenarios, server lottery; endpoint absent from ROM | yes | not without data we do not have |
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kidou-senshi-gundam-vol-3-a-baoa-qu/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.1 KiB (23,637 B) | 0.28% |
+| Runtime-only code | 33.4 KiB (34,192 B) | 0.41% |
+| Decoded assets | 20.6 KiB (21,072 B) | 0.25% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 117.0 KiB (119,796 B) | 1.43% |
+| Runtime-read unmapped data | 86.7 KiB (88,829 B) | 1.06% |
+| Unmapped ("Dark Matter") | 7,911.2 KiB (8,101,082 B) | 96.57% |
+| **Accounted total** | **194.0 KiB (198,697 B)** | **2.37%** |
+
+Largest unmapped block: `0x1cf088` (2,818.6 KiB, dense / unknown); free space: 117.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

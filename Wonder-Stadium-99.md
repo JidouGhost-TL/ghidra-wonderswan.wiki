@@ -62,6 +62,24 @@ Two players can play against each other with two consoles and a link cable.
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/wonder-stadium-99/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 45.0 KiB (46,053 B) | 4.39% |
+| Runtime-only code | 6.1 KiB (6,203 B) | 0.59% |
+| Decoded assets | 39.3 KiB (40,256 B) | 3.84% |
+| Mapped raw assets | 0.4 KiB (419 B) | 0.04% |
+| Free space / padding | 280.7 KiB (287,408 B) | 27.41% |
+| Unmapped ("Dark Matter") | 652.6 KiB (668,237 B) | 63.73% |
+| **Accounted total** | **371.4 KiB (380,339 B)** | **36.27%** |
+
+Largest unmapped block: `0x080000` (56.0 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 280.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

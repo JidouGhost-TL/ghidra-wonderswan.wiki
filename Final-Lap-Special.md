@@ -98,6 +98,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y3, A, B, START individually; Y1, Y2, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/final-lap-special/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 34.3 KiB (35,155 B) | 0.84% |
+| Runtime-only code | 1.1 KiB (1,114 B) | 0.03% |
+| Decoded assets | 9.5 KiB (9,760 B) | 0.23% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 24.5 KiB (25,124 B) | 0.60% |
+| Unmapped ("Dark Matter") | 4,026.5 KiB (4,123,151 B) | 98.30% |
+| **Accounted total** | **69.5 KiB (71,153 B)** | **1.70%** |
+
+Largest unmapped block: `0x0ffff1` (2,050.8 KiB, tile graphics); free space: 24.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

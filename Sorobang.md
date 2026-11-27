@@ -104,6 +104,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sorobang/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.7 KiB (28,314 B) | 2.70% |
+| Runtime-only code | 0.8 KiB (828 B) | 0.08% |
+| Decoded assets | 28.8 KiB (29,488 B) | 2.81% |
+| Mapped raw assets | 1.1 KiB (1,120 B) | 0.11% |
+| Free space / padding | 598.0 KiB (612,397 B) | 58.40% |
+| Runtime-read unmapped data | 24.5 KiB (25,093 B) | 2.39% |
+| Unmapped ("Dark Matter") | 343.1 KiB (351,336 B) | 33.51% |
+| **Accounted total** | **656.4 KiB (672,147 B)** | **64.10%** |
+
+Largest unmapped block: `0x054660` (40.2 KiB, tile graphics); free space: 598.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

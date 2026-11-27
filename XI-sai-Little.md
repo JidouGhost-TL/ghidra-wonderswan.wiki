@@ -98,6 +98,24 @@ Two players can play against each other with two consoles and a link cable.
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/xi-sai-little/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 5.0 KiB (5,095 B) | 0.24% |
+| Runtime-only code | 7.9 KiB (8,057 B) | 0.38% |
+| Decoded assets | 245.3 KiB (251,158 B) | 11.98% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 65.3 KiB (66,877 B) | 3.19% |
+| Unmapped ("Dark Matter") | 1,724.6 KiB (1,765,965 B) | 84.21% |
+| **Accounted total** | **323.4 KiB (331,187 B)** | **15.79%** |
+
+Largest unmapped block: `0x140000` (612.2 KiB, dense / unknown); free space: 65.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

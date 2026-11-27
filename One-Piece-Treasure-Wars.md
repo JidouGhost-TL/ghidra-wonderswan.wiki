@@ -87,6 +87,24 @@ Menu text: ともだちと『つうしん』できるわ; たいせんもでき�
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, START individually; A, B are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/one-piece-treasure-wars/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 61.5 KiB (62,953 B) | 1.50% |
+| Runtime-only code | 12.8 KiB (13,110 B) | 0.31% |
+| Decoded assets | 38.3 KiB (39,237 B) | 0.94% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 690.3 KiB (706,902 B) | 16.85% |
+| Unmapped ("Dark Matter") | 3,293.0 KiB (3,372,070 B) | 80.40% |
+| **Accounted total** | **803.0 KiB (822,234 B)** | **19.60%** |
+
+Largest unmapped block: `0x000000` (127.5 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 690.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

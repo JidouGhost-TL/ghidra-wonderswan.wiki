@@ -96,6 +96,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y4, A, B, START individually; Y3 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/star-hearts-hoshi-to-daichi-no-shisha/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 69.3 KiB (70,959 B) | 1.69% |
+| Runtime-only code | 1.6 KiB (1,627 B) | 0.04% |
+| Decoded assets | 0.3 KiB (288 B) | 0.01% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 453.3 KiB (464,165 B) | 11.07% |
+| Unmapped ("Dark Matter") | 3,571.5 KiB (3,657,265 B) | 87.20% |
+| **Accounted total** | **524.5 KiB (537,039 B)** | **12.80%** |
+
+Largest unmapped block: `0x1a0000` (255.6 KiB, text / script); free space: 453.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

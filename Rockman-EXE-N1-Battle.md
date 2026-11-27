@@ -84,6 +84,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 **Limits:** The map covers the listed verified entries for extraction only; fonts, readable game text and in-place editing are outside this extraction scope.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/rockman-exe-n1-battle/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0.8 KiB (795 B) | 0.02% |
+| Runtime-only code | 10.7 KiB (10,968 B) | 0.26% |
+| Decoded assets | 42.2 KiB (43,168 B) | 1.03% |
+| Mapped raw assets | 3.5 KiB (3,570 B) | 0.09% |
+| Free space / padding | 24.9 KiB (25,485 B) | 0.61% |
+| Unmapped ("Dark Matter") | 4,014.0 KiB (4,110,318 B) | 98.00% |
+| **Accounted total** | **82.0 KiB (83,986 B)** | **2.00%** |
+
+Largest unmapped block: `0x194eff` (1,066.2 KiB, compressed / dense); dominant unmapped heuristic: compressed / high-entropy; free space: 24.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -130,6 +130,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/final-fantasy-iv/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.3 KiB (12,632 B) | 0.30% |
+| Runtime-only code | 9.0 KiB (9,232 B) | 0.22% |
+| Decoded assets | 11.5 KiB (11,785 B) | 0.28% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 1,635.5 KiB (1,674,781 B) | 39.93% |
+| Unmapped ("Dark Matter") | 2,427.6 KiB (2,485,842 B) | 59.27% |
+| **Accounted total** | **1,668.4 KiB (1,708,462 B)** | **40.73%** |
+
+Largest unmapped block: `0x170000` (118.4 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 1,635.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

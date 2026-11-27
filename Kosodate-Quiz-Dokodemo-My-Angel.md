@@ -126,6 +126,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks Y1, Y2, A, B individually; X1, X2, X3, X4, Y3, Y4, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kosodate-quiz-dokodemo-my-angel/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 17.6 KiB (17,985 B) | 0.86% |
+| Runtime-only code | 16.0 KiB (16,349 B) | 0.78% |
+| Decoded assets | 11.9 KiB (12,208 B) | 0.58% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 179.6 KiB (183,933 B) | 8.77% |
+| Runtime-read unmapped data | 53.5 KiB (54,769 B) | 2.61% |
+| Unmapped ("Dark Matter") | 1,769.4 KiB (1,811,844 B) | 86.40% |
+| **Accounted total** | **225.1 KiB (230,539 B)** | **10.99%** |
+
+Largest unmapped block: `0x0ffff1` (63.5 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 179.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

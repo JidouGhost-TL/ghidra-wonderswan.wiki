@@ -86,6 +86,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/hataraku-chocobo/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 19.1 KiB (19,560 B) | 1.87% |
+| Decoded assets | 31.7 KiB (32,480 B) | 3.10% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 149.1 KiB (152,712 B) | 14.56% |
+| Runtime-read unmapped data | 12.2 KiB (12,461 B) | 1.19% |
+| Unmapped ("Dark Matter") | 811.9 KiB (831,363 B) | 79.28% |
+| **Accounted total** | **200.0 KiB (204,752 B)** | **19.53%** |
+
+Largest unmapped block: `0x07dd82` (81.1 KiB, dense / unknown); free space: 149.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

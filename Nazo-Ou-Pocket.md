@@ -106,6 +106,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/nazo-ou-pocket/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.8 KiB (13,092 B) | 1.25% |
+| Runtime-only code | 9.9 KiB (10,088 B) | 0.96% |
+| Decoded assets | 57.3 KiB (58,672 B) | 5.60% |
+| Mapped raw assets | 5.1 KiB (5,248 B) | 0.50% |
+| Free space / padding | 39.2 KiB (40,150 B) | 3.83% |
+| Runtime-read unmapped data | 49.9 KiB (51,081 B) | 4.87% |
+| Unmapped ("Dark Matter") | 849.8 KiB (870,245 B) | 82.99% |
+| **Accounted total** | **124.3 KiB (127,250 B)** | **12.14%** |
+
+Largest unmapped block: `0x0a0d5e` (119.6 KiB, compressed / dense); free space: 39.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

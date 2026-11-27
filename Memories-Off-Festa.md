@@ -94,6 +94,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks A, B individually; X1, X2, X3, X4, Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/memories-off-festa/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 9.2 KiB (9,385 B) | 0.45% |
+| Runtime-only code | 3.0 KiB (3,092 B) | 0.15% |
+| Decoded assets | 39.7 KiB (40,656 B) | 1.94% |
+| Mapped raw assets | 16.3 KiB (16,644 B) | 0.79% |
+| Free space / padding | 793.0 KiB (812,048 B) | 38.72% |
+| Unmapped ("Dark Matter") | 1,186.8 KiB (1,215,327 B) | 57.95% |
+| **Accounted total** | **861.2 KiB (881,825 B)** | **42.05%** |
+
+Largest unmapped block: `0x1b8000` (222.6 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 793.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

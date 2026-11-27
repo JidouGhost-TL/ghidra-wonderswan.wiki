@@ -53,6 +53,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/digimon-tamers-digimon-medley/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 36.2 KiB (37,068 B) | 0.88% |
+| Runtime-only code | 2.5 KiB (2,589 B) | 0.06% |
+| Decoded assets | 17.4 KiB (17,856 B) | 0.43% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 119.5 KiB (122,350 B) | 2.92% |
+| Unmapped ("Dark Matter") | 3,920.4 KiB (4,014,441 B) | 95.71% |
+| **Accounted total** | **175.6 KiB (179,863 B)** | **4.29%** |
+
+Largest unmapped block: `0x080000` (320.0 KiB, dense / unknown); free space: 119.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

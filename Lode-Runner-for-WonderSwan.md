@@ -112,6 +112,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/lode-runner-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 18.2 KiB (18,644 B) | 1.78% |
+| Runtime-only code | 7.9 KiB (8,124 B) | 0.77% |
+| Decoded assets | 2.1 KiB (2,112 B) | 0.20% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 676.7 KiB (692,931 B) | 66.08% |
+| Runtime-read unmapped data | 73.6 KiB (75,340 B) | 7.18% |
+| Unmapped ("Dark Matter") | 245.5 KiB (251,425 B) | 23.98% |
+| **Accounted total** | **704.9 KiB (721,811 B)** | **68.84%** |
+
+Largest unmapped block: `0x0e01fa` (61.8 KiB, tile graphics); free space: 676.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -93,6 +93,25 @@ Menu text: ケーブルを使って 相手と戦力の交換ができます; 対
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/chaos-gear-michibikareshi-mono/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 44.1 KiB (45,117 B) | 2.15% |
+| Runtime-only code | 7.4 KiB (7,547 B) | 0.36% |
+| Decoded assets | 0.8 KiB (784 B) | 0.04% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 515.6 KiB (528,009 B) | 25.18% |
+| Runtime-read unmapped data | 12.8 KiB (13,128 B) | 0.63% |
+| Unmapped ("Dark Matter") | 1,467.4 KiB (1,502,567 B) | 71.65% |
+| **Accounted total** | **567.8 KiB (581,457 B)** | **27.73%** |
+
+Largest unmapped block: `0x060000` (631.1 KiB, compressed / high-entropy); free space: 515.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

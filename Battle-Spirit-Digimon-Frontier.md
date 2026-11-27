@@ -115,6 +115,25 @@ Modes: versus link match.
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/battle-spirit-digimon-frontier/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 73.4 KiB (75,201 B) | 1.79% |
+| Runtime-only code | 49.6 KiB (50,767 B) | 1.21% |
+| Decoded assets | 150.7 KiB (154,348 B) | 3.68% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 898.3 KiB (919,811 B) | 21.93% |
+| Runtime-read unmapped data | 55.6 KiB (56,902 B) | 1.36% |
+| Unmapped ("Dark Matter") | 2,868.4 KiB (2,937,275 B) | 70.03% |
+| **Accounted total** | **1,172.0 KiB (1,200,127 B)** | **28.61%** |
+
+Largest unmapped block: `0x0b4740` (237.6 KiB, tile graphics); free space: 898.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

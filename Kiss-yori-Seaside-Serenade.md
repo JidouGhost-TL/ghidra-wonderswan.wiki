@@ -86,6 +86,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kiss-yori-seaside-serenade/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.2 KiB (11,505 B) | 0.55% |
+| Runtime-only code | 1.8 KiB (1,814 B) | 0.09% |
+| Decoded assets | 1.4 KiB (1,440 B) | 0.07% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 64.9 KiB (66,467 B) | 3.17% |
+| Unmapped ("Dark Matter") | 1,968.6 KiB (2,015,862 B) | 96.12% |
+| **Accounted total** | **79.4 KiB (81,290 B)** | **3.88%** |
+
+Largest unmapped block: `0x148000` (668.2 KiB, dense / unknown); free space: 64.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

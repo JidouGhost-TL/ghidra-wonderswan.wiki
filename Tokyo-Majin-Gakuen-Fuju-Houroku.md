@@ -148,6 +148,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/tokyo-majin-gakuen-fuju-houroku/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 10.0 KiB (10,224 B) | 0.12% |
+| Runtime-only code | 0.4 KiB (436 B) | 0.01% |
+| Decoded assets | 2.0 KiB (2,016 B) | 0.02% |
+| Mapped raw assets | 5.7 KiB (5,808 B) | 0.07% |
+| Free space / padding | 1,407.0 KiB (1,440,748 B) | 17.18% |
+| Unmapped ("Dark Matter") | 6,767.0 KiB (6,929,376 B) | 82.60% |
+| **Accounted total** | **1,425.0 KiB (1,459,232 B)** | **17.40%** |
+
+Largest unmapped block: `0x0ffff1` (1,663.7 KiB, tile graphics); free space: 1,407.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -81,6 +81,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/keiba-yosou-shien-soft-yosou-shinkaron/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.9 KiB (25,454 B) | 2.43% |
+| Runtime-only code | 3.0 KiB (3,054 B) | 0.29% |
+| Decoded assets | 20.8 KiB (21,312 B) | 2.03% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 599.4 KiB (613,815 B) | 58.54% |
+| Runtime-read unmapped data | 23.6 KiB (24,141 B) | 2.30% |
+| Unmapped ("Dark Matter") | 352.3 KiB (360,800 B) | 34.41% |
+| **Accounted total** | **648.1 KiB (663,635 B)** | **63.29%** |
+
+Largest unmapped block: `0x0a0000` (146.1 KiB, compressed / high-entropy); free space: 599.4 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -96,6 +96,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, B, START individually; X1, X2, A are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/terrors-2/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 24.0 KiB (24,598 B) | 0.59% |
+| Runtime-only code | 18.8 KiB (19,298 B) | 0.46% |
+| Decoded assets | 113.8 KiB (116,526 B) | 2.78% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 35.6 KiB (36,419 B) | 0.87% |
+| Runtime-read unmapped data | 90.3 KiB (92,512 B) | 2.21% |
+| Unmapped ("Dark Matter") | 3,813.4 KiB (3,904,951 B) | 93.10% |
+| **Accounted total** | **192.2 KiB (196,841 B)** | **4.69%** |
+
+Largest unmapped block: `0x2a809f` (282.8 KiB, compressed / dense); free space: 35.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -259,6 +259,24 @@ The descriptor and word layout describe how the game reads text. One script can 
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/hunter-x-hunter-sorezore-no-ketsui/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 75.2 KiB (76,967 B) | 1.84% |
+| Runtime-only code | 0.5 KiB (514 B) | 0.01% |
+| Decoded assets | 523.2 KiB (535,735 B) | 12.77% |
+| Mapped raw assets | 1,107.2 KiB (1,133,748 B) | 27.03% |
+| Free space / padding | 336.5 KiB (344,531 B) | 8.21% |
+| Unmapped ("Dark Matter") | 2,053.5 KiB (2,102,809 B) | 50.13% |
+| **Accounted total** | **2,042.5 KiB (2,091,495 B)** | **49.87%** |
+
+Largest unmapped block: `0x310000` (63.6 KiB, compressed / high-entropy); free space: 336.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

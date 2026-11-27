@@ -67,6 +67,25 @@ The cable port talks to an accessory toy, not to a second console; two consoles 
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/harobots/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 16.6 KiB (17,015 B) | 0.81% |
+| Runtime-only code | 14.9 KiB (15,249 B) | 0.73% |
+| Decoded assets | 7.1 KiB (7,310 B) | 0.35% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 303.5 KiB (310,808 B) | 14.82% |
+| Runtime-read unmapped data | 29.4 KiB (30,139 B) | 1.44% |
+| Unmapped ("Dark Matter") | 1,676.4 KiB (1,716,631 B) | 81.86% |
+| **Accounted total** | **342.2 KiB (350,382 B)** | **16.71%** |
+
+Largest unmapped block: `0x150000` (62.3 KiB, dense / unknown); free space: 303.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

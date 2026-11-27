@@ -130,6 +130,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/uzumaki-denshi-kaiki-hen/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 14.5 KiB (14,867 B) | 0.71% |
+| Runtime-only code | 8.6 KiB (8,789 B) | 0.42% |
+| Decoded assets | 87.6 KiB (89,744 B) | 4.28% |
+| Mapped raw assets | 0.0 KiB (16 B) | 0.00% |
+| Free space / padding | 398.3 KiB (407,833 B) | 19.45% |
+| Runtime-read unmapped data | 126.0 KiB (129,042 B) | 6.15% |
+| Unmapped ("Dark Matter") | 1,413.0 KiB (1,446,861 B) | 68.99% |
+| **Accounted total** | **509.0 KiB (521,249 B)** | **24.86%** |
+
+Largest unmapped block: `0x010000` (64.0 KiB, PCM audio); dominant unmapped heuristic: dense / unknown; free space: 398.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

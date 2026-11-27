@@ -79,6 +79,24 @@ Screenshots from the two-console test:
 </table>
 
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/nobunaga-no-yabou-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 117.4 KiB (120,177 B) | 11.46% |
+| Runtime-only code | 0.2 KiB (225 B) | 0.02% |
+| Decoded assets | 10.0 KiB (10,224 B) | 0.98% |
+| Mapped raw assets | 0.2 KiB (255 B) | 0.02% |
+| Free space / padding | 699.5 KiB (716,321 B) | 68.31% |
+| Unmapped ("Dark Matter") | 196.7 KiB (201,374 B) | 19.20% |
+| **Accounted total** | **827.3 KiB (847,202 B)** | **80.80%** |
+
+Largest unmapped block: `0x0d0990` (48.9 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 699.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

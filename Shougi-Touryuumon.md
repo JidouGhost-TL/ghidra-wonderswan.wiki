@@ -162,6 +162,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/shougi-touryuumon/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 64.6 KiB (66,171 B) | 6.31% |
+| Runtime-only code | 1.8 KiB (1,794 B) | 0.17% |
+| Decoded assets | 21.5 KiB (22,056 B) | 2.10% |
+| Mapped raw assets | 0.0 KiB (47 B) | 0.00% |
+| Free space / padding | 699.9 KiB (716,663 B) | 68.35% |
+| Unmapped ("Dark Matter") | 236.2 KiB (241,845 B) | 23.06% |
+| **Accounted total** | **787.8 KiB (806,731 B)** | **76.94%** |
+
+Largest unmapped block: `0x0a0000` (45.9 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 699.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

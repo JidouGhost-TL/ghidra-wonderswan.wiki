@@ -84,6 +84,25 @@ Modes: 通信対戦 (fishing match).
 Menu text: 通信対戦; 対戦相手を確認しています; 対戦相手から応答がありません.
 **Tested with two consoles:** both consoles enter the linked mode and keep exchanging data, but our test has not yet shown one console's play changing the other's screen.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/fishing-freaks-bass-rise-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 45.3 KiB (46,369 B) | 4.42% |
+| Runtime-only code | 0.3 KiB (339 B) | 0.03% |
+| Decoded assets | 0.6 KiB (592 B) | 0.06% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 391.6 KiB (400,952 B) | 38.24% |
+| Runtime-read unmapped data | 13.8 KiB (14,152 B) | 1.35% |
+| Unmapped ("Dark Matter") | 572.4 KiB (586,172 B) | 55.90% |
+| **Accounted total** | **437.7 KiB (448,252 B)** | **42.75%** |
+
+Largest unmapped block: `0x0e0000` (62.0 KiB, compressed / high-entropy); dominant unmapped heuristic: compressed / dense; free space: 391.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

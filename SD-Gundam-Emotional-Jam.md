@@ -229,6 +229,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks Y1, Y2, Y3, Y4, A, B individually; X1, X2, X3, X4, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sd-gundam-emotional-jam/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.2 KiB (6,368 B) | 0.30% |
+| Runtime-only code | 13.7 KiB (14,037 B) | 0.67% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.1 KiB (80 B) | 0.00% |
+| Free space / padding | 141.4 KiB (144,761 B) | 6.90% |
+| Unmapped ("Dark Matter") | 1,886.6 KiB (1,931,906 B) | 92.12% |
+| **Accounted total** | **161.4 KiB (165,246 B)** | **7.88%** |
+
+Largest unmapped block: `0x110000` (126.8 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 141.4 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

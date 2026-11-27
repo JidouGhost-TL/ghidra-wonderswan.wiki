@@ -132,6 +132,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y4, A, B, START individually; Y3 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/dragon-ball/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 64.5 KiB (66,012 B) | 3.15% |
+| Runtime-only code | 1.0 KiB (1,041 B) | 0.05% |
+| Decoded assets | 0.3 KiB (320 B) | 0.02% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 188.3 KiB (192,782 B) | 9.19% |
+| Unmapped ("Dark Matter") | 1,793.9 KiB (1,836,997 B) | 87.59% |
+| **Accounted total** | **254.1 KiB (260,155 B)** | **12.41%** |
+
+Largest unmapped block: `0x110000` (126.4 KiB, compressed / dense); free space: 188.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

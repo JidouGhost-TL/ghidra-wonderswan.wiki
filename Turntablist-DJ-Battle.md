@@ -44,6 +44,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/turntablist-dj-battle/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 25.3 KiB (25,886 B) | 0.62% |
+| Runtime-only code | 0.4 KiB (459 B) | 0.01% |
+| Decoded assets | 1.5 KiB (1,584 B) | 0.04% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,460.7 KiB (1,495,784 B) | 35.66% |
+| Unmapped ("Dark Matter") | 2,608.0 KiB (2,670,591 B) | 63.67% |
+| **Accounted total** | **1,488.0 KiB (1,523,713 B)** | **36.33%** |
+
+Largest unmapped block: `0x0ffff1` (1,142.9 KiB, compressed / high-entropy); free space: 1,460.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -121,6 +121,25 @@ Two players can play against each other with two consoles and a link cable.
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/sd-gundam-operation-u-c/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0.8 KiB (823 B) | 0.04% |
+| Runtime-only code | 34.3 KiB (35,076 B) | 1.67% |
+| Decoded assets | 121.5 KiB (124,416 B) | 5.93% |
+| Mapped raw assets | 1.3 KiB (1,280 B) | 0.06% |
+| Free space / padding | 613.2 KiB (627,910 B) | 29.94% |
+| Runtime-read unmapped data | 10.5 KiB (10,718 B) | 0.51% |
+| Unmapped ("Dark Matter") | 1,266.5 KiB (1,296,929 B) | 61.84% |
+| **Accounted total** | **771.0 KiB (789,505 B)** | **37.65%** |
+
+Largest unmapped block: `0x09e250` (183.8 KiB, tile graphics); free space: 613.2 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

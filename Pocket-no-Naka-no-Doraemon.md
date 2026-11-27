@@ -94,6 +94,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/pocket-no-naka-no-doraemon/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 27.1 KiB (27,765 B) | 0.66% |
+| Runtime-only code | 12.9 KiB (13,200 B) | 0.31% |
+| Decoded assets | 2.2 KiB (2,240 B) | 0.05% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 17.0 KiB (17,373 B) | 0.41% |
+| Runtime-read unmapped data | 26.5 KiB (27,138 B) | 0.65% |
+| Unmapped ("Dark Matter") | 4,010.3 KiB (4,106,588 B) | 97.91% |
+| **Accounted total** | **59.2 KiB (60,578 B)** | **1.44%** |
+
+Largest unmapped block: `0x0ffff1` (1,050.6 KiB, text / script); free space: 17.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

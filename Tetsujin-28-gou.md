@@ -52,6 +52,24 @@ swankit sound sdk-discover --rom "<rom>" --out-json "link.json" --json
 swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-json "meta.json" --out-wav "song.wav" --out-events "events.tsv"
 ```
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/tetsujin-28-gou/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 8.8 KiB (8,984 B) | 0.21% |
+| Runtime-only code | 4.1 KiB (4,235 B) | 0.10% |
+| Decoded assets | 35.3 KiB (36,152 B) | 0.86% |
+| Mapped raw assets | 1.4 KiB (1,467 B) | 0.03% |
+| Free space / padding | 78.7 KiB (80,549 B) | 1.92% |
+| Unmapped ("Dark Matter") | 3,967.7 KiB (4,062,917 B) | 96.87% |
+| **Accounted total** | **128.3 KiB (131,387 B)** | **3.13%** |
+
+Largest unmapped block: `0x286400` (1,385.9 KiB, compressed / high-entropy); free space: 78.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -77,6 +77,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, Y4, A, B individually; X3, X4, Y1, Y2, Y3, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/chou-denki-card-battle-youfu-makai/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 43.9 KiB (44,958 B) | 2.14% |
+| Decoded assets | 1.0 KiB (1,008 B) | 0.05% |
+| Mapped raw assets | 1.0 KiB (1,008 B) | 0.05% |
+| Free space / padding | 479.6 KiB (491,121 B) | 23.42% |
+| Runtime-read unmapped data | 198.5 KiB (203,287 B) | 9.69% |
+| Unmapped ("Dark Matter") | 1,324.0 KiB (1,355,770 B) | 64.65% |
+| **Accounted total** | **525.5 KiB (538,095 B)** | **25.66%** |
+
+Largest unmapped block: `0x130000` (63.2 KiB, text / script); dominant unmapped heuristic: dense / unknown; free space: 479.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

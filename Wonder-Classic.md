@@ -161,6 +161,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | ranking content: nclassic fetch incl. port 10000; paths appended at runtime; SRAM staged. | yes | only with a lot of work |
 | wg session: wgb01 host + path in ROM (F-candidate build) | partly | with moderate work |
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/wonder-classic/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.7 KiB (11,989 B) | 0.29% |
+| Runtime-only code | 4.3 KiB (4,425 B) | 0.11% |
+| Decoded assets | 27.8 KiB (28,480 B) | 0.68% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,083.0 KiB (1,108,943 B) | 26.44% |
+| Unmapped ("Dark Matter") | 2,969.2 KiB (3,040,467 B) | 72.49% |
+| **Accounted total** | **1,126.8 KiB (1,153,837 B)** | **27.51%** |
+
+Largest unmapped block: `0x070000` (116.7 KiB, dense / unknown); free space: 1,083.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

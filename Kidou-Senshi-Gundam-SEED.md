@@ -100,6 +100,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kidou-senshi-gundam-seed/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 40.1 KiB (41,043 B) | 0.98% |
+| Runtime-only code | 2.6 KiB (2,644 B) | 0.06% |
+| Decoded assets | 28.2 KiB (28,832 B) | 0.69% |
+| Mapped raw assets | 20.0 KiB (20,490 B) | 0.49% |
+| Free space / padding | 1,238.4 KiB (1,268,162 B) | 30.24% |
+| Unmapped ("Dark Matter") | 2,766.7 KiB (2,833,133 B) | 67.55% |
+| **Accounted total** | **1,329.3 KiB (1,361,171 B)** | **32.45%** |
+
+Largest unmapped block: `0x220000` (63.4 KiB, compressed / high-entropy); dominant unmapped heuristic: tile graphics; free space: 1,238.4 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

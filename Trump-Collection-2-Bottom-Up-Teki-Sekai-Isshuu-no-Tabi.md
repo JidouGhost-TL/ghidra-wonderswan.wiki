@@ -94,6 +94,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/trump-collection-2-bottom-up-teki-sekai-isshuu-no-tabi/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 38.9 KiB (39,864 B) | 3.80% |
+| Runtime-only code | 0.5 KiB (554 B) | 0.05% |
+| Decoded assets | 27.2 KiB (27,808 B) | 2.65% |
+| Mapped raw assets | 0.7 KiB (685 B) | 0.07% |
+| Free space / padding | 616.3 KiB (631,097 B) | 60.19% |
+| Unmapped ("Dark Matter") | 340.4 KiB (348,568 B) | 33.24% |
+| **Accounted total** | **683.6 KiB (700,008 B)** | **66.76%** |
+
+Largest unmapped block: `0x0f0002` (47.9 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 616.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

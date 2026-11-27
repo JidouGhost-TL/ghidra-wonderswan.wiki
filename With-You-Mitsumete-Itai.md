@@ -94,6 +94,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/with-you-mitsumete-itai/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 50.6 KiB (51,825 B) | 1.24% |
+| Runtime-only code | 0.6 KiB (590 B) | 0.01% |
+| Decoded assets | 32.4 KiB (33,200 B) | 0.79% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.00% |
+| Free space / padding | 692.9 KiB (709,509 B) | 16.92% |
+| Unmapped ("Dark Matter") | 3,319.4 KiB (3,399,116 B) | 81.04% |
+| **Accounted total** | **776.6 KiB (795,188 B)** | **18.96%** |
+
+Largest unmapped block: `0x000000` (896.0 KiB, text / script); free space: 692.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -113,6 +113,24 @@ The cable port only sends a short fixed signal at start-up; no two-player mode w
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/romancing-saga/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 136.0 KiB (139,222 B) | 3.32% |
+| Runtime-only code | 7.8 KiB (7,971 B) | 0.19% |
+| Decoded assets | 31.9 KiB (32,712 B) | 0.78% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,738.7 KiB (1,780,474 B) | 42.45% |
+| Unmapped ("Dark Matter") | 2,181.6 KiB (2,233,925 B) | 53.26% |
+| **Accounted total** | **1,914.4 KiB (1,960,379 B)** | **46.74%** |
+
+Largest unmapped block: `0x250000` (137.1 KiB, tile graphics); free space: 1,738.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

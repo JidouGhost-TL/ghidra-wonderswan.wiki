@@ -101,6 +101,24 @@ Modes: link match.
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kinnikuman-nisei-dream-tag-match/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 42.4 KiB (43,432 B) | 2.07% |
+| Runtime-only code | 1.2 KiB (1,264 B) | 0.06% |
+| Decoded assets | 21.5 KiB (22,002 B) | 1.05% |
+| Mapped raw assets | 1.2 KiB (1,216 B) | 0.06% |
+| Free space / padding | 995.5 KiB (1,019,369 B) | 48.61% |
+| Unmapped ("Dark Matter") | 986.2 KiB (1,009,869 B) | 48.15% |
+| **Accounted total** | **1,061.8 KiB (1,087,283 B)** | **51.85%** |
+
+Largest unmapped block: `0x020000` (64.0 KiB, compressed / high-entropy); dominant unmapped heuristic: tile graphics; free space: 995.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

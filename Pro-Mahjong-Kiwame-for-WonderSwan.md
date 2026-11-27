@@ -97,6 +97,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/pro-mahjong-kiwame-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 15.3 KiB (15,709 B) | 1.50% |
+| Runtime-only code | 26.3 KiB (26,912 B) | 2.57% |
+| Decoded assets | 145.6 KiB (149,072 B) | 14.22% |
+| Mapped raw assets | 0.1 KiB (96 B) | 0.01% |
+| Free space / padding | 56.6 KiB (57,985 B) | 5.53% |
+| Runtime-read unmapped data | 201.4 KiB (206,264 B) | 19.67% |
+| Unmapped ("Dark Matter") | 578.7 KiB (592,538 B) | 56.51% |
+| **Accounted total** | **243.9 KiB (249,774 B)** | **23.82%** |
+
+Largest unmapped block: `0x0e226e` (54.0 KiB, compressed / high-entropy); dominant unmapped heuristic: tile graphics; free space: 56.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

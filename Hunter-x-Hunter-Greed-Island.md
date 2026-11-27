@@ -367,6 +367,24 @@ The table describes the stored samples. It does not identify every sound event o
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/hunter-x-hunter-greed-island/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 71.3 KiB (72,987 B) | 0.87% |
+| Runtime-only code | 2.8 KiB (2,877 B) | 0.03% |
+| Decoded assets | 455.2 KiB (466,102 B) | 5.56% |
+| Mapped raw assets | 1,156.7 KiB (1,184,450 B) | 14.12% |
+| Free space / padding | 2,558.4 KiB (2,619,821 B) | 31.23% |
+| Unmapped ("Dark Matter") | 3,947.6 KiB (4,042,371 B) | 48.19% |
+| **Accounted total** | **4,244.4 KiB (4,346,237 B)** | **51.81%** |
+
+Largest unmapped block: `0x310000` (383.5 KiB, tile graphics); dominant unmapped heuristic: compressed / high-entropy; free space: 2,558.4 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

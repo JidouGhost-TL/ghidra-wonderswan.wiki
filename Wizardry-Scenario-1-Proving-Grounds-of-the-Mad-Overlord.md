@@ -140,6 +140,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X2, X4, Y1, Y4, A, B, START individually; X1, X3, Y2, Y3 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/wizardry-scenario-1-proving-grounds-of-the-mad-overlord/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 2.7 KiB (2,792 B) | 0.13% |
+| Runtime-only code | 23.6 KiB (24,170 B) | 1.15% |
+| Decoded assets | 0.3 KiB (288 B) | 0.01% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 1,177.0 KiB (1,205,259 B) | 57.47% |
+| Runtime-read unmapped data | 42.5 KiB (43,543 B) | 2.08% |
+| Unmapped ("Dark Matter") | 801.8 KiB (821,068 B) | 39.15% |
+| **Accounted total** | **1,203.7 KiB (1,232,541 B)** | **58.77%** |
+
+Largest unmapped block: `0x060000` (75.5 KiB, tile graphics); free space: 1,177.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

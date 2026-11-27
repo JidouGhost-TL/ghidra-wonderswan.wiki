@@ -126,6 +126,24 @@ These are static instruction facts; the listed offsets identify match code, not 
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, A, B individually; Y4, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/digimon-adventure-02-tag-tamers/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 29.1 KiB (29,769 B) | 1.42% |
+| Runtime-only code | 3.2 KiB (3,242 B) | 0.15% |
+| Decoded assets | 10.4 KiB (10,652 B) | 0.51% |
+| Mapped raw assets | 0.8 KiB (852 B) | 0.04% |
+| Free space / padding | 163.5 KiB (167,380 B) | 7.98% |
+| Unmapped ("Dark Matter") | 1,841.1 KiB (1,885,257 B) | 89.90% |
+| **Accounted total** | **206.9 KiB (211,895 B)** | **10.10%** |
+
+Largest unmapped block: `0x1e0000` (127.6 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 163.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

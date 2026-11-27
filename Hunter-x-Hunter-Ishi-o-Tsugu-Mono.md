@@ -264,6 +264,24 @@ These are rules for the selected readers. A stored screen grid still needs the t
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/hunter-x-hunter-ishi-o-tsugu-mono/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 63.6 KiB (65,153 B) | 1.55% |
+| Runtime-only code | 0.6 KiB (626 B) | 0.01% |
+| Decoded assets | 200.0 KiB (204,770 B) | 4.88% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,718.7 KiB (1,759,993 B) | 41.96% |
+| Unmapped ("Dark Matter") | 2,113.0 KiB (2,163,762 B) | 51.59% |
+| **Accounted total** | **1,983.0 KiB (2,030,542 B)** | **48.41%** |
+
+Largest unmapped block: `0x260000` (61.5 KiB, dense / unknown); free space: 1,718.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -123,6 +123,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/wasabi-produce-street-dancer/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 15.9 KiB (16,288 B) | 0.39% |
+| Runtime-only code | 15.7 KiB (16,076 B) | 0.38% |
+| Decoded assets | 73.8 KiB (75,568 B) | 1.80% |
+| Mapped raw assets | 0.0 KiB (16 B) | 0.00% |
+| Free space / padding | 1,328.6 KiB (1,360,501 B) | 32.44% |
+| Runtime-read unmapped data | 171.0 KiB (175,116 B) | 4.18% |
+| Unmapped ("Dark Matter") | 2,491.0 KiB (2,550,739 B) | 60.81% |
+| **Accounted total** | **1,434.0 KiB (1,468,449 B)** | **35.01%** |
+
+Largest unmapped block: `0x04cb86` (203.0 KiB, dense / unknown); free space: 1,328.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

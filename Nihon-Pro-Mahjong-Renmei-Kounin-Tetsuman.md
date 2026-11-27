@@ -98,6 +98,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/nihon-pro-mahjong-renmei-kounin-tetsuman/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 63.4 KiB (64,887 B) | 6.19% |
+| Runtime-only code | 0.3 KiB (310 B) | 0.03% |
+| Decoded assets | 0.2 KiB (208 B) | 0.02% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 108.0 KiB (110,634 B) | 10.55% |
+| Unmapped ("Dark Matter") | 852.1 KiB (872,505 B) | 83.21% |
+| **Accounted total** | **171.9 KiB (176,071 B)** | **16.79%** |
+
+Largest unmapped block: `0x057c64` (494.9 KiB, compressed / dense); free space: 108.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

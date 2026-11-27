@@ -95,6 +95,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 </table>
 
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/mobile-wondergate/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 104.2 KiB (106,746 B) | 5.09% |
+| Runtime-only code | 3.6 KiB (3,654 B) | 0.17% |
+| Decoded assets | 146.8 KiB (150,272 B) | 7.17% |
+| Mapped raw assets | 0.4 KiB (448 B) | 0.02% |
+| Free space / padding | 71.1 KiB (72,763 B) | 3.47% |
+| Unmapped ("Dark Matter") | 1,721.9 KiB (1,763,269 B) | 84.08% |
+| **Accounted total** | **326.1 KiB (333,883 B)** | **15.92%** |
+
+Largest unmapped block: `0x113e40` (367.3 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 71.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

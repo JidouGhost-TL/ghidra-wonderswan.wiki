@@ -136,6 +136,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/meitantei-conan-yuugure-no-oujo/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 11.8 KiB (12,110 B) | 0.29% |
+| Decoded assets | 55.6 KiB (56,893 B) | 1.36% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 1,038.7 KiB (1,063,605 B) | 25.36% |
+| Runtime-read unmapped data | 43.8 KiB (44,882 B) | 1.07% |
+| Unmapped ("Dark Matter") | 2,946.1 KiB (3,016,814 B) | 71.93% |
+| **Accounted total** | **1,106.1 KiB (1,132,608 B)** | **27.00%** |
+
+Largest unmapped block: `0x340000` (757.2 KiB, compressed / dense); free space: 1,038.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -56,6 +56,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (8 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/mingle-magnet/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 0 B | 0.00% |
+| Decoded assets | 8.0 KiB (8,160 B) | 1.56% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 452.3 KiB (463,120 B) | 88.33% |
+| Unmapped ("Dark Matter") | 51.8 KiB (53,008 B) | 10.11% |
+| **Accounted total** | **460.2 KiB (471,280 B)** | **89.89%** |
+
+Largest unmapped block: `0x012bf3` (21.3 KiB, dense / unknown); free space: 452.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

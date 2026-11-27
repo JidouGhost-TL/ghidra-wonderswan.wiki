@@ -50,6 +50,24 @@ These are static instruction facts; the listed offsets identify match code, not 
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, A, B individually; Y1, Y2, Y3, Y4, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/inuyasha-kagome-no-sengoku-nikki/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.9 KiB (23,438 B) | 1.12% |
+| Runtime-only code | 0.3 KiB (275 B) | 0.01% |
+| Decoded assets | 0.1 KiB (128 B) | 0.01% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 228.8 KiB (234,288 B) | 11.17% |
+| Unmapped ("Dark Matter") | 1,795.9 KiB (1,839,023 B) | 87.69% |
+| **Accounted total** | **252.1 KiB (258,129 B)** | **12.31%** |
+
+Largest unmapped block: `0x130000` (383.1 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 228.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

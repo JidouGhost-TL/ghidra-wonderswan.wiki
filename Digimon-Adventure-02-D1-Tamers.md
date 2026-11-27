@@ -100,6 +100,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B individually; START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/digimon-adventure-02-d1-tamers/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 37.9 KiB (38,816 B) | 0.93% |
+| Runtime-only code | 0.9 KiB (918 B) | 0.02% |
+| Decoded assets | 4.5 KiB (4,640 B) | 0.11% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 482.5 KiB (494,030 B) | 11.78% |
+| Unmapped ("Dark Matter") | 3,570.2 KiB (3,655,900 B) | 87.16% |
+| **Accounted total** | **525.8 KiB (538,404 B)** | **12.84%** |
+
+Largest unmapped block: `0x120000` (63.7 KiB, compressed / dense); free space: 482.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

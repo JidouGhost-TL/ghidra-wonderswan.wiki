@@ -128,6 +128,24 @@ Menu text: つうしんケーブルで、ワンダースワン...コピーでき
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y3, A, B, START individually; Y2, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/one-piece-treasure-wars-2-buggy-land-e-youkoso/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 42.2 KiB (43,178 B) | 0.51% |
+| Runtime-only code | 8.0 KiB (8,199 B) | 0.10% |
+| Decoded assets | 571.2 KiB (584,904 B) | 6.97% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 2,169.9 KiB (2,221,978 B) | 26.49% |
+| Unmapped ("Dark Matter") | 5,400.7 KiB (5,530,349 B) | 65.93% |
+| **Accounted total** | **2,791.3 KiB (2,858,259 B)** | **34.07%** |
+
+Largest unmapped block: `0x300000` (63.4 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 2,169.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

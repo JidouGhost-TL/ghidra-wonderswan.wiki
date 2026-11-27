@@ -103,6 +103,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 | wg connect unlock | no | easily |
 | wg session: wgb01 host in ROM (S-prime build) | partly | with moderate work |
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kidou-senshi-gundam-vol-1-side-7/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 17.4 KiB (17,813 B) | 0.42% |
+| Runtime-only code | 7.4 KiB (7,580 B) | 0.18% |
+| Decoded assets | 90.2 KiB (92,316 B) | 2.20% |
+| Mapped raw assets | 4.2 KiB (4,273 B) | 0.10% |
+| Free space / padding | 22.1 KiB (22,586 B) | 0.54% |
+| Unmapped ("Dark Matter") | 3,954.8 KiB (4,049,736 B) | 96.55% |
+| **Accounted total** | **141.2 KiB (144,568 B)** | **3.45%** |
+
+Largest unmapped block: `0x141814` (573.2 KiB, tile graphics); free space: 22.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

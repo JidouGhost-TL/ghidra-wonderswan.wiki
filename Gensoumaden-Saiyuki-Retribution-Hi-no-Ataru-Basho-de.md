@@ -57,6 +57,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/gensoumaden-saiyuki-retribution-hi-no-ataru-basho-de/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 74.7 KiB (76,539 B) | 3.65% |
+| Runtime-only code | 1.7 KiB (1,783 B) | 0.09% |
+| Decoded assets | 85.8 KiB (87,904 B) | 4.19% |
+| Mapped raw assets | 3.8 KiB (3,890 B) | 0.19% |
+| Free space / padding | 390.9 KiB (400,274 B) | 19.09% |
+| Unmapped ("Dark Matter") | 1,491.0 KiB (1,526,762 B) | 72.80% |
+| **Accounted total** | **557.0 KiB (570,390 B)** | **27.20%** |
+
+Largest unmapped block: `0x1c0000` (62.5 KiB, structured table); dominant unmapped heuristic: tile graphics; free space: 390.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

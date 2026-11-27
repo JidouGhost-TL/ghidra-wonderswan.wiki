@@ -124,6 +124,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y4, A, B individually; Y1, Y2, Y3, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/golden-axe/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 61.4 KiB (62,860 B) | 1.50% |
+| Runtime-only code | 1.4 KiB (1,442 B) | 0.03% |
+| Decoded assets | 2.9 KiB (2,976 B) | 0.07% |
+| Mapped raw assets | 1.8 KiB (1,795 B) | 0.04% |
+| Free space / padding | 3,013.1 KiB (3,085,405 B) | 73.56% |
+| Unmapped ("Dark Matter") | 1,015.5 KiB (1,039,826 B) | 24.79% |
+| **Accounted total** | **3,080.5 KiB (3,154,478 B)** | **75.21%** |
+
+Largest unmapped block: `0x31f8e6` (64.1 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 3,013.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

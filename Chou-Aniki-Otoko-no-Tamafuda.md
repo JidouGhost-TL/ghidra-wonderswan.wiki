@@ -125,6 +125,24 @@ Modes: 通信で対戦, 通信でカード送受.
 Menu text: 前回の続きから/通信で対戦/通信でカード送受.
 Found in the game's link code and menus; not yet seen working.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/chou-aniki-otoko-no-tamafuda/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 12.9 KiB (13,188 B) | 1.26% |
+| Runtime-only code | 2.1 KiB (2,158 B) | 0.21% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 171.9 KiB (175,986 B) | 16.78% |
+| Unmapped ("Dark Matter") | 837.1 KiB (857,196 B) | 81.75% |
+| **Accounted total** | **186.9 KiB (191,380 B)** | **18.25%** |
+
+Largest unmapped block: `0x080000` (63.3 KiB, tile graphics); free space: 171.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

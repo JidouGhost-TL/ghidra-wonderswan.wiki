@@ -98,6 +98,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START). Its code checks X3, X4, Y1, Y2, Y3, Y4, B, START individually; X1, X2, A are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/ring-infinity/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.0 KiB (23,558 B) | 0.56% |
+| Runtime-only code | 13.8 KiB (14,083 B) | 0.34% |
+| Decoded assets | 9.0 KiB (9,248 B) | 0.22% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 53.5 KiB (54,795 B) | 1.31% |
+| Runtime-read unmapped data | 95.1 KiB (97,390 B) | 2.32% |
+| Unmapped ("Dark Matter") | 3,901.6 KiB (3,995,230 B) | 95.25% |
+| **Accounted total** | **99.3 KiB (101,684 B)** | **2.42%** |
+
+Largest unmapped block: `0x1942e5` (396.1 KiB, dense / unknown); dominant unmapped heuristic: compressed / dense; free space: 53.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

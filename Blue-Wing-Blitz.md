@@ -82,6 +82,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/blue-wing-blitz/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 30.5 KiB (31,261 B) | 1.49% |
+| Runtime-only code | 3.6 KiB (3,694 B) | 0.18% |
+| Decoded assets | 0.7 KiB (704 B) | 0.03% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 391.5 KiB (400,912 B) | 19.12% |
+| Unmapped ("Dark Matter") | 1,621.7 KiB (1,660,581 B) | 79.18% |
+| **Accounted total** | **426.3 KiB (436,571 B)** | **20.82%** |
+
+Largest unmapped block: `0x138c00` (92.5 KiB, dense / unknown); free space: 391.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

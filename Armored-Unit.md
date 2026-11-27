@@ -199,6 +199,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/armored-unit/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 52.9 KiB (54,191 B) | 5.17% |
+| Runtime-only code | 0.2 KiB (163 B) | 0.02% |
+| Decoded assets | 14.5 KiB (14,800 B) | 1.41% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 644.4 KiB (659,866 B) | 62.93% |
+| Unmapped ("Dark Matter") | 312.1 KiB (319,556 B) | 30.48% |
+| **Accounted total** | **711.9 KiB (729,020 B)** | **69.52%** |
+
+Largest unmapped block: `0x0c3570` (103.4 KiB, dense / unknown); free space: 644.4 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

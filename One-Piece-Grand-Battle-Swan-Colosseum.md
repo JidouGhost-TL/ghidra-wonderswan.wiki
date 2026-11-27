@@ -152,6 +152,24 @@ Modes: link battle (DEBUG NETWORK test).
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/one-piece-grand-battle-swan-colosseum/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 33.4 KiB (34,251 B) | 0.41% |
+| Runtime-only code | 13.5 KiB (13,803 B) | 0.16% |
+| Decoded assets | 30.3 KiB (31,024 B) | 0.37% |
+| Mapped raw assets | 0.1 KiB (128 B) | 0.00% |
+| Free space / padding | 621.6 KiB (636,515 B) | 7.59% |
+| Unmapped ("Dark Matter") | 7,493.1 KiB (7,672,887 B) | 91.47% |
+| **Accounted total** | **698.9 KiB (715,721 B)** | **8.53%** |
+
+Largest unmapped block: `0x0ffff1` (2,431.4 KiB, tile graphics); free space: 621.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

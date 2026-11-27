@@ -149,6 +149,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (256 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/beatmania-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 35.5 KiB (36,341 B) | 0.22% |
+| Runtime-only code | 23.8 KiB (24,346 B) | 0.15% |
+| Decoded assets | 58.4 KiB (59,808 B) | 0.36% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 887.3 KiB (908,616 B) | 5.42% |
+| Runtime-read unmapped data | 2,570.8 KiB (2,632,510 B) | 15.69% |
+| Unmapped ("Dark Matter") | 12,808.2 KiB (13,115,595 B) | 78.18% |
+| **Accounted total** | **1,005.0 KiB (1,029,111 B)** | **6.13%** |
+
+Largest unmapped block: `0x8de56a` (902.0 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 887.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

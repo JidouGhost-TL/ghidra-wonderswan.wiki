@@ -186,6 +186,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 141.2 KiB (144,561 B) | 6.89% |
+| Runtime-only code | 0.3 KiB (288 B) | 0.01% |
+| Decoded assets | 807.3 KiB (826,629 B) | 39.42% |
+| Mapped raw assets | 146.2 KiB (149,738 B) | 7.14% |
+| Free space / padding | 404.9 KiB (414,615 B) | 19.77% |
+| Unmapped ("Dark Matter") | 548.2 KiB (561,321 B) | 26.77% |
+| **Accounted total** | **1,499.8 KiB (1,535,831 B)** | **73.23%** |
+
+Largest unmapped block: `0x150000` (63.2 KiB, structured table); dominant unmapped heuristic: dense / unknown; free space: 404.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -267,6 +267,25 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X3, Y3, A, B, START individually; X2, X4, Y1, Y2, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/uchuu-senkan-yamato/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 37.1 KiB (37,944 B) | 0.90% |
+| Runtime-only code | 32.8 KiB (33,560 B) | 0.80% |
+| Decoded assets | 8.2 KiB (8,352 B) | 0.20% |
+| Mapped raw assets | 0.1 KiB (80 B) | 0.00% |
+| Free space / padding | 279.6 KiB (286,353 B) | 6.83% |
+| Runtime-read unmapped data | 91.8 KiB (93,973 B) | 2.24% |
+| Unmapped ("Dark Matter") | 3,646.5 KiB (3,734,042 B) | 89.03% |
+| **Accounted total** | **357.7 KiB (366,289 B)** | **8.73%** |
+
+Largest unmapped block: `0x270000` (114.3 KiB, dense / unknown); free space: 279.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

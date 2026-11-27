@@ -127,6 +127,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/wild-card/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 19.7 KiB (20,151 B) | 0.96% |
+| Runtime-only code | 5.7 KiB (5,799 B) | 0.28% |
+| Decoded assets | 48.4 KiB (49,600 B) | 2.37% |
+| Mapped raw assets | 1.2 KiB (1,216 B) | 0.06% |
+| Free space / padding | 151.7 KiB (155,368 B) | 7.41% |
+| Unmapped ("Dark Matter") | 1,821.3 KiB (1,865,018 B) | 88.93% |
+| **Accounted total** | **226.7 KiB (232,134 B)** | **11.07%** |
+
+Largest unmapped block: `0x0ffff1` (126.8 KiB, dense / unknown); free space: 151.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

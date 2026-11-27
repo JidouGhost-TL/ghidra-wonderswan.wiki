@@ -151,6 +151,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/puyo-puyo-tsuu/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 32.6 KiB (33,353 B) | 3.18% |
+| Runtime-only code | 1.1 KiB (1,125 B) | 0.11% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 377.4 KiB (386,504 B) | 36.86% |
+| Unmapped ("Dark Matter") | 612.8 KiB (627,546 B) | 59.85% |
+| **Accounted total** | **411.2 KiB (421,030 B)** | **40.15%** |
+
+Largest unmapped block: `0x0b0000` (62.6 KiB, text / script); free space: 377.4 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

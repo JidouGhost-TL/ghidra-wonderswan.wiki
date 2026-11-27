@@ -246,6 +246,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/arc-the-lad-kishin-fukkatsu/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 62.0 KiB (63,507 B) | 0.76% |
+| Runtime-only code | 3.2 KiB (3,271 B) | 0.04% |
+| Decoded assets | 14.7 KiB (15,068 B) | 0.18% |
+| Mapped raw assets | 1.2 KiB (1,216 B) | 0.01% |
+| Free space / padding | 2,262.3 KiB (2,316,597 B) | 27.62% |
+| Unmapped ("Dark Matter") | 5,848.6 KiB (5,988,949 B) | 71.39% |
+| **Accounted total** | **2,343.4 KiB (2,399,659 B)** | **28.61%** |
+
+Largest unmapped block: `0x260000` (127.4 KiB, tile graphics); free space: 2,262.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

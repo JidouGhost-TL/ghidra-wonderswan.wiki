@@ -61,6 +61,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/guilty-gear-petit/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 47.5 KiB (48,589 B) | 2.32% |
+| Runtime-only code | 1.4 KiB (1,411 B) | 0.07% |
+| Decoded assets | 12.5 KiB (12,808 B) | 0.61% |
+| Mapped raw assets | 6.0 KiB (6,095 B) | 0.29% |
+| Free space / padding | 606.9 KiB (621,423 B) | 29.63% |
+| Unmapped ("Dark Matter") | 1,373.9 KiB (1,406,826 B) | 67.08% |
+| **Accounted total** | **674.1 KiB (690,326 B)** | **32.92%** |
+
+Largest unmapped block: `0x020000` (108.7 KiB, text / script); dominant unmapped heuristic: tile graphics; free space: 606.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

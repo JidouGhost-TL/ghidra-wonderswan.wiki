@@ -86,6 +86,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/side-pocket-for-wonderswan/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.3 KiB (11,542 B) | 1.10% |
+| Runtime-only code | 2.7 KiB (2,809 B) | 0.27% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 1.0 KiB (1,040 B) | 0.10% |
+| Free space / padding | 107.5 KiB (110,086 B) | 10.50% |
+| Unmapped ("Dark Matter") | 901.5 KiB (923,099 B) | 88.03% |
+| **Accounted total** | **122.5 KiB (125,477 B)** | **11.97%** |
+
+Largest unmapped block: `0x0d0000` (120.3 KiB, compressed / high-entropy); free space: 107.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

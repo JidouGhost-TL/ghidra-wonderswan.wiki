@@ -169,6 +169,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, START individually; B are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/tare-panda-no-gunpey/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 70.6 KiB (72,247 B) | 6.89% |
+| Runtime-only code | 0.4 KiB (407 B) | 0.04% |
+| Decoded assets | 11.3 KiB (11,583 B) | 1.10% |
+| Mapped raw assets | 28.8 KiB (29,492 B) | 2.81% |
+| Free space / padding | 298.5 KiB (305,689 B) | 29.15% |
+| Unmapped ("Dark Matter") | 614.4 KiB (629,158 B) | 60.00% |
+| **Accounted total** | **409.6 KiB (419,418 B)** | **40.00%** |
+
+Largest unmapped block: `0x050000` (82.9 KiB, compressed / dense); free space: 298.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

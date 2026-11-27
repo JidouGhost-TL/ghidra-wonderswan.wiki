@@ -149,6 +149,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/metakomi-therapy-nee-kiite/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 11.1 KiB (11,318 B) | 0.54% |
+| Runtime-only code | 0.6 KiB (625 B) | 0.03% |
+| Decoded assets | 0 B | 0.00% |
+| Mapped raw assets | 0.1 KiB (52 B) | 0.00% |
+| Free space / padding | 137.9 KiB (141,163 B) | 6.73% |
+| Unmapped ("Dark Matter") | 1,898.4 KiB (1,943,994 B) | 92.70% |
+| **Accounted total** | **149.6 KiB (153,158 B)** | **7.30%** |
+
+Largest unmapped block: `0x140000` (127.3 KiB, compressed / dense); free space: 137.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

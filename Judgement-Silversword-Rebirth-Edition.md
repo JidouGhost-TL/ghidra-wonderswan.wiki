@@ -78,6 +78,24 @@ Both checks matched in four original-game archive samples using seeds `0x51` and
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/judgement-silversword-rebirth-edition/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 23.1 KiB (23,681 B) | 1.13% |
+| Runtime-only code | 1.4 KiB (1,451 B) | 0.07% |
+| Decoded assets | 0.5 KiB (512 B) | 0.02% |
+| Mapped raw assets | 0.3 KiB (256 B) | 0.01% |
+| Free space / padding | 1,563.9 KiB (1,601,392 B) | 76.36% |
+| Unmapped ("Dark Matter") | 458.8 KiB (469,860 B) | 22.40% |
+| **Accounted total** | **1,589.2 KiB (1,627,292 B)** | **77.60%** |
+
+Largest unmapped block: `0x1d197f` (70.3 KiB, compressed / dense); free space: 1,563.9 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

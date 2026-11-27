@@ -84,6 +84,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, Y1, Y2, Y3, Y4, A, B individually; START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/inuyasha-kagome-no-yume-nikki/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 5.1 KiB (5,193 B) | 0.12% |
+| Decoded assets | 2.7 KiB (2,736 B) | 0.07% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 77.8 KiB (79,680 B) | 1.90% |
+| Unmapped ("Dark Matter") | 4,010.4 KiB (4,106,695 B) | 97.91% |
+| **Accounted total** | **85.6 KiB (87,609 B)** | **2.09%** |
+
+Largest unmapped block: `0x030ad9` (829.3 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 77.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

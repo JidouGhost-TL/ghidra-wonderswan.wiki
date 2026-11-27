@@ -108,6 +108,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kaze-no-klonoa-moonlight-museum/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 22.9 KiB (23,443 B) | 2.24% |
+| Runtime-only code | 1.7 KiB (1,766 B) | 0.17% |
+| Decoded assets | 8.3 KiB (8,448 B) | 0.81% |
+| Mapped raw assets | 0.1 KiB (55 B) | 0.01% |
+| Free space / padding | 183.7 KiB (188,102 B) | 17.94% |
+| Unmapped ("Dark Matter") | 807.4 KiB (826,762 B) | 78.85% |
+| **Accounted total** | **216.6 KiB (221,814 B)** | **21.15%** |
+
+Largest unmapped block: `0x0e0000` (61.9 KiB, dense / unknown); free space: 183.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

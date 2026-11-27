@@ -95,6 +95,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/langrisser-millennium-ws-the-last-century/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 6.4 KiB (6,517 B) | 0.62% |
+| Runtime-only code | 3.1 KiB (3,225 B) | 0.31% |
+| Decoded assets | 11.4 KiB (11,632 B) | 1.11% |
+| Mapped raw assets | 5.7 KiB (5,872 B) | 0.56% |
+| Free space / padding | 281.0 KiB (287,770 B) | 27.44% |
+| Runtime-read unmapped data | 12.8 KiB (13,138 B) | 1.25% |
+| Unmapped ("Dark Matter") | 703.5 KiB (720,422 B) | 68.70% |
+| **Accounted total** | **307.6 KiB (315,016 B)** | **30.04%** |
+
+Largest unmapped block: `0x070000` (62.8 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 281.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

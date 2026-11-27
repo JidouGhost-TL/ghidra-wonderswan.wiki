@@ -47,6 +47,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/naruto-konoha-ninpouchou/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 21.5 KiB (22,039 B) | 0.53% |
+| Runtime-only code | 6.8 KiB (7,005 B) | 0.17% |
+| Decoded assets | 50.3 KiB (51,536 B) | 1.23% |
+| Mapped raw assets | 1.9 KiB (1,943 B) | 0.05% |
+| Free space / padding | 150.7 KiB (154,352 B) | 3.68% |
+| Unmapped ("Dark Matter") | 3,864.7 KiB (3,957,429 B) | 94.35% |
+| **Accounted total** | **231.3 KiB (236,875 B)** | **5.65%** |
+
+Largest unmapped block: `0x10ffd1` (154.4 KiB, dense / unknown); free space: 150.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

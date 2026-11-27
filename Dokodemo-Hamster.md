@@ -88,6 +88,25 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/dokodemo-hamster/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 28.7 KiB (29,382 B) | 2.80% |
+| Runtime-only code | 0.4 KiB (423 B) | 0.04% |
+| Decoded assets | 14.4 KiB (14,720 B) | 1.40% |
+| Mapped raw assets | 0.1 KiB (80 B) | 0.01% |
+| Free space / padding | 538.6 KiB (551,570 B) | 52.60% |
+| Runtime-read unmapped data | 44.7 KiB (45,810 B) | 4.37% |
+| Unmapped ("Dark Matter") | 397.1 KiB (406,591 B) | 38.78% |
+| **Accounted total** | **582.2 KiB (596,175 B)** | **56.86%** |
+
+Largest unmapped block: `0x0ac740` (71.2 KiB, dense / unknown); free space: 538.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

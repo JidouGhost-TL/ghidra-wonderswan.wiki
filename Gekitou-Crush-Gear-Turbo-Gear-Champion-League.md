@@ -83,6 +83,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/gekitou-crush-gear-turbo-gear-champion-league/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 47.8 KiB (48,923 B) | 1.17% |
+| Runtime-only code | 1.3 KiB (1,356 B) | 0.03% |
+| Decoded assets | 2.4 KiB (2,496 B) | 0.06% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 2,527.3 KiB (2,587,954 B) | 61.70% |
+| Unmapped ("Dark Matter") | 1,517.2 KiB (1,553,575 B) | 37.04% |
+| **Accounted total** | **2,578.8 KiB (2,640,729 B)** | **62.96%** |
+
+Largest unmapped block: `0x1a0001` (63.5 KiB, dense / unknown); dominant unmapped heuristic: compressed / high-entropy; free space: 2,527.3 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

@@ -75,6 +75,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X1, X2, X3, X4, A, B, START individually; Y1, Y2, Y3, Y4 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/soccer-yarou-challenge-the-world/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 1.1 KiB (1,140 B) | 0.11% |
+| Runtime-only code | 9.6 KiB (9,782 B) | 0.93% |
+| Decoded assets | 1.3 KiB (1,280 B) | 0.12% |
+| Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
+| Free space / padding | 619.7 KiB (634,606 B) | 60.52% |
+| Unmapped ("Dark Matter") | 392.3 KiB (401,720 B) | 38.31% |
+| **Accounted total** | **631.7 KiB (646,856 B)** | **61.69%** |
+
+Largest unmapped block: `0x080000` (61.4 KiB, compressed / dense); dominant unmapped heuristic: tile graphics; free space: 619.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

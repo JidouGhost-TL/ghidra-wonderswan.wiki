@@ -84,6 +84,24 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/makai-toushi-saga/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 56.8 KiB (58,173 B) | 1.39% |
+| Runtime-only code | 3.2 KiB (3,253 B) | 0.08% |
+| Decoded assets | 79.6 KiB (81,480 B) | 1.94% |
+| Mapped raw assets | 0.3 KiB (256 B) | 0.01% |
+| Free space / padding | 993.7 KiB (1,017,598 B) | 24.26% |
+| Unmapped ("Dark Matter") | 2,962.4 KiB (3,033,544 B) | 72.33% |
+| **Accounted total** | **1,133.6 KiB (1,160,760 B)** | **27.67%** |
+
+Largest unmapped block: `0x320000` (179.0 KiB, compressed / high-entropy); dominant unmapped heuristic: dense / unknown; free space: 993.7 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

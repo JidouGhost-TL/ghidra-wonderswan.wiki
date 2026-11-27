@@ -88,6 +88,24 @@ swankit sound sdk-render --rom "<rom>" --auto-link --song 1 --ticks 2400 --out-j
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, X4, Y2, Y4, A, B, START individually; X1, X2, Y1, Y3 are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/meitantei-conan-majutsushi-no-chousenjou/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 3.7 KiB (3,772 B) | 0.36% |
+| Decoded assets | 0.2 KiB (192 B) | 0.02% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 10.1 KiB (10,320 B) | 0.98% |
+| Unmapped ("Dark Matter") | 1,010.1 KiB (1,034,292 B) | 98.64% |
+| **Accounted total** | **13.9 KiB (14,284 B)** | **1.36%** |
+
+Largest unmapped block: `0x080000` (127.5 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 10.1 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

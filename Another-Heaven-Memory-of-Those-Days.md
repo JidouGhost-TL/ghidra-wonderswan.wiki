@@ -119,6 +119,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/another-heaven-memory-of-those-days/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 33.3 KiB (34,056 B) | 0.81% |
+| Runtime-only code | 1.0 KiB (991 B) | 0.02% |
+| Decoded assets | 35.7 KiB (36,544 B) | 0.87% |
+| Mapped raw assets | 2.4 KiB (2,455 B) | 0.06% |
+| Free space / padding | 967.8 KiB (991,046 B) | 23.63% |
+| Unmapped ("Dark Matter") | 3,055.9 KiB (3,129,212 B) | 74.61% |
+| **Accounted total** | **1,040.1 KiB (1,065,092 B)** | **25.39%** |
+
+Largest unmapped block: `0x1b0000` (115.8 KiB, PCM audio); dominant unmapped heuristic: dense / unknown; free space: 967.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

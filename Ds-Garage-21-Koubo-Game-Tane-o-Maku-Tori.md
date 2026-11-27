@@ -118,6 +118,24 @@ Features that used the [WonderGate](Glossary#wondergate) mobile adapter. The ori
 
 The game reads all eleven buttons ([X1-X4, Y1-Y4](Glossary#buttons-x1-x4-y1-y4-a-b-start), A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (16 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/ds-garage-21-koubo-game-tane-o-maku-tori/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 30.9 KiB (31,612 B) | 3.01% |
+| Runtime-only code | 0.6 KiB (663 B) | 0.06% |
+| Decoded assets | 12.5 KiB (12,832 B) | 1.22% |
+| Mapped raw assets | 0.1 KiB (64 B) | 0.01% |
+| Free space / padding | 630.5 KiB (645,596 B) | 61.57% |
+| Unmapped ("Dark Matter") | 349.4 KiB (357,809 B) | 34.12% |
+| **Accounted total** | **674.6 KiB (690,767 B)** | **65.88%** |
+
+Largest unmapped block: `0x0a0000` (60.6 KiB, structured table); dominant unmapped heuristic: dense / unknown; free space: 630.5 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

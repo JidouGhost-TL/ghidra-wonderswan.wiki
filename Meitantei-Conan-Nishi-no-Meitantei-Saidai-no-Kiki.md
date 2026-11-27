@@ -142,6 +142,25 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START). Its code checks X3, Y1, Y2, Y3, Y4 individually; X1, X2, X4, A, B, START are read but no individual check for them was found.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (32 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/meitantei-conan-nishi-no-meitantei-saidai-no-kiki/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 0 B | 0.00% |
+| Runtime-only code | 10.8 KiB (11,102 B) | 0.53% |
+| Decoded assets | 13.5 KiB (13,837 B) | 0.66% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 456.0 KiB (466,989 B) | 22.27% |
+| Runtime-read unmapped data | 27.3 KiB (27,964 B) | 1.33% |
+| Unmapped ("Dark Matter") | 1,540.3 KiB (1,577,260 B) | 75.21% |
+| **Accounted total** | **480.4 KiB (491,928 B)** | **23.46%** |
+
+Largest unmapped block: `0x0a0000` (115.0 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 456.0 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

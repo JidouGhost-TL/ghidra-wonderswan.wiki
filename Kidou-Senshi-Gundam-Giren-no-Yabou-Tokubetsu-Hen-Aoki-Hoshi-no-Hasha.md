@@ -76,6 +76,25 @@ swankit assets export "<rom>" --asset-map "asset-map.json" -o "out-dir"
 
 **Limits:** The map covers the listed verified entries for extraction only; screen layouts, fonts, readable game text and in-place editing are outside this extraction scope.
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (64 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/kidou-senshi-gundam-giren-no-yabou-tokubetsu-hen-aoki-hoshi-no-hasha/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 215.4 KiB (220,617 B) | 5.26% |
+| Runtime-only code | 62.2 KiB (63,711 B) | 1.52% |
+| Decoded assets | 106.3 KiB (108,817 B) | 2.59% |
+| Mapped raw assets | 0 B | 0.00% |
+| Free space / padding | 772.6 KiB (791,186 B) | 18.86% |
+| Runtime-read unmapped data | 62.7 KiB (64,184 B) | 1.53% |
+| Unmapped ("Dark Matter") | 2,876.7 KiB (2,945,789 B) | 70.23% |
+| **Accounted total** | **1,156.6 KiB (1,184,331 B)** | **28.24%** |
+
+Largest unmapped block: `0x210000` (125.5 KiB, dense / unknown); free space: 772.6 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).

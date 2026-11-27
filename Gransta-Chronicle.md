@@ -140,6 +140,24 @@ Screenshots from the two-console test:
 
 The game reads all eleven buttons (X1-X4, Y1-Y4, A, B and START).
 
+## ROM Map & Coverage
+
+Byte-level ROM partition combining static disassembly, runtime execution traces, and the verified asset map (128 x 64 KiB banks; each horizontal row is one 64 KiB bank).
+
+![ROM Map](images/gransta-chronicle/rom-map.png)
+
+| Layer | Bytes / KiB | % of ROM |
+|---|---|---|
+| Static code | 106.3 KiB (108,873 B) | 1.30% |
+| Runtime-only code | 0.6 KiB (611 B) | 0.01% |
+| Decoded assets | 72.8 KiB (74,560 B) | 0.89% |
+| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
+| Free space / padding | 480.8 KiB (492,342 B) | 5.87% |
+| Unmapped ("Dark Matter") | 7,531.4 KiB (7,712,190 B) | 91.94% |
+| **Accounted total** | **660.6 KiB (676,418 B)** | **8.06%** |
+
+Largest unmapped block: `0x6cffe2` (747.4 KiB, dense / unknown); dominant unmapped heuristic: tile graphics; free space: 480.8 KiB.
+
 ## Technical notes
 
 For emulator developers and ROM hackers. Terms are explained in the [Glossary](Glossary).
