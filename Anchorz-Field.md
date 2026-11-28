@@ -25,12 +25,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 1,032 |
+| Tile sets | 1,174 |
+| Tilemaps (screen layouts) | 54 |
 | Palettes | 1 |
+| Music | 12 |
 
-Together the entries span 17,648 of the ROM's 1,048,576 bytes.
+Together the entries span 794,434 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 543,894 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/anchorz-field/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `425eb893`, SHA-256 `be4c0b4e565a27e678637bb0cb739a958d02cb5f375d61ee02294d4425b42852`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 742,797 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/anchorz-field/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `425eb893`, SHA-256 `be4c0b4e565a27e678637bb0cb739a958d02cb5f375d61ee02294d4425b42852`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -55,13 +57,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 82.1 KiB (84,094 B) | 8.02% |
 | Runtime-only code | 9.8 KiB (10,019 B) | 0.96% |
-| Decoded assets | 17.2 KiB (17,648 B) | 1.68% |
+| Decoded assets | 775.6 KiB (794,240 B) | 75.74% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 43.9 KiB (44,941 B) | 4.29% |
-| Unmapped ("Dark Matter") | 871.0 KiB (891,874 B) | 85.06% |
-| **Accounted total** | **153.0 KiB (156,702 B)** | **14.94%** |
+| Free space / padding | 35.0 KiB (35,875 B) | 3.42% |
+| Unmapped ("Dark Matter") | 121.4 KiB (124,348 B) | 11.86% |
+| **Accounted total** | **902.6 KiB (924,228 B)** | **88.14%** |
 
-Largest unmapped block: `0x000354` (190.6 KiB, pcm 4bit wavetable); free space: 43.9 KiB.
+Largest unmapped block: `0x0dbfd2` (12.7 KiB, code-like); free space: 35.0 KiB.
 
 ## Technical notes
 

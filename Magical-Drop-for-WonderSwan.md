@@ -79,10 +79,11 @@ This download has been checked for extraction. Screen composition and editing ar
 | What | Entries |
 |---|---|
 | Tile sets | 1 |
+| Music | 1 |
 
-Together the entries span 352 of the ROM's 1,048,576 bytes.
+Together the entries span 811,286 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 811 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/magical-drop-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 9,011 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/magical-drop-for-wonderswan/asset-map.json), for the retail ROM with CRC32 `637ada93`, SHA-256 `bb43b726afd7bd2f56ff3044d22258cb52cd93040d52fbdcd4d98985c99ffc2a`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -122,13 +123,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 0.1 KiB (98 B) | 0.01% |
 | Runtime-only code | 8.2 KiB (8,384 B) | 0.80% |
-| Decoded assets | 0.3 KiB (352 B) | 0.03% |
+| Decoded assets | 792.0 KiB (811,053 B) | 77.35% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 154.5 KiB (158,258 B) | 15.09% |
-| Unmapped ("Dark Matter") | 860.8 KiB (881,484 B) | 84.06% |
-| **Accounted total** | **163.2 KiB (167,092 B)** | **15.94%** |
+| Unmapped ("Dark Matter") | 69.1 KiB (70,783 B) | 6.75% |
+| **Accounted total** | **954.9 KiB (977,793 B)** | **93.25%** |
 
-Largest unmapped block: `0x0f0000` (64.0 KiB, dense / unknown); free space: 154.5 KiB.
+Largest unmapped block: `0x0283f7` (19.2 KiB, compressed / dense); free space: 154.5 KiB.
 
 ## Technical notes
 
