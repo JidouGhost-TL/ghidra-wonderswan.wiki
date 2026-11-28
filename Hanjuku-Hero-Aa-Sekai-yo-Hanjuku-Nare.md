@@ -65,16 +65,16 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 24 |
-| Tilemaps (screen layouts) | 97 |
-| Palettes | 147 |
+| Tile sets | 52 |
+| Tilemaps (screen layouts) | 128 |
+| Palettes | 197 |
 | Sampled sounds | 6 |
 | Data tables | 5 |
-| Other | 7 |
+| Other | 255 |
 
-Together the entries span 436,000 of the ROM's 4,194,304 bytes.
+Together the entries span 1,665,894 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 190,733 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 404,106 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hanjuku-hero-aa-sekai-yo-hanjuku-nare/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `31e09bed`, SHA-256 `32e8b110c620e361512509340831350d727d5770e29ae5036217362f934ae02b`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -99,13 +99,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 4.5 KiB (4,604 B) | 0.11% |
 | Runtime-only code | 6.9 KiB (7,022 B) | 0.17% |
-| Decoded assets | 134.9 KiB (138,135 B) | 3.29% |
+| Decoded assets | 1,336.0 KiB (1,368,029 B) | 32.62% |
 | Mapped raw assets | 290.9 KiB (297,860 B) | 7.10% |
-| Free space / padding | 1,475.2 KiB (1,510,622 B) | 36.02% |
-| Unmapped ("Dark Matter") | 2,183.7 KiB (2,236,061 B) | 53.31% |
-| **Accounted total** | **1,912.3 KiB (1,958,243 B)** | **46.69%** |
+| Free space / padding | 1,428.7 KiB (1,463,038 B) | 34.88% |
+| Unmapped ("Dark Matter") | 1,029.1 KiB (1,053,751 B) | 25.12% |
+| **Accounted total** | **3,066.9 KiB (3,140,553 B)** | **74.88%** |
 
-Largest unmapped block: `0x06c0c7` (336.1 KiB, oam or record table); dominant unmapped heuristic: dense / unknown; free space: 1,475.2 KiB.
+Largest unmapped block: `0x17037c` (62.1 KiB, dense / unknown); free space: 1,428.7 KiB.
 
 ## Technical notes
 

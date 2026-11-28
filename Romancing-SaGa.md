@@ -65,12 +65,12 @@ This game's [asset map](Asset-maps) gives the locations, sizes and formats of se
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
-| Tilemaps (screen layouts) | 1 |
-| Palettes | 5 |
+| Tile sets | 790 |
+| Tilemaps (screen layouts) | 11 |
+| Palettes | 186 |
 | Fonts | 1 |
 
-Together the entries span 32,712 of the ROM's 4,194,304 bytes.
+Together the entries span 1,244,304 of the ROM's 4,194,304 bytes.
 
 **Where things are** (ROM offsets):
 
@@ -78,7 +78,7 @@ Together the entries span 32,712 of the ROM's 4,194,304 bytes.
 - **Font:** Not located yet.
 - **Text:** Not located yet. The title screen menu is drawn from tiles, not from text.
 
-**Download the map:** [asset map (JSON, 7,152 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 637,720 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/romancing-saga/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9c98d97d`, SHA-256 `82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -123,13 +123,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 136.0 KiB (139,222 B) | 3.32% |
 | Runtime-only code | 7.8 KiB (7,971 B) | 0.19% |
-| Decoded assets | 31.9 KiB (32,712 B) | 0.78% |
+| Decoded assets | 1,215.1 KiB (1,244,304 B) | 29.67% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 1,774.9 KiB (1,817,491 B) | 43.33% |
-| Unmapped ("Dark Matter") | 2,145.4 KiB (2,196,908 B) | 52.38% |
-| **Accounted total** | **1,950.6 KiB (1,997,396 B)** | **47.62%** |
+| Free space / padding | 1,693.3 KiB (1,733,985 B) | 41.34% |
+| Unmapped ("Dark Matter") | 1,043.8 KiB (1,068,822 B) | 25.48% |
+| **Accounted total** | **3,052.2 KiB (3,125,482 B)** | **74.52%** |
 
-Largest unmapped block: `0x250000` (137.1 KiB, tile graphics); free space: 1,774.9 KiB.
+Largest unmapped block: `0x1c0000` (62.8 KiB, dense / unknown); free space: 1,693.3 KiB.
 
 ## Technical notes
 

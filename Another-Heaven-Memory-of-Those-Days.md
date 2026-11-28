@@ -69,16 +69,16 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 24 |
-| Tilemaps (screen layouts) | 2 |
-| Palettes | 14 |
+| Tile sets | 557 |
+| Tilemaps (screen layouts) | 552 |
+| Palettes | 223 |
 | Sampled sounds | 41 |
 | Data tables | 4 |
 | Other | 11 |
 
-Together the entries span 939,644 of the ROM's 4,194,304 bytes.
+Together the entries span 2,828,936 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 79,981 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,404,724 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/another-heaven-memory-of-those-days/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d7a0ab74`, SHA-256 `71c18eda8dd446c97f63c56484e936cdd6bbc5b290d2ba588e470745c78a8680`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -130,14 +130,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 33.3 KiB (34,056 B) | 0.81% |
 | Runtime-only code | 3.0 KiB (3,086 B) | 0.07% |
-| Decoded assets | 915.2 KiB (937,189 B) | 22.34% |
+| Decoded assets | 2,759.3 KiB (2,825,519 B) | 67.37% |
 | Mapped raw assets | 2.4 KiB (2,455 B) | 0.06% |
-| Free space / padding | 967.7 KiB (990,945 B) | 23.63% |
-| Runtime-read unmapped data | 69.6 KiB (71,315 B) | 1.70% |
-| Unmapped ("Dark Matter") | 2,104.7 KiB (2,155,258 B) | 51.39% |
-| **Accounted total** | **1,921.6 KiB (1,967,731 B)** | **46.91%** |
+| Free space / padding | 956.8 KiB (979,803 B) | 23.36% |
+| Runtime-read unmapped data | 44.4 KiB (45,498 B) | 1.08% |
+| Unmapped ("Dark Matter") | 296.8 KiB (303,887 B) | 7.25% |
+| **Accounted total** | **3,754.8 KiB (3,844,919 B)** | **91.67%** |
 
-Largest unmapped block: `0x020000` (63.2 KiB, oam or record table); dominant unmapped heuristic: dense / unknown; free space: 967.7 KiB.
+Largest unmapped block: `0x0a3c64` (38.1 KiB, pcm 4bit wavetable); dominant unmapped heuristic: dense / unknown; free space: 956.8 KiB.
 
 ## Technical notes
 
