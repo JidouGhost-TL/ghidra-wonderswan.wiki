@@ -25,12 +25,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
+| Tile sets | 1 |
 | Sampled sounds | 8 |
-| Data tables | 3 |
+| Data tables | 40 |
+| Other | 260 |
 
-Together the entries span 29,646 of the ROM's 1,048,576 bytes.
+Together the entries span 476,200 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 6,719 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonderswan-handy-sonar/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d4188811`, SHA-256 `9b35301b9ba78820899f2a24ddcf01c8864ef8dc5bc8687072de2450bcf53407`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 209,315 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/wonderswan-handy-sonar/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `d4188811`, SHA-256 `9b35301b9ba78820899f2a24ddcf01c8864ef8dc5bc8687072de2450bcf53407`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -64,13 +66,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 12.9 KiB (13,253 B) | 1.26% |
 | Runtime-only code | 0.8 KiB (786 B) | 0.07% |
-| Decoded assets | 28.9 KiB (29,598 B) | 2.82% |
+| Decoded assets | 465.0 KiB (476,152 B) | 45.41% |
 | Mapped raw assets | 0.0 KiB (48 B) | 0.00% |
-| Free space / padding | 521.5 KiB (534,007 B) | 50.93% |
-| Unmapped ("Dark Matter") | 459.8 KiB (470,884 B) | 44.91% |
-| **Accounted total** | **564.2 KiB (577,692 B)** | **55.09%** |
+| Free space / padding | 511.9 KiB (524,148 B) | 49.99% |
+| Unmapped ("Dark Matter") | 33.4 KiB (34,189 B) | 3.26% |
+| **Accounted total** | **990.6 KiB (1,014,387 B)** | **96.74%** |
 
-Largest unmapped block: `0x0a0000` (54.0 KiB, compressed / dense); free space: 521.5 KiB.
+Largest unmapped block: `0x0e037a` (15.0 KiB, dense / unknown); free space: 511.9 KiB.
 
 ## Technical notes
 

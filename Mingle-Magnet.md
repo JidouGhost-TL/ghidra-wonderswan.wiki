@@ -25,11 +25,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 2 |
+| Tilemaps (screen layouts) | 1 |
+| Data tables | 1 |
 
-Together the entries span 8,160 of the ROM's 524,288 bytes.
+Together the entries span 48,835 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 1,465 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mingle-magnet/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9baac7bb`, SHA-256 `7d25e0fd3060b9597abd9d91f3c88dcca17b6ad229448387c09935b6879747cd`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 4,363 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/mingle-magnet/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `9baac7bb`, SHA-256 `7d25e0fd3060b9597abd9d91f3c88dcca17b6ad229448387c09935b6879747cd`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -66,13 +68,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 4.3 KiB (4,384 B) | 0.84% |
 | Runtime-only code | 1.5 KiB (1,569 B) | 0.30% |
-| Decoded assets | 8.0 KiB (8,160 B) | 1.56% |
-| Mapped raw assets | 0 B | 0.00% |
+| Decoded assets | 28.5 KiB (29,152 B) | 5.56% |
+| Mapped raw assets | 19.2 KiB (19,671 B) | 3.75% |
 | Free space / padding | 452.2 KiB (463,093 B) | 88.33% |
-| Unmapped ("Dark Matter") | 46.0 KiB (47,082 B) | 8.98% |
-| **Accounted total** | **466.0 KiB (477,206 B)** | **91.02%** |
+| Unmapped ("Dark Matter") | 6.3 KiB (6,419 B) | 1.22% |
+| **Accounted total** | **505.7 KiB (517,869 B)** | **98.78%** |
 
-Largest unmapped block: `0x012bf3` (21.3 KiB, dense / unknown); free space: 452.2 KiB.
+Largest unmapped block: `0x0012f9` (0.5 KiB, dense / unknown); free space: 452.2 KiB.
 
 ## Technical notes
 

@@ -47,12 +47,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 1 |
+| Tile sets | 6 |
+| Tilemaps (screen layouts) | 2 |
 | Sampled sounds | 5 |
+| Data tables | 3 |
 
-Together the entries span 60,221 of the ROM's 524,288 bytes.
+Together the entries span 382,910 of the ROM's 524,288 bytes.
 
-**Download the map:** [asset map (JSON, 4,710 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ganso-jajamaru-kun/asset-map.json), for the retail ROM with CRC32 `a193458c`, SHA-256 `f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 11,722 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/ganso-jajamaru-kun/asset-map.json), for the retail ROM with CRC32 `a193458c`, SHA-256 `f848406719b44a4dee859368c6d196f24c66aa92b8b9b17f061c2898d920baea`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -86,13 +88,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 40.9 KiB (41,864 B) | 7.98% |
 | Runtime-only code | 0.8 KiB (869 B) | 0.17% |
-| Decoded assets | 58.8 KiB (60,221 B) | 11.49% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 69.0 KiB (70,701 B) | 13.49% |
-| Unmapped ("Dark Matter") | 342.4 KiB (350,633 B) | 66.88% |
-| **Accounted total** | **169.6 KiB (173,655 B)** | **33.12%** |
+| Decoded assets | 253.0 KiB (259,053 B) | 49.41% |
+| Mapped raw assets | 120.9 KiB (123,829 B) | 23.62% |
+| Free space / padding | 58.5 KiB (59,941 B) | 11.43% |
+| Unmapped ("Dark Matter") | 37.8 KiB (38,732 B) | 7.39% |
+| **Accounted total** | **474.2 KiB (485,556 B)** | **92.61%** |
 
-Largest unmapped block: `0x060000` (50.1 KiB, dense / unknown); free space: 69.0 KiB.
+Largest unmapped block: `0x00ae8c` (19.0 KiB, dense / unknown); free space: 58.5 KiB.
 
 ## Technical notes
 

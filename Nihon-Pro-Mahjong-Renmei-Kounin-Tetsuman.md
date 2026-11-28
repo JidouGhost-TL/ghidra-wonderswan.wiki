@@ -64,12 +64,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 5 |
-| Data tables | 2 |
+| Tile sets | 16 |
+| Sampled sounds | 8 |
+| Data tables | 6 |
 
-Together the entries span 240 of the ROM's 1,048,576 bytes.
+Together the entries span 892,072 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 3,741 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `44b3e67c`, SHA-256 `ef1261b6ccb253f7e2929a62e64da4c37bc0c0096a8d5d787c715be928744d4d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 17,464 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/nihon-pro-mahjong-renmei-kounin-tetsuman/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `44b3e67c`, SHA-256 `ef1261b6ccb253f7e2929a62e64da4c37bc0c0096a8d5d787c715be928744d4d`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -108,14 +109,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 63.4 KiB (64,887 B) | 6.19% |
 | Runtime-only code | 0.9 KiB (930 B) | 0.09% |
-| Decoded assets | 0.2 KiB (208 B) | 0.02% |
-| Mapped raw assets | 0.0 KiB (32 B) | 0.00% |
-| Free space / padding | 101.1 KiB (103,488 B) | 9.87% |
-| Runtime-read unmapped data | 109.5 KiB (112,084 B) | 10.69% |
-| Unmapped ("Dark Matter") | 749.0 KiB (766,947 B) | 73.14% |
-| **Accounted total** | **165.6 KiB (169,545 B)** | **16.17%** |
+| Decoded assets | 781.1 KiB (799,894 B) | 76.28% |
+| Mapped raw assets | 90.0 KiB (92,178 B) | 8.79% |
+| Free space / padding | 85.8 KiB (87,865 B) | 8.38% |
+| Runtime-read unmapped data | 0.2 KiB (176 B) | 0.02% |
+| Unmapped ("Dark Matter") | 2.6 KiB (2,646 B) | 0.25% |
+| **Accounted total** | **1,021.2 KiB (1,045,754 B)** | **99.73%** |
 
-Largest unmapped block: `0x05ba3a` (231.3 KiB, PCM audio); free space: 101.1 KiB.
+Largest unmapped block: `0x0fe800` (0.7 KiB, dense / unknown); free space: 85.8 KiB.
 
 ## Technical notes
 

@@ -61,14 +61,16 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 4 |
+| Tile sets | 13 |
+| Tilemaps (screen layouts) | 4 |
 | Palettes | 3 |
 | Sampled sounds | 3 |
-| Other | 62 |
+| Data tables | 36 |
+| Other | 91 |
 
-Together the entries span 109,010 of the ROM's 1,048,576 bytes.
+Together the entries span 515,325 of the ROM's 1,048,576 bytes.
 
-**Download the map:** [asset map (JSON, 51,319 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shin-nihon-pro-wrestling-toukon-retsuden/asset-map.json), for the retail ROM with CRC32 `5b76f901`, SHA-256 `92029287ce3ea9341f27af72c95d4c0519c8b52ee91ec1686fd425b70ee79f11`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 98,257 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/shin-nihon-pro-wrestling-toukon-retsuden/asset-map.json), for the retail ROM with CRC32 `5b76f901`, SHA-256 `92029287ce3ea9341f27af72c95d4c0519c8b52ee91ec1686fd425b70ee79f11`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -102,13 +104,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 7.5 KiB (7,727 B) | 0.74% |
 | Runtime-only code | 7.5 KiB (7,697 B) | 0.73% |
-| Decoded assets | 106.5 KiB (109,010 B) | 10.40% |
+| Decoded assets | 503.1 KiB (515,219 B) | 49.14% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 409.5 KiB (419,293 B) | 39.99% |
-| Unmapped ("Dark Matter") | 493.0 KiB (504,849 B) | 48.15% |
-| **Accounted total** | **531.0 KiB (543,727 B)** | **51.85%** |
+| Free space / padding | 409.5 KiB (419,292 B) | 39.99% |
+| Unmapped ("Dark Matter") | 96.3 KiB (98,641 B) | 9.41% |
+| **Accounted total** | **927.7 KiB (949,935 B)** | **90.59%** |
 
-Largest unmapped block: `0x070000` (60.1 KiB, dense / unknown); free space: 409.5 KiB.
+Largest unmapped block: `0x0c7faf` (13.0 KiB, dense / unknown); free space: 409.5 KiB.
 
 ## Technical notes
 
