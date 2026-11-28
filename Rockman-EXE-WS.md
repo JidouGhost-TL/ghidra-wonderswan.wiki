@@ -138,11 +138,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
+| Tile sets | 862 |
+| Tilemaps (screen layouts) | 8 |
 | Palettes | 2 |
 
-Together the entries span 288 of the ROM's 4,194,304 bytes.
+Together the entries span 670,714 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 1,250 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-ws/asset-map.json), for the retail ROM with CRC32 `658c4b98`, SHA-256 `29850bc0cea6bb64fe683162f821acef116a50f9fb9bb9a7789e1271d6df64de`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 555,775 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/rockman-exe-ws/asset-map.json), for the retail ROM with CRC32 `658c4b98`, SHA-256 `29850bc0cea6bb64fe683162f821acef116a50f9fb9bb9a7789e1271d6df64de`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -163,13 +165,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 39.3 KiB (40,261 B) | 0.96% |
 | Runtime-only code | 4.2 KiB (4,334 B) | 0.10% |
-| Decoded assets | 0.3 KiB (288 B) | 0.01% |
+| Decoded assets | 655.0 KiB (670,714 B) | 15.99% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 2,488.8 KiB (2,548,490 B) | 60.76% |
-| Unmapped ("Dark Matter") | 1,563.4 KiB (1,600,931 B) | 38.17% |
-| **Accounted total** | **2,532.6 KiB (2,593,373 B)** | **61.83%** |
+| Free space / padding | 2,488.8 KiB (2,548,486 B) | 60.76% |
+| Unmapped ("Dark Matter") | 908.7 KiB (930,509 B) | 22.19% |
+| **Accounted total** | **3,187.3 KiB (3,263,795 B)** | **77.81%** |
 
-Largest unmapped block: `0x290000` (62.9 KiB, compressed / dense); free space: 2,488.8 KiB.
+Largest unmapped block: `0x2f0020` (62.7 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 2,488.8 KiB.
 
 ## Technical notes
 

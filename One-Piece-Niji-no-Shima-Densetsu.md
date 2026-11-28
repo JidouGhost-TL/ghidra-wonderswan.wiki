@@ -142,14 +142,15 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 63 |
-| Tilemaps (screen layouts) | 4 |
-| Palettes | 55 |
+| Tile sets | 157 |
+| Tilemaps (screen layouts) | 100 |
+| Palettes | 783 |
+| Music | 1 |
 | Other | 6 |
 
-Together the entries span 107,731 of the ROM's 4,194,304 bytes.
+Together the entries span 766,679 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 121,109 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/asset-map.json), for the retail ROM with CRC32 `427056c4`, SHA-256 `8bb774a83a26af2b73c19e65f93776e5d77040f89956cf40fd0f04566ad965c3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 630,196 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/one-piece-niji-no-shima-densetsu/asset-map.json), for the retail ROM with CRC32 `427056c4`, SHA-256 `8bb774a83a26af2b73c19e65f93776e5d77040f89956cf40fd0f04566ad965c3`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -183,14 +184,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 0 B | 0.00% |
 | Runtime-only code | 32.1 KiB (32,831 B) | 0.78% |
-| Decoded assets | 105.2 KiB (107,731 B) | 2.57% |
+| Decoded assets | 739.4 KiB (757,102 B) | 18.05% |
 | Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 53.9 KiB (55,157 B) | 1.32% |
-| Runtime-read unmapped data | 244.0 KiB (249,869 B) | 5.96% |
-| Unmapped ("Dark Matter") | 3,660.9 KiB (3,748,716 B) | 89.38% |
-| **Accounted total** | **191.1 KiB (195,719 B)** | **4.67%** |
+| Free space / padding | 53.7 KiB (54,968 B) | 1.31% |
+| Runtime-read unmapped data | 90.4 KiB (92,611 B) | 2.21% |
+| Unmapped ("Dark Matter") | 3,180.5 KiB (3,256,792 B) | 77.65% |
+| **Accounted total** | **825.1 KiB (844,901 B)** | **20.14%** |
 
-Largest unmapped block: `0x00fbe8` (308.3 KiB, compressed / dense); dominant unmapped heuristic: dense / unknown; free space: 53.9 KiB.
+Largest unmapped block: `0x00fbe8` (308.3 KiB, compressed / dense); dominant unmapped heuristic: oam or record table; free space: 53.7 KiB.
 
 ## Technical notes
 

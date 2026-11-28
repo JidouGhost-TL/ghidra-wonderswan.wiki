@@ -89,7 +89,7 @@ This game's [asset map](Asset-maps) gives the locations, sizes and formats of se
 
 | What | Entries |
 |---|---|
-| Tile sets | 244 |
+| Tile sets | 261 |
 | Tilemaps (screen layouts) | 814 |
 | Palettes | 244 |
 | Fonts | 5 |
@@ -98,7 +98,7 @@ This game's [asset map](Asset-maps) gives the locations, sizes and formats of se
 | Data tables | 1 |
 | Known pointers to them | 11,192 |
 
-Together the entries span 1,103,741 of the ROM's 2,097,152 bytes.
+Together the entries span 1,109,869 of the ROM's 2,097,152 bytes.
 
 **Where things are** (ROM offsets):
 
@@ -106,7 +106,7 @@ Together the entries span 1,103,741 of the ROM's 2,097,152 bytes.
 - **Font:** Five 1-bit fonts sit together near the end of the ROM: an 8 x 8 set at 0x1F0010 (138 characters), the main 16 x 16 set at 0x1F04E0 (210 characters), a narrow 8 x 16 set at 0x1F1F20 (39 characters) and two more 16 x 16 sets at 0x1F2560 (256) and 0x1F4560 (216).
 - **Text:** The story and menu text fills banks 0x10 to 0x12 (ROM 0x100000-0x12FFFF), with a few hundred more strings in bank 0x1F. Each string is reached through a table of segment:offset pointers; the map lists every one of them. The game uses its own character code: one byte per character, with prefix bytes that switch between two character banks, and the voicing marks of kana stored as separate characters.
 
-**Download the map:** [asset map (JSON, 16,888,930 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
+**Download the map:** [asset map (JSON, 16,899,052 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/cardcaptor-sakura-sakura-to-fushigi-na-clow-card/asset-map.json), for the retail ROM with CRC32 `7f3a14c0`, SHA-256 `b2911fc9e3a74f713a46a146483e6b31593d4fa81e005e501859b27aac5d5515`. See [working with assets in Swankit](Swankit-Assets) to verify, extract, or replace supported entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -196,12 +196,12 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 141.2 KiB (144,561 B) | 6.89% |
 | Runtime-only code | 0.7 KiB (751 B) | 0.04% |
-| Decoded assets | 931.6 KiB (954,003 B) | 45.49% |
+| Decoded assets | 937.6 KiB (960,131 B) | 45.78% |
 | Mapped raw assets | 146.2 KiB (149,738 B) | 7.14% |
 | Free space / padding | 415.3 KiB (425,260 B) | 20.28% |
-| Runtime-read unmapped data | 14.0 KiB (14,318 B) | 0.68% |
-| Unmapped ("Dark Matter") | 398.9 KiB (408,521 B) | 19.48% |
-| **Accounted total** | **1,635.1 KiB (1,674,313 B)** | **79.84%** |
+| Runtime-read unmapped data | 10.0 KiB (10,190 B) | 0.49% |
+| Unmapped ("Dark Matter") | 397.0 KiB (406,521 B) | 19.38% |
+| **Accounted total** | **1,641.1 KiB (1,680,441 B)** | **80.13%** |
 
 Largest unmapped block: `0x170000` (56.7 KiB, dense / unknown); free space: 415.3 KiB.
 

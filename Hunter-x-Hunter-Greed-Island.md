@@ -328,19 +328,20 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 158 |
-| Tilemaps (screen layouts) | 144 |
-| Palettes | 86 |
+| Tile sets | 367 |
+| Tilemaps (screen layouts) | 258 |
+| Palettes | 256 |
 | Fonts | 1 |
 | Text strings | 7,406 |
+| Music | 2 |
 
-Together the entries span 1,656,321 of the ROM's 8,388,608 bytes.
+Together the entries span 5,030,366 of the ROM's 8,388,608 bytes.
 
 **Where things are** (ROM offsets):
 
 - **Font:** The font at ROM offset 0x760000 has 2,048 glyph slots. Each slot stores a 16 × 16 one-bit glyph in four tiles.
 
-**Download the map:** [asset map (JSON, 4,534,821 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/asset-map.json), for the retail ROM with CRC32 `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 4,836,339 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/hunter-x-hunter-greed-island/asset-map.json), for the retail ROM with CRC32 `130af567`, SHA-256 `6084f595b136948834521fdd275e8cd924cd8240eb182fe2376d603638be96a1`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -377,14 +378,14 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 71.3 KiB (72,987 B) | 0.87% |
 | Runtime-only code | 6.6 KiB (6,781 B) | 0.08% |
-| Decoded assets | 460.8 KiB (471,871 B) | 5.63% |
+| Decoded assets | 3,753.4 KiB (3,843,448 B) | 45.82% |
 | Mapped raw assets | 1,156.7 KiB (1,184,450 B) | 14.12% |
-| Free space / padding | 2,586.6 KiB (2,648,677 B) | 31.57% |
-| Runtime-read unmapped data | 75.1 KiB (76,908 B) | 0.92% |
-| Unmapped ("Dark Matter") | 3,834.9 KiB (3,926,934 B) | 46.81% |
-| **Accounted total** | **4,282.0 KiB (4,384,766 B)** | **52.27%** |
+| Free space / padding | 2,324.9 KiB (2,380,670 B) | 28.38% |
+| Runtime-read unmapped data | 43.8 KiB (44,888 B) | 0.54% |
+| Unmapped ("Dark Matter") | 835.3 KiB (855,384 B) | 10.20% |
+| **Accounted total** | **7,312.8 KiB (7,488,336 B)** | **89.27%** |
 
-Largest unmapped block: `0x31dcb8` (328.3 KiB, tile graphics); dominant unmapped heuristic: compressed / high-entropy; free space: 2,586.6 KiB.
+Largest unmapped block: `0x500000` (110.5 KiB, dense / unknown); dominant unmapped heuristic: compressed / dense; free space: 2,324.9 KiB.
 
 ## Technical notes
 

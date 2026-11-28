@@ -69,14 +69,14 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 255 |
-| Tilemaps (screen layouts) | 392 |
-| Palettes | 127 |
+| Tile sets | 2,099 |
+| Tilemaps (screen layouts) | 463 |
+| Palettes | 563 |
 | Pointer tables | 33 |
 
-Together the entries span 383,808 of the ROM's 4,194,304 bytes.
+Together the entries span 1,525,930 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 623,112 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `f1f4d41f`, SHA-256 `abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 2,921,385 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/digimon-tamers-brave-tamer/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `f1f4d41f`, SHA-256 `abc4cff28f85daebc801aafcb89d498eea1142511abcd24a6a13f7331e644237`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -121,13 +121,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 51.2 KiB (52,403 B) | 1.25% |
 | Runtime-only code | 0.8 KiB (827 B) | 0.02% |
-| Decoded assets | 374.8 KiB (383,790 B) | 9.15% |
+| Decoded assets | 1,490.1 KiB (1,525,912 B) | 36.38% |
 | Mapped raw assets | 0 B | 0.00% |
 | Free space / padding | 829.2 KiB (849,126 B) | 20.24% |
-| Unmapped ("Dark Matter") | 2,840.0 KiB (2,908,158 B) | 69.34% |
-| **Accounted total** | **1,256.0 KiB (1,286,146 B)** | **30.66%** |
+| Unmapped ("Dark Matter") | 1,724.6 KiB (1,766,036 B) | 42.11% |
+| **Accounted total** | **2,371.4 KiB (2,428,268 B)** | **57.89%** |
 
-Largest unmapped block: `0x070000` (63.7 KiB, tile graphics); dominant unmapped heuristic: compressed / dense; free space: 829.2 KiB.
+Largest unmapped block: `0x360580` (62.2 KiB, oam or record table); dominant unmapped heuristic: compressed / dense; free space: 829.2 KiB.
 
 ## Technical notes
 

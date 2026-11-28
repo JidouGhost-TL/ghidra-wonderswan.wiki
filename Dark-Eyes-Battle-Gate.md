@@ -77,11 +77,13 @@ This download has been checked for extraction. Screen composition and editing ar
 
 | What | Entries |
 |---|---|
-| Tile sets | 2 |
+| Tile sets | 1,736 |
+| Tilemaps (screen layouts) | 240 |
+| Other | 9 |
 
-Together the entries span 4,192 of the ROM's 4,194,304 bytes.
+Together the entries span 3,000,018 of the ROM's 4,194,304 bytes.
 
-**Download the map:** [asset map (JSON, 2,658 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dark-eyes-battle-gate/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `12ae932c`, SHA-256 `4dedfd630e6196c865c5e23aaa4d8377cf0c9b3cd92a36f22633c816b7758db7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
+**Download the map:** [asset map (JSON, 1,434,002 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/ghidra-wonderswan/formats/dark-eyes-battle-gate/asset-map.json), for the retail ROM with [CRC32](Glossary#crc32-and-sha-256) `12ae932c`, SHA-256 `4dedfd630e6196c865c5e23aaa4d8377cf0c9b3cd92a36f22633c816b7758db7`. See [working with assets in Swankit](Swankit-Assets) to verify the map and extract its entries.
 
 Commands below use `formatkit.asset-map.v1` (**Swankit v0.1.2+ / source build**; see [Getting started](Swankit-Getting-Started#building-from-source-v012--source-build)):
 
@@ -127,13 +129,13 @@ Byte-level ROM partition combining static disassembly, runtime execution traces,
 |---|---|---|
 | Static code | 30.8 KiB (31,502 B) | 0.75% |
 | Runtime-only code | 12.5 KiB (12,845 B) | 0.31% |
-| Decoded assets | 4.1 KiB (4,192 B) | 0.10% |
-| Mapped raw assets | 0 B | 0.00% |
-| Free space / padding | 491.6 KiB (503,441 B) | 12.00% |
-| Unmapped ("Dark Matter") | 3,557.0 KiB (3,642,324 B) | 86.84% |
-| **Accounted total** | **539.0 KiB (551,980 B)** | **13.16%** |
+| Decoded assets | 2,443.0 KiB (2,501,614 B) | 59.64% |
+| Mapped raw assets | 486.7 KiB (498,404 B) | 11.88% |
+| Free space / padding | 371.1 KiB (380,030 B) | 9.06% |
+| Unmapped ("Dark Matter") | 751.9 KiB (769,909 B) | 18.36% |
+| **Accounted total** | **3,344.1 KiB (3,424,395 B)** | **81.64%** |
 
-Largest unmapped block: `0x1c0000` (190.1 KiB, tile graphics); free space: 491.6 KiB.
+Largest unmapped block: `0x3c0000` (82.3 KiB, tile graphics); dominant unmapped heuristic: dense / unknown; free space: 371.1 KiB.
 
 ## Technical notes
 
